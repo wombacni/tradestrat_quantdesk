@@ -43,3 +43,13 @@ size:                        # published leads, points a year; the way to the co
 splits:
   "1999-2005 / 2006-2015": [[1999, 2005], [2006, 2015]]
   "1999-2007 / 2008-2015": [[1999, 2007], [2008, 2015]]
+apart:                       # how far the rerun's books can lie apart by chance, from the half years BEFORE each month end only (r03_count_rerun.py)
+  spans:                     # months in which the book is held; the month end before the first of them is the first window
+    "Jan 1999 to May 2001": ["1999-01", "2001-05"]
+    "Jun 2001 to 2014": ["2001-06", "2014-12"]
+    "Jan 1999 to 2015": ["1999-01", "2015-12"]
+    "Jun 2001 to 2021": ["2001-06", "2021-12"]
+  error_times: [1.0, 1.25]
+  true_difference: [0.0, -0.01, -0.02, -0.03, -0.04]      # C less B, a year
+  measured_at_most: -0.01
+  true_sharpe: [[0.50, 0.40], [0.45, 0.45], [0.35, 0.45]]  # book, SPY

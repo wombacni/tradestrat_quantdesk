@@ -2,7 +2,7 @@
 
 Quant, 29 December 2026. **Counts only: names picked and their doubts. No later return of a pick was computed or printed.**
 Rule as frozen: S&P 500 members, best three by the past six months, signal at the last close of a month, fill at the next close, held six months.
-Old = `run.load("2021-12-31")`, new = panel (`meta.json` 4cf283364088, code 0182bf207b5a, before the repair of units and nine endings; **not repeated on the repaired panel**, SAVE came first. The repair touches neither prices nor members, so no pick should change; one run of 15 seconds shows it).
+Old = `run.load("2021-12-31")`, new = panel (repaired, `meta.json` 38930961ddc7, code 1573955b852a). **Repeated after the repair: no figure of sections 1 to 4 moved** against the first run (4cf283364088).
 Code: `scripts/research/center/momentum/r03_count_rerun.py` (matrices: `r03_wide.py`), settings `config/research/mo_small_leaders_count.yaml`.
 The same company in both sources is found by equal daily returns, not by symbol.
 
@@ -59,3 +59,41 @@ Month ends and sessions are the same days in both sources (0 of 264 differ).
 7. **SPY and bills before 2000.** The old store begins in January 2000. The bought funds hold SPY from 31 December 1997; T-bills are there.
 8. **First start.** First ranking possible at the end of June 1998 (base 31 December 1997), all six parts from December 1998. 1998 has few vanished companies; begin in 1999.
 9. **C cut to the names B could price** is well defined by return identity; from 2000 to 2015 it leaves out about 45% of the picks of C.
+
+## 5. How far the books can lie apart by chance
+
+Asked for by the lead for the plan of the rerun. **Taken only from the half year before each month end:** names held in the six parts after that month's renewal (a third of a sixth each, ended names as idle money), daily returns to that close, every mean out. No return after a month end entered, no mean left the function (`apart`).
+B = old prices, C = panel, cut = C ranked only among names B could price. Before the month of January 2001 B has no six parts, so spans from 1999 have no figure for it.
+
+Swing a year of the difference (root mean square); then the error of a yearly mean, alone and times 1.25, in points:
+
+| Held | Years | C less B | C less cut | cut less B | C less SPY | B less SPY | Book of C not in B |
+|---|---|---|---|---|---|---|---|
+| Jan 1999 to May 2001 | 2.4 | - | - | - | 35.8; 23.0, 28.8 | - | - |
+| **Jun 2001 to 2014** | 13.6 | **15.6; 4.2, 5.3** | 15.6; 4.2, 5.3 | 1.7; 0.5, 0.6 | 22.7; 6.2, 7.7 | 22.1; 6.0, 7.5 | **46%** |
+| Jan 1999 to 2015 | 17.0 | - | - | - | 24.6; 6.0, 7.5 | - | - |
+| Jun 2001 to 2021 | 20.6 | 13.0; 2.9, 3.6 | 12.9; 2.9, 3.6 | 1.5; 0.3, 0.4 | 21.7; 4.8, 6.0 | 21.4; 4.7, 5.9 | 34% |
+
+By year held 60 to 69% of the book differs in 2001 to 2004, 25 to 59% in 2005 to 2012, 16% in 2013, 40% in 2014 and 2015, 18% in 2016, 0 to 3% after.
+
+**The cut answers one question sharply:** cut less B has an error of about half a point, so "is the other price source to blame" can be told. "Did the missing companies flatter" (C less cut) is as blurred as C less B itself.
+
+**Chance in 100, C less B, June 2001 to 2014** (error alone; times 1.25):
+
+| True difference a year | 0 | -1 | -2 | -3 | -4 |
+|---|---|---|---|---|---|
+| two-sided 95% interval wholly below zero | 2; 2 | 4; 4 | 7; 6 | 11; 8 | 15; 11 |
+| measured -1 or lower | 41; 43 | 50; 50 | 59; 57 | 68; 65 | 76; 71 |
+
+So "flattered" cannot be shown by an interval, and a measured -1 says next to nothing: it comes in 41 to 43 of 100 cases with no difference at all.
+
+**Chance in 100 that the book's measured Sharpe ratio falls below SPY's** (error alone; times 1.25):
+
+| Span | Correlation | Error of the difference | true 0.50 against 0.40 | 0.45 against 0.45 | 0.35 against 0.45 |
+|---|---|---|---|---|---|
+| Jan 1999 to May 2001 | 0.65 | 0.54; 0.67 | 43; 44 | 50 | 57; 56 |
+| Jan 1999 to 2015 | 0.71 | 0.19; 0.23 | 30; 33 | 50 | 70; 67 |
+
+Formula of Jobson, Korkie, Memmel (from memory). The error hangs on correlation and years; the book's swing (46% to May 2001, 34% to 2015; SPY 22 and 20%) cancels out.
+
+**Which way the estimate is off: probably a little too high.** A held name swings 61% a year in the half year before its choice and 55% in windows that end five months later: the rise itself is a wild time. Names bought before a takeover also calm down. Against that: losses come in clusters and months are not independent, for which the 1.25 stands. The 12 widest of 252 windows carry 25% of the variance; the normal approximation is fair, not exact. Differences are arithmetic, not compounded.

@@ -1,6 +1,7 @@
 # ruff: noqa: E501
 """Counts before the rerun of best_stock (best three of the past half year, held six months) on the bought prices. COUNTS ONLY: which names are
-picked and what is unclear about them. No later return of a pick is computed, none is printed.
+picked and what is unclear about them. No later return of a pick is computed, none is printed. `apart` takes the swing of the books from the half
+year BEFORE each month end, every mean taken out.
 
     QUANTDESK_STORE=... python scripts/research_center.py run -- python scripts/research/center/momentum/r03_count_rerun.py
 """
@@ -13,11 +14,13 @@ import numpy as np
 import pandas as pd
 import r03_wide as w
 import yaml
+from scipy.stats import norm
 
 sys.path[:0] = [str(w.ROOT / "scripts/research/best_stock"), str(w.ROOT)]
 import run as old  # noqa: E402
 
-C = yaml.safe_load((w.ROOT / "config/research/mo_small_leaders_count.yaml").read_text())["rerun"]
+CFG = yaml.safe_load((w.ROOT / "config/research/mo_small_leaders_count.yaml").read_text())
+C = CFG["rerun"]
 WATCH, HOLD, TOP = C["watch_months"], C["hold_months"], C["names"]
 FALSE_DAYS = yaml.safe_load((w.ROOT / "config/research/mo_narrow_or_wide.yaml").read_text())["false_days"]
 
@@ -62,6 +65,118 @@ def table(title: str, by: dict, cols: list[str]) -> None:
     for y in by:
         tot.update(by[y])
     print("| all | " + " | ".join(str(round(tot.get(c, 0), 1)) for c in cols) + " |")
+
+
+def swings(X: np.ndarray) -> np.ndarray:
+    """Covariances a year of the columns of X (days x books) over one window, every column's mean taken out. Nothing else leaves; no mean, no sign of a return."""
+    X = X - X.mean(axis=0)
+    if np.abs(X.mean(axis=0)).max() > 1e-12:
+        raise PermissionError("a mean is still in the series")
+    return X.T @ X / (len(X) - 1) * 252
+
+
+def apart(P: w.Wide, mk: dict, of_old: dict, pos_old: np.ndarray, oret: dict) -> None:
+    """How far the books of path B (old prices), C (panel) and C cut to what B could price can lie apart by chance."""
+    A = CFG["apart"]
+    M = mk["old"]
+    f = pd.read_parquet(w.panel.store() / "clean/funds.parquet", columns=["ticker", "date", "closeadj"], filters=[("ticker", "==", "SPY"), ("date", "<=", pd.Timestamp("2021-12-31").date())])
+    lvl = pd.Series(f.closeadj.to_numpy(float), pd.to_datetime(f.date)).sort_index().reindex(P.days)
+    assert lvl.notna().all()
+    spy = lvl.pct_change().to_numpy()
+    picks: dict = {k: {} for k in ("B", "C", "cut")}
+    same_as: dict = {}                                                            # (month, old column) -> line of the panel
+    for m in range(WATCH, len(P.ends) - 1):
+        t, s = P.ends[m], P.ends[m - WATCH]
+        r = P.past(t, s)
+        r[~P.member[t]] = np.nan
+        picks["C"][m] = [int(k) for k in best(r, TOP)]
+        key = (P.days[t].year, P.days[t].month)
+        if key not in of_old or of_old[key] < WATCH:
+            continue
+        q = M.past(of_old[key], WATCH, False)
+        Y = oret["old"][pos_old[s + 1 : t + 1]]
+        X = np.where(P.row[s + 1 : t + 1], P.ret[s + 1 : t + 1], np.nan)
+        cut = []
+        for k in best(r, len(r)):                                                 # down the ranking until three names B could price
+            j, _ = alike(X[:, k], Y)
+            if j >= 0 and np.isfinite(q[j]):
+                cut.append(int(k))
+                if len(cut) == TOP:
+                    break
+        picks["cut"][m] = cut
+        picks["B"][m] = [int(j) for j in best(q, TOP)]
+        for j in picks["B"][m]:
+            same_as[m, j] = alike(Y[:, j], X)[0]
+    rows, ages = [], {a: [] for a in range(HOLD)}
+    for m in range(WATCH + HOLD - 1, len(P.ends) - 1):
+        t, s = P.ends[m], P.ends[m - WATCH]
+        out, wgt = {}, {}
+        for path, p in picks.items():
+            if not all(c in p for c in range(m - HOLD + 1, m + 1)):
+                continue
+            x, ws = np.zeros(t - s), Counter()
+            for c in range(m - HOLD + 1, m + 1):
+                for n in p[c]:
+                    if path == "B":
+                        alive = M.real[pos_old[t], n]
+                        z, name = oret["old"][pos_old[s + 1 : t + 1], n], ("line", same_as[c, n]) if same_as[c, n] >= 0 else ("old", n)
+                    else:
+                        alive = P.row[t, n]
+                        z, name = P.ret[s + 1 : t + 1, n].astype(float), ("line", n)
+                    if not alive:                                                 # taken over: idle money at the month end
+                        ws[("idle", 0)] += 1 / (HOLD * TOP)
+                        continue
+                    z = np.nan_to_num(z)
+                    x += z / (HOLD * TOP)
+                    ws[name] += 1 / (HOLD * TOP)
+                    if path == "C":
+                        ages[m - c].append(swings(z[:, None])[0, 0])
+            out[path], wgt[path] = x, ws
+        S = pd.Period(P.days[t], "M") + 1                                         # the month in which this book is held
+        V = swings(np.column_stack([out.get(k, np.full(t - s, 0.0)) for k in ("B", "C", "cut")] + [spy[s + 1 : t + 1]]))
+        d = {"month": S, "C": V[1, 1], "SPY": V[3, 3], "C,SPY": V[1, 3], "C less SPY": V[1, 1] + V[3, 3] - 2 * V[1, 3], "names C": len(wgt["C"])}
+        if "B" in out:
+            d |= {"B": V[0, 0], "B,SPY": V[0, 3], "C less B": V[0, 0] + V[1, 1] - 2 * V[0, 1], "B less SPY": V[0, 0] + V[3, 3] - 2 * V[0, 3], "C less C cut": V[1, 1] + V[2, 2] - 2 * V[1, 2],
+                  "C cut less B": V[0, 0] + V[2, 2] - 2 * V[0, 2], "differs": 1 - sum((wgt["B"] & wgt["C"]).values()), "cut differs": 1 - sum((wgt["cut"] & wgt["C"]).values())}
+        rows.append(d)
+    T = pd.DataFrame(rows).set_index("month")
+    print("\n### 5. How far the books can lie apart by chance (half years before each month end, means out)\n")
+    kinds = ("C less B", "C less C cut", "C cut less B", "C less SPY", "B less SPY")
+    print("| Held | Years | " + " | ".join(kinds) + " | Book differs: B, cut | Swing C, B, SPY |\n|" + "---|" * (len(kinds) + 4))
+    se: dict = {}
+    for name, (a, b) in A["spans"].items():
+        g = T.loc[pd.Period(a) : pd.Period(b)]
+        yrs = len(g) / 12
+        cells = []
+        for k in kinds:
+            v = g[k]
+            if v.isna().any():
+                cells.append(f"- (from {v.first_valid_index()})" if v.notna().any() else "-")
+                continue
+            vol = float(np.sqrt(v.mean()))
+            se[name, k] = [vol / np.sqrt(yrs) * x for x in A["error_times"]]
+            cells.append(f"{vol:.1%}; {se[name, k][0]:.1%}, {se[name, k][1]:.1%}")
+        dif = "-" if g.differs.isna().any() else f"{g.differs.mean():.0%}, {g['cut differs'].mean():.0%}"
+        sw = [("-" if g[k].isna().any() else f"{np.sqrt(g[k].mean()):.0%}") for k in ("C", "B", "SPY")]
+        print(f"| {name} | {yrs:.1f} | " + " | ".join(cells) + f" | {dif} | {', '.join(sw)} |")
+    print("\nShare of the book that differs between B and C, by year held:", {int(y): f"{v:.0%}" for y, v in T.differs.dropna().groupby(T.differs.dropna().index.year).mean().items()})
+    print("Swing a year of one held name of C (root mean square) by months since its choice, windows ending there:", {a: f"{np.sqrt(np.mean(v)):.0%}" for a, v in ages.items()}, "; middle:", {a: f"{np.sqrt(np.median(v)):.0%}" for a, v in ages.items()})
+    big = np.sort(T["C less B"].dropna().to_numpy())[::-1]
+    print(f"Share of all C less B variance in the 12 widest of {len(big)} windows: {big[:12].sum() / big.sum():.0%}")
+
+    for name in ("Jun 2001 to 2014", "Jun 2001 to 2021"):
+        print(f"\n| True C less B, {name} | " + " | ".join(f"{x:.0%}" for x in A["true_difference"]) + " |\n|" + "---|" * (len(A["true_difference"]) + 1))
+        for x, e in zip(A["error_times"], se[name, "C less B"], strict=True):
+            print(f"| error {e:.1%} (times {x}): 95% interval wholly below zero | " + " | ".join(f"{100 * norm.cdf(-d / e - norm.ppf(0.975)):.0f}" for d in A["true_difference"]) + " |")
+            print(f"| the same: measured {A['measured_at_most']:.0%} or lower | " + " | ".join(f"{100 * norm.cdf((A['measured_at_most'] - d) / e):.0f}" for d in A["true_difference"]) + " |")
+    print("\n| Measured Sharpe ratio of the book below SPY's | correlation | error of the difference | " + " | ".join(f"true {a:.2f} against {b:.2f}" for a, b in A["true_sharpe"]) + " |\n|" + "---|" * (len(A["true_sharpe"]) + 3))
+    for name in ("Jan 1999 to May 2001", "Jan 1999 to 2015", "Jun 2001 to 2014", "Jun 2001 to 2021"):
+        a, b = A["spans"][name]
+        g = T.loc[pd.Period(a) : pd.Period(b)]
+        rho = g["C,SPY"].mean() / np.sqrt(g.C.mean() * g.SPY.mean())
+        for x in A["error_times"]:                                                # Memmel 2003, daily data: the terms in the squared daily ratio are kept
+            e = [x * np.sqrt((2 - 2 * rho + (p**2 + q**2 - 2 * p * q * rho**2) / 252 / 2) / (len(g) / 12)) for p, q in A["true_sharpe"]]
+            print(f"| {name}, times {x} | {rho:.2f} | {e[0]:.2f} | " + " | ".join(f"{100 * norm.cdf(-(p - q) / u):.0f}" for (p, q), u in zip(A["true_sharpe"], e, strict=True)) + " |")
 
 
 def main() -> None:
@@ -216,6 +331,7 @@ def main() -> None:
     print("\n### 4. Open points, counted over all month ends\n")
     for k, v in ties.items():
         print(f"- {k}: {v if 'a month' not in k else round(v / ties['month ends'], 1)}")
+    apart(P, mk, of_old, pos_old, oret)
 
 
 if __name__ == "__main__":

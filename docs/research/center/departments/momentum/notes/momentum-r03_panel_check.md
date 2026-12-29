@@ -72,3 +72,28 @@ Not recounted: the comparison with `meta/sp500_membership.csv`, dividend dates, 
 For the specification: say which exchange holds after the last move (the other reading fails S3, -0.113 in 2009-15), index changes between rebalances, the order of the ending patterns against `us_panel`, `primary` before a first decision, whether units count.
 
 State at the end (17:01, SAVE from the beat): finished. One-off probes (raw check, cuts, month rule) are in the session scratch only; price copies there are deleted.
+
+## C. The repaired panel (meta 38930961ddc7): own figures, written 18:49, before its tables or panel.py were opened again
+
+Read before: specification, config, the builder's note (which states his figures). Code: `recheck_panel.py second`.
+
+- **Units:** 668 lines (598 by symbol and action, 70 by symbol alone, 0 by action alone); the other grouping of the sentence gives 668 too. No member line is a unit (0 member rows).
+- **Primary, units never a candidate:** true on 31,850,560 rows (mine, filled before a first decision) or 31,775,702 (literal). Cuts 2011-08-10 and 2019-05-31: 0 differences in my builds, cut day included.
+- **Ends:** 9,787; deal pattern 81, distress 40; mean booked return -17.587% (strict -33.882%).
+- **French S3, 1998-02 to 2015:** -0.085, -0.007, -0.063 (exit at the OTC close); -0.086, -0.007, -0.063 (exit in the departure month).
+- **Members 1998-2021, for the test:** 1,094 lines. Left the exchange while members or within 6 months after: 18 lines (18 departures; 17 with an OTC close within ten sessions, 1 without; 6 while members, 12 after). 3 more are recorded as moving over the counter only after their last price (no close to find). Ended lines ever members 475: paid known 399, bankruptcy 49, terms missing 15, not believed 4, good standing 5, distress 1, regulatory 1, voluntary 1. Ended within 6 months of membership 358: paid known 333, missing 11, not believed 3, bankruptcy 6, good standing 5.
+- **Missing** (symbol, year of the last price; * = ended over 6 months after membership): PET1 1998, PPW 1999, PVN 2005, KMG1 2006, KRFT 2015, IGT1 2015*, CCE1 2016, EMC1 2016, FTI1 2017, BHI 2017, JNS 2017*, CSC 2017*, PX1 2018, BMS 2019, AVP 2020*. **Not believed:** PWJ1 2000, ECO1 2003*, PGN1 2012, RTN 2020.
+
+### Comparison (18:51): agrees
+
+| Item | Result |
+|---|---|
+| `unit` | 668 lines, column equal on every line; no member line |
+| `primary`, 32,231,952 rows without units | 0 differences under the literal reading; mine filled before a first decision differs on 74,858 rows (his false), the same reading gap as in B. True on 0 unit rows |
+| `ends` | 9,787: reason, payment state and all three tables equal; the nine are deal pattern (81, distress 40) |
+| `ret`, `price`, `usd`, `exch`, `mark`, `member` | 0 differences on 32,352,752 rows against my tables rebuilt from raw |
+| French S3, three spans | checks.json -0.086, -0.007, -0.063; mine the same with the exit in the departure month, passes |
+| Last data day | his code cut at 2008-10-15, 2011-08-10 (both inside a month) and 2019-05-31 (month end): `primary` and `member` 0 differences, cut day included |
+| Rows | rows a year equal meta.json and the files; no line twice on a day |
+
+No open difference. What stays: `primary` is false for a line before its first month end (say so in the test plan); the look-ahead of `exch` and `mark` is not testable from these files; units are out of `primary` but their rows are still in the panel, so a rule that does not filter on `primary` must filter on `unit`. The member counts in C rest on columns that are equal to the panel's.

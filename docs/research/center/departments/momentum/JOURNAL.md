@@ -2,6 +2,9 @@
 
 ## Resume here
 
+**Third start, 29 December 2026 (night): stage `scouting` finished, handed in.** Nothing runs, no return computed. Checker: repaired panel agrees on every row (so it is released by the head's word). Draft plan `next-level/prereg/best_stock_d1.md` written, attacked (`notes/momentum-r03_skeptic_plan.md`), repaired, front matter valid. Card `ideas/mo_small_leaders.yaml` with the advice not to test. Round page complete.
+**Next, exactly:** the head decides P5 (lead proposes (b), the 29 new months alone), freezes the plan and pushes; then rc-quant writes `config/research/best_stock_d1.yaml` and `scripts/research/best_stock/rerun_d1.py`, runs the seven checks of section 7, then B and B mended against A, report to the lead, then C once; rc-skeptic on the result, rc-checker recomputes from the text. Everything below is the state of the second save and history.
+
 **Saved a second time on 29 December 2026: the laptop is switched off again. Nothing runs, no member is active, no return of any rule was computed. Files since commit 407f7c35 are not committed (the head does that).**
 
 ### The head's order for `momentum-r03`, stage `scouting` (copied, the conversation may be gone)
@@ -59,6 +62,8 @@ Nothing. All members have handed in. No return of any rule was computed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29 night, lead of r03: panel compared again (agrees), plan of the rerun drafted, attacked and repaired, card and round page written; handed in.
+- 2026-12-29, quant (momentum-r03): `r03_count_rerun.py` repeated on the repaired panel, no figure moved; section 5 added to `notes/momentum-r03_count_rerun.md` (errors of C less B from the half years before each month end: 4.2 to 5.3 points a year for June 2001 to 2014). No later return of a pick computed.
 - 2026-12-29 night, lead of r03: SAVE (laptop off again). RSP cause found (the yardstick), four repairs in, counts for parts 2 and 3 in; plan of part 2 not begun.
 - 2026-12-29 evening, quant (momentum-r03): SAVE obeyed, stopped after a finished run. Counts written: `notes/momentum-r03_count_rerun.md` (best three, old against new) and `notes/momentum-r03_count.md` (strong momentum below the S&P 500: 9 chances in 100 at the size of these years, 24 at the size of 1980 to 1998, 1999-2021, after cost, over the class). No return of a rule, no mean seen. Open: one repeat of `r03_count_rerun.py` on the repaired panel (15 seconds); whether Sharadar's Nasdaq volume is already adjusted.
 - 2026-12-29, data (r03): panel steps 1 and 2 finished and swapped in (ext/sharadar/panel), 9 tests green, note notes/momentum-r03_panel.md updated; RSP miss is the fund's closing print, not the panel. Stopped on SAVE; nothing of this left running, nothing committed.

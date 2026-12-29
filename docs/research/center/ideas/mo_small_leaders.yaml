@@ -1,0 +1,27 @@
+id: mo_small_leaders
+department: momentum
+title: Few strong names below the S&P 500, held half a year, fully paid
+thesis: >-
+  At each month end take US common shares outside the S&P 500, on an exchange, from 5 dollars, with at least 2 million dollars traded a day (median of 63 sessions, Nasdaq volume divided for double counting to 2003) and less than the median S&P 500 member.
+  Of the strongest tenth by six months leave out the most volatile third, buy the five strongest at the next close, hold six months, six parts: up to 30 names, each with its own stake, no loan.
+who_pays: >-
+  Holders who sell winners too early or hear of news late. Large funds cannot follow: a held name trades about 7 million dollars a day in the middle case.
+source: >-
+  Form six months and six from the published splits by size: Lesmond, Schill, Zhou 2004, table 4 (part read: winners' top 30% less their size group, twice 3.30 and 2.20 points a year in the second and third size fifth, 1980 to 1998, before costs).
+  Volatile third out: Arena, Haggard, Yan 2008, tables 2 to 4 (part read). Lower size of today: French, size by momentum, second fifth +3.6 (1994 to 2009) and +2.9 points (2010 to 2021), read by smid_weekly. No source was found for the top few names of small companies.
+nearest: ["SW14", mo_midcap_winners, search_us_stocks, best_stock, x_rs_smid_map]
+new: >-
+  Stocks from 1999 with the vanished companies, size by dollars traded on the day, few names. SW14 saw five years; mo_midcap_winners was published portfolios only.
+data: >-
+  ext/sharadar/panel, 1999 to 2021. 880 to 2,130 names in the class, ranks 430 to 2,400 by dollars traded; 1,380 purchases, 60 a year, 809 different names since 1998, about 22 at once. 68 purchases ended while held, 67 by takeover.
+  Error of the lead a year, 1999 to 2021: 6.6 points over the equal-weighted class, 8.1 over SPY; seen in 80 of 100 cases is only a lead of 16 and 20 points. Cost 0.8 points a year (1.5 to 2005), about twice that if a name's rank before its rise counts.
+  Chance in 100 to see it, after cost: over the class 24 at the published size of 1980 to 1998 (6.9 points), 11 at half; 9 at the size of these years (2.8), 6 at half; over SPY 18, 9, 8, 6; without any lead 5. With the kindest reading of the scatter 42 and 12 over the class.
+  Split 1999 to 2005 as the part that may stop, 2006 to 2015 as the part that decides: at most 14 of 100 true leads pass both. 2016 to 2021 alone 7 of 100, and the closed years from 2022 show 29 points a year or nothing.
+  Not blind: French's portfolios say that broad small winners led their size by about 3 points in these years, and smid_weekly read 2017 to 2021. Blind are the few names, the class by dollars and the endings.
+  Money: the book swings 36% a year against 17% for SPY, which costs a compounding holder about 5 points a year. At the size of these years he would end about 3 points a year BEHIND SPY. Largest loss to expect 60 to 75% (judgement).
+  Advice of the lead: do not test. Odds: 1 in 5 that it beats SPY in money, under 1 in 10 that this data could show it.
+status: rejected
+decision: >-
+  Head, 29 December 2026: 9 to 24 chances in 100 with every year there is, 42 at the kindest reading, and at the size of these years the holder ends behind SPY in money. No return was looked at. Reopen only with a source for the few strongest names among smaller companies.
+kb:
+date: 2026-12-29

@@ -740,7 +740,7 @@ def figures(scratch: Path) -> None:
 
 if __name__ == "__main__":
     cmd, scratch = sys.argv[1], Path(sys.argv[2])
-    if cmd != "compare":
+    if cmd in ("load", "figures"):
         {"load": load, "figures": figures}[cmd](scratch)
 
 
@@ -903,5 +903,178 @@ def primary_his(p: P, comp: np.ndarray, cut: int | None = None) -> np.ndarray:
     return out
 
 
-if __name__ == "__main__" and sys.argv[1] == "compare":
-    compare(Path(sys.argv[2]))
+# ---------------------------------------------------------------- second round: the repaired panel
+
+CUTS = ("2011-08-10", "2019-05-31")  # inside a month, and a month end
+
+
+def units(p: P, a: pd.DataFrame) -> np.ndarray:
+    """A unit by the written rule: the vendor's category, and (symbol ends in U and digits, or named as the unit)."""
+    u = CFG["units"]
+    named = set(a.contraticker[a.action == u["action"]].dropna())
+    return (p.info.category.eq(u["category"]) & (p.info.ticker.str.contains(u["symbol"], regex=True) | p.info.ticker.isin(named))).to_numpy()
+
+
+def primary_without_units(p: P, comp: np.ndarray, unit: np.ndarray, fn, cut: int | None = None) -> np.ndarray:
+    """Units are candidates of no company and never primary."""
+    key = np.where(unit, "U" + p.info.permaticker.astype(str).to_numpy(), comp)
+    out = fn(p, key, cut=cut)
+    out[unit[p.line]] = False
+    return out
+
+
+def member_counts(p: P, a: pd.DataFrame, e: pd.DataFrame, ex: np.ndarray, unit: np.ndarray) -> dict:
+    """Counts for the coming test on the lines that were S&P 500 members from 1998 to 2021."""
+    inyears = p.member & (p.day > 0)
+    ml = np.unique(p.line[inyears])
+    days_of = {int(ln): p.cal[p.day[p.start[ln]:p.start[ln + 1]][inyears[p.start[ln]:p.start[ln + 1]]]] for ln in ml}
+
+    def near(ln: int, d: pd.Timestamp) -> str | None:
+        md = days_of[ln]
+        k = md.searchsorted(d, side="right") - 1
+        if k < 0 or d > md[k] + pd.DateOffset(months=6):
+            return None
+        i = int(p.cal.searchsorted(d))
+        return "member the session before" if md[k] >= p.cal[max(i - 1, 0)] else "within 6 months after"
+
+    dep = []
+    on = ex > 0
+    for i in np.flatnonzero(~on & np.r_[False, on[:-1]] & ~p.new):
+        ln = int(p.line[i])
+        if ln not in days_of:
+            continue
+        when = near(ln, p.cal[p.day[i]])
+        if when is None:
+            continue
+        j, found = i, False
+        while j < p.start[ln + 1] and p.day[j] < p.day[i] + CFG["ending"]["leaves_exchange"]["first_otc_close_within"] and not on[j]:
+            if p.volume[j] > 0:
+                found = True
+                break
+            j += 1
+        dep.append((ln, when, found, int(p.cal[p.day[i]].year)))
+    dep = pd.DataFrame(dep, columns=["ln", "when", "found", "year"])
+    # moves over the counter dated after the series ended: no close there to be found
+    mv = a[(a.action == "exchangeto") & (a.contraname == "OTC")]
+    lineof = {t: n for n, t in enumerate(p.info.ticker)}
+    after = []
+    for x in mv.itertuples():
+        ln = lineof.get(x.ticker)
+        if ln is None or ln not in days_of:
+            continue
+        last = p.cal[p.day[p.start[ln + 1] - 1]]
+        if x.date > last and last < pd.Timestamp(LAST) and on[p.start[ln + 1] - 1] and near(ln, x.date) is not None:
+            after.append(ln)
+    ended = e[e.ln.isin(ml)].copy()
+    ended["state2"] = np.where(ended.reason.isin(["paid", "deal_terms_unknown"]), ended.state, "-")
+    ended["near"] = [near(int(r.ln), p.cal[r.bday]) is not None for r in ended.itertuples()]
+    bad = ended[ended.state2.isin(["missing", "not believed"])]
+    tab = lambda q: q.groupby(["reason", "state2"]).size().rename("n").reset_index().values.tolist()  # noqa: E731
+    return {"member_lines": len(ml), "unit_member_lines": int(unit[ml].sum()),
+            "departures_in_prices": {"departures": len(dep), "lines": int(dep.ln.nunique()),
+                                     "otc_close_found": int(dep.found.sum()), "not_found": int((~dep.found).sum()),
+                                     "by_when": dep.groupby(["when", "found"]).size().rename("n").reset_index().values.tolist()},
+            "moved_otc_only_after_the_last_price": {"lines": len(set(after))},
+            "ended_lines": len(ended), "ended_by_reason_and_payment": tab(ended),
+            "ended_within_6_months_of_membership": {"lines": int(ended.near.sum()), "by_reason_and_payment": tab(ended[ended.near])},
+            "missing_or_not_believed": [f"{r.ticker} {r.lastday.year} {r.state2}{'' if r.near else ' (ended over 6 months after membership)'}"
+                                        for r in bad.rename(columns={"last": "lastday"}).itertuples()]}
+
+
+def second(scratch: Path) -> None:
+    p = P(scratch)
+    a = actions()
+    comp = company_keys(p.info)
+    unit = units(p, a)
+    ex = exchange(p, a)
+    mk = marks(p, ex)
+    np.save(scratch / "exch.npy", ex)
+    np.save(scratch / "mark.npy", mk)
+    np.save(scratch / "unit.npy", unit)
+    u = CFG["units"]
+    cat = p.info.category.eq(u["category"]).to_numpy()
+    sym = p.info.ticker.str.contains(u["symbol"], regex=True).to_numpy()
+    named = p.info.ticker.isin(set(a.contraticker[a.action == u["action"]].dropna())).to_numpy()
+    res: dict = {"units": {"lines": int(unit.sum()), "by_symbol_and_action": int((cat & sym & named).sum()),
+                           "symbol_only": int((cat & sym & ~named).sum()), "action_only": int((cat & named & ~sym).sum()),
+                           "other_reading_(category_and_symbol)_or_action": int(((cat & sym) | named).sum()),
+                           "unit_rows_2021": int((unit[p.line] & (np.asarray(p.cal.year)[p.day] == 2021)).sum()),
+                           "member_rows_of_units": int((p.member & unit[p.line]).sum())}}
+    for name, fn in (("primary_filled", primary), ("primary_literal", primary_his)):
+        pr = primary_without_units(p, comp, unit, fn)
+        np.save(scratch / f"{name}.npy", pr)
+        res[name] = {"true_rows": int(pr.sum())}
+        for c in CUTS:
+            cut = int(p.cal.searchsorted(pd.Timestamp(c), side="right")) - 1
+            rows = p.day <= cut
+            pc_ = primary_without_units(p, comp, unit, fn, cut=cut)
+            np.save(scratch / f"{name}_{c}.npy", pc_)
+            res[name][f"cut {c}: differs from full, cut day included"] = int((pc_[rows] != pr[rows]).sum())
+    e = endings(p, a)
+    e.to_parquet(scratch / "my_ends.parquet")
+    res["ends"] = {"ended": len(e), "by_reason": e.reason.value_counts().to_dict(),
+                   "mean_return": {t: round(100 * float(e[t].mean()), 3) for t in TABLES}}
+    fr, fn_ = french()
+    mo = Monthly(p, ex)
+    for lab, book_ in (("S3 exit at the OTC close", False), ("S3 exit in the departure month", "row")):
+        q, june, _ = mo.crsp_like(e, "sharadar_reason_v1", book_at_leave=book_)
+        g = mo.gaps(mo.s3(q, june), fr, fn_)
+        res[lab] = {k: v["gap"] for k, v in list(g.items())[:3]}
+    res["member_counts"] = member_counts(p, a, e, ex, unit)
+    (scratch / "second.json").write_text(json.dumps(res, indent=1, default=str))
+    print(json.dumps(res, default=str))
+
+
+def second_compare(scratch: Path) -> None:
+    p = P(scratch)
+    mine = p.info.permaticker.to_numpy()[p.line].astype(np.int64) * 100000 + np.load(scratch / "cal.npy")[p.day]
+    their = panel_column("sec").astype(np.int64) * 100000 + panel_column("date")
+    order = np.argsort(their, kind="stable")
+    meta = json.loads((STORE / "ext/sharadar/panel/meta.json").read_text())["counts"]
+    year = pd.Series(np.asarray(p.cal.year)[p.day])
+    res: dict = {"rows": {"mine": len(mine), "panel": len(their), "same_line_days": bool(len(mine) == len(their) and (their[order] == mine).all()),
+                          "line_twice_a_day": int((np.diff(their[order]) == 0).sum()),
+                          "years_differing_from_meta": sum(int(meta["rows_by_year"].get(str(y), -1)) != int(n) for y, n in year.value_counts().items())
+                          + sum(int(n) != pq.ParquetFile(STORE / f"ext/sharadar/panel/days/{y}.parquet").metadata.num_rows
+                                for y, n in meta["rows_by_year"].items())}}
+    del their
+    unit = np.load(scratch / "unit.npy")
+    L = pd.read_parquet(STORE / "ext/sharadar/panel/lines.parquet").sort_values("sec", ignore_index=True)
+    res["unit_column_differs"] = int((L.unit.to_numpy() != unit).sum())
+    res["unit_lines_panel"] = int(L.unit.sum())
+    for name, ours in (("ret", p.ret.astype(np.float32)), ("price", p.closeunadj.astype(np.float32)),
+                       ("usd", (p.close * p.volume).astype(np.float32)), ("exch", np.load(scratch / "exch.npy")),
+                       ("mark", np.load(scratch / "mark.npy")), ("member", p.member)):
+        x = panel_column(name)[order]
+        if name in ("ret", "price", "usd"):
+            d = ~(np.isclose(x, ours, rtol=3e-6, atol=1e-7) | (np.isnan(x) & np.isnan(ours)))
+        else:
+            d = x.astype(ours.dtype) != ours
+        res[f"{name}_differs"] = int(d.sum())
+    pr = panel_column("primary")[order]
+    nu = ~unit[p.line]
+    res["primary_true_on_unit_rows"] = int(pr[~nu].sum())
+    for name in ("primary_filled", "primary_literal"):
+        mine_ = np.load(scratch / f"{name}.npy")
+        res[name] = {"rows_without_units": int(nu.sum()), "differ": int((mine_[nu] != pr[nu]).sum()),
+                     "mine_only": int((mine_ & ~pr & nu).sum()), "panel_only": int((pr & ~mine_ & nu).sum())}
+        for c in CUTS:
+            cut = int(p.cal.searchsorted(pd.Timestamp(c), side="right")) - 1
+            rows = (p.day <= cut) & nu
+            res[name][f"panel against my build cut {c}"] = int((np.load(scratch / f"{name}_{c}.npy")[rows] != pr[rows]).sum())
+    e = pd.read_parquet(scratch / "my_ends.parquet")
+    E = pd.read_parquet(STORE / "ext/sharadar/panel/ends.parquet")
+    m = e.merge(E, on="sec", how="outer", suffixes=("", "_t"))
+    both = m.dropna(subset=["reason", "reason_t"])
+    lab = np.where(both.reason_t.eq("paid") & both.payment.ne("known"), "deal_terms_unknown", both.reason_t)
+    res["ends"] = {"mine": len(e), "panel": len(E), "both": len(both), "reason_differs": int(both.reason.ne(lab).sum()),
+                   **{f"{t}_differs": int((np.abs(both[t] - both[t + "_t"]) >= 1e-6).sum()) for t in TABLES},
+                   "payment_state_differs": int((both.state.str.replace(" ", "_") != both.payment.fillna("")).sum())}
+    nine = both[both.reason.eq("deal_pattern")]
+    res["ends"]["deal_pattern"] = {"mine": len(nine), "panel_same": int(nine.reason_t.eq("deal_pattern").sum()),
+                                   "panel_distress_left": int(both.reason_t.eq("distress").sum()), "my_distress": int(both.reason.eq("distress").sum())}
+    print(json.dumps(res, default=str))
+
+
+if __name__ == "__main__" and sys.argv[1] in ("compare", "second", "second_compare"):
+    {"compare": compare, "second": second, "second_compare": second_compare}[sys.argv[1]](Path(sys.argv[2]))
