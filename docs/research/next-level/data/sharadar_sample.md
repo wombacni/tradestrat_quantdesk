@@ -27,3 +27,5 @@ Whether the prices of vanished and of small companies are good: the sample holds
 
 ## Plans, 29 December 2026
 Everything, full history: USD 69 a month or 499 a year. Prices and actions alone: 39 or 299. After a month's plan the files are deleted within 30 days of its end, results stay; after a paid year the files may be kept.
+
+**Bought by the owner on 29 December 2026:** "Prices", full history, monthly. He goes on paying, so the files stay in the store while the subscription runs. If it ends before twelve paid months, they are deleted within 30 days; after twelve they may be kept (terms, section 10).
