@@ -19,8 +19,9 @@ data: >-
   Chance in 100 at full size before costs 93, half 47; after costs 53, half 7. With costs of 0.4%: 84 and 28.
   Money: at full size about 6 points a year above small companies after costs, fair expectation 0 to 2; largest loss that of small companies, 40 to 55%.
   First step without a return: closing quotes of 200 such evenings. Dropped if a round trip costs over 1%.
-status: approved
+status: needs_data
 decision: >-
-  Head, 29 December 2026: approved in steps. First the cost of getting in and out, from auction prints and minute bars already in the store, no key, no download, no return. If a round trip costs 0.6% or less, a pre-registered test: 2016 to 2021 may stop it, one read of 2022 to 2026 decides. Insiders buy after falls, so the yardstick must be companies of like size, trading AND like past return.
+  Head, 29 December 2026: approved in steps, stopped at the first. A round trip costs 0.80% on average by the plan written beforehand (0.81% by the checker's own code), my bar was 0.6%. 78% of the sides are not measured, readings run from 0.54 to 1.04%, and I do not pick the one that passes. No return was looked at, so the years stay clean.
+  Reopen with closing quotes of these companies, which need the owner's access, and only if something speaks for more than the 0 to 2 points a year now expected.
 kb:
 date: 2026-12-29

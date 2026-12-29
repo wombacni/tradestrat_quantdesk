@@ -8468,15 +8468,15 @@ entries:
   reason: See the ranking table; raw literature notes are not public.
   idea_source: Literature review of team 1C, note W4-05 (22 Dec 2026)
   prior: 'prior that the effect is real and net: 0.10; prior net Sharpe: 0.05; score 0.01'
-  result: 'Not tested. Lives in small stocks; dead firms missing from free prices. Larger companies were screened by
-    ev02, ev56 (from 5 million dollars a day) and US08 (from 3 million) without a find. Never asked below that; since
-    24 December the store has dead companies from 2016. Counted: 1,441 clusters of two or more officers or directors
-    from November 2016 to 2021 (card ma_insider_small).'
-  verdict: reopened on 29 December 2026 for companies under 5 million dollars a day (literature only, never tested by
-    the desk); card ma_insider_small
+  result: Not tested in small companies. Larger ones were screened by ev02, ev56 (from 5 million dollars a day) and
+    US08 (from 3 million) without a find. Below 5 million 1,441 clusters of two or more officers or directors were counted
+    (November 2016 to 2021, dead companies in); no return was looked at. A round trip costs about 0.8% on average by
+    a plan written beforehand, above the bar of 0.6%, and 78% of the sides have neither auction nor minute data, so
+    that figure rests on an assumption (0.54 to 1.04%).
+  verdict: needs data (literature only, never tested by the desk below 3 to 5 million dollars a day)
   failure_class: not_tested
-  reopen_if: New published evidence after 2026 or a new data source that removes the stated objection; then a proposal with
-    a power line.
+  reopen_if: Measured closing quotes for companies of the Russell 2000 alone that put the mean round trip at 0.6% or
+    less; then one form, matched on size, trading and past return (card ma_insider_small).
   links:
     doc: docs/research/next-level/ideas/IDEAS.md
   sources:

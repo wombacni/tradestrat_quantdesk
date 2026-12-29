@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**Round 3 (head, 29 December 2026): perpetuals on shares, gold, indices and currencies.** Young markets, open day and night, on Hyperliquid (307 markets besides coins in `ext/ca_hl_accounts`) and on Binance. The knowledge base has nothing on them. Who trades them while the home exchange is shut, what do they pay for it, and is there a rule a private investor can hold? Which markets exist, since when, how much is traded and what it costs comes first, without a return.
+
 **After round 2 (head, 29 December 2026): the holdings of all accounts on Hyperliquid** (`ext/ca_hl_accounts`, from 28 September 2025) are the department's ground from now on. They are locked, short (some 60 weeks) and complete. First question by the answer of `ma_gmx_follow`; every plan counts accounts by head, compares with coins of the same kind in the same hours, and is judged mainly on days to come, because the data grow every day.
 
 **After round 1 (head, 29 December 2026):** the department rests until there is new data or a mechanism with several hundred separate cases. Papers on links between funds are searched out (seven cards, none decidable). The owner looks for new, profitable strategies with a high return, fully paid; the points below only when they make a rule that earns.

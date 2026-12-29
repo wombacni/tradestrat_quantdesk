@@ -55,3 +55,13 @@ Closed to us by robots and not requested: dydx.foundation, www.coindesk.com, sup
 404: docs.optimism.io/op-token, one Avalanche blog, one Axie page. robots.txt was read before first fetch of new hosts (avax.network/avalanche.com,
 whitepaper.axieinfinity.com redirect or host partly after or not checked: avalanche.com not checked). Terms pages of the fetched sites were not read. No instructions to
 the reader were followed; the Axie "not found" page invited queries with extra parameters (ignored).
+
+## Task D: causes of 36 one-day supply steps (`crypto-r04_steps.csv`; no data or price seen)
+- By cause: release 5 (sure 1, likely 3, doubtful 1), swap 3 (likely 2, doubtful 1), recount 2 (likely 1, doubtful 1), emission 1 (likely), unknown 25.
+- By year (rel/swap/recount/emission/unknown): 2021 0/1/0/0/8; 2022 1/0/1/0/7; 2023 2/1/1/0/5; 2024 2/1/0/1/5.
+- Releases: IMX 2022-11, APT 2023-11, GMT 2023-05, XAI 2024-08, ZETA 2024-10. Vendor day lags the event by 1-3 days (XAI 23 days).
+- Corrections seen: new token of a swap counted as holders move (KNC, GALA v2, RBN to AEVO); old release counted months late (MATIC, inferred);
+  long-held treasury/vested tokens added in one go (GTC). Likely but unproven, left unknown: SRM, ANKR, KSM, CVC, ENJ (size excludes a release).
+- One step is an exploit mint later burned (GALA 2024-05, one of 2 `undone30` rows): a filter for `undone30` would remove it.
+- `unknown` is not proof of a vendor error: at most 3 searches, news summaries only, small steps (10-20%) rarely get a headline.
+- Access: enjin.io answered 403 (site ended). One page fetched: gov.gitcoin.co forum reply of 27 Nov 2022 (robots read first). Rest: search summaries.

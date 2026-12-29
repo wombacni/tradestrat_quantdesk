@@ -4,8 +4,8 @@ Stages: catalog, series, vintages. Writes only into $QUANTDESK_STORE/ext/cr_coin
 2024-12-31 is asked for or written; nothing fetched is committed. One connection, at most 5 requests in
 6 seconds (the stated limit is 10), generic client name, no key.
 """
+# ruff: noqa: E501
 import csv
-import gzip
 import hashlib
 import io
 import json
@@ -48,7 +48,7 @@ def fetch(url, pause=1.2):
                 return r.read(), dict(r.headers)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403):
-                raise SystemExit(f"refused {e.code} at {url}: {e.read()[:300]!r}")
+                raise SystemExit(f"refused {e.code} at {url}: {e.read()[:300]!r}") from e
             if e.code == 429:
                 time.sleep(float(e.headers.get("Retry-After") or 30))
                 continue

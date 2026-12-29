@@ -2,9 +2,10 @@
 
 ## Resume here
 
-Round `masters-r03`, 29 December 2026, stage `scouting`. Order: judge the 92 literature entries, then new ground.
-**Handed in for `ideas_review`.** Nothing runs. Files: page `rounds/masters-r03.md`; table of the 92 with draft wording `notes/masters-r03_literature_entries.md`; scouts `notes/masters-r03_small_companies.md`, `notes/masters-r03_new_ground.md`; count `notes/masters-r03_count.txt` (`scripts/research/center/masters/r03_count.py`, `r03_count2.py`); cards `ideas/ma_insider_small`, `ma_evening_results`, `ma_results_small`, `ma_offering_short`, `ma_russell_additions`.
-Next: the head's answer. If he wants card 1 or 2: `rc-data` writes a request for quotes (200 evenings each, to 2021, no return), then the plan.
+Round `masters-r03`, 29 December 2026. Order: judge the 92 literature entries, then new ground.
+Stage `testing`, **step 1 done and checked: 0.80% a round trip (checker 0.81%) against a bar of 0.6%. Missed.** 78% of the sides are uncovered; other readings of the assumption give 0.54 to 1.04%. Results on the round page; notes `masters-r03_cost.md`, `masters-r03_check_cost.md`; code `r03_cost.py`, `check_cost.py`. Nothing runs.
+Next: the head closes the round. Step 2 (draft plan) was not begun.
+**Lesson of this round: read an area page to its end.** The last section of `news_clock.md` had already answered what a card asked.
 Scratch: /private/tmp/claude-501/s/348917095205/scratchpad/masters-r03.
 Round 2 is closed (`ma_gmx_follow` AGAINST). Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, and the lists of `cross_asset-r02` and `events_flow-r02`.
 
@@ -14,6 +15,8 @@ Round 2 is closed (`ma_gmx_follow` AGAINST). Closed sites: stats-data.hyperliqui
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead: step 1 finished, quant and checker agree, bar missed; report to the head.
+- 29 Dec 2026, lead: fault corrected (evening quotes had been measured on 27 December), plan of step 1 written, quant started.
 - 29 Dec 2026, lead: 92 entries judged, two scouts in, counts done, five cards written; report to the head.
 - 29 Dec 2026, lead: `masters-r03` opened, 92 entries and the area pages read, two scouts started.
 - 29 Dec 2026 07:15 UTC, lead: checker and skeptic on the read in, result page, entry, record series, card and page written; handed in.

@@ -9,8 +9,9 @@ source: >-
 nearest: [co24, cr_delisting_short, coin_neutral]
 new: Supply was never in the store. A coin's birthday as a stand-in for the first release was counted and found too weak.
 data: >-
-  No free history of releases as known at the time with dead coins exists (note crypto-r02_dilution.md). Best way in: Coin Metrics, market value over price, 864 assets, data request cr_coinmetrics_supply, waits for the owner's word on its licence. Birthday as a stand-in: 122 cases (50, 24, 15, 33), a fall of 7.6% in 28 days would be seen, 4.85% is found in
-  48 of 100, half in 19, and only a part of the coins has such a date. A slow book needs a Sharpe ratio of 1.27. Return at the source's size about 20% a year, a guess. Dropped if the supply figures jump with the vendor's method and not with releases.
+  Counted in crypto-r04 on ext/cr_coinmetrics (market value over price, to 2024): 99, 129, 159, 232 liquid perpetuals a day with a supply figure, 2021 to 2024. Of 17 known releases 8 are seen in full, 5 partly, 4 not; the step comes with or after the release. Of 36 drawn steps 5 are releases, 6 swaps, late counts or an exploit, 25 without a cause found; of 11 steps
+  of 50% or more one is a release. Event form: 61, 61, 53, 76 cases, 4.85% seen in 42 of 100, half in 16. Ranked form (up 10% in 91 days, against coins of like age and trading): 4.85% in 97, half in 51, but no source gives a size for it; what plain dilution would bring, 1.3 points in 28 days, is seen in 20, about 6% a year after costs. Funding cancels.
+  Lead's advice: reject. Reopen with a list of release dates as known at the time, dead coins included.
 status: needs_data
 decision: >-
   Head, 29 December 2026: the owner allowed Coin Metrics' data the same day, the request is approved. First the counts without any return: does market value over price show known releases, for how many coins with a perpetual, by year. Only then a decision on a test.

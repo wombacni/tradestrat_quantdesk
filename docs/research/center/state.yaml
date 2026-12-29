@@ -127,5 +127,13 @@ rounds:
   started: '2026-12-29T11:39:50+00:00'
 - id: masters-r03
   department: masters
-  stage: testing
+  stage: closed
   started: '2026-12-29T11:39:50+00:00'
+  outcome: not_decidable
+  feedback: Of 92 untested literature ideas 61 are answered by later tests and 27 stand; the one reopened, insider
+    purchases in small companies, stopped at the cost of trading before any return was looked at.
+  closed: '2026-12-29T12:14:20+00:00'
+- id: cross_asset-r03
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-29T12:14:20+00:00'

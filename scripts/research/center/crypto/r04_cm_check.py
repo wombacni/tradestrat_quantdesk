@@ -3,6 +3,7 @@
 Prints finished statistics only; writes ticker_map.csv into the store folder. No return of any coin is
 computed. No Binance file dated after December 2024 is opened.
 """
+# ruff: noqa: E501
 import json
 import os
 import re
@@ -86,7 +87,7 @@ def ticker_map(d, bn):
 def matched_counts(t, d):
     head("perpetuals traded in the year: all / matched and price-checked / of these with CapMrktEstUSD that year")
     cap = d.dropna(subset=["CapMrktEstUSD"])
-    have = set(zip(cap.asset, cap.day.dt.year))
+    have = set(zip(cap.asset, cap.day.dt.year, strict=True))
     for y in range(2020, 2025):
         x = t[t.years.str.contains(str(y))]
         for name, g in (("alive at end 2024", x[~x.dead_by_2024]), ("ended before end 2024", x[x.dead_by_2024])):
@@ -97,8 +98,9 @@ def matched_counts(t, d):
     for f in sorted(set(t.flag) - {""}):
         x = t[t.flag == f]
         print(f, "->", ", ".join(f"{s}{'+' if dd else ''}({a} {r:.2f} {n})" if a else f"{s}{'+' if dd else ''}"
-                               for s, a, r, n, dd in zip(x.symbol, x.asset, x.median_ratio, x.shared_days, x.dead_by_2024)))
-    print("matched by hand:", ", ".join(f"{s}->{a}" for s, a in zip(t.symbol, t.asset) if a and
+                               for s, a, r, n, dd in zip(x.symbol, x.asset, x.median_ratio, x.shared_days, x.dead_by_2024,
+                                                         strict=True)))
+    print("matched by hand:", ", ".join(f"{s}->{a}" for s, a in zip(t.symbol, t.asset, strict=True) if a and
                                         re.sub(r"^(1000000|1000|1M)", "", s).split("USDT")[0].lower() != a))
 
 
@@ -107,7 +109,7 @@ def second_source(t, d, bn):
     price = d.dropna(subset=["PriceUSD"]).set_index(["asset", "day"]).PriceUSD
     for shift in (-1, 0, 1):
         diffs = []
-        for s, a, m, f in zip(t.symbol, t.asset, t.multiplier, t.flag):
+        for s, a, m, f in zip(t.symbol, t.asset, t.multiplier, t.flag, strict=True):
             if f:
                 continue
             c = bn[s] / m
@@ -195,7 +197,7 @@ def stale_and_jumps(x):
     print(pd.Series(kind).value_counts().to_string())
     back = 0
     s = {a: g.set_index("day").S for a, g in x.groupby("asset")}
-    for a, day, d_s, now in zip(j.asset, j.day, j.d_S, j.S):
+    for a, day, d_s, now in zip(j.asset, j.day, j.d_S, j.S, strict=True):
         later = s[a][day + pd.Timedelta(days=1):day + pd.Timedelta(days=7)]
         before = np.log(now) - d_s
         back += bool((np.abs(np.log(later) - before) < abs(d_s) / 5).any())
@@ -252,7 +254,7 @@ def delisting(d, t):
     dead = t[t.dead_by_2024]
     print("perpetuals ended before end 2024:", len(dead), "matched:", int((dead.flag == "").sum()),
           "with CapMrktEstUSD:", int(((dead.flag == "") & (dead.capmrktest_days > 0)).sum()))
-    for s, a, last, f in zip(dead.symbol, dead.asset, dead.last_bar, dead.flag):
+    for s, a, last, f in zip(dead.symbol, dead.asset, dead.last_bar, dead.flag, strict=True):
         if not f:
             c = cap.get(a)
             print(f"  {s} ends {last}; CM value to {c.date() if c is not None else '-'}")
@@ -266,6 +268,93 @@ def published(d):
     at = s[pd.Timestamp("2024-04-19")]
     print("end of 19 April 2024, coins short of 19,687,500 (the schedule's supply at the halving a few minutes later):",
           round(19_687_500 - at, 1))
+
+
+def with_price(v):
+    """A vintage file without PriceUSD carries ReferenceRateUSD, stamped at the START of the day (= close of the day before)."""
+    if "ReferenceRateUSD" not in v:
+        return v
+    ref = v.ReferenceRateUSD.dropna().reset_index()
+    ref["day"] = ref.day - pd.Timedelta(days=1)
+    v = v.copy()
+    v["PriceUSD"] = v.PriceUSD.fillna(ref.set_index(["asset", "day"]).ReferenceRateUSD.reindex(v.index))
+    return v
+
+
+def reference_shift(d):
+    head("ReferenceRateUSD in the 2024-12-31 files against PriceUSD today, by shift of the date")
+    v = pd.read_parquet(OUT / "vintages" / "2024-12-31.parquet").dropna(subset=["ReferenceRateUSD"])
+    p = d.dropna(subset=["PriceUSD"]).set_index(["asset", "day"]).PriceUSD
+    for shift in (-1, 0, 1):
+        a = v.assign(day=v.day + pd.Timedelta(days=shift)).set_index(["asset", "day"])[["ReferenceRateUSD"]]
+        j = a.join(p, how="inner")
+        r = (j.PriceUSD / j.ReferenceRateUSD - 1).abs()
+        print(f"rate of day d against PriceUSD of day d{shift:+d}: {len(j)} coin-days, median gap {r.median():.5f}, over 1% {np.mean(r > .01):.3f}")
+
+
+def growth_and_noise(x, t):
+    ok = set(t.asset[t.flag == ""])
+    head("small daily moves of S (0.01% to 1%): emission or price noise?")
+    y = x[x.d_S.abs().between(1e-4, .01)]
+    print(len(y), "coin-days, upward", round(float((y.d_S > 0).mean()), 3), "rank correlation with the price change",
+          round(y.d_S.corr(y.d_PriceUSD, method="spearman"), 3))
+    head("28-day growth of S at month ends, matched perpetuals: n, exactly 0, within 0.1%, below -1%, above 1%, 5%, 20%")
+    g = []
+    for _, q in x[x.asset.isin(ok)].groupby("asset"):
+        s = np.log(q.set_index("day").S)
+        s = s.reindex(pd.date_range(s.index.min(), s.index.max())).diff(28)
+        g += [(day.year, v) for day, v in s[s.index.is_month_end].dropna().items()]
+    g = pd.DataFrame(g, columns=["y", "g"])
+    for y, q in g[g.y >= 2020].groupby("y"):
+        print(y, len(q), *[round(float(v), 3) for v in ((q.g.abs() < 1e-9).mean(), (q.g.abs() < 1e-3).mean(), (q.g < -.01).mean(),
+                                                       (q.g > .01).mean(), (q.g > .05).mean(), (q.g > .2).mean())])
+    head("matched perpetuals: share of coin-days in runs of 28+ flat days of S, and coins flat the whole year")
+    for y in (2021, 2022, 2023, 2024):
+        q = x[x.asset.isin(ok) & (x.day.dt.year == y)]
+        run = (q.d_S.abs() > 1e-6).groupby(q.asset).cumsum()
+        n = q.groupby([q.asset, run]).size()
+        flat = q.groupby("asset").d_S.apply(lambda v: (v.abs().fillna(0) < 1e-6).all())
+        print(y, f"share {n[n >= 28].sum() / n.sum():.3f} coins {len(flat)} flat all year {int(flat.sum())}")
+
+
+def zeros(d, t):
+    head("CapMrktEstUSD equal to zero")
+    z = d[d.CapMrktEstUSD == 0]
+    print(len(z), "coin-days,", z.asset.nunique(), "assets; by year", z.day.dt.year.value_counts().sort_index().to_dict())
+    ok = set(t.asset[t.flag == ""])
+    print("in matched perpetuals:", int(z.asset.isin(ok).sum()), "coin-days,", sorted(set(z.asset) & ok))
+
+
+def dropped(d, t):
+    head("assets in the vintages with no price today (vintages/dropped.parquet)")
+    x = pd.read_parquet(OUT / "vintages" / "dropped.parquet")
+    n = x.groupby("asset")[["ReferenceRateUSD", "PriceUSD", "CapMrktEstUSD", "SplyCur"]].count()
+    print(len(n), "assets; more than 30 days of: price or reference rate", int(((n.ReferenceRateUSD > 30) | (n.PriceUSD > 30)).sum()),
+          "| market value", int((n.CapMrktEstUSD > 30).sum()), "| SplyCur", int((n.SplyCur > 30).sum()))
+    syms = t[t.flag == "no asset with a price"].symbol
+    base = {s: re.sub(r"^(1000000|1000|1M)(?=[A-Z])", "", re.sub(r"USDT(SETTLED)?$", "", s)).lower() for s in syms}
+    got = {s: b for s, b in base.items() if b in n.index and max(n.loc[b].ReferenceRateUSD, n.loc[b].PriceUSD) > 30}
+    print("unmatched perpetuals whose ticker has an old price there (not price-checked):", sorted(got))
+
+
+def freshness_and_backfill(d):
+    head("vintage files: days from a coin's last value to the file's date (how late a value arrived)")
+    for p in sorted((OUT / "vintages").glob("20*.parquet")):
+        v = pd.read_parquet(p)
+        for c in ("CapMrktEstUSD", "SplyCur"):
+            if c in v:
+                last = v.dropna(subset=[c]).groupby("asset").day.max()
+                late = (pd.Timestamp(p.stem) - last).dt.days
+                print(p.stem, f"{c:14s} coins {len(late):3d}, last value of the day before: {int((late == 1).sum())}")
+    head("CapMrktEstUSD shown today but absent from the files of the date (written later), 2022-12 and 2024-12")
+    for day in ("2022-12-31", "2024-12-31"):
+        v = pd.read_parquet(OUT / "vintages" / f"{day}.parquet").dropna(subset=["CapMrktEstUSD"])
+        n = d.dropna(subset=["CapMrktEstUSD"])
+        n = n[n.asset.isin(v.asset) & (n.day <= v.day.max())]
+        a, b = (z.set_index(["asset", "day"]).index for z in (v, n))
+        new, lost = b.difference(a), a.difference(b)
+        print(day, "new", len(new), pd.Series(new.get_level_values(0)).value_counts().head(6).to_dict(),
+              "| withdrawn", len(lost), pd.Series(lost.get_level_values(0)).value_counts().head(4).to_dict())
 
 
 def vintages(d):
@@ -282,6 +371,7 @@ def vintages(d):
     now = now.set_index(["asset", "day"])
     for h in heads:
         v = pd.read_parquet(OUT / "vintages" / f"{h['vintage']}.parquet").set_index(["asset", "day"])
+        v = with_price(v)
         if "CapMrktEstUSD" in v:
             v["S"] = v.CapMrktEstUSD / v.PriceUSD
         head(f"vintage {h['vintage']} (committed {h['committed'][:10]}, {v.index.get_level_values(0).nunique()} files) against today")
@@ -306,7 +396,7 @@ def vintages(d):
                       ", ".join(f"{k} {int(x['sum'])}d/{x['mean']:.2f}" for k, x in w.head(10).iterrows()))
         if "CapMrktEstUSD" not in v:
             continue
-        j = v[["CapMrktEstUSD", "PriceUSD", "S"]].join(n[["CapMrktEstUSD", "PriceUSD", "S"]], rsuffix="_now", how="inner").dropna()
+        j = v[["CapMrktEstUSD", "PriceUSD", "S"]].join(n[["CapMrktEstUSD", "PriceUSD", "S"]].add_suffix("_now"), how="inner").dropna()
         diff = (j.CapMrktEstUSD_now / j.CapMrktEstUSD - 1).abs() > .05
         ps = (j.PriceUSD_now / j.PriceUSD - 1).abs() > .01
         ss = (j.S_now / j.S - 1).abs() > .01
@@ -328,7 +418,6 @@ def vintages(d):
 
 
 if __name__ == "__main__":
-    pd.set_option("future.no_silent_downcasting", True)
     d = pd.read_parquet(OUT / "daily.parquet")
     basics(d)
     x = implied(d)
@@ -337,9 +426,14 @@ if __name__ == "__main__":
     against_splycur(x)
     completion(d)
     published(d)
+    reference_shift(d)
     bn = binance()
     t = ticker_map(d, bn)
     matched_counts(t, d)
+    growth_and_noise(x, t)
+    zeros(d, t)
+    dropped(d, t)
     second_source(t, d, bn)
     delisting(d, t)
     vintages(d)
+    freshness_and_backfill(d)

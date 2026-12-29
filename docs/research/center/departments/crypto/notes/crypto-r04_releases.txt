@@ -1,0 +1,38 @@
+largest one-day step of S from 10 days before to 60 after; change over windows as a share of the released count (rel) and of S before
+release   SOL   2021-01-07 likely   S/public before  0.31 | change of S by day 1, 7, 30, 60 in % of S   462.0   462.0   458.7   467.5 | in % of tokens released     67     67     67     68 | steps >2% on day +1: +462%
+release   FLOW  2021-10-16  no supply figure (flow)
+release   LDO   2021-12-17 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     6.9     7.0    17.3    60.3 | | steps >2% on day -6: +7%, +22: +5%, +35: +5%, +48: +13%, +53: +3%
+release   SAND  2022-02-14 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    14.9    17.7    21.6    25.2 | in % of tokens released     37     44     54     63 | steps >2% on day -5: +12%, +1: +2%, +3: +2%, +15: +3%
+release   SAND  2022-08-14 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     5.5    11.2    16.8    17.1 | in % of tokens released     19     38     58     59 | steps >2% on day +0: +5%, +2: +3%, +5: +2%, +13: +3%
+release   APE   2022-09-17 sure     S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0     0.0     0.0 | in % of tokens released      0      0      0      0 | steps >2% on day 
+release   AXS   2022-10-25 likely   S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S     1.0     1.4     9.7    11.0 | in % of tokens released      5      7     47     52 | steps >2% on day +8: +5%, +30: +3%
+release   IMX   2022-11-05 doubtful S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    -0.0    19.7    26.0    34.4 | in % of tokens released     -0     44     58     77 | steps >2% on day +3: +19%, +10: -3%, +18: +4%, +28: +4%, +56: +5%
+release   1INCH 2022-12-30 doubtful S/public before  1.14 | change of S by day 1, 7, 30, 60 in % of S     2.1     3.1     4.3     3.6 | in % of tokens released      7     11     15     13 | steps >2% on day +61: +5%
+release   APE   2023-03-17 likely   S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0     0.0    -0.0 | in % of tokens released      0      0      0     -0 | steps >2% on day 
+release   OP    2023-05-31  no supply figure (op_op.eth)
+release   BLUR  2023-06-14 sure     S/public before  0.98 | change of S by day 1, 7, 30, 60 in % of S    41.9    45.0    57.1    72.9 | in % of tokens released    104    111    141    180 | steps >2% on day +1: +39%
+release   SAND  2023-08-14 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     6.4     6.4     6.7     6.9 | in % of tokens released     37     37     39     40 | steps >2% on day -10: +6%
+release   HFT   2023-11-07 sure     S/public before  0.81 | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0     0.0     0.0 | in % of tokens released      0      0      0      0 | steps >2% on day 
+release   APT   2023-11-12 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     0.8    11.2    12.8    24.9 | in % of tokens released      8    112    128    248 | steps >2% on day +2: +10%, +32: +9%
+release   DYDX  2023-12-01 sure     S/public before  0.96 | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0    49.8    74.0 | in % of tokens released      0      0     60     89 | steps >2% on day +14: +48%, +45: +13%
+postponed DYDX  2023-02-03 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     2.7     2.8     5.4     7.9 | in % of tokens released      3      3      5      8 | steps >2% on day 
+release   AVAX  2024-02-22 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     2.6     2.6     2.7     2.9 | in % of tokens released    102    102    104    110 | steps >2% on day +1: +3%
+release   ARB   2024-03-16 sure     S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S    13.8   108.2   108.2   108.2 | in % of tokens released     16    124    124    124 | steps >2% on day -10: +14%, +3: +83%
+release   ID    2024-03-22  no supply figure (id)
+release   STRK  2024-04-15 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    -0.0     0.0    -0.0    78.6 | in % of tokens released     -0      0     -0    894 | steps >2% on day +37: +57%, +50: +14%
+postponed STRK  2024-04-15 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    -0.0     0.0    -0.0    78.6 | in % of tokens released     -0      0     -0     43 | steps >2% on day +37: +57%, +50: +14%
+release   SUI   2024-05-03 doubtful S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    80.5    80.5    87.2    93.9 | | steps >2% on day -1: +81%, +30: +4%, +60: +4%
+release   PYTH  2024-05-20 sure     S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S     0.0   141.7   141.7   141.7 | in % of tokens released      0    100    100    100 | steps >2% on day +2: +142%
+release   XAI   2024-07-09 doubtful S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0    87.9   105.9 | in % of tokens released      0      0    123    148 | steps >2% on day +23: +87%, +49: +2%, +50: +2%
+release   WLD   2024-07-24 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     6.0    11.1    35.2    67.4 | | steps >2% on day 
+release   ALT   2024-07-25 sure     S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S    42.1    42.1    42.1    42.1 | in % of tokens released    100    100    100    100 | steps >2% on day +1: +42%
+release   SEI   2024-08-15 doubtful S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     3.9     3.9     3.9    11.0 | | steps >2% on day +1: +4%, +32: +7%
+release   TIA   2024-10-31 sure     S/public before  1.00 | change of S by day 1, 7, 30, 60 in % of S    82.8    86.1    98.8   115.4 | in % of tokens released    103    107    123    144 | steps >2% on day +0: +80%
+release   MEME  2024-11-03 doubtful S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     4.1     5.1    13.2    18.3 | in % of tokens released     34     43    111    153 | steps >2% on day -2: +2%, +24: +3%
+burn      LUNA  2021-11-10 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    20.4     7.7    -5.2   -10.6 | in % of tokens released     92     35    -24    -48 | steps >2% on day +1: +21%, +9: -2%, +10: -2%
+burn      BNB   2022-01-18 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S    -0.0     0.0     0.0     0.0 | in % of tokens released     -0      0      0      0 | steps >2% on day 
+burn      BNB   2022-04-19 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0     0.0    -2.9 | in % of tokens released      0      0      0   -266 | steps >2% on day +45: -3%
+burn      BNB   2022-10-13 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0     0.0     0.0 | in % of tokens released      0      0      0      0 | steps >2% on day 
+burn      BNB   2023-01-17 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     0.0   -17.4    -3.3    -3.3 | in % of tokens released      0  -1374   -260   -261 | steps >2% on day +2: -17%, +22: +17%
+burn      BNB   2024-04-24 likely   S/public before   nan | change of S by day 1, 7, 30, 60 in % of S     0.0     0.0    -0.0     0.0 | in % of tokens released      0      0     -0      0 | steps >2% on day 
+mint      LUNC  2022-05-12 sure     S/public before   nan | change of S by day 1, 7, 30, 60 in % of S 44120.5 2000163.9 1999896.4 1999821.2 | in % of tokens released      2    106    106    106 | steps >2% on day -1: +12%, +0: +306%, +1: +9642%, +2: +4423%
