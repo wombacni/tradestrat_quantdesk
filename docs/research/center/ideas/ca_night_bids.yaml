@@ -1,0 +1,16 @@
+id: ca_night_bids
+department: cross_asset
+title: Resting orders far below and above the market for the minutes in which forced closings meet nobody
+thesis: At night a wrong reference price or a chain of forced closings throws a contract 10 to 20% off for minutes. Standing buy orders 8 to 10% below the market, fully paid, are filled then and sold minutes later.
+who_pays: Holders with loans who are closed by force, 960 accounts and 57 million dollars on SK Hynix on 28 July 2026.
+source: Nexus Mutual, 3 August 2026, read in full (sells cover) - SK Hynix fell 18% in seconds and was back in about two minutes. 0xArchive on EWY, 14 December 2026 - 8% in ten minutes, but that was the dividend and NOT a mistake. No count of such events was found.
+nearest: [cr_fall_goes_on, ef_gap_auction]
+new: Orders placed before the event, in markets where the home price is shut.
+data: >-
+  THREE events read about, one of them a false friend, one not followed by the market (6 August). An order far away is also filled by true bad news, and then the loss is the whole gap. The operator repaid the closed accounts once and changed the reference price afterwards, so the past says little about the next event. Exchange rule - nobody may rest an order more than the smaller of 20% and one over the largest loan from the outside price.
+  A count needs all trades (about 70 GB passed through). Too young; look again when a year of trades on 60 names is there, or when somebody publishes a count.
+status: rejected
+decision: >-
+  Head, 29 December 2026: three documented events, and the operator changes its rules after each. Look again in a year.
+kb:
+date: 2026-12-29

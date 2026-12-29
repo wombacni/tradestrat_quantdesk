@@ -1,0 +1,51 @@
+{
+ "id": "ml_coin_week_rank_unranked",
+ "name": "Coin signals on days the coin ranking leaves out",
+ "verdict": "loses",
+ "verdict_text": "The simple signals inside our confirmed coin rule lost 9% a year in 2022 to 2024 on days when the rule leaves a coin out (largest loss 42%). The rule cannot be widened this way. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -0.6053350660496502,
+ "lo": -1.864142248570079,
+ "hi": 0.6484394901297904,
+ "double_cost": -0.9271081764911431,
+ "deflated_sharpe": 0.012694820408585227,
+ "n_trials": 5,
+ "period": [
+  "2022-01-10",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly bars, funding, half-spreads, positioning)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "Stopped after 2022 to 2024. The years 2025 and 2026 were not opened.",
+  "The loss lies within chance; it does not show that the opposite positions would earn.",
+  "It uses the eight simple signals, not the learned rule of the running depot."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.6053350660496502,
+ "total_sharpe": -0.3285712116760765,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "machine_learning",
+ "result_doc": "docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md",
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: the signals lost 9% a year on the days the confirmed coin ranking leaves out, and nothing was left before costs either."
+ }
+}

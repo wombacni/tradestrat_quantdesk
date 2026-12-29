@@ -1,0 +1,21 @@
+# Settings of docs/research/next-level/prereg/ml_coin_week_rank_unranked.md, part of that plan. Everything not named here is as in ml_coin_week_rank_v2.yaml and, below it, ml_coin_week_rank.yaml.
+id: ml_coin_week_rank_unranked
+parent: ml_coin_week_rank_v2              # its form "stakes" and its score "known part": imported, not copied
+list:                                     # asked of the tables with the two holes of 2022 filled, as the book's
+  market: um                              # the parent's conditions of config/research/crypto_base.yaml ("eligible", "suspicious"), asked of the perpetual instead of spot
+  traded_days: 60                         # days with a trade up to the decision, the perpetual's own
+  parent_free_days: 7                     # not in the parent's step 1 at any decision from h - 168 hours to h, both included
+  sister: {top: 60, least_usd_day: 10000000, least_days: 60, median_days: 30}      # coin_neutral's own filter at the hour of the decision; not in it then
+half_spread_missing_bp: 20                # as the parent; a contract without a half-spread at the decision is not ranked at all
+prove: {known_part_2022_2024: 0.306258, known_part_read: 0.059038, tolerance: 0.000001}      # the parent's own figures, from this program with the parent's list
+step1: {start: "2022-01-08", end: "2024-12-31", without: 2022}
+read:
+  decisions: ["2025-01-01 00:00", "2026-11-30 20:00"]
+  start: "2025-01-08"
+  end: "2026-11-30"
+  p: 0.05
+  newey_west_days: 10
+  left_out: ["2025-10-10", "2025-10-11"]
+forms: [stakes, twice the costs, stress, leverage own margin, leverage shared margin]
+twice: {fee_bp: 10, spread_times: 2}
+beside: {without_best_coins: 3, new_from: {step1: "2022-01-01", read: "2025-01-01"}, named_late_from: "2025-12-01"}      # contracts without a spot pair from then on are in only by the list of names of 25 December 2026

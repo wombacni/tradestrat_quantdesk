@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 61 | 5 |
+| Pre-registered follow-up tests | 62 | 5 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 72 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **298** | **6** |
+| **All entries** | **299** | **6** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -40,7 +40,7 @@ and live results have to confirm it.
 <!-- KB:passed -->
 | Passed | What | Weak points | Paper trade |
 |---|---|---|---|
-| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026 | Three coins brought more than half of the gain of 2025 and 2026, and coins first listed in those years most of it. The ranking of the coins got weaker over 2025 and 2026. It is not shown that the learning adds anything to eight simple known signals. Tested on one exchange only. No other data repeats it. Largest loss 11%. A fair expectation is 7 to 8% a year, not the 22% of the test. | A simulated depot of its own starts on 30 December 2026. |
+| `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026 | Three coins brought more than half of the gain of 2025 and 2026, and coins first listed in those years most of it. The ranking of the coins got weaker over 2025 and 2026. It is not shown that the learning adds anything to eight simple known signals. Tested on one exchange only. No other data repeats it. Largest loss 11%. A fair expectation is 6 to 7% a year, not the 22% of the test. Its simple signals lost 9% a year from 2022 to 2024 on the days when the rule leaves a coin out. It needs at least 25 coins to choose from and had 31 to 35 in December 2026. | A simulated depot of its own starts on 30 December 2026. |
 | `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short. The trend book only | Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%. On 57 futures markets the same rule kept almost nothing after costs. It is not shown to be more than the trend of Bitcoin. At fees of 25 hundredths of a percent a side little is left. It needs the low fees of an exchange. Largest loss 16% in 2025 and 2026. | Runs in our simulated account since 22 December 2026, with prices of another exchange. |
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid. The book of American demand only | The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026. The gain of 2025 and 2026 came from bets on falling coins in a falling market. Without its ten best days little of the later gain is left. At fees of 25 hundredths of a percent a side nothing is left. Largest loss 11% in 2025 and 2026. A fair expectation is little or no gain. | Runs in a simulated depot of its own since 28 December 2026. |
 | `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. | No depot: the owner decided against one on 29 December 2026. |
@@ -55,10 +55,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 117 |
+| Why it did not pass (main reason) | Tests, of 118 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
-| no edge before costs (`no_gross_edge`) | 20 |
+| no edge before costs (`no_gross_edge`) | 21 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
 | the sample cannot decide (`low_power`) | 10 |
@@ -270,6 +270,8 @@ From the first round of the research center (28 Dec 2026):
 54. **A list of past winners is no reason to follow them.** Fifty accounts with the best record, chosen from all accounts with the losers included, lost a third of the account a year for the follower.
 55. **A bar must stand on what a rule can hold, not on what a day shows.** The five widest funding gaps between two exchanges stood at 72 points a year, chosen a week before at 8 (`cr_two_venues`). The largest of a hundred wild numbers is always large.
 56. **Fix beforehand what an unmeasured case is charged.** Costs of small shares were measured for a fifth of the cases; the rule for the other four fifths decided the answer (0.54 to 1.04% a round trip, `idea_w4_05`). Where most cases are unmeasured, the assumption is the test.
+57. **Ask the function, not the sentence.** Four plans said that the coin ranking takes 20 coins; the frozen code takes 25, because it also asks for five in each fifth (`ml_coin_week_rank_unranked`). A floor, a limit or a delay in a plan is tried on the code at its edge before the freeze.
+58. **A signal's record belongs to the coins it was found on.** The same eight signals made about 15% a year where the rule looks and lost 9% where it does not, in the same three years (`ml_coin_week_rank_unranked`).
 
 ### Drawdown rules: what the records say
 
@@ -432,7 +434,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
-| Machine learning |  | 8 | 1 |  | 2 |  | 11 |
+| Machine learning |  | 9 | 1 |  | 2 |  | 12 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -767,6 +769,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `crypto_engine2_models` | Chart engine, second version, model stage: does a neural network see patterns better than… | pre-registered test | -37.70 [-44.50, -31.00] points of agreement with the owner's eye, network less checklist, 220 charts of his second round (R1) | Exploratory, no tier. The checklist stays the recogniser; the network names nothing by itself. R5 and R6 (ear… | a simpler rule does as well |
 | `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
 | `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | passed |
+| `ml_coin_week_rank_unranked` | The confirmed coin rule's eight signals on Binance perpetuals on the days when the rule l… | pre-registered test | -0.61 [-1.98, 0.81] Sharpe ratio, net, fully paid, 2022 to 2024 | STOPPED by the frozen plan (more than zero was asked, with and without 2022). The loss is within chance (t -1… | no edge before costs |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

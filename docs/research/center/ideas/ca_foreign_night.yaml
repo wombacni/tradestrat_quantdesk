@@ -1,0 +1,17 @@
+id: ca_foreign_night
+department: cross_asset
+title: The same between Korean, Japanese and Chinese share contracts on weekday nights, while Seoul, Tokyo and Hong Kong sleep
+thesis: >-
+  Contracts on Samsung, SK Hynix, Hyundai, Kioxia, Softbank and Chinese shares trade through the home night, with American hours in the middle. If weekend moves of single names go too far for want of a home price, so should these, five times a week. Before the home opening sell the contracts that ran ahead of the others overnight and buy those behind, out after the opening.
+who_pays: Private traders who trade Asian chip shares by American news at night. Against it, American chip shares trade in the same hours, so professionals do have a yardstick, and the move may be right.
+source: No published size found. The analogy to ca_weekend_giveback only. Documented accidents on SK Hynix (Nexus Mutual, 3 August 2026, read in full) show how thin the hours are, not that a normal move is given back.
+nearest: [ca_weekend_giveback, ef_gap_auction]
+new: Five nights a week instead of one weekend, other home markets; would be the second set of data for ca_weekend_giveback.
+data: >-
+  Hyperliquid, xyz. Counted without a price: 3 names a weekday from February to June 2026, 8 to 11 since July; 135 weekdays with at least five names in which 30 accounts changed their holding. SIZE UNKNOWN, so no chance to pass can be given. Smallest effect seen in 80 of 100: about 0.4% a night between the names BEFORE costs, if a single night swings 1.5 to 2% for the book (guess).
+  That is much: half a typical move would have to be given back. No Korean home price in the store; none is needed for the gain, one is needed to know why.
+status: rejected
+decision: >-
+  Head, 29 December 2026: no source gives a size, 1 in 25 by the lead's own odds. Reopen as second data if ca_weekend_giveback holds.
+kb:
+date: 2026-12-29

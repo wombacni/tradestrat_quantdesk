@@ -1,0 +1,24 @@
+id: ml_coin_week_rank_elsewhere
+department: models
+title: The confirmed coin ranking, unchanged, on coins that have a perpetual on another exchange and none on Binance
+thesis: >-
+  Rank these coins a week ahead by the eight known signals with equal weight, buy the best fifth and sell the worst fifth short, fully paid, in seven daily parts, stop of a doubled short, costs as in version 2.
+  Claim, had there been enough coins: "On coins Binance does not offer, the unchanged rule makes money after costs."
+who_pays: >-
+  As in ml_coin_week_rank_v2: mostly holders of new coins that fall. No forced trader can be named.
+source: >-
+  Own result, docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md. Counts: departments/models/notes/models-r04_counts.md, models-r04_sources.md, models-r04_checker.md.
+nearest: [ml_coin_week_rank_v2, ml_coin_week_rank, coin_neutral, cr_two_venues]
+new: >-
+  Other coins on another exchange; rule, weights and holding unchanged, nothing fitted.
+data: >-
+  TOO FEW COINS. The rule needs 20 a day. With 5 million dollars a day (its own floor on spot) and 30 days of life, no stored source has 20 on any day. Hyperliquid (dead contracts in): middle 0, at most 1 in 2023 and 2024; at most 3 on 100 Mondays of 2025 and 2026; at a floor of 0.5 million at most 5.
+  Bitget on 27 December 2026, from the desk's own cache of its whole list: 104 coins above 0.5 million, at most 4 of them without Binance (2 if two tickers mean the same coin). HTX: none, and it does not serve dead contracts. Bybit 2021 to 2024: up to 26 a day at 1 million, but fetched only for coins Binance also listed at some time, so chosen
+  with later knowledge, and no new request is allowed there. All together 20 coins on 120 days of 1,461 at 1 million, all from July 2024. Signals: at most five of the eight at Hyperliquid, no account ratios anywhere.
+  With 20 such coins the book swings about 43% a year; chance in 100 to see 22, 15, 7.5% a year in two years: 18, 12, 8 (5 is chance alone). Telling 7.5% from zero takes about 200 years.
+  Odds of the lead that a test could say yes for a good reason: below 5 in 100. No data request.
+status: rejected
+decision: >-
+  Head, 29 December 2026: too few coins. On the exchanges that can be read one coin a day in the middle, five at most, where the rule needs twenty; nearly every coin with volume has a perpetual at Binance. Recounted by the checker.
+kb:
+date: 2026-12-29

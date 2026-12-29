@@ -2,6 +2,18 @@
 
 ## Resume here
 
+**Round `models-r04` (29 December 2026, stage `scouting`): the confirmed rule on coins without a perpetual on Binance.** Page `rounds/models-r04.md`. 
+Stage `testing` since the head's word of 29 December: `elsewhere` rejected; **`ml_coin_week_rank_unranked` approved, pre-registered, two steps.** Prices and returns of 2025 and 2026 stay closed until his written order.
+**Done:** inputs counted without a price (`r04_unranked_data.py`: complete but for the top traders' ratio in 2022), chances (`r04_unranked_chances.py`), draft plan `next-level/prereg/ml_coin_week_rank_unranked.md`, settings `config/research/ml_coin_week_rank_unranked.yaml`.
+**Built and attacked:** program `scripts/research/center/models/week_rank_unranked/` (49 tests; gives the parent's published known part of 2022 to 2024 exactly), hashes `scripts/research/center/models/week_rank_unranked/tables_sha256.json`; checker's readings and the skeptic's faults are in the plan's second draft. No return of the list exists in any year.
+**Frozen** at 821a2a261e (plan a5021dd66cc6). **Step 1 run once, 29 December: STOPPED** (-9.0% a year after costs, -0.5% without 2022). Files: `docs/research/next-level/results/ml_coin_week_rank_unranked/step1/`, series in the store. **No read, no other form.**
+**Checker agrees** (`notes/models-r04_checker_step1.md`: same coins everywhere, correlation 0.9999999). **Handed in:** result page `next-level/results/ml_coin_week_rank_unranked/RESULT.md`, `entries/ml_coin_week_rank_unranked.yaml` and `..._record.yaml.txt` (drafts), card `tested`, round page.
+**For the head:** the rule and the depot need **25** coins, not 20 (`readings.outer`: five in each fifth); 31 to 35 qualified lately.
+Nothing runs. **Next step:** the head's review; entry, record, render, commit. No further form or look at this list.
+`week_rank/`, `week_rank_v2/`, `week_rank_states/`, `quantdesk/coin_rank/` are not edited.
+
+*What follows is round `models-r03`; its next step on 1 January stands.*
+
 Round `models-r03` (29 December 2026): the confirmed ranking on days to come. Page `rounds/models-r03.md`. Order of work by the head: models of 2026, January program, plan of the looks; all before 31 December.
 **1. Models of 2026: DONE,** equal to the read's bit for bit. `$QUANTDESK_STORE/nl_results/center/ml_coin_week_rank_v2/models/2026/` (`states.npz`, `made.json`, `sum.txt`), sha256 e784415cca03; row in `trials.csv`.
 **2. January program: DONE, not committed, not installed.** `scripts/research/center/models/week_rank_states/`: `january.py` (outer, wakes), `new_year.py` (`--load`, `--fit`), `fit_states.py`, `states.py`, 22 tests. Rehearsed: made-up exchange whole way, real lists without loading, dry run from a shell, memory at the size of 2028. The head commits, tests the start through macOS, installs. The first wake in December hands over the models of 2026, because they lie there complete.
@@ -25,6 +37,9 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r04, lead and checker: step 1 of `ml_coin_week_rank_unranked` run once, STOPPED (-9.0% a year); rebuilt with own code, equal; result page, entry, record draft handed in.
+- 2026-12-29, models-r04, quant, checker, skeptic and lead: plan and program of `ml_coin_week_rank_unranked` ready for the freeze; no figure of the list computed.
+- 2026-12-29, models-r04, data, quant, checker and lead: coins without a perpetual at Binance counted at five exchanges, too few; two cards; handed in.
 - 2026-12-29, models-r03, lead and skeptic: file of the kept models, proof on 2024, January program walked through, plan of the looks attacked and repaired; models of 2026 made again, equal to the read's; handed in.
 - 2026-12-29, models-r02, skeptic and lead: four attacks answered, page, entry and round finished; handed in.
 - 2026-12-29, models-r02, second person, skeptic and lead: read rebuilt and attacked, page, entry, series and proposal written; four further attacks of the head running.

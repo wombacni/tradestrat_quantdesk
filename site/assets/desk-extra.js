@@ -119,7 +119,8 @@ export const DEPOTS = {
     expect: [
       "Confirmed once, on 2025 and 2026, years it had not been tried on: 21.9% a year after costs, with a largest loss of 11.1%.",
       "It is a thin yes. Three coins brought more than half of the gain, and it is not shown that the learning matters.",
-      "A fair expectation is 7 to 8% a year, not 22.",
+      "A fair expectation is 6 to 7% a year, not 22.",
+      "It needs at least 25 coins to choose from. In December 2026 there were 31 to 35. With fewer it buys nothing new until there are enough again.",
     ],
     different: [
       "The test began with nothing and filled over seven days. The depot bought all its positions at once when it started.",

@@ -1,0 +1,125 @@
+{
+ "what": "sha256 of the files that the read opens, taken as bytes before the freeze",
+ "files": {
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/done.json": {
+   "sha256": "d17a5ca1c948735aae5f06290e9c59c786522a49eadb04ff71f8f53ad42e5568",
+   "bytes": 64
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/holes.csv": {
+   "sha256": "f55ad3029ec78872e7195a335f09c28f2cbaed92ffa0e2ad3f00453ba61bb1ae",
+   "bytes": 25
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/jumps.json": {
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+   "bytes": 3
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_buy.npy": {
+   "sha256": "5ff1a2efcc856ff72d16167bdede1c284d72b3ef8b3b1b80f23b51632fa598c5",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_close.npy": {
+   "sha256": "b4d3dad7936231e0564c1ef507b03194138a28dc81a25d66a3edc29cd6d393ba",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_coins.csv": {
+   "sha256": "e06ad516a5c0d6874b091aeed76d56aaf8e6d0215d9e6cbf3d92a26872141160",
+   "bytes": 32501
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_first5_buy.npy": {
+   "sha256": "fb3280ac97aabf2cf1a6353fa032b6c9b5075fb7f1399ab0b0040b3f6acf3fd1",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_first5_quote.npy": {
+   "sha256": "06d609c97b88dcc4c67584b93d3c02f5945ca27b34cb96b780b41bd1b1468439",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_high.npy": {
+   "sha256": "3cf6a460e896cd84edaf54f8c25dd9605fc5bdc7efc5d9cffe02948c93f91ab6",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_hs.npy": {
+   "sha256": "f135d8f94f63e5ced96ce4ea580736d3a0e666a574a887028eeaa4dec3f47b63",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_low.npy": {
+   "sha256": "962864be80794b1e6ab38a1f59eabc219eeea211cae2f70c8b168950f67c214e",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_open.npy": {
+   "sha256": "87b46a360e10dab34d05b9be77da4139a76a742d289202449db6b144f0ee4e07",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_quote.npy": {
+   "sha256": "a0d4df5639bd485d94f62577881e84e13129e9132203293a9875660ec0209daf",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_still.npy": {
+   "sha256": "ef9d1dc749485e70756c84c7f8cdebecf6709f0539da56238382f486b90bf6e2",
+   "bytes": 16904
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/spot_trades.npy": {
+   "sha256": "6c5647d90723e6866f7e13d74cb7f7f4ed3fab1fd437f1bc92230ca12b5b8068",
+   "bytes": 40396736
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_buy.npy": {
+   "sha256": "ca24f01f570dfa99834d970cf8ca4f8a27105d3b267311e60e784c8d40a28cf2",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_close.npy": {
+   "sha256": "83449309e626bf7419eaeca5881b7f9fc057b05aded270153a2511ebea6570a9",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_coins.csv": {
+   "sha256": "87c0ebb273f5a7d83333330e3f7943133526c14ecb531be9f6b6aa336e753dd8",
+   "bytes": 36639
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_funding.npy": {
+   "sha256": "b39ce436fb2f6760791eee006ac7227e6e22fc65ff21247052485f6bd05abfd3",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_high.npy": {
+   "sha256": "9f639746a50adb85d458cf398aaceebb9750fe6801865e63c244c8fcd79c0b22",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_hs.npy": {
+   "sha256": "3fbd9c1c1d05ce6ecf1c2ce558c5f905f131e41f8ebb253ecc647ba4437cb547",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_low.npy": {
+   "sha256": "5402af6132d5405133d595d70de8a36d693fc4caf42a4003b27f358cd81bcfbc",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_ls_all.npy": {
+   "sha256": "be551195b58fe784a4afb491354b72ca0f82ac542a9dbffbdb5d02000115d7b9",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_ls_top.npy": {
+   "sha256": "67fddcea9eebf878fe452325908949fa6ebcdf18c30a011b54dd8dafcc899c96",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_oi.npy": {
+   "sha256": "b16be1f11f5f78d16e625daf791eccfb0de3ee1109da850048033f1a7ab6499a",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_open.npy": {
+   "sha256": "3fd79fc7f60b4b55de38eda7bb684df00d4ff33af033016e1b603e81c32ec49d",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_quote.npy": {
+   "sha256": "768472ba339ac93476ece91cebbd2b393bf11820b3d9b6c555fa65653f30c8f7",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/tables/um_trades.npy": {
+   "sha256": "c2b9737122f4c44f5eeda6e48580f727870a511ad9e411402c887054833c72be",
+   "bytes": 46436096
+  },
+  "nl_results/center/ml_coin_week_rank_v2/read/forecasts.npz": {
+   "sha256": "6cf3ecf79a20c2348d024321e7e17f18f68418d7454165c39c6475844391c47a",
+   "bytes": 9431434
+  },
+  "nl_results/crypto_models/run/forecasts.npz": {
+   "sha256": "6451968195a45f0b5a4b28db73786f4cd748678949a2b5dbddbce458f23fb37c",
+   "bytes": 78218859
+  }
+ }
+}

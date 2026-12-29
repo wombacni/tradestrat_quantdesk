@@ -38,7 +38,7 @@ falsified_if:
 
 - 2025 and 2026, read once: 21.9% a year, largest loss 11.1%, Sharpe ratio 1.63. Fair expectation by the skeptic, after the many forms tried before: **7 to 8% a year**, a Sharpe ratio near 0.5 to 0.6.
 - Most of it came from newly listed contracts, in a falling market. Three coins made more than half.
-- The number of coins falls. Fewest coins at a decision, by quarter from January 2025: 102, 87, 74, 54, 47, 43, 29, 35. The median fell from 90 in November 2025 to 40 in November 2026. Below 20 the rule does not trade; one more such fall and the plan ends without a word (section 5).
+- The number of coins falls. Fewest coins at a decision, by quarter from January 2025: 102, 87, 74, 54, 47, 43, 29, 35. The median fell from 90 in November 2025 to 40 in November 2026. Below 25 the rule does not trade; one more such fall and the plan ends without a word (section 5).
 - **December 2026 is judged nowhere.** Its prices lie in the store, its days belong to no read, and the January fit learns from them.
 
 ## 2. The rule
@@ -93,7 +93,7 @@ After WORTH WATCHING or NOT SHOWN at the first look the plan goes on to the last
 
 **Beside the words, no gate:** old and new days together, from 8 January 2025 (December 2026 left out). The old days were seen, so this figure cannot confirm anything. Also: each year, both sides, the largest loss, the number of coins, the part from contracts listed within a year, the depot.
 
-**What gives no word, and no figure of return:** fewer than 20 coins at more than a tenth of the decisions of the judged days of a look. This is said as NOT DECIDABLE. At the first look the plan goes on, at the last it ends. The count of coins says nothing of outcomes and may be looked at any time.
+**What gives no word, and no figure of return:** fewer than 25 coins at more than a tenth of the decisions of the judged days of a look (amended 29 December 2026, before any judged day: the frozen function takes nothing below 25, because it asks for five coins in each fifth; the parents' plans and the first text here said 20). This is said as NOT DECIDABLE. At the first look the plan goes on, at the last it ends. The count of coins says nothing of outcomes and may be looked at any time.
 
 ## 6. What the looks can decide
 

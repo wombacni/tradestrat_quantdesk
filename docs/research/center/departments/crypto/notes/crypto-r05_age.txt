@@ -1,0 +1,11 @@
+days 452 coins a day, middle 63.0
+                                                                  middle  10th   90th  2025Q3  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+crowd3 age of the contract                                         -0.18 -0.28  -0.02    0.08   -0.10   -0.11   -0.23   -0.24   -0.14
+       dollars traded                                               0.07 -0.08   0.31    0.14    0.30    0.14    0.05   -0.04    0.03
+       effective votes                                              0.15 -0.02   0.37    0.24    0.34    0.26    0.10    0.08    0.08
+       contracts under a year old, %: highest fifth, lowest, all   13.87  9.75  10.42     NaN     NaN     NaN     NaN     NaN     NaN
+heads3 age of the contract                                         -0.05 -0.17   0.21   -0.17   -0.11   -0.11   -0.03    0.13   -0.06
+       dollars traded                                               0.30  0.12   0.47    0.28    0.44    0.22    0.22    0.35    0.26
+       effective votes                                              0.38  0.22   0.53    0.30    0.45    0.34    0.27    0.45    0.38
+       contracts under a year old, %: highest fifth, lowest, all   11.95  3.66  10.42     NaN     NaN     NaN     NaN     NaN     NaN
+coins ever in the set under a year old, all: [ 39 131]

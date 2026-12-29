@@ -75,3 +75,5 @@ ml_coin_week_rank_v2,8af1a6e80c1a50b5a222f6139b7217c58a8f779118f620eef84e95cfbd5
 cr_new_perp_short,2d8863fcc331fbcca3ef72705ec1d890abbabb626f8f162cd3cd26e7d0f730f0,,f7fe5370a3c5ee3e6473eff4d1ea2e7419386745,2026-12-29T01:56:57Z,
 ma_gmx_follow,00d733ac4beda2dededa40e9b21959d6de8f2b660a7b3e46d991caffbba07335,,7e7e3604738bc477b620443fb72d327e0e1310a8,2026-12-29T05:51:46Z,
 ml_coin_week_rank_forward,4767c64fd1a21047397029555dab5aca66cb0f92785a5cdb766c3993d7c8e2b8,,9be970b61ae1a07285376121fa94b7574142db96,2026-12-29T09:34:33Z,
+ml_coin_week_rank_unranked,a5021dd66cc60ad9ba32e0931358c7cabe129b13ec8b8fd16c078b047a47e45b,,821a2a261ee2e947fc7e3191c4b4bb5b1524c45c,2026-12-29T14:04:47Z,
+ml_coin_week_rank_forward,60953b939238b940ec7a7ac93da8a71180465792b8fce2c8cff1cab773920c55,,205f7228baa2ad102a51d6aa9b07bf1d8c2df262,2026-12-29T14:24:22Z,"The floor of coins is 25, not 20: the frozen function asks for five coins in each fifth. Before any judged day, no outcome seen."

@@ -1,0 +1,291 @@
+crypto-r05, count, in plain words (29 December 2026). No price and no return was opened; no holding was joined to one.
+
+1. There are enough coins: 63 on the middle day, never fewer than 45. A fifth is 12 coins.
+2. The measure is no noise: two random halves of the accounts rank the coins alike (0.88 one vote, 0.98 by heads).
+3. It is new: no published ratio, no funding, no open interest is related to "one vote" by more than 0.25 on the middle day; all nine together explain 14%.
+   The two forms are not alike either (0.43): counting programs with many coins by heads gives another order.
+4. The crowd is long nearly everywhere (96% of coin-days, one vote). What ranks is how much.
+5. It moves slowly: 0.82 after a week, 0.58 after three months; 56% of the spread between coins is the coin's own fixed level; 40% of the seats in the outer
+   fifths are still held 91 days later. Cheap to hold (2.6% a year), but half of all seats belong to 21 coins.
+6. Weak spot: fleets of addresses. Groups of 200 to 350 addresses hold exactly the same coins on the same side, some 49 coins each, some three. They are 4 to 5% of the
+   votes, but in single smaller coins 20 to 40%, all on one side. Each counted as ONE account the order of the coins keeps 0.91 of itself (0.79 in the last quarter
+   of 2025). "By heads" suffers far more. Accounts of one hand with different sizes, coins and days cannot be seen, nor can hedges held elsewhere.
+7. The 1% of accounts with the most weight decide nothing (0.98 without them).
+
+Choices where the page left room
+- Coins an account holds: PAXG, USTC and indices do not count, coins without a contract at Binance do. Middle holding: longs and shorts together, each half and each regrouping with its own.
+- Effective votes: of the picture of day d alone. Bars: days with dollars traded, per contract of the panel (a hole of more than five days starts a new one).
+- (a), (b): mean of the days there are among three, as the desk used them; (c) needs all seven; (i) the last value (three-day mean: nearly the same). Funding missing after the row of 30 November 2026.
+- Fifth: number of coins divided by five, rounded down. Small coins: the third of the set with the fewest dollars at Binance. Quarter 2025Q4 includes 30 September.
+- The 1% with the largest weight: many accounts tie at the weight 1; among them the larger holding goes first.
+- Two contracts of one name: the one with more dollars (no case in the set). Coins of the confirmed rule: its list at 00:00 UTC, matched by the coin's name, without Binance's liquidity line.
+
+Checks: four coin-days (ETH twice, kPEPE, CAKE) counted again in plain loops: equal in all digits shown (six). Open interest and both ratios read again from the raw files: 82,000 coin-days, none different from the panel.
+Run: 457 daily files in about 200 s with 1.4 GB, the tables in 10 s; the reading of the raw files of Binance was not timed.
+
+=========================================================================================================
+crypto-r05, count: does the crowd of small accounts at Hyperliquid exist as a measure, is it new, how fast does it move?
+No price and no return was opened. Program: scripts/research/center/crypto/r05_crowd.py. Definitions: rounds/crypto-r05.md. Row d of the panel = what was known at d 00:00 UTC
+(dollars and funding of the 24 hours that end then; open interest and ratios of the last five-minute row of the day before, 23:55 where it is there).
+Pictures 2025-09-28 to 2026-12-28; the set needs three pictures and Binance's dollars: 2025-09-30 to 2026-12-24, 451 days; funding to 2026-11-30.
+
+================ 1. COINS A DAY
+
+Whole span (dollars traded a day at Binance, effective votes at Hyperliquid)
+                                          middle  lowest  days under 20  days  a fifth
+10 million, 100 votes: THE SET                63      45              0   451       12
+10 million, 50                                73      56              0   451       14
+10 million, 200                               45      21              0   451        9
+5 million, 50                                 86      66              0   451       17
+5 million, 100                                68      45              0   451       13
+5 million, 200                                47      21              0   451        9
+coins the confirmed rule could rank, 50       46      24              0   427        9
+coins the confirmed rule could rank, 100      43      24              0   427        8
+coins the confirmed rule could rank, 200      33      20              0   427        6
+
+By month (middle day)
+         middle  lowest  under 20  a fifth  50 votes  200 votes  5 mn  rankable, 100 votes  of rankable  Binance 10 mn  of these not at HL  coins at HL
+2025-09      70      70         0       14        87         45    72                   54           89            167                  56          176
+2025-10      62      45         0       12        83         33    62                   57          104            188                  68          180
+2025-11      64      59         0       12        82         33    65                   55           90            170                  55          182
+2025-12      64      63         0       12        81         35    66                   52           69            141                  33          184
+2026-01      63      61         0       12        73         39    69                   45           55            122                  32          185
+2026-02      60      57         0       12        77         36    62                   46           64            126                  32          188
+2026-03      60      57         0       12        71         40    64                   41           50            110                  30          188
+2026-04      57      55         0       11        66         43    66                   38           46            105                  37          188
+2026-05      63      60         0       12        72         47    71                   41           50            114                  37          182
+2026-06      61      57         0       12        72         45    67                   42           50            110                  34          178
+2026-07      63      59         0       12        67         50    73                   31           35            101                  32          176
+2026-08      56      54         0       11        58         46    66                   26           32             87                  30          176
+2026-09      72      57         0       14        78         58    77                   43           46            106                  27          177
+2026-10      80      72         0       16        86         64    90                   51           58            112                  25          177
+2026-11      69      64         0       13        71         54    80                   37           40            102                  29          178
+2026-12      64      59         0       12        65         49    75                  NaN          NaN             85                  20          178
+Share of Binance's dollars (30-day medians of the coins above 10 million) in coins that have no market at Hyperliquid: 3.8%. The largest missing ones: PIPPIN, TON, AIA, AKE, BTW, FIGHT, 龙虾, DASH, ENSO, HIFI, BSB, SIREN, RIVER, IDOL, ONT
+Coins ever in the set: 131. Pairs (Hyperliquid name = Binance contract), written k where the name differs in thousands:
+0G=0GUSDT, AAVE=AAVEUSDT, ACE=ACEUSDT, ADA=ADAUSDT, AERO=AEROUSDT, AI16Z=AI16ZUSDT, AIXBT=AIXBTUSDT, ALGO=ALGOUSDT, APE=APEUSDT, APT=APTUSDT, AR=ARUSDT, ARB=ARBUSDT, ASTER=ASTERUSDT, ATOM=ATOMUSDT, AVAX=AVAXUSDT, AVNT=AVNTUSDT, AXS=AXSUSDT, BCH=BCHUSDT, BERA=BERAUSDT, BIO=BIOUSDT, BLUR=BLURUSDT, BNB=BNBUSDT, BOME=BOMEUSDT, BONK=1000BONKUSDT, BRETT=BRETTUSDT, BTC=BTCUSDT, CAKE=CAKEUSDT, CC=CCUSDT, CHIP=CHIPUSDT, CRV=CRVUSDT, DASH=DASHUSDT, DOGE=DOGEUSDT, DOOD=DOODUSDT, DOT=DOTUSDT, DYDX=DYDXUSDT, EIGEN=EIGENUSDT, ENA=ENAUSDT, ENS=ENSUSDT, ETC=ETCUSDT, ETH=ETHUSDT, ETHFI=ETHFIUSDT, FARTCOIN=FARTCOINUSDT, FET=FETUSDT, FIL=FILUSDT, FLOKI=1000FLOKIUSDT, GALA=GALAUSDT, GRAM=GRAMUSDT, GRASS=GRASSUSDT, HBAR=HBARUSDT, HEMI=HEMIUSDT, HMSTR=HMSTRUSDT, HYPE=HYPEUSDT, ICP=ICPUSDT#2, IMX=IMXUSDT, INIT=INITUSDT, INJ=INJUSDT, IP=IPUSDT, JTO=JTOUSDT, JUP=JUPUSDT, KAITO=KAITOUSDT, KAS=KASUSDT, LDO=LDOUSDT, LINEA=LINEAUSDT, LINK=LINKUSDT, LIT=LITUSDT#2, LTC=LTCUSDT, LUNC=1000LUNCUSDT, MEGA=MEGAUSDT, MELANIA=MELANIAUSDT, MERL=MERLUSDT, MET=METUSDT, MINA=MINAUSDT, MON=MONUSDT, MOODENG=MOODENGUSDT, MORPHO=MORPHOUSDT, NEAR=NEARUSDT, NIL=NILUSDT, OM=OMUSDT, ONDO=ONDOUSDT, OP=OPUSDT, ORDI=ORDIUSDT, PENDLE=PENDLEUSDT, PENGU=PENGUUSDT, PEPE=1000PEPEUSDT, POL=POLUSDT, PONS=PONSUSDT, POPCAT=POPCATUSDT, PUMP=PUMPUSDT#2, PYTH=PYTHUSDT, RENDER=RENDERUSDT, RESOLV=RESOLVUSDT, S=SUSDT, SAGA=SAGAUSDT, SAND=SANDUSDT, SEI=SEIUSDT, SHIB=1000SHIBUSDT, SKR=SKRUSDT, SKY=SKYUSDT, SNX=SNXUSDT, SOL=SOLUSDT, SOPH=SOPHUSDT, SPX=SPXUSDT, STABLE=STABLEUSDT, STRK=STRKUSDT, STX=STXUSDT, SUI=SUIUSDT, SYRUP=SYRUPUSDT, TAO=TAOUSDT, TIA=TIAUSDT, TON=TONUSDT, TRUMP=TRUMPUSDT, TRX=TRXUSDT, TURBO=TURBOUSDT, UNI=UNIUSDT, USELESS=USELESSUSDT, VIRTUAL=VIRTUALUSDT, VVV=VVVUSDT, W=WUSDT, WIF=WIFUSDT, WLD=WLDUSDT, WLFI=WLFIUSDT, XLM=XLMUSDT, XMR=XMRUSDT, XPL=XPLUSDT, XRP=XRPUSDT, ZEC=ZECUSDT, ZEN=ZENUSDT, ZEREBRO=ZEREBROUSDT, ZK=ZKUSDT, ZORA=ZORAUSDT, ZRO=ZROUSDT
+Two contracts of one name on one day at Binance (the one with more dollars is taken): ['BOB', 'CAT']
+Same coin on both? Funding of the two exchanges for one coin through time, rank correlation: middle 0.47, lowest five: GRASS 0.14, NEAR 0.20, CHIP 0.21, EIGEN 0.21, LIT 0.21
+Open size in coins, Binance over Hyperliquid (a wrong pair or a wrong unit would stand apart by a power of ten or jump): middle coin 6.8 times; most BCH 27, FIL 29, SOPH 30, GALA 31 | least HYPE 0.45, LIT 1.00, FARTCOIN 1.11, ZRO 1.19 | widest movement through time NEAR, standard deviation 0.33 powers of ten
+
+Is the joining right? Changes of one day against changes of (a) the same day, one and two days before and after: only the same day may stand out
+                             (a) moved by -2 days  (a) moved by -1 days  (a) moved by 0 days  (a) moved by 1 days  (a) moved by 2 days
+one vote, change of one day                 -0.01                 -0.08                 0.15                 0.03                 0.01
+by heads, change of one day                 -0.02                 -0.06                 0.20                 0.06                 0.03
+
+================ 2. WHAT THE CROWD LOOKS LIKE
+
+a. Accounts (small coins: the third of the set with the fewest dollars at Binance)
+                                                     2025Q4    2026Q1    2026Q2    2026Q3    2026Q4
+accounts, middle coin                                  1491      1573      1739      1987      2139
+small coins                                            1243      1318      1246      1237      1182
+effective votes                                       215.7     245.8     310.3     411.4     427.8
+small coins                                           143.8       157     186.2     214.8     210.2
+middle holding, % of open size                     0.001807   0.00145  0.001616  0.001461  0.001489
+small coins                                        0.005541  0.004219  0.003685  0.003781  0.003734
+smaller half of the accounts holds, % of open size   0.2275    0.1819    0.1837    0.1997    0.2202
+accounts a day (all coins)                         6.26e+04 5.757e+04 6.884e+04 8.537e+04 1.002e+05
+
+a. Share of votes and heads by size of the holding, % of the coin's open size
+                             2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+of open <0.0001%|votes         22.2    20.4    17.6    23.3    23.9
+of open <0.0001%|heads         30.2    29.7    30.8    33.8    33.8
+of open 0.0001-0.001%|votes    31.8    32.9    33.4    32.2    31.9
+of open 0.0001-0.001%|heads    27.4    28.3    28.7    28.5    28.5
+of open 0.001-0.01%|votes      26.0    26.5    28.4    26.2    26.3
+of open 0.001-0.01%|heads      25.0    24.9    23.9    22.4    22.7
+of open 0.01-0.1%|votes        13.8    14.0    14.4    12.9    12.8
+of open 0.01-0.1%|heads        11.5    11.4    11.1    10.4    10.4
+of open 0.1-1%|votes            5.0     5.0     5.0     4.4     4.2
+of open 0.1-1%|heads            4.5     4.3     4.2     3.8     3.5
+of open >1%|votes               1.2     1.3     1.2     1.0     1.0
+of open >1%|heads               1.4     1.4     1.3     1.1     1.0
+
+b. How long they stay: % still there on the same side after 7 and 28 days (day d = the start; quarter of the end day), turned to the other side, and % of a coin's holders who were not there 7 or 28 days before
+                 2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+stay 7|votes       61.0    64.3    63.1    62.9    62.0
+stay 7|heads       69.4    70.8    69.0    68.0    68.2
+turned 7|heads      7.6    10.3     9.7     8.5     6.3
+new 7|votes        35.4    32.0    33.9    35.4    34.1
+new 7|heads        22.7    19.0    22.2    25.7    24.9
+stay 28|votes      40.4    46.6    46.0    46.5    40.5
+stay 28|heads      51.7    54.0    52.6    53.2    47.9
+turned 28|heads     9.6    14.0    14.2    11.2     9.3
+new 28|votes       54.3    49.3    52.6    53.8    54.6
+new 28|heads       38.0    32.1    36.3    41.3    42.5
+
+c. % of votes and heads by number of coins the account holds; crumbs = below a tenth of the coin's middle holding
+                     2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+coins 1|votes          69.8    70.6    69.7    68.3    67.6
+coins 1|heads          26.0    25.3    26.6    26.6    25.2
+coins 2-5|votes        24.2    23.5    24.4    25.2    25.1
+coins 2-5|heads        23.1    21.5    22.9    24.1    23.0
+coins 6-20|votes        4.1     3.8     4.0     4.7     5.4
+coins 6-20|heads       12.7    11.8    12.9    15.8    18.6
+coins over 20|votes     1.9     2.1     1.8     1.8     1.9
+coins over 20|heads    38.1    41.4    37.5    33.5    33.1
+crumbs|votes            0.9     1.0     1.1     1.2     1.3
+crumbs|heads           14.2    15.0    16.5    15.6    15.1
+
+d. The measure over coin-days ('one vote' runs from -1 to 1; 'by heads' is a logarithm, 0 = even)
+                   1%   10%   50%  90%  99%  % of coin-days long  spread between coins (std)
+one vote 2025Q4 -0.13  0.15  0.48 0.72 0.85                97.17                        0.21
+         2026Q1 -0.29  0.04  0.36 0.61 0.77                92.40                        0.22
+         2026Q2 -0.13  0.14  0.43 0.66 0.77                96.56                        0.19
+         2026Q3 -0.08  0.20  0.52 0.73 0.84                97.68                        0.19
+         2026Q4 -0.10  0.21  0.52 0.72 0.86                98.15                        0.17
+         all    -0.16  0.14  0.47 0.70 0.83                96.45                        0.20
+by heads 2025Q4 -1.96 -1.46 -0.23 0.94 1.73                43.95                        0.92
+         2026Q1 -1.82 -1.31 -0.12 1.00 1.62                44.59                        0.78
+         2026Q2 -1.34 -0.96  0.16 1.05 1.55                59.34                        0.68
+         2026Q3 -1.20 -0.62  0.40 1.15 1.49                70.63                        0.56
+         2026Q4 -1.15 -0.67  0.19 1.05 1.48                60.94                        0.51
+         all    -1.74 -1.14  0.12 1.07 1.58                55.97                        0.69
+
+d. How fixed is it? (rank correlation of the coins' order with itself later, coins in the set on both days)
+                 share of the spread that is the coin's own mean, %  after 1 days  after 7 days  after 28 days  after 91 days
+one vote, value                                               55.97           NaN           NaN            NaN            NaN
+one vote, rank                                                55.64          0.98          0.82           0.70           0.58
+by heads, value                                               30.07           NaN           NaN            NaN            NaN
+by heads, rank                                                29.30          0.97          0.66           0.37           0.26
+
+e. How fast it moves: book of seven parts, each held 7 days, equal amounts in the two outer fifths, one net position a coin, half the equity a side (price moves left out)
+                                            one vote  by heads
+still in the highest fifth after 7 days, %      65.1      54.7
+still in the lowest                             64.4      65.4
+gone over to the other end                       0.8       5.0
+still in its fifth after 28 days                49.5      39.3
+still in its fifth after 91 days                40.3      31.3
+traded a day, % of the equity                   10.4      11.7
+money at stake, % of the equity                 99.5      97.8
+cost a year, % (5 bp + 1.78 bp)                  2.6       2.9
+coins that make up half of the seats            21.0      21.0
+   Half-spread 1.78 bp a side: what the book of ml_coin_week_rank_v2 paid on 2022 to 2024 (4.09% a year on 16.5% of the equity traded a day, less 5 bp fee). It ranked other coins; one of its trades in seven coins of the smaller kind costs more.
+
+f. Two random halves of the accounts (own middle holding each, same half every day): rank correlation between coins
+                       one vote  by heads
+mean                       0.88      0.98
+middle                     0.89      0.99
+10th                       0.84      0.98
+90th                       0.92      0.99
+days                     451.00    451.00
+lowest                     0.78      0.95
+Spearman-Brown, whole      0.94      0.99
+2025Q4                     0.90      0.99
+2026Q1                     0.89      0.99
+2026Q2                     0.87      0.98
+2026Q3                     0.89      0.98
+2026Q4                     0.88      0.98
+small coins only           0.82      0.96
+
+g. Many addresses, one hand: % of votes and heads in groups of five and more
+                 2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+same size|votes    19.7    18.0    15.3    19.3    21.2
+same size|heads    31.2    28.7    28.2    31.7    33.5
+same set|votes      5.1     4.7     3.7     3.7     4.3
+same set|heads     29.0    25.3    20.0    16.3    18.1
+both|votes         23.7    22.0    18.4    22.3    24.5
+both|heads         50.5    47.2    42.8    43.2    45.3
+   of the heads in groups of the same size: size with three digits or more 21% (the rest hold round sizes that strangers also hold)
+   opened on their group's commonest day (from January 2026, holdings opened since the first picture; beside it the days shuffled between holders of the same coin and side): same size 34% against 27%, same set 78% against 34%
+
+g and h. The measure with each group counted as ONE account, and without the 1% of accounts with the largest weight in each coin (ties: the larger holding goes): rank correlation with the measure as it is
+                                                mean  middle  10th  90th    days  lowest  2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+same size                             one vote 0.986   0.989 0.974 0.995 451.000   0.941   0.976   0.988   0.993   0.991   0.983
+                                      by heads 0.965   0.966 0.949 0.981 451.000   0.897   0.966   0.969   0.971   0.964   0.957
+same set                              one vote 0.905   0.930 0.786 0.980 451.000   0.658   0.791   0.883   0.941   0.974   0.943
+                                      by heads 0.849   0.864 0.759 0.914 451.000   0.624   0.861   0.887   0.842   0.854   0.798
+both                                  one vote 0.880   0.915 0.726 0.970 451.000   0.573   0.738   0.855   0.926   0.963   0.926
+                                      by heads 0.689   0.696 0.598 0.776 451.000   0.486   0.653   0.706   0.685   0.730   0.671
+both, middle holding left as it is    one vote 0.875   0.910 0.711 0.967 451.000   0.574   0.731   0.843   0.926   0.959   0.920
+                                      by heads 0.689   0.696 0.598 0.776 451.000   0.486   0.653   0.706   0.685   0.730   0.671
+without top 1%                        one vote 0.982   0.983 0.975 0.988 451.000   0.962   0.983   0.977   0.982   0.985   0.985
+                                      by heads 1.000   1.000 0.999 1.000 451.000   0.998   1.000   1.000   1.000   0.999   1.000
+alike (one picture every 28 days)     one vote 0.896   0.923 0.782 0.969  16.000   0.729     NaN     NaN     NaN     NaN     NaN
+                                      by heads 0.808   0.811 0.729 0.877  16.000   0.695     NaN     NaN     NaN     NaN     NaN
+all three (one picture every 28 days) one vote 0.864   0.895 0.726 0.955  16.000   0.639     NaN     NaN     NaN     NaN     NaN
+                                      by heads 0.548   0.556 0.450 0.645  16.000   0.442     NaN     NaN     NaN     NaN     NaN
+
+g. Why the same set of coins matters although it is 4 to 5% of the votes: fleets of addresses with exactly the same coins and sides, and their share of a coin's votes (middle day of the quarter)
+                                         2025Q4  2026Q1  2026Q2  2026Q3  2026Q4
+groups                                    136.0   118.0   118.0   160.5   221.0
+accounts in them                         2930.0  2638.5  2385.0  2747.0  4076.0
+1. largest, accounts                      336.0   348.0   320.0   286.5   299.0
+2. largest, accounts                      247.0   280.0   208.0   227.0   269.0
+3. largest, accounts                      208.0   204.0   182.0   191.0   224.0
+4. largest, accounts                      185.0   182.5   135.0   137.0   196.0
+5. largest, accounts                      158.0   136.0   104.0   104.5   163.0
+1. largest, coins each                     49.0     3.0    49.0    49.0    49.0
+2. largest, coins each                      3.0     3.0     3.0     3.0     3.0
+3. largest, coins each                      3.0     3.0     3.0     3.0     3.0
+4. largest, coins each                      3.0     3.0     3.0     3.0     3.0
+5. largest, coins each                     49.0    49.0    48.0     3.0     3.0
+share of a coin's votes, middle coin, %     6.9     6.6     3.9     3.1     4.1
+coin at the 90th percentile                19.8    17.6    11.3     8.1    10.4
+highest coin of the day                    36.9    35.9    27.4    22.3    24.0
+same, small coins (middle)                 11.4    10.8     2.1     1.7     2.3
+coins a day with more than 15%             13.0     9.0     2.0     1.0     2.0
+   coins in which they hold most votes on the middle day: [names taken out by the lead: the note is public and a fleet may be one person]
+
+g. A better test: accounts that opened and closed the same coins, on the same side, on the same days, over 28 days (at least four such events; exact = all the same, near = about 70% of them common)
+                                           mean of the windows    lowest   highest
+accounts with four events                            73361.062 46674.000 99491.000
+in exact groups                                       1653.312   476.000  3741.000
+in near groups                                        4892.938  1984.000  9699.000
+in near groups of two and more                       10083.750  5069.000 17772.000
+largest near group                                     585.750   332.000  1377.000
+tested|votes                                             0.457     0.396     0.557
+tested|heads                                             0.664     0.614     0.761
+exact|votes                                              0.009     0.004     0.019
+exact|heads                                              0.053     0.011     0.124
+near|votes                                               0.027     0.020     0.038
+near|heads                                               0.197     0.147     0.268
+near, two and more|votes                                 0.049     0.040     0.064
+near, two and more|heads                                 0.230     0.176     0.301
+near and also same size or same set|votes                0.016     0.011     0.025
+near and also same size or same set|heads                0.179     0.126     0.253
+h. The 1% carry 4.2% of the votes.
+
+================ 3. IS IT NEW? Spearman between the coins of the set, day by day
+
+ONE VOTE (cleaned: middle of |r| over the root of 0.94)
+                                         mean  middle  10th  90th   days  25Q4  26Q1  26Q2  26Q3  26Q4  without 5 largest  middle of |r|  cleaned of noise
+(a) accounts long, all (Binance)         0.05    0.06 -0.12  0.22 451.00  0.18  0.08  0.02 -0.01 -0.01               0.04           0.10              0.10
+(b) top traders less all (Binance)       0.22    0.24  0.03  0.42 451.00  0.07  0.13  0.25  0.37  0.29               0.20           0.24              0.25
+(c) funding, 7 days (Binance)            0.18    0.19 -0.01  0.34 427.00  0.16  0.24  0.21  0.11  0.19               0.20           0.19              0.20
+(d) funding, last day (Binance)          0.12    0.13 -0.05  0.28 427.00  0.11  0.16  0.15  0.06  0.11               0.13           0.14              0.14
+(e) funding of that hour (Hyperliquid)   0.15    0.15 -0.01  0.31 451.00  0.13  0.17  0.18  0.12  0.15               0.16           0.16              0.17
+(f) open interest, 7-day change (coins) -0.05   -0.07 -0.22  0.13 451.00 -0.04 -0.05 -0.05 -0.02 -0.10              -0.05           0.10              0.11
+(g) open interest in dollars             0.06    0.06 -0.09  0.24 451.00  0.18  0.14  0.00 -0.03 -0.01               0.13           0.09              0.10
+(h) open interest over dollars traded   -0.10   -0.09 -0.28  0.05 451.00 -0.29 -0.04 -0.07  0.02 -0.13              -0.11           0.10              0.11
+(i) top traders by money (Binance)       0.25    0.25  0.11  0.40 451.00  0.24  0.15  0.30  0.25  0.33               0.24           0.25              0.25
+
+BY HEADS (cleaned: middle of |r| over the root of 0.99)
+                                         mean  middle  10th  90th   days  25Q4  26Q1  26Q2  26Q3  26Q4  without 5 largest  middle of |r|  cleaned of noise
+(a) accounts long, all (Binance)         0.18    0.17  0.04  0.33 451.00  0.12  0.16  0.17  0.29  0.17               0.13           0.17              0.17
+(b) top traders less all (Binance)      -0.26   -0.27 -0.48 -0.05 451.00 -0.07 -0.25 -0.34 -0.39 -0.25              -0.25           0.27              0.27
+(c) funding, 7 days (Binance)            0.19    0.20  0.00  0.37 427.00  0.15  0.14  0.23  0.23  0.21               0.19           0.20              0.20
+(d) funding, last day (Binance)          0.11    0.12 -0.11  0.32 427.00  0.11  0.08  0.15  0.07  0.16               0.12           0.15              0.15
+(e) funding of that hour (Hyperliquid)   0.14    0.14 -0.04  0.31 451.00  0.14  0.12  0.17  0.13  0.14               0.15           0.15              0.15
+(f) open interest, 7-day change (coins) -0.04   -0.03 -0.26  0.17 451.00 -0.01 -0.09 -0.01 -0.10  0.01              -0.04           0.12              0.12
+(g) open interest in dollars             0.29    0.31  0.12  0.45 451.00  0.38  0.29  0.19  0.37  0.22               0.23           0.31              0.31
+(h) open interest over dollars traded   -0.08   -0.07 -0.25  0.10 451.00 -0.16 -0.01 -0.09  0.05 -0.17              -0.04           0.11              0.11
+(i) top traders by money (Binance)       0.04    0.04 -0.15  0.23 451.00  0.19 -0.01 -0.02 -0.01  0.06               0.04           0.11              0.11
+
+one vote against by heads: mean 0.43, middle 0.45, 10th 0.24, 90th 0.59, days 451.00 | without the 5 largest 0.47
+(i) as a mean of three days instead of the last day: mean 0.26
+
+Yardstick: the known ones among themselves, same set
+              mean  middle  10th  90th   days  middle of |r|
+(a) with (c)  0.04    0.06 -0.19  0.21 427.00           0.11
+(a) with (b) -0.20   -0.23 -0.46  0.13 451.00           0.24
+(a) with (i)  0.15    0.16  0.02  0.29 451.00           0.16
+(a) with (g)  0.49    0.52  0.31  0.62 451.00           0.52
+(c) with (e)  0.39    0.40  0.22  0.56 427.00           0.40
+Funding of exactly zero over a day before December, coin-days: 165
+
+One vote, ranks, on all nine together, day by day
+   share explained, adjusted R2: mean 0.14, middle 0.14, 10th 0.01, 90th 0.29, days 427.00 | by quarter 2025Q4 0.15, 2026Q1 0.06, 2026Q2 0.13, 2026Q3 0.18, 2026Q4 0.21
+   by (a) and (b) alone: 0.07
+   what is left over, rank correlation with itself after 7 days 0.72 after 28 days 0.59 after 91 days 0.49
+   what is left over in one half of the accounts with that of the other half: 0.85 (Spearman-Brown 0.92): how much of the rest is no noise

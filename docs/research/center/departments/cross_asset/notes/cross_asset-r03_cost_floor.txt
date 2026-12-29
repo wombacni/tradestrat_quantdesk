@@ -1,0 +1,21 @@
+What the cost table of step B says about busier contracts only. Made AFTER the figure was seen.
+
+Description for the head's decision, no replacement of the figure that decides. Costs and counts
+only, second reading (last order before), 2,500 dollars, one-sided 5% for the chances.
+
+trades from Saturday to Sunday 18:00 at least | contracts by
+weekend | not measured % Sunday, opening | round trip % (0.50, plan's charge)
+   50 | 8 15 20 21 23 35 40 51 56 63 65 67 | 63, 15 | 0.47, 0.21
+  500 | 8 14 17 19 22 32 36 45 49 49 53 51 | 56, 7 | 0.42, 0.18
+ 1000 | 7 11 14 16 20 31 32 35 42 45 44 46 | 50, 5 | 0.38, 0.16
+ 2000 | 7 9 10 13 18 27 29 25 37 36 29 38 | 40, 3 | 0.33, 0.14
+ 4000 | 5 5 6 9 11 21 25 19 25 24 21 27 | 27, 1 | 0.26, 0.12
+
+chances in 100 with a list of 15 contracts, 3 sold and 3 bought, 56 weekends:
+size, round trip %, net a weekend %, a year % (52), chance, at 1.5 the swing
+full 0.10 +0.52 +27 100 91
+full 0.20 +0.42 +22 97 78
+full 0.47 +0.15 +8 36 21
+half 0.10 +0.21 +11 56 33
+half 0.20 +0.11 +6 24 15
+half 0.47 -0.16 -8 0 1

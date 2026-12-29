@@ -3,6 +3,44 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 3: 29 December 2026, seven rounds
+
+**No new strategy, and no locked year spent.** One round put the confirmed ranking on days to come, five ended at a count, one test stopped in its development years.
+
+| Round | Question | Answer |
+|---|---|---|
+| `crypto-r03` | Funding between two exchanges? | Real in 2023, about a T-bill now |
+| `models-r03` | The confirmed ranking on days to come | Simulated depot, looks after 2027 and 2028 frozen |
+| `masters-r03` | The 92 literature ideas never tested? | 61 answered since, 27 stand, 4 need data |
+| `crypto-r04` | Short coins whose supply grows fast? | The figures show few true releases, the effect is too small to be seen |
+| `cross_asset-r03` | Share contracts that trade at weekends? | New ground, too thin and too dear today |
+| `crypto-r05` | Against the crowd of small accounts? | Measurable and new, 15 months are too short |
+| `models-r04` | Can the confirmed ranking be widened to more coins? | No: other exchanges have too few, and on the days left out its signals lost 9% a year |
+
+**What the cycle taught**
+
+1. **We are short of years, not of ideas.** What a ground can show follows from its swing and its years, before any idea is written down:
+
+| Ground, unread or not yet had | Swing a year (assumed for the last two), years | Error of a year's gain | Seen in 80 of 100 cases from | What the sources lead us to expect |
+|---|---|---|---|---|
+| Coins at Binance, 2025 and 2026 | 10%, 1.9 | 7 points | 18% a year | 5 to 15% |
+| All accounts at Hyperliquid | 20%, 1.2 | 18 points | 46% | unknown |
+| Small US companies, 2022 to 2026 | 7%, 5 | 3 points | 8 points over like companies | 0 to 3 |
+| **US companies 1998 to 2015 with the dead ones, not in the store** | 8%, 18 | 2 points | **5 points** | 2 to 6, the head's judgement from published figures before costs |
+
+2. **Cost of trading is measured first and closes most doors:** insiders in small companies 0.8% a round trip, share contracts on a Sunday 0.5%.
+3. **New data have been free but young.** Three finds of this day (accounts, share contracts, supply) wait for years to come.
+4. **The one yes became a little smaller.** Its signals do not work where the rule does not look. From the depot we expect about 6.5% a year.
+5. **A bar is worth nothing if one picks the reading that passes.** Twice the figure fell on both sides of the line by two honest readings; both were closed.
+
+**What changes**
+
+- **No round starts before the head has filled the line of the table above for its ground.** Below 50 chances in 100 at the size a source gives, the ground waits.
+- All departments but `models` rest. `momentum` and `masters` have the most to gain from the fourth line of the table.
+- Look again: share contracts at weekends from July 2027, Hyperliquid's accounts from the end of 2028.
+
+**What the owner may decide:** the one purchase that would open decidable ground, US prices and accounts from 1998 with the vanished companies (Sharadar, USD 499 for a year, files may be kept; `docs/research/lines/high_return/search/DATA_US_HISTORY.md`). It is no promise of a strategy: it lets momentum among smaller companies, cash-rich calm companies and the learned ranking of small companies be judged on 18 more years, instead of five. Those years are not blind: published portfolios and large companies of that time are known here; single smaller companies with the vanished ones are not.
+
 ## Cycle 2: 29 December 2026, six rounds
 
 **One strategy confirmed, as a thin yes.** Five others fell, three of them before a test.

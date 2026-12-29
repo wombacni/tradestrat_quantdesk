@@ -1,0 +1,668 @@
+{
+ "conditions": {
+  "a_return": -0.08971811241911694,
+  "b_return_without_2022": -0.005169400569040543,
+  "a": false,
+  "b": false,
+  "word": "STOPPED"
+ },
+ "proof": {
+  "what": "2022 to 2024",
+  "known_part": 0.3062582454497841,
+  "published": 0.306258
+ },
+ "coins": {
+  "middle_day_by_quarter": {
+   "2022Q1": 29.0,
+   "2022Q2": 33.0,
+   "2022Q3": 56.0,
+   "2022Q4": 70.0,
+   "2023Q1": 60.0,
+   "2023Q2": 79.0,
+   "2023Q3": 103.0,
+   "2023Q4": 92.5,
+   "2024Q1": 81.0,
+   "2024Q2": 109.0,
+   "2024Q3": 107.0,
+   "2024Q4": 109.0
+  },
+  "least_by_year": {
+   "2022": 11,
+   "2023": 47,
+   "2024": 26
+  },
+  "days_below_20_by_year": {
+   "2022": 13,
+   "2023": 0,
+   "2024": 0
+  },
+  "decisions_below_20": 78,
+  "decisions": 6575,
+  "different_contracts": 261,
+  "left_after_each_condition": {
+   "2022": {
+    "size": 136.62739726027397,
+    "age": 134.3296803652968,
+    "alive": 134.3296803652968,
+    "half-spread": 134.3296803652968,
+    "not the parent's now": 54.00593607305936,
+    "nor in the days before": 50.27351598173516,
+    "not the sister's": 47.20456621004566,
+    "one contract a coin": 47.20456621004566
+   },
+   "2023": {
+    "size": 170.65280950205573,
+    "age": 164.12151667428049,
+    "alive": 164.12151667428049,
+    "half-spread": 164.12151667428049,
+    "not the parent's now": 96.64412973960712,
+    "nor in the days before": 92.8031064412974,
+    "not the sister's": 85.82686158063042,
+    "one contract a coin": 85.82686158063042
+   },
+   "2024": {
+    "size": 240.3360655737705,
+    "age": 231.98315118397085,
+    "alive": 231.98315118397085,
+    "half-spread": 231.98315118397085,
+    "not the parent's now": 101.66712204007285,
+    "nor in the days before": 95.03005464480874,
+    "not the sister's": 91.71174863387978,
+    "one contract a coin": 91.71174863387978
+   }
+  },
+  "missing_signals_by_year": {
+   "2022": {
+    "funding": 0.0,
+    "mom": 0.0,
+    "lowvol": 0.0,
+    "max": 0.0,
+    "crowd": 0.0010253632300876395,
+    "top": 0.8180754125636015,
+    "oi": 0.0004546421869256515,
+    "flow": 0.0
+   },
+   "2023": {
+    "funding": 0.0,
+    "mom": 0.0,
+    "lowvol": 0.0,
+    "max": 0.0,
+    "crowd": 0.0,
+    "top": 0.0,
+    "oi": 0.0015968063872255488,
+    "flow": 0.0
+   },
+   "2024": {
+    "funding": 0.0,
+    "mom": 0.0,
+    "lowvol": 0.0,
+    "max": 0.0,
+    "crowd": 0.0,
+    "top": 0.0,
+    "oi": 0.0034210696180219367,
+    "flow": 0.0
+   }
+  }
+ },
+ "forms": {
+  "main": {
+   "stakes": {
+    "days": 1089.0,
+    "return": -0.08971811241911694,
+    "volatility": 0.14734336490058136,
+    "sharpe": -0.6089050055267398,
+    "largest_loss": 0.42161037652984223,
+    "before_costs": -0.042082438155551516,
+    "cost": 0.047635674263565075,
+    "funding": 0.04122758564442651,
+    "traded_a_day": 0.17045565068148977,
+    "t": -1.0082525557964708,
+    "years": {
+     "2022": {
+      "days": 358,
+      "return": -0.26235807991187077,
+      "sharpe": -1.4517686563010022,
+      "largest_loss": 0.28904198109501933
+     },
+     "2023": {
+      "days": 365,
+      "return": -0.18650214080729532,
+      "sharpe": -1.617633109192773,
+      "largest_loss": 0.2246743159236133
+     },
+     "2024": {
+      "days": 366,
+      "return": 0.17566789502375446,
+      "sharpe": 1.2672473662765837,
+      "largest_loss": 0.15489165691886164
+     }
+    },
+    "before_costs_long_parts": 0.23549682899505886,
+    "before_costs_short_parts": -0.27757926715061054,
+    "exposure": 0.8949578827153292,
+    "stakes": {
+     "lost": 45,
+     "positions_begun": 4880,
+     "lost_share": 0.009221311475409836,
+     "money_lost": 0.1659027554726788,
+     "money_lost_a_year": 0.055605606747041104,
+     "lost_by_year": {
+      "2022": 9,
+      "2023": 16,
+      "2024": 20
+     },
+     "owed_to_an_old_entry_price": 37,
+     "days_scaled": 165,
+     "least_share_of_a_part": 0.41956783721434476,
+     "left_out_by_scaling": 0.010331210204707455,
+     "uncovered": 0,
+     "uncovered_worst": 0.0,
+     "uncovered_why": {},
+     "nothing_borrowed": true,
+     "stakes_mean": 0.8973700412900755,
+     "stakes_largest": 1.0238734046073295,
+     "return_on_money_at_stake": -0.0999789476926782,
+     "least_free_money": 7.042707408142593e-17,
+     "largest_gap_of_the_ledger": 4.9960036108132044e-15,
+     "largest_loss_of_a_stake": 0.8950285972329045,
+     "counts": {
+      "orders": 6575,
+      "empty": 270,
+      "no trade at the fill": 74,
+      "closed late": 14,
+      "ended": 38,
+      "forced": 45,
+      "forced at an open": 0,
+      "dropped before the fill": 4,
+      "funding beyond the stake": 0
+     }
+    },
+    "least_cover": 0.8319252654546373,
+    "least_cover_at": "2022-03-31 11:00:00",
+    "account_once_at_its_limit": false,
+    "charged_beside_the_fee_bp": 2.6564605567915813,
+    "sharpe_above_bills": -0.8869954552031181,
+    "bills_a_year": 0.04094221125395368
+   },
+   "twice the costs": {
+    "days": 1089.0,
+    "return": -0.13738860842942147,
+    "volatility": 0.14729286156806684,
+    "sharpe": -0.9327580913751992,
+    "largest_loss": 0.4678183315968719,
+    "before_costs": -0.04209126106294774,
+    "cost": 0.0952973473664717,
+    "funding": 0.04123730972273999,
+    "traded_a_day": 0.17050172391292034,
+    "t": -1.5427557935702219,
+    "years": {
+     "2022": {
+      "days": 358,
+      "return": -0.307405769178749,
+      "sharpe": -1.7003747074059443,
+      "largest_loss": 0.31315028353527175
+     },
+     "2023": {
+      "days": 365,
+      "return": -0.23443459971522598,
+      "sharpe": -2.0330696783027737,
+      "largest_loss": 0.2561929556293606
+     },
+     "2024": {
+      "days": 366,
+      "return": 0.12569316853117402,
+      "sharpe": 0.9083397343507318,
+      "largest_loss": 0.1817535261412485
+     }
+    },
+    "before_costs_long_parts": 0.23551813872173744,
+    "before_costs_short_parts": -0.2776093997846853,
+    "exposure": 0.8952305864430253,
+    "stakes": {
+     "lost": 45,
+     "positions_begun": 4880,
+     "lost_share": 0.009221311475409836,
+     "money_lost": 0.16594943612056964,
+     "money_lost_a_year": 0.05562125269422215,
+     "lost_by_year": {
+      "2022": 9,
+      "2023": 16,
+      "2024": 20
+     },
+     "owed_to_an_old_entry_price": 37,
+     "days_scaled": 168,
+     "least_share_of_a_part": 0.4192535159909312,
+     "left_out_by_scaling": 0.010496602058088483,
+     "uncovered": 0,
+     "uncovered_worst": 0.0,
+     "uncovered_why": {},
+     "nothing_borrowed": true,
+     "stakes_mean": 0.8976599154287184,
+     "stakes_largest": 1.0238136595647118,
+     "return_on_money_at_stake": -0.15305195884101083,
+     "least_free_money": 2.1404625156950036e-17,
+     "largest_gap_of_the_ledger": 9.769962616701378e-15,
+     "largest_loss_of_a_stake": 0.8950319980943866,
+     "counts": {
+      "orders": 6575,
+      "empty": 270,
+      "no trade at the fill": 74,
+      "closed late": 14,
+      "ended": 38,
+      "forced": 45,
+      "forced at an open": 0,
+      "dropped before the fill": 4,
+      "funding beyond the stake": 0
+     }
+    },
+    "least_cover": 0.8313694514755305,
+    "least_cover_at": "2022-03-31 11:00:00",
+    "account_once_at_its_limit": false,
+    "charged_beside_the_fee_bp": 5.312960885673216,
+    "sharpe_above_bills": -1.2110175139582249,
+    "bills_a_year": 0.04094221125395368
+   },
+   "stress": {
+    "days": 1089.0,
+    "return": -0.11204350973500816,
+    "volatility": 0.14845417878242786,
+    "sharpe": -0.7547346302674132,
+    "largest_loss": 0.4488275711404558,
+    "before_costs": -0.06444930444387545,
+    "cost": 0.04759420529113384,
+    "funding": 0.041606274063816825,
+    "traded_a_day": 0.17030673581937042,
+    "t": -1.2427888669640124,
+    "years": {
+     "2022": {
+      "days": 358,
+      "return": -0.27098323708822064,
+      "sharpe": -1.4965835866841333,
+      "largest_loss": 0.2950797894805747
+     },
+     "2023": {
+      "days": 365,
+      "return": -0.22909128822853791,
+      "sharpe": -1.9415428055735462,
+      "largest_loss": 0.25483035552019595
+     },
+     "2024": {
+      "days": 366,
+      "return": 0.16015010103709126,
+      "sharpe": 1.148840805579012,
+      "largest_loss": 0.16465380323578627
+     }
+    },
+    "before_costs_long_parts": 0.23890815269702773,
+    "before_costs_short_parts": -0.3033574571409033,
+    "exposure": 0.8947301134797059,
+    "stakes": {
+     "lost": 58,
+     "positions_begun": 4882,
+     "lost_share": 0.01188037689471528,
+     "money_lost": 0.25387686227536516,
+     "money_lost_a_year": 0.085091877622138,
+     "lost_by_year": {
+      "2022": 11,
+      "2023": 21,
+      "2024": 26
+     },
+     "owed_to_an_old_entry_price": 51,
+     "days_scaled": 166,
+     "least_share_of_a_part": 0.41956783721434476,
+     "left_out_by_scaling": 0.010350238840138193,
+     "uncovered": 0,
+     "uncovered_worst": 0.0,
+     "uncovered_why": {},
+     "nothing_borrowed": true,
+     "stakes_mean": 0.8973554256711185,
+     "stakes_largest": 1.0238734046073272,
+     "return_on_money_at_stake": -0.12485967826094385,
+     "least_free_money": 2.7027081567799834e-18,
+     "largest_gap_of_the_ledger": 4.773959005888173e-15,
+     "largest_loss_of_a_stake": 0.7995476419672867,
+     "counts": {
+      "orders": 6575,
+      "empty": 270,
+      "no trade at the fill": 74,
+      "closed late": 14,
+      "ended": 38,
+      "forced": 58,
+      "forced at an open": 0,
+      "dropped before the fill": 2,
+      "funding beyond the stake": 0
+     }
+    },
+    "least_cover": 0.8404920986151366,
+    "least_cover_at": "2022-03-31 11:00:00",
+    "account_once_at_its_limit": false,
+    "charged_beside_the_fee_bp": 2.656484187901207,
+    "sharpe_above_bills": -1.0307563266782378,
+    "bills_a_year": 0.04094221125395368
+   },
+   "leverage own margin": {
+    "days": 1089.0,
+    "return": -0.26508057925699985,
+    "volatility": 0.29064518286604624,
+    "sharpe": -0.9120418809045643,
+    "largest_loss": 0.7493326675096165,
+    "before_costs": -0.17146552024079187,
+    "cost": 0.09361505901620454,
+    "funding": 0.08807038117141151,
+    "traded_a_day": 0.33476151595017345,
+    "t": -1.4504218567730844,
+    "years": {
+     "2022": {
+      "days": 358,
+      "return": -0.7654911279364746,
+      "sharpe": -2.0848204713037077,
+      "largest_loss": 0.6082517276910488
+     },
+     "2023": {
+      "days": 365,
+      "return": -0.4015491994705904,
+      "sharpe": -1.8177929626749536,
+      "largest_loss": 0.41435628117582746
+     },
+     "2024": {
+      "days": 366,
+      "return": 0.3604877890632529,
+      "sharpe": 1.367601211287956,
+      "largest_loss": 0.31910060606255
+     }
+    },
+    "before_costs_long_parts": 0.4391513697814733,
+    "before_costs_short_parts": -0.6106168900222642,
+    "exposure": 1.7631441853465533,
+    "stakes": {
+     "lost": 246,
+     "positions_begun": 4958,
+     "lost_share": 0.04961678096006454,
+     "money_lost": 1.0552642232606717,
+     "money_lost_a_year": 0.35369278373750707,
+     "lost_by_year": {
+      "2022": 53,
+      "2023": 79,
+      "2024": 114
+     },
+     "owed_to_an_old_entry_price": 192,
+     "days_scaled": 261,
+     "least_share_of_a_part": 0.30648105451564334,
+     "left_out_by_scaling": 0.018218047615709224,
+     "uncovered": 0,
+     "uncovered_worst": 0.0,
+     "uncovered_why": {},
+     "nothing_borrowed": true,
+     "stakes_mean": 0.8862433810823672,
+     "stakes_largest": 1.0543881447751025,
+     "return_on_money_at_stake": -0.299105849381078,
+     "least_free_money": 3.5291271256677087e-17,
+     "largest_gap_of_the_ledger": 5.6066262743570405e-15,
+     "largest_loss_of_a_stake": 0.9324486741214869,
+     "counts": {
+      "orders": 6575,
+      "empty": 270,
+      "no trade at the fill": 74,
+      "closed late": 14,
+      "ended": 38,
+      "forced": 246,
+      "forced at an open": 0,
+      "dropped before the fill": 22,
+      "funding beyond the stake": 0
+     }
+    },
+    "least_cover": 0.4060615743472264,
+    "least_cover_at": "2023-01-14 10:00:00",
+    "account_once_at_its_limit": false,
+    "charged_beside_the_fee_bp": 2.6615620829367086,
+    "sharpe_above_bills": -1.0531349347350387,
+    "bills_a_year": 0.04094221125395368
+   },
+   "leverage shared margin": {
+    "days": 1089.0,
+    "return": -0.05640066731239125,
+    "volatility": 0.29252864014551905,
+    "sharpe": -0.19280391582969314,
+    "largest_loss": 0.6174453751078268,
+    "before_costs": 0.04042800161319883,
+    "cost": 0.09682866892559301,
+    "funding": 0.078806370399786,
+    "traded_a_day": 0.34639605563720266,
+    "t": -0.3218306919181471,
+    "years": {
+     "2022": {
+      "days": 358,
+      "return": -0.46631006472480757,
+      "sharpe": -1.2900686660269147,
+      "largest_loss": 0.48167331967333304
+     },
+     "2023": {
+      "days": 365,
+      "return": -0.22696930921275266,
+      "sharpe": -0.9876118020883629,
+      "largest_loss": 0.32918747921904024
+     },
+     "2024": {
+      "days": 366,
+      "return": 0.5146515692102233,
+      "sharpe": 1.9023467249111123,
+      "largest_loss": 0.25513753718236276
+     }
+    },
+    "before_costs_long_parts": 0.47990803551850914,
+    "before_costs_short_parts": -0.4394800339053109,
+    "exposure": 1.8145361216097986,
+    "stakes": {
+     "lost": 0,
+     "positions_begun": 4851,
+     "lost_share": 0.0,
+     "money_lost": 0.0,
+     "money_lost_a_year": 0.0,
+     "lost_by_year": {},
+     "owed_to_an_old_entry_price": 0,
+     "days_scaled": 0,
+     "least_share_of_a_part": 1.0,
+     "left_out_by_scaling": 0.0,
+     "uncovered": 0,
+     "uncovered_worst": 0.0,
+     "uncovered_why": {},
+     "nothing_borrowed": true,
+     "stakes_mean": 1.8178646619771675,
+     "stakes_largest": 2.258544905923647,
+     "return_on_money_at_stake": -0.03102577903189344,
+     "least_free_money": -1.26659516223499,
+     "largest_gap_of_the_ledger": 1.63202784619898e-14,
+     "largest_loss_of_a_stake": 3.9563894971545213,
+     "counts": {
+      "orders": 6575,
+      "empty": 270,
+      "no trade at the fill": 74,
+      "closed late": 14,
+      "ended": 38,
+      "forced": 0,
+      "forced at an open": 0,
+      "dropped before the fill": 0,
+      "funding beyond the stake": 0
+     }
+    },
+    "least_cover": 0.37163197498078787,
+    "least_cover_at": "2022-04-01 09:00:00",
+    "account_once_at_its_limit": false,
+    "charged_beside_the_fee_bp": 2.6584019978427316,
+    "sharpe_above_bills": -0.3328119778720722,
+    "bills_a_year": 0.04094221125395368
+   }
+  }
+ },
+ "interval": {
+  "sharpe": -0.6089050055267398,
+  "lo": -1.9753599818773828,
+  "hi": 0.8104931613323879,
+  "se": 0.7018727971334511,
+  "p_le_zero": 0.8183
+ },
+ "faults": [],
+ "word": "STOPPED",
+ "beside": {
+  "against_the_parent": {
+   "days": 1089,
+   "correlation": {
+    "parent, stakes": 0.29602722951052457,
+    "parent, known part": 0.2687896059287012
+   },
+   "slopes": {
+    "parent, stakes": 0.21953464280882212,
+    "parent, known part": 0.10334503818798214
+   },
+   "slopes_t": {
+    "parent, stakes": 1.8407116273033592,
+    "parent, known part": 1.9329925436848476
+   },
+   "r2": 0.09223128892948551,
+   "constant_a_year": -0.1444676686810058,
+   "constant_t": -1.5883846372698993,
+   "share_of_the_return_left": null
+  },
+  "overlaps": {
+   "coin_days_held": 82540,
+   "coin_days_in_both_lists": 3379,
+   "share_of_coin_days": 0.04093772716258784,
+   "coins_a_day_held": 75.79430670339761,
+   "coins_a_day_in_both_lists": 3.1028466483011936,
+   "by_year": {
+    "2022": 474,
+    "2023": 905,
+    "2024": 2000
+   },
+   "gain_in_them_a_year": -0.001273172686462514,
+   "gain_without_them_a_year": -0.08844493973265409
+  },
+  "never_on_either_list_before": {
+   "coin_days": 2935,
+   "coins_a_day": 2.6951331496786044,
+   "share_of_coin_days": 0.035558517082626605,
+   "gain_a_year": -0.006821906072296706
+  },
+  "named_late": {
+   "named late": {
+    "contracts_held": 0,
+    "coin_days": 0,
+    "return": 0.0
+   },
+   "all others": {
+    "contracts_held": 260,
+    "coin_days": 82540,
+    "return": -0.08971811241911658
+   }
+  },
+  "first_traded_within_the_span": {
+   "new": {
+    "contracts_held": 153,
+    "coin_days": 28451,
+    "return": 0.05596625934217956
+   },
+   "older": {
+    "contracts_held": 107,
+    "coin_days": 54089,
+    "return": -0.14568437176129614
+   }
+  },
+  "spot_pair": {
+   "with": {
+    "contracts_held": 244,
+    "coin_days": 79402,
+    "return": -0.08130897836920989
+   },
+   "without": {
+    "contracts_held": 16,
+    "coin_days": 3138,
+    "return": -0.008409134049906699
+   }
+  },
+  "without_the_3_best_coins": -0.15775603041985048,
+  "best_coins": {
+   "BEL": 0.032821337344627645,
+   "RAY": 0.017729057037505467,
+   "FLOKI": 0.017487523618600724
+  },
+  "worst_coins": {
+   "TRB": -0.017850693782630895,
+   "GTC": -0.01850914366395702,
+   "ARPA": -0.022048810299220463
+  },
+  "rank_correlation_by_quarter": {
+   "2022Q1": 0.03286930969735772,
+   "2022Q2": -0.06043406716081582,
+   "2022Q3": -0.05923968098785316,
+   "2022Q4": 0.022830977553896476,
+   "2023Q1": -0.08301825177394685,
+   "2023Q2": -0.02692248643203622,
+   "2023Q3": -0.03098226409384269,
+   "2023Q4": 0.021008974406433394,
+   "2024Q1": 0.06432074578509427,
+   "2024Q2": -0.017584300145810354,
+   "2024Q3": 0.013095048365440332,
+   "2024Q4": 0.05490928244314983
+  },
+  "months": {
+   "2022-01": 0.013148068939794115,
+   "2022-02": 0.027252637617155562,
+   "2022-03": -0.08339504293373073,
+   "2022-04": -0.05857798031292215,
+   "2022-05": -0.006274516702976487,
+   "2022-06": -0.02204522770514435,
+   "2022-07": -0.049827586405681724,
+   "2022-08": -0.01920445053223143,
+   "2022-09": -0.0193202108814397,
+   "2022-10": -0.031831676315768734,
+   "2022-11": -0.022704361531714724,
+   "2022-12": 0.015453791673017334,
+   "2023-01": -0.01428443195475825,
+   "2023-02": -0.025478871436265017,
+   "2023-03": -0.06725958617124553,
+   "2023-04": 0.01168523017126991,
+   "2023-05": 0.023678508615910445,
+   "2023-06": -0.038239149333080986,
+   "2023-07": 0.0013519866503959154,
+   "2023-08": -0.018097474816809497,
+   "2023-09": 0.00015988127966070243,
+   "2023-10": -0.019030407102025963,
+   "2023-11": -0.06644235643751248,
+   "2023-12": 0.025454529727165467,
+   "2024-01": 0.07978006610738293,
+   "2024-02": 0.11976600442078018,
+   "2024-03": 0.07962755203441353,
+   "2024-04": 0.02104305264041041,
+   "2024-05": -0.05635410241759847,
+   "2024-06": -0.009618886040007971,
+   "2024-07": 0.008948363869451166,
+   "2024-08": -0.011896031257217568,
+   "2024-09": -0.05323422061692604,
+   "2024-10": 0.006244140938347124,
+   "2024-11": -0.011387374810409405,
+   "2024-12": 0.0032306120593033104
+  },
+  "months_above_zero": 0.4166666666666667,
+  "without_the_three_best_months": -0.18328870216690432,
+  "without_the_ten_best_days": -0.21042791526481708
+ },
+ "id": "ml_coin_week_rank_unranked",
+ "data": "real, 2022 to 2024",
+ "files": {
+  "tables": "crypto_archive@4284c263",
+  "forecasts": "6451968195a45f0b5a4b28db73786f4cd748678949a2b5dbddbce458f23fb37c"
+ },
+ "dataset": "ext/crypto_archive: Binance USD-margined perpetuals (hourly and 5-minute bars, funding, positioning), as cut by the parent [crypto_archive@4284c263]",
+ "again": null,
+ "judged": [
+  "2022-01-08",
+  "2024-12-31"
+ ],
+ "seconds": 100.75984716415405,
+ "memory_gb": 2.196540032,
+ "frozen": {
+  "sha256": "a5021dd66cc60ad9ba32e0931358c7cabe129b13ec8b8fd16c078b047a47e45b",
+  "commit": "821a2a261ee2e947fc7e3191c4b4bb5b1524c45c",
+  "time": "2026-12-29T14:04:47Z"
+ }
+}

@@ -1,0 +1,54 @@
+id: ml_coin_week_rank_unranked
+title: "The confirmed coin rule's eight signals on Binance perpetuals on the days when the rule left them out"
+family: machine_learning
+group: followups
+status: preregistered
+asset_class: crypto perpetuals
+horizon: one week, in 42 overlapping parts
+period: 2022-01 to 2024-12
+tested_on: '2026-12-29'
+idea: >-
+  The confirmed ranking of coins takes only those that trade enough on Binance spot. Here its eight known signals, equal weights, rank the perpetuals that trade 5 million dollars a day themselves but were neither in that ranking that day or in the seven days before nor among the 60 of coin_neutral. Best fifth long, worst fifth short, seven days, fully paid.
+idea_source: >-
+  Department models, 29 Dec 2026, from the count for ml_coin_week_rank_elsewhere (coins without a Binance perpetual at other exchanges: too few to test).
+reason: >-
+  If the signals tell good coins from bad, they should do so on days when a coin trades little on spot as well. Who pays: holders of new and crowded contracts that fall; no forced trader could be named.
+data: ext/crypto_archive (Binance USD-margined perpetuals, hourly bars, funding, half-spreads, positioning)
+data_read:
+- "ext/crypto_archive, perpetuals | 2022-01-01 to 2024-12-31 | development, one run after the freeze; not blind, read by many coin tests"
+- "the same | 2025-01-01 to 2026-11-30 | not opened by this test; only names, dollars and whether an input exists were counted"
+locked_read: none; step 1 stopped the test
+benchmark: zero after costs; beside it the same signals on the coins the rule ranked (about 15% a year at this size, half of the published 30.6%)
+headline:
+  metric: Sharpe ratio, net, fully paid, 2022 to 2024
+  value: -0.61
+  lo: -1.98
+  hi: 0.81
+plain: >-
+  The simple signals inside our confirmed coin rule lost 9% a year in 2022 to 2024 on days when the rule leaves a coin out (largest loss 42%). The rule cannot be widened this way.
+result: >-
+  -9.0% a year after costs, largest loss 42.2%; -26.2%, -18.7% and +17.6% by year; -0.5% without 2022. Before costs -4.2%. The short parts lost 27.8 points a year, the long parts made 23.5. 45 shorts closed after about doubling, 5.6% of the money a year. At twice the costs -13.7%. Daily correlation with the confirmed book 0.30.
+verdict: >-
+  STOPPED by the frozen plan (more than zero was asked, with and without 2022). The loss is within chance (t -1.0): shown is that the signals earned nothing here, not that they work the other way round. The learned rule was not tested. No read of 2025 and 2026.
+failure_class: no_gross_edge
+trials: 5
+reopen_if: >-
+  Never on 2022 to 2026 with these signals, also not for 2024, new contracts or one side alone. A new plan would need another reason why coins with little spot trade should be rankable.
+notes: >-
+  Not other coins but other days: 68% of the list's coin-days in 2025 and 2026 belong to coins the rule ranked on other days. A second person rebuilt the step with own code: same coins at every place, daily correlation 0.9999999. The rule needs 25 coins, not the 20 its plans name: the frozen function also asks for five in each fifth.
+  By the plan the expectation of the running depot goes from 7.5 to about 6.5% a year, a judgement. The same round counted coins that have a perpetual at another exchange and none at Binance: at most 5 a day at Hyperliquid, 4 at Bitget.
+config: config/research/ml_coin_week_rank_unranked.yaml
+links:
+  prereg: docs/research/next-level/prereg/ml_coin_week_rank_unranked.md
+  result: docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md
+  code: scripts/research/center/models/week_rank_unranked
+sources:
+- docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md
+- docs/research/next-level/results/ml_coin_week_rank_unranked/step1/result.json
+- docs/research/next-level/results/ml_coin_week_rank_unranked/step1/forms.csv
+- docs/research/next-level/prereg/ml_coin_week_rank_unranked.md
+- docs/research/center/departments/models/rounds/models-r04.md
+- docs/research/center/departments/models/notes/models-r04_counts.md
+- docs/research/center/departments/models/notes/models-r04_skeptic_plan.md
+- docs/research/center/departments/models/notes/models-r04_checker_step1.md
+- docs/research/next-level/registry.csv

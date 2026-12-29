@@ -1,0 +1,17 @@
+id: ca_perp_carry_home
+department: cross_asset
+title: Own the share at home, sell its contract, collect what the crowd pays for its loan
+thesis: Buyers of share contracts pay 7 to 11% a year in the large names, SK Hynix about 39%. Hold the share fully paid at home and sell the contract; the price risk cancels, the payment stays.
+who_pays: Private traders who want a loan on shares around the clock. They keep paying; the question is how much is left for a payer of both legs.
+source: >-
+  Excerpts only - Longbridge citing Talos (ten largest about 11% a year in 2026, about 8% without SK Hynix), CryptoSlate 18 November 2026 (Nvidia 7 to 8% a year), another excerpt has Nvidia at 3% in the week to 26 December. Talos 1 December 2026, read in full: 34 contracts about 9% a year from February to November.
+nearest: [cr_two_venues, coin_premia, x_coin_venues]
+new: Shares instead of coins, the other leg at home. The arithmetic is the old one.
+data: >-
+  ARITHMETIC, no look at funding. Both legs fully paid, each point of funding counts half: 8% is 4% on all money, about the T-bill, before fees at home and tax on each leg. At three times on the sold leg 8% becomes 6%, less a reserve for the hours in which the share cannot be sold at home but the contract runs away (nights, weekends).
+  SK Hynix would be about 20%, but the Korean share is not in reach of the store or of most private brokers, and its American receipt stands 44% above it (Korea Times, excerpt), so there is no matching leg. Names chosen by a high rate keep little of it (lesson 55; 8 of 72 points in cr_two_venues). No study of how long a rate lasts was found.
+status: rejected
+decision: >-
+  Head, 29 December 2026: about a T-bill on all the money, as cr_two_venues before it.
+kb:
+date: 2026-12-29

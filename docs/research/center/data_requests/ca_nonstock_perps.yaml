@@ -1,0 +1,49 @@
+id: ca_nonstock_perps
+department: cross_asset
+source: >
+  Hyperliquid (perpetuals on shares, indices, metals, oil and currencies set up by other operators, names with a colon): its open information interface, and its fills and
+  funding tables in Amazon's open bucket "AWS Public Blockchain Data". Binance USD-margined "TradFi" perpetuals: the public archive data.binance.vision.
+url: >
+  https://api.hyperliquid.xyz/info ; s3://aws-public-blockchain/v1.1/hyperliquid/parquet/{fills,funding_payments}/ ; s3://aws-public-blockchain/v1.1/hyperliquid/mainnet/node_fills_by_block/ ;
+  https://data.binance.vision/data/futures/um/
+terms: >
+  Read 29 December 2026 (notes/cross_asset-r03_access.md). AWS: "No AWS account required", no licence named for the tables; private use, finished statistics only. Hyperliquid interface: desk reading of masters
+  (use is consent, bots barred only beyond reasonable use), not reread; stated rate limit kept. Binance Vision Dataset Terms 1.1 of 21 December 2026: CC BY-NC-SA 4.0 plus own trading, no redistribution;
+  nothing in them names shares or metals, and they take in the general Terms of Use, which are unread (binance.com answered a challenge). The listing host of the archive (s3-ap-northeast-1) answered 403 to
+  robots.txt: the head decides whether it may be listed; without it only contracts in our listing of 25 December are reachable.
+asked_now: >
+  By the lead, smaller than the two steps below, which stay as the engineer's survey and are NOT asked for.
+  (A) Hyperliquid's interface, two-hour bars (open, high, low, close, volume, number of trades) of all contracts of the operator xyz (171 names, ended ones too if they answer), one request each, slowly, about 20 minutes, below 60 MB (my reckoning). It gives only the newest 5,000 bars, so two-hour bars reach back to about 8 November 2025 and
+  LOSE A DAY OF THE PAST WITH EVERY DAY WE WAIT; hourly bars reach back only to June. Into ext/ca_nonstock_perps, closed and unread like ca_hl_accounts, only names, times and number of trades are checked. First one name, to see whether bars, volume and ended contracts are answered.
+  (B) cost of trading: from Amazon's table of fills the columns time, coin, side, price, size and taker mark of twelve drawn Sundays (one a month), all xyz contracts; kept: by contract and hour dollars, trades, and the gap between what buyers and sellers who crossed the spread paid. About 1 to 2 GB through (estimate), below 20 MB kept. Shows the spread, no gain.
+  (C) only with the order for a read: Binance hourly bars of the 166 US share contracts in the cached listing (part of 33 MB) as the second exchange, funding by hour of the contracts and weekends used, and the fee mode of the past if a source shows it.
+steps: >
+  STEP 1 (activity only, no price kept). Kept: venue, market, day, dollars traded, number of trades, open interest.
+  1a Hyperliquid, interface: candleSnapshot 1d from 13 October 2025 to 28 December 2026 for each of the 373 names, one request each, one every 2 s, about 15 minutes, under 10 MB through. Read: day, v, n, and o h l c only to reckon
+  dollars in memory (v x their mean, an approximation, marked so). Open interest: from ext/ca_hl_accounts (contracts, at midnight). Whether ended markets still answer is the first thing tried.
+  1b only for what 1a cannot give (ended markets without candles, or a gap against the check above 5%): the fills files of the missing days, columns time, coin, px, sz, crossed, read day by day, taker side counted once;
+  all days from 14 October 2025 are about 282 GB of files, of which at most about 70 GB pass through (scaled from the earlier count, 14 of 58 GB for five columns; not measured). Nothing raw is kept.
+  1c Binance, archive: daily bars (monthly to November, daily files for December) and daily metrics of the 227 non-coin contracts of the cached listing: 3.5 MB and 291 MB of zips. Kept: quote volume, number of trades, open interest value.
+  The 25 older contracts (TSLA, XAU ...) only if the listing host is cleared; size unknown, guessed below 50 MB.
+  STEP 2 (prices; own approval, and the head's written order before any return: all of it lies in the locked years).
+  2a Hyperliquid hourly bars (open, high, low, close, volume, trades): from the fills files, same pass as 1b, about 70 GB through (estimate), kept below 300 MB. The interface alone gives hourly bars for about 208 days only.
+  2b funding rate and premium by hour: fundingHistory, about 22 calls a market and 7,000 calls in all, two hours, about 100 MB through.
+  2c reference (oracle) price by hour: funding_payments, columns time, coin, funding_amount, szi, funding_rate, 127 GB of files, perhaps 50 GB through (not measured). First one day, to prove the formula funding_amount / (szi x rate).
+  2d cost of a real order: NOT available for the past (no order book and no impact prices for these markets in the bucket). Only by recording l2Book from now on, which is a standing job and not asked for here.
+  2e Binance: klines 1h 33 MB, fundingRate 0.7 MB, indexPriceKlines 1h (size not listed, expected like the trade bars) for the same contracts; 1-minute bars 1,028 MB only if an idea needs them. No impact prices; bookDepth exists as a kind, not listed.
+size_gb: 1.5
+# asked_now keeps below 0.1 GB. size_gb: kept, upper guess for both steps. Pass-through: step 1 under 0.4 GB (up to 70 GB with 1b); step 2 about 120 GB of Amazon's files read, not stored.
+# `research_center.py disk 2` on 29 December: enough (66 GB free).
+needed_for: [ca_weekend_giveback, ca_foreign_night]
+point_in_time: >
+  fills and funding carry their block time and appear within 1 to 2 hours. Candles and funding history are answered today by the exchange; whether they are ever revised is not stated. Binance files are published a day later and may be replaced.
+dead_names: >
+  Hyperliquid: yes through fills, funding_payments and the holdings (every market that traded, 153 ended names, six operators gone); through the interface only if it still answers for them (not tried). Binance: the archive keeps files of ended
+  contracts; our listing of 25 December shows none ended among the 227.
+second_source: >
+  three drawn days: dollars and trades by market from raw node_fills_by_block (the exchange's own copy) against 1a; hourly bars against the interface's candles; US shares and funds in market hours against ext/alpaca_minutes
+  (step 2, only after the order to join prices); Binance daily dollars against its own 1h bars only (no second party).
+status: loaded
+decision: >-
+  Head, 29 December 2026: parts A and B of `asked_now` and nothing else, at most 0.1 GB kept in ext/ca_nonstock_perps and 2 GB through. Checked: the exchange's own interface at its stated rate, the bucket without an account; nothing published. The bars stay closed: names, times and number of trades may be checked, no price. The survey under `steps` and part C are not approved. Binance's listing host: a 403 on robots.txt alone means that no such file can be read there and is no refusal of the archive, whose own page lists from that host; the running depot uses it.
+date: 2026-12-29

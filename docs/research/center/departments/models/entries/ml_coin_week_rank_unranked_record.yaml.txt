@@ -1,0 +1,28 @@
+# Drafts for the head. Series: $QUANTDESK_STORE/nl_results/center/ml_coin_week_rank_unranked/step1/daily.parquet (form "stakes"), 8 January 2022 to 31 December 2024.
+# config/research_records.yaml
+  ml_coin_week_rank_unranked:
+    name: "Coin signals on days the coin ranking leaves out"
+    maker: coin_week                                # as ml_coin_week_rank; not tried here
+    files: [center/ml_coin_week_rank_unranked/step1/daily.parquet]
+    form: stakes
+    split: ["2022-01-08", "2024-12-31", null, null]
+    check: [-0.61, null]                            # Sharpe ratio, net, without T-bills
+    benchmark: null
+    caveats:
+      - "Stopped after 2022 to 2024. The years 2025 and 2026 were not opened."
+      - "The loss lies within chance; it does not show that the opposite positions would earn."
+      - "It uses the eight simple signals, not the learned rule of the running depot."
+# config/audit_verdicts.yaml
+  ml_coin_week_rank_unranked: {verdict: retire, by: lead, date: "2026-12-29", reason: "Lead's advice after the test, not the audit's: the signals lost 9% a year on the days the confirmed coin ranking leaves out, and nothing was left before costs either."}
+# site/assets/strategy-notes.js
+  ml_coin_week_rank_unranked: {
+    summary: "Ranks coins on Binance on the days when our confirmed coin ranking leaves them out, buys the best fifth and sells the worst fifth short.",
+    steps: [
+      "Every four hours: take the perpetual contracts that trade at least 5 million dollars a day but were not in the confirmed ranking in the past seven days.",
+      "Rank them by eight simple signals with equal weight, such as funding, past return and calmness.",
+      "Buy the best fifth, sell the worst fifth short, each position fully paid, and hold for seven days.",
+      "Full result: docs/research/next-level/results/ml_coin_week_rank_unranked/RESULT.md.",
+    ],
+    why: "If the signals can tell good coins from bad, they should also do so when a coin trades little on the spot market.",
+    risks: "They could not in 2022 to 2024: the coins sold short rose, and 45 of these positions were lost because the price about doubled.",
+  },
