@@ -124,6 +124,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 16 | Databento licence and public results (added 24 Dec 2026) | The licence is internal use. If the owner wants certainty, ask Databento before more results built on its data are shown publicly. | `docs/DATA.md`, "Databento minute bars" |
 | 17 | `rs_onset`, the strategy after the relative-strength maps (added 24 Dec, updated 25 Dec 2026) | **Not started; the owner decides.** Four maps (two on S&P 500 members, two on the S&P 400 and 600 with their dead names) found no onset edge and nothing at one to four weeks; on smaller companies the onset figure comes from 2020 alone. The fourth map (135 cells, minute bars) passed nothing, so by its plan the line is closed for those horizons. Left standing, not confirmed: strength over 6 months against sector and market beyond plain momentum, about 2 points per half-year before costs. Advice: no strategy, and leave 2022 on unopened. If one more step is wanted: one pre-registered test of exactly that level on the locked years of both universes, read once. | `results/x_rs_onset_map/MAP.md`, `results/x_rs_filter_map/FILTER_MAP.md`, `results/x_rs_smid_map/SMID_MAP.md`, `results/x_rs_short_map/SHORT_MAP.md`; knowledge base `x_rs_smid_map`, `x_rs_short_map` |
 | 18 | R2 treated real moves of March 2020 as splits (added 24 Dec 2026) | MRO and WPX on 9 March 2020 and CHK on 13 March 2020 were real moves. Earlier tests that applied R2 to 2020 (those that import it: `learned_weights_v2`, `ath_trend`, `path_shape`, `reversal_lowturn`, `slope_rank`, `trend_factor`; `ndx_leaders` does not use it) are to be checked in the reruns on better data. | `results/x_rs_filter_map/DEV_NOTES.md`; `config/research/rs_filter.yaml` |
+| 19 | **Price series in the public repository** (added 29 Dec 2026) | For the next clean-up or check of the data layer. The branch `market-cache` carries daily bars of 43 Yahoo and 27 Twelve Data symbols (SPY from 2020), renewed about every half hour on trading days; `history/intraday/` on `main` carries 5-minute bars of QQQ and the DAX from Yahoo since 18 and 21 September 2026, longer with every close run. The owner decided on 29 December to leave both as they are for now. | `docs/DATA_LAYER.md`, "Price series that are public" |
 
 **Housekeeping by the owner, 24 Dec 2026 (evening). The table above is kept as the record; these rulings override it.**
 
@@ -163,6 +164,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 10 to 16 | Closed or done (rulings above). 11 is measured: 0.02 points a year for `earn_reaction`, 0.8 for `pre_announce` |
 | 17 | Not started; four maps are done. The owner decides |
 | 18 | Done: checked, no verdict changes (`docs/research/notes/r2_check.md`) |
+| 19 | Open, left as it is by the owner's decision of 29 December 2026; to be taken up with the next clean-up or check of the data layer |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
