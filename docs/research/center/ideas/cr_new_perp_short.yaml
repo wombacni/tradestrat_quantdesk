@@ -21,7 +21,8 @@ data: >-
   of everything. No loan here: at twice the stake the exchange closes a short at about +45%, and 5 of 100 cases end the week more than 50 points against the short (centred).
   Dropped if: mean after costs and funding not above zero; the median carries it and the mean does not; 2024 below zero; less than half left without the five best cases; the second form of the other sign; the same coins on days 30 to 37 do as badly (then it is the coin, not the event).
   First cut: years, single cases, known against new coins. Not blind to 2024: K3 has read spot prices of many of these coins.
-status: approved
+status: tested
+kb: cr_new_perp_short
 decision: >-
   Head, 29 December 2026: first choice. Pre-registered test with the two forms of the card and no third. Development to 2024 may only stop it; the claim is judged on 2025 and 2026, which I open once in writing if it passes. Checked: the warning is on record in crypto_map K3, open there for too few cases.
 date: 2026-12-29

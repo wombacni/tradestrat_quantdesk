@@ -133,6 +133,18 @@ export const NOTES = {
     why: "New money from one region reaches prices there first and the rest of the market a little later.",
     risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
   },
+  cr_new_perp_short: {
+    summary: "Sells a coin short in the week after it can be traded as a perpetual for the first time, and buys the ten most traded coins for the same money.",
+    steps: [
+      "A new perpetual at Binance has its first full day with at least 10 million dollars traded.",
+      "An hour later the coin is sold short; the ten most traded coins are bought against it.",
+      "Both are closed after seven days, at most five coins at once, each with its own fully paid stake.",
+      "When the coin nears 1.9 times its price at entry, the exchange closes the short and the stake is lost.",
+      "Full result: docs/research/next-level/results/cr_new_perp_short/RESULT.md.",
+    ],
+    why: "With the first perpetual, people who think a coin too dear can bet against it for the first time.",
+    risks: "Two bets in three won, but a few coins nearly doubled, and those losses ate the gains.",
+  },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
     steps: [

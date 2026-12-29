@@ -63,5 +63,9 @@ rounds:
   closed: '2026-12-29T00:24:15+00:00'
 - id: crypto-r02
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-29T00:24:45+00:00'
+  outcome: useful_negative
+  feedback: 'Five cards, one test: shorting coins in the week after their first perpetual left nothing after costs
+    in 2025 and 2026.'
+  closed: '2026-12-29T02:27:58+00:00'

@@ -138,4 +138,36 @@ Run once on 29 December 2026, frozen at `f7fe5370`. [Page of the program](../not
 **The skeptic** ([note](../notes/crypto-r02_skeptic_result.md)): **no error found.** All cases computed again from the raw files, all forced closings are real prices. As evidence weak. Quoting the figure "without the cases that lack a funding file" would mislead: the three would probably have lowered the mean.
 **What to expect of the read** if the true size is what development showed (1.7% before costs): CONFIRMED 14, WORTH WATCHING 8, NOT SHOWN 46, AGAINST 32 of 100.
 
+## The read of `cr_new_perp_short`: NOT SHOWN
+
+Once, on the head's written order, by the checker, 29 December 2026: 1 January 2025 to 30 November 2026. **+0.14% a case net, error 2.71, p 0.48; 270 cases.** Everything on the result page: [`cr_new_perp_short`](../../../../next-level/results/cr_new_perp_short/RESULT.md).
+- Won 64 of 100, median +9.8%; 28 of 270 closed by force. The lost stakes took 10.2 points, all other cases brought 10.4.
+- Account +2.4% a year, largest loss 59%; with a loan 5.9% and 84%.
+- No lead over the same coins four weeks later or over old coins on a like day.
+- Skeptic: no error, no doubtful price could change the word ([note](../notes/crypto-r02_skeptic_read.md)). Checker's own program: the same word ([note](../notes/crypto-r02_newperp_check_read.md)).
+
+## What this round leaves
+
+| Question | Answer |
+|---|---|
+| Short a new perpetual in its first week | Not shown, nothing left in 2025 and 2026; closed |
+| Short after an hour of hurried buying | Dropped before any figure: costs take four fifths of what the record says |
+| What tells the good stretches of the coin trend | Not decidable: a state would have to separate the days by two to three times what the book earns |
+| Dilution of holders by new supply | Waits for the owner's word on the data |
+
+**Second proposed lesson:** *For a short, the median and the share of wins say nothing about money.* The gain is bounded, the loss is the stake: 64 wins in 100 and a median of +9.8% made +0.1%. A source that quotes a median for a short is no size to plan with.
+**Third:** *Ask of a list of cases whether the years to be judged hold the same kind.* Half of the development cases were known coins, in the read 14 of 270; the chance to pass fell from 50 to 43 of 100 only when that was counted.
+
+**Not again:** any short of new perpetuals on 2021 to 2026 with another day, hold, stop or choice of coins; old coins on like days as an idea of its own; the climax short.
+**Where to look next, in my order:** (1) dilution, if the owner allows the source: slow, cheap, a payer bound by contract, and the only idea of the round with a mechanism that nobody has measured well; (2) no further rule on price and funding of 2021 to 2026 alone: these years are nearly used up. New data or days to come.
+
 ## Feedback of the head
+
+29 December 2026. **Outcome: `useful_negative`.** Five cards, one pre-registered test, one read of 2025 and 2026: nothing left after costs. I checked the 270 stored cases (mean 0.139%, without the three best -0.678%) and the daily series.
+
+- **Good.** The count came first and killed the weak ideas for nothing. The lead stopped a card of its own when it found a mistake in the weights. Section 6a, written before any figure, took the order of the read out of my hands when the figures of step 1 looked poor; that is how it should be. Checker and skeptic each rebuilt all cases from the raw files.
+- **Weak.** The card said 1 in 5 and 26% a year on the strength of a median from a vendor and 62 old cases. For a short the first question is how often it doubles, and the scatter that was at hand showed it. The judged years held another kind of coin than the record, which was known before the freeze and priced too low.
+- **My own part.** I let the test pass under the 50 of 100 of the handbook because new cases keep coming; they come far more slowly than I assumed.
+- **Kept as lessons 45, 46 and 47.**
+- **Where next.** No further rule on prices and funding of 2021 to 2026 alone. New data (supply and releases, if the owner allows the source) or a rule judged on days to come.
+- **Where not.** A stop, another day, another hold or a choice of coins for this rule; any short that lives on many small gains without a figure for the doubled ones.

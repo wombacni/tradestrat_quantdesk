@@ -55,6 +55,17 @@ records:
     caveats:
       - "Three collapses of 2022 carry nearly all of the gain; without them 1.7% a year."
       - "2024 lost money, which ended the test. 2020, 2021, 2025 and 2026 were not opened for this rule."
+  cr_new_perp_short:
+    name: "Shorting coins in the week after their first perpetual"
+    files: [center/crypto/newperp/record.parquet]
+    split: ["2021-01-01", "2024-12-31", "2025-01-01", "2026-11-30"]
+    calendar: true
+    check: [0.37, 0.05]
+    benchmark: null
+    caveats:
+      - "One coin in ten nearly doubled within the week and took the whole stake. Largest loss 59% in 2025 and 2026, fully paid."
+      - "The years to 2024 chose the idea; one week of November 2024 carried three quarters of their gain."
+      - "The stakes are fixed and not adjusted to gains and losses: about 9,000 dollars would have had to be paid in on top of 25,000 to keep five places full."
   ef_gap_auction:
     name: "Orders in the opening auction against an overnight move"
     files: [center/ef_gap_auction/daily_plan.csv]

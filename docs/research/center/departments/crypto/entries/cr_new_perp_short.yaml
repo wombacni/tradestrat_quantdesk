@@ -1,0 +1,46 @@
+id: cr_new_perp_short
+title: Shorting a coin in the week after its first perpetual, against the ten most traded coins
+family: long_short_premia
+group: followups
+status: preregistered
+asset_class: crypto perpetuals, dead coins included
+horizon: 7 days
+period: 2021-01-01 to 2024-12-31 (step 1); 2025-01-01 to 2026-11-30 (the read)
+tested_on: '2026-12-29'
+idea: >-
+  After the first full day of a coin's first perpetual at Binance (at least 10 million dollars traded) sell it short, buy the ten perpetuals with the largest trading of the month before for the same money, close after seven days. Fixed stake, fully paid, no stop but the forced closing.
+idea_source: Own record, crypto_map K3 (new listings do worse than like coins, open there for too few cases); Coinsight (vendor), median -9.3% in seven days after 1,157 notices
+reason: With the first perpetual people who think a coin too dear can bet against it for the first time, and early holders can hedge; buyers of the first days pay.
+data: ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding by payment, order book of drawn coins 2023 and 2024)
+data_read:
+- ext/crypto_archive perpetuals, coins in their first weeks and the ten most traded | 2021-01-01 to 2024-12-31 | development, not blind; run once after the freeze
+- ext/crypto_archive perpetuals, the same | 2025-01-01 to 2026-11-30 | the one locked read, 29 December 2026
+locked_read: 2025-01-01 to 2026-11-30, once, 29 December 2026 (locked_reads.csv)
+benchmark: zero after costs; the same coins four weeks later and old coins on a like day
+headline:
+  value: 0.05
+  lo: -1.37
+  hi: 1.47
+  metric: Sharpe ratio of the account in the read, after costs (95% interval); the claim itself is +0.14% a case, 95% interval -5.3 to +5.5%
+plain: Betting against coins in the week after their first perpetual made nothing in 2025 and 2026. Two bets in three won, but one coin in ten nearly doubled and took the gains.
+result: >-
+  Read: net +0.14% a case (error 2.71 by week, one-sided p 0.48), 270 cases; won 64%, median +9.8%, 28 forced closings of the whole stake. Price of the short +2.15 points, of the ten -1.14, funding -0.56, costs -0.31. Account +2.4% a year, largest loss 59%; with a loan +5.9% and 84%. 2025 -1.0%, 2026 +6.4% a case
+  (42 cases). Lead over the same coins four weeks later +0.72% (error 3.18), over old coins on a like day -1.59% (3.12). Development 2021 to 2024: +1.37% (error 2.08), 282 cases, 10.0% a year, largest loss 37%; one week carried three quarters of it.
+verdict: >-
+  NOT SHOWN by the frozen plan; Tier C. More than 5.0% a case before costs is excluded, the 3.9% assumed is unlikely (10 of 100), half of it stays open. New perpetuals were not seen to differ from other coins. The largest loss of 59% would have been too large in any case.
+failure_class: low_power
+trials: 18
+config: config/research/cr_new_perp_short.yaml
+reopen_if: >-
+  A reason that does not come from this page and cases that nobody has looked at (listings from December 2026 on, about 40 to 130 a year by this list). A stop, another day, another hold or a choice of coins on 2021 to 2026 is no new test.
+notes: >-
+  Recomputed twice from the raw files with own code, no error. Median and share of wins of a short say nothing about its money: the gain is bounded, the loss is the stake. The chance to confirm a true effect was 42 of 100 at full size, 13 at half; the head went on with a reason written into the plan. A second idea of the round,
+  a short after an hour of hurried buying (crypto_map B3), was dropped before any figure: counted case by case the record says 36 bp and not 60, costs are 29. Closest entries: crypto_map (K3), coin_neutral (young perpetuals), cr_fall_goes_on.
+sources:
+- docs/research/next-level/results/cr_new_perp_short/RESULT.md
+- docs/research/next-level/results/cr_new_perp_short/result.json
+- docs/research/next-level/prereg/cr_new_perp_short.md
+links:
+  code: scripts/research/center/crypto/newperp
+  prereg: docs/research/next-level/prereg/cr_new_perp_short.md
+  result: docs/research/next-level/results/cr_new_perp_short/RESULT.md

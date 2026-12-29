@@ -5,7 +5,8 @@
 **Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
-**Round `crypto-r02`, stage testing.** `cr_new_perp_short`, frozen at `f7fe5370`: step 1 ran once, **both conditions hold by less than one error**; checker agrees in all 282 cases, skeptic found no error (round page, "Step 1"). By section 6a the head orders the read. **Next:** his written order and his row in `locked_reads.csv` (kind `locked`, sum and commit of the frozen row); then a reader who did not build it runs `run.py build read` and `run.py step2` once; then checker and skeptic. Neither plan nor program is amended. Nothing of 2025 or later before the order. Nobody runs.
+**Round `crypto-r02`: all tests are finished, 29 December 2026; it waits for the head's result review. Nobody runs.** `cr_new_perp_short`: NOT SHOWN in the one read (+0.14% a case net, error 2.71), closed by its plan. `cr_climax_short` dropped before any figure. Result page `docs/research/next-level/results/cr_new_perp_short/`, draft `entries/cr_new_perp_short.yaml`, daily series `nl_results/center/crypto/newperp/record.parquet` in the store (`scripts/research/center/crypto/r02_newperp_record.py`).
+Open for the head: entry into the knowledge base (until then `research_center.py check` names one problem, the card's `kb`), strategy record, feedback. `cr_dilution` waits for the owner (request `cr_coinmetrics_supply`). Next lead: read "What this round leaves" on the round page. **Closed for new perpetuals: 2021 to 2026.**
 
 Round `crypto-r01`: all tests are finished, 29 December 2026; closed by the head.
 Open for the head: entries (`entries/cr_fall_goes_on.yaml`), card to `tested`, strategy record (path `nl_results/center/crypto/falls/record_step1.parquet`, Sharpe 0.74), registry rows (`scripts/research/center/crypto/registry_rows_cr_fall_goes_on.csv`), index row of `coin_delistings.md`.
@@ -19,6 +20,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r02): the one read, NOT SHOWN; recomputed twice; result page, entry, series; round handed in.
 - 29 Dec 2026, lead (r02): step 1 run once, recomputed, attacked; report to the head for the order of the read.
 - 29 Dec 2026, lead (r02): four words, 42 readings answered, program built and tried on made-up prices, locks mended after the skeptic's last look; ready for the freeze.
 - 29 Dec 2026, lead (r02): plan 1 written and repaired after the skeptic; climax stopped by arithmetic; report to the head.

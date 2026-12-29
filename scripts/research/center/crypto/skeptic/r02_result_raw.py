@@ -24,9 +24,12 @@ H, D = pd.Timedelta(hours=1), pd.Timedelta(days=1)
 COLS = ["open_time", "open", "high", "low", "close", "volume", "close_time", "quote", "count", "buy", "buy_quote", "ignore"]
 
 
+LAST = "2024-12"                                                                               # last month that may be opened; r02_read_raw.py, after the ordered read, sets 2026-11
+
+
 def zipped(path: Path) -> pd.DataFrame | None:
-    y = re.search(r"-(\d{4})-\d{2}\.zip$", path.name)
-    assert y and int(y[1]) <= 2024, f"{path.name}: not opened"
+    y = re.search(r"-(\d{4}-\d{2})\.zip$", path.name)
+    assert y and y[1] <= LAST, f"{path.name}: not opened"
     if not path.exists():
         return None
     with zipfile.ZipFile(path) as z:
@@ -48,7 +51,7 @@ def bars(sym: str, iv: str, month: str) -> pd.DataFrame | None:
 
 def span(sym: str, iv: str, a, b) -> pd.DataFrame:
     """Bars that end after a and at b at the latest."""
-    got = [x for m in pd.period_range(a, b, freq="M") if m.year <= 2024 and (x := bars(sym, iv, str(m))) is not None]
+    got = [x for m in pd.period_range(a, b, freq="M") if str(m) <= LAST and (x := bars(sym, iv, str(m))) is not None]
     if not got:
         return pd.DataFrame(columns=["high", "close", "volume", "quote", "buy", "buy_quote"], index=pd.DatetimeIndex([]), dtype=float)
     f = pd.concat(got)
@@ -94,7 +97,7 @@ def spot(sym: str, a, b) -> pd.DataFrame | None:
         f = zipped(SPOT / f"{s}/5m/{s}-5m-{m}.zip")
         if f is not None:
             f.columns = COLS
-            f.index = pd.to_datetime(f.open_time, unit="ms") + pd.Timedelta(minutes=5)
+            f.index = pd.to_datetime(f.open_time.where(f.open_time < 10**14, f.open_time // 1000), unit="ms") + pd.Timedelta(minutes=5)
             got.append(f[f.volume > 0][["high", "close"]].astype(float) * (1000 if s != sym else 1))
     if not got:
         return None

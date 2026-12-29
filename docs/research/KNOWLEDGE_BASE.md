@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
-| Pre-registered follow-up tests | 58 | 0 |
+| Pre-registered follow-up tests | 59 | 0 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **294** | **0** |
+| **All entries** | **295** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -40,12 +40,12 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 120 |
+| Why it did not pass (main reason) | Tests, of 121 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 30 |
 | no edge before costs (`no_gross_edge`) | 19 |
 | the return is the benchmark's (`benchmark_beta`) | 15 |
-| the sample cannot decide (`low_power`) | 14 |
+| the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
@@ -239,6 +239,10 @@ From the first round of the research center (28 Dec 2026):
 42. **Power measured on real outcomes must be centred within each year.** In the same test a script that centred over three years showed the skeptic where the last year lay before the plan was frozen. The head then set the bar himself, without knowing the figure.
 43. **Take the scatter from the event's own kind of cases.** `ef_gap_auction` planned with calm stand-ins: 3.6 bp of error, 48 chances in 100. Gap stocks gave 5.8 bp and about 29 in 100. Without such cases multiply the error by 1.5 to 2 and say so.
 44. **Ask of every exclusion when it is known.** Three reasonable-looking repairs of the same test looked past the entry; dropping days with heavy trading after the auction would have added 5 bp to the result.
+45. **Weigh a figure on record the way an account pays it, before it becomes a card.** A warning of -60 bp weighed by weeks was 36 bp case by case, and costs took 29 (`cr_climax_short`, dropped before any figure).
+46. **For a short, the median and the share of wins say nothing about money.** `cr_new_perp_short` won 64 times in 100 with a median of +9.8% and earned nothing: the gain is bounded, the loss is the stake.
+47. **Ask whether the years that judge hold the same kind of case.** In that test known coins were half of the development and 14 of 270 in the read.
+48. **Test memory and running time at the real size before the freeze,** on made-up numbers. The read of `ml_coin_week_rank_v2` broke off once because a limit in frozen code was 0.1 GB too low.
 
 ### Drawdown rules: what the records say
 
@@ -396,7 +400,7 @@ Counts:
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
-| Long and short premia across assets |  | 3 | 3 |  | 1 |  | 7 |
+| Long and short premia across assets |  | 4 | 3 |  | 1 |  | 8 |
 | Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 5 | 1 | 21 |  | 34 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
@@ -670,6 +674,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 | `coin_america_fade` | What faded in the book on American coin demand | exploratory | Rank correlation with the next five days by year 2021 to 2024. Price gap 0.046, 0.002, 0.017, 0.004 (all 0.015, t 1.9). Volume share 0.054, 0.024, 0.… | Exploratory, no tier. Shown: the volume share ranked coins to 2024. Not shown: that it still does, that the p… | faded after the first sample |
 | `coin_america_market_filter` | Less long in a falling market, less short in a rising one, on the book of American coin d… | exploratory | 2021 to 2024 after 5 bp, main form (EMA 20/200, 4% band, half size): 24.4% a year with a largest loss of 21.9% against 20.2% and 9.4% unchanged; Shar… | Exploratory, no tier. NO USE by the reading fixed beforehand: no form beats the unchanged book for its risk,… | a simpler rule does as well |
 | `cr_fall_goes_on` | Shorting a coin after a deep fall, against five coins like it | pre-registered test | 0.74 [-0.13, 1.68] Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation) | Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the s… | the sample cannot decide |
+| `cr_new_perp_short` | Shorting a coin in the week after its first perpetual, against the ten most traded coins | pre-registered test | 0.05 [-1.37, 1.47] Sharpe ratio of the account in the read, after costs (95% interval); the claim itself is +0.14% a case, 95% interval -5.3 to +5.5% | NOT SHOWN by the frozen plan; Tier C. More than 5.0% a case before costs is excluded, the 3.9% assumed is unl… | the sample cannot decide |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 

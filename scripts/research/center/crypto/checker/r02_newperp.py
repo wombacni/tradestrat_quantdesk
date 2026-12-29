@@ -2,13 +2,18 @@
 """Checker's own recomputation of step 1 of the plan cr_new_perp_short (2021 to 2024), from the raw files.
 
     python r02_newperp.py <folder for the case tables> [second]
+    python r02_newperp.py <folder for the case tables> second read     # the one read, 2025 and 2026
+    python r02_newperp.py <folder for the case tables> second third read
+
+"third" mends two faults found in comparing the read: the like day of comparison 2 has its
+decision inside the period, and a forced closing is booked when its 5-minute bar ends.
 
 "second" mends two faults of the first run, found in the comparison: the move of a day needs a
 traded day before it (not a close days old), and the hour of the crash frees the place and books
 the exit costs of that hour. Without the word the first figures come out again.
 
 Written from the plan (sections 2 to 10) and the checker's column "I take". No code of newperp/ is used.
-Choices where both are silent are marked CHOICE. No file of a month after 2024-12 is opened.
+Choices where both are silent are marked CHOICE. No file of a month after the period is opened.
 Time: hour index i is the bar that opens i hours after 1 Jan 2020; it ends at time i + 1.
 """
 
@@ -33,11 +38,16 @@ UM = STORE / "raw/data/futures/um/monthly"
 BOOK = STORE / "reduced/data/futures/um/daily/bookDepth"
 ORIGIN = pd.Timestamp("2020-01-01")
 ORIGIN_MS = ORIGIN.value // 1_000_000
-END = pd.Timestamp("2025-01-01")
+READ = (
+    "read" in sys.argv[2:]
+)  # 1 January 2025 to 30 November 2026, on the head's order of 2026-12-29 02:18 UTC
+THIRD = "third" in sys.argv[2:]
+START = pd.Timestamp("2025-01-01" if READ else "2021-01-01")
+END = pd.Timestamp("2026-12-01" if READ else "2025-01-01")
 NH = int((END - ORIGIN) / pd.Timedelta("1h"))
 ND = NH // 24
-LAST_MONTH = "2024-12"
-DEV0 = (pd.Timestamp("2021-01-01") - ORIGIN).days
+LAST_MONTH = "2026-11" if READ else "2024-12"
+DEV0 = (START - ORIGIN).days
 COLS = [
     "open_time",
     "open",
@@ -375,7 +385,8 @@ def simulate(
     out["short_alone"] = sp + sf + sc
     if paths:
         # hourly marks while the case is open: unit result at time t
-        times = np.arange(t0 + 1, int(np.ceil(t_short)))
+        late = 1 / 12 - 1e-9 if THIRD and forced_at is not None else 0
+        times = np.arange(t0 + 1, int(np.ceil(t_short + late)))
         h2, a2 = payments(sym, t0, te, p0)
         cs = np.concatenate([[0.0], np.cumsum(a2)])
         mark = (1 - c.px[times - 1] / p0) + cs[np.searchsorted(h2, times, side="right")] - cost_in
@@ -438,7 +449,8 @@ def account(cases: list[dict], stake=2500.0, crash=None, sims=None, places=5, fr
                 net = sims(r, h)
                 t_close = h + 1
                 crashed.append(r["symbol"])
-        end = int(np.ceil(t_close))
+        late = 1 / 12 - 1e-9 if THIRD and r["forced"] else 0
+        end = int(np.ceil(t_close + late))
         keep = times < end
         open_val[times[keep]] += stake * mark[keep]
         booked[end] += stake * net
@@ -447,9 +459,9 @@ def account(cases: list[dict], stake=2500.0, crash=None, sims=None, places=5, fr
     peak = np.maximum.accumulate(np.maximum(eq, 25000))
     dd = (eq - peak) / peak
     by_year, prev = {}, 25000.0
-    for y in range(2021, 2025):
+    for y in range(START.year, (END - pd.Timedelta("1D")).year + 1):
         a = (pd.Timestamp(f"{y}-01-01") - ORIGIN).days * 24 - DEV0 * 24
-        b = (pd.Timestamp(f"{y + 1}-01-01") - ORIGIN).days * 24 - DEV0 * 24
+        b = (min(pd.Timestamp(f"{y + 1}-01-01"), END) - ORIGIN).days * 24 - DEV0 * 24
         seg = eq[a : b + 1]
         pk = np.maximum.accumulate(seg)
         by_year[y] = {
@@ -464,12 +476,248 @@ def account(cases: list[dict], stake=2500.0, crash=None, sims=None, places=5, fr
         "taken": len(taken),
         "skipped": skipped,
         "end_equity": float(eq[-1]),
-        "money_a_year": float((eq[-1] - 25000) / 25000 / 4),
+        "money_a_year": float(
+            (eq[-1] - 25000) / 25000 / ((END - START).days / (365 if READ else 365.25))
+        ),
         "largest_loss": float(dd.min()),
         "sharpe_daily": float(daily.mean() / daily.std() * np.sqrt(365)),
         "years": by_year,
         "crash_closed": len(crashed),
     }, eq
+
+
+def the_cases(names: pd.DataFrame) -> tuple[list[dict], list[tuple]]:
+    # the cases
+    cases, dropped = [], []
+    for r in names.itertuples():
+        if r.symbol not in COINS:
+            if files("klines", r.symbol, "1h"):
+                dropped.append((r.symbol, "not among the listed contracts"))
+            continue
+        c = COINS[r.symbol]
+        if not c.traded.any():
+            continue
+        first_day = int(np.argmax(c.traded)) // 24
+        full = [k for k in range(first_day, min(first_day + 4, ND)) if c.day_full[k]]
+        if not full:
+            dropped.append((r.symbol, "no full day"))
+            continue
+        D = full[0]
+        d = D + 1
+        if d < DEV0 or d * 24 + 169 > NH:
+            dropped.append((r.symbol, "outside the period"))
+            continue
+        if c.day_usd[D] < 10e6:
+            dropped.append((r.symbol, "under 10 million"))
+            continue
+        known = bool(r.spot_first_month) and r.spot_first_month < r.first_month
+        cases.append({"symbol": r.symbol, "d": d, "usd": float(c.day_usd[D]), "known": known})
+    cases.sort(key=lambda r: (r["d"], r["symbol"]))
+    return cases, dropped
+
+
+def old_days(cases: list[dict], listed: list[str], second: bool) -> None:
+    """Comparison 2: old coins on a like day."""
+    used: set = set()
+    for r in cases:
+        s, D, V = r["symbol"], r["d"] - 1, r["usd"]
+        c = COINS[s]
+        move = c.day_close[D] / c.day_close[D - 1] - 1
+        assert c.day_traded[D - 1]
+        r["move"] = float(move)
+        best = None
+        for o in listed:
+            k = COINS[o]
+            if o == s:
+                continue
+            for E in range(max(D - 45, 1), min(D + 46, ND)):
+                end_t = (E + 1) * 24 + 169
+                if end_t > NH or end_t <= DEV0 * 24 or (o, E) in used or (THIRD and E + 1 < DEV0):
+                    continue
+                if not k.day_full[E] or k.days_cum[E] < 60 or (second and not k.day_traded[E - 1]):
+                    continue
+                v = k.day_usd[E]
+                if not (V / 2 <= v <= V * 2):
+                    continue
+                m2 = k.day_close[E] / k.day_close[E - 1] - 1
+                if not abs(m2 - move) <= 0.05:
+                    continue
+                dist = abs(np.log2(v / V)) + abs(m2 - move) / 0.05
+                key = (dist, E, o)
+                if best is None or key < best:
+                    best = key
+        r["old_before"] = np.nan
+        r["old"] = ""
+        if best is None:
+            continue
+        _, E, o = best
+        used.add((o, E))
+        v = simulate(o, E + 1, the_ten(listed, E + 1, o))
+        if v is not None:
+            r["old_before"], r["old_net"], r["old"] = (
+                v["before"],
+                v["net"],
+                f"{o} {(ORIGIN + pd.Timedelta(days=E)).date()}",
+            )
+
+
+def load() -> tuple[list[str], pd.DataFrame]:
+    u = pd.read_csv(STORE / "plan/universe.csv", keep_default_na=False)
+    u = u[(u.market == "um") & (u.excluded == "") & ~u.symbol.str.contains("SETTLED")]
+    stop = set(
+        yaml.safe_load((ROOT / "config/research/crypto_base.yaml").read_text())["identity"][
+            "not_a_coin"
+        ]
+    )
+
+    def plain(b):
+        for p in ("1000000", "1000", "1M"):
+            if b.startswith(p) and len(b) > len(p):
+                return b[len(p) :]
+        return b
+
+    listed = sorted(
+        s
+        for s, b in zip(u.symbol, u.base, strict=True)
+        if plain(b) not in stop and files("klines", s, "1h")
+    )
+    names = pd.read_csv(
+        ROOT / "scripts/research/center/crypto/newperp/names.csv", keep_default_na=False
+    )
+    return listed, names[names["in"] == "in"]
+
+
+def read_main() -> None:
+    """The read: the items ordered for the checker and no other form of the rule."""
+    outdir = Path(sys.argv[1])
+    outdir.mkdir(parents=True, exist_ok=True)
+    listed, names = load()
+    for s in listed:
+        COINS[s] = Coin(s)
+    print("contracts loaded", len(listed))
+    cases, dropped = the_cases(names)
+    done = []
+    for r in cases:
+        ten = the_ten(listed, r["d"], r["symbol"])
+        assert len(ten) == 10, (r, ten)
+        res = simulate(r["symbol"], r["d"], ten, paths=True)
+        if res is None:
+            dropped.append((r["symbol"], "no fill"))
+            continue
+        r.update(res, ten=ten)
+        done.append(r)
+    cases = done
+    print("cases with a fill", len(cases))
+    for r in cases:
+        s, d = r["symbol"], r["d"]
+        r["loan"] = simulate(s, d, r["ten"], margin=0.5, order=2 * ORDER, paths=True)
+        d2 = d + 28
+        r["later_before"] = np.nan
+        if d2 * 24 + 169 <= NH and COINS[s].traded[d2 * 24]:
+            v = simulate(s, d2, the_ten(listed, d2, s))
+            if v is not None:
+                r["later_before"], r["later_how"], r["later_note"] = (
+                    v["before"],
+                    v["end_how"],
+                    "; ".join(v["note"]),
+                )
+    old_days(cases, listed, second=True)
+
+    T = pd.DataFrame(
+        [
+            {
+                "symbol": r["symbol"],
+                "decision": str((ORIGIN + pd.Timedelta(days=r["d"])).date()),
+                "known": r["known"],
+                "usd_first_day": r["usd"],
+                "net": r["net"],
+                "before": r["before"],
+                "short_price": r["short_price"],
+                "long_price": r["long_price"],
+                "funding": r["funding"],
+                "costs": r["costs"],
+                "end_how": r["end_how"],
+                "hours": r["t_close"] - r["t0"],
+                "half_spread_in_bp": r["half_spread_in"] * 1e4,
+                "book_in": r["book_in"],
+                "later_before": r["later_before"],
+                "old": r["old"],
+                "old_before": r["old_before"],
+                "net_loan": r["loan"]["net"],
+                "ten": " ".join(r["ten"]),
+                "note": "; ".join(r["note"]),
+            }
+            for r in cases
+        ]
+    )
+    acc, eq = account(cases)
+    acc_loan, eq_loan = account([{**r, **r["loan"]} for r in cases], stake=5000.0)
+    T["taken"] = T.symbol.isin(acc["symbols"])
+    T.to_csv(outdir / "check_cases.csv", index=False)
+    days = pd.date_range(START, periods=len(eq[::24]), freq="D")
+    pd.DataFrame({"equity_at_00": eq[::24], "loan_at_00": eq_loan[::24]}, days).to_csv(
+        outdir / "check_equity.csv"
+    )
+
+    wk = np.array([week(r["d"]) for r in cases])
+    net = T.net.to_numpy()
+    year = T.decision.str[:4].to_numpy()
+    sums = pd.Series(net).groupby(wk).sum()
+    top = sums.idxmax()
+    pair = T.later_before.notna().to_numpy()
+    pair2 = T.old_before.notna().to_numpy()
+    tenth = (pd.Timestamp("2025-10-10") - ORIGIN).days
+    shut = np.array([r["d"] <= tenth < r["d"] + 8 for r in cases])
+    main_ = cluster(net, wk)
+    w3 = without_best(net)
+    word = (
+        "AGAINST"
+        if main_["mean"] <= 0
+        else "CONFIRMED"
+        if main_["p"] <= 0.05
+        else "WORTH WATCHING"
+        if main_["p"] <= 0.10 and w3 > 0
+        else "NOT SHOWN"
+    )
+    for k in ("account", "loan"):
+        (acc if k == "account" else acc_loan).pop("symbols")
+    out = {
+        "word": word,
+        "main": main_,
+        "without_best3": w3,
+        "years": {
+            y: {
+                **cluster(net[year == y], wk[year == y]),
+                "forced": int((T.end_how[year == y] == "forced").sum()),
+            }
+            for y in ("2025", "2026")
+        },
+        "split": {
+            k: float(T[k].mean())
+            for k in ("short_price", "long_price", "funding", "costs", "before")
+        },
+        "ends": T.end_how.value_counts().to_dict(),
+        "lead_same_coins": cluster((T.before - T.later_before).to_numpy()[pair], wk[pair]),
+        "lead_old_coins": cluster((T.before - T.old_before).to_numpy()[pair2], wk[pair2]),
+        "no_old_coin": T.symbol[~pair2].tolist(),
+        "no_later": T.symbol[~pair].tolist(),
+        "top_week": [top, float(sums.max()), int((wk == top).sum())],
+        "without_top_week": cluster(net[wk != top], wk[wk != top]),
+        "open_10_oct": int(shut.sum()),
+        "without_open_10_oct": cluster(net[~shut], wk[~shut]),
+        "account": acc,
+        "account_loan": acc_loan,
+        "books_stored": int(T.book_in.sum()),
+        "half_spread_bp": float(T.half_spread_in_bp.mean()),
+        "loan_forced": int(sum(r["loan"]["forced"] for r in cases)),
+        "dropped": dropped,
+    }
+    (outdir / "check_figures.json").write_text(json.dumps(out, indent=1, default=float))
+    print(json.dumps({k: v for k, v in out.items() if k != "dropped"}, default=float))
+    print(
+        "dropped, not for a first bar before 2025:",
+        [(s, w) for s, w in dropped if w != "outside the period"],
+    )
 
 
 def main() -> None:
@@ -503,32 +751,7 @@ def main() -> None:
         COINS[s] = Coin(s)
     print("contracts loaded", len(listed))
 
-    # the cases
-    cases, dropped = [], []
-    for r in names.itertuples():
-        if r.symbol not in COINS:
-            if files("klines", r.symbol, "1h"):
-                dropped.append((r.symbol, "not among the listed contracts"))
-            continue
-        c = COINS[r.symbol]
-        if not c.traded.any():
-            continue
-        first_day = int(np.argmax(c.traded)) // 24
-        full = [k for k in range(first_day, min(first_day + 4, ND)) if c.day_full[k]]
-        if not full:
-            dropped.append((r.symbol, "no full day"))
-            continue
-        D = full[0]
-        d = D + 1
-        if d < DEV0 or d * 24 + 169 > NH:
-            dropped.append((r.symbol, "outside the period"))
-            continue
-        if c.day_usd[D] < 10e6:
-            dropped.append((r.symbol, "under 10 million"))
-            continue
-        known = bool(r.spot_first_month) and r.spot_first_month < r.first_month
-        cases.append({"symbol": r.symbol, "d": d, "usd": float(c.day_usd[D]), "known": known})
-    cases.sort(key=lambda r: (r["d"], r["symbol"]))
+    cases, dropped = the_cases(names)
     print("cases", len(cases))
 
     done = []
@@ -572,48 +795,7 @@ def main() -> None:
                     v["end_how"],
                 )
 
-    # comparison 2: old coins on a like day
-    used: set = set()
-    for r in cases:
-        s, D, V = r["symbol"], r["d"] - 1, r["usd"]
-        c = COINS[s]
-        move = c.day_close[D] / c.day_close[D - 1] - 1
-        assert c.day_traded[D - 1]
-        r["move"] = float(move)
-        best = None
-        for o in listed:
-            k = COINS[o]
-            if o == s:
-                continue
-            for E in range(max(D - 45, 1), min(D + 46, ND)):
-                end_t = (E + 1) * 24 + 169
-                if end_t > NH or end_t <= DEV0 * 24 or (o, E) in used:
-                    continue
-                if not k.day_full[E] or k.days_cum[E] < 60 or (second and not k.day_traded[E - 1]):
-                    continue
-                v = k.day_usd[E]
-                if not (V / 2 <= v <= V * 2):
-                    continue
-                m2 = k.day_close[E] / k.day_close[E - 1] - 1
-                if not abs(m2 - move) <= 0.05:
-                    continue
-                dist = abs(np.log2(v / V)) + abs(m2 - move) / 0.05
-                key = (dist, E, o)
-                if best is None or key < best:
-                    best = key
-        r["old_before"] = np.nan
-        r["old"] = ""
-        if best is None:
-            continue
-        _, E, o = best
-        used.add((o, E))
-        v = simulate(o, E + 1, the_ten(listed, E + 1, o))
-        if v is not None:
-            r["old_before"], r["old_net"], r["old"] = (
-                v["before"],
-                v["net"],
-                f"{o} {(ORIGIN + pd.Timedelta(days=E)).date()}",
-            )
+    old_days(cases, listed, second)
 
     # table of cases
     rows = []
@@ -780,4 +962,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    read_main() if READ else main()
