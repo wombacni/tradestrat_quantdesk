@@ -2,9 +2,9 @@
 
 ## Resume here
 
-**Round `crypto-r03`, scouting finished, 29 December 2026; it waits for the head's word on the cards. Nobody runs.** Page `rounds/crypto-r03.md`, cards `cr_two_venues`, `cr_gap_crowd`, data `ext/cr_hl_state` (sheet `cr_hl_state.md`, May 2023 to December 2024), counts `notes/crypto-r03_count.txt`, `_count2.txt`, checks `notes/crypto-r03_hl_check.txt`, scout `notes/crypto-r03_two_venues.md`. No return of any rule was computed; 2025 and 2026 not opened.
-Lead's advice: no test; both cards closed. If the head orders the look at the state of the gap in 2025 and 2026 (funding only, bar 28 points for the five widest coins): change `LAST` in `r03_hl_load.py` for the drawn days, then the same state table. If he approves a card instead: plan first, then the skeptic.
-The panels in the scratch folder can be built again with `CR3=<folder> r03_count.py panel` in a minute.
+**Round `crypto-r03`: the ordered look is done and recomputed, 29 December 2026; it waits for the head's word on `cr_two_venues`. Nobody runs.** By the letter above the bar (five widest of the day in 2026: 72 points, bar 28, on single days 42); what was left of the gap a week after choosing: 8, needed 14. Page `rounds/crypto-r03.md`, "Result of the look" and "What a test would need". Lead's advice: no test, close the card.
+Files: `notes/crypto-r03_look.txt`, `_look_before.txt`, `_look_fading.txt`, `_checker.md`, `_count.txt`, `_count2.txt`; data sheet `cr_hl_state.md`; code `r03_look.py`. Closed years seen: funding of 90 Mondays, nothing else.
+If the head orders a test: section "What a test would need" is the list; plan first, then the skeptic; no prices of 2025 and 2026 before the freeze. If he closes: status, entry (none written: no rule met data; the head may want one for the count) and feedback are his.
 
 **Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
@@ -26,6 +26,8 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r03): look run once, recomputed by the checker, four faults of mine mended, page and card corrected, report to the head.
+- 29 Dec 2026, lead (r03): plan of the ordered look written, days drawn, loading begun.
 - 29 Dec 2026, lead (r03): data loaded and checked, two counts, one scout, two cards, report to the head.
 - 29 Dec 2026, lead (r03): memory searched, page opened, data request to the head.
 - 29 Dec 2026, lead (r02): the one read, NOT SHOWN; recomputed twice; result page, entry, series; round handed in.

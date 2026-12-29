@@ -92,7 +92,7 @@ def count(least: str = "0.25") -> None:
     both = P["hl_mid_px"].notna() & P["bn_close"].notna()
     day = lambda x, how="sum": getattr(x.resample("1D", closed="right", label="right"), how)()  # noqa: E731
     usd = {"hl": P["hl_day_ntl_vlm"].resample("1D", closed="right", label="right").last(), "bn": day(P["bn_quote"])}
-    thin = np.fmin(usd["hl"], usd["bn"]).rolling(14, min_periods=10).median()
+    thin = np.minimum(usd["hl"], usd["bn"]).rolling(14, min_periods=10).median()
     hours = day(both, "sum")
     on = (hours >= 23) | (hours >= 13).mul(pd.Series(hours.index >= "2024-08-01", hours.index), axis=0)        # from August to November 2024 the files end early on most days
     size = {f"{m}m": on & (thin >= m * 1e6) for m in (0.1, 0.25, 1, 5)}
@@ -193,7 +193,7 @@ def count(least: str = "0.25") -> None:
     for n in (7, 14, 28):
         b = d.where(ok).rolling(n, min_periods=n).mean().shift(-n).iloc[14::n]
         for k in (5, 10, 20):
-            top = b.abs().apply(lambda r, k=k: r.nlargest(k).sum() / k, axis=1)
+            top = b.abs().apply(lambda r, k=k: r.nlargest(k).sum() / k if r.count() >= k else np.nan, axis=1)
             net = top - cost.reindex(top.index) * YEAR / n
             print(f"  {n} days, {k} coins: gross/2", (top.groupby(half(top.index)).mean() * 50).round(1).to_dict(), "| after costs/2", (net.groupby(half(net.index)).mean() * 50).round(1).to_dict())
 
@@ -209,7 +209,7 @@ def count(least: str = "0.25") -> None:
         two = a2.rolling(n, min_periods=n).mean().shift(-n).iloc[14::n].sub(cost2.iloc[14::n] * YEAR / n, axis=0)
         best = np.fmax(one, two)
         for k in (5, 10, 20):
-            net = best.apply(lambda r, k=k: r.nlargest(k).clip(lower=0).sum() / k, axis=1)
+            net = best.apply(lambda r, k=k: r.nlargest(k).clip(lower=0).sum() / k if r.count() >= k else np.nan, axis=1)
             print(f"  {n} days, {k} coins, after costs/2", (net.groupby(half(net.index)).mean() * 50).round(1).to_dict())
         print(f"  {n} days, every coin alike, before costs/2: gap", (d.where(ok).abs().mean(axis=1).groupby(H).mean() * 50).round(1).to_dict(), "| Hyperliquid's own funding, signed", (a2.mean(axis=1).groupby(H).mean() * 50).round(1).to_dict())
 

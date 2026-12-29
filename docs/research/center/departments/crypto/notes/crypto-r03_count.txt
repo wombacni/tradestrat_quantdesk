@@ -1,90 +1,90 @@
-Written by scripts/research/center/crypto/r03_count.py; states and scatters only, no return of a rule.
+Written by scripts/research/center/crypto/r03_count.py; states and scatters only, no return of a rule. Second version: two faults found by the checker mended (dollars must be known on both exchanges; empty last blocks of the ceiling left out).
 names on Hyperliquid 166 with the same coin on Binance 147
 not matched: ['BLAST', 'CANTO', 'FRIEND', 'FTT', 'HPOS', 'HYPE', 'MERL', 'MNT', 'NFTI', 'OX', 'PANDORA', 'PURR', 'REQ', 'RLB', 'SHIA', 'UNIBOT', 'USTC', 'kDOGS', 'kNEIRO']
 
 == 1. Coins on both exchanges, last day of each month; with so many dollars a day (middle of 14 days) on the thinner side
        2023-05  2023-06  2023-07  2023-08  2023-09  2023-10  2023-11  2023-12  2024-01  2024-02  2024-03  2024-04  2024-05  2024-06  2024-07  2024-08  2024-09  2024-10  2024-11  2024-12  2025-01
 both        25       26       32       39       43       60       76       83       93      100      105      111      114      119      119      123      126      131      135      140      140
-0.1m        25       26       32       39       42       58       74       83       92      100      105      111      111      115      108      113      119      122      132      138      138
-0.25m       25       23       31       38       33       55       60       77       85       96      105      108       98       90       85       88       97       92      121      123      123
-1m          25        6        8        9        8       26       23       45       49       69       79       70       53       49       44       46       54       50       73       80       74
-5m          21        2        2        2        0        4        5       10       14       31       36       25       18       12       11       13       19       17       36       32       30
+0.1m        21       26       31       39       42       52       73       83       92      100      105      109      111      114      107      113      117      120      131      138      138
+0.25m       21       23       30       38       33       49       59       77       85       96      105      106       98       89       84       88       95       90      120      123      123
+1m          21        6        8        9        8       21       22       45       49       69       79       68       53       48       43       46       53       48       72       80       74
+5m          17        2        2        2        0        0        4       10       14       31       36       24       18       11       11       13       18       15       35       32       30
 
 == 2. Cost: half-spread in bp, middle coin-day by half-year
 ### from here on: coins with 0.25 million dollars a day on the thinner exchange
-hl {'2023H1': {0.5: 8.53, 0.9: 13.12}, '2023H2': {0.5: 2.36, 0.9: 4.75}, '2024H1': {0.5: 2.34, 0.9: 7.16}, '2024H2': {0.5: 2.61, 0.9: 5.64}}
-bn {'2023H1': {0.5: 0.9, 0.9: 2.19}, '2023H2': {0.5: 1.16, 0.9: 3.14}, '2024H1': {0.5: 1.15, 0.9: 2.11}, '2024H2': {0.5: 1.39, 0.9: 2.42}}
+hl {'2023H1': {0.5: 8.61, 0.9: 13.24}, '2023H2': {0.5: 2.34, 0.9: 4.69}, '2024H1': {0.5: 2.33, 0.9: 7.14}, '2024H2': {0.5: 2.6, 0.9: 5.62}}
+bn {'2023H1': {0.5: 0.87, 0.9: 2.2}, '2023H2': {0.5: 1.14, 0.9: 3.1}, '2024H1': {0.5: 1.15, 0.9: 2.09}, '2024H2': {0.5: 1.39, 0.9: 2.41}}
 coin-days with hours filled in this way, by half-year: {'2023H1': 0, '2023H2': 1, '2024H1': 3, '2024H2': 10868} of {'2023H1': 1022, '2023H2': 9436, '2024H1': 19050, '2024H2': 23371}
 
 == 3. Gap in funding, Hyperliquid less Binance, points a year of one leg
 one day, size without sign:
          0.25  0.50  0.75   0.90   0.95   0.99
-2023H1  14.1  37.0  71.1  110.3  143.5  220.1
-2023H2  10.0  26.2  49.1   82.2  111.0  175.6
-2024H1   1.7   8.3  25.4   53.0   74.4  121.0
-2024H2   1.2   5.8  15.6   34.8   49.4   81.1
+2023H1  14.0  37.1  72.3  113.0  144.1  223.4
+2023H2   9.9  26.1  48.9   81.3  109.9  171.3
+2024H1   1.7   8.3  25.3   52.8   73.6  118.3
+2024H2   1.2   5.7  15.5   34.6   49.2   80.1
 mean of 7 days, without sign:
          0.25  0.50  0.75   0.90   0.95   0.99
-2023H1  14.5  34.8  62.0  101.1  122.5  182.7
-2023H2  12.6  27.1  46.3   71.6   88.0  122.4
-2024H1   2.9   9.0  23.8   45.5   60.7   91.0
-2024H2   2.3   5.9  14.5   29.0   39.2   57.4
-share of coin-days on which Hyperliquid is dearer: {'2023H1': 0.01, '2023H2': 0.16, '2024H1': 0.45, '2024H2': 0.52}
-funding of hl, points a year, quartiles: {'2023H1': {0.25: -73.6, 0.5: -30.5, 0.75: 4.0, 0.95: 32.2}, '2023H2': {0.25: -16.7, 0.5: 12.2, 0.75: 59.8, 0.95: 132.9}, '2024H1': {0.25: 10.9, 0.5: 12.6, 0.75: 44.6, 0.95: 123.0}, '2024H2': {0.25: 8.7, 0.5: 11.0, 0.75: 18.7, 0.95: 78.4}}
-funding of bn, points a year, quartiles: {'2023H1': {0.25: -2.2, 0.5: 6.1, 0.75: 10.9, 0.95: 10.9}, '2023H2': {0.25: 5.6, 0.5: 10.9, 0.75: 19.6, 0.95: 56.2}, '2024H1': {0.25: 10.6, 0.5: 10.9, 0.75: 24.2, 0.95: 84.1}, '2024H2': {0.25: 4.5, 0.5: 10.9, 0.75: 10.9, 0.95: 42.7}}
+2023H1  14.5  34.5  62.3  101.3  122.5  182.8
+2023H2  12.6  27.1  46.2   71.3   87.6  119.9
+2024H1   2.9   9.0  23.7   45.4   60.6   90.6
+2024H2   2.3   5.9  14.5   29.0   39.0   57.3
+share of coin-days on which Hyperliquid is dearer: {'2023H1': 0.01, '2023H2': 0.16, '2024H1': 0.45, '2024H2': 0.51}
+funding of hl, points a year, quartiles: {'2023H1': {0.25: -74.3, 0.5: -30.5, 0.75: 4.6, 0.95: 32.9}, '2023H2': {0.25: -16.1, 0.5: 12.4, 0.75: 60.1, 0.95: 133.1}, '2024H1': {0.25: 10.8, 0.5: 12.6, 0.75: 44.4, 0.95: 122.6}, '2024H2': {0.25: 8.7, 0.5: 11.0, 0.75: 18.6, 0.95: 77.9}}
+funding of bn, points a year, quartiles: {'2023H1': {0.25: -2.3, 0.5: 5.8, 0.75: 10.9, 0.95: 10.9}, '2023H2': {0.25: 5.7, 0.5: 10.9, 0.75: 20.0, 0.95: 56.2}, '2024H1': {0.25: 10.6, 0.5: 10.9, 0.75: 24.2, 0.95: 83.9}, '2024H2': {0.25: 4.5, 0.5: 10.9, 0.75: 10.9, 0.95: 42.5}}
 
 == 4. Cases: 7-day mean gap beyond the bar; a case ends when the 7-day mean falls under 3 points or turns, a new one needs that end
-beyond 10%: cases 1195, coins 145, start weeks 84, by half-year {'2023H1': 40, '2023H2': 236, '2024H1': 503, '2024H2': 416}, Hyperliquid dearer in 64%; life in days, middle 13, quartiles 7 to 28; coins beyond it on a day, middle {'2023H1': 21.0, '2023H2': 29.0, '2024H1': 36.5, '2024H2': 22.0}
-beyond 20%: cases 778, coins 142, start weeks 82, by half-year {'2023H1': 30, '2023H2': 197, '2024H1': 318, '2024H2': 233}, Hyperliquid dearer in 70%; life in days, middle 17, quartiles 9 to 37; coins beyond it on a day, middle {'2023H1': 16.0, '2023H2': 24.0, '2024H1': 19.0, '2024H2': 6.0}
-beyond 30%: cases 543, coins 135, start weeks 75, by half-year {'2023H1': 24, '2023H2': 166, '2024H1': 206, '2024H2': 147}, Hyperliquid dearer in 75%; life in days, middle 21, quartiles 11 to 42; coins beyond it on a day, middle {'2023H1': 12.0, '2023H2': 16.0, '2024H1': 11.0, '2024H2': 2.0}
-beyond 50%: cases 308, coins 114, start weeks 57, by half-year {'2023H1': 21, '2023H2': 114, '2024H1': 111, '2024H2': 62}, Hyperliquid dearer in 77%; life in days, middle 24, quartiles 12 to 45; coins beyond it on a day, middle {'2023H1': 8.0, '2023H2': 6.0, '2024H1': 2.0, '2024H2': 0.0}
-beyond 100%: cases 70, coins 49, start weeks 27, by half-year {'2023H1': 10, '2023H2': 36, '2024H1': 20, '2024H2': 4}, Hyperliquid dearer in 71%; life in days, middle 26, quartiles 14 to 58; coins beyond it on a day, middle {'2023H1': 0.0, '2023H2': 0.0, '2024H1': 0.0, '2024H2': 0.0}
+beyond 10%: cases 1183, coins 145, start weeks 84, by half-year {'2023H1': 40, '2023H2': 228, '2024H1': 501, '2024H2': 414}, Hyperliquid dearer in 64%; life in days, middle 13, quartiles 7 to 28; coins beyond it on a day, middle {'2023H1': 21.0, '2023H2': 28.5, '2024H1': 36.0, '2024H2': 22.0}
+beyond 20%: cases 767, coins 142, start weeks 83, by half-year {'2023H1': 30, '2023H2': 190, '2024H1': 316, '2024H2': 231}, Hyperliquid dearer in 71%; life in days, middle 17, quartiles 9 to 37; coins beyond it on a day, middle {'2023H1': 16.0, '2023H2': 23.5, '2024H1': 19.0, '2024H2': 6.0}
+beyond 30%: cases 533, coins 134, start weeks 74, by half-year {'2023H1': 24, '2023H2': 160, '2024H1': 203, '2024H2': 146}, Hyperliquid dearer in 76%; life in days, middle 21, quartiles 11 to 42; coins beyond it on a day, middle {'2023H1': 12.0, '2023H2': 16.0, '2024H1': 10.0, '2024H2': 2.0}
+beyond 50%: cases 300, coins 111, start weeks 57, by half-year {'2023H1': 21, '2023H2': 111, '2024H1': 109, '2024H2': 59}, Hyperliquid dearer in 77%; life in days, middle 25, quartiles 12 to 45; coins beyond it on a day, middle {'2023H1': 8.0, '2023H2': 6.0, '2024H1': 2.0, '2024H2': 0.0}
+beyond 100%: cases 66, coins 46, start weeks 24, by half-year {'2023H1': 10, '2023H2': 33, '2024H1': 19, '2024H2': 4}, Hyperliquid dearer in 73%; life in days, middle 28, quartiles 15 to 59; coins beyond it on a day, middle {'2023H1': 0.0, '2023H2': 0.0, '2024H1': 0.0, '2024H2': 0.0}
 
 == 5. How the gap lasts: slope of the mean of days 2 to N+1 after on the mean of the 7 days before, both centred within coin and half-year; and centred within half-year only
-3 days | within the coin {'2023H1': 0.29, '2023H2': 0.68, '2024H1': 0.4, '2024H2': 0.47} | between coins {'2023H1': 0.65, '2023H2': 0.74, '2024H1': 0.48, '2024H2': 0.58}
-7 days | within the coin {'2023H1': 0.03, '2023H2': 0.61, '2024H1': 0.32, '2024H2': 0.38} | between coins {'2023H1': 0.52, '2023H2': 0.68, '2024H1': 0.42, '2024H2': 0.49}
-14 days | within the coin {'2023H1': -0.3, '2023H2': 0.53, '2024H1': 0.26, '2024H2': 0.29} | between coins {'2023H1': 0.33, '2023H2': 0.61, '2024H1': 0.36, '2024H2': 0.41}
-28 days | within the coin {'2023H1': -0.28, '2023H2': 0.43, '2024H1': 0.18, '2024H2': 0.29} | between coins {'2023H1': 0.24, '2023H2': 0.51, '2024H1': 0.29, '2024H2': 0.45}
+3 days | within the coin {'2023H1': 0.27, '2023H2': 0.68, '2024H1': 0.41, '2024H2': 0.47} | between coins {'2023H1': 0.65, '2023H2': 0.75, '2024H1': 0.5, '2024H2': 0.58}
+7 days | within the coin {'2023H1': 0.02, '2023H2': 0.61, '2024H1': 0.33, '2024H2': 0.38} | between coins {'2023H1': 0.52, '2023H2': 0.69, '2024H1': 0.43, '2024H2': 0.49}
+14 days | within the coin {'2023H1': -0.3, '2023H2': 0.54, '2024H1': 0.26, '2024H2': 0.29} | between coins {'2023H1': 0.33, '2023H2': 0.62, '2024H1': 0.37, '2024H2': 0.42}
+28 days | within the coin {'2023H1': -0.28, '2023H2': 0.44, '2024H1': 0.18, '2024H2': 0.29} | between coins {'2023H1': 0.24, '2023H2': 0.51, '2024H1': 0.3, '2024H2': 0.45}
 
 == 6. Drift of the price gap (middle of Hyperliquid's book over Binance's last trade), change over N days in bp, scatter centred within coin and half-year
-1 days: deviation {'2023H1': 11.6, '2023H2': 17.7, '2024H1': 21.7, '2024H2': 47.1} | 1 and 99 of 100 {'2023H1': {0.01: -32.0, 0.99: 33.0}, '2023H2': {0.01: -48.0, 0.99: 49.0}, '2024H1': {0.01: -58.0, 0.99: 58.0}, '2024H2': {0.01: -119.0, 0.99: 166.0}}
-7 days: deviation {'2023H1': 11.8, '2023H2': 18.0, '2024H1': 22.5, '2024H2': 43.8} | 1 and 99 of 100 {'2023H1': {0.01: -27.0, 0.99: 29.0}, '2023H2': {0.01: -46.0, 0.99: 50.0}, '2024H1': {0.01: -62.0, 0.99: 59.0}, '2024H2': {0.01: -111.0, 0.99: 165.0}}
-14 days: deviation {'2023H1': 11.8, '2023H2': 17.7, '2024H1': 22.3, '2024H2': 55.8} | 1 and 99 of 100 {'2023H1': {0.01: -30.0, 0.99: 29.0}, '2023H2': {0.01: -48.0, 0.99: 45.0}, '2024H1': {0.01: -61.0, 0.99: 59.0}, '2024H2': {0.01: -201.0, 0.99: 155.0}}
-28 days: deviation {'2023H1': 12.1, '2023H2': 17.2, '2024H1': 23.6, '2024H2': 53.0} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 31.0}, '2023H2': {0.01: -44.0, 0.99: 45.0}, '2024H1': {0.01: -66.0, 0.99: 64.0}, '2024H2': {0.01: -149.0, 0.99: 173.0}}
+1 days: deviation {'2023H1': 11.7, '2023H2': 17.6, '2024H1': 21.7, '2024H2': 46.7} | 1 and 99 of 100 {'2023H1': {0.01: -32.0, 0.99: 33.0}, '2023H2': {0.01: -47.0, 0.99: 48.0}, '2024H1': {0.01: -57.0, 0.99: 58.0}, '2024H2': {0.01: -117.0, 0.99: 165.0}}
+7 days: deviation {'2023H1': 11.9, '2023H2': 17.9, '2024H1': 22.5, '2024H2': 43.7} | 1 and 99 of 100 {'2023H1': {0.01: -27.0, 0.99: 30.0}, '2023H2': {0.01: -46.0, 0.99: 50.0}, '2024H1': {0.01: -61.0, 0.99: 59.0}, '2024H2': {0.01: -108.0, 0.99: 164.0}}
+14 days: deviation {'2023H1': 11.8, '2023H2': 17.6, '2024H1': 22.3, '2024H2': 55.2} | 1 and 99 of 100 {'2023H1': {0.01: -30.0, 0.99: 29.0}, '2023H2': {0.01: -48.0, 0.99: 44.0}, '2024H1': {0.01: -61.0, 0.99: 59.0}, '2024H2': {0.01: -199.0, 0.99: 153.0}}
+28 days: deviation {'2023H1': 12.2, '2023H2': 17.2, '2024H1': 23.6, '2024H2': 52.7} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 31.0}, '2023H2': {0.01: -44.0, 0.99: 44.0}, '2024H1': {0.01: -65.0, 0.99: 64.0}, '2024H2': {0.01: -149.0, 0.99: 170.0}}
 distance of the hourly price gap from its middle of the past week, bp, quantiles:
          0.500  0.900  0.990  0.999
-2023H1    4.4   15.0   36.9   93.3
-2023H2    5.2   18.2   48.0  107.7
-2024H1    6.4   21.0   52.6  124.9
-2024H2    6.7   22.8   71.4  207.5
-hours beyond 30, 60, 100 bp by half-year: {30: {'2023H1': 350, '2023H2': 6275, '2024H1': 18738, '2024H2': 23430}, 60: {'2023H1': 55, '2023H2': 1068, '2024H1': 2815, '2024H2': 5604}, 100: {'2023H1': 19, '2023H2': 239, '2024H1': 694, '2024H2': 2055}}
+2023H1    4.5   15.2   37.3   94.9
+2023H2    5.1   18.0   47.6  106.9
+2024H1    6.3   20.9   52.3  123.8
+2024H2    6.7   22.7   71.2  206.7
+hours beyond 30, 60, 100 bp by half-year: {30: {'2023H1': 349, '2023H2': 5973, '2024H1': 18352, '2024H2': 23108}, 60: {'2023H1': 55, '2023H2': 1012, '2024H1': 2753, '2024H2': 5529}, 100: {'2023H1': 19, '2023H2': 228, '2024H1': 681, '2024H2': 2030}}
 
 == 7. How far the coin itself runs while a pair is held (highest and lowest price in N days, coin-days with a 7-day gap beyond 20 points)
 7 days: rises past 25, 50, 90%: [2.6, 0.7, 0.2] falls past 25, 50%: [1.6, 0.0] of 100 coin-days, n 87024
-14 days: rises past 25, 50, 90%: [4.7, 1.7, 0.6] falls past 25, 50%: [3.4, 0.2] of 100 coin-days, n 87024
-28 days: rises past 25, 50, 90%: [6.5, 3.1, 1.3] falls past 25, 50%: [4.5, 0.4] of 100 coin-days, n 87024
+14 days: rises past 25, 50, 90%: [4.6, 1.7, 0.5] falls past 25, 50%: [3.3, 0.2] of 100 coin-days, n 87024
+28 days: rises past 25, 50, 90%: [6.4, 3.0, 1.3] falls past 25, 50%: [4.5, 0.4] of 100 coin-days, n 87024
 
 == 8. Ceiling with full knowledge of the future funding (no rule can reach it): each block of N days the K coins with the largest gap of THAT block; points a year on all money, both legs paid in full
-round trip of a pair, bp of one leg, by half-year: {'2023H1': 37.7, '2023H2': 26.4, '2024H1': 26.0, '2024H2': 26.4}
-  7 days, 5 coins: gross/2 {'2023H1': 53.2, '2023H2': 36.5, '2024H1': 27.5, '2024H2': 17.1} | after costs/2 {'2023H1': 44.3, '2023H2': 29.2, '2024H1': 20.5, '2024H2': 10.1}
-  7 days, 10 coins: gross/2 {'2023H1': 44.0, '2023H2': 30.4, '2024H1': 22.9, '2024H2': 14.1} | after costs/2 {'2023H1': 35.1, '2023H2': 23.1, '2024H1': 15.9, '2024H2': 7.1}
-  7 days, 20 coins: gross/2 {'2023H1': 31.2, '2023H2': 23.8, '2024H1': 18.6, '2024H2': 11.4} | after costs/2 {'2023H1': 22.3, '2023H2': 16.4, '2024H1': 11.6, '2024H2': 4.4}
-  14 days, 5 coins: gross/2 {'2023H1': 51.7, '2023H2': 31.8, '2024H1': 23.1, '2024H2': 14.1} | after costs/2 {'2023H1': 47.3, '2023H2': 28.1, '2024H1': 19.6, '2024H2': 10.7}
-  14 days, 10 coins: gross/2 {'2023H1': 42.7, '2023H2': 27.2, '2024H1': 19.5, '2024H2': 11.9} | after costs/2 {'2023H1': 38.3, '2023H2': 23.5, '2024H1': 16.0, '2024H2': 8.4}
-  14 days, 20 coins: gross/2 {'2023H1': 29.8, '2023H2': 21.5, '2024H1': 16.1, '2024H2': 9.9} | after costs/2 {'2023H1': 25.3, '2023H2': 17.8, '2024H1': 12.6, '2024H2': 6.4}
-  28 days, 5 coins: gross/2 {'2023H1': 49.4, '2023H2': 29.2, '2024H1': 20.5, '2024H2': 11.2} | after costs/2 {'2023H1': 47.4, '2023H2': 27.4, '2024H1': 18.8, '2024H2': 9.5}
-  28 days, 10 coins: gross/2 {'2023H1': 40.5, '2023H2': 25.1, '2024H1': 17.4, '2024H2': 9.6} | after costs/2 {'2023H1': 38.6, '2023H2': 23.2, '2024H1': 15.6, '2024H2': 7.9}
-  28 days, 20 coins: gross/2 {'2023H1': 28.0, '2023H2': 19.8, '2024H1': 14.2, '2024H2': 8.2} | after costs/2 {'2023H1': 26.0, '2023H2': 17.9, '2024H1': 12.5, '2024H2': 6.4}
+round trip of a pair, bp of one leg, by half-year: {'2023H1': 37.7, '2023H2': 26.3, '2024H1': 25.9, '2024H2': 26.4}
+  7 days, 5 coins: gross/2 {'2023H1': 53.2, '2023H2': 35.1, '2024H1': 26.4, '2024H2': 17.7} | after costs/2 {'2023H1': 44.3, '2023H2': 27.8, '2024H1': 19.5, '2024H2': 10.7}
+  7 days, 10 coins: gross/2 {'2023H1': 43.9, '2023H2': 29.5, '2024H1': 22.3, '2024H2': 14.6} | after costs/2 {'2023H1': 35.0, '2023H2': 22.1, '2024H1': 15.3, '2024H2': 7.6}
+  7 days, 20 coins: gross/2 {'2023H1': 30.6, '2023H2': 23.6, '2024H1': 18.3, '2024H2': 11.8} | after costs/2 {'2023H1': 21.7, '2023H2': 16.3, '2024H1': 11.3, '2024H2': 4.8}
+  14 days, 5 coins: gross/2 {'2023H1': 51.7, '2023H2': 31.5, '2024H1': 23.1, '2024H2': 14.8} | after costs/2 {'2023H1': 47.3, '2023H2': 27.8, '2024H1': 19.6, '2024H2': 11.4}
+  14 days, 10 coins: gross/2 {'2023H1': 42.5, '2023H2': 26.8, '2024H1': 19.5, '2024H2': 12.7} | after costs/2 {'2023H1': 38.1, '2023H2': 23.1, '2024H1': 16.0, '2024H2': 9.2}
+  14 days, 20 coins: gross/2 {'2023H1': 29.2, '2023H2': 22.2, '2024H1': 16.1, '2024H2': 10.5} | after costs/2 {'2023H1': 24.8, '2023H2': 18.5, '2024H1': 12.6, '2024H2': 7.1}
+  28 days, 5 coins: gross/2 {'2023H1': 49.4, '2023H2': 29.0, '2024H1': 20.5, '2024H2': 13.5} | after costs/2 {'2023H1': 47.4, '2023H2': 27.2, '2024H1': 18.8, '2024H2': 11.8}
+  28 days, 10 coins: gross/2 {'2023H1': 40.5, '2023H2': 24.4, '2024H1': 17.4, '2024H2': 11.5} | after costs/2 {'2023H1': 38.6, '2023H2': 22.5, '2024H1': 15.6, '2024H2': 9.8}
+  28 days, 20 coins: gross/2 {'2023H1': 28.0, '2023H2': 21.3, '2024H1': 14.2, '2024H2': 9.8} | after costs/2 {'2023H1': 26.0, '2023H2': 19.4, '2024H1': 12.5, '2024H2': 8.1}
 
 == 8b. The same ceiling when the long side may also be the coin itself at Binance (10 bp a side, no funding), only while Hyperliquid is short; coins with a spot market there: 129 of 147
-  14 days, 5 coins, after costs/2 {'2023H1': 47.3, '2023H2': 32.6, '2024H1': 28.8, '2024H2': 14.3}
-  14 days, 10 coins, after costs/2 {'2023H1': 38.3, '2023H2': 27.9, '2024H1': 25.2, '2024H2': 12.1}
-  14 days, 20 coins, after costs/2 {'2023H1': 25.5, '2023H2': 22.2, '2024H1': 21.4, '2024H2': 9.9}
-  14 days, every coin alike, before costs/2: gap {'2023H1': 24.5, '2023H2': 17.1, '2024H1': 9.7, '2024H2': 5.9} | Hyperliquid's own funding, signed {'2023H1': -20.6, '2023H2': -0.7, '2024H1': 14.8, '2024H2': 7.3}
-  28 days, 5 coins, after costs/2 {'2023H1': 47.4, '2023H2': 32.1, '2024H1': 28.4, '2024H2': 13.8}
-  28 days, 10 coins, after costs/2 {'2023H1': 38.6, '2023H2': 27.9, '2024H1': 25.0, '2024H2': 12.0}
-  28 days, 20 coins, after costs/2 {'2023H1': 26.2, '2023H2': 22.3, '2024H1': 21.4, '2024H2': 10.4}
-  28 days, every coin alike, before costs/2: gap {'2023H1': 24.5, '2023H2': 17.1, '2024H1': 9.7, '2024H2': 5.9} | Hyperliquid's own funding, signed {'2023H1': -20.6, '2023H2': -0.7, '2024H1': 14.8, '2024H2': 7.3}
+  14 days, 5 coins, after costs/2 {'2023H1': 47.3, '2023H2': 32.4, '2024H1': 28.8, '2024H2': 15.0}
+  14 days, 10 coins, after costs/2 {'2023H1': 38.1, '2023H2': 27.5, '2024H1': 25.1, '2024H2': 12.8}
+  14 days, 20 coins, after costs/2 {'2023H1': 24.9, '2023H2': 23.1, '2024H1': 21.3, '2024H2': 10.6}
+  14 days, every coin alike, before costs/2: gap {'2023H1': 24.5, '2023H2': 16.7, '2024H1': 9.6, '2024H2': 5.8} | Hyperliquid's own funding, signed {'2023H1': -20.5, '2023H2': 1.2, '2024H1': 14.9, '2024H2': 7.3}
+  28 days, 5 coins, after costs/2 {'2023H1': 47.4, '2023H2': 31.9, '2024H1': 28.4, '2024H2': 16.5}
+  28 days, 10 coins, after costs/2 {'2023H1': 38.6, '2023H2': 27.3, '2024H1': 25.0, '2024H2': 14.4}
+  28 days, 20 coins, after costs/2 {'2023H1': 26.2, '2023H2': 24.4, '2024H1': 21.4, '2024H2': 12.5}
+  28 days, every coin alike, before costs/2: gap {'2023H1': 24.5, '2023H2': 16.7, '2024H1': 9.6, '2024H2': 5.8} | Hyperliquid's own funding, signed {'2023H1': -20.5, '2023H2': 1.2, '2024H1': 14.9, '2024H2': 7.3}
 
 == 9. Single payments at Binance (4 or 8 hours) so large that they pay a round trip alone
 beyond 0.2%: payments {'2023H2': 316, '2024H1': 107, '2024H2': 109} coins 52 days 198
@@ -93,107 +93,107 @@ beyond 0.5%: payments {'2023H2': 158, '2024H1': 40, '2024H2': 33} coins 31 days 
 beyond 1.0%: payments {'2023H2': 77, '2024H1': 18, '2024H2': 6} coins 16 days 46
 
 == 10. A coin after a wide gap in funding, against the mean coin: cases (a new one after 14 days) and scatter
-beyond 30%, 3 days: cases 1048 {'2023H1': 45, '2023H2': 400, '2024H1': 379, '2024H2': 224}, weeks 79, deviation 12.3%, error 0.38%, seen in 80 of 100 0.9%
-beyond 30%, 7 days: cases 1041 {'2023H1': 45, '2023H2': 400, '2024H1': 379, '2024H2': 217}, weeks 79, deviation 21.1%, error 0.65%, seen in 80 of 100 1.6%
-beyond 30%, 14 days: cases 1031 {'2023H1': 45, '2023H2': 400, '2024H1': 378, '2024H2': 208}, weeks 77, deviation 33.1%, error 1.03%, seen in 80 of 100 2.6%
-beyond 50%, 3 days: cases 526 {'2023H1': 30, '2023H2': 225, '2024H1': 196, '2024H2': 75}, weeks 62, deviation 11.3%, error 0.49%, seen in 80 of 100 1.2%
-beyond 50%, 7 days: cases 521 {'2023H1': 30, '2023H2': 225, '2024H1': 196, '2024H2': 70}, weeks 62, deviation 17.1%, error 0.75%, seen in 80 of 100 1.9%
-beyond 50%, 14 days: cases 519 {'2023H1': 30, '2023H2': 225, '2024H1': 196, '2024H2': 68}, weeks 61, deviation 31.1%, error 1.37%, seen in 80 of 100 3.4%
-beyond 100%, 3 days: cases 85 {'2023H1': 13, '2023H2': 48, '2024H1': 21, '2024H2': 3}, weeks 29, deviation 14.3%, error 1.55%, seen in 80 of 100 3.9%
-beyond 100%, 7 days: cases 83 {'2023H1': 13, '2023H2': 48, '2024H1': 21, '2024H2': 1}, weeks 28, deviation 23.0%, error 2.53%, seen in 80 of 100 6.3%
-beyond 100%, 14 days: cases 83 {'2023H1': 13, '2023H2': 48, '2024H1': 21, '2024H2': 1}, weeks 28, deviation 43.1%, error 4.73%, seen in 80 of 100 11.8%
+beyond 30%, 3 days: cases 1033 {'2023H1': 45, '2023H2': 391, '2024H1': 375, '2024H2': 222}, weeks 78, deviation 12.6%, error 0.39%, seen in 80 of 100 1.0%
+beyond 30%, 7 days: cases 1026 {'2023H1': 45, '2023H2': 391, '2024H1': 375, '2024H2': 215}, weeks 77, deviation 20.7%, error 0.65%, seen in 80 of 100 1.6%
+beyond 30%, 14 days: cases 1018 {'2023H1': 45, '2023H2': 391, '2024H1': 374, '2024H2': 208}, weeks 76, deviation 33.2%, error 1.04%, seen in 80 of 100 2.6%
+beyond 50%, 3 days: cases 515 {'2023H1': 30, '2023H2': 220, '2024H1': 193, '2024H2': 72}, weeks 62, deviation 10.9%, error 0.48%, seen in 80 of 100 1.2%
+beyond 50%, 7 days: cases 512 {'2023H1': 30, '2023H2': 220, '2024H1': 193, '2024H2': 69}, weeks 62, deviation 16.8%, error 0.74%, seen in 80 of 100 1.9%
+beyond 50%, 14 days: cases 511 {'2023H1': 30, '2023H2': 220, '2024H1': 193, '2024H2': 68}, weeks 61, deviation 31.7%, error 1.40%, seen in 80 of 100 3.5%
+beyond 100%, 3 days: cases 81 {'2023H1': 13, '2023H2': 45, '2024H1': 20, '2024H2': 3}, weeks 26, deviation 14.4%, error 1.60%, seen in 80 of 100 4.0%
+beyond 100%, 7 days: cases 79 {'2023H1': 13, '2023H2': 45, '2024H1': 20, '2024H2': 1}, weeks 25, deviation 23.4%, error 2.63%, seen in 80 of 100 6.6%
+beyond 100%, 14 days: cases 79 {'2023H1': 13, '2023H2': 45, '2024H1': 20, '2024H2': 1}, weeks 25, deviation 43.7%, error 4.91%, seen in 80 of 100 12.2%
 
 == 11. Ranking the coins, best fifth long, worst fifth short, a seventh renewed each day, all money split between both sides
 gap in funding, 7 days: days 581, weeks 83, deviation 16% a year, seen in 80 of 100 31% a year (with two more years 21%); chance for 20%: 49, 10%: 20; turned over 56 times, cost at 7 bp 4% a year; coins ranked 85
-change of open interest there against here, 7 days: days 581, weeks 83, deviation 11% a year, seen in 80 of 100 21% a year (with two more years 14%); chance for 20%: 76, 10%: 32; turned over 93 times, cost at 7 bp 7% a year; coins ranked 85
+change of open interest there against here, 7 days: days 581, weeks 83, deviation 11% a year, seen in 80 of 100 21% a year (with two more years 14%); chance for 20%: 77, 10%: 32; turned over 93 times, cost at 7 bp 6% a year; coins ranked 85
 change of trading there against here, 7 days: days 581, weeks 83, deviation 12% a year, seen in 80 of 100 24% a year (with two more years 16%); chance for 20%: 67, 10%: 27; turned over 95 times, cost at 7 bp 7% a year; coins ranked 85
-Binance funding alone, 7 days: days 581, weeks 83, deviation 19% a year, seen in 80 of 100 38% a year (with two more years 25%); chance for 20%: 37, 10%: 16; turned over 50 times, cost at 7 bp 3% a year; coins ranked 86
-strength of 28 days: days 562, weeks 80, deviation 23% a year, seen in 80 of 100 46% a year (with two more years 30%); chance for 20%: 29, 10%: 14; turned over 45 times, cost at 7 bp 3% a year; coins ranked 84
+Binance funding alone, 7 days: days 581, weeks 83, deviation 19% a year, seen in 80 of 100 37% a year (with two more years 25%); chance for 20%: 38, 10%: 16; turned over 50 times, cost at 7 bp 3% a year; coins ranked 85
+strength of 28 days: days 562, weeks 80, deviation 23% a year, seen in 80 of 100 45% a year (with two more years 30%); chance for 20%: 29, 10%: 14; turned over 45 times, cost at 7 bp 3% a year; coins ranked 84
 overlap of the centred books:
- gap in funding, 7 days                              1.00  0.09  0.01  0.09  0.41
-change of open interest there against here, 7 days  0.09  1.00  0.21 -0.03 -0.11
-change of trading there against here, 7 days        0.01  0.21  1.00 -0.04 -0.07
-Binance funding alone, 7 days                       0.09 -0.03 -0.04  1.00 -0.00
-strength of 28 days                                 0.41 -0.11 -0.07 -0.00  1.00
+ gap in funding, 7 days                              1.00  0.09  0.01  0.10  0.42
+change of open interest there against here, 7 days  0.09  1.00  0.20 -0.05 -0.10
+change of trading there against here, 7 days        0.01  0.20  1.00 -0.05 -0.08
+Binance funding alone, 7 days                       0.10 -0.05 -0.05  1.00  0.01
+strength of 28 days                                 0.42 -0.10 -0.08  0.01  1.00
 
 == 12. Which exchange had the coin first (first hour with a price on each, coins on both)
 Hyperliquid at least a day earlier: {'GOAT': 1, 'SEI': 2, 'CHILLGUY': 2, 'kBONK': 3, 'ORBS': 3, 'ZK': 5, 'STRK': 6, 'PYTH': 8, 'GRASS': 11, 'TIA': 12, 'LOOM': 13, 'SCR': 13, 'MAVIA': 14, 'WIF': 27, 'KAS': 35, 'TAO': 52, 'W': 56, 'JUP': 60, 'BRETT': 70, 'POPCAT': 116, 'TON': 131, 'EIGEN': 154, 'ZRO': 288, 'BANANA': 335} | Binance at least a day earlier, listed there within the period: 25
 
 ######## the same with 1 million dollars a day
 ### from here on: coins with 1 million dollars a day on the thinner exchange
-hl {'2023H1': {0.5: 8.43, 0.9: 13.01}, '2023H2': {0.5: 2.27, 0.9: 4.62}, '2024H1': {0.5: 1.88, 0.9: 5.76}, '2024H2': {0.5: 1.78, 0.9: 4.11}}
-bn {'2023H1': {0.5: 0.98, 0.9: 2.35}, '2023H2': {0.5: 1.56, 0.9: 3.56}, '2024H1': {0.5: 1.09, 0.9: 2.05}, '2024H2': {0.5: 1.28, 0.9: 2.21}}
+hl {'2023H1': {0.5: 8.61, 0.9: 13.07}, '2023H2': {0.5: 2.19, 0.9: 4.38}, '2024H1': {0.5: 1.87, 0.9: 5.74}, '2024H2': {0.5: 1.77, 0.9: 4.05}}
+bn {'2023H1': {0.5: 0.95, 0.9: 2.36}, '2023H2': {0.5: 1.53, 0.9: 3.56}, '2024H1': {0.5: 1.09, 0.9: 2.01}, '2024H2': {0.5: 1.28, 0.9: 2.19}}
 coin-days with hours filled in this way, by half-year: {'2023H1': 0, '2023H2': 1, '2024H1': 3, '2024H2': 10868} of {'2023H1': 1022, '2023H2': 9436, '2024H1': 19050, '2024H2': 23371}
 
 == 3. Gap in funding, Hyperliquid less Binance, points a year of one leg
 one day, size without sign:
          0.25  0.50  0.75   0.90   0.95   0.99
-2023H1  13.9  36.0  77.1  123.5  147.5  227.9
-2023H2  13.4  32.6  61.6   98.1  126.6  188.4
-2024H1   2.7  10.8  30.2   59.4   81.0  128.2
-2024H2   2.1   7.6  20.3   42.1   56.0   85.8
+2023H1  13.9  36.7  77.8  123.8  148.3  228.1
+2023H2  13.5  33.0  62.0   98.2  125.5  180.7
+2024H1   2.7  10.8  30.0   59.0   80.1  124.5
+2024H2   2.1   7.6  20.2   41.8   55.6   85.5
 mean of 7 days, without sign:
          0.25  0.50  0.75   0.90   0.95   0.99
-2023H1  14.8  32.6  68.8  111.0  136.0  189.6
-2023H2  17.7  35.5  57.3   83.5   96.3  128.2
-2024H1   4.1  11.7  29.0   51.0   66.1   94.3
-2024H2   3.5   8.4  19.8   35.4   44.8   60.4
+2023H1  14.8  32.6  69.6  111.7  137.0  189.9
+2023H2  17.7  35.6  57.3   83.3   96.0  123.5
+2024H1   4.1  11.7  28.9   50.9   66.0   93.5
+2024H2   3.4   8.4  19.8   35.3   44.7   60.4
 share of coin-days on which Hyperliquid is dearer: {'2023H1': 0.01, '2023H2': 0.08, '2024H1': 0.31, '2024H2': 0.31}
-funding of hl, points a year, quartiles: {'2023H1': {0.25: -78.9, 0.5: -33.4, 0.75: -0.2, 0.95: 17.4}, '2023H2': {0.25: -7.7, 0.5: 29.1, 0.75: 75.2, 0.95: 153.1}, '2024H1': {0.25: 10.9, 0.5: 15.9, 0.75: 53.4, 0.95: 135.4}, '2024H2': {0.25: 8.8, 0.5: 11.0, 0.75: 26.8, 0.95: 87.8}}
-funding of bn, points a year, quartiles: {'2023H1': {0.25: -4.4, 0.5: 5.5, 0.75: 10.9, 0.95: 10.9}, '2023H2': {0.25: 9.7, 0.5: 10.9, 0.75: 26.0, 0.95: 60.8}, '2024H1': {0.25: 10.1, 0.5: 10.9, 0.75: 27.2, 0.95: 85.4}, '2024H2': {0.25: 3.8, 0.5: 10.9, 0.75: 10.9, 0.95: 44.1}}
+funding of hl, points a year, quartiles: {'2023H1': {0.25: -81.0, 0.5: -33.9, 0.75: -0.0, 0.95: 17.9}, '2023H2': {0.25: -3.1, 0.5: 32.0, 0.75: 76.6, 0.95: 155.6}, '2024H1': {0.25: 10.9, 0.5: 15.9, 0.75: 53.2, 0.95: 134.6}, '2024H2': {0.25: 8.7, 0.5: 11.0, 0.75: 26.7, 0.95: 87.4}}
+funding of bn, points a year, quartiles: {'2023H1': {0.25: -4.4, 0.5: 5.3, 0.75: 10.9, 0.95: 10.9}, '2023H2': {0.25: 10.8, 0.5: 10.9, 0.75: 27.1, 0.95: 61.3}, '2024H1': {0.25: 10.1, 0.5: 10.9, 0.75: 27.1, 0.95: 85.2}, '2024H2': {0.25: 3.7, 0.5: 10.9, 0.75: 10.9, 0.95: 43.8}}
 
 == 4. Cases: 7-day mean gap beyond the bar; a case ends when the 7-day mean falls under 3 points or turns, a new one needs that end
-beyond 10%: cases 803, coins 132, start weeks 78, by half-year {'2023H1': 32, '2023H2': 134, '2024H1': 366, '2024H2': 271}, Hyperliquid dearer in 69%; life in days, middle 14, quartiles 7 to 30; coins beyond it on a day, middle {'2023H1': 17.0, '2023H2': 9.0, '2024H1': 27.0, '2024H2': 16.0}
-beyond 20%: cases 538, coins 127, start weeks 75, by half-year {'2023H1': 26, '2023H2': 113, '2024H1': 229, '2024H2': 170}, Hyperliquid dearer in 76%; life in days, middle 18, quartiles 9 to 42; coins beyond it on a day, middle {'2023H1': 8.0, '2023H2': 8.0, '2024H1': 14.0, '2024H2': 5.0}
-beyond 30%: cases 394, coins 120, start weeks 69, by half-year {'2023H1': 22, '2023H2': 99, '2024H1': 152, '2024H2': 121}, Hyperliquid dearer in 81%; life in days, middle 22, quartiles 11 to 43; coins beyond it on a day, middle {'2023H1': 6.0, '2023H2': 7.0, '2024H1': 8.5, '2024H2': 2.0}
-beyond 50%: cases 229, coins 95, start weeks 51, by half-year {'2023H1': 18, '2023H2': 69, '2024H1': 88, '2024H2': 54}, Hyperliquid dearer in 81%; life in days, middle 27, quartiles 11 to 45; coins beyond it on a day, middle {'2023H1': 4.0, '2023H2': 3.0, '2024H1': 2.0, '2024H2': 0.0}
-beyond 100%: cases 52, coins 38, start weeks 21, by half-year {'2023H1': 10, '2023H2': 25, '2024H1': 15, '2024H2': 2}, Hyperliquid dearer in 71%; life in days, middle 28, quartiles 17 to 59; coins beyond it on a day, middle {'2023H1': 0.0, '2023H2': 0.0, '2024H1': 0.0, '2024H2': 0.0}
+beyond 10%: cases 786, coins 129, start weeks 77, by half-year {'2023H1': 32, '2023H2': 122, '2024H1': 363, '2024H2': 269}, Hyperliquid dearer in 70%; life in days, middle 14, quartiles 7 to 30; coins beyond it on a day, middle {'2023H1': 17.0, '2023H2': 9.0, '2024H1': 27.0, '2024H2': 16.0}
+beyond 20%: cases 522, coins 125, start weeks 73, by half-year {'2023H1': 26, '2023H2': 101, '2024H1': 227, '2024H2': 168}, Hyperliquid dearer in 77%; life in days, middle 18, quartiles 9 to 41; coins beyond it on a day, middle {'2023H1': 8.0, '2023H2': 8.0, '2024H1': 13.5, '2024H2': 5.0}
+beyond 30%: cases 382, coins 118, start weeks 63, by half-year {'2023H1': 22, '2023H2': 89, '2024H1': 151, '2024H2': 120}, Hyperliquid dearer in 82%; life in days, middle 22, quartiles 11 to 43; coins beyond it on a day, middle {'2023H1': 6.0, '2023H2': 7.0, '2024H1': 8.5, '2024H2': 2.0}
+beyond 50%: cases 217, coins 89, start weeks 49, by half-year {'2023H1': 18, '2023H2': 62, '2024H1': 86, '2024H2': 51}, Hyperliquid dearer in 82%; life in days, middle 27, quartiles 11 to 46; coins beyond it on a day, middle {'2023H1': 4.0, '2023H2': 3.0, '2024H1': 2.0, '2024H2': 0.0}
+beyond 100%: cases 47, coins 34, start weeks 17, by half-year {'2023H1': 10, '2023H2': 21, '2024H1': 14, '2024H2': 2}, Hyperliquid dearer in 74%; life in days, middle 29, quartiles 18 to 64; coins beyond it on a day, middle {'2023H1': 0.0, '2023H2': 0.0, '2024H1': 0.0, '2024H2': 0.0}
 
 == 5. How the gap lasts: slope of the mean of days 2 to N+1 after on the mean of the 7 days before, both centred within coin and half-year; and centred within half-year only
-3 days | within the coin {'2023H1': 0.23, '2023H2': 0.67, '2024H1': 0.41, '2024H2': 0.45} | between coins {'2023H1': 0.61, '2023H2': 0.77, '2024H1': 0.49, '2024H2': 0.54}
-7 days | within the coin {'2023H1': -0.08, '2023H2': 0.57, '2024H1': 0.34, '2024H2': 0.36} | between coins {'2023H1': 0.45, '2023H2': 0.71, '2024H1': 0.43, '2024H2': 0.46}
-14 days | within the coin {'2023H1': -0.44, '2023H2': 0.47, '2024H1': 0.29, '2024H2': 0.26} | between coins {'2023H1': 0.24, '2023H2': 0.64, '2024H1': 0.39, '2024H2': 0.37}
-28 days | within the coin {'2023H1': -0.34, '2023H2': 0.37, '2024H1': 0.22, '2024H2': 0.27} | between coins {'2023H1': 0.18, '2023H2': 0.53, '2024H1': 0.33, '2024H2': 0.4}
+3 days | within the coin {'2023H1': 0.21, '2023H2': 0.65, '2024H1': 0.42, '2024H2': 0.45} | between coins {'2023H1': 0.61, '2023H2': 0.78, '2024H1': 0.51, '2024H2': 0.54}
+7 days | within the coin {'2023H1': -0.1, '2023H2': 0.55, '2024H1': 0.34, '2024H2': 0.36} | between coins {'2023H1': 0.45, '2023H2': 0.71, '2024H1': 0.45, '2024H2': 0.46}
+14 days | within the coin {'2023H1': -0.45, '2023H2': 0.46, '2024H1': 0.3, '2024H2': 0.26} | between coins {'2023H1': 0.24, '2023H2': 0.65, '2024H1': 0.41, '2024H2': 0.37}
+28 days | within the coin {'2023H1': -0.34, '2023H2': 0.36, '2024H1': 0.22, '2024H2': 0.27} | between coins {'2023H1': 0.17, '2023H2': 0.54, '2024H1': 0.34, '2024H2': 0.4}
 
 == 6. Drift of the price gap (middle of Hyperliquid's book over Binance's last trade), change over N days in bp, scatter centred within coin and half-year
-1 days: deviation {'2023H1': 12.0, '2023H2': 21.3, '2024H1': 21.6, '2024H2': 47.1} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 32.0}, '2023H2': {0.01: -57.0, 0.99: 56.0}, '2024H1': {0.01: -58.0, 0.99: 58.0}, '2024H2': {0.01: -118.0, 0.99: 162.0}}
-7 days: deviation {'2023H1': 11.7, '2023H2': 20.7, '2024H1': 22.2, '2024H2': 44.8} | 1 and 99 of 100 {'2023H1': {0.01: -29.0, 0.99: 28.0}, '2023H2': {0.01: -51.0, 0.99: 56.0}, '2024H1': {0.01: -60.0, 0.99: 59.0}, '2024H2': {0.01: -118.0, 0.99: 166.0}}
-14 days: deviation {'2023H1': 11.8, '2023H2': 19.9, '2024H1': 22.2, '2024H2': 56.5} | 1 and 99 of 100 {'2023H1': {0.01: -31.0, 0.99: 29.0}, '2023H2': {0.01: -50.0, 0.99: 54.0}, '2024H1': {0.01: -62.0, 0.99: 59.0}, '2024H2': {0.01: -192.0, 0.99: 156.0}}
-28 days: deviation {'2023H1': 12.5, '2023H2': 18.4, '2024H1': 23.6, '2024H2': 52.1} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 31.0}, '2023H2': {0.01: -47.0, 0.99: 49.0}, '2024H1': {0.01: -64.0, 0.99: 64.0}, '2024H2': {0.01: -153.0, 0.99: 166.0}}
+1 days: deviation {'2023H1': 12.2, '2023H2': 21.3, '2024H1': 21.6, '2024H2': 46.5} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 33.0}, '2023H2': {0.01: -56.0, 0.99: 56.0}, '2024H1': {0.01: -58.0, 0.99: 58.0}, '2024H2': {0.01: -117.0, 0.99: 161.0}}
+7 days: deviation {'2023H1': 11.8, '2023H2': 20.6, '2024H1': 22.2, '2024H2': 44.6} | 1 and 99 of 100 {'2023H1': {0.01: -29.0, 0.99: 29.0}, '2023H2': {0.01: -50.0, 0.99: 56.0}, '2024H1': {0.01: -60.0, 0.99: 59.0}, '2024H2': {0.01: -117.0, 0.99: 163.0}}
+14 days: deviation {'2023H1': 11.9, '2023H2': 20.0, '2024H1': 22.2, '2024H2': 55.6} | 1 and 99 of 100 {'2023H1': {0.01: -32.0, 0.99: 30.0}, '2023H2': {0.01: -50.0, 0.99: 52.0}, '2024H1': {0.01: -62.0, 0.99: 59.0}, '2024H2': {0.01: -190.0, 0.99: 151.0}}
+28 days: deviation {'2023H1': 12.5, '2023H2': 18.4, '2024H1': 23.6, '2024H2': 51.5} | 1 and 99 of 100 {'2023H1': {0.01: -33.0, 0.99: 31.0}, '2023H2': {0.01: -48.0, 0.99: 49.0}, '2024H1': {0.01: -64.0, 0.99: 64.0}, '2024H2': {0.01: -153.0, 0.99: 165.0}}
 distance of the hourly price gap from its middle of the past week, bp, quantiles:
          0.500  0.900  0.990  0.999
-2023H1    4.5   15.2   37.3  119.1
-2023H2    6.5   21.3   54.0  118.2
-2024H1    6.8   22.2   54.6  129.6
-2024H2    7.0   23.7   73.1  209.5
-hours beyond 30, 60, 100 bp by half-year: {30: {'2023H1': 275, '2023H2': 3640, '2024H1': 13721, '2024H2': 14310}, 60: {'2023H1': 44, '2023H2': 600, '2024H1': 2044, '2024H2': 3421}, 100: {'2023H1': 18, '2023H2': 123, '2024H1': 520, '2024H2': 1231}}
+2023H1    4.5   15.4   37.7  122.8
+2023H2    6.5   21.2   52.8  108.7
+2024H1    6.7   22.1   54.3  129.5
+2024H2    6.9   23.6   72.8  208.7
+hours beyond 30, 60, 100 bp by half-year: {30: {'2023H1': 274, '2023H2': 3383, '2024H1': 13419, '2024H2': 14041}, 60: {'2023H1': 44, '2023H2': 530, '2024H1': 2000, '2024H2': 3357}, 100: {'2023H1': 18, '2023H2': 101, '2024H1': 511, '2024H2': 1211}}
 
 == 7. How far the coin itself runs while a pair is held (highest and lowest price in N days, coin-days with a 7-day gap beyond 20 points)
-7 days: rises past 25, 50, 90%: [2.0, 0.5, 0.1] falls past 25, 50%: [1.2, 0.0] of 100 coin-days, n 87024
-14 days: rises past 25, 50, 90%: [3.3, 1.3, 0.4] falls past 25, 50%: [2.6, 0.2] of 100 coin-days, n 87024
+7 days: rises past 25, 50, 90%: [1.9, 0.5, 0.1] falls past 25, 50%: [1.2, 0.0] of 100 coin-days, n 87024
+14 days: rises past 25, 50, 90%: [3.3, 1.3, 0.4] falls past 25, 50%: [2.5, 0.2] of 100 coin-days, n 87024
 28 days: rises past 25, 50, 90%: [4.3, 2.1, 0.9] falls past 25, 50%: [3.4, 0.4] of 100 coin-days, n 87024
 
 == 8. Ceiling with full knowledge of the future funding (no rule can reach it): each block of N days the K coins with the largest gap of THAT block; points a year on all money, both legs paid in full
-round trip of a pair, bp of one leg, by half-year: {'2023H1': 37.7, '2023H2': 29.3, '2024H1': 24.6, '2024H2': 24.6}
-  7 days, 5 coins: gross/2 {'2023H1': 51.5, '2023H2': 28.8, '2024H1': 25.3, '2024H2': 16.0} | after costs/2 {'2023H1': 42.6, '2023H2': 20.8, '2024H1': 18.8, '2024H2': 9.5}
-  7 days, 10 coins: gross/2 {'2023H1': 36.8, '2023H2': 21.4, '2024H1': 21.2, '2024H2': 13.1} | after costs/2 {'2023H1': 27.9, '2023H2': 13.4, '2024H1': 14.7, '2024H2': 6.6}
-  7 days, 20 coins: gross/2 {'2023H1': 22.6, '2023H2': 14.1, '2024H1': 16.8, '2024H2': 10.3} | after costs/2 {'2023H1': 13.7, '2023H2': 6.1, '2024H1': 10.3, '2024H2': 3.8}
-  14 days, 5 coins: gross/2 {'2023H1': 50.1, '2023H2': 25.9, '2024H1': 20.8, '2024H2': 12.9} | after costs/2 {'2023H1': 45.7, '2023H2': 21.9, '2024H1': 17.6, '2024H2': 9.7}
-  14 days, 10 coins: gross/2 {'2023H1': 35.0, '2023H2': 18.9, '2024H1': 17.7, '2024H2': 11.0} | after costs/2 {'2023H1': 30.5, '2023H2': 15.0, '2024H1': 14.4, '2024H2': 7.8}
-  14 days, 20 coins: gross/2 {'2023H1': 21.6, '2023H2': 12.3, '2024H1': 14.5, '2024H2': 9.0} | after costs/2 {'2023H1': 17.2, '2023H2': 8.3, '2024H1': 11.2, '2024H2': 5.7}
-  28 days, 5 coins: gross/2 {'2023H1': 45.2, '2023H2': 23.7, '2024H1': 18.4, '2024H2': 10.7} | after costs/2 {'2023H1': 43.3, '2023H2': 21.6, '2024H1': 16.8, '2024H2': 9.0}
-  28 days, 10 coins: gross/2 {'2023H1': 24.0, '2023H2': 16.1, '2024H1': 15.5, '2024H2': 9.1} | after costs/2 {'2023H1': 22.0, '2023H2': 14.1, '2024H1': 13.9, '2024H2': 7.5}
-  28 days, 20 coins: gross/2 {'2023H1': 12.0, '2023H2': 10.1, '2024H1': 12.4, '2024H2': 7.6} | after costs/2 {'2023H1': 10.0, '2023H2': 8.0, '2024H1': 10.8, '2024H2': 5.9}
+round trip of a pair, bp of one leg, by half-year: {'2023H1': 37.7, '2023H2': 29.4, '2024H1': 24.6, '2024H2': 24.6}
+  7 days, 5 coins: gross/2 {'2023H1': 51.5, '2023H2': 31.6, '2024H1': 24.3, '2024H2': 16.6} | after costs/2 {'2023H1': 42.6, '2023H2': 23.7, '2024H1': 17.8, '2024H2': 10.2}
+  7 days, 10 coins: gross/2 {'2023H1': 46.4, '2023H2': 34.2, '2024H1': 20.6, '2024H2': 13.5} | after costs/2 {'2023H1': 38.5, '2023H2': 27.4, '2024H1': 14.1, '2024H2': 7.1}
+  7 days, 20 coins: gross/2 {'2023H1': 31.6, '2023H2': 31.9, '2024H1': 16.5, '2024H2': 10.7} | after costs/2 {'2023H1': 23.7, '2023H2': 25.3, '2024H1': 10.0, '2024H2': 4.2}
+  14 days, 5 coins: gross/2 {'2023H1': 50.1, '2023H2': 29.3, '2024H1': 20.8, '2024H2': 14.0} | after costs/2 {'2023H1': 45.7, '2023H2': 25.3, '2024H1': 17.6, '2024H2': 10.8}
+  14 days, 10 coins: gross/2 {'2023H1': 45.4, '2023H2': 33.2, '2024H1': 17.7, '2024H2': 11.9} | after costs/2 {'2023H1': 41.5, '2023H2': 29.9, '2024H1': 14.4, '2024H2': 8.7}
+  14 days, 20 coins: gross/2 {'2023H1': 31.1, '2023H2': 30.2, '2024H1': 14.5, '2024H2': 9.7} | after costs/2 {'2023H1': 27.1, '2023H2': 27.0, '2024H1': 11.2, '2024H2': 6.5}
+  28 days, 5 coins: gross/2 {'2023H1': 45.2, '2023H2': 28.7, '2024H1': 18.4, '2024H2': 12.8} | after costs/2 {'2023H1': 43.3, '2023H2': 26.6, '2024H1': 16.8, '2024H2': 11.2}
+  28 days, 10 coins: gross/2 {'2023H1': nan, '2023H2': 30.8, '2024H1': 15.5, '2024H2': 11.0} | after costs/2 {'2023H1': nan, '2023H2': 29.1, '2024H1': 13.9, '2024H2': 9.4}
+  28 days, 20 coins: gross/2 {'2023H1': nan, '2023H2': 27.6, '2024H1': 12.4, '2024H2': 9.1} | after costs/2 {'2023H1': nan, '2023H2': 26.1, '2024H1': 10.8, '2024H2': 7.5}
 
 == 8b. The same ceiling when the long side may also be the coin itself at Binance (10 bp a side, no funding), only while Hyperliquid is short; coins with a spot market there: 129 of 147
-  14 days, 5 coins, after costs/2 {'2023H1': 45.7, '2023H2': 26.4, '2024H1': 27.2, '2024H2': 13.6}
-  14 days, 10 coins, after costs/2 {'2023H1': 31.5, '2023H2': 20.0, '2024H1': 23.8, '2024H2': 11.5}
-  14 days, 20 coins, after costs/2 {'2023H1': 18.9, '2023H2': 13.6, '2024H1': 20.1, '2024H2': 9.3}
-  14 days, every coin alike, before costs/2: gap {'2023H1': 28.0, '2023H2': 20.7, '2024H1': 10.8, '2024H2': 6.9} | Hyperliquid's own funding, signed {'2023H1': -25.7, '2023H2': -5.7, '2024H1': 16.3, '2024H2': 7.8}
-  28 days, 5 coins, after costs/2 {'2023H1': 43.3, '2023H2': 26.3, '2024H1': 26.6, '2024H2': 13.3}
-  28 days, 10 coins, after costs/2 {'2023H1': 22.8, '2023H2': 18.7, '2024H1': 23.5, '2024H2': 11.7}
-  28 days, 20 coins, after costs/2 {'2023H1': 11.4, '2023H2': 12.4, '2024H1': 19.6, '2024H2': 10.0}
-  28 days, every coin alike, before costs/2: gap {'2023H1': 28.0, '2023H2': 20.7, '2024H1': 10.8, '2024H2': 6.9} | Hyperliquid's own funding, signed {'2023H1': -25.7, '2023H2': -5.7, '2024H1': 16.3, '2024H2': 7.8}
+  14 days, 5 coins, after costs/2 {'2023H1': 45.7, '2023H2': 30.3, '2024H1': 27.2, '2024H2': 14.7}
+  14 days, 10 coins, after costs/2 {'2023H1': 41.5, '2023H2': 40.3, '2024H1': 23.8, '2024H2': 12.5}
+  14 days, 20 coins, after costs/2 {'2023H1': 27.1, '2023H2': 39.4, '2024H1': 20.1, '2024H2': 10.1}
+  14 days, every coin alike, before costs/2: gap {'2023H1': 28.1, '2023H2': 19.1, '2024H1': 10.6, '2024H2': 6.9} | Hyperliquid's own funding, signed {'2023H1': -25.8, '2023H2': 1.2, '2024H1': 16.4, '2024H2': 7.8}
+  28 days, 5 coins, after costs/2 {'2023H1': 43.3, '2023H2': 31.9, '2024H1': 26.6, '2024H2': 16.0}
+  28 days, 10 coins, after costs/2 {'2023H1': nan, '2023H2': 40.9, '2024H1': 23.5, '2024H2': 14.0}
+  28 days, 20 coins, after costs/2 {'2023H1': nan, '2023H2': 40.1, '2024H1': 19.6, '2024H2': 12.0}
+  28 days, every coin alike, before costs/2: gap {'2023H1': 28.1, '2023H2': 19.1, '2024H1': 10.6, '2024H2': 6.9} | Hyperliquid's own funding, signed {'2023H1': -25.8, '2023H2': 1.2, '2024H1': 16.4, '2024H2': 7.8}
 
 == 9. Single payments at Binance (4 or 8 hours) so large that they pay a round trip alone
 beyond 0.2%: payments {'2023H2': 316, '2024H1': 107, '2024H2': 109} coins 52 days 198
@@ -202,28 +202,28 @@ beyond 0.5%: payments {'2023H2': 158, '2024H1': 40, '2024H2': 33} coins 31 days 
 beyond 1.0%: payments {'2023H2': 77, '2024H1': 18, '2024H2': 6} coins 16 days 46
 
 == 10. A coin after a wide gap in funding, against the mean coin: cases (a new one after 14 days) and scatter
-beyond 30%, 3 days: cases 738 {'2023H1': 37, '2023H2': 222, '2024H1': 290, '2024H2': 189}, weeks 77, deviation 12.5%, error 0.46%, seen in 80 of 100 1.1%
-beyond 30%, 7 days: cases 734 {'2023H1': 37, '2023H2': 222, '2024H1': 290, '2024H2': 185}, weeks 77, deviation 23.8%, error 0.88%, seen in 80 of 100 2.2%
-beyond 30%, 14 days: cases 725 {'2023H1': 37, '2023H2': 222, '2024H1': 290, '2024H2': 176}, weeks 75, deviation 35.8%, error 1.33%, seen in 80 of 100 3.3%
-beyond 50%, 3 days: cases 397 {'2023H1': 25, '2023H2': 142, '2024H1': 164, '2024H2': 66}, weeks 58, deviation 11.6%, error 0.58%, seen in 80 of 100 1.4%
-beyond 50%, 7 days: cases 395 {'2023H1': 25, '2023H2': 142, '2024H1': 164, '2024H2': 64}, weeks 58, deviation 18.4%, error 0.93%, seen in 80 of 100 2.3%
-beyond 50%, 14 days: cases 393 {'2023H1': 25, '2023H2': 142, '2024H1': 164, '2024H2': 62}, weeks 57, deviation 34.4%, error 1.73%, seen in 80 of 100 4.3%
-beyond 100%, 3 days: cases 66 {'2023H1': 13, '2023H2': 35, '2024H1': 16, '2024H2': 2}, weeks 23, deviation 14.9%, error 1.83%, seen in 80 of 100 4.6%
-beyond 100%, 7 days: cases 65 {'2023H1': 13, '2023H2': 35, '2024H1': 16, '2024H2': 1}, weeks 22, deviation 24.5%, error 3.04%, seen in 80 of 100 7.6%
-beyond 100%, 14 days: cases 65 {'2023H1': 13, '2023H2': 35, '2024H1': 16, '2024H2': 1}, weeks 22, deviation 46.5%, error 5.77%, seen in 80 of 100 14.4%
+beyond 30%, 3 days: cases 723 {'2023H1': 37, '2023H2': 211, '2024H1': 288, '2024H2': 187}, weeks 75, deviation 13.0%, error 0.48%, seen in 80 of 100 1.2%
+beyond 30%, 7 days: cases 719 {'2023H1': 37, '2023H2': 211, '2024H1': 288, '2024H2': 183}, weeks 74, deviation 23.3%, error 0.87%, seen in 80 of 100 2.2%
+beyond 30%, 14 days: cases 712 {'2023H1': 37, '2023H2': 211, '2024H1': 288, '2024H2': 176}, weeks 73, deviation 35.9%, error 1.34%, seen in 80 of 100 3.3%
+beyond 50%, 3 days: cases 382 {'2023H1': 25, '2023H2': 134, '2024H1': 160, '2024H2': 63}, weeks 57, deviation 11.2%, error 0.57%, seen in 80 of 100 1.4%
+beyond 50%, 7 days: cases 382 {'2023H1': 25, '2023H2': 134, '2024H1': 160, '2024H2': 63}, weeks 57, deviation 18.2%, error 0.93%, seen in 80 of 100 2.3%
+beyond 50%, 14 days: cases 381 {'2023H1': 25, '2023H2': 134, '2024H1': 160, '2024H2': 62}, weeks 56, deviation 35.2%, error 1.80%, seen in 80 of 100 4.5%
+beyond 100%, 3 days: cases 61 {'2023H1': 13, '2023H2': 31, '2024H1': 15, '2024H2': 2}, weeks 19, deviation 15.2%, error 1.95%, seen in 80 of 100 4.9%
+beyond 100%, 7 days: cases 60 {'2023H1': 13, '2023H2': 31, '2024H1': 15, '2024H2': 1}, weeks 18, deviation 24.9%, error 3.21%, seen in 80 of 100 8.0%
+beyond 100%, 14 days: cases 60 {'2023H1': 13, '2023H2': 31, '2024H1': 15, '2024H2': 1}, weeks 18, deviation 47.6%, error 6.15%, seen in 80 of 100 15.3%
 
 == 11. Ranking the coins, best fifth long, worst fifth short, a seventh renewed each day, all money split between both sides
-gap in funding, 7 days: days 466, weeks 66, deviation 20% a year, seen in 80 of 100 44% a year (with two more years 27%); chance for 20%: 31, 10%: 14; turned over 60 times, cost at 7 bp 4% a year; coins ranked 48
-change of open interest there against here, 7 days: days 466, weeks 66, deviation 13% a year, seen in 80 of 100 28% a year (with two more years 18%); chance for 20%: 55, 10%: 22; turned over 91 times, cost at 7 bp 6% a year; coins ranked 48
-change of trading there against here, 7 days: days 464, weeks 66, deviation 15% a year, seen in 80 of 100 33% a year (with two more years 21%); chance for 20%: 45, 10%: 19; turned over 93 times, cost at 7 bp 6% a year; coins ranked 48
-Binance funding alone, 7 days: days 470, weeks 67, deviation 26% a year, seen in 80 of 100 57% a year (with two more years 36%); chance for 20%: 22, 10%: 11; turned over 53 times, cost at 7 bp 4% a year; coins ranked 48
-strength of 28 days: days 451, weeks 64, deviation 27% a year, seen in 80 of 100 60% a year (with two more years 37%); chance for 20%: 21, 10%: 11; turned over 49 times, cost at 7 bp 3% a year; coins ranked 47
+gap in funding, 7 days: days 457, weeks 65, deviation 20% a year, seen in 80 of 100 45% a year (with two more years 28%); chance for 20%: 30, 10%: 14; turned over 61 times, cost at 7 bp 4% a year; coins ranked 48
+change of open interest there against here, 7 days: days 457, weeks 65, deviation 13% a year, seen in 80 of 100 29% a year (with two more years 18%); chance for 20%: 53, 10%: 22; turned over 92 times, cost at 7 bp 6% a year; coins ranked 48
+change of trading there against here, 7 days: days 457, weeks 65, deviation 15% a year, seen in 80 of 100 33% a year (with two more years 21%); chance for 20%: 44, 10%: 18; turned over 94 times, cost at 7 bp 7% a year; coins ranked 48
+Binance funding alone, 7 days: days 457, weeks 65, deviation 26% a year, seen in 80 of 100 57% a year (with two more years 35%); chance for 20%: 22, 10%: 11; turned over 53 times, cost at 7 bp 4% a year; coins ranked 48
+strength of 28 days: days 437, weeks 62, deviation 27% a year, seen in 80 of 100 62% a year (with two more years 38%); chance for 20%: 20, 10%: 11; turned over 49 times, cost at 7 bp 3% a year; coins ranked 47
 overlap of the centred books:
- gap in funding, 7 days                              1.00  0.18  0.04  0.11  0.36
-change of open interest there against here, 7 days  0.18  1.00  0.23 -0.01 -0.10
-change of trading there against here, 7 days        0.04  0.23  1.00  0.00 -0.05
-Binance funding alone, 7 days                       0.11 -0.01  0.00  1.00  0.13
-strength of 28 days                                 0.36 -0.10 -0.05  0.13  1.00
+ gap in funding, 7 days                              1.00  0.17  0.05  0.14  0.38
+change of open interest there against here, 7 days  0.17  1.00  0.23 -0.01 -0.12
+change of trading there against here, 7 days        0.05  0.23  1.00 -0.01 -0.05
+Binance funding alone, 7 days                       0.14 -0.01 -0.01  1.00  0.14
+strength of 28 days                                 0.38 -0.12 -0.05  0.14  1.00
 
 == 12. Which exchange had the coin first (first hour with a price on each, coins on both)
 Hyperliquid at least a day earlier: {'GOAT': 1, 'SEI': 2, 'CHILLGUY': 2, 'kBONK': 3, 'ORBS': 3, 'ZK': 5, 'STRK': 6, 'PYTH': 8, 'GRASS': 11, 'TIA': 12, 'LOOM': 13, 'SCR': 13, 'MAVIA': 14, 'WIF': 27, 'KAS': 35, 'TAO': 52, 'W': 56, 'JUP': 60, 'BRETT': 70, 'POPCAT': 116, 'TON': 131, 'EIGEN': 154, 'ZRO': 288, 'BANANA': 335} | Binance at least a day earlier, listed there within the period: 25

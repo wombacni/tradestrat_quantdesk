@@ -20,6 +20,8 @@ store: ext/cr_hl_state (new folder), data sheet docs/research/next-level/data/cr
 handling: 2025 and 2026 stay closed and are not opened. No account data in these tables.
 result: >
   29 December 2026: loaded, ext/cr_hl_state, 592 days, 4.54 GB read, 154 MB kept, four hours of the order book (112 MB read). Sheet docs/research/next-level/data/cr_hl_state.md. 301 hours missing between 11 August and 15 December 2024.
+look_result: >
+  29 December 2026: 100 Mondays loaded (1.26 GB read, coin, hour, rate, dollars), 90 usable; from 28 September 2026 the source's files hold 4 to 12 hours a day. Recomputed.
 status: loaded
 decision: >-
   Head, 29 December 2026: (a) and (b) as asked, 20 May 2023 to 31 December 2024 only. The same open archive as ca_hl_accounts, access checked there: no account, nothing against programs or a private copy; no licence named for the tables, so no row of them is published. The program refuses files dated 2025 or later. Data sheet with the checks of protocol section 7 before the first use. Widened 2026-12-29 07:56 UTC: the funding column alone of one drawn day a week from January 2025 to November 2026, for one look at the size of the gap.

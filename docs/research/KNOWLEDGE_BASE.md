@@ -249,6 +249,7 @@ From the first round of the research center (28 Dec 2026):
 52. **A gate that compares the chosen with the rest also passes when the rest is bad.** In `ma_gmx_follow` the fifty best lost money and passed because the others lost more. Ask for a gain of the chosen themselves as well.
 53. **Try every gate on made-up worlds before the freeze, also on one in which few hold all the skill.** A rank correlation over all accounts would have stopped a true 20% a year in 15 of 40 such worlds.
 54. **A list of past winners is no reason to follow them.** Fifty accounts with the best record, chosen from all accounts with the losers included, lost a third of the account a year for the follower.
+55. **A bar must stand on what a rule can hold, not on what a day shows.** The five widest funding gaps between two exchanges stood at 72 points a year, chosen a week before at 8 (`cr_two_venues`). The largest of a hundred wild numbers is always large.
 
 ### Drawdown rules: what the records say
 

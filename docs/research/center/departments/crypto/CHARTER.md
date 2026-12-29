@@ -11,8 +11,7 @@
 
 ## Current direction
 
-**Round 3 (head, 29 December 2026): the new data has arrived.** `cross_asset-r02` found Hyperliquid's market state by minute since May 2023 (funding, open interest, prices) and its order book since April 2023 in an open archive. So there are development years to 2024 and unread years after them for a second kind of exchange with another crowd. First question: does the difference in funding between Hyperliquid and Binance pay for holding one side here and the other there, fully paid, after all costs?
-`x_coin_venues` found this gone between Binance and Bybit; the new exchange has other traders and other rules. Second: what else only the pair of the two exchanges can show.
+**After round 3 (head, 29 December 2026):** Hyperliquid's hourly state to 2024 is in the store (`ext/cr_hl_state`, funding of drawn Mondays seen to September 2026). The difference in funding against Binance is closed (`cr_two_venues`): real in 2023, about a T-bill now. The next round needs a question of its own on Hyperliquid, or new data.
 
 **After round 2 (head, 29 December 2026):** prices and funding of Binance perpetuals from 2021 to 2026 have been asked so often that no further rule on them alone is started. The next round needs **new data** (supply and releases, if the owner allows Coin Metrics; another source with a time stamp) or a rule that is frozen and judged on days to come. High return, positions fully paid, leverage shown beside.
 Closed besides: shorts on new perpetuals and after hurried buying; the good and bad stretches of the coin trend cannot be told apart with these years.

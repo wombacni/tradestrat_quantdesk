@@ -17,7 +17,7 @@ both = P["hl_mid_px"].notna() & P["bn_close"].notna()
 day = lambda x, how="sum": getattr(x.resample("1D", closed="right", label="right"), how)()  # noqa: E731
 hours = day(both)
 on = (hours >= 23) | (hours >= 13).mul(pd.Series(hours.index >= "2024-08-01", hours.index), axis=0)
-usd = np.fmin(day(P["hl_day_ntl_vlm"], "last"), day(P["bn_quote"])).rolling(14, min_periods=10).median()
+usd = np.minimum(day(P["hl_day_ntl_vlm"], "last"), day(P["bn_quote"])).rolling(14, min_periods=10).median()
 ok = on & (usd >= 0.25e6)
 hl = day(P["hl_funding"].where(both))
 hl = hl.where(~(hours < 24).mul(pd.Series(hours.index > HOURLY, hours.index), axis=0), hl / hours * 24)
