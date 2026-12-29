@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Stage `testing`, since 29 December 2026, night.** `best_stock_d1` is FROZEN (plan 4d9c89a79cb0, commit 9134ee0812); P5 is judged by reading (b), January 1999 to May 2001 alone. `mo_small_leaders` is rejected at the count.
+Order of the head: (1) rc-quant writes `config/research/best_stock_d1.yaml` and `scripts/research/best_stock/rerun_d1.py`, does the seven checks of section 7 (side by side), then B and B mended against A. (2) **STOP and report to the head: he reads and commits the code. No path C and no C cut before his word, in no form, not on a short span either.** (3) After his word: C and C cut once, rc-checker recomputes from the plan with own code, rc-skeptic attacks the result. After 2021 everything stays closed. Commit nothing.
+**Runs now:** rc-quant on step 1; scratch `momentum-r03/quant`, note `notes/momentum-r03_rerun.md`.
+
 **Third start, 29 December 2026 (night): stage `scouting` finished, handed in.** Nothing runs, no return computed. Checker: repaired panel agrees on every row (so it is released by the head's word). Draft plan `next-level/prereg/best_stock_d1.md` written, attacked (`notes/momentum-r03_skeptic_plan.md`), repaired, front matter valid. Card `ideas/mo_small_leaders.yaml` with the advice not to test. Round page complete.
 **Next, exactly:** the head decides P5 (lead proposes (b), the 29 new months alone), freezes the plan and pushes; then rc-quant writes `config/research/best_stock_d1.yaml` and `scripts/research/best_stock/rerun_d1.py`, runs the seven checks of section 7, then B and B mended against A, report to the lead, then C once; rc-skeptic on the result, rc-checker recomputes from the text. Everything below is the state of the second save and history.
 
