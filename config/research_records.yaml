@@ -28,15 +28,17 @@ records:
       - "The capital behind the perpetuals is counted at the T-bill rate, so the Sharpe ratio is that of the positions."
   best_stock:
     name: "Best three S&P 500 stocks of the past half year"
-    maker: best_three
-    split: ["2001-01-01", "2021-12-31", "2022-01-03", "2026-12-11"]
-    check: [null, null]
-    whole: 0.62
+    maker: best_three_full
+    run: local-2026-12-29
+    split: ["2001-06-04", "2021-12-31", "2022-01-03", "2026-12-11"]
+    check: [0.392, 0.837]
     benchmark: SPY
     picked: true
+    correction: "29 December 2026: the years to 2021 were computed anew with prices for every member of the index (best_stock_d1). Before: 14.8% a year, Sharpe ratio 0.56, largest loss 71%, on prices that lacked half of the members of 2001. Now: 8.8%, 0.39, 75%. The years from 2022 are unchanged."
     caveats:
-      - "Not the claim that was tested: the best three over half a year were picked from 100 variants after all of them had been seen."
-      - "The largest loss was 71%. Many companies that left the index before 2015 are missing, which flatters the early years."
+      - "Not the claim that was tested: the best three over half a year were picked from 100 variants after all of them had been seen, the years from 2022 included."
+      - "To 2021 it made the money of the index fund at a larger risk; the largest loss was 75%."
+      - "The years from 2022 stand on the older price files, which hold 99% of the members then."
   coin_options:
     name: "Selling hedged straddles on SOL, XRP and BNB"
     maker: coin_straddles

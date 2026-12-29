@@ -1,5 +1,7 @@
 # Buying last year's best S&P 500 stock: the picture is arithmetically right and mostly the luck of January
 
+**Correction, 29 December 2026:** the figures for 2001 to 2014 below rest on prices that lack half of the early members. With all of them the best three of the past half year made 3.1% a year instead of 12.2%, and only the index's money from June 2001 to 2021 ([`best_stock_d1`](../best_stock_d1/RESULT.md)).
+
 28 December 2026, on the owner's request. Plan: [`best_stock.md`](../../prereg/best_stock.md), frozen before the run to December 2026 (commit `cb884457`). Not blind: the picture itself shows the result. Tier C at most.
 
 ## The answer

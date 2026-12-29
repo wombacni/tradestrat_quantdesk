@@ -11128,14 +11128,17 @@ entries:
     metric: t of the monthly log lead of the claim book over SPY, 2015 to 2026
     value: 1.05
   benchmark: SPY with dividends; equal weight of the members abroad
-  verdict: 'Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names is worth watching, not proven.'
-  plain: "Buying last year's best S&P 500 stock is not shown to beat the index; the famous picture is the luckiest of twelve starting months. The best three of the past half year look better, but fell by up to 71%."
+  verdict: 'Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names was flattered by missing companies:
+    on full data it only matched the index from June 2001 to 2021 (best_stock_d1), so it is not Passed.'
+  plain: Buying last year's best S&P 500 stock is not shown to beat the index. The best three of the past half year, with the vanished companies counted,
+    only matched it to 2021 and fell by 75% on the way.
   failure_class: low_power
   locked_read: 2022-01-03 to 2026-12-11, read on 2026-12-28, not blind
   trials: 206
-  reopen_if: Half-year form on survivor-free data before 2016, or months after December 2026.
-  notes: 'A stock was counted twice in the first run (Sandisk); mended after it, verdict unchanged. Recomputed by a second agent (22.6%, 0.66, t 1.04). Without NVIDIA the
-    12, 12 claim has no lead, the half-year form keeps 21.0%. Closest entries: mom_rot_sp500, slope_rank, ndx_leaders.'
+  reopen_if: Months after December 2026.
+  notes: 'A stock was counted twice in the first run (Sandisk); mended after it, verdict unchanged. Recomputed by a second agent (22.6%, 0.66, t 1.04). Without
+    NVIDIA the 12, 12 claim has no lead, the half-year form keeps 21.0%. Closest entries: mom_rot_sp500, slope_rank, ndx_leaders. The figures of 2001 to 2014
+    here did not survive the full data (29 December 2026): 3.1 instead of 12.2% a year, see best_stock_d1.'
   config: config/research/best_stock.yaml
   links:
     prereg: docs/research/next-level/prereg/best_stock.md
@@ -11145,6 +11148,52 @@ entries:
   - docs/research/next-level/results/best_stock/RESULT.md
   - docs/research/next-level/results/best_stock/result.json
   - docs/research/next-level/prereg/best_stock.md
+
+- id: best_stock_d1
+  title: Rerun of the best three S&P 500 stocks of the past half year on data with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-29'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: 6 months
+  idea: 'Same rule, better data: rank the S&P 500 members by the past six months, buy the best three, hold six months, all six starting months, now with a price for every member since 1999.'
+  reason: Half of the members of 2001 and a fifth of those of 2014 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar/panel (prices, members, endings), SPY from the same source, T-bill; old path as best_stock
+  period: 1999-01-05 to 2021-12-31
+  data_read:
+  - ext/sharadar/panel, S&P 500 members | 1999-01-05 to 2001-05-31 | rerun, years never read for this rule
+  - ext/sharadar/panel, S&P 500 members | 2001-06-04 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'June 2001 to 2014, a year after costs: 3.1% with all companies against 13.0% on the old data mended (12.2% on record) and 5.7% for SPY; difference -9.9 points (-18.1 to -2.3). Cut to the companies the old data had, the new data gives 13.0%: the gap is the missing companies. June 2001 to 2021: 8.8% against 8.7% for SPY,
+    Sharpe 0.39 against 0.46 (difference -0.07, -0.35 to 0.19), largest loss 75% against 55%, made good in December 2016. January 1999 to May 2001: 35.6% against 2.0%, 70% of 1999 from two shares. 1999 to 2021 11.4% against 8.0%, without 1999 7.0% against 7.5%. The Sharpe ratio trails SPY from every first year 2000 to 2017.'
+  headline:
+    metric: points a year, June 2001 to 2014, all companies less the old data mended
+    value: -9.93
+    lo: -18.13
+    hi: -2.32
+  benchmark: SPY with dividends; the same rule on the old data
+  verdict: 'Flattered. Condition P4 of Passed is missed (Sharpe ratio 0.392 against 0.464, June 2001 to 2021), so best_stock loses the word. Not shown to be worse than SPY: the same money at a larger risk. P2 and P5 met. The later years (2022 on, 0.84 on record) are untouched and now carry the rule alone; it was chosen with them in view.'
+  plain: "With the companies that vanished, the best three S&P 500 stocks of the past half year only matched the index fund from June 2001 to 2021: 8.8% against 8.7% a year, with a fall of 75% on the way, the fund 55%."
+  no_record: "A rerun of an existing strategy on better data; its figures go into the record of best_stock, which is written anew."
+  failure_class: data_or_cost_assumption
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months after December 2026. Not another form of the rule on the same years.
+  notes: 'The 10 points are what happened to three names at a time, not the size of the bias in general; a rough estimate from many names is about 4 points a year for this rule. 99% of the members the old source could rank in 2000 to 2014 were still listed at the end of 2021, about one in ten of the others. Rules that buy or sell the extremes of a ranking are hit, the middle hardly.
+    Other records on S&P 500 members before 2016 stand on the same or partly mended data: mo_narrow_or_wide, slope_rank, ath_trend, trend_factor, mom_div, tech_momentum, learned_weights, short_term_mix, turnover_continuation, reversal_lowturn, loser_eom. reruns_wave1 covers years from 2016 only. Recomputed by a second person with own code (3.07 and 8.84%, all picks alike). One counted trial (A16), 126 register rows.
+    Parent: best_stock.'
+  config: config/research/best_stock_d1.yaml
+  links:
+    prereg: docs/research/next-level/prereg/best_stock_d1.md
+    result: docs/research/next-level/results/best_stock_d1/RESULT.md
+    code: scripts/research/best_stock/rerun_d1.py
+  sources:
+  - docs/research/next-level/results/best_stock_d1/RESULT.md
+  - docs/research/next-level/results/best_stock_d1/result.json
+  - docs/research/next-level/prereg/best_stock_d1.md
+  - docs/research/center/departments/momentum/notes/momentum-r03_rerun_check.md
+  - docs/research/center/departments/momentum/notes/momentum-r03_skeptic_result.md
 
 - id: coin_options
   title: Selling hedged straddles on SOL, XRP, BNB and on Bitcoin, Ether at the volatility sellers really got
@@ -11288,8 +11337,11 @@ entries:
     lo: 0.9
     hi: 5.3
   benchmark: The whole slice, random books from it, and the index (SPY, US market, world with the US)
-  verdict: 'Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty years are too few and half of the early members have no price. Industries proven over 94 years but carried by 2020 since 2006 and not buyable; countries faded since about 2003'
-  plain: "The three strongest S&P 500 stocks earned more than the index over most spans from 2001 to 2021, with losses of up to 71% on the way. Twenty years are too few to rule out luck."
+  verdict: 'Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty years are too few and half of the early
+    members have no price. Industries proven over 94 years but carried by 2020 since 2006 and not buyable; countries faded since about 2003. Added 29 December
+    2026: the prices lacked half of the early members; on full data the lead of the three stocks over the index to 2021 is gone (best_stock_d1).'
+  plain: The three strongest S&P 500 stocks seemed to beat the index from 2001 to 2021, but the prices lacked half of the early companies. With all of them
+    the lead is gone, and the losses of up to 75% stay.
   failure_class: low_power
   locked_read: none; 2022 on not opened by this screen
   trials: 57

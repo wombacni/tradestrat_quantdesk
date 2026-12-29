@@ -13,7 +13,7 @@
 
 ## Current direction
 
-**Round 3 (head, 29 December 2026): the bought data.** The rest is lifted: US prices from 1998 with the vanished companies are in the store (`docs/research/next-level/data/sharadar.md`). First a panel that can be trusted, then the frozen best three of the S&P 500 on it (standing rule: retest on better data), then one plan for concentrated momentum in smaller companies on 1999 to 2015, years this desk has never read there.
+**After round 3 (head, 29 December 2026): the old store was a list of survivors.** With every S&P 500 member priced the best three of the past half year made only the index's money to 2021 (`best_stock_d1`); strong momentum in smaller companies cannot be decided (`mo_small_leaders`). Next: which records on S&P 500 or Nasdaq-100 members before 2016 stand on the same list (inventory by reading, `multi_premium` with its part `mom_div` first), then frozen reruns on `ext/sharadar/panel`. No other form of the best three, no new rule on few names chosen by past strength alone.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.
 From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index. Measurements of risk alone come second.

@@ -77,21 +77,6 @@ passed:
       - "Without gold the later years fall behind the plain mix."
       - "Largest loss 10%. About 240 orders a month, some of them short sales and coins."
     paper: "No depot: the owner decided against one on 29 December 2026."
-  best_stock:
-    part: "Best three of the past half year, held half a year"
-    since: 2026-12-29
-    yardstick: "SPY with dividends"
-    P1: {why: "A written rule with a reason (strong stocks go on leading): six months watched, six held, three names, every starting month. Not the claim of its frozen plan (twelve months, one to three names), which read NOT SHOWN.", source: docs/research/next-level/results/best_stock/RESULT.md}
-    P5: {why: "The S&P 500 since 2001 is in P2; the desk holds no further data of this market. Other markets, deciding nothing: the half-year form was never run abroad by name, short windows trailed there from 2009 to 2014, and its twelve-month form trailed in Toronto (12% against 14% a year).", source: docs/research/next-level/results/best_stock/RESULT.md}
-    P6: {why: "Repeated to 2021 in mo_narrow_or_wide and recomputed there by a second agent's own code (15.14% a year). Seven false days of the record are not mended on its page; the repeat mended them and the figure rose from 14.4 to 15.1%, so the known error makes the record look worse, not better. The years from 2022 of this form were not recomputed. The line for AGAINST was not met.", source: docs/research/center/departments/momentum/notes/momentum-r01_checker.md}
-    weak:
-      - "Largest loss 71%."
-      - "One of 100 variants, picked after all of them had been seen, the later years included."
-      - "A few names carry the lead: without NVIDIA 21% a year since 2015 instead of 28%."
-      - "Many companies that left the index before 2016 have no price, which flatters the early years."
-      - "Abroad short windows trailed from 2009 to 2014, and the longer form trailed in Toronto."
-      - "The years from 2022 were not checked by a second person."
-    paper: "Runs in our simulated account since 22 December 2026."
   ndx_gold_mix:
     since: 2026-12-29
     yardstick: "The Nasdaq-100 fund QQQ"
@@ -110,6 +95,10 @@ passed:
 # Records that meet P2 to P4, or whose record does not hold every figure for P4, and are not Passed. The others miss P2, P3 or
 # P4 in their own figures and need no line here; the last two are named because they were candidates.
 not_passed:
+  best_stock:
+    missed: [P4]
+    why: "With prices for the companies that vanished, its Sharpe ratio from June 2001 to 2021 was 0.39 against 0.46 for SPY: the same money, 8.8 against 8.7% a year, with a largest loss of 75%. It was Passed on 29 December 2026 on prices that lacked half of the early members. It runs on in our simulated account until the owner decides."
+    source: docs/research/next-level/results/best_stock_d1/RESULT.md
   tech_energy_barbell:
     missed: [P6]
     why: "The third condition written beforehand to refute it was met: the pair was not special among all pairs."
