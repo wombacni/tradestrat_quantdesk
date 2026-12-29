@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Against the crowd of small accounts (29 Dec 2026):** on one crypto exchange every account's holdings are public, so the crowd can be counted exactly. The count is sound and new, but 15 months cannot show whether betting against it pays; nothing was tested. `docs/research/center/departments/crypto/rounds/crypto-r05.md`.
 - **Share contracts that trade at weekends (29 Dec 2026):** a new kind of market was mapped (373 contracts on one crypto exchange, about 250 on another). Betting that weekend moves are given back by Monday was stopped before any test: on a Sunday evening too little is traded, and a round trip costs about half a per cent. `docs/research/center/departments/cross_asset/rounds/cross_asset-r03.md`.
 - **Coins whose supply grows fast (29 Dec 2026):** counted with free supply data and dropped before any test: most large steps in the figures are not releases of new coins, and the expected gain is too small to be told from luck. `docs/research/center/departments/crypto/rounds/crypto-r04.md`.
 - **The untested literature ideas are reviewed (29 Dec 2026):** of 92 ideas in the knowledge base that were never tested, 61 have been answered by later tests, 27 stay put aside for good reason and four lack data. Each entry now says so. `docs/research/center/departments/masters/rounds/masters-r03.md`.

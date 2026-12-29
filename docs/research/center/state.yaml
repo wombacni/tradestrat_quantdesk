@@ -151,5 +151,9 @@ rounds:
   started: '2026-12-29T12:15:06+00:00'
 - id: crypto-r05
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2026-12-29T13:38:05+00:00'
+  outcome: not_decidable
+  feedback: The crowd of small accounts on Hyperliquid can be measured and is new, but 427 days show even 22% a
+    year in only a third of all cases; the days stay unread.
+  closed: '2026-12-29T14:18:40+00:00'

@@ -1,0 +1,55 @@
+crypto-r05, chances, in plain words (29 December 2026)
+
+The days there are cannot decide it. A book ranked by accounts long swung 20% a year on 63 coins (random orders of the same persistence 16%). With the 427 days to
+30 November 2026 a TRUE 22% a year after costs would be shown in 32 of 100 cases, 15% in 20, 7.5% in 11. A worthless measure would show 15% a year or more in 21 of 100.
+Two more years: 62, 38 and 16. Only from about 46% a year on would the days there are speak in 80 of 100 cases. With the calmer swing of the random orders: 44, 26, 13.
+
+Limits. The ratio of the top traders is missing for most of 2022, that of all accounts before December 2021; days without all seven parts are left out. The normal law knows no
+fat tails. The first week, in which the book fills up, counts as full, and the crash of 10 October 2025 is only met by the factor 1.3: the chances are rather too high.
+
+=========================================================================================================
+crypto-r05, chances: how much would a weekly book on the crowd swing, and what could be decided? Program: scripts/research/center/crypto/r05_power.py
+Prices of 2021 to 31 December 2024 only. ONLY SCATTER, every series centred within its calendar year; no mean, no sum, no sign of a book was printed or saved.
+Engine of ml_coin_week_rank_v2 by import: E / 14 a side and day, seven parts, one net position a coin, stakes fully paid, filled at the open an hour after the decision, 5 bp and half-spread, funding.
+Coins: the 63 largest by dollars (the middle number of the count), at least 10 million a day and 60 bars; there on the middle day of each year: 2021 63, 2022 63, 2023 63, 2024 63
+   days with the ratio 'accounts long' for 20 coins: 2021 30, 2022 365, 2023 365, 2024 366 | days with all seven parts: 1119
+   days with the ratio 'top traders less all' for 20 coins: 2021 30, 2022 76, 2023 365, 2024 366 | days with all seven parts: 809
+Random orders: 200, persistence like the measure's (after 7, 28, 91 days 0.82, 0.70, 0.58): fixed part 0.57, fading part 0.32 with 0.968 a day, the rest noise.
+Run: 451 s, about 2.4 GB in all.
+
+Scatter, % a year (error = standard error of the mean over the whole span; q = long-run over plain variance)
+                      swing a year    days  error a year, days, NW 10  error a year, weeks  error a year, weeks, NW 4     q  q weeks  swing 2021  swing 2022  swing 2023  swing 2024
+accounts long                19.88  1119.0                      11.16                10.68                      10.28  0.97     0.89       17.97       18.13       19.30       22.11
+top traders less all         16.39   809.0                      10.16                10.25                       8.91  0.86     0.87       16.75       19.65       14.58       17.52
+random, mean of 200          15.84  1454.0                       8.00                 7.90                       7.86  1.02     1.00       22.23       11.50       12.79       14.59
+random, 10th                 14.76  1454.0                       7.15                 7.13                       6.53  0.88     0.85       19.57       10.41       11.69       13.13
+random, 90th                 17.15  1454.0                       8.84                 8.69                       9.13  1.19     1.18       26.76       12.63       14.00       16.01
+
+Paid a side, bp (fee and half-spread, by traded dollars), and traded a day, % of the equity
+   accounts long: 2021 6.7, 2022 6.9, 2023 6.8, 2024 6.5 | 10.7%
+   top traders less all: 2021 6.8, 2022 7.4, 2023 6.8, 2024 6.6 | 16.5%
+   random, mean: 2021 7.3, 2022 6.9, 2023 6.8, 2024 6.6 | 11.3%
+
+Used below: the largest of the three swings, 19.9% a year, and the largest q, 1.02 (never below 1). One-sided p of at most 0.05, normal law.
+
+Chances in 100
+                                                                 error a year, %  true 22%  true 15%  true 7.5%  seen in 80 of 100 from, %  worthless shows 15% or more, in 100
+swing                      days                                                                                                                                                
+swing as measured          there: to 30 November 2026, 427 days             18.6        32        20         11                       46.2                                 21.0
+                           there: to 24 December 2026, 451 days             18.1        33        21         11                       45.0                                 20.3
+                           plus one year, 792                               13.7        49        29         14                       33.9                                 13.6
+                           plus two years, 1157                             11.3        62        38         16                       28.1                                  9.2
+                           one year of new days alone                       20.1        29        18         10                       50.0                                 22.8
+                           two years of new days alone                      14.2        46        28         13                       35.4                                 14.6
+1.3 times                  there: to 30 November 2026, 427 days             24.2        23        15          9                       60.1                                 26.7
+                           there: to 24 December 2026, 451 days             23.5        24        16          9                       58.5                                 26.2
+                           plus one year, 792                               17.7        34        21         11                       44.1                                 19.9
+                           plus two years, 1157                             14.7        44        27         13                       36.5                                 15.3
+                           one year of new days alone                       26.1        21        14          9                       65.0                                 28.3
+                           two years of new days alone                      18.5        32        20         11                       46.0                                 20.9
+swing of the random orders there: to 30 November 2026, 427 days             14.8        44        26         13                       36.8                                 15.6
+                           there: to 24 December 2026, 451 days             14.4        45        27         13                       35.8                                 14.9
+                           plus one year, 792                               10.9        65        40         17                       27.0                                  8.4
+                           plus two years, 1157                              9.0        79        51         21                       22.4                                  4.8
+                           one year of new days alone                       16.0        39        24         12                       39.8                                 17.5
+                           two years of new days alone                      11.3        62        37         16                       28.2                                  9.3

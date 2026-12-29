@@ -1,0 +1,25 @@
+id: cr_crowd_heads
+department: crypto
+title: Sell the coins that the crowd of small accounts on Hyperliquid holds long, buy those it holds least
+thesis: >-
+  Claim in one sentence: coins in which most small accounts are long, one vote an account, fall behind the other coins over the next week by enough to pay after costs on Binance perpetuals, fully paid.
+  Every account has one vote a day, shared among the coins it holds; below the coin's middle holding it counts in proportion. Mean of three midnight pictures. Best against worst fifth, seven parts, each held a week, stake lost when a short about doubles, filled at 03:00 UTC (file out by 02:00).
+who_pays: >-
+  Private buyers who chase a story with a loan, pay the funding and are closed out by force; new ones come every week. Against: what they lose is mostly fees and forced closing within hours, which nobody at Binance collects.
+source: >-
+  None that measures it. Own count crypto-r05_count.txt, recomputed in crypto-r05_check.md. Scout's note crypto-r05_literature.md: nothing found on small accounts between coins over days to weeks, none with costs. Against: net buying of all traders, 82 coins, 2018 to 2022, was followed by higher returns (+1.61% a week before costs).
+nearest: [crypto_map, crypto_models, coin_neutral, ml_coin_week_rank_v2, ca_money_of_winners, ma_gmx_against]
+new: >-
+  Every account counted instead of a published ratio nobody can check. Rank correlation with Binance's two ratios 0.10 and 0.24, funding 0.19, open interest 0.10; all nine series explain 14% of it. So it is new, and for the same reason Binance's record is no evidence for it.
+data: >-
+  ext/ca_hl_accounts, 28 September 2025 to 28 December 2026, every day locked. 63 coins on the middle day, 45 at least; 427 days with funding, about 61 weeks. Halves of the accounts agree at 0.88. Cost 2.6% a year.
+  Chance in 100 to see 22, 15 and 7.5% a year after costs: 32, 20, 11 with these days (44, 26, 13 at a calm swing); 49, 29, 14 with one more year; 62, 38, 16 with two. Seen in 80 of 100 cases only from 46% a year (37 at a calm swing). A worthless rule shows 15% or more in 21 of 100.
+  Weak spots: half of all seats belong to 21 coins, 56% of the spread is the coin's fixed level; fleets of like addresses hold up to a third of the votes in single coins; counted by heads the order is another one (0.43). Whether it is only last week's return is unknown, that needs prices.
+  Lead's odds: 1 in 12 that it earns 7.5% a year or more after costs. A read would say yes in about 6 of 100 cases and then be right in about one of four. Largest loss, a guess from books like it: 20 to 35%.
+  Lead's advice: no read, reject. Reopen with a source that gives a size, or as a rule frozen now and judged once at the end of 2028.
+  Option, no more: as a part of a mix it could join the running ranking only as a NEW rule for days to come.
+status: rejected
+decision: >-
+  Head, 29 December 2026: no read, the days stay closed for this question. The measure is sound and new, but 427 days show a true 22% a year in 32 of 100 cases, and being new it has no record of its own behind it. Look again when a source gives a size, or at the end of 2028.
+kb:
+date: 2026-12-29
