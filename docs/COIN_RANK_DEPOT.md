@@ -22,7 +22,7 @@ Binance publishes a day in pieces between about 02:00 and 11:40 UTC of the next.
 
 So the book is a day behind, as America's. **A missed day is made up later with the same result.** The run stops and writes nothing if a position of an earlier day comes out differently.
 
-*Measured, 25 to 27 December 2026:* 4,065 files and 22 to 23 MB a day; 190 s to fetch them at 25 requests a second, 10 s to cut them, 5 s for the inputs and forecasts. Day file 0.7 to 0.9 MB. Estimate for GitHub: 7 to 9 minutes for the run that takes the day and one for each other start, about 300 of the 2,000 free minutes a month (America: about 430).
+*Measured, 25 to 27 December 2026:* 4,065 files, 22 to 23 MB a day and some 18 MB more since the premium index is taken by the minute; 190 s to fetch them at 25 requests a second at most, 10 s to cut them, 8 s for the six decisions. Day file 0.7 to 0.9 MB. Estimate for GitHub: 7 to 9 minutes for the run that takes the day and one for each other start, about 300 of the 2,000 free minutes a month (America: about 430).
 
 ## Which files a decision needs
 
@@ -40,7 +40,7 @@ With 165 days all 61 inputs are equal to the last bit to those from 22 months (b
 | What | Where | Size |
 |---|---|---|
 | Day files: prices of all coins | **assets of the releases `coin-rank-<year>` of the private repository.** Not in git, which would grow by 300 MB a year | 0.9 MB a day; a run fetches some 170 |
-| `tables.csv`: sum of every day file; `market.csv`; `decisions/`; `prices/` (coins held or ordered); `funding/<month>.npz`; `state.json`; `book.json` | `coin_rank/` in git there | about 0.2 MB a day of text, compressed by git to a third |
+| `tables.csv`: sum of every day file; `market.csv`, `market_true.csv`; `decisions/`; `prices/` (coins held or ordered); `funding/<month>.npz`; `state.json`; `book.json` | `coin_rank/` in git there | about 0.1 MB a day of text, which git compresses |
 | Models | `coin_rank/models/<year>/` in git there | 24 MB a year |
 
 - **The releases hold prices of Binance and are never made public,** nor is that repository. Only `book.json` reaches the site, and only while it is private ([DESK_ACCOUNT.md](DESK_ACCOUNT.md)).
@@ -59,14 +59,17 @@ Forecasts are made with torch on the processor, in the job alone (`torch==2.16.0
 
 1. **The first purchase is made in one go.** The rule would have filled up over seven days. Here the 42 decisions from 23 December, 04:00, to 30 December, 00:00, are worked out as if it had run, and at 01:00 UTC on 30 December the net position of all of them is bought. *Units:* each part gets E/84 a side in equal dollars **at the price of that hour**, not the units of its own earlier fill. Each part leaves at its own end, the oldest four hours later. A coin whose stake would have been used up before is not bought; one without a trade in that hour is left out and named in `state.json`. Nothing earned or lost before the start is counted or worked out.
    Rehearsed for 9 November 2026 it cost 6.4 bp of the money.
-2. **Funding of the running month** is an estimate from the premium index until the month's file is out (the archive has it early in the next month). It enters the book, where it is corrected and the size of the correction shown, and the inputs, where a decision once made is not made again. ESTIMATE_EFFECT
+2. **Funding of the running month** is an estimate until the month's file is out (on the first of the next month, about 08:30 UTC). The exchange's formula is applied to its premium index, minute by minute; on 1,878 payments of November 2026 the mean error was 0.04 bp. What it cannot know is a change of the hours between two payments within the month.
+   In the book the estimate is corrected later and the size of the correction shown. In the inputs a decision once made is not made again. ESTIMATE_EFFECT
+   *A day that is decided late* sees what it would have seen in time: `funding/from.csv` notes when a month's file came out and from which day on decisions use it.
 3. **A coin that stops trading** is closed at its last price once it has been silent for five days, or in the hour in which its symbol goes on as another coin. The test closed it in the first hour, because its tables knew that no trade would follow. Over the 699 days of the read this moves single days by at most 0.005%.
 4. **Holes are not filled.** When 20 or more contracts are silent at once, though their coins trade on spot, the test filled the hour from spot if they traded again later. On the day nobody knows that: positions keep their last price, nothing is entered, and `state.json` names the hour (`silent_hours`). There was none in 2025 and 2026.
 5. **The list of coins is drawn up day by day.** A perpetual first traded since December 2025 counts from the day its coin has a spot pair, or if `config/crypto_archive.yaml` names it; new spot names ending in B are left out as tokenised shares; copies of ended contracts (`...SETTLED`) are not looked at. Every coin gets its half-spread, not only those that grow large one day. In November 2026 none of this changed a decision.
-   Of some 235 perpetuals without a spot pair, most of them shares, the tables begin on 25 December 2026; if one gets a pair, its older history is missing from its first decisions.
+   Of some 240 perpetuals without a spot pair, most of them shares, the tables begin on 25 December 2026; if one gets a pair, its older history is missing from its first decisions.
 6. **Equal scores** go in a random order drawn from the hour of the decision. The read drew one order for all its decisions at once. In November this changed no place.
 7. **A standstill of the exchange** that begins in the last five minutes of a day is only seen the next day.
-8. **Orders below the exchange's smallest** (5 dollars, ETH 20, BTC 50; a third party's table) are filled and counted (`below_minimum`), as in the test. In the rehearsal of 9 to 30 November, at 10,000 dollars: 137 orders a day, the middle one 12 dollars, **39% of them below the smallest, 12% of the money**; about 12 a day below one dollar, which the page adds up (`small`). Amounts are kept unrounded; only what is shown is rounded to a cent.
+8. **Free money below zero** in more than five cases, or by more than 1% of the money, is noted in `state.json` (`free_money_below_zero`), as step 8 of the plan wants it said.
+9. **Orders below the exchange's smallest** (5 dollars, ETH 20, BTC 50; a third party's table) are filled and counted (`below_minimum`), as in the test. In the rehearsal of 9 to 30 November, at 10,000 dollars: 137 orders a day, the middle one 12 dollars, **39% of them below the smallest, 12% of the money**; about 12 a day below one dollar, which the page adds up (`small`). Amounts are kept unrounded; only what is shown is rounded to a cent.
 
 *As in the test:* a token swap or a new unit of a price after a pause starts a new coin; without a pause it is a move and is booked.
 
@@ -83,8 +86,19 @@ Days of November 2026, which the read had opened, cut one by one from the raw fi
 | First purchase on 9 November | 784 parts of positions in both, 44 net positions, within 5e-17 of the money |
 | Kept models through both ways, 1,500 rows | MODEL_PROOF |
 
+**Day by day, as the job runs:** 1 to 30 November 2026 with estimated funding, one run a day, then the month's true funding: no run failed, no closed day changed before the true funding came. The same month made up in one go: 222 decisions, none different, and the same `book.json`. 8 s a day on the laptop.
+
+**A second person** with own code (`scripts/research/center/models/check_depot/`): 7,266 places, none differs; daily returns within 6e-7 of the read; no look ahead, by spoiling values after an hour; first purchase of a coin with 13 parts by hand.
+
 `python scripts/coin_rank_proof.py research|engine|inputs|picks|purchase|forecasts|estimate`.
 
 ## Install it
 
-INSTALL
+The code runs from `main`. Once, on the laptop; `D` is `data/store/nl_results/center/coin_rank_depot`, `P` the clone of the private repository:
+
+1. `cp -R $D/private/coin_rank/ $P/coin_rank/` (sums of the day files, market columns of the past year, funding of November, the start; `book.json` stays as it is until the first run).
+2. The models: `$P/coin_rank/models/2026/states.npz`, then `sum.txt` with its sha256.
+3. `cp deploy/private/coin-rank.yml $P/.github/workflows/`; commit and push.
+4. The day files (175 files, 6 July to 27 December 2026, 128 MB), from the folder `$D/tables`:
+   `gh release create coin-rank-2026 -R wombacni/quantdesk-private --title coin-rank-2026 --notes "Day files of the coin ranking. Prices of Binance: never public." $(tail -n +2 $P/coin_rank/tables.csv | cut -d, -f1 | sed 's/$/.npz/')`
+5. Start "Coin ranking" by hand. The first run takes the days that are missing, makes the decisions from 23 December on (some minutes) and ends with `depot: waiting` until the table of 29 December is there; from then on the page shows what is bought.

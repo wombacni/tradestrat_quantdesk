@@ -189,7 +189,7 @@ def compute(folder: Path, now: pd.Timestamp, stopped: str | None, silent: tuple 
         # step 8 of the plan: more than five cases, or one of more than 1%, must be said
         low = [x for _, x in d.c.uncovered]
         state["free_money_below_zero"] = {
-            "cases": len(low), "largest_share": -min(low, default=0.0),
+            "cases": len(low), "largest_share": max(-min(low, default=0.0), 0.0),
             "must_be_said": len(low) > 5 or min(low, default=0.0) < -0.01}
     state["stopped"] = stopped
     shown, old = book.view(folder, d, stopped is not None, now), load(folder / "book.json")

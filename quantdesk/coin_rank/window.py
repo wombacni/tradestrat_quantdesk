@@ -64,7 +64,8 @@ class Window:
         named, late = set(U["um_coins_without_spot"]), pd.Timestamp(CFG["tables"]["shares_from"])
         self.sides = {}
         for m, fields in dy.FIELDS.items():
-            names = {n for t in parts for n in t.names[m]}
+            # a piece that began and ended within one day is in no ``known``: too short to matter
+            names = {n for t in parts for n in t.names[m]} & set(lives[m])
             if m == "um":
                 names = {n for n in names if lives[m][n][1] in spot | named
                          or lives[m][n][2] < late}

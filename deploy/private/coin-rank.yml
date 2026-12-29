@@ -95,10 +95,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tables"
           from=$(.venv/bin/python -m quantdesk.coin_rank.run --folder "$GITHUB_WORKSPACE/private/coin_rank" --needed "$LAST")
           for year in $(seq "${from:0:4}" "${LAST:0:4}"); do
-            gh release view "coin-rank-$year" --json assets --jq '.assets[].name' | while read -r name; do
-              day="${name%.npz}"
-              if [[ ! "$day" < "$from" && ! "$day" > "$LAST" ]]; then echo "$name"; fi
-            done | xargs -r -P 8 -I{} gh release download "coin-rank-$year" --pattern {} --dir "$RUNNER_TEMP/tables" --clobber
+            want=()                      # by the list with their sums in git, not by what happens to lie there
+            while IFS=, read -r day _; do
+              if [[ "$day" == "$year"-* && ! "$day" < "$from" ]]; then want+=(--pattern "$day.npz"); fi
+            done < "$GITHUB_WORKSPACE/private/coin_rank/tables.csv"
+            if (( ${#want[@]} )); then
+              for i in 1 2 3; do
+                gh release download "coin-rank-$year" "${want[@]}" --dir "$RUNNER_TEMP/tables" --clobber && break
+                sleep 10
+              done
+            fi
           done
           echo "day files: $(ls "$RUNNER_TEMP/tables" | wc -l), $(du -sm "$RUNNER_TEMP/tables" | cut -f1) MB"
 
