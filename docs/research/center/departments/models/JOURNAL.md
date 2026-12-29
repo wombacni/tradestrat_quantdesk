@@ -23,6 +23,7 @@ I order one read of 1 January 2025 to 30 November 2026 by `rc-checker` a8e383c, 
 **2026-12-29 01:43 UTC, WORD OF THE HEAD on the run that broke off.** The first program stopped at the first network fit (about 01:40 UTC): our own code lets the graphics chip take 3.3 GB (`v2_fits.CHIP_GB`), the longer table needed 90 MB more. No forecast file, no hash, no outcome was computed or shown.
 *What is not done:* the code is not mended and not frozen again. `bench.prereg` refuses a new code commit once a locked read is entered, and that lock stays as it is. *What is done:* it is treated as the plan's "run that breaks off". The frozen files stay to the letter; a small starter outside `week_rank_v2/` raises that one allowance in memory and calls the same `v2_run.py --read forecasts --again "<reason>"`.
 The allowance says how much memory may be used, not what is computed. It is the same read, no second one. The deviation (one number set at the start) stands on the result page, with the starter's file and commit.
+*Correction of the reason, measured by the lead on random numbers of the same size:* not the tables were too large for the chip (they take 0.5 GB) but the look at the choosing days after each pass, which needs about 3.4 GB here where 3.3 are allowed. New allowance: 8 GB.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
