@@ -113,6 +113,29 @@ Plan, settings, list of names and program stand; exact commands, times and memor
 - **Chance of the words** (stopped, CONFIRMED, WORTH WATCHING): 7, 42, 12 at the size on record, 29, 13, 7 at half, 60, 2, 2 at just the costs ([table](../notes/crypto-r02_words.txt)).
 - **Real size tried on made-up files:** `build read` 1.5 GB and one minute, `step2` 0.9 GB and six seconds.
 - **Sights before the freeze:** the quant read one page of the first dry run, which had made-up prices but kept each contract's average funding; mended and logged. No result of the rule was seen by anybody.
-- **Slip outside the department:** at 02:42 a failed command let `ruff --fix` run over the whole repository for 25 seconds. Seven tracked files changed their form, two of them in `models/check_week_rank_v2/`; the quant looked at the differences and put the committed state back.
+- **Slip outside the department:** at 02:42 a failed command let `ruff --fix` run over the whole repository for 25 seconds. Seven tracked files changed their form, two of them in `models/check_week_rank_v2/`; the quant looked at the differences and put the committed state back. The head compared the other team's frozen folder with its commit: no harm. **Rule from now on: a formatting tool gets a path, always.**
+
+## Step 1 of `cr_new_perp_short`: both conditions hold, by less than one error
+
+Run once on 29 December 2026, frozen at `f7fe5370`. [Page of the program](../notes/crypto-r02_newperp_step1.txt). **These years chose the idea; a pass is no evidence. A rule without any effect passes in 35 of 100.**
+
+| | Cases | Mean net a case | Account, money | Largest loss |
+|---|---|---|---|---|
+| 2021 | 49 | +0.1% | -1.1% | -23% |
+| 2022 | 20 | +3.4% | +8.0% | -11% |
+| 2023 | 92 | -1.3% | -20.9% | -29% |
+| 2024 | 121 | +3.6% | +53.9% | -37% |
+| **All** | **282** | **+1.37%** (error 2.08, p 0.26) | **+10.0% a year** | **-37%** |
+
+- **D1 yes** (+1.37%). **D2 yes:** +1.31% over the same coins four weeks later (error 2.73).
+- **The new coins did not fall; the ten rose.** Price of the short -0.12, price of the ten +2.20, funding -0.38, costs -0.32. The short alone lost 0.50% a case.
+- **One week carries three quarters:** without the week of 4 November 2024 +0.39%, lead +0.26%.
+- **A trade that wins 69 of 100 times and lives on how often a coin doubles:** 17 of 282 were closed by force and cost 6.0 points of the mean.
+- New coins +4.75% (error 3.43), known coins -1.91% (2.43). One of 13 lines beside the claim: nothing may be chosen from it.
+- **Money:** 10% a year is a share of the first 25,000 dollars; 7,182 dollars would have had to be paid in, and 58% of the gain fell in the last two months of 2024. With the loan 22.9% and a largest loss of 51%; that line gains from a tighter forced closing, not from the loan.
+
+**Recomputation** by `rc-checker`, own program ([note](../notes/crypto-r02_newperp_check.md)): the same 282 cases, every net result, D1, D2, 17 forced closings and the account. His two differences lay in his own first run.
+**The skeptic** ([note](../notes/crypto-r02_skeptic_result.md)): **no error found.** All cases computed again from the raw files, all forced closings are real prices. As evidence weak. Quoting the figure "without the cases that lack a funding file" would mislead: the three would probably have lowered the mean.
+**What to expect of the read** if the true size is what development showed (1.7% before costs): CONFIRMED 14, WORTH WATCHING 8, NOT SHOWN 46, AGAINST 32 of 100.
 
 ## Feedback of the head

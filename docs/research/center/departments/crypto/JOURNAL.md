@@ -5,7 +5,7 @@
 **Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
-**Round `crypto-r02`, stage testing: `cr_new_perp_short` is READY FOR THE FREEZE.** Climax rejected. Plan `prereg/cr_new_perp_short.md`, settings, `newperp/` (55 tests), commands in `notes/crypto-r02_quant_build.md`. **Next, by the head:** commit plan, settings and program, freeze with that commit. **Then the lead:** `run.py step1` once, checker's own program from the plan, skeptic on the result. Nothing is amended after step 1 (section 6a). Nothing of 2025 or later before the head's written order. Light work only until `models` has finished its read.
+**Round `crypto-r02`, stage testing.** `cr_new_perp_short`, frozen at `f7fe5370`: step 1 ran once, **both conditions hold by less than one error**; checker agrees in all 282 cases, skeptic found no error (round page, "Step 1"). By section 6a the head orders the read. **Next:** his written order and his row in `locked_reads.csv` (kind `locked`, sum and commit of the frozen row); then a reader who did not build it runs `run.py build read` and `run.py step2` once; then checker and skeptic. Neither plan nor program is amended. Nothing of 2025 or later before the order. Nobody runs.
 
 Round `crypto-r01`: all tests are finished, 29 December 2026; closed by the head.
 Open for the head: entries (`entries/cr_fall_goes_on.yaml`), card to `tested`, strategy record (path `nl_results/center/crypto/falls/record_step1.parquet`, Sharpe 0.74), registry rows (`scripts/research/center/crypto/registry_rows_cr_fall_goes_on.csv`), index row of `coin_delistings.md`.
@@ -14,8 +14,12 @@ Frozen and running on: `coin_america_forward` (do not touch plan, settings, `for
 
 ## Log
 
+**2026-12-29 02:18 UTC, ORDER OF THE HEAD OF RESEARCH: the one read of `cr_new_perp_short`.** Frozen at commit f7fe5370a3, plan 2d8863fcc331. Step 1 on 2021 to 2024 ran once: both conditions hold (mean net +1.37% a case, error 2.08; +1.31% over the same coins four weeks later, error 2.73). The checker's own program gives the same 282 cases and results, the skeptic found no error in it from the raw files. I recomputed the mean from the stored cases: 1.374%.
+By section 6a of the plan the read is therefore ordered, although the figures of step 1 are weak: 1 January 2025 to 30 November 2026, once, by the `rc-checker` of this round, who built neither the rule nor the program (his readings before the freeze, without figures, are answered in section 10 of the plan). `run.py build read`, then `run.py step2`. He changes nothing and repairs nothing. The verdict is the word the program prints.
+
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r02): step 1 run once, recomputed, attacked; report to the head for the order of the read.
 - 29 Dec 2026, lead (r02): four words, 42 readings answered, program built and tried on made-up prices, locks mended after the skeptic's last look; ready for the freeze.
 - 29 Dec 2026, lead (r02): plan 1 written and repaired after the skeptic; climax stopped by arithmetic; report to the head.
 - 29 Dec 2026, lead (r02): memory searched, three counts, two scouts, five cards, report to the head.
