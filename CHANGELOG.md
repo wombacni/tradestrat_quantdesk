@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Football club coins before a match (29 Dec 2026):** +0.75% a match after costs on 1,781 matches, but coins of clubs that were not playing rose as much in the same hours; closed after one look. `docs/research/center/departments/cross_asset/rounds/cross_asset-r02.md`.
 - **First confirmed result of the research center (29 Dec 2026):** the week-ahead coin ranking, held fully paid without a loan, made 21.9% a year after costs in 2025 and 2026, years it had never seen (largest loss 11.1%, p 0.017), recomputed by a second agent and attacked by a fresh one. A thin yes: few coins carry it, the learning itself is not shown, a fair expectation is 7 to 8% a year. `docs/research/next-level/results/ml_coin_week_rank_v2/RESULT.md`.
 - **Shorting coins in the week after their first perpetual (29 Dec 2026):** nothing left after costs in 2025 and 2026 (+0.14% a case, 270 cases; account +2.4% a year with a largest loss of 59%). Two bets in three won, one coin in ten took the whole stake. Not shown, closed. `docs/research/next-level/results/cr_new_perp_short/RESULT.md`.
 - **Orders in the opening auction against an overnight move (29 Dec 2026):** no gain before costs and a loss in every year from 2017 to 2021 (-12.2% a year in the plan's form, -6.1% fully paid); 2022 on stays unread. `docs/research/next-level/results/ef_gap_auction/RESULT.md`.

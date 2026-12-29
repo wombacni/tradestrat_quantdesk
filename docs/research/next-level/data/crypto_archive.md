@@ -208,6 +208,10 @@ Checks on stamps and trade counts (no price was looked at):
 `spot LUNAUSDT-1h-2026-11.zip` (30 kB), `um BTCUSDT-metrics-2026-12-20.zip` (12 kB),
 `um BTCUSDT-bookDepth-2026-12-20.zip` (553 kB). Kept in a session scratch folder, not in the store.
 
+## Bars written twice (29 Dec 2026)
+
+Of 75,137 hourly files two hold bars more than once: spot JUVUSDT 2022-03 (every bar four times, the 5-minute file too) and spot EDUUSDT 2026-06 (two bars). The JUV rows are identical copies, so dropping repeated times is enough; sums of volume without that step count them again.
+
 ## Do not use for
 
 Live signals (files arrive a day late); quotes, spreads or fills; market capitalisation; anything about coins never

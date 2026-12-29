@@ -13,12 +13,24 @@ new: >-
   Every fill of every account, free and without an account at Amazon, which nobody here knew: it lifts the obstacle of ma_hl_follow. Not a copy of single accounts within the hour, but a ranking of coins held a week, the way of holding that saved the one find of the center. Not coin_neutral: that had the exchange's
   long/short ratio over all accounts, this one tells winners from losers.
 data: >-
-  Request ca_hl_accounts, step 1 done. One hourly table shows every holding of every account; one picture a day since 27 September 2025 is 5.3 GB.
+  Request ca_hl_accounts, step 1 done. One hourly table shows every holding of every account; one picture a day from 28 September 2025 to 28 December 2026 is in the store, unread.
   50,000 accounts hold 1,000 dollars or more (November 2026; 29,000 in December 2025), 64 to 70 of 100 of them hold something a month later, 46 to 51 of 100 such holdings are still there on the same side. About 180 coins, 112 to 123 with at least 50 such holders.
   Concentrated: the ten largest holders have 60 to 64% of a coin's money, the largest account 23 to 26% of its side. So accounts must count by head or with a cap, not by money; otherwise the signal is two or three accounts.
   Separate weeks: 57 with daily pictures alone and a record of 60 days, 75 if the fills since May 2025 are used to go back. Scatter of a book like it 13.4% a year (ml_coin_week_rank_v2): visible in 80 of 100 32% a year with 57 weeks, 28% with 75; chance at 20% a year 47 and 56, at 10% 19 and 23. Only a large effect can be decided now.
   All these months are locked for coins. No development on them is asked: rule frozen, code tried on GMX and made-up accounts, one read. Size unknown; at the size of the one find 20% a year with a largest loss of 11 to 25%.
   Dropped if ma_gmx_follow finds that winners do not go on winning.
+plan_would_need: >-
+  For a lead who starts from here (written 29 December 2026).
+  (1) ORDER OF WORK: the answer of ma_gmx_follow, then the head's written order for these months (all of ext/ca_hl_accounts lies in 2025 and 2026), then plan, skeptic, freeze, one read. Nothing may be tuned here: settings come from GMX or from thought.
+  (2) DATA: ext/ca_hl_accounts/holdings, one file a day at 00:00 UTC, sheet docs/research/next-level/data/ca_hl_accounts.md. Prices and funding of Binance perpetuals of the same months are in crypto_archive; prices at Hyperliquid itself (asset_ctxs, about 13 MB a day) are not loaded and need a request.
+  Fills from 25 May to 26 September 2025 (about 14 GB of columns) would add 18 weeks; not approved.
+  (3) RECORD OF AN ACCOUNT: gain of a day = holding at midnight times the price move to the next midnight, funding taken off; so what is made within a day is not seen, and market makers get a false record. Past 60 days only, at least 20 days with a holding, at least 1,000 dollars on average; divide by the size held, or the largest win.
+  To be fixed before: how winners and losers are cut (thirds by gain per dollar held), and that both are taken against the coin market, else every long is a winner in a rising month.
+  (4) SIGNAL: per coin the number of winners long minus short, over all winners holding it, minus the same for losers. By head, not by money: the ten largest have 60 to 64% of a coin. At least 20 holders of each kind, else no rank. Leave out the exchange's own vault; other vaults and one person's many addresses cannot be told apart.
+  (5) BOOK as in ml_coin_week_rank_v2: Binance perpetuals, best against worst fifth, a seventh a day, held seven days, traded at 01:00 UTC because the table appears 1 to 2 hours late, 5 bp a side plus measured half-spread, funding, forced closing, fully paid.
+  (6) COMPARE with: the same ranking by ALL accounts by head (is it winners, or just the crowd's side?), with past return and funding of the coin (winners hold what has risen), and with the frozen ranking of ml_coin_week_rank_v2 on the same days. Random labels of winner and loser, a few hundred draws, give the p.
+  (7) POWER: 57 separate weeks by the end of December 2026. Count the chance to pass all conditions together (lesson 50); one claim, not several.
+  (8) TIME: 457 days in 1.1 GB, a day's file 190,000 to 420,000 rows; accounts by days as a sparse table fits in 4 GB, to be tested at full size (lesson 48).
 status: needs_data
 decision: >-
   Head, 29 December 2026: step 1 of its data is approved. The idea falls if ma_gmx_follow shows that winners do not go on winning. All its months are locked for coins: any return only on my written order.

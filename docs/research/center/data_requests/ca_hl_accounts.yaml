@@ -22,7 +22,9 @@ handling: >
 step_1_result: >
   29 December 2026, 0.29 GB, scratch only, addresses turned into numbers on arrival, files as sent deleted. The hourly table funding_payments is a full picture of all holdings (proof: notes/cross_asset-r02_hl_proof.txt). Measured for step 2: (a) one hourly file a day since 27 September 2025: 459 files, 5.3 GB to load, about 1.1 GB kept, about
   1.5 hours at the 1.2 MB a second seen here; (b) to go back to 25 May 2025, five columns of the fills of 125 days: 58 GB of files, about 14 GB to load, 3 to 4 hours, holdings then reckoned back from the first picture. Instead of 349 GB.
-status: approved
+step_2_result: >
+  29 December 2026: loaded, ext/ca_hl_accounts, 457 days from 28 September 2025 to 28 December 2026, 5.29 GB read, 1.08 GB kept. Longs equal shorts on every day. Key in ~/.config/quantdesk/ca_hl_accounts.key. Sheet docs/research/next-level/data/ca_hl_accounts.md. Unread and locked. The older fills are not loaded.
+status: loaded
 decision: >-
   Head, 29 December 2026: step 1 only, 0.3 GB into scratch, counts and sizes, no price joined, no result by account. Checked: the registry names Hyperliquid as maintainer of the tables and offers access without an account; nothing bars programs or a private copy; no licence is named for the tables themselves, so nothing of them is published. Step 2 after the count and after the answer of ma_gmx_follow whether winners go on winning. Widened the same day, same limits and still under 0.3 GB: up to six hourly files of funding_payments (about 80 MB), and the account column alone of the same hours a month later. STEP 2 approved, 29 December 2026, in the small form the count found: one hourly picture of all holdings a day from funding_payments since 27 September 2025, about 5.3 GB read and 1.1 GB kept in ext/ca_hl_accounts. Reason to load before ma_gmx_follow answers: free access can end, and no price is needed. No price is joined and no gain computed; all months stay locked until my written order. The older fills wait.
 date: 2026-12-29

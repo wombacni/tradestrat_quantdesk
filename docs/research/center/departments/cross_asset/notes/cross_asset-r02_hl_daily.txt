@@ -1,0 +1,30 @@
+days 458 with a file 457 with a fault 1
+          day    fault  rows  accounts  markets  coins  largest gap  times  second
+0  2025-09-27  no file   NaN       NaN      NaN    NaN          NaN    NaN     NaN
+days whose number of rows moves by more than a tenth:            day      rows  accounts  markets
+14  2025-10-11  140208.0   43403.0    182.0
+           rows  accounts  markets  coins
+day                                      
+2025-09  214290     73868      178    178
+2025-10  192125     68956      183    182
+2025-11  192248     67052      190    184
+2025-12  195394     65430      216    186
+2026-01  208438     70213      244    187
+2026-02  203038     66290      285    190
+2026-03  223318     74981      300    190
+2026-04  246340     83931      308    190
+2026-05  270817     93697      317    183
+2026-06  286532    101600      308    178
+2026-07  314693    110396      289    177
+2026-08  341038    117268      309    177
+2026-09  372325    127010      318    178
+2026-10  420576    140267      338    178
+2026-11  397952    133670      349    179
+2026-12  388250    129150      370    179
+gigabytes kept 1.08 largest gap of all 3.5122124259726235e-16
+2025-12-15 holdings at 08:00 198684 | in neither midnight picture 1.9 % of them, median coin 0.1 % of its open size | same side at midnight before 94.6 %, median coin 99.2 % | of the midnight holdings still there a day later 90.5 %, unchanged in size 65.5 %
+2026-01-15 holdings at 08:00 208867 | in neither midnight picture 1.9 % of them, median coin 0.1 % of its open size | same side at midnight before 94.1 %, median coin 98.9 % | of the midnight holdings still there a day later 90.8 %, unchanged in size 67.3 %
+2026-06-15 holdings at 08:00 292226 | in neither midnight picture 3.1 % of them, median coin 0.2 % of its open size | same side at midnight before 92.7 %, median coin 98.4 % | of the midnight holdings still there a day later 85.2 %, unchanged in size 60.6 %
+2026-07-15 holdings at 08:00 315309 | in neither midnight picture 2.6 % of them, median coin 0.1 % of its open size | same side at midnight before 92.6 %, median coin 98.9 % | of the midnight holdings still there a day later 88.4 %, unchanged in size 69.3 %
+2026-11-15 holdings at 08:00 384783 | in neither midnight picture 1.9 % of them, median coin 0.0 % of its open size | same side at midnight before 92.8 %, median coin 99.0 % | of the midnight holdings still there a day later 91.2 %, unchanged in size 70.5 %
+2026-12-15 holdings at 08:00 390528 | in neither midnight picture 2.8 % of them, median coin 0.1 % of its open size | same side at midnight before 92.2 %, median coin 98.7 % | of the midnight holdings still there a day later 89.0 %, unchanged in size 67.5 %

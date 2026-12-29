@@ -1,6 +1,6 @@
 # cross_asset-r02
 
-Stage: testing (counts only). Lead: `rc-lead`, 29 December 2026. No row of any new data was loaded, no return of any rule was computed (one slip with old prices, see Conduct).
+Stage: handed in, 29 December 2026. Lead: `rc-lead`, 29 December 2026. Two new data sets in the store, one screen of one form.
 
 ## What I change after the last feedback
 
@@ -179,11 +179,92 @@ Code `club_matches.py`, `club_count.py`; [output](../notes/cross_asset-r02_club_
 
 **Size unknown.** The rise before a match is my inference from the volume, and the volume I counted fits it: it is two to four times the usual in the six hours before a European match. That says people trade, not that they pay more.
 
-## What the lead advises
+## Plan of the screen of `ca_club_coins` (written 29 December 2026, 06:37, before any figure)
+
+One form, no variant, one look. Seen before: counts, costs and the centred scatter of the 48 hours before kick-off; no mean.
+
+| | |
+|---|---|
+| Cases | the matches of the count, kick-off from 1 January 2021 to 31 December 2024: ten clubs, coin at least nine days old at entry; matches marked as cancelled are out |
+| Buy | during the hour that begins 48 hours before kick-off, at the average price of that hour (money over coins, 5-minute bars, Binance spot in USDT) |
+| Sell | during the last hour before kick-off, at the average price of that hour; if nothing trades in it, the next hour with a trade |
+| Known in time | fixtures are public weeks ahead; for a match put off after the buying the file knows more than the buyer did (not repairable, stated) |
+| Costs | 5 bp a side as ordered, plus the half-spread measured in that very hour (what buyers paid over what sellers got, halved, mean of its 5-minute bars, never below zero; the coin's mean of the year if the hour has none). Beside it 10 bp a side, which is the exchange's list price |
+| Stake | 5,000 dollars, a fifth of the account, but not more than a tenth of what traded in the hour BEFORE buying. Fully paid, spot, at most five at a time, first come first served. Reported: how often the stake is more than a tenth of the selling hour |
+| **Main figure** | mean net return of a case, each case the same weight |
+| Beside it, no second chance | the mean weighed by stake, and dollars a year on 25,000 with the largest loss |
+| Comparison | the same coin over 48 hours that begin at the same hour of the day, within 60 days before or after, with no match of the club from 24 hours before to 24 hours after; case minus the mean of its windows. Uses later days, so it explains and cannot be traded |
+| Error | cases of one calendar week are one lump |
+| **Goes on only if** | the main figure is above zero with a one-sided p of at most 0.05 AND the case beats its comparison. Else the card closes |
+| Shown first | the four years, then the ten largest cases and the mean without them, then coins |
+
+## Result of the screen: passes by the letter, falls in the attack
+
+[Output](../notes/cross_asset-r02_club_screen.txt), code `club_screen.py`. One look, no variant.
+
+| Net, 5 bp a side and the hour's half-spread | Cases | Mean a case | Error | p |
+|---|---|---|---|---|
+| 2021 | 311 | +2.77% | 1.68 | 0.049 |
+| 2022 | 458 | -0.53% | 0.83 | 0.739 |
+| 2023 | 513 | +0.80% | 0.52 | 0.062 |
+| 2024 | 499 | +0.62% | 0.36 | 0.042 |
+| **All (main figure)** | 1,781 | **+0.75%** | 0.41 | **0.033** |
+| without the ten largest | 1,771 | +0.33% | 0.33 | 0.163 |
+| at 10 bp a side, the list price | 1,781 | +0.65% | 0.41 | 0.056 |
+| case minus the same coin without a match, before costs | 1,781 | +0.60 points | 0.42 | 0.078 |
+
+Ten largest, net: ATM 16 May 2021 +141%, PSG 10 March 2021 +96%, ACM 15 September 2021 +82%, JUV 8 April 2023 +78%, PSG 7 April 2021 +74%, LAZIO 5 December 2021 +66%, SANTOS 28 October 2024 +65%, ASR 13 March 2022 +56%, PSG 13 April 2021 +50%, ATM 12 May 2021 +49%.
+Money on 25,000 dollars: +38,894, -4,972, +24, +9,453 by year; largest fall 11,407 dollars, 46% of the starting account (the output says 16.3%, measured on the grown account: misleading). Nine tenths of the money is 2021.
+
+**Both conditions of the plan are met by the letter. I advise to close the card all the same.** The reasons came after the figures and are named as such:
+
+### The skeptic: falls ([note](../notes/cross_asset-r02_club_skeptic.md))
+
+- **It is not the match.** In the same hours the coins of clubs without a match rose as much: difference -0.01 points (error 0.28; 1,318 cases that have such a club). My own check with a stricter definition: -0.13 (error 0.49, 938 cases). Half a point is not excluded, but the reason for the trade is gone.
+- What is real is the published fall during and after matches: coins in or after a match lag idle ones by 1.03 points (0.36). The rule only stays out of it. To earn on it one must sell short, and nine of the ten had no perpetual before 2025.
+- Calendars moved by whole weeks pass both conditions in 8 of 100 draws, moved onto idle days in 14. 2022 to 2024 together: +0.32%, p 0.17.
+- An order of this size would move the price; by a rule of thumb, not measured, +0.22% is left.
+- **2023 and 2024 look good together** (+0.71%, p 0.012), but that pair was chosen after the table was seen and is +0.11 against idle clubs. Not a result.
+- One read of 2025 and 2026: 847 matches, 70 chances in 100 to see 0.75%, and it could not tell the match from the class of coins. Not worth it.
+
+### The recomputation: agrees ([note](../notes/cross_asset-r02_club_checker.md))
+
+Own code from the plan alone: 1,781 cases, +0.746%, p 0.034, same prices in every shared case, three cases by hand. He has +0.54 instead of +0.60 for the comparison, because my quiet windows may begin in a coin's first days, where the plan was silent. He found two departures of my code from the plan: the age rule was counted to kick-off and not to entry (one case), and one match marked "awarded" was
+left out. Neither moves a figure. One fault in the store: Binance's file of JUV for March 2022 holds every bar four times; both programs remove the copies.
+
+**My faults.** The second condition named no error, so it was nearly empty. The comparison that decided, clubs without a match in the same hours, was mine to think of before the run; the counts had even measured the scatter "against the other clubs".
+
+**Proposed lesson:** *Compare an event with others of its kind in the same hours, not with the same one on other days.* The same coin on days without a match gave a lead of 0.60 points, coins of idle clubs in the same hours none.
+
+## The daily holdings are in the store
+
+[Data sheet](../../../../next-level/data/ca_hl_accounts.md), [output](../notes/cross_asset-r02_hl_daily.txt), code `hl_holdings.py`. Every account's holdings on Hyperliquid at midnight, 28 September 2025 to 28 December 2026: 457 days without a gap, 1.08 GB. **Longs equal shorts on all 457 days.** A daily picture misses 2 to 3% of the holdings standing at 08:00, but at most 0.2% of the money in the middle coin.
+200 coins and 307 other markets. No price joined, no gain computed; the set stays unread until the head orders it in writing. The key that turns addresses into numbers lies in `~/.config/quantdesk/ca_hl_accounts.key`; without it no later day can be added to the same numbers.
+
+## What the lead advised after the counts
 
 1. **Card 1 waits for `ma_gmx_follow`, as ordered.** If winners go on winning there, load the 5.3 GB (no price needed for that), then write the plan. If they do not, close it.
 2. **Card 2: one screen, one form, no variant, or drop it.** Everything is built, it would take an hour. It must show about 1% before costs to be seen at all, and I know no source for such a figure: 1 in 25 that anything tradable comes of it. I would do it only because the answer is cheap and nobody has it.
 3. **The hourly holdings are worth more than card 1.** They are the first complete record of who holds what in any market this desk can trade. Whoever takes the next idea about positions of others should start there.
 
+## What this round leaves
+
+| Question | Answer |
+|---|---|
+| Which free data has the desk never touched? | Of 28 kinds, four are usable now: holdings of all accounts on Hyperliquid, all token transfers on Ethereum, football matches, news from GDELT. Exchanges abroad mostly bar programs |
+| Do fans push a club's coin up before a match? | It rises, but so do the coins of clubs that do not play. Falls; no locked year read |
+| Do the coins held by earlier winners do better? | Open. Data in the store, plan needs on the card, waits for `ma_gmx_follow` |
+
+**Where to look next:** (1) `ca_money_of_winners`, once `masters` has answered; (2) other single questions on the daily holdings, each with its own card and count, as this record is the only one of its kind here; (3) `ca_float_growth`, if the owner's word on Coin Metrics is no.
+**Not again:** club coins held before a match in another form, hour or choice of clubs; exchanges abroad named under "Closed".
+
 ## Feedback of the head
 
+29 December 2026. **Outcome: `useful_negative`.** The round was asked for new data and brought the best the desk has: what every account on Hyperliquid holds, day by day, losers included, free and without an account. The one screen it ran fell.
+
+- **Good.** The find itself, and the proof before use: longs equal shorts to the last digit on 457 of 457 days, positions agree with the fills in 99.9% of cases. The reading shrank from 350 to 5 GB because somebody asked what a field really means. The lead advised to close a screen that had met its own conditions, and says so on the page.
+- **Weak.** The comparison that decided, clubs without a match in the same hours, came from the skeptic and not from the plan. The second condition named no error. Some pages were opened before their terms were read.
+- **I checked** the fault in the JUV file: 2 of 75,137 hourly files hold repeated bars, noted in the data sheet of the archive.
+- **Kept as lesson 51.**
+- **Where next.** The holdings, as soon as `ma_gmx_follow` has said whether winners go on winning; if they do not, one other question on who holds what, with a card and a count of its own. All of it lies in locked months, so the first plan must be good.
+- **Where not.** Club coins; weights by money, where a few accounts are the whole signal.

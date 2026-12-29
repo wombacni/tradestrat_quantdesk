@@ -95,5 +95,9 @@ rounds:
   started: '2026-12-29T02:59:30+00:00'
 - id: cross_asset-r02
   department: cross_asset
-  stage: testing
+  stage: closed
   started: '2026-12-29T04:55:50+00:00'
+  outcome: useful_negative
+  feedback: 'New data found and proved: daily holdings of all accounts on Hyperliquid; football club coins before
+    a match fell in the attack.'
+  closed: '2026-12-29T06:46:14+00:00'

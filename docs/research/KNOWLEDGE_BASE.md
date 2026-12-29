@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 0 |
 | Pre-registered follow-up tests | 60 | 0 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 71 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 72 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **296** | **0** |
+| **All entries** | **297** | **0** |
 <!-- /KB -->
 
 No test has passed the desk's bar (Tier A of `next-level/PROTOCOL.md`, section 6). That is not the same as "nothing
@@ -245,6 +245,7 @@ From the first round of the research center (28 Dec 2026):
 48. **Test memory and running time at the real size before the freeze,** on made-up numbers. The read of `ml_coin_week_rank_v2` broke off once because a limit in frozen code was 0.1 GB too low.
 49. **The way of holding decides as much as the signal.** The same eight signals lost 4.5% a year in `coin_neutral`, renewed daily, and made 5.9% in `ml_coin_week_rank_v2`, held seven days in parts; more than half of the difference was costs. Ask for both before a signal is called dead.
 50. **Count the chance to pass all conditions together before the freeze.** Stacked gates would have let an unchanged strategy pass in 14 of 100 cases; one claim with four words made it 60. The read then said yes.
+51. **Compare an event with others of its kind in the same hours, not only with the same one on other days.** Coins of football clubs rose 0.75% before a match, and as much where no match was played (`ca_club_coins`). A condition without an error named beside it is no condition.
 
 ### Drawdown rules: what the records say
 
@@ -396,7 +397,7 @@ Counts:
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 4 | 3 |  | 5 |  | 12 |
-| Calendar and flow effects |  | 5 | 6 |  | 13 |  | 24 |
+| Calendar and flow effects |  | 5 | 7 |  | 13 |  | 25 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
@@ -584,6 +585,7 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `x_weekday_effects` | Day-of-week effects (review team F) | exploratory | No weekday stands out. | nothing; closed | no edge before costs |
 | `x_option_expiry_week` | Option-expiry week (review team F) | exploratory | SPY 2010-2021: 3.1 bp a day against 6.8 on other days, t of difference -0.9, net Sharpe 0.18; buy and hold 0.88. | nothing; closed | no edge before costs |
 | `search_events` | Strategy search, events and calendar: 60 ideas on single stocks and funds | exploratory | Two candidates. ev20: 12.2% a year, Sharpe 1.05, largest loss 13% in 2009 to 2021 (TLT held 4.5%, 23%); 0.4 to 0.8 after counting looks, about half o… | Screened, in-sample; no tier. ev20 and ev25 are candidates for a pre-registered test; both are parts of the p… | chosen with hindsight |
+| `ca_club_coins` | Holding a football club's coin over the two days before its match | exploratory | 1,781 matches in 179 weeks. Net of 5 bp a side and the measured half-spread +0.75% a case (error 0.41 by weeks, one-sided p 0.033); 2021 +2.77%, 2022… | Screened, no tier. Passed the two conditions written beforehand, thinly, and fell in the attack: the gain bel… | the return is the benchmark's |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 

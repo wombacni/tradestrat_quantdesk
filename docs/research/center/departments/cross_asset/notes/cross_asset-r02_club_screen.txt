@@ -1,0 +1,23 @@
+cases 1781 left out {'too young': 233, 'no trade at entry': 0}
+== Years
+2021 net                                       cases   311 | mean +2.77% | error 1.68 | p 0.049 | median -0.66% | above zero 45%
+2022 net                                       cases   458 | mean -0.53% | error 0.83 | p 0.739 | median -0.29% | above zero 48%
+2023 net                                       cases   513 | mean +0.80% | error 0.52 | p 0.062 | median +0.35% | above zero 56%
+2024 net                                       cases   499 | mean +0.62% | error 0.36 | p 0.042 | median +0.44% | above zero 56%
+== The ten largest and the ten smallest cases, net %
+ATM 2021-05-16 +141; PSG 2021-03-10 +96; ACM 2021-09-15 +82; JUV 2023-04-08 +78; PSG 2021-04-07 +74; LAZIO 2021-12-05 +66; SANTOS 2024-10-28 +65; ASR 2022-03-13 +56; PSG 2021-04-13 +50; ATM 2021-05-12 +49
+PSG 2021-05-23 -47; JUV 2021-05-23 -42; ASR 2021-05-23 -42; ACM 2021-05-23 -41; CITY 2022-05-11 -35; JUV 2022-05-11 -32; ATM 2022-05-11 -32; BAR 2022-11-08 -29; ATM 2022-11-09 -28; ASR 2022-11-09 -28
+== All
+MAIN: net, 5 bp a side and the hour's spread   cases  1781 | mean +0.75% | error 0.41 | p 0.033 | median +0.13% | above zero 52%
+before costs                                   cases  1781 | mean +0.95% | error 0.41 | p 0.010 | median +0.33% | above zero 54%
+net at 10 bp a side                            cases  1781 | mean +0.65% | error 0.41 | p 0.056 | median +0.03% | above zero 51%
+net without the ten largest                    cases  1771 | mean +0.33% | error 0.33 | p 0.163 | median +0.12% | above zero 52%
+same coin without a match, before costs        cases  1781 | mean +0.35% | error 0.09 | p 0.000 | median +0.07% | above zero 53%
+COMPARISON: case minus the same coin           cases  1781 | mean +0.60% | error 0.42 | p 0.078 | median +0.05% | above zero 51%
+windows a case, median 45.0 cases without one 0 | cost of a round trip, mean bp 20.1
+Europe's cups, net                             cases   327 | mean +0.66% | error 0.89 | p 0.229 | median -0.59% | above zero 45%
+== Coins, net mean % {'ACM': 0.39, 'ASR': 0.75, 'ATM': 1.02, 'BAR': -0.53, 'CITY': 0.05, 'JUV': 0.31, 'LAZIO': 1.28, 'PORTO': 0.73, 'PSG': 2.05, 'SANTOS': 2.01}
+== Money: 25,000 dollars, five places, each its own stake
+cases taken 1362 stake, median 4422 full stake in 46 % | stake above a tenth of the selling hour in 33 %
+mean weighed by stake % 0.89 | dollars by year {2021: 38894.0, 2022: -4972.0, 2023: 24.0, 2024: 9453.0} | a year on 25,000 % 43.4
+largest loss from a high, closed positions % 16.3
