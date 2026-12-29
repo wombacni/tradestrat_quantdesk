@@ -22,6 +22,10 @@ seen_accounts: >
 condition_both_steps: >
   Head, 29 December 2026, from section 4.1: nothing leaves the store. No row, no table by account and no chart of single accounts goes into the
   repository or onto the site, only finished statistics over many accounts. Holds for step 1 and for step 2.
+step_2_rules: >
+  Loader scripts/research/center/masters/gmx_load.py, months August 2023 to December 2024, later months refused by the program. Fields: time, block, market, side, kind, size, price; no gain and no fee of
+  an account is loaded, the test does not need them. An address becomes a number by a keyed hash at once and is never written; the key lies beside the files in the store (readable by the owner's user only), because the months of
+  2025 and 2026 must get the same numbers. Addresses 0x30 to 0x37 (seen) are dropped on arrival.
 limits_step_1: only days before 1 January 2026; no totals over an account's life, because they contain 2026; addresses replaced by running numbers in memory, the key is not kept
 size_gb: 0.05   # step 1; step 2 is sized from step 1, guess 2 to 4 raw, under 1 as Parquet
 needed_for: [ma_gmx_follow]
@@ -40,7 +44,7 @@ step_1b_asked: >
 point_in_time: every row carries the time of its block; the chain cannot be changed later. The index is rebuilt now and then, rules of the index may change
 dead_names: yes. Every account that ever traded on version 2 (from August 2023) is in, also those that lost everything
 second_source: the events of the same contracts on Arbitrum through the SQD Portal (another firm); prices against Binance bars in the store
-status: approved
+status: loaded   # step 2, August 2023 to December 2024, 29 December 2026; 2025 and 2026 only after the head's written order of the read
 decision: >-
   Head, 29 December 2026: step 1 only, about 50 MB, into scratch. Checked: the documentation publishes the endpoint for querying, no key, no limit named. I could not read the terms themselves (the page shows no text to a program), so this rests on the lead's reading; the exact place of that text is added here before the first request. Addresses are cut to a private number at once, none goes into the repository. Step 2 is decided on the count. Later the same night: the head read sections 4 and 7 of the terms at the address above; the approval stands. Because of 4.1 no row and no table by account leaves the store. STEP 2 approved, 29 December 2026: position changes of all accounts to 31 December 2024 only (about 60% of the 4.6 million rows), into ext/ma_gmx_accounts, one request at a time with the pause, stop at the first refusal. Rows of 2025 and 2026 are loaded after my written order of the read.
 date: 2026-12-29

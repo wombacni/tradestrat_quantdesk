@@ -1,6 +1,6 @@
 # masters-r02
 
-Department `masters`, second round, 29 December 2026. Stage: `scouting`.
+Department `masters`, second round, 29 December 2026. Stage: `testing`.
 
 **Question.** On exchanges for perpetuals that run on a blockchain the trades of every address are public. Do addresses that won go on winning on days that were not used to pick them, and is anything left for somebody who follows them later, after costs?
 
@@ -115,10 +115,24 @@ No scout was started: the evidence above settles which question to ask, and more
 
 **Untouched, free, seen on the way, terms not finished:** dYdX (each account's history of gain since October 2023); Velocity, formerly Drift (all trades by market and day since 2022); the public sample of Hyperliquid's order record of December 2025 by Albers and others.
 
+**Head, 29 December 2026:** `ma_gmx_follow` approved as a pre-registered test in two steps, development to 31 December 2024, judge January 2025 to November 2026 in one read; `ma_gmx_against` rejected as a test; `ma_hl_follow` waits.
+
+## The plan
+
+[`prereg/ma_gmx_follow.md`](../../../../next-level/prereg/ma_gmx_follow.md), counted first: [count](../notes/masters-r02_count.txt), [chances](../notes/masters-r02_words.txt), [data sheet](../../../../next-level/data/ma_gmx_accounts.md).
+Row for the data index (for the head): `| [ma_gmx_accounts](ma_gmx_accounts.md) | what traders on GMX v2 held, change by change, by private account number | 1.96 million changes, 150,558 accounts, 2023-08 to 2024-12; 1 in 32 accounts left out | limits: sort by block; no gain, leverage or liquidation flag; rows have no second source; nothing by account leaves the store | none; scripts/research/center/masters/gmx_checks.py |`
+
 ## Results, the skeptic, the recomputation
 
-None: no plan was written, no figure of a rule was computed.
+**The skeptic on the plan** ([note](../notes/masters-r02_skeptic_plan.md)): freeze after repairs. The worst fault was mine: step A summed positions opened in the month, while my count had measured everything held; the two agree only at 0.76, and the plan's form partly ranked accounts by long or short. Repaired: y, period edges, open positions at the turn of the month, funding, and chances that were too good (a true 20% a year is now SHOWN in 62 of 100, not 79). Dropped: the one-person rule (7 accounts in 15 months) and the second condition of gate A.
+**The checker before the freeze** ([note](../notes/masters-r02_readings.md)): 50 places with two readings, all settled in section 10 of the plan.
+
+**The program** ([folder](../../../../../../scripts/research/center/masters/follow/)): 29 tests, a second slow program by the quant gives the same trades and leads, the whole path ran on made-up rows, also the ends at A and at B. At the size of the read 3.0 GB and 26 seconds. No real step has run.
+**Gate A was changed a second time, before any figure.** The quant's made-up worlds showed that a rank correlation over all accounts misses skill held by few: a true 20% was stopped in 15 of 40. It now asks for the fifty best against the rest: 8 of 80.
+**The skeptic's second look:** freeze. Without skill the gates let the read be spent in 4 to 14 of 100, more than my table said; SHOWN stays near 0. No fault in the program that changes a figure.
+
+Result: open.
 
 ## What the next round should do
 
-Step A of card 1 if the head approves it. If ranks do not last, close copying of addresses on GMX for good and leave Hyperliquid as the only open form.
+Depends on step A of the plan. If ranks do not last, close copying of addresses on GMX for good and leave Hyperliquid as the only open form.
