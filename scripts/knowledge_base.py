@@ -21,6 +21,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+PASSED = ROOT / "config/passed.yaml"    # the strategies that are Passed, and nowhere else
 # first run folder of the corrected convention (docs/RESULTS.md, "Folder layout")
 CORRECTED = "local-2026-12-22"
 DATA = ROOT / "docs/research/knowledge_base.yaml"
@@ -106,6 +107,10 @@ def load() -> list[dict]:
     return yaml.safe_load(DATA.read_text(encoding="utf-8"))["entries"]
 
 
+def passed_ids() -> set[str]:
+    return set(yaml.safe_load(PASSED.read_text(encoding="utf-8"))["passed"])
+
+
 def _paths(entry: dict) -> list[str]:
     out = list(entry.get("sources") or [])
     out += [v for v in (entry.get("links") or {}).values() if isinstance(v, str)]
@@ -156,6 +161,8 @@ def _interesting(e: dict) -> list[str]:
     i, out = e.get("id", "?"), []
     if not str(e["interesting"] or "").strip():
         out.append(f"{i}: 'interesting' needs the reason and what is missing")
+    if i in passed_ids():
+        out.append(f"{i}: is Passed (config/passed.yaml), so 'interesting' must go")
     if e.get("status") not in ("preregistered", "record"):
         out.append(f"{i}: 'interesting' is for tests with rules, not for a first look at the data")
     if e.get("failure_class") != "low_power":
@@ -227,7 +234,8 @@ def _headline(e: dict) -> str:
 
 
 def table_counts(entries: list[dict]) -> str:
-    rows = ["| Kind of entry | Count | Passed the bar |", "|---|---|---|"]
+    good = passed_ids()
+    rows = ["| Kind of entry | Count | Passed |", "|---|---|---|"]
     order = [
         ("records", "Research records, corrected 22 Dec 2026"),
         ("overlays", "VIX overlay tests on existing strategies"),
@@ -243,18 +251,31 @@ def table_counts(entries: list[dict]) -> str:
     ]
     by = Counter(e["group"] for e in entries)
     for g, label in order:
-        passed = "0" if g in ("records", "overlays", "programme", "followups") else "n/a"
-        rows.append(f"| {label} | {by.get(g, 0)} | {passed} |")
-    rows.append(f"| **All entries** | **{len(entries)}** | **0** |")
+        tests = g in ("records", "overlays", "programme", "followups")
+        n = sum(1 for e in entries if e["group"] == g and e["id"] in good) if tests else "n/a"
+        rows.append(f"| {label} | {by.get(g, 0)} | {n} |")
+    rows.append(f"| **All entries** | **{len(entries)}** | **{len(good)}** |")
     return "\n".join(rows)
 
 
 def table_failures(entries: list[dict]) -> str:
-    tested = [e for e in entries if e["status"] in ("record", "preregistered")]
+    good = passed_ids()
+    tested = [e for e in entries
+              if e["status"] in ("record", "preregistered") and e["id"] not in good]
     by = Counter(e["failure_class"] for e in tested)
     rows = [f"| Why it did not pass (main reason) | Tests, of {len(tested)} |", "|---|---|"]
     for k, n in by.most_common():
         rows.append(f"| {FAILURE_CLASSES[k]} (`{k}`) | {n} |")
+    return "\n".join(rows)
+
+
+def table_passed(entries: list[dict]) -> str:
+    title = {e["id"]: e["title"] for e in entries}
+    given = yaml.safe_load(PASSED.read_text(encoding="utf-8"))["passed"]
+    rows = ["| Passed | What | Weak points | Paper trade |", "|---|---|---|---|"]
+    for i, p in given.items():
+        what = _cell(title[i]) + (f". {p['part']}" if p.get("part") else "")
+        rows.append(f"| `{i}` | {what} | {_cell(' '.join(p['weak']))} | {p['paper'] or 'none'} |")
     return "\n".join(rows)
 
 
@@ -286,6 +307,7 @@ def table_family_counts(entries: list[dict]) -> str:
 
 def table_families(entries: list[dict]) -> str:
     out: list[str] = []
+    good = passed_ids()
     for fam, label in FAMILIES.items():
         es = [e for e in entries if e["family"] == fam]
         if not es:
@@ -300,7 +322,7 @@ def table_families(entries: list[dict]) -> str:
                 out.append(
                     f"| `{e['id']}` | {_short(e['title'], 90)} | {STATUSES[e['status']]} "
                     f"| {_headline(e)} | {_short(e['verdict'], 110)} "
-                    f"| {FAILURE_CLASSES[e['failure_class']]} |"
+                    f"| {'passed' if e['id'] in good else FAILURE_CLASSES[e['failure_class']]} |"
                 )
             out.append("")
         if ideas:
@@ -320,6 +342,7 @@ def table_families(entries: list[dict]) -> str:
 TABLES = {
     "counts": table_counts,
     "failures": table_failures,
+    "passed": table_passed,
     "family_counts": table_family_counts,
     "families": table_families,
 }

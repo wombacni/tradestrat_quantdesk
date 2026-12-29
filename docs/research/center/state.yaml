@@ -107,5 +107,17 @@ rounds:
   closed: '2026-12-29T06:46:14+00:00'
 - id: crypto-r03
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2026-12-29T06:46:52+00:00'
+  outcome: useful_negative
+  feedback: The difference in funding between Hyperliquid and Binance was real money in 2023 and is about a T-bill
+    now.
+  closed: '2026-12-29T08:24:43+00:00'
+- id: models-r03
+  department: models
+  stage: closed
+  started: '2026-12-29T07:59:33+00:00'
+  outcome: promising
+  feedback: The confirmed coin ranking runs on as a simulated depot; looks after 2027 and 2028 are frozen, the yearly
+    fit starts by itself.
+  closed: '2026-12-29T10:10:40+00:00'

@@ -52,6 +52,29 @@ console.log(JSON.stringify({{ log: logRows(lab, found).map(row), ideas,
     assert got["ideas"] == [["a", 0.9, 0.8, True]]
 
 
+@pytest.mark.skipif(NODE is None, reason="needs Node")
+def test_the_log_says_passed_for_what_still_counts(tmp_path):
+    for p in ASSETS.glob("*.js"):
+        shutil.copy(p, tmp_path / p.name)
+    (tmp_path / "package.json").write_text('{"type": "module"}')
+    old = {"date": "2026-12-14", "point": 0.4, "verdict": "loses"}
+    new = {"date": "2026-12-28", "point": 0.9, "verdict": "no_edge"}
+    lab = {"strategies": [{**LAB["strategies"][0], "verdict": "pass", "passed": {"weak": ["w"]},
+                           "correction": "c", "history": [old, new]}],
+           "log": [{**old, "id": "a"}, {**new, "id": "a"}]}
+    (tmp_path / "t.js").write_text(f"""
+import {{ logRows, resultRows, closestOf }} from "./lab-data.js";
+const lab = {json.dumps(lab)};
+const words = (rows) => rows.map((r) => r.verdict);
+console.log(JSON.stringify([words(logRows(lab)), words(resultRows(lab)),
+  closestOf(lab.strategies)]));
+""")
+    out = subprocess.run([NODE, "t.js"], cwd=tmp_path, capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr
+    # the entry from before the correction keeps what it was
+    assert json.loads(out.stdout) == [["pass", "loses"], ["pass", "loses"], []]
+
+
 def test_no_tile_of_the_research_page_is_kept_by_hand():
     text = (ASSETS / "research-board.js").read_text()
     assert "programme-2026-12" not in text

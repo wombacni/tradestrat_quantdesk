@@ -2,6 +2,10 @@
 
 ## Resume here
 
+**Round `crypto-r03`: the ordered look is done and recomputed, 29 December 2026; it waits for the head's word on `cr_two_venues`. Nobody runs.** By the letter above the bar (five widest of the day in 2026: 72 points, bar 28, on single days 42); what was left of the gap a week after choosing: 8, needed 14. Page `rounds/crypto-r03.md`, "Result of the look" and "What a test would need". Lead's advice: no test, close the card.
+Files: `notes/crypto-r03_look.txt`, `_look_before.txt`, `_look_fading.txt`, `_checker.md`, `_count.txt`, `_count2.txt`; data sheet `cr_hl_state.md`; code `r03_look.py`. Closed years seen: funding of 90 Mondays, nothing else.
+If the head orders a test: section "What a test would need" is the list; plan first, then the skeptic; no prices of 2025 and 2026 before the freeze. If he closes: status, entry (none written: no rule met data; the head may want one for the count) and feedback are his.
+
 **Sites (head and owner, 28 December 2026):** robots.txt and terms come before the first request to any site. Sites whose terms count use as consent may be read and their free data used; name the site in the notes. What they forbid to programs is not done; one refusal ends the site (Binance.US, Bitstamp); no accounts, keys, paywalls. Binance is the first source.
 At least 30 GB stay free on the laptop; tell the head before writing more than 5 GB.
 
@@ -15,11 +19,17 @@ Frozen and running on: `coin_america_forward` (do not touch plan, settings, `for
 
 ## Log
 
+**2026-12-29 07:56 UTC, ORDER OF THE HEAD OF RESEARCH: one look at closed years for `cr_two_venues`.** Funding only, of Hyperliquid (one drawn day a week, about 100 files) and of Binance on the same hours, 1 January 2025 to 30 November 2026. No price, no premium, no return is read or joined. The one figure that decides is the gap of the five widest coins in 2026 against the bar of 28 points a year written on the round page before. Days drawn by a number fixed before the first file is opened. It is no test and no read of a rule; it goes into `trials.csv` and the data sheet as what has been seen.
+
 **2026-12-29 02:18 UTC, ORDER OF THE HEAD OF RESEARCH: the one read of `cr_new_perp_short`.** Frozen at commit f7fe5370a3, plan 2d8863fcc331. Step 1 on 2021 to 2024 ran once: both conditions hold (mean net +1.37% a case, error 2.08; +1.31% over the same coins four weeks later, error 2.73). The checker's own program gives the same 282 cases and results, the skeptic found no error in it from the raw files. I recomputed the mean from the stored cases: 1.374%.
 By section 6a of the plan the read is therefore ordered, although the figures of step 1 are weak: 1 January 2025 to 30 November 2026, once, by the `rc-checker` of this round, who built neither the rule nor the program (his readings before the freeze, without figures, are answered in section 10 of the plan). `run.py build read`, then `run.py step2`. He changes nothing and repairs nothing. The verdict is the word the program prints.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r03): look run once, recomputed by the checker, four faults of mine mended, page and card corrected, report to the head.
+- 29 Dec 2026, lead (r03): plan of the ordered look written, days drawn, loading begun.
+- 29 Dec 2026, lead (r03): data loaded and checked, two counts, one scout, two cards, report to the head.
+- 29 Dec 2026, lead (r03): memory searched, page opened, data request to the head.
 - 29 Dec 2026, lead (r02): the one read, NOT SHOWN; recomputed twice; result page, entry, series; round handed in.
 - 29 Dec 2026, lead (r02): step 1 run once, recomputed, attacked; report to the head for the order of the read.
 - 29 Dec 2026, lead (r02): four words, 42 readings answered, program built and tried on made-up prices, locks mended after the skeptic's last look; ready for the freeze.

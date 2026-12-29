@@ -27,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
-from . import compare, full_data, private_overlay, report, tearsheet
+from . import compare, full_data, passed, private_overlay, report, tearsheet
 
 log = logging.getLogger("quantdesk.lab")
 
@@ -330,6 +330,22 @@ def _private_tearsheet(rec, s, bench, binfo, n_boot) -> dict | None:
     return ts
 
 
+_WORD = ("verdict", "measured", "passed", "not_passed")
+
+
+def _set_word(row: dict, sheet: dict | None, folder: Path) -> None:
+    """The word the site shows: a strategy of ``config/passed.yaml`` is ``pass``, every other keeps
+    what the numbers say. That mechanical result stays beside it as ``measured``."""
+    entry = passed.for_site(row["id"])
+    row.update(measured=row["verdict"], passed=entry, not_passed=passed.why_not(row, folder))
+    if entry:
+        row["verdict"] = "pass"
+        row["runs"][-1] = {**row["runs"][-1], "verdict": "pass"}
+    if sheet is not None:
+        sheet["info"] = {**sheet["info"], **{k: row[k] for k in _WORD}}
+        sheet["runs"] = row["runs"]
+
+
 def build_all(
     snap_dir: Path | str = SNAP_DIR,
     log_path: Path | str = LOG_PATH,
@@ -430,6 +446,7 @@ def build_all(
             stats_only[sid] = blk["strategy"]
         elif rec.get("errors", {}).get("returns.csv"):
             row["tearsheet_error"] = "returns.csv: " + rec["errors"]["returns.csv"]
+        _set_word(row, sheets.get(sid), latest["folder"])
         rows.append(row)
     rows.sort(
         key=lambda s: (
@@ -458,6 +475,7 @@ def build_all(
             **cross,
             "stage_counts": stage_counts,
             "verdict_counts": verdict_counts,
+            "passed_note": passed.note(),
             "total_trials": int(sum(r["n_trials"] or 0 for r in rows)),
             "trials_counted_once": trials_counted_once(),
             "log": _log_rows(log_rows),

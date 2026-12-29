@@ -62,7 +62,7 @@ function headline(part, found, search, docs) {
   if (part === "search") return `<p class="say">${count(search.rows.length, "group")} of ideas searched, none proven.</p><p class="fd-note">A quick look at many ideas on the older years only, end of December 2026. "First look" is the figure that made an idea interesting, "last look" the one after the strictest check. The last one counts. ${`<a class="go" href="${esc(search.url)}" target="_blank" rel="noopener">The catalogue, with a summary in German</a>`}</p>`;
   if (part === "documents") return `<p class="say">${count(docs.reduce((a, g) => a + g.pages.length, 0), "document")} on GitHub.</p><p class="fd-note">Results, plans, rules and data sheets as they were written. They open on GitHub.</p>`;
   const n = tested(found).length, passed = found.counts.passed;
-  return `<p class="say">${count(n, "test")}, ${passed ? `${passed} passed` : "none has passed"}.</p><p class="fd-note">Every test, measurement and research line of the desk, newest first. Weak results are kept on purpose. Tap one for what was tested, the figures and how far to trust it.</p>`;
+  return `<p class="say">${count(n, "test")}, ${passed ? `${passed} passed` : "none has passed"}.</p><p class="fd-note">Every test, measurement and research line of the desk, newest first. Weak results are kept on purpose. Tap one for what was tested, the figures and how far to trust it.${passed ? ` ${esc(found.passed_note)}` : ""}</p>`;
 }
 
 /** [value, label, number] of the filter pills of a part. */
@@ -145,10 +145,11 @@ export function testHtml(found, r) {
     <p class="fd-note">${esc(r.title)}</p>
     <div class="fd-links">${r.record ? `<a class="pill" href="#/research/s/${enc(r.id)}">Strategy page</a>` : ""}${first ? ext(first[0], first[1], "fd-first") : ""}${rest.map(([l, u]) => ext(l, u)).join("")}</div>
     <div class="fd-cards">
+    ${r.passed ? card("Passed, and its weak points", `${r.passed.part ? `<p>${esc(r.passed.part)}.</p>` : ""}<ul>${r.passed.weak.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${para(r.passed.paper)}<p class="fd-word">${esc(r.passed.note)}</p>`, { cls: "fd-text fd-wide" }) : ""}
     ${r.interesting ? card("Why it is interesting", para(r.interesting), { cls: "fd-text fd-wide" }) : ""}
     ${card("What was tested", `${para(r.idea)}${facts([["Market", r.asset], ["Holding time", r.horizon], ["Data", r.data], ["Period", r.period]])}`, { cls: "fd-text" })}
     ${figureCard(r)}
-    ${card("How far to trust it", `${r.why ? `<p>Main reason: ${esc(r.why.charAt(0).toLowerCase() + r.why.slice(1))}.</p>` : ""}${r.limits.length ? `<ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${r.notes ? disclose("Notes of the desk", para(r.notes)) : ""}`, { cls: "fd-text" })}
+    ${card("How far to trust it", `${r.why && !r.passed ? `<p>Main reason: ${esc(r.why.charAt(0).toLowerCase() + r.why.slice(1))}.</p>` : ""}${r.limits.length ? `<ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${r.notes ? disclose("Notes of the desk", para(r.notes)) : ""}`, { cls: "fd-text" })}
     ${card("What would reopen it", `${para(r.reopen)}${r.verdict !== r.plain ? disclose("Verdict in the desk's own terms", para(r.verdict)) : ""}`, { cls: "fd-text" })}
     </div></div>`;
 }

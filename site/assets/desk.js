@@ -238,7 +238,7 @@ function resultsTile() {
 }
 function closestTile() {
   return tile({
-    key: "closest", title: "Closest to passing", size: "medium", phone: [2, 5], at: [10, 7], href: "#/research/list",
+    key: "closest", title: "Strongest not passed", size: "medium", phone: [2, 5], at: [10, 7], href: "#/research/list",
     right: '<span class="d-r"></span>', body: waiting,
   });
 }
@@ -267,6 +267,12 @@ function closest(records) {
 
 const plainName = (s) => String(s.name).split("·").pop().trim().replace(/ members as of each date$/, "");
 
+/** The strategies that are Passed; while there is none, the open ones that miss the fewest checks. */
+function pickRecords(records) {
+  const good = records.filter((s) => s.verdict === "pass").slice(0, 6);
+  return good.length ? good : closest(records);
+}
+
 /** A name that fits one line: cut before ":" or "," when long, unless any other record also begins with what is left. */
 function recordName(s, records) {
   const full = plainName(s), cut = full.length > 28 ? full.split(/[:,]/)[0] : full;
@@ -274,8 +280,9 @@ function recordName(s, records) {
 }
 
 function fillClosest(el, records) {
-  const list = closest(records), passed = records.filter((s) => s.verdict === "pass").length;
-  el.querySelector(".d-r").textContent = passed ? `${passed} passed` : "none proven";
+  const list = pickRecords(records), passed = records.filter((s) => s.verdict === "pass").length;
+  el.querySelector(".d-r").textContent = passed ? "not proven" : "none passed";
+  if (passed) el.querySelector("a.tt").textContent = "Passed";
   const box = el.querySelector(".d-fill");
   if (!list.length) { box.innerHTML = nothing("No open record"); return; }
   const ends = list.flatMap((s) => [s.lo, s.hi, s.point]).filter(isNum);

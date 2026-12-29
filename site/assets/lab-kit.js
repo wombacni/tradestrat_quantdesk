@@ -30,13 +30,13 @@ export const yr = (d) => (d ? d.slice(0, 4) : "");
 export const dur = (days) => (!isNum(days) ? "–" : days < 60 ? `${Math.round(days)} d` : days < 730 ? `${Math.round(days / 30.44)} mo` : `${(days / 365.25).toFixed(1)} y`);
 export const thousands = (n) => (isNum(n) ? Math.round(n).toLocaleString("en-US") : "–");
 
-// Two different judgments, never shown as one thing. The test result (VLABEL) is the mechanical rule of
-// quantdesk/evidence.py verdict(); the advice is that of the independent review, the audit, or, for tests run after it, of the
+// Two different judgments, never shown as one thing. The test result (VLABEL) is "Passed" for the strategies of
+// config/passed.yaml, else the mechanical rule of quantdesk/evidence.py verdict(), which every row keeps as `measured`; the advice is that of the independent review, the audit, or, for tests run after it, of the
 // research lead (config/audit_verdicts.yaml, `by: lead`).
 export const VLABEL = { pass: "Passed", inconclusive: "Not proven", no_edge: "No edge", lags_benchmark: "Trails benchmark", loses: "Loses" };
 export const VORDER = ["pass", "inconclusive", "no_edge", "lags_benchmark", "loses"];
 export const VEXPLAIN = {
-  pass: "Passed: every check is met: the 95% range is above zero, the result survives double cost, the deflated Sharpe is 0.95 or more, the return beyond the market is significant (t of 2 or more), later years confirm it, it can be traded and its settings were not chosen on the years shown. Past data only, so it is not proof.",
+  pass: "Passed: good enough to try with live prices. It earned after costs in the years it was built on and in the later ones, beat its yardstick in both, held on further data from the market it trades and can be traded as tested. That is not proof: live results have to confirm it.",
   inconclusive: "Not proven: the 95% range is above zero, but at least one other check fails.",
   no_edge: "No edge: the 95% range includes zero (or a change does not beat the unchanged strategy by more than luck).",
   lags_benchmark: "Trails benchmark: nothing is left beyond the market, or it did worse than its benchmark or than the unchanged strategy.",
@@ -44,7 +44,7 @@ export const VEXPLAIN = {
 };
 export const VCOLOR = { pass: "var(--up)", inconclusive: "var(--text)", no_edge: "var(--sec)", lags_benchmark: "var(--faint)", loses: "var(--down)" };
 export const AUDIT = { improve: "worth further work", hold: "stays as it is, no further work planned", retire: "closed, no further work" };
-export const TWO_JUDGMENTS = "Test result: a fixed rule applied to the numbers. Advice: improve (worth further work), hold (stays as it is) or retire (closed), given by an independent review (Audit) or, for tests run after it, by the research lead (Lead). Neither says a strategy is proven.";
+export const TWO_JUDGMENTS = "Test result: Passed by the desk's rule for a live paper trade, else a fixed rule applied to the numbers. Advice: improve (worth further work), hold (stays as it is) or retire (closed), given by an independent review (Audit) or, for tests run after it, by the research lead (Lead). Neither says a strategy is proven.";
 /** Who gave the advice: the record's `by` field, "Audit" where it has none. */
 export const adviceBy = (a) => (a?.by === "lead" ? "Lead" : "Audit");
 
@@ -112,7 +112,7 @@ export function uniLabel(u) {
 /** "Book · Momentum rotation" is shown as "Momentum rotation". */
 export const shortName = (n) => String(n).split("·").pop().trim();
 
-/** The checks of a pass as quantdesk/evidence.py verdict() applies them, for the figures a record has. */
+/** How strong the proof is: the checks of quantdesk/evidence.py verdict(), for the figures a record has. Not the rule for "Passed". */
 export function checksOf(s) {
   const out = [];
   const m = metricName(s);

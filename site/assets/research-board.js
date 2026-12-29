@@ -29,6 +29,7 @@ function leadHtml(lab, strats, nVar, found) {
     ? tip("SPY and QQQ prices are synthetic in this build, so excess returns and every relative figure are not real.", "Synthetic benchmark", { title: "Synthetic benchmark", cls: "tag rb-synth" })
     : "";
   return `<div class="lead wide rb-lead">${synth}<h1><a href="${href}">${esc(h1)}</a></h1>
+    ${passed && found.passed_note ? `<p class="rb-word">${esc(found.passed_note)}</p>` : ""}
     <p class="rb-facts"><span>${esc(last)}</span>${infoBtn("rb-facts", "About these results")}</p>
     <div class="info" id="rb-facts">${facts.facts.map((f) => `<p>${f}</p>`).join("")}</div></div>`;
 }
@@ -119,14 +120,14 @@ const CHECK = { zero: "Above zero", base: "Beats unchanged", range: "95% range",
 function closestTile(lab, strats, nVar) {
   const best = closestOf(strats)[0];
   const passed = strats.filter((s) => s.verdict === "pass").length;
-  const head = { key: "closest", title: "Closest to passing", size: "medium", phone: [2, 3], at: [7, 7] };
+  const head = { key: "closest", title: "Strongest not passed", size: "medium", phone: [2, 3], at: [7, 7] };
   if (!best) return tile({ ...head, body: nothing("No open record") });
   const s = best.s, checks = checksOf(s);
   const { lede } = headlineOf(strats, nVar);
   return tile({
     ...head, href: toStrategy(s.id), cls: filledKey(strats) === "closest" ? "signal" : "",
-    label: `Closest to passing: ${shortName(s.name)}. ${best.fails.length} of ${best.n} checks fall short.`,
-    right: `${passed ? `${passed} passed` : "none proven"} ${infoBtn("rb-lede", "Closest to passing")}`,
+    label: `Strongest not passed: ${shortName(s.name)}. ${best.fails.length} of ${best.n} checks of the proof fall short.`,
+    right: `${passed ? `${passed} passed` : "none proven"} ${infoBtn("rb-lede", "Strongest not passed")}`,
     body: `<p class="rb-best">${esc(shortName(s.name))}</p>
       <ul class="rb-checks">${checks.map((c) => `<li class="${c.ok ? "ok" : "no"}"><i aria-hidden="true">${c.ok ? "✓" : "✕"}</i><span class="sr">${c.ok ? "met: " : "missed: "}</span><span>${CHECK[c.key]}</span><b class="mono">${esc(c.value)}</b></li>`).join("")}</ul>
       <div class="info" id="rb-lede"><p>${esc(lede)}</p></div>`,

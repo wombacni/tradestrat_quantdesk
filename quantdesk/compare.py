@@ -14,7 +14,7 @@ import math
 
 import pandas as pd
 
-from . import private_overlay
+from . import passed, private_overlay
 
 SCHEMA = 1
 SESSIONS = 400
@@ -130,6 +130,7 @@ def build(rows: list[dict], folders: dict, benchmarks: dict | None = None) -> di
     for key, start in period_starts(asof).items():
         before = dates[dates <= start]
         starts[key] = before[-1] if len(before) else dates[0]
+    out["passed_note"] = passed.note()
     out["starts"] = {k: _iso(v) for k, v in starts.items()}
     spy = bench.get("SPY")
     for row in rows:

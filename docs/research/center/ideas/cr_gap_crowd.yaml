@@ -1,0 +1,19 @@
+id: cr_gap_crowd
+department: crypto
+title: Short a coin whose buyers pay far more on Hyperliquid than on Binance, against the other coins
+thesis: >-
+  When the 7-day funding on Hyperliquid stands 30 points a year or more above Binance's, that crowd alone is buying on credit. Sell the coin short there, hold the other coins against it, seven days. The short also receives the dear funding, about 0.6 to 1% in the week.
+who_pays: Buyers on credit on the smaller exchange, if they are late and must sell. Not shown by anybody.
+source: >-
+  None that measures it (scout, 12 sources). Against: Robot Wealth 2025, excerpt: on Hyperliquid price moved against the side that collects. Papers on who leads name Binance, by less than a second; nothing at half a day or longer.
+nearest: [cr_rise_turns, crypto_map, coin_neutral]
+new: The gap between two crowds instead of the funding of one exchange (overlap of the two rankings 0.09). But it leans on strong coins, 0.41 with the 28-day strength, so it is a cousin of the rejected cr_rise_turns.
+data: >-
+  ext/cr_hl_state, ext/crypto_archive. Cases beyond 30 points, both signs, one a coin in 14 days: 1,041 (45, 400, 379, 217 by half-year), 79 weeks, about three quarters of them with Hyperliquid dearer, so the short alone has some 780. Scatter 21% in 7 days, error 0.65 points: 1.6% a case is seen in 80 of 100, 1% in 46, 0.5% in 19. Size unknown. Costs of both sides about 0.3%.
+  As a ranking of coins: deviation 16% a year, 31% a year needed to be seen; a book with a Sharpe ratio of 1 would be seen in 35 of 100.
+  First cut: half-years (two fifths of the cases lie in the second half of 2023), share of coins that double, largest 20 cases, and the same without the funding received.
+status: rejected
+decision: >-
+  Head, 29 December 2026: size unknown, no source, close to the rejected cr_rise_turns; 1 in 25 by the lead's own odds.
+kb:
+date: 2026-12-29

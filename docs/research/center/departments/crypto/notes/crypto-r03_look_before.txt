@@ -1,0 +1,28 @@
+
+2023 and 2024, the same drawn day of the week
+                                                   2023H1  2023H2  2024H1  2024H2
+days                                                 3.00   26.00   26.00   27.00
+coins on both                                       22.00   44.38   93.31  101.44
+gap of the middle coin                              68.86   26.49   12.80    8.13
+5 widest of the day                                154.12  113.31   89.35   58.16
+5 widest a week before, gap then                   185.92  110.12   94.51   57.76
+5 widest a week before, gap now, same side          89.18   40.64   18.99   10.24
+5 widest: million dollars a day, middle             45.14    2.53    6.24    7.31
+5 widest: Hyperliquid dearer                         0.00    0.40    0.76    0.78
+10 widest of the day                               126.74   85.53   71.43   46.56
+10 widest a week before, gap then                  150.79   83.06   75.77   46.28
+10 widest a week before, gap now, same side        102.74   36.84   18.60   11.16
+10 widest: million dollars a day, middle            44.46    1.65    5.89    5.25
+10 widest: Hyperliquid dearer                        0.00    0.38    0.77    0.80
+coins beyond 20 points                              17.33   26.38   29.73   21.44
+beyond 20 points: still, same side, 1 weeks later    0.74    0.59    0.35    0.25
+beyond 20 points: still, same side, 2 weeks later    0.53    0.51    0.33    0.17
+beyond 20 points: still, same side, 4 weeks later    0.52    0.42    0.29    0.23
+
+Five widest, all days: one day against the mean of seven days
+        one day  mean of 7 days  ratio
+2023H1   129.19          127.17   1.02
+2023H2   107.23           73.08   1.47
+2024H1    90.84           61.53   1.48
+2024H2    57.66           36.94   1.56 
+2024 together: ratio 1.508
