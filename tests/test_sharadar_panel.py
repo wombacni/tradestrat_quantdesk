@@ -130,3 +130,33 @@ def test_reader_refuses_the_closed_years(tmp_path, monkeypatch):
     monkeypatch.setenv("QUANTDESK_STORE", str(tmp_path))
     with pytest.raises(ValueError):
         panel.load(["ret"], end="2022-01-03")
+
+
+def test_units_are_flagged_and_never_primary():
+    second = {"secfilings": "x?CIK=7", "category": "Domestic Common Stock Secondary Class"}
+    frames = [line("SHR", volume=10.0), line("ABCU", volume=1e6), line("BIDU"), line("LONEU")]
+    days, lines, *_ = panel.compute(*world(frames, meta={"SHR": {"secfilings": "x?CIK=7"}, "ABCU": second, "LONEU": {"category": second["category"]}}))
+    lines = lines.set_index("symbol")
+    assert lines.unit.to_dict() == {"SHR": False, "ABCU": True, "BIDU": False, "LONEU": True}
+    p = days[days.primary].sec
+    assert set(p) == {lines.sec["SHR"], lines.sec["BIDU"]}     # the little-traded share takes the unit's place
+    acts = [action("XYZ", "spacunitseparation", other="XYZ.A")]
+    _, more, *_ = panel.compute(*world([line("XYZ.A")], acts, meta={"XYZ.A": {"category": second["category"]}}))
+    assert more.unit.all()                                     # found by the action, whatever the symbol
+
+
+def test_a_quiet_deal_pattern_comes_before_distress():
+    still = np.r_[np.full(60, 10.0), np.full(20, 0.5)]
+    _, lines, ends, _ = panel.compute(*world([line("Q", END, close=still), line("ALIVE")]))
+    assert reasons(ends, lines).reason["Q"] == "deal_pattern"
+
+
+def test_last_data_day_is_a_month_end_only_by_the_calendar():
+    def month_ends(last):
+        cal = pd.bdate_range("1998-01-02", last).to_numpy().astype("datetime64[s]")
+        return [str(cal[i].astype("datetime64[D]")) for i in panel.month_end_sessions(cal)]
+
+    assert month_ends("1998-03-18") == ["1998-01-30", "1998-02-27"]
+    assert month_ends("1998-03-31")[-1] == "1998-03-31"
+    assert month_ends("1998-05-29")[-1] == "1998-05-29"       # the 30th and 31st are a weekend
+    assert month_ends("2004-12-31")[-1] == "2004-12-31"

@@ -18,9 +18,6 @@ PRICE_BINS = [-np.inf, 1, 5, np.inf]             # the split the specification a
 USD_BINS = [-np.inf, 1e6, 5e6, 2e7, np.inf]      # as quality.py
 
 
-SECONDARY: set = set()                           # symbols the vendor files as a secondary class
-
-
 def say(title: str, x) -> None:
     print(f"\n== {title}")
     print(x.to_string() if isinstance(x, (pd.DataFrame, pd.Series)) else json.dumps(x, default=str), flush=True)
@@ -30,7 +27,7 @@ class Data:
     """The panel as arrays sorted by line and day."""
 
     def __init__(self, cfg: dict):
-        p = panel.store() / "panel"
+        p = panel.folder()
         self.cfg, self.lines, self.ends = cfg, pd.read_parquet(p / "lines.parquet"), pd.read_parquet(p / "ends.parquet")
         parts: dict[str, list] = {k: [] for k in ("sec", "date", "ret", "price", "usd", "mark", "member", "primary", "ex")}
         self.exnames: dict[str, int] = {}
@@ -59,8 +56,8 @@ class Data:
 
 
 def totals(d: Data) -> dict:
-    meta = json.loads((panel.store() / "panel/meta.json").read_text())["counts"]
-    rows = {int(f.stem): pq.ParquetFile(f).metadata.num_rows for f in sorted((panel.store() / "panel/days").glob("*.parquet"))}
+    meta = json.loads((panel.folder() / "meta.json").read_text())["counts"]
+    rows = {int(f.stem): pq.ParquetFile(f).metadata.num_rows for f in sorted((panel.folder() / "days").glob("*.parquet"))}
     out = {"lines_in": meta["lines_in"], "lines_out": meta["lines_out"], "lines_without_a_day": meta["lines_without_a_day"],
            "lines_in_days": int(d.new.sum()), "lines_table": len(d.lines), "companies": meta["companies"], "sessions": len(d.cal),
            "rows": d.n, "rows_by_year": rows, "rows_match": sum(rows.values()) == meta["rows_out"] == d.n,
@@ -83,11 +80,9 @@ def totals(d: Data) -> dict:
     def count(x) -> np.ndarray:
         return np.bincount(yr[x], minlength=len(n))
 
-    units = d.lines.symbol.str.match(r".*U\d*$") & d.lines.common & d.lines.symbol.isin(SECONDARY)
-    useq = np.isin(d.sec, d.lines.sec[units].to_numpy())
-    say("UNITS among the common lines (category Secondary Class, symbol ending in U)", {
-        "lines": int(units.sum()), "rows_by_year": {base + i: int(v) for i, v in enumerate(count(useq)) if v},
-        "primary_rows_by_year": {base + i: int(v) for i, v in enumerate(count(useq & d.primary)) if v}})
+    useq = np.isin(d.sec, d.lines.sec[d.lines.unit].to_numpy())
+    say("UNITS (column `unit`)", {"lines": int(d.lines.unit.sum()), "rows_by_year": {base + i: int(v) for i, v in enumerate(count(useq)) if v},
+                                  "primary_rows": int((useq & d.primary).sum())})
     say("BY YEAR (shares in %)", pd.DataFrame({
         "sessions": np.bincount(y - base), "rows": n, "missing %": 100 * np.bincount(yr, weights=gap) / n,
         "no volume %": 100 * count(q & 8 > 0) / n, "otc %": 100 * count(q & 16 > 0) / n, "jump": count(q & 1 > 0),
@@ -528,10 +523,10 @@ def look_ahead(cfg: dict, cut: str, adjust: bool) -> dict:
     bad = {k: 0 for k in ("member", "primary", "mark", "exch", "price", "usd", "ret", "known_on")}
     only_cut = compared = 0
     full_rows = full_common = 0
-    common = set(pd.read_parquet(panel.store() / "panel/lines.parquet").query("common").sec)
+    common = set(pd.read_parquet(panel.folder() / "lines.parquet").query("common").sec)
     matched_common = 0
     for y in range(int(cfg["first"][:4]), cut.year + 1):
-        t = pq.read_table(panel.store() / "panel/days" / f"{y}.parquet", columns=["sec", "date"], filters=[("date", "<=", cut.date())])
+        t = pq.read_table(panel.folder() / "days" / f"{y}.parquet", columns=["sec", "date"], filters=[("date", "<=", cut.date())])
         full_rows += t.num_rows
         full_common += int(np.isin(t["sec"].to_numpy(), list(common)).sum())
     for days, _, _, _ in panel.portions(cfg, cut, exchange):
@@ -540,7 +535,7 @@ def look_ahead(cfg: dict, cut: str, adjust: bool) -> dict:
         secs = pa.array(np.unique(days.sec.to_numpy()))
         for y in np.unique(year):
             a = days.iloc[np.flatnonzero(year == y)].sort_values(["date", "sec"])
-            t = pq.read_table(panel.store() / "panel/days" / f"{y}.parquet", filters=[("date", "<=", cut.date())])
+            t = pq.read_table(panel.folder() / "days" / f"{y}.parquet", filters=[("date", "<=", cut.date())])
             b = t.filter(pc.is_in(t["sec"], value_set=secs)).to_pandas(date_as_object=False)
             ka = a.sec.to_numpy().astype(np.int64) * 100000 + a.date.to_numpy().astype("datetime64[D]").astype(np.int64)
             kb = b.sec.to_numpy().astype(np.int64) * 100000 + b.date.to_numpy().astype("datetime64[D]").astype(np.int64)
@@ -580,19 +575,18 @@ def run() -> None:
     actions = actions[pd.to_datetime(actions.date) <= pd.Timestamp(cfg["last"])]
     sp500 = pd.read_parquet(clean / "sp500.parquet")
     sp500 = sp500[pd.to_datetime(sp500.date) <= pd.Timestamp(cfg["last"])]
-    SECONDARY.update(tickers.ticker[(tickers.table == "stocks") & (tickers.category == "Domestic Common Stock Secondary Class")])
     d = Data(cfg)
     out = {"totals": totals(d), "endings": endings(d, tickers), "members": members_check(d, sp500, actions),
            "rsp": rsp(d), "french": french(d, tickers)}
     del d.ret, d.mark, d.member, d.primary, d.ex, d.usd
     gc.collect()
     out["faults"] = faults(d, actions)
-    (panel.store() / "panel/checks.json").write_text(json.dumps(out, indent=1, default=str))
+    (panel.folder() / "checks.json").write_text(json.dumps(out, indent=1, default=str))
     del d
     gc.collect()
     out["look_ahead"] = []
-    for cut in ("2004-06-30", "2013-06-30"):
+    for cut in ("2004-06-30", "2008-10-15", "2013-06-30"):     # the middle one inside a month
         for adjust in (False, True):
             out["look_ahead"].append(look_ahead(cfg, cut, adjust))
             gc.collect()
-            (panel.store() / "panel/checks.json").write_text(json.dumps(out, indent=1, default=str))
+            (panel.folder() / "checks.json").write_text(json.dumps(out, indent=1, default=str))

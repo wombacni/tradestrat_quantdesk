@@ -1,0 +1,45 @@
+# Counts of momentum-r03 (scripts/research/center/momentum/r03_count_rerun.py and r03_count.py). COUNTS AND SCATTER ONLY.
+# The form of part B was fixed by the lead from published work before any count; nothing here was chosen on a figure.
+rerun:                       # part A: the frozen rule of best_stock, half-year form (config/research/best_stock.yaml, three_half_year)
+  watch_months: 6
+  hold_months: 6
+  names: 3
+  same_day: 0.0015           # two series show the same day's return when they differ by less
+  same_share: 0.6            # and are one company when at least this share of the common days agrees
+  same_corr: 0.98            # or, for rounded old series, this correlation
+  min_days: 20
+  value_differs: 0.01        # past half-year return differs by more than one point
+form:                        # part B: strong momentum below the S&P 500, few names, long only
+  exchanges: [NYSE, NASDAQ, NYSEMKT]
+  price_from: 5.0            # as traded, on the signal day
+  usd_from: 2.0e+6           # median dollars traded over usd_sessions; and below the median of that figure over the S&P 500 members
+  usd_sessions: 63
+  nasdaq_volume_divided_by:  # Ritter, 20 February 2026, note to table 3b; from the date on
+    "1990-01-01": 2.0
+    "2001-02-01": 1.8
+    "2002-01-01": 1.6
+    "2004-01-01": 1.0
+  watch_months: 6
+  hold_months: 6
+  slice: 0.10                # strongest tenth
+  volatile_left_out: 0.3333  # of the slice, by daily volatility over the watch window (Arena, Haggard, Yan 2008)
+  names: 5
+  also_names: [3, 10]        # only for the scatter
+first_year: 1999
+spans: {"1999-2005": [1999, 2005], "2006-2015": [2006, 2015], "1999-2015": [1999, 2015], "2016-2021": [2016, 2021], "1999-2021": [1999, 2021]}
+error_times: 1.25            # months in a row are not independent (r02: sums over years spread 1.3 times as wide)
+leaves_exchange: {first_otc_close_within: 10, NYSE: -0.30, NYSEMKT: -0.30, NASDAQ: -0.55}     # as config/research/sharadar_panel.yaml
+half_spread:                 # % of price a side, notes/momentum-r03_costs_and_size.md A1; ranks by dollars traded among all shares. The scout's interpolation.
+  ranks: [1000, 2500]
+  from:
+    "1998-01-01": [0.40, 0.70, 1.70]
+    "2001-04-01": [0.18, 0.35, 1.00]
+    "2006-01-01": [0.08, 0.15, 0.60]
+    "2016-01-01": [0.07, 0.12, 0.50]
+  sides_a_year: 4
+size:                        # published leads, points a year; the way to the contrast of this form is in the note
+  lesmond_top30_less_group: [3.92, 6.60, 4.40, 2.72, 1.02]     # value fifths from the smallest, 1980 to 1998, table 4 A, twice the half year
+  french_top20_less_group_second_fifth: {until_2009: 3.6, from_2010: 2.9}                    # the desk's record, smid_weekly
+splits:
+  "1999-2005 / 2006-2015": [[1999, 2005], [2006, 2015]]
+  "1999-2007 / 2008-2015": [[1999, 2007], [2008, 2015]]

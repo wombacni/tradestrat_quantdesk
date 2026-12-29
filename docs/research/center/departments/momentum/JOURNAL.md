@@ -59,6 +59,8 @@ Team: rc-data, rc-checker, rc-quant for counts, rc-skeptic for the note of part 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29 evening, quant (momentum-r03): SAVE obeyed, stopped after a finished run. Counts written: `notes/momentum-r03_count_rerun.md` (best three, old against new) and `notes/momentum-r03_count.md` (strong momentum below the S&P 500: 9 chances in 100 at the size of these years, 24 at the size of 1980 to 1998, 1999-2021, after cost, over the class). No return of a rule, no mean seen. Open: one repeat of `r03_count_rerun.py` on the repaired panel (15 seconds); whether Sharadar's Nasdaq volume is already adjusted.
+- 2026-12-29, data (r03): panel steps 1 and 2 finished and swapped in (ext/sharadar/panel), 9 tests green, note notes/momentum-r03_panel.md updated; RSP miss is the fund's closing print, not the panel. Stopped on SAVE; nothing of this left running, nothing committed.
 - 2026-12-29 evening, lead of r03: SAVE (laptop off). Panel built and recounted (agrees), costs and access notes in; note of part 2 and count of part 3 not begun.
 - 2026-12-29 17:01, checker (momentum-r03): panel recounted, agrees (all rows; French identical once three readings are named). SAVE from the beat, stopped. See notes/momentum-r03_panel_check.md: fix the distress/deal_pattern order, filter SPAC units, reword the exch look-ahead pass.
 - 2026-12-29 evening, lead of r03: record read, structure of the bought files counted, specification and round page written, builder and scout started.

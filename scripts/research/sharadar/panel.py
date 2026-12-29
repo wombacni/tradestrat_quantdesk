@@ -5,7 +5,8 @@ Specification: docs/research/center/departments/momentum/notes/momentum-r03_pane
 config/research/sharadar_panel.yaml (thresholds of the ending patterns: config/us_panel.yaml). Only
 statistics are printed. Everything daily stays under $QUANTDESK_STORE/ext/sharadar/panel/.
 
-    QUANTDESK_STORE=... PYTHONPATH=. python scripts/research/sharadar/panel.py build | check
+    QUANTDESK_STORE=... PYTHONPATH=. python scripts/research/sharadar/panel.py build | check [--into side]
+    ... panel.py swap side
 
 Others read it with `load(columns, start, end)`. A `spike` is known one session after its day
 (column `known_on`): never signal or fill on it on the day itself.
@@ -16,6 +17,7 @@ import gc
 import hashlib
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -25,6 +27,8 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import yaml
+
+from quantdesk import exchange_holidays
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ROOT / "config/research/sharadar_panel.yaml"
@@ -46,6 +50,11 @@ def store() -> Path:
     return Path(os.environ["QUANTDESK_STORE"]) / "ext/sharadar"
 
 
+def folder() -> Path:
+    """The panel's folder. A rebuild goes to a side folder (`--into`) and is swapped in when checked."""
+    return store() / os.environ.get("SHARADAR_PANEL", "panel")
+
+
 def load(columns: list[str] | None = None, start: str | None = None, end: str | None = None) -> pd.DataFrame:
     """Rows of the panel from `start` to `end` (inclusive); `date` and `sec` always come along.
     Only the asked years are read; nothing after the config's last day is ever handed out."""
@@ -58,7 +67,7 @@ def load(columns: list[str] | None = None, start: str | None = None, end: str | 
     cols = ["date", "sec"] + [c for c in (columns or COLUMNS) if c not in ("date", "sec")]
     parts = []
     for y in range(max(start.year, first.year), end.year + 1):
-        f = store() / "panel/days" / f"{y}.parquet"
+        f = folder() / "days" / f"{y}.parquet"
         x = pq.read_table(f, columns=cols).to_pandas(date_as_object=False)
         parts.append(x[(x.date >= start) & (x.date <= end)])
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=cols)
@@ -213,11 +222,11 @@ def pattern(close: np.ndarray, raw: float, cfg: dict) -> str:
     s, d = c["still"], c["distress"]
     w = close[-d["sessions"]:].astype(float)
     left = w[-1] / w.max()
-    if raw < d["price"] or left < 1 - d["fall"]:
-        return "distress"
     t = w[-s["sessions"]:]
     if len(t) == s["sessions"] and t.min() > 0 and t.max() / t.min() - 1 < s["range"]:
         return "deal_pattern"
+    if raw < d["price"] or left < 1 - d["fall"]:
+        return "distress"
     if raw >= c["good_standing"]["price"] and left >= c["good_standing"]["of_high"]:
         return "good_standing"
     return "unknown"
@@ -254,6 +263,21 @@ def reason_of(near: pd.DataFrame) -> str:
     return ""
 
 
+def unit_flags(symbols: pd.Series, category: pd.Series, actions: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """Units (share and warrant in one), which the vendor files as a second class of common stock."""
+    c = cfg["units"]
+    named = set(actions.contraticker[actions.action == c["action"]].dropna())
+    return ((category == c["category"]) & (symbols.str.contains(c["symbol"], regex=True) | symbols.isin(named))).to_numpy(bool)
+
+
+def month_end_sessions(cal: np.ndarray) -> np.ndarray:
+    """Positions of each month's last session. The last day read is one only if the exchange has no
+    later session in its month."""
+    month = cal.astype("datetime64[M]")
+    last = not exchange_holidays.nyse_month_sessions_after(pd.Timestamp(cal[-1]).date())
+    return np.flatnonzero(np.append(month[1:] != month[:-1], last))
+
+
 def primary_flags(sec: np.ndarray, company: np.ndarray, at: np.ndarray, usd: np.ndarray, starts: np.ndarray,
                   month_ends: np.ndarray, cfg: dict) -> np.ndarray:
     """Rows sorted by line and day; `starts` marks where each line begins. Decided at each month's last
@@ -273,6 +297,8 @@ def primary_flags(sec: np.ndarray, company: np.ndarray, at: np.ndarray, usd: np.
             if j > k:
                 rows.append((company[a], m, t[j - 1] != e, float(np.median(usd[a + k:a + j])), sec[a]))
     d = pd.DataFrame(rows, columns=["company", "month", "absent", "usd", "sec"])
+    if not len(d):
+        return np.zeros(len(sec), bool)
     # a class with a row on the deciding day first; then the most traded; then the lower number
     d = d.sort_values(["company", "month", "absent", "usd", "sec"], ascending=[True, True, True, False, True])
     d = d.drop_duplicates(["company", "month"])
@@ -387,9 +413,12 @@ def compute(raw: pd.DataFrame, actions: pd.DataFrame, sp500: pd.DataFrame, ticke
     company = company_of(li)
     cid = pd.factorize(company)[0]
     sizes = np.diff(bounds)
-    month = cal.astype("datetime64[M]")
-    month_ends = np.flatnonzero(np.append(month[1:] != month[:-1], True))
-    primary = primary_flags(sec, np.repeat(cid, sizes), at, usd, starts, month_ends, cfg)
+    month_ends = month_end_sessions(cal)
+    unit = unit_flags(pd.Series(lsym), li.category.reset_index(drop=True), actions, cfg)
+    share = np.repeat(~unit, sizes)                      # a unit never competes: the company's share takes the place
+    share_starts = np.flatnonzero(new[share])
+    primary = np.zeros(n, bool)
+    primary[share] = primary_flags(sec[share], np.repeat(cid, sizes)[share], at[share], usd[share], share_starts, month_ends, cfg)
 
     # lines
     sic = li.siccode.astype(str).str.replace(r"\.0$", "", regex=True).to_numpy()
@@ -397,7 +426,7 @@ def compute(raw: pd.DataFrame, actions: pd.DataFrame, sp500: pd.DataFrame, ticke
     stated = pd.to_datetime(li.lastpricedate).to_numpy().astype("datetime64[s]")
     ended = (stated < last) & (days_[lastrow] < cal[-1])   # a series that reaches the last day read has not ended
     lines = pd.DataFrame({"sec": lsec, "symbol": lsym, "company": company, "common": li.common.to_numpy(bool), "sic": sic,
-                          "reit": sic == REIT, "blank_cheque": sic == BLANK, "first": days_[starts], "last": days_[lastrow], "ended": ended})
+                          "reit": sic == REIT, "blank_cheque": sic == BLANK, "unit": unit, "first": days_[starts], "last": days_[lastrow], "ended": ended})
 
     # endings
     lo, hi = cfg["ending"]["action_days"]
@@ -467,7 +496,7 @@ def portions(cfg: dict, cut: pd.Timestamp, exchange: dict | None = None):
 
 def build() -> None:
     cfg = config()
-    out = store() / "panel"
+    out = folder()
     (out / "days").mkdir(parents=True, exist_ok=True)
     tmp = out / "_parts"
     tmp.mkdir(exist_ok=True)
@@ -506,8 +535,19 @@ def build() -> None:
     print(json.dumps({k: v for k, v in counts.items() if k != "quarter_lists"}, default=str))
 
 
+def swap(side: str) -> None:
+    """Put the side folder in the panel's place; the old build (our own output) is removed."""
+    new, now, old = store() / side, store() / "panel", store() / "panel_old"
+    assert (new / "meta.json").exists() and (new / "checks.json").exists() and not old.exists()
+    now.rename(old)
+    new.rename(now)
+    shutil.rmtree(old)
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else ""
+    if "--into" in sys.argv:
+        os.environ["SHARADAR_PANEL"] = sys.argv[sys.argv.index("--into") + 1]
     if what == "build":
         build()
     elif what == "check":
@@ -515,5 +555,7 @@ if __name__ == "__main__":
         import panel_check
 
         panel_check.run()
+    elif what == "swap":
+        swap(sys.argv[2])
     else:
-        raise SystemExit("panel.py build | check")
+        raise SystemExit("panel.py build | check [--into side] ; swap side")
