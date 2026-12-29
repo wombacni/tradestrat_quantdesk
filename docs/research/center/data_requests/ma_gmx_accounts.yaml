@@ -1,0 +1,25 @@
+id: ma_gmx_accounts
+department: masters
+source: GMX (exchange for perpetuals on Arbitrum), its own public index of the chain, run by Envio
+url: https://docs.gmx.io/docs/api/graphql/ (endpoint gmx-io-628c7d7.dedicated.hyperindex.xyz/v1/graphql)
+terms: >
+  Read 29 December 2026. docs.gmx.io publishes the endpoint for "querying indexed on-chain data", without key or account.
+  robots.txt: gmx.io allows everything, docs.gmx.io and the endpoint have none (404), envio.dev allows everything. Terms and
+  Conditions of gmx.io (read in the public source of the page): use counts as consent; prohibited uses name viruses, "spiders"
+  among malicious code and market abuse, nothing against reading by program, nothing on storing. At most 1,000 rows a request;
+  no limit of requests stated: one request at a time, a pause of half a second, stop at the first refusal.
+size_gb: 0.05   # step 1; step 2 is sized from step 1, guess 2 to 4 raw, under 1 as Parquet
+needed_for: [ma_gmx_follow]
+steps: >
+  Step 1, the sample asked for now: (a) counts of rows by month from the ends of the id and time ranges; (b) the entity
+  AccountStat (one row an account and day or in total: realised gain, fees, volume, number of closed trades) for accounts whose
+  address begins with one fixed pair of hex digits, about 1 in 256 of all, all years. Only counts, sizes and scatter centred
+  within each month are printed; no mean, no ranking against later results. Step 2, a request of its own decision: PositionChange
+  of all accounts (opening, adding, closing, liquidation with price, size, gain, fees).
+point_in_time: every row carries the time of its block; the chain cannot be changed later. The index is rebuilt now and then, rules of the index may change
+dead_names: yes. Every account that ever traded on version 2 (from August 2023) is in, also those that lost everything
+second_source: the events of the same contracts on Arbitrum through the SQD Portal (another firm); prices against Binance bars in the store
+status: approved
+decision: >-
+  Head, 29 December 2026: step 1 only, about 50 MB, into scratch. Checked: the documentation publishes the endpoint for querying, no key, no limit named. I could not read the terms themselves (the page shows no text to a program), so this rests on the lead's reading; the exact place of that text is added here before the first request. Addresses are cut to a private number at once, none goes into the repository. Step 2 is decided on the count.
+date: 2026-12-29
