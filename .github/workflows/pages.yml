@@ -148,13 +148,15 @@ jobs:
           ssh-key: ${{ secrets.PRIVATE_DATA_KEY }}
           path: private_data
           persist-credentials: false
-          # everything but the extra depot's tables: of its folder only the file of the depot itself comes onto
+          # everything but the extra depots' tables: of their folders only the file of each depot itself comes onto
           # this runner. It holds prices: it goes to the private site and never into a log or a cache
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/coin_demand/*
             /coin_demand/book.json
+            !/coin_rank/*
+            /coin_rank/book.json
       - name: Warn when the private overlay is missing
         if: steps.overlay.outcome == 'failure'
         run: echo "::warning::The private overlay could not be checked out (deploy key?). Withheld records show statistics only."
@@ -237,9 +239,9 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python -m quantdesk.paper_live --out site/data
 
-      # the extra depot "Coin demand from America" (quantdesk/coin_demand, docs/DESK_ACCOUNT.md): worked out
-      # once a day in the private repository. Its one file is taken, key by key, and only while the site
-      # is private, which the code asks again. Without it the page says so.
+      # the extra depots "Coin demand from America" and "Coins ranked a week ahead" (docs/DESK_ACCOUNT.md): worked
+      # out in the private repository. One file of each is taken, key by key, and only while the site is private,
+      # which the code asks again. Without it the page says so.
       - name: Take the extra depot's figures
         if: steps.fetch.outputs.noop != 'true' && vars.PUBLIC_SITE == 'off' && steps.overlay.outcome == 'success'
         continue-on-error: true

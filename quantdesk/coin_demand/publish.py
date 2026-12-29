@@ -1,10 +1,11 @@
 """``python -m quantdesk.coin_demand.publish --private private_data --out site/data``
 
-The one door between the private tables and the site: it takes ``coin_demand/book.json`` and nothing
-else, only if the file holds exactly what is agreed (docs/DESK_ACCOUNT.md, "The extra depot"), and
-only for the private site: the file holds prices of Binance, which may not be passed on. Unless
-``PUBLIC_SITE`` is ``off`` everything is refused. Without the file, or with a refused one, the site
-has no ``desk_extra.json`` and says so. The log names counts only.
+The one door between the private tables and the site: it takes the ``book.json`` of each extra depot
+(``coin_demand/``, ``coin_rank/``) and nothing else, only if the file holds exactly what is agreed
+(docs/DESK_ACCOUNT.md, "The extra depot"), and only for the private site: the files hold prices of
+Binance, which may not be passed on. Unless ``PUBLIC_SITE`` is ``off`` everything is refused. A
+depot without its file, or with a refused one, is left out; with none left the site has no
+``desk_extra.json`` and says so. The log names counts only.
 
 Between two days of the archive it adds ``estimate``: what the depot and each position are worth
 about now, with the positions of the last day at the spot prices of Binance's public address for
@@ -15,6 +16,7 @@ decided or booked from it, and the next day of the archive replaces it.
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
@@ -38,6 +40,10 @@ TRADE = {"time": str, "symbol": str, "side": ("buy", "sell"), "qty": float, "pri
          "value": float, "cost": float, "why": str}
 LISTS = {"positions": POSITION, "trades": TRADE}
 RUNNING = {**WAITING, "through": DAY, "asof": str, "filled": str, **dict.fromkeys(MONEY, float)}
+# the depots in the order of the site, each with the keys its file may hold on top of the others
+DEPOTS = {"coin_demand": {},
+          "coin_rank": {"coins_ranked": float, "stakes_lost": float, "below_minimum": float,
+                        "models": DAY, "awaits_models": bool}}
 
 
 def _number(x) -> bool:
@@ -47,22 +53,25 @@ def _number(x) -> bool:
 def _fits(x, kind) -> bool:
     if kind in (int, float):
         return _number(x)
+    if kind is bool:
+        return isinstance(x, bool)
     if isinstance(kind, tuple):
         return x in kind
     return isinstance(x, str) and (kind is str or bool(kind.fullmatch(x)))
 
 
-def problem(d) -> str | None:
+def problem(d, depot: str = "coin_demand") -> str | None:
     """What is wrong with the file, in words without any value of it; None when it may pass."""
     if not isinstance(d, dict) or d.get("status") not in ("waiting", "running"):
         return "another form of the file"
     run = d["status"] == "running"
     if d.get("schema") not in ((2,) if run else (1, 2)):       # before the start both forms agree
         return "another form of the file"
-    want = RUNNING if run else WAITING
-    if set(d) != set(want) | (set(ROWS) | set(LISTS) if run else set()):
+    want, may = RUNNING if run else WAITING, DEPOTS[depot]
+    if set(d) - set(may) != set(want) | (set(ROWS) | set(LISTS) if run else set()):
         return "keys that are not agreed, or missing ones"
-    if any(not _fits(d[k], t) for k, t in want.items() if k != "start" or d[k] is not None):
+    given = want | {k: t for k, t in may.items() if k in d}
+    if any(not _fits(d[k], t) for k, t in given.items() if k != "start" or d[k] is not None):
         return "a figure or text in another form"
     if not run:
         return None
@@ -125,27 +134,38 @@ def with_estimate(d: dict, prices=spot_prices) -> dict:
     return d | {"estimate": e} if e else d
 
 
-def take(private: Path, out: Path, prices=spot_prices, public: bool = False) -> str:
-    """Copy the file, with an estimate of now, or say why not."""
-    target = out / NAME
-    target.unlink(missing_ok=True)                   # never the file of an earlier build
-    if public:
-        return "::warning::extra depot refused: this build may be published"
-    f = private / "coin_demand" / "book.json"
+def one(private: Path, depot: str, prices) -> tuple[dict | None, str]:
+    """A depot's file, with an estimate of now, or None; and the line for the log."""
+    name = f"extra depot {depot}"
+    f = private / depot / "book.json"
     if not f.is_file():
-        return "::warning::extra depot: no file in the private repository; the page says so"
+        return None, f"::warning::{name}: no file in the private repository; the page says so"
     try:
         d = json.loads(f.read_text(encoding="utf-8"))
     except ValueError:
-        return "::warning::extra depot refused: not a JSON file"
-    wrong = problem(d)
+        return None, f"::warning::{name} refused: not a JSON file"
+    wrong = problem(d, depot)
     if wrong:
-        return f"::warning::extra depot refused: {wrong}"
-    d = with_estimate(d, prices)
-    out.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return (f"extra depot: {d['status']}, {len(d.get('positions', []))} positions, "
-            f"{'with' if 'estimate' in d else 'without'} an estimate of now")
+        return None, f"::warning::{name} refused: {wrong}"
+    d = with_estimate(d, prices) | {"id": depot}
+    return d, (f"{name}: {d['status']}, {len(d.get('positions', []))} positions, "
+               f"{'with' if 'estimate' in d else 'without'} an estimate of now")
+
+
+def take(private: Path, out: Path, prices=spot_prices, public: bool = False) -> str:
+    """Write the depots into one file, or say why not: a line of the log for each."""
+    target = out / NAME
+    target.unlink(missing_ok=True)                   # never the file of an earlier build
+    if public:
+        return "::warning::extra depots refused: this build may be published"
+    prices = functools.cache(prices)                 # asked once for all depots
+    got = [one(private, depot, prices) for depot in DEPOTS]
+    depots = [d for d, _ in got if d]
+    if depots:
+        out.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps({"schema": 3, "depots": depots}, ensure_ascii=False,
+                                     separators=(",", ":")), encoding="utf-8")
+    return "\n".join(said for _, said in got)
 
 
 def main(argv: list[str] | None = None) -> int:
