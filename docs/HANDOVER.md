@@ -28,6 +28,7 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 | `momentum-r02` | strength one can buy, above all industries: five cards, none decidable, no test; **closed 29 December**, the department rests |
 | `events_flow-r02` | forced sellers over weeks: five cards, none leaves enough after costs or can be decided, no test; **closed 29 December**, the department rests |
 | `masters-r02` | started 29 December: following traders whose positions are public on a blockchain; first whether such data may be read and how many cases there are |
+| `cross_asset-r02` | started 29 December: which free kinds of data with many cases the desk has never touched, and what each could answer |
 
 **The owner's words of that day that bind the center** (handbook, sections 4 to 8): new, profitable strategies first, high return, swing accepted, a largest loss up to 50% stops nothing (the number is the head's); fixed stakes, no leverage, no shared margin as the main form; his paper books are no subject unless he asks; Binance first for coins; sites that count use as consent may be read; at least 30 GB free on the laptop; usage limit read once an hour;
 work on without questions unless it is grave: paid data, accounts, accepted terms, paper books, real money. He decided against rewriting the test plan (cross-validation in blocks, spread holdout years): only a small table by market phase for candidates that reach the last test.

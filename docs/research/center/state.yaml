@@ -93,3 +93,7 @@ rounds:
   department: masters
   stage: testing
   started: '2026-12-29T02:59:30+00:00'
+- id: cross_asset-r02
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-29T04:55:50+00:00'

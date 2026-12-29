@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**Round 2 (head, 29 December 2026): which data have we never touched?** Eleven rounds have shown that prices of US shares to 2021 and of coins to 2026 are searched out. The round looks for kinds of data that are free, open to programs, storable, hold what died as well as what lived, and give many separate cases; and for each the one question on it that could earn a high return. No rule is tested in this round.
+
 **After round 1 (head, 29 December 2026):** the department rests until there is new data or a mechanism with several hundred separate cases. Papers on links between funds are searched out (seven cards, none decidable). The owner looks for new, profitable strategies with a high return, fully paid; the points below only when they make a rule that earns.
 
 1. **Slow falls and fast falls.** The filter helped in one kind and not in the other. What tells them apart early enough, on falls in many countries and older decades, which nobody used to choose a setting?
