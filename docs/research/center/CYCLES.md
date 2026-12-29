@@ -20,12 +20,12 @@ change and why, what the owner has to decide.
 
 1. **We are short of years, not of ideas.** What a ground can show follows from its swing and its years, before any idea is written down:
 
-| Ground, unread or not yet had | Swing a year, years | Error of a year's gain | Seen in 80 of 100 cases from | What the sources lead us to expect |
+| Ground, unread or not yet had | Swing a year (assumed for the last two), years | Error of a year's gain | Seen in 80 of 100 cases from | What the sources lead us to expect |
 |---|---|---|---|---|
 | Coins at Binance, 2025 and 2026 | 10%, 1.9 | 7 points | 18% a year | 5 to 15% |
 | All accounts at Hyperliquid | 20%, 1.2 | 18 points | 46% | unknown |
 | Small US companies, 2022 to 2026 | 7%, 5 | 3 points | 8 points over like companies | 0 to 3 |
-| **US companies 1998 to 2015 with the dead ones, not in the store** | 8%, 18 | 2 points | **5 points** | 2 to 6 |
+| **US companies 1998 to 2015 with the dead ones, not in the store** | 8%, 18 | 2 points | **5 points** | 2 to 6, the head's judgement from published figures before costs |
 
 2. **Cost of trading is measured first and closes most doors:** insiders in small companies 0.8% a round trip, share contracts on a Sunday 0.5%.
 3. **New data have been free but young.** Three finds of this day (accounts, share contracts, supply) wait for years to come.
@@ -37,7 +37,7 @@ change and why, what the owner has to decide.
 - All departments but `models` rest. `momentum` and `masters` have the most to gain from the fourth line of the table.
 - Look again: share contracts at weekends from July 2027, Hyperliquid's accounts from the end of 2028.
 
-**What the owner may decide:** the one purchase that would open decidable ground, US prices and accounts from 1998 with the vanished companies (Sharadar, USD 499 for a year, files may be kept; `docs/research/lines/high_return/search/DATA_US_HISTORY.md`). It is no promise of a strategy: it lets momentum among smaller companies, cash-rich calm companies and the learned ranking of small companies be judged on 18 years that nobody here has seen, instead of five.
+**What the owner may decide:** the one purchase that would open decidable ground, US prices and accounts from 1998 with the vanished companies (Sharadar, USD 499 for a year, files may be kept; `docs/research/lines/high_return/search/DATA_US_HISTORY.md`). It is no promise of a strategy: it lets momentum among smaller companies, cash-rich calm companies and the learned ranking of small companies be judged on 18 more years, instead of five. Those years are not blind: published portfolios and large companies of that time are known here; single smaller companies with the vanished ones are not.
 
 ## Cycle 2: 29 December 2026, six rounds
 
