@@ -50,3 +50,21 @@ Raw values: hourly prices, volume and trades of 60 coins a market on four days e
 ## Not checked
 
 Forecasts through kept 2026 models (none yet; they are fitted anew and will not equal the read's). A run on GitHub. Whether `gh release view --json assets` lists more than 100 files (check once after the upload: the job fetches some 170). `coin_rank_seed.py days` and `lay` run by me, and seeded day files against live-pulled ones. The page in a browser. The eligibility of December against the research tables. No return after 30 November was looked at.
+
+## Second round, commit d6b28860
+
+**Go, after one line in the job.**
+
+1. **Day by day** (`check_depot/rehearse_second.py`: the job's `run.main`, kept models of 2026, estimated funding in November, the true file on 1 December, only the fetch replaced): 31 runs, none failed, no decision or price file rewritten, no closed day changed before the true funding (27 then, as meant).
+   The month in one run: 222 decisions, rows and notes equal; prices, funding, market columns, `tables.csv`, `book.json` equal; `state.json` equal in value (keys in another order).
+2. **Late decisions:** repaired. In the one-go run days 1 to 29 were decided with the November file already there and are equal to those made in time; 216 used October, 6 November. Control with the old behaviour: 288 of 9,419 places differ.
+3. **Tests:** 30 pass; fifths swapped (in the orders, or where chosen), half-spread of the whole day, no neutralising: each turns a test red.
+4. **Funding estimate:** no later knowledge. Minutes after a payment spoiled 1,158 times: no earlier payment changed. Interest and hours come from month files published before (`from.csv`; files laid in by the seed count for every day, all before the first decision). The day files of seven days tried hold exactly `pull.estimated`; all 175 files fit their sums.
+   The midnight price is looked up by the full name `symbol/coin/piece` in the day before, so a renamed or new piece finds none (read in the code).
+5. **The job** (`deploy/private/coin-rank.yml`, read):
+   - **To repair:** the first `actions/checkout` has no `ref`, so it takes the commit of the moment the run was *started*. A run that waits behind another (a start by hand beside a timed one) or a "re-run" of an old one works on an old `tables.csv`: it takes days again and uploads them with `--clobber`, then cannot push.
+     A day file taken again is byte for byte the same only if nothing changed; one symbol more on the list gives other bytes (tried), and then every later run stops at "not the one whose sum stands in tables.csv" until mended by hand. Add `ref: main` to that step. By the documented behaviour of the action; not tried on GitHub.
+   - Fine: a half upload or a failed run commits nothing and the next one takes the days again; a refused push ends red; a download that fails is caught by `trusted`.
+   - Hardening, not needed now: `GH_TOKEN` with `contents: write` is in the environment of every step, also the one that runs code from the public `main`.
+
+**Left:** that line; merge and installation; `ESTIMATE_EFFECT` and `MODEL_PROOF` still stand in the document. Not checked: the live fetch with minute premium, anything on GitHub.

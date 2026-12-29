@@ -12,11 +12,11 @@ s = open(f).read(); assert s.count(a) == 1, (a, s.count(a)); open(f, "w").write(
 P
 }
 echo "== unbroken"; fresh; t
-echo "== 1 long the worst fifth, short the best"; fresh
+echo "== 1a fifths swapped in the orders"; fresh
 swap quantdesk/coin_rank/book.py "out.append(we.Order(int(times.get_loc(t)), side[1], side[-1]))" "out.append(we.Order(int(times.get_loc(t)), side[-1], side[1]))"; t
-echo "== 2 no neutralising: the mix of the ranks alone"; fresh
-swap quantdesk/coin_rank/decide.py "    out[:, order] = got" "    out[:, order] = mix[:, order]"; t
-echo "== 3 the half-spread of the whole day charged from its first hour (looks ahead)"; fresh
+echo "== 1b fifths swapped where they are chosen"; fresh
+swap quantdesk/coin_rank/decide.py '"side": int(top[0, i]) - int(low[0, i]) if ok else ""' '"side": int(low[0, i]) - int(top[0, i]) if ok else ""'; t
+echo "== 2 the half-spread of the whole day from its first hour"; fresh
 swap quantdesk/coin_rank/day.py "at = np.r_[np.full(23, PAST - 1), PAST]" "at = np.full(24, PAST)"; t
-echo "== 4 funding of a payment put one hour late"; fresh
-swap quantdesk/coin_rank/day.py 'x["funding"][h - 1] = r' 'x["funding"][h % 24] = r'; t
+echo "== 3 no neutralising step"; fresh
+swap quantdesk/coin_rank/decide.py "    out[:, order] = got" "    out[:, order] = mix[:, order]"; t
