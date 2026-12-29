@@ -1,0 +1,17 @@
+id: ma_hl_follow
+department: masters
+title: Follow earlier winners on Hyperliquid, the largest exchange of this kind
+thesis: As ma_gmx_follow, on an exchange with an order book and far more addresses (147,113 took orders in ten markets in July 2026)
+who_pays: The other traders in the book. Known winners pay worse prices once others see them.
+source: Zhai 2026, arXiv 2608.04373, sections 1 to 3 read
+nearest: [ma_gmx_follow]
+new: far more addresses, open to the follower on the same exchange
+data: >
+  Fills of all addresses only since 2 October 2025 and only through SQD, whose free tier excludes commercial use and is meant for small evaluation. Hyperliquid's own files are paid by the reader (account needed), leaderboard and vault pages are closed to programs.
+  Not counted. A follower's return could be judged on little more than a year.
+stop: The owner says no to SQD, or ma_gmx_follow finds that winners do not go on winning.
+status: needs_data
+decision: >-
+  Head, 29 December 2026: waits for the owner's word on non-commercial data and for the result of ma_gmx_follow.
+kb:
+date: 2026-12-29

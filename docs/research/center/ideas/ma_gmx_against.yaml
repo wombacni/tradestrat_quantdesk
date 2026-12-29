@@ -1,0 +1,20 @@
+id: ma_gmx_against
+department: masters
+title: Trade against the accounts on GMX that lost before
+thesis: >
+  The same data and the same score turned round: a net position against the 100 accounts whose followers would have lost most. Losers are many and known to go on.
+who_pays: >
+  Accounts that go on trading after losing. But most of what they lose is fees and forced closing, which go to GMX and its pool and not to somebody trading the other way at Binance.
+source: Barber, Lee, Liu, Odean, day trading and learning (search excerpt); losing day traders go on nearly as often as winners
+nearest: [coin_neutral, ma_gmx_follow]
+new: losers named by their own record, not by a ratio of small accounts
+data: >
+  As ma_gmx_follow, no further load. 531 of 658 sampled accounts are behind. A book of 100 accounts swings about 10% a year (projected from books of 10 and 30); 20% a year is seen in 89 of 100, 10% in 41, over 2024 and 2025.
+expected: >
+  About zero after costs, my estimate: before fees a loser's timing is probably close to a coin toss. Largest loss about 20%; crowded losers are often short in a rise, so the book is long after it has begun.
+stop: The worst fifth of accounts does not go on losing BEFORE fees, seen in step A of ma_gmx_follow at no extra cost.
+status: rejected
+decision: >-
+  Head, 29 December 2026: expected about zero, because the losers mostly lose fees that nobody can collect at Binance. It may be described from step A, without a test and without a book.
+kb:
+date: 2026-12-29
