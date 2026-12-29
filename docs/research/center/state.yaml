@@ -101,3 +101,7 @@ rounds:
   feedback: 'New data found and proved: daily holdings of all accounts on Hyperliquid; football club coins before
     a match fell in the attack.'
   closed: '2026-12-29T06:46:14+00:00'
+- id: crypto-r03
+  department: crypto
+  stage: scouting
+  started: '2026-12-29T06:46:52+00:00'
