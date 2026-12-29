@@ -1,0 +1,124 @@
+# masters-r02
+
+Department `masters`, second round, 29 December 2026. Stage: `scouting`.
+
+**Question.** On exchanges for perpetuals that run on a blockchain the trades of every address are public. Do addresses that won go on winning on days that were not used to pick them, and is anything left for somebody who follows them later, after costs?
+
+## What I change after the last feedback
+
+- **Robots.txt and terms are a step of their own**, finished and decided before any other request to a site (round 1 broke this twice). The table below says for each source what was read and what was decided.
+- **No famous name.** The rule of the round is a kind of data with very many cases, as the head ordered.
+- **Count before reading and before cards** (handbook section 4, lessons 42 to 48): scatter from the same kind of case, centred within each period; mean figures are never printed.
+- **Access and dead addresses decide first.** A list of today's winners is not a sample. If no permitted source has the losers in it, the round ends there.
+- For a follower the expected effect is worked out for what he can really buy (lesson 38): the winner's gain less what is gone before he enters, less all costs.
+
+## Searches in the desk's memory
+
+`research_center.py search`: copy trading, wallet, leaderboard, on-chain, hyperliquid, smart money, trader persistence, follow winners, top traders ratio, retail accounts. Nothing on addresses, copying or on-chain trades. Nearest: `coin_neutral` (Binance's ratio of large accounts was one of eight signals; the book had -0.27 in 2025 and 2026), `ma_event_favourites` (rejected, owner's decision).
+
+## Access
+
+All read on 29 December 2026: robots.txt first, then the terms, then a decision. "Dead" says whether addresses that lost everything are still in it.
+
+| Source | May a program read and store | Account, key, payment | Reach, all addresses or one | Dead | Decision |
+|---|---|---|---|---|---|
+| **GMX, own public index** (docs.gmx.io, endpoint at Envio) | robots.txt open or missing; terms bar only abuse; use is consent | none | version 2 since August 2023, **all accounts in one table**, 1,000 rows a request | yes | **first choice**, request `ma_gmx_accounts`, step 1 approved; section 4.1 claims rights in the data, so nothing is published |
+| **Hyperliquid, information interface** | no robots.txt; terms bar bots only beyond reasonable use | none | one address a request, 60 requests a minute; newest 10,000 fills, history of gain over its life | only if the addresses come from a past day | waits with SQD: alone it knows only addresses of today |
+| **SQD Portal, fills of Hyperliquid** | open; "bounded evaluation", not commercial | none | all addresses since 2 October 2025; about 50 MB a month once billing starts | yes | **waits for the owner**: is research for his own trading commercial? Nothing loaded |
+| Hyperliquid's files at Amazon | reader pays | account and payment | all, since 2025 | yes | out |
+| Hyperliquid leaderboard, vault pages, explorer | robots.txt bars them; stats-data host refused (403) | none | | no | closed |
+| dYdX, chain and index | terms of 2026: no clause against programs, use is consent | none | one address a request since October 2023; list of accounts from the chain | probably | reserve, second sample |
+| Drift, now Velocity (Solana) | docs open, no terms read | none | all trades by market and day from 2022 | yes | reserve; the exchange changed name and form |
+| Gains (Arbitrum and others) | robots.txt open, terms not read | none | not checked | | reserve |
+| Dune, Allium, Dwellir, Nansen and the like | | account or payment | | | out |
+
+**Conduct.** Before the head's answer the GMX endpoint was asked for robots.txt and its list of field names, no row. The first form of the request said the terms have nothing on storing; section 4.1 (rights claimed in the data) was missing and was added before loading. Condition of the head for both steps: no row, no table by account, no chart of single accounts leaves the store.
+
+## The count
+
+GMX version 2 on Arbitrum, a fixed 1 in 256 of all accounts, August 2023 to December 2025; nothing of 2026 was asked for. Code `scripts/research/center/masters/r02_gmx_sample.py` and `r02_gmx_count.py`; 5 MB in scratch, addresses replaced by numbers, the key was not kept.
+
+| | In the sample | All accounts, estimated |
+|---|---|---|
+| Accounts that ever traded | 658 | 168,000; the middle one traded 77 dollars, so most are dust (an airdrop in September 2023) |
+| Busy accounts a month (5 closed trades, 10,000 dollars traded) | 3 to 9; in the larger sample of step 1b 32, 41 and 51 | **1,000 in 2023, 1,300 in 2024, 1,600 in 2025** (step 1b; step 1 alone gave 1,200, 1,250, 1,450) |
+| Different busy accounts | 61 | 15,600, rough |
+| Busy again in the next month | 74 of 150 | about half |
+| Days with trades | 865 of 868 | every day |
+| Position changes | 17,859 | 4.6 million, about 5,000 requests for step 2 |
+
+- **The gain is very uneven.** 127 of the 658 accounts were ahead, 531 behind. If the tail goes on as in the sample, the ten largest winners hold about half of all gains (31 to 81 in 100), so a sum in dollars says something about ten accounts and not about skill. Any test must weigh accounts equally or by trade.
+- **Scatter of a busy account's month:** 98 basis points of the money it traded, centred within the month; the middle half lies within 60.
+
+### A follower's book, measured on accounts drawn at random (step 1b)
+
+1 in 32 of all accounts (5,450), 123,167 position changes, before 2026. Prices of Binance to the end of 2024, so the book runs October 2023 to December 2024. Code `r02_gmx_book.py`. Every return was centred within its month before it was measured; no mean was printed and nobody was chosen by past gain. Accounts are drawn each month among those busy the month before; equal stakes, one net position a coin, fully paid, 25,000 dollars, no order under 50 dollars.
+
+| Followed accounts | Orders a day | Traded a day, share of the account | Money at work | Swing a year | without bitcoin's part | Costs a year at 6 bp a dollar traded |
+|---|---|---|---|---|---|---|
+| 10 | 6 | 41% | 24% | 14% (13 to 16) | 12% | 8.9% |
+| 30 | 15 | 39% | 21% | 11% (11 to 12) | 8% | 8.5% |
+| 100 | about 40, projected | not measured | about 20% | 10%, projected | | about 8.5% |
+
+The sample has only 21 to 62 busy accounts a month, so in a few months the book of 30 held fewer, and 100 is projected from the other two. A delay of 1, 2 or 24 hours does not change the swing; what it does to the gain was not looked at. Six basis points are 5 of fee and 1 of half-spread, my assumption. A program can send 15 orders a day; **the number of orders does not end the idea, the cost comes close:** the book must earn 0.8 of its own swing before the first dollar is left.
+
+- **Delay against holding.** The index stood one second behind the clock in five readings (29 December 2026, 03:12 UTC); a block takes a third of a second. The middle position lives 2.2 hours; 16 in 100 end within five minutes, 41 within an hour, 49 within two hours, 79 within a day. A program that looks every minute can follow most positions; one that acts an hour later misses two in five.
+- **Liquidations:** 6,519, that is 16 for every 100 closed positions, the same among those of 1,000 dollars and more. A follower who pays in full is not closed with them.
+- Two thirds of the money traded is in bitcoin and ether, 1% in coins without a price at Binance.
+
+### The chance to see something
+
+One-sided 5%, in 100. "1.5" = if chosen winners swing 1.5 times as much as random accounts (lesson 43).
+
+| Book, true return after costs | 2024 and 2025 | 2026 alone | all three years |
+|---|---|---|---|
+| 10 accounts, 20% a year | 64 (1.5: 38) | 41 | 79 |
+| 30 accounts, 20% | **81 (52)** | 56 | 93 |
+| 100 accounts, 20% | 89 (60) | 64 | 97 |
+| 10 accounts, 10% | 26 (16) | 17 | 34 |
+| 30 accounts, 10% | **35 (21)** | 23 | 46 |
+| 100 accounts, 10% | 41 (24) | 26 | 54 |
+
+Do winners go on winning: about 600 accounts a month are busy in two months running, over 23 pairs of months. A rank correlation of 0.10 is seen in about 100 of 100, 0.05 in 72, 0.03 in 38. This assumes that accounts share a monthly scatter of 0.10 in the correlation (all long in a rise); that was not measured, because measuring it would have linked past and later gain.
+
+### Who pays, and what the pool means for a follower
+
+- On GMX there is no order book. A trader opens and closes at a price from outside (an oracle), and the pool of liquidity providers takes the other side. Winners are paid by the pool, the pool by the losers and the fees. It goes on because the losers feed it.
+- So an account can win in ways nobody can copy at Binance: a price that comes late, refunds for balancing the pool, funding of GMX, one leg of a hedge. Only a forecast of the coin that is still right when the follower arrives is worth anything to him, and at Binance other traders pay for it, not the pool.
+- Therefore the score must be **what a follower would have gained one hour later at Binance**, never the account's own gain. That removes these traps in one step. There are no market makers with orders in a book on GMX, which removes another.
+
+## Sources read
+
+| Source | Read | What it says for us |
+|---|---|---|
+| Zhai, "Public Trader Identity", arXiv 2608.04373, 2026 | sections 1 to 3 | On Hyperliquid the ranking lasts (0.52 from ten days to the next ten), in the top twentieth only; worth 2 to 3 bp in ten seconds. Real, but too small and too fast for us |
+| Barber, Lee, Liu, Odean, "The cross-section of speculator skill", 2014 | search excerpt | The 500 best day traders of Taiwan earned on after fees; under 1 in 100 of all do |
+| "To follow or not to follow", Quarterly Review of Economics and Finance, 2018 | search excerpt | Following the highest past returns on a social platform lost heavily; no plan beat its costs |
+| Karakanchev, blog on 277 lead traders of a coin exchange, October to December 2026 | search excerpt, the site was not opened | 17 of the 20 best lost in the next eleven weeks; one market, one author |
+| Kawai and others on copy trading of coins, CHI 2024 | not readable with our tools | nothing used |
+
+No scout was started: the evidence above settles which question to ask, and more papers would not change the count.
+
+## Ideas and decisions
+
+| Order | Card | Chance to see 20% / 10% | My expected return after costs, fully paid | Advice |
+|---|---|---|---|---|
+| 1 | `ma_gmx_follow`: follow earlier winners an hour later at Binance | 81 / 35 | 5% a year, largest loss 15% to 20% | load step 2, then **step A only**: do ranks last at all? A book only if they do |
+| 2 | `ma_gmx_against`: against earlier losers | 89 / 41 | about zero | no load of its own; read off step A |
+| 3 | `ma_hl_follow`: the same on Hyperliquid | not counted | | waits for the owner's word on SQD, and for card 1 |
+
+**How the 5% comes about** (assumptions, no result): 100 of 1,300 accounts chosen, rank correlation 0.10, scatter 98 bp give a lead of about 18 bp on each dollar traded over the average busy account; half is gone after an hour; 6 bp cost; 3 bp left on 142 times the account traded in a year. With a correlation of 0.20 it is 12 bp and 17% a year.
+
+**My odds:** winners go on winning in some measurable way, 3 in 4; a follower keeps 10% a year or more after costs in 2024 and 2025, 1 in 8; it also holds in 2026, 1 in 15.
+
+**Years.** Choose on the past only, rolling, from August 2023; judged months January 2024 to December 2025 are development; 2026 stays closed and is loaded only for the one read. Nothing of 2026 has been seen here except the present list of market names and the state of the index. Binance prices of 2025 are locked for coins and need the head's word.
+
+**Untouched, free, seen on the way, terms not finished:** dYdX (each account's history of gain since October 2023); Velocity, formerly Drift (all trades by market and day since 2022); the public sample of Hyperliquid's order record of December 2025 by Albers and others.
+
+## Results, the skeptic, the recomputation
+
+None: no plan was written, no figure of a rule was computed.
+
+## What the next round should do
+
+Step A of card 1 if the head approves it. If ranks do not last, close copying of addresses on GMX for good and leave Hyperliquid as the only open form.

@@ -1,0 +1,574 @@
+{
+ "id": "cr_new_perp_short",
+ "result": "NOT SHOWN",
+ "freeze_commit": "f7fe5370a3c5ee3e6473eff4d1ea2e7419386745",
+ "read_order_commit": "c5f43891",
+ "step1": {
+  "period": [
+   "2021-01-01",
+   "2024-12-31"
+  ],
+  "result": "goes on",
+  "conditions": {
+   "D1 mean net result above zero": true,
+   "D2 mean above that of the same coins four weeks later": true
+  },
+  "claim": {
+   "n": 282,
+   "weeks": 119,
+   "mean": 0.013744,
+   "error": 0.020772,
+   "t": 0.661651,
+   "p": 0.254742
+  },
+  "without the three best": 0.007773,
+  "median": 0.082414,
+  "won": 0.687943,
+  "lead over the same coins four weeks later": {
+   "n": 256,
+   "weeks": 115,
+   "mean": 0.013055,
+   "error": 0.027345,
+   "t": 0.477416,
+   "p": 0.31699
+  },
+  "lead over old coins on a like day": {
+   "n": 276,
+   "weeks": 118,
+   "mean": 0.010301,
+   "error": 0.021704,
+   "t": 0.474638,
+   "p": 0.317965
+  },
+  "split": {
+   "price of the short": -0.001227,
+   "price of the ten": 0.021968,
+   "funding": -0.003756,
+   "costs": -0.003242
+  },
+  "lines": {
+   "known coins": {
+    "n": 143,
+    "weeks": 79,
+    "mean": -0.01907,
+    "error": 0.024315,
+    "t": -0.784293,
+    "p": 0.782378
+   },
+   "new coins": {
+    "n": 139,
+    "weeks": 71,
+    "mean": 0.047502,
+    "error": 0.034324,
+    "t": 1.383943,
+    "p": 0.085386
+   },
+   "costs twice": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.010502,
+    "error": 0.020772,
+    "t": 0.505567,
+    "p": 0.307052
+   },
+   "10 bp and twice the spread": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.010944,
+    "error": 0.020772,
+    "t": 0.526877,
+    "p": 0.299634
+   },
+   "before costs": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.016986,
+    "error": 0.020772,
+    "t": 0.817733,
+    "p": 0.207579
+   },
+   "fill a day later": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.012951,
+    "error": 0.02241,
+    "t": 0.577893,
+    "p": 0.282219
+   },
+   "without the week that adds most": {
+    "n": 275,
+    "weeks": 118,
+    "mean": 0.003858,
+    "error": 0.01879,
+    "t": 0.205325,
+    "p": 0.418838
+   },
+   "without the cases open on 10 October 2025": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.013744,
+    "error": 0.020772,
+    "t": 0.661651,
+    "p": 0.254742
+   },
+   "short alone": {
+    "n": 282,
+    "weeks": 119,
+    "mean": -0.004967,
+    "error": 0.020776,
+    "t": -0.239068,
+    "p": 0.594266
+   },
+   "against Bitcoin alone": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.007542,
+    "error": 0.020654,
+    "t": 0.365148,
+    "p": 0.357827
+   },
+   "maintenance margin 10%": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.007075,
+    "error": 0.021396,
+    "t": 0.33068,
+    "p": 0.370736
+   },
+   "without the cases that lack a funding file": {
+    "n": 279,
+    "weeks": 117,
+    "mean": 0.016655,
+    "error": 0.020762,
+    "t": 0.802222,
+    "p": 0.212033
+   },
+   "names first seen to November 2025": {
+    "n": 282,
+    "weeks": 119,
+    "mean": 0.013744,
+    "error": 0.020772,
+    "t": 0.661651,
+    "p": 0.254742
+   }
+  },
+  "cases the account took": {
+   "n": 260,
+   "weeks": 119,
+   "mean": 0.015367,
+   "error": 0.019725,
+   "t": 0.779045,
+   "p": 0.218756
+  },
+  "account": {
+   "as planned": {
+    "a year": 0.099817,
+    "deviation": 0.267685,
+    "sharpe": 0.37289,
+    "sharpe from": -0.606867,
+    "sharpe to": 1.352648,
+    "largest loss": -0.369632,
+    "time in the market": 0.568104,
+    "mean exposure": 0.244764,
+    "turnover a year": 25.417278,
+    "cases taken": 260,
+    "cases without a place": 22,
+    "to pay in, dollars": 7181.941828
+   },
+   "costs twice": {
+    "a year": 0.078658,
+    "deviation": 0.267762,
+    "sharpe": 0.29376,
+    "sharpe from": -0.685963,
+    "sharpe to": 1.273482,
+    "largest loss": -0.394922,
+    "time in the market": 0.568104,
+    "mean exposure": 0.244764,
+    "turnover a year": 25.417278,
+    "cases taken": 260,
+    "cases without a place": 22,
+    "to pay in, dollars": 8503.493728
+   },
+   "10 bp and twice the spread": {
+    "a year": 0.081531,
+    "deviation": 0.267759,
+    "sharpe": 0.304494,
+    "sharpe from": -0.675233,
+    "sharpe to": 1.284221,
+    "largest loss": -0.391435,
+    "time in the market": 0.568104,
+    "mean exposure": 0.244764,
+    "turnover a year": 25.417278,
+    "cases taken": 260,
+    "cases without a place": 22,
+    "to pay in, dollars": 8327.529424
+   },
+   "maintenance margin 10%": {
+    "a year": 0.063285,
+    "deviation": 0.268491,
+    "sharpe": 0.235706,
+    "sharpe from": -0.743995,
+    "sharpe to": 1.215408,
+    "largest loss": -0.446324,
+    "time in the market": 0.56742,
+    "mean exposure": 0.243868,
+    "turnover a year": 25.397689,
+    "cases taken": 261,
+    "cases without a place": 21,
+    "to pay in, dollars": 10542.230841
+   },
+   "crash hour, shorts closed before it": {
+    "a year": 0.101911,
+    "deviation": 0.267458,
+    "sharpe": 0.381037,
+    "sharpe from": -0.598725,
+    "sharpe to": 1.360799,
+    "largest loss": -0.366859,
+    "time in the market": 0.566735,
+    "mean exposure": 0.243304,
+    "turnover a year": 25.492471,
+    "cases taken": 261,
+    "cases without a place": 21,
+    "to pay in, dollars": 6972.382528
+   },
+   "twice the stake with a loan": {
+    "a year": 0.229273,
+    "deviation": 0.457042,
+    "sharpe": 0.501646,
+    "sharpe from": -0.478187,
+    "sharpe to": 1.48148,
+    "largest loss": -0.512193,
+    "time in the market": 0.557837,
+    "mean exposure": 0.45778,
+    "turnover a year": 49.320431,
+    "cases taken": 263,
+    "cases without a place": 19,
+    "to pay in, dollars": 8994.354008
+   }
+  },
+  "years": {
+   "2021": {
+    "cases": 49.0,
+    "known": 35.0,
+    "account: money": -0.010956,
+    "account: largest loss": -0.233093,
+    "mean net": 0.001194,
+    "median": 0.082433,
+    "won": 0.693878
+   },
+   "2022": {
+    "cases": 20.0,
+    "known": 13.0,
+    "account: money": 0.080283,
+    "account: largest loss": -0.110448,
+    "mean net": 0.033792,
+    "median": 0.067244,
+    "won": 0.7
+   },
+   "2023": {
+    "cases": 92.0,
+    "known": 60.0,
+    "account: money": -0.208609,
+    "account: largest loss": -0.286267,
+    "mean net": -0.013146,
+    "median": 0.064016,
+    "won": 0.652174
+   },
+   "2024": {
+    "cases": 121.0,
+    "known": 35.0,
+    "account: money": 0.538824,
+    "account: largest loss": -0.369632,
+    "mean net": 0.035958,
+    "median": 0.112591,
+    "won": 0.710744
+   }
+  },
+  "ended by": {
+   "time": 264,
+   "forced": 17,
+   "end": 1
+  },
+  "crash hours": [
+   "2021-02-23 09:00:00",
+   "2021-05-19 13:00:00",
+   "2021-09-07 15:00:00",
+   "2022-05-11 13:00:00"
+  ]
+ },
+ "read": {
+  "period": [
+   "2025-01-01",
+   "2026-11-30"
+  ],
+  "result": "NOT SHOWN",
+  "name of a find": "no find, no name",
+  "claim": {
+   "n": 270,
+   "weeks": 74,
+   "mean": 0.001388,
+   "error": 0.02711,
+   "t": 0.051214,
+   "p": 0.479648
+  },
+  "without the three best": -0.006785,
+  "median": 0.098099,
+  "won": 0.640741,
+  "lead over the same coins four weeks later": {
+   "n": 270,
+   "weeks": 74,
+   "mean": 0.00716,
+   "error": 0.031802,
+   "t": 0.225152,
+   "p": 0.411245
+  },
+  "lead over old coins on a like day": {
+   "n": 261,
+   "weeks": 74,
+   "mean": -0.015937,
+   "error": 0.03116,
+   "t": -0.511456,
+   "p": 0.694712
+  },
+  "split": {
+   "price of the short": 0.021466,
+   "price of the ten": -0.011372,
+   "funding": -0.00559,
+   "costs": -0.003115
+  },
+  "lines": {
+   "known coins": {
+    "n": 14,
+    "weeks": 10,
+    "mean": 0.001773,
+    "error": 0.087646,
+    "t": 0.020225,
+    "p": 0.492152
+   },
+   "new coins": {
+    "n": 256,
+    "weeks": 73,
+    "mean": 0.001367,
+    "error": 0.027675,
+    "t": 0.049409,
+    "p": 0.480365
+   },
+   "costs twice": {
+    "n": 270,
+    "weeks": 74,
+    "mean": -0.001727,
+    "error": 0.027111,
+    "t": -0.063698,
+    "p": 0.525308
+   },
+   "10 bp and twice the spread": {
+    "n": 270,
+    "weeks": 74,
+    "mean": -0.001266,
+    "error": 0.027112,
+    "t": -0.046683,
+    "p": 0.518554
+   },
+   "before costs": {
+    "n": 270,
+    "weeks": 74,
+    "mean": 0.004504,
+    "error": 0.02711,
+    "t": 0.166131,
+    "p": 0.434256
+   },
+   "fill a day later": {
+    "n": 270,
+    "weeks": 74,
+    "mean": -0.013228,
+    "error": 0.026366,
+    "t": -0.50168,
+    "p": 0.691299
+   },
+   "without the week that adds most": {
+    "n": 264,
+    "weeks": 73,
+    "mean": -0.006487,
+    "error": 0.026532,
+    "t": -0.244496,
+    "p": 0.596229
+   },
+   "without the cases open on 10 October 2025": {
+    "n": 263,
+    "weeks": 74,
+    "mean": -0.000556,
+    "error": 0.027661,
+    "t": -0.020111,
+    "p": 0.507995
+   },
+   "short alone": {
+    "n": 270,
+    "weeks": 74,
+    "mean": 0.011273,
+    "error": 0.028933,
+    "t": 0.389629,
+    "p": 0.348973
+   },
+   "against Bitcoin alone": {
+    "n": 270,
+    "weeks": 74,
+    "mean": 0.003912,
+    "error": 0.02812,
+    "t": 0.139128,
+    "p": 0.444866
+   },
+   "maintenance margin 10%": {
+    "n": 270,
+    "weeks": 74,
+    "mean": -0.002992,
+    "error": 0.027619,
+    "t": -0.108348,
+    "p": 0.542991
+   },
+   "without the cases that lack a funding file": {
+    "n": 270,
+    "weeks": 74,
+    "mean": 0.001388,
+    "error": 0.02711,
+    "t": 0.051214,
+    "p": 0.479648
+   },
+   "names first seen to November 2025": {
+    "n": 218,
+    "weeks": 46,
+    "mean": -0.006846,
+    "error": 0.030902,
+    "t": -0.221539,
+    "p": 0.587163
+   }
+  },
+  "cases the account took": {
+   "n": 224,
+   "weeks": 74,
+   "mean": 0.002042,
+   "error": 0.028808,
+   "t": 0.070874,
+   "p": 0.471846
+  },
+  "account": {
+   "as planned": {
+    "a year": 0.023882,
+    "deviation": 0.489827,
+    "sharpe": 0.048756,
+    "sharpe from": -1.367575,
+    "sharpe to": 1.465086,
+    "largest loss": -0.593265,
+    "time in the market": 0.735336,
+    "mean exposure": 0.427229,
+    "turnover a year": 43.884321,
+    "cases taken": 224,
+    "cases without a place": 46,
+    "to pay in, dollars": 9054.851546
+   },
+   "costs twice": {
+    "a year": -0.012428,
+    "deviation": 0.489843,
+    "sharpe": -0.025372,
+    "sharpe from": -1.441701,
+    "sharpe to": 1.390957,
+    "largest loss": -0.617918,
+    "time in the market": 0.735336,
+    "mean exposure": 0.427229,
+    "turnover a year": 43.884321,
+    "cases taken": 224,
+    "cases without a place": 46,
+    "to pay in, dollars": 10106.449613
+   },
+   "10 bp and twice the spread": {
+    "a year": -0.007045,
+    "deviation": 0.489863,
+    "sharpe": -0.014381,
+    "sharpe from": -1.430709,
+    "sharpe to": 1.401948,
+    "largest loss": -0.614259,
+    "time in the market": 0.735336,
+    "mean exposure": 0.427229,
+    "turnover a year": 43.884321,
+    "cases taken": 224,
+    "cases without a place": 46,
+    "to pay in, dollars": 9950.514338
+   },
+   "maintenance margin 10%": {
+    "a year": -0.059033,
+    "deviation": 0.504096,
+    "sharpe": -0.117107,
+    "sharpe from": -1.533449,
+    "sharpe to": 1.299234,
+    "largest loss": -0.660619,
+    "time in the market": 0.735336,
+    "mean exposure": 0.427635,
+    "turnover a year": 44.169106,
+    "cases taken": 226,
+    "cases without a place": 44,
+    "to pay in, dollars": 11441.478266
+   },
+   "crash hour, shorts closed before it": {
+    "a year": 0.009049,
+    "deviation": 0.489233,
+    "sharpe": 0.018497,
+    "sharpe from": -1.397831,
+    "sharpe to": 1.434826,
+    "largest loss": -0.593265,
+    "time in the market": 0.735336,
+    "mean exposure": 0.424464,
+    "turnover a year": 44.105147,
+    "cases taken": 225,
+    "cases without a place": 45,
+    "to pay in, dollars": 9054.851546
+   },
+   "twice the stake with a loan": {
+    "a year": 0.059029,
+    "deviation": 0.827499,
+    "sharpe": 0.071334,
+    "sharpe from": -1.345,
+    "sharpe to": 1.487667,
+    "largest loss": -0.835702,
+    "time in the market": 0.706724,
+    "mean exposure": 0.771698,
+    "turnover a year": 87.056258,
+    "cases taken": 234,
+    "cases without a place": 36,
+    "to pay in, dollars": 16428.006849
+   }
+  },
+  "years": {
+   "2025": {
+    "cases": 228.0,
+    "known": 14.0,
+    "account: money": -0.225002,
+    "account: largest loss": -0.593265,
+    "mean net": -0.01023,
+    "median": 0.104577,
+    "won": 0.631579
+   },
+   "2026": {
+    "cases": 42.0,
+    "known": 0.0,
+    "account: money": 0.270737,
+    "account: largest loss": -0.527468,
+    "mean net": 0.064461,
+    "median": 0.090904,
+    "won": 0.690476
+   }
+  },
+  "ended by": {
+   "time": 242,
+   "forced": 28
+  },
+  "crash hours": [
+   "2025-10-10 22:00:00"
+  ]
+ },
+ "recomputed": {
+  "step1 net a case": 0.01374,
+  "read net a case": 0.00139,
+  "read word": "NOT SHOWN",
+  "by": "rc-checker, own code; rc-skeptic a third time"
+ },
+ "daily_series": "store only: nl_results/center/crypto/newperp/record.parquet (date, net, net_2x, gross, rf, exposure), Sharpe both steps 0.21, step 1 0.37, read 0.05"
+}

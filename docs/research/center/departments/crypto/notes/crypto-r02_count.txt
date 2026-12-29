@@ -1,0 +1,126 @@
+eligible coins (60 largest) a day {2020: 19.0, 2021: 59.0, 2022: 60.0, 2023: 60.0, 2024: 60.0} | liquid (10 million a day, any age) {2020: 25.0, 2021: 109.0, 2022: 127.0, 2023: 146.0, 2024: 201.0}
+
+1 squeeze: 30% above the median coin in 7 days, shorts paid at least 0.25% in 5 days, first lower close
+  cases 415, by year [93, 103, 104, 115]; coins 189; different weeks 163
+   7 days: n 403, deviation 26% (centred within years; 1, 5, 95, 99 of 100: [-0.33, -0.24, 0.5, 1.0]), error of the mean 1.3%, by week 1.3%; seen in 80 of 100: 3.4%; chance for 2%: 44, 4%: 91, 8%: 100
+  14 days: n 398, deviation 34% (centred within years; 1, 5, 95, 99 of 100: [-0.43, -0.33, 0.54, 1.34]), error of the mean 1.7%, by week 1.7%; seen in 80 of 100: 4.3%; chance for 2%: 31, 4%: 75, 8%: 100
+
+1b the same and the payment of the last day is over (above -0.03%), 30%
+  cases 271, by year [72, 59, 67, 73]; coins 163; different weeks 137
+   7 days: n 268, deviation 24% (centred within years; 1, 5, 95, 99 of 100: [-0.3, -0.22, 0.32, 0.82]), error of the mean 1.5%, by week 1.6%; seen in 80 of 100: 3.9%; chance for 2%: 36, 4%: 82, 8%: 100
+  14 days: n 266, deviation 27% (centred within years; 1, 5, 95, 99 of 100: [-0.45, -0.27, 0.47, 1.01]), error of the mean 1.6%, by week 1.6%; seen in 80 of 100: 4.1%; chance for 2%: 33, 4%: 79, 8%: 100
+
+1c for comparison: the same rise, buyers paid, 30%
+  cases 1481, by year [478, 167, 249, 587]; coins 318; different weeks 196
+   7 days: n 1468, deviation 26% (centred within years; 1, 5, 95, 99 of 100: [-0.35, -0.25, 0.41, 1.03]), error of the mean 0.7%, by week 0.7%; seen in 80 of 100: 1.8%; chance for 2%: 87, 4%: 100, 8%: 100
+  14 days: n 1460, deviation 37% (centred within years; 1, 5, 95, 99 of 100: [-0.53, -0.36, 0.62, 1.38]), error of the mean 1.0%, by week 1.2%; seen in 80 of 100: 3.1%; chance for 2%: 49, 4%: 94, 8%: 100
+
+1 squeeze: 50% above the median coin in 7 days, shorts paid at least 0.25% in 5 days, first lower close
+  cases 209, by year [49, 49, 57, 54]; coins 139; different weeks 123
+   7 days: n 203, deviation 32% (centred within years; 1, 5, 95, 99 of 100: [-0.36, -0.29, 0.58, 1.07]), error of the mean 2.2%, by week 2.3%; seen in 80 of 100: 5.8%; chance for 2%: 22, 4%: 53, 8%: 97
+  14 days: n 200, deviation 32% (centred within years; 1, 5, 95, 99 of 100: [-0.45, -0.34, 0.55, 1.13]), error of the mean 2.3%, by week 2.3%; seen in 80 of 100: 5.8%; chance for 2%: 22, 4%: 53, 8%: 97
+
+1b the same and the payment of the last day is over (above -0.03%), 50%
+  cases 136, by year [39, 34, 32, 31]; coins 102; different weeks 92
+   7 days: n 134, deviation 31% (centred within years; 1, 5, 95, 99 of 100: [-0.31, -0.24, 0.37, 1.32]), error of the mean 2.7%, by week 2.8%; seen in 80 of 100: 7.0%; chance for 2%: 17, 4%: 41, 8%: 88
+  14 days: n 133, deviation 29% (centred within years; 1, 5, 95, 99 of 100: [-0.41, -0.28, 0.44, 0.99]), error of the mean 2.5%, by week 2.3%; seen in 80 of 100: 6.2%; chance for 2%: 20, 4%: 48, 8%: 94
+
+1c for comparison: the same rise, buyers paid, 50%
+  cases 602, by year [233, 54, 93, 222]; coins 244; different weeks 146
+   7 days: n 600, deviation 30% (centred within years; 1, 5, 95, 99 of 100: [-0.4, -0.28, 0.55, 1.16]), error of the mean 1.2%, by week 1.4%; seen in 80 of 100: 3.5%; chance for 2%: 41, 4%: 88, 8%: 100
+  14 days: n 597, deviation 43% (centred within years; 1, 5, 95, 99 of 100: [-0.53, -0.41, 0.76, 1.3]), error of the mean 1.7%, by week 2.1%; seen in 80 of 100: 5.3%; chance for 2%: 24, 4%: 59, 8%: 98
+
+2 birthday: day 365 of a coin, entered 21 days before
+  cases 122, by year [50, 24, 15, 33]; coins 122; different weeks 81
+  14 days: n 118, deviation 18% (centred within years; 1, 5, 95, 99 of 100: [-0.34, -0.21, 0.3, 0.54]), error of the mean 1.7%, by week 1.5%; seen in 80 of 100: 4.1%; chance for 3%: 56, 6%: 98, 12%: 100
+  28 days: n 116, deviation 33% (centred within years; 1, 5, 95, 99 of 100: [-0.48, -0.34, 0.64, 1.42]), error of the mean 3.0%, by week 2.9%; seen in 80 of 100: 7.6%; chance for 3%: 26, 6%: 63, 12%: 99
+
+2 birthday: day 182 of a coin, entered 21 days before
+  cases 134, by year [48, 15, 18, 53]; coins 134; different weeks 88
+  14 days: n 133, deviation 25% (centred within years; 1, 5, 95, 99 of 100: [-0.41, -0.3, 0.52, 0.78]), error of the mean 2.1%, by week 2.1%; seen in 80 of 100: 5.3%; chance for 3%: 40, 6%: 88, 12%: 100
+  28 days: n 133, deviation 33% (centred within years; 1, 5, 95, 99 of 100: [-0.83, -0.41, 0.64, 1.04]), error of the mean 2.8%, by week 2.8%; seen in 80 of 100: 7.1%; chance for 3%: 28, 6%: 68, 12%: 99
+
+2 birthday: day 365 of a coin, entered 0 days before
+  cases 118, by year [48, 26, 16, 28]; coins 118; different weeks 79
+  14 days: n 116, deviation 20% (centred within years; 1, 5, 95, 99 of 100: [-0.4, -0.22, 0.36, 0.58]), error of the mean 1.9%, by week 1.7%; seen in 80 of 100: 4.7%; chance for 3%: 48, 6%: 94, 12%: 100
+  28 days: n 113, deviation 42% (centred within years; 1, 5, 95, 99 of 100: [-0.55, -0.35, 0.4, 2.09]), error of the mean 4.0%, by week 3.6%; seen in 80 of 100: 9.9%; chance for 3%: 19, 6%: 45, 12%: 92
+
+9 arrival at Coinbase with a perpetual at least 30 days old
+  cases 57, by year [25, 20, 3, 9]; coins 57; different weeks 44
+   3 days: n 57, deviation 25% (centred within years; 1, 5, 95, 99 of 100: [-0.24, -0.23, 0.27, 1.03]), error of the mean 3.3%, by week 3.7%; seen in 80 of 100: 9.3%; chance for 2%: 13, 4%: 28, 8%: 69
+   7 days: n 57, deviation 35% (centred within years; 1, 5, 95, 99 of 100: [-0.42, -0.35, 0.52, 1.41]), error of the mean 4.6%, by week 4.8%; seen in 80 of 100: 12.0%; chance for 2%: 11, 4%: 21, 8%: 51
+
+10 perpetual seven days old
+  cases 284, by year [48, 23, 89, 124]; coins 284; different weeks 121
+  14 days: n 267, deviation 39% (centred within years; 1, 5, 95, 99 of 100: [-0.46, -0.33, 0.61, 1.92]), error of the mean 2.4%, by week 2.6%; seen in 80 of 100: 6.5%; chance for 2%: 19, 4%: 46, 8%: 93
+  28 days: n 258, deviation 51% (centred within years; 1, 5, 95, 99 of 100: [-0.6, -0.46, 0.68, 2.22]), error of the mean 3.2%, by week 3.6%; seen in 80 of 100: 8.8%; chance for 2%: 14, 4%: 30, 8%: 73
+
+11 funding interval made shorter
+  cases 73, by year [1, 4, 44, 24]; coins 62; different weeks 34
+   3 days: n 72, deviation 20% (centred within years; 1, 5, 95, 99 of 100: [-0.35, -0.32, 0.3, 0.69]), error of the mean 2.4%, by week 2.6%; seen in 80 of 100: 6.5%; chance for 2%: 19, 4%: 45, 8%: 92
+   7 days: n 72, deviation 26% (centred within years; 1, 5, 95, 99 of 100: [-0.38, -0.33, 0.43, 0.83]), error of the mean 3.1%, by week 3.1%; seen in 80 of 100: 7.7%; chance for 2%: 16, 4%: 36, 8%: 83
+
+11b funding interval made longer
+  cases 15, by year [1, 3, 11, 0]; coins 14; different weeks 12
+
+5 trend up, accounts leave the long side: coin-days a day by year {2020: 0.0, 2021: 0.2, 2022: 4.2, 2023: 9.7, 2024: 8.8}
+
+5 trend up, accounts leave the long side
+  cases 1086, by year [14, 229, 444, 399]; coins 193; different weeks 149
+  14 days: n 1080, deviation 22% (centred within years; 1, 5, 95, 99 of 100: [-0.36, -0.22, 0.31, 0.9]), error of the mean 0.7%, by week 0.7%; seen in 80 of 100: 1.6%; chance for 2%: 92, 4%: 100, 8%: 100
+
+5 trend down, accounts go long: coin-days a day by year {2020: 0.0, 2021: 0.6, 2022: 11.7, 2023: 6.4, 2024: 5.5}
+
+5 trend down, accounts go long
+  cases 1251, by year [43, 535, 342, 331]; coins 201; different weeks 155
+  14 days: n 1242, deviation 12% (centred within years; 1, 5, 95, 99 of 100: [-0.25, -0.16, 0.2, 0.42]), error of the mean 0.3%, by week 0.3%; seen in 80 of 100: 0.8%; chance for 2%: 100, 4%: 100, 8%: 100
+
+5b trend up, accounts follow: coin-days a day by year {2020: 0.2, 2021: 0.5, 2022: 2.0, 2023: 5.5, 2024: 5.3}
+
+5b trend up, accounts follow
+  cases 875, by year [21, 170, 348, 336]; coins 191; different weeks 151
+  14 days: n 868, deviation 19% (centred within years; 1, 5, 95, 99 of 100: [-0.38, -0.23, 0.31, 0.63]), error of the mean 0.7%, by week 0.5%; seen in 80 of 100: 1.6%; chance for 2%: 92, 4%: 100, 8%: 100
+
+5b trend down, accounts follow: coin-days a day by year {2020: 0.0, 2021: 0.3, 2022: 8.0, 2023: 4.1, 2024: 4.0}
+
+5b trend down, accounts follow
+  cases 1025, by year [29, 466, 257, 273]; coins 180; different weeks 135
+  14 days: n 1017, deviation 15% (centred within years; 1, 5, 95, 99 of 100: [-0.23, -0.16, 0.2, 0.52]), error of the mean 0.5%, by week 0.5%; seen in 80 of 100: 1.3%; chance for 2%: 99, 4%: 100, 8%: 100
+  book 'fight', one unit: deviation 57% a year, turnover 0.22 a day
+  book 'with', one unit: deviation 64% a year, turnover 0.26 a day
+  difference of the two: correlation 0.88, deviation 31%, seen in 80 of 100: 44% a year; chance for 15, 30%: 21, 53
+
+4 peers' last day (five closest coins of 60 days), held 1 day
+  coins a day [59.0, 60.0, 60.0, 60.0], years 3.8; rank now against a week ago 0.01; one unit of money on both sides: deviation 27% a year, turnover 1.57 a day, cost 35.2% a year; seen in 80 of 100: 34% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 18, 43, 71
+  rank overlap {'funding': 0.01, 'mom': -0.02, 'lowvol': 0.04, 'max': 0.02, 'crowd': 0.01, 'top': 0.02, 'oi': -0.05, 'flow': 0.04, 'own 1 day': 0.38, 'own 7 days': 0.11, 'vol': -0.04}
+
+4 peers' last day, held 3 days
+  coins a day [59.0, 60.0, 60.0, 60.0], years 3.8; rank now against a week ago 0.01; one unit of money on both sides: deviation 16% a year, turnover 0.53 a day, cost 11.8% a year; seen in 80 of 100: 20% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 33, 79, 98
+  rank overlap {'funding': 0.01, 'mom': -0.02, 'lowvol': 0.04, 'max': 0.02, 'crowd': 0.01, 'top': 0.02, 'oi': -0.05, 'flow': 0.04, 'own 1 day': 0.38, 'own 7 days': 0.11, 'vol': -0.04}
+
+4 peers' last 7 days, held 7 days
+  coins a day [59.0, 60.0, 60.0, 60.0], years 3.8; rank now against a week ago -0.02; one unit of money on both sides: deviation 19% a year, turnover 0.23 a day, cost 5.2% a year; seen in 80 of 100: 24% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 26, 65, 92
+  rank overlap {'funding': -0.0, 'mom': 0.1, 'lowvol': 0.04, 'max': 0.0, 'crowd': 0.08, 'top': 0.14, 'oi': -0.12, 'flow': 0.15, 'own 1 day': 0.11, 'own 7 days': 0.41, 'vol': -0.04}
+
+6 price over the mean price paid in 90 days
+  coins a day [60.0, 60.0, 60.0, 60.0], years 3.8; rank now against a week ago 0.86; one unit of money on both sides: deviation 25% a year, turnover 0.09 a day, cost 2.0% a year; seen in 80 of 100: 32% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 19, 46, 75
+  rank overlap {'funding': 0.06, 'mom': 0.67, 'lowvol': -0.2, 'max': -0.29, 'crowd': 0.58, 'top': 0.19, 'oi': 0.01, 'flow': 0.43, 'own 1 day': 0.11, 'own 7 days': 0.37, 'vol': 0.2}
+
+spot table (480, 65040) rows of coins.csv 480
+
+7 trading in the perpetual over trading in the coin, 28 days
+  coins a day [60.0, 60.0, 59.0, 56.0], years 3.8; rank now against a week ago 0.98; one unit of money on both sides: deviation 19% a year, turnover 0.05 a day, cost 1.1% a year; seen in 80 of 100: 24% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 27, 65, 92
+  rank overlap {'funding': -0.1, 'mom': -0.06, 'lowvol': 0.16, 'max': 0.15, 'crowd': -0.18, 'top': -0.07, 'oi': -0.07, 'flow': -0.18, 'own 1 day': 0.02, 'own 7 days': 0.01, 'vol': -0.16}
+
+7b open positions over a day's trading in the coin
+  coins a day [7.0, 59.0, 59.0, 56.0], years 3.1; rank now against a week ago 0.89; one unit of money on both sides: deviation 21% a year, turnover 0.07 a day, cost 1.5% a year; seen in 80 of 100: 29% a year (Sharpe 1.42); chance for 10, 20, 30% a year: 21, 52, 82
+  rank overlap {'funding': -0.08, 'mom': 0.1, 'lowvol': -0.46, 'max': -0.38, 'crowd': -0.04, 'top': -0.3, 'oi': 0.25, 'flow': -0.21, 'own 1 day': -0.1, 'own 7 days': -0.18, 'vol': 0.46}
+
+8 trading now over its peak of 180 days (60 largest)
+  coins a day [60.0, 60.0, 60.0, 60.0], years 3.8; rank now against a week ago 0.86; one unit of money on both sides: deviation 23% a year, turnover 0.09 a day, cost 2.1% a year; seen in 80 of 100: 29% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 21, 53, 82
+  rank overlap {'funding': 0.11, 'mom': 0.45, 'lowvol': -0.18, 'max': -0.21, 'crowd': 0.33, 'top': 0.15, 'oi': 0.05, 'flow': 0.29, 'own 1 day': -0.01, 'own 7 days': 0.13, 'vol': 0.18}
+  coins faded below a tenth of their peak and still 10 million a day: {2020: 0.2, 2021: 2.0, 2022: 12.6, 2023: 14.3, 2024: 20.3}
+
+8 the same, all liquid coins
+  coins a day [102.0, 121.0, 132.0, 178.0], years 3.8; rank now against a week ago 0.86; one unit of money on both sides: deviation 17% a year, turnover 0.09 a day, cost 2.0% a year; seen in 80 of 100: 22% a year (Sharpe 1.27); chance for 10, 20, 30% a year: 30, 73, 96
+  rank overlap {'vol': 0.18}

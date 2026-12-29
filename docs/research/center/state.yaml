@@ -51,9 +51,49 @@ rounds:
   closed: '2026-12-28T23:39:35+00:00'
 - id: models-r02
   department: models
-  stage: testing
+  stage: closed
   started: '2026-12-28T20:37:22+00:00'
+  outcome: promising
+  feedback: The week-ahead coin ranking, fully paid, made 21.9% a year after costs in 2025 and 2026, unseen before;
+    a thin yes, to be judged further only by days to come.
+  closed: '2026-12-29T04:54:08+00:00'
 - id: cross_asset-r01
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-28T23:41:56+00:00'
+  outcome: not_decidable
+  feedback: Seven ideas for a rule across markets that earns; none can be decided with the data at hand, the best
+    one with 99 cases would have been a coin toss.
+  closed: '2026-12-29T00:24:15+00:00'
+- id: crypto-r02
+  department: crypto
+  stage: closed
+  started: '2026-12-29T00:24:45+00:00'
+  outcome: useful_negative
+  feedback: 'Five cards, one test: shorting coins in the week after their first perpetual left nothing after costs
+    in 2025 and 2026.'
+  closed: '2026-12-29T02:27:58+00:00'
+- id: momentum-r02
+  department: momentum
+  stage: closed
+  started: '2026-12-29T02:28:52+00:00'
+  outcome: not_decidable
+  feedback: Five forms of buyable strength, industries first; none can be decided with the data at hand, the expected
+    lead is 0 to 2 points.
+  closed: '2026-12-29T02:48:27+00:00'
+- id: events_flow-r02
+  department: events_flow
+  stage: closed
+  started: '2026-12-29T02:48:27+00:00'
+  outcome: not_decidable
+  feedback: Five forced sellers over weeks, counted first; costs take what the sources still find or the cases are
+    too few.
+  closed: '2026-12-29T02:59:30+00:00'
+- id: masters-r02
+  department: masters
+  stage: testing
+  started: '2026-12-29T02:59:30+00:00'
+- id: cross_asset-r02
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-29T04:55:50+00:00'

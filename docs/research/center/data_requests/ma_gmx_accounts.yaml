@@ -1,0 +1,46 @@
+id: ma_gmx_accounts
+department: masters
+source: GMX (exchange for perpetuals on Arbitrum), its own public index of the chain, run by Envio
+url: https://docs.gmx.io/docs/api/graphql/ (endpoint gmx-io-628c7d7.dedicated.hyperindex.xyz/v1/graphql)
+terms: >
+  Read 29 December 2026. docs.gmx.io publishes the endpoint for "querying indexed on-chain data", without key or account.
+  robots.txt: gmx.io allows everything, docs.gmx.io and the endpoint have none (404), envio.dev allows everything. Terms and
+  Conditions of gmx.io (read in the public source of the page): use counts as consent; prohibited uses name viruses, "spiders"
+  among malicious code and market abuse, nothing against reading by program, nothing on storing. At most 1,000 rows a request;
+  no limit of requests stated: one request at a time, a pause of half a second, stop at the first refusal.
+terms_text: >
+  The exact text, written here before the first request for data (29 December 2026):
+  https://raw.githubusercontent.com/gmx-io/gmx-interface/240cdc48ecb7fa34ecacebe3a5240fcde88aa4a5/landing/src/pages/TermsAndConditions/TermsAndConditions.tsx
+  (last changed 1 September 2026; SHA-256 begins 322c33124d3753cb), the source of the terms page of gmx.io. Section 7.1.1 to 7.1.8, prohibited uses, read in
+  full: nothing on programs that read, on scraping or on storing. CORRECTION of "nothing on storing" above, which left out section 4.1: GMX.io claims "any
+  copyrights in and to any content, code, data, or other materials" used through site or interface, and use gives no rights in them. That bars
+  neither reading nor a private copy; it is one more reason why no row is ever published or passed on.
+  Before the approval only the list of field names (schema) and robots.txt were asked of the endpoint, no row.
+seen_accounts: >
+  Every account whose address begins with 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36 or 0x37 has been looked at in step 1 and 1b. A later test leaves
+  all of them out by this rule; no list of addresses is needed or kept.
+condition_both_steps: >
+  Head, 29 December 2026, from section 4.1: nothing leaves the store. No row, no table by account and no chart of single accounts goes into the
+  repository or onto the site, only finished statistics over many accounts. Holds for step 1 and for step 2.
+limits_step_1: only days before 1 January 2026; no totals over an account's life, because they contain 2026; addresses replaced by running numbers in memory, the key is not kept
+size_gb: 0.05   # step 1; step 2 is sized from step 1, guess 2 to 4 raw, under 1 as Parquet
+needed_for: [ma_gmx_follow]
+steps: >
+  Step 1, the sample asked for now: (a) counts of rows by month from the ends of the id and time ranges; (b) the entity
+  AccountStat (one row an account and day or in total: realised gain, fees, volume, number of closed trades) for accounts whose
+  address begins with one fixed pair of hex digits, about 1 in 256 of all, all years. Only counts, sizes and scatter centred
+  within each month are printed; no mean, no ranking against later results. Step 2, a request of its own decision: PositionChange
+  of all accounts (opening, adding, closing, liquidation with price, size, gain, fees).
+step_1b_asked: >
+  Approved by the head, 29 December 2026, 1 in 32 of the accounts instead of 1 in 256, before 2026, about 45 MB, scratch, same three conditions; Binance prices
+  only to the end of 2024. Added by him: books of 10, 30 and 100 followed accounts, orders a day, delay against holding time, share of closed trades that are liquidations. Step 1 sent 5 MB (658 accounts, 3,663 account-days, 17,859 position changes). It cannot say how much a
+  follower's book swings, how long positions are held and what following costs. Asked: PositionChange with market, side, size, price, type, for
+  1 in 32 of the accounts (addresses beginning with 0x30 to 0x37), before 2026, about 45 MB, to be set against Binance hourly prices to the end of 2024 in the store. Printed: holding times, turnover,
+  coins, overlap, and the scatter of the book of RANDOMLY drawn busy accounts, centred within each month. No mean, no choice by past gain.
+point_in_time: every row carries the time of its block; the chain cannot be changed later. The index is rebuilt now and then, rules of the index may change
+dead_names: yes. Every account that ever traded on version 2 (from August 2023) is in, also those that lost everything
+second_source: the events of the same contracts on Arbitrum through the SQD Portal (another firm); prices against Binance bars in the store
+status: approved
+decision: >-
+  Head, 29 December 2026: step 1 only, about 50 MB, into scratch. Checked: the documentation publishes the endpoint for querying, no key, no limit named. I could not read the terms themselves (the page shows no text to a program), so this rests on the lead's reading; the exact place of that text is added here before the first request. Addresses are cut to a private number at once, none goes into the repository. Step 2 is decided on the count. Later the same night: the head read sections 4 and 7 of the terms at the address above; the approval stands. Because of 4.1 no row and no table by account leaves the store. STEP 2 approved, 29 December 2026: position changes of all accounts to 31 December 2024 only (about 60% of the 4.6 million rows), into ext/ma_gmx_accounts, one request at a time with the pause, stop at the first refusal. Rows of 2025 and 2026 are loaded after my written order of the read.
+date: 2026-12-29

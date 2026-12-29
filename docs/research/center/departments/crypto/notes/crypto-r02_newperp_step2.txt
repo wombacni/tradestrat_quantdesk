@@ -1,0 +1,362 @@
+cr_new_perp_short, step2: decisions 2025-01-01 to 2026-11-23. Every figure of a case is a share of the stake of one leg; the account has 25,000 dollars, 2,500 a leg, five places.
+
+BY YEAR (money of the account over 25,000 dollars, and the largest distance in that year from the highest point so far)
+      cases  known account: money account: largest loss mean net  median     won
+2025    228     14         -22.5%                -59.3%    -1.0%  +10.5%  +63.2%
+2026     42      0         +27.1%                -52.7%    +6.4%   +9.1%  +69.0%
+
+TEN LARGEST GAINS
+   SXTUSDT            2025-05-04  new     +85.7%  time
+   SOMIUSDT           2025-08-27  new     +69.1%  time
+   YBUSDT             2025-10-12  new     +63.9%  time
+   PIPPINUSDT         2025-01-26  new     +62.7%  time
+   MIRAUSDT           2025-09-28  new     +62.5%  time
+   FIGHTUSDT          2026-01-25  new     +53.4%  time
+   YALAUSDT           2025-08-09  new     +53.4%  time
+   1000000BOBUSDT     2025-06-07  new     +52.8%  time
+   SWARMSUSDT         2025-01-09  new     +52.5%  time
+   SPORTFUNUSDT       2026-01-18  new     +51.0%  time
+
+TEN LARGEST LOSSES
+   0GUSDT             2025-09-19  new    -112.1%  forced
+   MYXUSDT            2025-06-20  new    -110.4%  forced
+   PIEVERSEUSDT       2025-11-16  new    -107.4%  forced
+   AIOTUSDT           2025-05-02  new    -106.3%  forced
+   HEMIUSDT           2025-08-31  new    -105.9%  forced
+   IPUSDT             2025-02-15  new    -104.4%  forced
+   FUNUSDT            2025-04-02  known  -104.1%  forced
+   STBLUSDT           2025-09-19  new    -104.0%  forced
+   BEATUSDT           2025-11-14  new    -100.3%  forced
+   MARSCOINUSDT       2026-09-03  new     -99.6%  forced
+
+THE CLAIM: mean net result of a case above zero
+   net, all costs                                   +0.14% a case  error  2.71%  t +0.05  p 0.480  cases 270, weeks 74
+   median +9.8%, won 64% (decide nothing); without the three best cases -0.68%
+   split: price of the short +2.15%, price of the ten -1.14%, funding -0.56%, costs -0.31%
+   half-spread at the fill: mean 3.7 bp, booked with 10 bp or that value for want of a measure 0 times; a stored book at the fill 0 times, else 48,000 dollars
+
+THE LEADS, before costs (price and funding of both legs)
+   over the same coins four weeks later             +0.72% a case  error  3.18%  t +0.23  p 0.411  cases 270, weeks 74
+   over old coins on a like day                     -1.59% a case  error  3.12%  t -0.51  p 0.695  cases 261, weeks 74
+
+BESIDE IT, no verdict
+   known coins                                      +0.18% a case  error  8.76%  t +0.02  p 0.492  cases 14, weeks 10
+   new coins                                        +0.14% a case  error  2.77%  t +0.05  p 0.480  cases 256, weeks 73
+   costs twice                                      -0.17% a case  error  2.71%  t -0.06  p 0.525  cases 270, weeks 74
+   10 bp and twice the spread                       -0.13% a case  error  2.71%  t -0.05  p 0.519  cases 270, weeks 74
+   before costs                                     +0.45% a case  error  2.71%  t +0.17  p 0.434  cases 270, weeks 74
+   fill a day later                                 -1.32% a case  error  2.64%  t -0.50  p 0.691  cases 270, weeks 74
+   without the week that adds most                  -0.65% a case  error  2.65%  t -0.24  p 0.596  cases 264, weeks 73
+   without the cases open on 10 October 2025        -0.06% a case  error  2.77%  t -0.02  p 0.508  cases 263, weeks 74
+   short alone                                      +1.13% a case  error  2.89%  t +0.39  p 0.349  cases 270, weeks 74
+   against Bitcoin alone                            +0.39% a case  error  2.81%  t +0.14  p 0.445  cases 270, weeks 74
+   maintenance margin 10%                           -0.30% a case  error  2.76%  t -0.11  p 0.543  cases 270, weeks 74
+   without the cases that lack a funding file       +0.14% a case  error  2.71%  t +0.05  p 0.480  cases 270, weeks 74
+   names first seen to November 2025                -0.68% a case  error  3.09%  t -0.22  p 0.587  cases 218, weeks 46
+   the cases the account took                       +0.20% a case  error  2.88%  t +0.07  p 0.472  cases 224, weeks 74
+
+THE ACCOUNT, marked every hour; idle money earns nothing
+   It holds only a part of the judged cases; its figure is not the claim.
+   as planned                              +2.4% a year, largest loss  -59.3%, deviation 49.0%, ratio +0.05 (-1.37 to +1.47), cases 224, without a place 46, days invested 74%, turnover 44, to pay in to keep five places full 9,055 dollars
+   costs twice                             -1.2% a year, largest loss  -61.8%, deviation 49.0%, ratio -0.03 (-1.44 to +1.39), cases 224, without a place 46, days invested 74%, turnover 44, to pay in to keep five places full 10,106 dollars
+   10 bp and twice the spread              -0.7% a year, largest loss  -61.4%, deviation 49.0%, ratio -0.01 (-1.43 to +1.40), cases 224, without a place 46, days invested 74%, turnover 44, to pay in to keep five places full 9,951 dollars
+   maintenance margin 10%                  -5.9% a year, largest loss  -66.1%, deviation 50.4%, ratio -0.12 (-1.53 to +1.30), cases 226, without a place 44, days invested 74%, turnover 44, to pay in to keep five places full 11,441 dollars
+   crash hour, shorts closed before it     +0.9% a year, largest loss  -59.3%, deviation 48.9%, ratio +0.02 (-1.40 to +1.43), cases 225, without a place 45, days invested 74%, turnover 44, to pay in to keep five places full 9,055 dollars
+   twice the stake with a loan             +5.9% a year, largest loss  -83.6%, deviation 82.7%, ratio +0.07 (-1.34 to +1.49), cases 234, without a place 36, days invested 71%, turnover 87, to pay in to keep five places full 16,428 dollars
+   hours in which the mean coin fell by 15% or more: 2025-10-10 22:00:00
+
+Ended by: {'time': 242, 'forced': 28}
+
+CASES WITH A HOLE, A PAUSE, AN END OR ANOTHER REMARK
+   none
+CASES WITHOUT A FUNDING FILE (counted with what there is): none
+REMARKS IN THE COMPARISON later: CFGUSDT 2026-04-15 (SIRENUSDT: a move beyond threefold between two hours)
+REMARKS IN THE COMPARISON like: AMBUSDT 2025-02-20 (short: end), MKRUSDT 2025-09-03 (short: end), TRUMPUSDT 2026-04-13 (SIRENUSDT: a move beyond threefold between two hours)
+CASES THAT COULD NOT BE FILLED: none
+CASES WITHOUT A COMPARISON
+   SWARMSUSDT         2025-01-09  like day: none
+   TRUMPUSDT          2025-01-20  like day: none
+   VINEUSDT           2025-01-26  like day: none
+   TSTUSDT            2025-02-11  like day: none
+   BMTUSDT            2025-03-19  like day: none
+   ASTERUSDT          2025-09-21  like day: none
+   MMTUSDT            2025-11-06  like day: none
+   UAIUSDT            2025-11-08  like day: none
+   PIEVERSEUSDT       2025-11-16  like day: none
+NAMES THAT ARE NO CASE
+   1000000MOGUSDT     first bar 2024-11-07  decision outside the period
+   1000BONKUSDT       first bar 2023-11-22  first bar before the tables
+   1000CATUSDT        first bar 2024-10-21  first bar before the tables
+   1000CHEEMSUSDT     first bar 2024-11-25  decision outside the period
+   1000FLOKIUSDT      first bar 2023-05-06  first bar before the tables
+   1000PEPEUSDT       first bar 2023-05-05  first bar before the tables
+   1000RATSUSDT       first bar 2023-12-15  first bar before the tables
+   1000SATSUSDT       first bar 2023-12-12  first bar before the tables
+   1000SHIBUSDT       first bar 2021-05-10  first bar before the tables
+   1000WHYUSDT        first bar 2024-11-25  decision outside the period
+   1000XECUSDT        first bar 2021-09-17  first bar before the tables
+   1000XUSDT          first bar 2024-11-13  decision outside the period
+   1MBABYDOGEUSDT     first bar 2024-09-16  first bar before the tables
+   ACEUSDT            first bar 2023-12-18  first bar before the tables
+   ACHUSDT            first bar 2023-02-22  first bar before the tables
+   ACTUSDT            first bar 2024-11-11  decision outside the period
+   ACXUSDT            first bar 2024-12-06  decision outside the period
+   AERGOUSDT          first bar 2024-09-10  first bar before the tables
+   AEROUSDT           first bar 2024-12-04  decision outside the period
+   AEVOUSDT           first bar 2024-03-13  first bar before the tables
+   AGLDUSDT           first bar 2023-07-29  first bar before the tables
+   AIUSDT             first bar 2024-01-08  first bar before the tables
+   AIXBTUSDT          first bar 2024-12-20  decision outside the period
+   AKTUSDT            first bar 2024-11-18  decision outside the period
+   ALICEUSDT          first bar 2021-03-16  first bar before the tables
+   ALPACAUSDT         first bar 2024-08-22  first bar before the tables
+   ALTUSDT            first bar 2024-01-25  first bar before the tables
+   AMBUSDT            first bar 2023-03-30  first bar before the tables
+   ANKRUSDT           first bar 2021-01-26  first bar before the tables
+   ANTUSDT            first bar 2021-12-27  first bar before the tables
+   APEUSDT            first bar 2022-03-17  first bar before the tables
+   API3USDT           first bar 2022-02-22  first bar before the tables
+   APTUSDT            first bar 2022-10-19  first bar before the tables
+   ARBUSDT            first bar 2023-03-23  first bar before the tables
+   ARKMUSDT           first bar 2023-07-28  first bar before the tables
+   ARKUSDT            first bar 2023-09-19  first bar before the tables
+   ARPAUSDT           first bar 2021-10-19  first bar before the tables
+   ARUSDT             first bar 2021-09-28  first bar before the tables
+   ASTRUSDT           first bar 2023-02-14  first bar before the tables
+   ATAUSDT            first bar 2021-08-31  first bar before the tables
+   AUCTIONUSDT        first bar 2023-12-15  first bar before the tables
+   AVAUSDT            first bar 2024-12-13  decision outside the period
+   AXLUSDT            first bar 2024-03-01  first bar before the tables
+   BADGERUSDT         first bar 2023-11-09  first bar before the tables
+   BAKEUSDT           first bar 2021-05-19  first bar before the tables
+   BANANAUSDT         first bar 2024-08-15  first bar before the tables
+   BANUSDT            first bar 2024-11-18  decision outside the period
+   BBUSDT             first bar 2024-05-13  first bar before the tables
+   BEAMXUSDT          first bar 2023-11-17  first bar before the tables
+   BICOUSDT           first bar 2023-09-28  first bar before the tables
+   BIGTIMEUSDT        first bar 2023-10-12  first bar before the tables
+   BLURUSDT           first bar 2023-04-28  first bar before the tables
+   BNTUSDT            first bar 2023-08-10  first bar before the tables
+   BNXUSDT            first bar 2022-04-01  first bar before the tables
+   BOMEUSDT           first bar 2024-03-16  first bar before the tables
+   BONDUSDT           first bar 2023-10-15  first bar before the tables
+   BRETTUSDT          first bar 2024-08-20  first bar before the tables
+   BSWUSDT            first bar 2024-09-05  first bar before the tables
+   C98USDT            first bar 2021-08-24  first bar before the tables
+   CAKEUSDT           first bar 2023-11-02  first bar before the tables
+   CATIUSDT           first bar 2024-09-20  first bar before the tables
+   CELOUSDT           first bar 2021-09-27  first bar before the tables
+   CELRUSDT           first bar 2021-03-29  first bar before the tables
+   CETUSUSDT          first bar 2024-11-06  decision outside the period
+   CFXUSDT            first bar 2023-02-20  first bar before the tables
+   CGPTUSDT           first bar 2024-12-20  decision outside the period
+   CHESSUSDT          first bar 2024-08-29  first bar before the tables
+   CHILLGUYUSDT       first bar 2024-11-27  decision outside the period
+   CHIPUSDT           first bar 2026-04-16  below 10 million dollars
+   CHRUSDT            first bar 2021-03-12  first bar before the tables
+   CHZUSDT            first bar 2021-01-21  first bar before the tables
+   CKBUSDT            first bar 2023-02-28  first bar before the tables
+   COSUSDT            first bar 2024-09-30  first bar before the tables
+   COTIUSDT           first bar 2021-03-10  first bar before the tables
+   COWUSDT            first bar 2024-11-06  decision outside the period
+   CTSIUSDT           first bar 2021-10-26  first bar before the tables
+   CVXUSDT            first bar 2022-09-22  first bar before the tables
+   CYBERUSDT          first bar 2023-08-21  first bar before the tables
+   DARUSDT            first bar 2022-04-29  first bar before the tables
+   DEGENUSDT          first bar 2024-11-15  decision outside the period
+   DEGOUSDT           first bar 2024-12-13  decision outside the period
+   DENTUSDT           first bar 2021-03-24  first bar before the tables
+   DEXEUSDT           first bar 2024-12-24  decision outside the period
+   DIAUSDT            first bar 2024-10-02  first bar before the tables
+   DOGSUSDT           first bar 2024-08-26  first bar before the tables
+   DRIFTUSDT          first bar 2024-11-08  decision outside the period
+   DUSKUSDT           first bar 2022-01-07  first bar before the tables
+   DYDXUSDT           first bar 2021-09-10  first bar before the tables
+   DYMUSDT            first bar 2024-02-07  first bar before the tables
+   EDUUSDT            first bar 2023-04-30  first bar before the tables
+   EIGENUSDT          first bar 2024-10-01  first bar before the tables
+   ENAUSDT            first bar 2024-04-02  first bar before the tables
+   ENSUSDT            first bar 2021-11-30  first bar before the tables
+   ETHFIUSDT          first bar 2024-03-18  first bar before the tables
+   ETHWUSDT           first bar 2023-11-28  first bar before the tables
+   FARTCOINUSDT       first bar 2024-12-20  decision outside the period
+   FETUSDT            first bar 2023-01-17  first bar before the tables
+   FIDAUSDT           first bar 2024-09-19  first bar before the tables
+   FIOUSDT            first bar 2024-09-20  first bar before the tables
+   FLOWUSDT           first bar 2022-02-10  first bar before the tables
+   FLUXUSDT           first bar 2024-09-03  first bar before the tables
+   FXSUSDT            first bar 2023-01-20  first bar before the tables
+   GALAUSDT           first bar 2021-09-18  first bar before the tables
+   GASUSDT            first bar 2023-10-25  first bar before the tables
+   GHSTUSDT           first bar 2024-09-23  first bar before the tables
+   GLMUSDT            first bar 2024-02-22  first bar before the tables
+   GMTUSDT            first bar 2022-03-15  first bar before the tables
+   GMXUSDT            first bar 2023-02-17  first bar before the tables
+   GOATUSDT           first bar 2024-10-24  first bar before the tables
+   GRASSUSDT          first bar 2024-11-08  decision outside the period
+   GTCUSDT            first bar 2021-06-11  first bar before the tables
+   HBARUSDT           first bar 2021-03-17  first bar before the tables
+   HFTUSDT            first bar 2023-04-06  first bar before the tables
+   HIFIUSDT           first bar 2023-09-16  first bar before the tables
+   HIGHUSDT           first bar 2023-02-07  first bar before the tables
+   HIPPOUSDT          first bar 2024-11-13  decision outside the period
+   HIVEUSDT           first bar 2024-12-23  decision outside the period
+   HMSTRUSDT          first bar 2024-09-26  first bar before the tables
+   HOOKUSDT           first bar 2023-01-23  first bar before the tables
+   HOTUSDT            first bar 2021-03-30  first bar before the tables
+   ICPUSDT            first bar 2021-05-11  first bar before the tables
+   IDUSDT             first bar 2023-03-23  first bar before the tables
+   ILVUSDT            first bar 2023-11-10  first bar before the tables
+   IMXUSDT            first bar 2022-02-11  first bar before the tables
+   INJUSDT            first bar 2022-08-17  first bar before the tables
+   IOTXUSDT           first bar 2021-08-12  first bar before the tables
+   IOUSDT             first bar 2024-06-11  first bar before the tables
+   JASMYUSDT          first bar 2022-04-20  first bar before the tables
+   JOEUSDT            first bar 2023-03-29  first bar before the tables
+   JTOUSDT            first bar 2023-12-08  first bar before the tables
+   JUPUSDT            first bar 2024-01-31  first bar before the tables
+   KASUSDT            first bar 2023-11-17  first bar before the tables
+   KDAUSDT            first bar 2024-09-18  first bar before the tables
+   KEYUSDT            first bar 2023-05-24  first bar before the tables
+   KMNOUSDT           first bar 2024-12-20  decision outside the period
+   KOMAUSDT           first bar 2024-12-10  decision outside the period
+   LDOUSDT            first bar 2022-09-22  first bar before the tables
+   LEVERUSDT          first bar 2023-03-30  first bar before the tables
+   LINAUSDT           first bar 2021-03-19  first bar before the tables
+   LISTAUSDT          first bar 2024-06-20  first bar before the tables
+   LITUSDT            first bar 2021-02-18  first bar before the tables
+   LOKAUSDT           first bar 2024-09-24  first bar before the tables
+   LOOMUSDT           first bar 2023-10-11  first bar before the tables
+   LPTUSDT            first bar 2021-11-11  first bar before the tables
+   LQTYUSDT           first bar 2023-03-10  first bar before the tables
+   LSKUSDT            first bar 2024-01-25  first bar before the tables
+   LUMIAUSDT          first bar 2024-12-18  decision outside the period
+   LUNA2USDT          first bar 2022-09-10  first bar before the tables
+   MAGICUSDT          first bar 2023-01-25  first bar before the tables
+   MANAUSDT           first bar 2021-03-15  first bar before the tables
+   MANTAUSDT          first bar 2024-01-18  first bar before the tables
+   MASKUSDT           first bar 2021-08-27  first bar before the tables
+   MAVIAUSDT          first bar 2024-02-21  first bar before the tables
+   MAVUSDT            first bar 2023-06-29  first bar before the tables
+   MBOXUSDT           first bar 2024-08-28  first bar before the tables
+   MDTUSDT            first bar 2023-06-30  first bar before the tables
+   MEMEUSDT           first bar 2023-11-03  first bar before the tables
+   METISUSDT          first bar 2024-03-12  first bar before the tables
+   MEUSDT             first bar 2024-12-10  decision outside the period
+   MEWUSDT            first bar 2024-06-17  first bar before the tables
+   MINAUSDT           first bar 2023-02-07  first bar before the tables
+   MOCAUSDT           first bar 2024-12-16  decision outside the period
+   MOODENGUSDT        first bar 2024-10-25  first bar before the tables
+   MORPHOUSDT         first bar 2024-11-27  decision outside the period
+   MOVEUSDT           first bar 2024-12-09  decision outside the period
+   MOVRUSDT           first bar 2023-12-26  first bar before the tables
+   MTLUSDT            first bar 2021-03-31  first bar before the tables
+   MYROUSDT           first bar 2024-03-05  first bar before the tables
+   NEIROETHUSDT       first bar 2024-09-06  first bar before the tables
+   NEIROUSDT          first bar 2024-09-16  first bar before the tables
+   NFPUSDT            first bar 2023-12-27  first bar before the tables
+   NKNUSDT            first bar 2021-04-09  first bar before the tables
+   NMRUSDT            first bar 2023-06-22  first bar before the tables
+   NOTUSDT            first bar 2024-05-16  first bar before the tables
+   NTRNUSDT           first bar 2023-11-14  first bar before the tables
+   NULSUSDT           first bar 2024-08-26  first bar before the tables
+   NUUSDT             first bar 2021-10-21  first bar before the tables
+   OGNUSDT            first bar 2021-04-01  first bar before the tables
+   OMNIUSDT           first bar 2024-04-17  first bar before the tables
+   OMUSDT             first bar 2024-02-13  first bar before the tables
+   ONDOUSDT           first bar 2024-01-20  first bar before the tables
+   ONEUSDT            first bar 2021-03-18  first bar before the tables
+   ONGUSDT            first bar 2023-11-27  first bar before the tables
+   OPUSDT             first bar 2022-06-01  first bar before the tables
+   ORBSUSDT           first bar 2023-10-17  first bar before the tables
+   ORCAUSDT           first bar 2024-12-06  decision outside the period
+   ORDIUSDT           first bar 2023-11-07  first bar before the tables
+   OXTUSDT            first bar 2023-08-11  first bar before the tables
+   PENDLEUSDT         first bar 2023-07-28  first bar before the tables
+   PENGUUSDT          first bar 2024-12-17  decision outside the period
+   PEOPLEUSDT         first bar 2021-12-24  first bar before the tables
+   PERPUSDT           first bar 2023-03-06  first bar before the tables
+   PHBUSDT            first bar 2023-02-16  first bar before the tables
+   PIXELUSDT          first bar 2024-02-19  first bar before the tables
+   PNUTUSDT           first bar 2024-11-11  decision outside the period
+   POLYXUSDT          first bar 2023-10-25  first bar before the tables
+   PONKEUSDT          first bar 2024-11-04  decision outside the period
+   POPCATUSDT         first bar 2024-08-22  first bar before the tables
+   PORTALUSDT         first bar 2024-02-29  first bar before the tables
+   POWRUSDT           first bar 2023-10-27  first bar before the tables
+   PREDICTUSDT        first bar 2026-10-25  below 10 million dollars
+   PYTHUSDT           first bar 2023-11-22  first bar before the tables
+   QNTUSDT            first bar 2022-10-20  first bar before the tables
+   QUICKUSDT          first bar 2024-09-06  first bar before the tables
+   RAREUSDT           first bar 2024-08-15  first bar before the tables
+   RDNTUSDT           first bar 2023-04-05  first bar before the tables
+   REEFUSDT           first bar 2021-02-22  first bar before the tables
+   REIUSDT            first bar 2024-09-27  first bar before the tables
+   REZUSDT            first bar 2024-04-30  first bar before the tables
+   RIFUSDT            first bar 2023-10-21  first bar before the tables
+   ROSEUSDT           first bar 2021-12-31  first bar before the tables
+   RPLUSDT            first bar 2024-09-09  first bar before the tables
+   RVNUSDT            first bar 2021-02-23  first bar before the tables
+   SAFEUSDT           first bar 2024-10-25  first bar before the tables
+   SAGAUSDT           first bar 2024-04-09  first bar before the tables
+   SANDUSDT           first bar 2021-01-25  first bar before the tables
+   SANTOSUSDT         first bar 2024-10-28  first bar before the tables
+   SCRTUSDT           first bar 2024-11-21  decision outside the period
+   SCRUSDT            first bar 2024-10-22  first bar before the tables
+   SEIUSDT            first bar 2023-08-17  first bar before the tables
+   SFPUSDT            first bar 2021-02-24  first bar before the tables
+   SLERFUSDT          first bar 2024-11-21  decision outside the period
+   SLPUSDT            first bar 2023-10-31  first bar before the tables
+   SPELLUSDT          first bar 2022-09-06  first bar before the tables
+   SPXUSDT            first bar 2024-12-10  decision outside the period
+   SSVUSDT            first bar 2023-02-24  first bar before the tables
+   STEEMUSDT          first bar 2023-11-08  first bar before the tables
+   STGUSDT            first bar 2022-08-25  first bar before the tables
+   STMXUSDT           first bar 2021-03-22  first bar before the tables
+   STRKUSDT           first bar 2024-02-20  first bar before the tables
+   STXUSDT            first bar 2023-02-21  first bar before the tables
+   SUIUSDT            first bar 2023-05-03  first bar before the tables
+   SUNUSDT            first bar 2024-08-22  first bar before the tables
+   SUPERUSDT          first bar 2023-11-26  first bar before the tables
+   SWELLUSDT          first bar 2024-11-08  decision outside the period
+   SYNUSDT            first bar 2024-08-16  first bar before the tables
+   SYSUSDT            first bar 2024-08-19  first bar before the tables
+   TAOUSDT            first bar 2024-04-11  first bar before the tables
+   THEUSDT            first bar 2024-11-27  decision outside the period
+   TIAUSDT            first bar 2023-10-31  first bar before the tables
+   TLMUSDT            first bar 2021-07-16  first bar before the tables
+   TNSRUSDT           first bar 2024-04-08  first bar before the tables
+   TOKENUSDT          first bar 2023-11-03  first bar before the tables
+   TONUSDT            first bar 2024-03-01  first bar before the tables
+   TROYUSDT           first bar 2024-10-31  first bar before the tables
+   TRUUSDT            first bar 2023-03-07  first bar before the tables
+   TURBOUSDT          first bar 2024-05-30  first bar before the tables
+   TUSDT              first bar 2023-02-01  first bar before the tables
+   TWTUSDT            first bar 2023-11-03  first bar before the tables
+   UMAUSDT            first bar 2023-05-10  first bar before the tables
+   USUALUSDT          first bar 2024-12-18  decision outside the period
+   UXLINKUSDT         first bar 2024-09-15  first bar before the tables
+   VANAUSDT           first bar 2024-12-16  decision outside the period
+   VANRYUSDT          first bar 2024-03-13  first bar before the tables
+   VELODROMEUSDT      first bar 2024-12-13  decision outside the period
+   VIDTUSDT           first bar 2024-08-23  first bar before the tables
+   VIRTUALUSDT        first bar 2024-12-10  decision outside the period
+   VOXELUSDT          first bar 2024-08-20  first bar before the tables
+   WAXPUSDT           first bar 2023-10-18  first bar before the tables
+   WIFUSDT            first bar 2024-01-18  first bar before the tables
+   WLDUSDT            first bar 2023-07-24  first bar before the tables
+   WOOUSDT            first bar 2022-04-08  first bar before the tables
+   WUSDT              first bar 2024-04-03  first bar before the tables
+   XAIUSDT            first bar 2024-01-09  first bar before the tables
+   XEMUSDT            first bar 2021-03-03  first bar before the tables
+   XVGUSDT            first bar 2023-07-05  first bar before the tables
+   XVSUSDT            first bar 2023-04-13  first bar before the tables
+   YGGUSDT            first bar 2023-08-05  first bar before the tables
+   ZETAUSDT           first bar 2024-02-02  first bar before the tables
+   ZKJUSDT            first bar 2025-05-13  below 10 million dollars
+   ZKUSDT             first bar 2024-06-17  first bar before the tables
+   ZROUSDT            first bar 2024-06-20  first bar before the tables
+
+
+step2: NOT SHOWN
+how it may be named: no find, no name

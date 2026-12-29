@@ -1,0 +1,35 @@
+id: ca_korea_arrival
+department: cross_asset
+title: Short a coin after Korean private buyers have rushed into it on its first days at a won exchange
+thesis: >-
+  A coin that already has a perpetual on Binance gets its first market in won at Upbit or Bithumb. Korean private buyers arrive all at once, holders abroad sell to them, and the price gives back. Rule: after the first day that closes
+  lower (the listing day or one of the next two, 00:00 UTC closes), sell the Binance perpetual short one hour later, close after three days, stop at the highest price since the notice but at most 25% above entry. Fixed stake a coin.
+  The seven-day hold without a stop, hedged with like coins, stands beside it. No further form.
+who_pays: >-
+  Korean private buyers who can or will buy only at a won exchange and want the coin on the day of the news. They go on paying while new listings are news there. The warning: the median first-day jump at Upbit fell from 42% to 10%
+  after the middle of June 2026 (14 cases), so the payer may be leaving.
+source: >-
+  dimaquant (pseudonym, blog, no code, no account), "A 1.5 Sharpe crypto short strategy", https://dimaquant.substack.com/p/a-15-sharpe-crypto-short-strategy (page summary read by the lead). Upbit, January 2020 to 17 October 2026, 113
+  listings in one of his tables; mean +2.8% a trade after 15 bp a side and funding (funding took 1.1%), median not given; without the stop +4.0% (1.2 to 6.9), worst -69%. Same coins on random days -0.1%, other coins after a jump of 25% without
+  such news -0.2%: this answers the objection that killed cr_delisting_short. Against: about 120 variants tried; 2020 to 2022 flat, 2023 and 2024 +2.6 and +1.7% a year, nearly all of the gain in 2025 and 2026. Ante 2019 and Ante, Meyer 2021 (full):
+  against Bitcoin -2.4% (Upbit, 15 cases) and -6.1% (Bithumb, 18) in days 1 to 3, 2017 to 2019, small samples. CoinGecko 2026 (excerpt): 67% of Upbit's new coins stand above the listing price after 30 days. The Tie 2026
+  (excerpt, 1,844 listings): no exchange consistently differs, the effect shrinks since 2023.
+nearest: [cr_fall_goes_on, cr_delisting_short, co14, coin_premia, crypto_map]
+new: >-
+  The arrival of buyers from another country as the event. crypto_map K3 and co14 bought coins new at Binance and Kraken; coin_premia ranked all coins by Korean demand; cr_fall_goes_on needed a deep fall. Bithumb is the new part of the
+  claim: nobody we found has published this rule there, so it can judge a rule that was found on Upbit.
+data: >-
+  Perpetuals and funding in ext/crypto_archive. Upbit's first days in ext/upbit_daily_full (living markets only). Counted, no return printed (r01_scatter.py): 34 arrivals at Upbit with a perpetual at least 30 days old to 2024 (7, 3, 7, 17 a year),
+  about 67 in 2025 and 2026 by the first daily bar. Bithumb is not in the store: notices and dates need a request (ca_listing_dates).
+  Scatter of such cases against the median coin 14% in seven days; the blog's own range implies about 14% in three days without a stop. Smallest visible mean (one-sided 5%, 80%): 6 to 9% on Upbit to 2024, 5 to 7% on Upbit 2025 and 2026.
+  Expected 2.8% at best, 1.4% after the usual halving: power on Upbit to 2024 31% or 14%. **Upbit cannot decide it.** With about 150 separate cases at Bithumb 2.8 to 4% would be visible: power about 80% or 35%. Whether there are 150 is not known;
+  4Pillars counts 144 won listings at Bithumb in 2025 alone, but without saying how many had a perpetual.
+  Coins of 2025 and 2026 were read here for other rules, not for this one; for Upbit the blog has published its result on them, so they are not blind.
+  Money, by assumption: 55 trades a year at 20% of the account each: 1.4% a trade gives about 15% a year, 2.8% about 30%. The stop limits a coin to about 25% of its stake if it fills, five stops in a row cost 25% of the account; plan for a loss of 25 to 35%.
+  Dropped if: fewer than 100 separate cases at Bithumb; mean after costs and funding not above zero; no lead over other coins that jumped as far without such news; nothing left without the three best cases; 2026 after June alone below zero.
+status: rejected
+decision: >-
+  Head, 29 December 2026: not decidable with the cases at hand. Counted before any price: 99 separate Bithumb cases without Upbit's of the same week (117 with them), 100 were asked. A true effect of the published size would be found about every second time, half of it one time in
+  five; 64 of the 99 lie in 2025 and 2026, which are not opened for such odds. Reopen with a licensed list of Bithumb's listings from September 2021 to May 2024 (about 180 cases needed), or as a frozen rule on days to come: Upbit and Bithumb together bring about 80 cases a year.
+kb:
+date: 2026-12-29

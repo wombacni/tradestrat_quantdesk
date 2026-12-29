@@ -1,0 +1,140 @@
+These years chose the idea; a pass is no evidence.
+
+cr_new_perp_short, step1: decisions 2021-01-01 to 2024-12-24. Every figure of a case is a share of the stake of one leg; the account has 25,000 dollars, 2,500 a leg, five places.
+
+BY YEAR (money of the account over 25,000 dollars, and the largest distance in that year from the highest point so far)
+      cases  known account: money account: largest loss mean net  median     won
+2021     49     35          -1.1%                -23.3%    +0.1%   +8.2%  +69.4%
+2022     20     13          +8.0%                -11.0%    +3.4%   +6.7%  +70.0%
+2023     92     60         -20.9%                -28.6%    -1.3%   +6.4%  +65.2%
+2024    121     35         +53.9%                -37.0%    +3.6%  +11.3%  +71.1%
+
+TEN LARGEST GAINS
+   DRIFTUSDT          2024-11-10  new     +58.6%  time
+   COWUSDT            2024-11-08  new     +58.4%  time
+   SWELLUSDT          2024-11-10  new     +53.8%  time
+   BANUSDT            2024-11-20  new     +51.7%  time
+   GRASSUSDT          2024-11-10  new     +47.2%  time
+   BIGTIMEUSDT        2023-10-14  new     +43.4%  time
+   OPUSDT             2022-06-03  new     +41.5%  time
+   CATIUSDT           2024-09-22  new     +41.2%  time
+   CELRUSDT           2021-03-31  known   +40.4%  time
+   ARPAUSDT           2021-10-21  known   +40.4%  time
+
+TEN LARGEST LOSSES
+   MOCAUSDT           2024-12-18  new    -114.2%  forced
+   XAIUSDT            2024-01-11  new    -105.2%  forced
+   ONEUSDT            2021-03-20  known  -103.7%  forced
+   PNUTUSDT           2024-11-13  new    -103.6%  forced
+   RAYUSDT            2021-08-22  new    -102.8%  forced
+   RAREUSDT           2024-08-17  known   -99.1%  forced
+   GASUSDT            2023-10-27  known   -97.7%  forced
+   ORDIUSDT           2023-11-09  new     -97.7%  forced
+   POLYXUSDT          2023-10-27  known   -97.6%  forced
+   FRONTUSDT          2023-09-24  known   -97.4%  forced
+
+THE CLAIM: mean net result of a case above zero
+   net, all costs                                   +1.37% a case  error  2.08%  t +0.66  p 0.255  cases 282, weeks 119
+   median +8.2%, won 69% (decide nothing); without the three best cases +0.78%
+   split: price of the short -0.12%, price of the ten +2.20%, funding -0.38%, costs -0.32%
+   half-spread at the fill: mean 4.1 bp, booked with 10 bp or that value for want of a measure 0 times; a stored book at the fill 42 times, else 48,000 dollars
+
+THE LEADS, before costs (price and funding of both legs)
+   over the same coins four weeks later             +1.31% a case  error  2.73%  t +0.48  p 0.317  cases 256, weeks 115
+   over old coins on a like day                     +1.03% a case  error  2.17%  t +0.47  p 0.318  cases 276, weeks 118
+
+BESIDE IT, no verdict
+   known coins                                      -1.91% a case  error  2.43%  t -0.78  p 0.782  cases 143, weeks 79
+   new coins                                        +4.75% a case  error  3.43%  t +1.38  p 0.085  cases 139, weeks 71
+   costs twice                                      +1.05% a case  error  2.08%  t +0.51  p 0.307  cases 282, weeks 119
+   10 bp and twice the spread                       +1.09% a case  error  2.08%  t +0.53  p 0.300  cases 282, weeks 119
+   before costs                                     +1.70% a case  error  2.08%  t +0.82  p 0.208  cases 282, weeks 119
+   fill a day later                                 +1.30% a case  error  2.24%  t +0.58  p 0.282  cases 282, weeks 119
+   without the week that adds most                  +0.39% a case  error  1.88%  t +0.21  p 0.419  cases 275, weeks 118
+   without the cases open on 10 October 2025        +1.37% a case  error  2.08%  t +0.66  p 0.255  cases 282, weeks 119
+   short alone                                      -0.50% a case  error  2.08%  t -0.24  p 0.594  cases 282, weeks 119
+   against Bitcoin alone                            +0.75% a case  error  2.07%  t +0.37  p 0.358  cases 282, weeks 119
+   maintenance margin 10%                           +0.71% a case  error  2.14%  t +0.33  p 0.371  cases 282, weeks 119
+   without the cases that lack a funding file       +1.67% a case  error  2.08%  t +0.80  p 0.212  cases 279, weeks 117
+   names first seen to November 2025                +1.37% a case  error  2.08%  t +0.66  p 0.255  cases 282, weeks 119
+   the cases the account took                       +1.54% a case  error  1.97%  t +0.78  p 0.219  cases 260, weeks 119
+
+THE ACCOUNT, marked every hour; idle money earns nothing
+   It holds only a part of the judged cases; its figure is not the claim.
+   as planned                             +10.0% a year, largest loss  -37.0%, deviation 26.8%, ratio +0.37 (-0.61 to +1.35), cases 260, without a place 22, days invested 57%, turnover 25, to pay in to keep five places full 7,182 dollars
+   costs twice                             +7.9% a year, largest loss  -39.5%, deviation 26.8%, ratio +0.29 (-0.69 to +1.27), cases 260, without a place 22, days invested 57%, turnover 25, to pay in to keep five places full 8,503 dollars
+   10 bp and twice the spread              +8.2% a year, largest loss  -39.1%, deviation 26.8%, ratio +0.30 (-0.68 to +1.28), cases 260, without a place 22, days invested 57%, turnover 25, to pay in to keep five places full 8,328 dollars
+   maintenance margin 10%                  +6.3% a year, largest loss  -44.6%, deviation 26.8%, ratio +0.24 (-0.74 to +1.22), cases 261, without a place 21, days invested 57%, turnover 25, to pay in to keep five places full 10,542 dollars
+   crash hour, shorts closed before it    +10.2% a year, largest loss  -36.7%, deviation 26.7%, ratio +0.38 (-0.60 to +1.36), cases 261, without a place 21, days invested 57%, turnover 25, to pay in to keep five places full 6,972 dollars
+   twice the stake with a loan            +22.9% a year, largest loss  -51.2%, deviation 45.7%, ratio +0.50 (-0.48 to +1.48), cases 263, without a place 19, days invested 56%, turnover 49, to pay in to keep five places full 8,994 dollars
+   hours in which the mean coin fell by 15% or more: 2021-02-23 09:00:00, 2021-05-19 13:00:00, 2021-09-07 15:00:00, 2022-05-11 13:00:00
+
+Ended by: {'time': 264, 'forced': 17, 'end': 1}
+
+CASES WITH A HOLE, A PAUSE, AN END OR ANOTHER REMARK
+   BTCSTUSDT          2021-03-06  short: end
+   API3USDT           2022-02-24  72 hours a hole for everybody
+   GALUSDT            2022-05-07  LUNAUSDT: end; LUNAUSDT: a move beyond threefold between two hours
+   1000CATUSDT        2024-10-23  1 hours a hole for everybody
+   SCRUSDT            2024-10-24  1 hours a hole for everybody
+   GOATUSDT           2024-10-26  1 hours a hole for everybody
+   MOODENGUSDT        2024-10-27  1 hours a hole for everybody
+   SAFEUSDT           2024-10-27  1 hours a hole for everybody
+CASES WITHOUT A FUNDING FILE (counted with what there is): ICPUSDT 2021-05-13, TLMUSDT 2021-07-18, BNXUSDT 2022-04-03
+REMARKS IN THE COMPARISON later: WOOUSDT 2022-05-08 (LUNAUSDT: end; LUNAUSDT: a move beyond threefold between two hours), GHSTUSDT 2024-10-23 (1 hours a hole for everybody), LOKAUSDT 2024-10-24 (1 hours a hole for everybody), HMSTRUSDT 2024-10-26 (1 hours a hole for everybody), REIUSDT 2024-10-27 (1 hours a hole for everybody)
+REMARKS IN THE COMPARISON like: MANAUSDT 2022-02-26 (71 hours a hole for everybody), EOSUSDT 2022-05-10 (LUNAUSDT: end; LUNAUSDT: a move beyond threefold between two hours), 1000SHIBUSDT 2022-05-12 (LUNAUSDT: end; LUNAUSDT: a move beyond threefold between two hours), POPCATUSDT 2024-10-23 (1 hours a hole for everybody), FTMUSDT 2024-10-26 (1 hours a hole for everybody), REEFUSDT 2024-10-22 (1 hours a hole for everybody), PORTALUSDT 2024-10-24 (1 hours a hole for everybody), NOTUSDT 2024-10-26 (1 hours a hole for everybody)
+CASES THAT COULD NOT BE FILLED: none
+CASES WITHOUT A COMPARISON
+   BTCSTUSDT          2021-03-06  four weeks later: no trade at the fill
+   1000CHEEMSUSDT     2024-11-27  four weeks later: ends after the period
+   1000WHYUSDT        2024-11-27  four weeks later: ends after the period
+   CHILLGUYUSDT       2024-11-29  four weeks later: ends after the period
+   MORPHOUSDT         2024-11-29  four weeks later: ends after the period
+   THEUSDT            2024-11-29  four weeks later: ends after the period
+   AEROUSDT           2024-12-06  four weeks later: ends after the period
+   ACXUSDT            2024-12-08  four weeks later: ends after the period
+   ORCAUSDT           2024-12-08  four weeks later: ends after the period
+   MOVEUSDT           2024-12-11  four weeks later: ends after the period
+   KOMAUSDT           2024-12-12  four weeks later: ends after the period
+   MEUSDT             2024-12-12  four weeks later: ends after the period
+   SPXUSDT            2024-12-12  four weeks later: ends after the period
+   VIRTUALUSDT        2024-12-12  four weeks later: ends after the period
+   AVAUSDT            2024-12-15  four weeks later: ends after the period
+   DEGOUSDT           2024-12-15  four weeks later: ends after the period
+   VELODROMEUSDT      2024-12-15  four weeks later: ends after the period
+   MOCAUSDT           2024-12-18  four weeks later: ends after the period
+   VANAUSDT           2024-12-18  four weeks later: ends after the period
+   PENGUUSDT          2024-12-19  four weeks later: ends after the period
+   LUMIAUSDT          2024-12-20  four weeks later: ends after the period
+   USUALUSDT          2024-12-20  four weeks later: ends after the period
+   AIXBTUSDT          2024-12-22  four weeks later: ends after the period
+   CGPTUSDT           2024-12-22  four weeks later: ends after the period
+   FARTCOINUSDT       2024-12-22  four weeks later: ends after the period
+   KMNOUSDT           2024-12-22  four weeks later: ends after the period
+   GMTUSDT            2022-03-17  like day: none
+   APEUSDT            2022-03-19  like day: none
+   1000PEPEUSDT       2023-05-07  like day: none
+   HIFIUSDT           2023-09-18  like day: none
+   NEIROUSDT          2024-09-18  like day: none
+   VANAUSDT           2024-12-18  like day: none
+NAMES THAT ARE NO CASE
+   AKROUSDT           first bar 2021-01-19  below 10 million dollars
+   AMBUSDT            first bar 2023-03-30  below 10 million dollars
+   ANKRUSDT           first bar 2021-01-26  below 10 million dollars
+   BTSUSDT            first bar 2021-02-01  below 10 million dollars
+   CHZUSDT            first bar 2021-01-21  below 10 million dollars
+   CVXUSDT            first bar 2022-09-22  below 10 million dollars
+   DEXEUSDT           first bar 2024-12-24  decision outside the period
+   DFUSDT             first bar 2024-12-30  decision outside the period
+   FTTUSDT            first bar 2022-04-15  below 10 million dollars
+   HIVEUSDT           first bar 2024-12-23  decision outside the period
+   IMXUSDT            first bar 2022-02-11  below 10 million dollars
+   KEEPUSDT           first bar 2021-06-22  below 10 million dollars
+   NMRUSDT            first bar 2023-06-22  below 10 million dollars
+   PHAUSDT            first bar 2024-12-30  decision outside the period
+   SANDUSDT           first bar 2021-01-25  below 10 million dollars
+   SCUSDT             first bar 2021-04-12  below 10 million dollars
+
+   yes D1 mean net result above zero
+   yes D2 mean above that of the same coins four weeks later
+step1: goes on

@@ -1,0 +1,20 @@
+id: mo_midcap_winners
+department: momentum
+title: Winners among mid-sized US companies (fourth size fifth)
+thesis: >-
+  Hold the best fifth by months 12 to 2 among mid-sized companies, renewed monthly, against the market and against all of its size.
+who_pays: >-
+  Holders who sell winners too early.
+source: >-
+  Proposal of momentum-r01, point 3.2; expected 2 to 3 points over the market, the last lead's judgement. No further source read.
+nearest: [search_us_stocks, x_rs_smid_map, mom_div, mo_narrow_or_wide, "SW14"]
+new: >-
+  Only the size fifth. The S&P 400 is where the shares would be bought, and SW14 found nothing there from 2017 to 2021 (-0.8 and +1.9 points after cost).
+data: >-
+  Published size and strength portfolios 1927 to 2021, 12 months a year. Spread against the market 10.4%, 11.6% since 2000. Chance at 3 and 1.5 points on 2000 to 2021: 25 and 12 of 100. S&P 400 companies from 2022 are unread; five years there would show about 14 points.
+  Money: the index plus 0 to 2 before costs, largest loss about 60%. Dropped by the count.
+status: rejected
+decision: >-
+  Head, 29 December 2026: 25 chances in 100 at full size, 12 at half; not decidable.
+kb:
+date: 2026-12-29

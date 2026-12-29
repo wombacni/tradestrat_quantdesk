@@ -1,0 +1,23 @@
+id: ma_hyperliquid_sample
+department: masters
+source: SQD Portal (fills of all addresses on Hyperliquid) and Hyperliquid's own information interface (one address at a time)
+url: https://docs.sqd.dev/en/data/hyperliquid/hyperliquid-fills.md ; https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint
+terms: >
+  Read 29 December 2026. SQD: robots.txt of docs and site allow, the portal has none (404); no key; "shared capacity, intended for development and
+  bounded evaluation", no commercial use; from the start of billing about 50 MB a month. So a small sample only, never the
+  whole tape. Hyperliquid: robots.txt of the interface host missing (404); terms of the app: use counts as consent, bots barred only where they
+  exceed reasonable use or pass by rate limits; limit 1,200 points a minute an IP, 20 points a request. NOT used: stats-data.hyperliquid.xyz
+  (403), the pages /leaderboard/, /vaults/ and /explorer/ (robots.txt), the storage where the reader pays (needs an account).
+size_gb: 0.05
+needed_for: [ma_hl_follow]
+steps: >
+  (a) All fills in a few short windows of early October 2025, at most 20 MB together: the addresses active then, whatever became of
+  them later. (b) For at most 1,000 of them, drawn at random, the interface's history of gain and account value. Printed: counts, sizes, scatter
+  centred within each month; no mean, no ranking against later results.
+point_in_time: fills carry their time; the history of gain is computed by the exchange today, whether it is ever revised is not stated
+dead_names: yes through (a), because addresses are drawn from a day in the past; not through any list of today
+second_source: the two sources against each other for the same address and hours
+status: owner
+decision: >-
+  Head, 29 December 2026: the archive (SQD) excludes commercial use on its free tier. Whether research for his own trading is that, is the question the owner already has open for Coin Metrics (cr_coinmetrics_supply). Nothing is loaded before his answer; the exchange's own interface alone would only show addresses of today.
+date: 2026-12-29

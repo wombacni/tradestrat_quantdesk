@@ -1,0 +1,67 @@
+{
+ "id": "cr_new_perp_short",
+ "name": "Shorting coins in the week after their first perpetual",
+ "verdict": "no_edge",
+ "verdict_text": "Betting against coins in the week after their first perpetual made nothing in 2025 and 2026. Two bets in three won, but one coin in ten nearly doubled and took the gains. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.37045888162463525,
+ "lo": -0.3786477685788896,
+ "hi": 1.1939678564873442,
+ "double_cost": 0.29401790547711243,
+ "deflated_sharpe": 0.136168578159856,
+ "n_trials": 18,
+ "period": [
+  "2021-01-04",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding by payment, order book of drawn coins 2023 and 2024)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals, dead coins included",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "One coin in ten nearly doubled within the week and took the whole stake. Largest loss 59% in 2025 and 2026, fully paid.",
+  "The years to 2024 chose the idea; one week of November 2024 carried three quarters of their gain.",
+  "The stakes are fixed and not adjusted to gains and losses: about 9,000 dollars would have had to be paid in on top of 25,000 to keep five places full."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.37045888162463525,
+ "total_sharpe": 0.47960307214178005,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "long_short_premia",
+ "result_doc": "docs/research/next-level/results/cr_new_perp_short/RESULT.md",
+ "holdout": {
+  "period": [
+   "2025-01-02",
+   "2026-11-30"
+  ],
+  "point": 0.05763397783483629,
+  "lo": -1.3643592323366718,
+  "hi": 1.8175262196849935,
+  "double_cost": -0.01558168042566899,
+  "excess_sharpe": 0.05763397783483629,
+  "total_sharpe": 0.13657966013111042,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: nothing was left after costs in 2025 and 2026, and the account stood 59% below its top."
+ }
+}

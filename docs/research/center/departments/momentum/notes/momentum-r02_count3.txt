@@ -1,0 +1,45 @@
+Sectors with ten companies, year ends
+ date  2000-12-31  2005-12-31  2010-12-31  2015-12-31  2021-12-31
+gbr           10          10          10          10          11
+deu           10          10          10          10          10
+fra           10          10          10           9          10
+ita            6           8           8           8           9
+esp            5           5           5           6           7
+prt            3           1           0           0           1
+nld            6           5           5           5           5
+bel            5           5           5           5           5
+che            5           7           8           7           7
+aut            5           4           5           4           1
+swe            8           8           8           9          11
+nor            5           6           7           7           9
+dnk            5           5           7           5           5
+fin            5           5           5           5           5
+irl            1           0           0           0           0
+grc            5           8           8           7           5
+aus           10          10          10          10          11
+nzl            5           5           5           5           5
+jpn           10          10          10          10          11
+hkg           10          10          10          10          11
+sgp            8          10          10           9           9
+isr            5           7           8           8           9
+can           10          10          10          10          11
+kor           10          10          10          10          11
+twn            9          10          10          10          11
+ind           10          10          10          10          11
+bra            0           2           7           7           8
+zaf            9           8           8           8           8
+mex            3           5           5           5           5
+mys           10          10          10          10          11
+tha            8           8           9           9          10
+idn            6           7           8           8          10
+phl            5           5           7           7           8
+pol            5           6           8          10          10
+tur            5           8           8           8           9
+chn            5          10          10          10          11
+countries with eight sectors in at least 15 of 21 years: ['gbr', 'deu', 'fra', 'ita', 'swe', 'aus', 'jpn', 'hkg', 'sgp', 'can', 'kor', 'twn', 'ind', 'zaf', 'mys', 'tha', 'idn', 'tur', 'chn']
+  developed  10 countries, shared 15%: se 1.30%, seen in 80 of 100 3.2%; chance at 3 / 1.5 / 1 / 0.5 points: 75% / 31% / 19% / 10%
+  developed  10 countries, shared 30%: se 1.63%, seen in 80 of 100 4.1%; chance at 3 / 1.5 / 1 / 0.5 points: 58% / 23% / 15% / 9%
+  emerging    9 countries, shared 15%: se 1.33%, seen in 80 of 100 3.3%; chance at 3 / 1.5 / 1 / 0.5 points: 73% / 30% / 19% / 10%
+  emerging    9 countries, shared 30%: se 1.65%, seen in 80 of 100 4.1%; chance at 3 / 1.5 / 1 / 0.5 points: 57% / 23% / 15% / 9%
+  both       19 countries, shared 15%: se 1.18%, seen in 80 of 100 2.9%; chance at 3 / 1.5 / 1 / 0.5 points: 81% / 35% / 21% / 11%
+  both       19 countries, shared 30%: se 1.56%, seen in 80 of 100 3.9%; chance at 3 / 1.5 / 1 / 0.5 points: 61% / 25% / 16% / 9%

@@ -1,0 +1,33 @@
+id: ma_gmx_follow
+department: masters
+title: Follow the accounts on GMX that won before, an hour later, at Binance
+thesis: >
+  On the first of each month score every busy account by what somebody would have earned who copied it ONE HOUR LATER at Binance prices in the months before, hold the 30 best with equal stakes, one net position a coin,
+  fully paid, renewed monthly. If skill in timing coins exists and lasts, it is left over for the follower too, because half of all closed positions last longer than two hours.
+who_pays: >
+  On GMX the pool of liquidity providers pays the winner; it goes on because the crowd of losers feeds it more (four in five sampled accounts are behind). The FOLLOWER gets nothing from that pool. At Binance he
+  needs price moves that go on for hours after the account's fill, paid by whoever trades late there. Gains from oracle delay, price-impact refunds, GMX funding and hedges stay with the account: the weak point of the card.
+source: >
+  Zhai 2026, arXiv 2608.04373 (Hyperliquid, sections 1 to 3 read): ranking of wallets by price move ten seconds after their orders lasts, 0.52 from ten days to the next ten, but the move is 2 to 3 basis points. Barber, Lee, Liu, Odean 2014
+  (search excerpt): the 500 best day traders of Taiwan went on winning, under 1 in 100 of all. Against: "To follow or not to follow", QREF 2018 (excerpt): following the highest past returns on a social platform lost heavily, no plan beat costs.
+nearest: [coin_neutral]
+new: >
+  Data by account, losers included, never used here. coin_neutral used Binance's ratio of large accounts as a group, without knowing who had won before.
+data: >
+  Request ma_gmx_accounts, step 2: about 4.6 million position changes, August 2023 to December 2025, 1.6 GB as sent, about an hour. Accounts beginning 0x30 to 0x37 are seen and left out. Busy accounts a month: about 1,000 (2023), 1,300 (2024), 1,600 (2025).
+  Split: score on the past only, rolling; judged months January 2024 to December 2025 for development; 2026 closed, one read. Needs the head's word to use Binance hourly prices of 2025; without them development is 2024 alone.
+  Power, one-sided 5%, book of 30, swing 11% a year measured on random accounts: 20% a year after costs is seen in 81 of 100 over 2024 and 2025 (52 if winners swing 1.5 times as much), 10% in 35 (21). 2026 alone: 56 and 23. That winners go on winning at all: about 100 in 100
+  at a rank correlation of 0.10, 72 at 0.05, 38 at 0.03 (assumes a shared monthly scatter of 0.10).
+expected: >
+  My estimate, not a result: about 5% a year after costs for the paid account of 25,000 dollars (1,250 dollars), largest loss 15% to 20%; about 17% a year if ranks last twice as well as I assume. Money is at work only a fifth of the time, so three times the stakes would give about 15% with a largest loss near 45%, before forced closing.
+  Costs at 6 basis points a dollar traded: 8.5% a year, 17% at double cost. The accounts must earn 20 basis points on each dollar traded, an hour late, for 20% a year.
+traps: >
+  Luck: equal weights, score with an error bar, months after the choice only, dead accounts stay in at their loss. One person with many addresses: accounts whose hourly positions agree nearly always count as one. Hedges and market making: the score is the follower's gain, not the account's own.
+  Known once followed: result by year, and with the delay at 1, 2 and 24 hours. Ten accounts hold about half of all gains, so dollar sums are never used.
+stop: >
+  Step A first, no book: rank correlation between the past score and the next month's follower gain under 0.05, or the best fifth no better than the middle, ends it. Then a loss at double cost, one account or one month carrying the result, or no lead over bitcoin at the same exposure.
+status: approved
+decision: >-
+  Head, 29 December 2026: a pre-registered test in two steps. Step A, do winners go on winning, measured by what a follower would have got at Binance. A follower's book only if A passes. Development to 31 December 2024; 2025 to November 2026 together are the judge and are read once, on my order.
+kb:
+date: 2026-12-29

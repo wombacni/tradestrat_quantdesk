@@ -1,0 +1,17 @@
+id: ca_slow_links
+department: cross_asset
+title: News that travels slowly between linked markets (trade partners, commodity to producer, network of trends, foreign rate cycles, shares to coins)
+thesis: One market moves, a market tied to it follows days or weeks later; buy the follower. Five versions looked up, none computed.
+who_pays: Investors who watch one market only.
+source: >-
+  Trade partners (Rizova, seen on a vendor's page): 1.2% a month 1981 to 2009, with country funds after costs not different from zero. Network of trends (Pu et al. 2023, excerpt): Sharpe 1.36 before costs, -0.67 at 5 bp. Speculators' positions to
+  producer shares (Ho, Lauwers, draft 2019, excerpt): uses Tuesday's data before they are published on Friday; the honest version is fragile. Trade competition sorts of country funds (Pyun, Sulaeman 2021, excerpt): 6 bp a day after costs 2003 to
+  2018, sorts chosen in sample, no short fees, close to the one-day US lead. Cross-asset trend (Pitkajarvi et al. 2020, summary): long-only core is EA06. Foreign rate cycles: nothing after 2008 found. Shares to coins: no rule with costs found.
+nearest: [idea_x4_21, EA06, EA68, LT16, LT20, idea_w4_12, P09, co11, K1]
+new: The links themselves; the plain forms were dropped before.
+data: Funds daily from 1996 are in the store, trade tables are not. No version has evidence after its publication and after costs in funds or perpetuals, so no effect to plan with.
+status: rejected
+decision: >-
+  Head, 29 December 2026: five forms, all gone after publication by the sources; carded so that nobody proposes them again.
+kb:
+date: 2026-12-29

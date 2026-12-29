@@ -1,0 +1,758 @@
+{
+ "runs": {
+  "main": {
+   "word": "CONFIRMED",
+   "said": "CONFIRMED: 21.9% a year after costs, p 0.017; without 10 and 11 October 2025 20.3% a year, without the three best coins 9.5%",
+   "figures": {
+    "return": 0.21915417659788222,
+    "p": 0.01705205636603521,
+    "without_the_two_days": 0.20257617539109996,
+    "return_at_10_bp": 0.19233586349111953,
+    "sharpe": 1.6292191928866722,
+    "without_three_best_coins": 0.09507348877042351
+   },
+   "rest_book_return": 0.11068307018968222,
+   "known_signals": null,
+   "forms": {
+    "stakes": {
+     "days": 692.0,
+     "return": 0.21915417659788222,
+     "volatility": 0.13451485076699957,
+     "sharpe": 1.6292191928866722,
+     "largest_loss": 0.11113979399976681,
+     "before_costs": 0.2552651859784154,
+     "cost": 0.036111009380533146,
+     "funding": 0.005932501970505356,
+     "traded_a_day": 0.14703401101901187,
+     "t": 2.1230548356272307,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.27322361967194103,
+       "sharpe": 2.064765028032717,
+       "largest_loss": 0.08155611023329512
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.161199504081376,
+       "sharpe": 1.177024370335711,
+       "largest_loss": 0.11113979399976648
+      }
+     },
+     "before_costs_long_parts": -0.29128089318532646,
+     "before_costs_short_parts": 0.5465460791637426,
+     "exposure": 0.9117686493049975,
+     "stakes": {
+      "lost": 15,
+      "positions_begun": 2815,
+      "lost_share": 0.0053285968028419185,
+      "money_lost": 0.05115321147682189,
+      "money_lost_a_year": 0.026981101429248543,
+      "lost_by_year": {
+       "2025": 9,
+       "2026": 6
+      },
+      "owed_to_an_old_entry_price": 11,
+      "days_scaled": 281,
+      "least_share_of_a_part": 0.3473042251343941,
+      "left_out_by_scaling": 0.03979515857020418,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9516659571631041,
+      "stakes_largest": 1.0228196051471359,
+      "return_on_money_at_stake": 0.23028477056295693,
+      "least_free_money": 2.4803048735542935e-17,
+      "largest_gap_of_the_ledger": 6.439293542825908e-15,
+      "largest_loss_of_a_stake": 0.8892283098814172,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 15,
+       "forced at an open": 0,
+       "dropped before the fill": 2,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.784702645874098,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "at 10 bp": {
+     "days": 692.0,
+     "return": 0.19233586349111953,
+     "volatility": 0.13452835186375187,
+     "sharpe": 1.429705046010778,
+     "largest_loss": 0.1167782308221591,
+     "before_costs": 0.2552986432914784,
+     "cost": 0.06296277980035997,
+     "funding": 0.005928734239808486,
+     "traded_a_day": 0.14702648572545118,
+     "t": 1.8630677010989483,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.24733366312493116,
+       "sharpe": 1.8690951744358404,
+       "largest_loss": 0.08298922820313026
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.13338612615906997,
+       "sharpe": 0.9737703140872959,
+       "largest_loss": 0.11677823082215899
+      }
+     },
+     "before_costs_long_parts": -0.29129197944250323,
+     "before_costs_short_parts": 0.5465906227339806,
+     "exposure": 0.9117965506564611,
+     "stakes": {
+      "lost": 15,
+      "positions_begun": 2815,
+      "lost_share": 0.0053285968028419185,
+      "money_lost": 0.05114501168522007,
+      "money_lost_a_year": 0.026976776394660874,
+      "lost_by_year": {
+       "2025": 9,
+       "2026": 6
+      },
+      "owed_to_an_old_entry_price": 11,
+      "days_scaled": 283,
+      "least_share_of_a_part": 0.34731264448600996,
+      "left_out_by_scaling": 0.040015573556454714,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9517392331980264,
+      "stakes_largest": 1.0228055538322083,
+      "return_on_money_at_stake": 0.20208882515522042,
+      "least_free_money": 9.772713519008647e-18,
+      "largest_gap_of_the_ledger": 6.217248937900877e-15,
+      "largest_loss_of_a_stake": 0.8892549557236059,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 15,
+       "forced at an open": 0,
+       "dropped before the fill": 2,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.7847548021814313,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "stress": {
+     "days": 692.0,
+     "return": 0.2182829221444199,
+     "volatility": 0.1335281051921274,
+     "sharpe": 1.6347339148589184,
+     "largest_loss": 0.10664226597389581,
+     "before_costs": 0.25439918469673484,
+     "cost": 0.03611626255231097,
+     "funding": 0.006067085920170095,
+     "traded_a_day": 0.1470498791571968,
+     "t": 2.130883542097139,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.2667037897950157,
+       "sharpe": 2.0086943370369514,
+       "largest_loss": 0.08312768380461455
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.16638271071054783,
+       "sharpe": 1.237257061335983,
+       "largest_loss": 0.10664226597389626
+      }
+     },
+     "before_costs_long_parts": -0.2910874990648963,
+     "before_costs_short_parts": 0.5454866837616318,
+     "exposure": 0.9115114993412793,
+     "stakes": {
+      "lost": 20,
+      "positions_begun": 2819,
+      "lost_share": 0.0070947144377438804,
+      "money_lost": 0.07531356469584742,
+      "money_lost_a_year": 0.039724640338127615,
+      "lost_by_year": {
+       "2025": 14,
+       "2026": 6
+      },
+      "owed_to_an_old_entry_price": 12,
+      "days_scaled": 284,
+      "least_share_of_a_part": 0.34730427493923344,
+      "left_out_by_scaling": 0.04000053462477314,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9515298677058965,
+      "stakes_largest": 1.022880203350711,
+      "return_on_money_at_stake": 0.22940207086792977,
+      "least_free_money": 1.8464887888895383e-17,
+      "largest_gap_of_the_ledger": 9.769962616701378e-15,
+      "largest_loss_of_a_stake": 0.8375721574135094,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 20,
+       "forced at an open": 0,
+       "dropped before the fill": 1,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.7844372339959634,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "cap": {
+     "days": 692.0,
+     "return": 0.1951500044536705,
+     "volatility": 0.12596895483138393,
+     "sharpe": 1.5491912647436747,
+     "largest_loss": 0.10127790980866169,
+     "before_costs": 0.23040098615189544,
+     "cost": 0.03525098169822796,
+     "funding": 0.0035004766881123524,
+     "traded_a_day": 0.14336487680651255,
+     "t": 2.014441996073076,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.27328972947957436,
+       "sharpe": 2.065215847832593,
+       "largest_loss": 0.08155611023329512
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.11139544888698324,
+       "sharpe": 0.937549283540073,
+       "largest_loss": 0.10127790980866114
+      }
+     },
+     "before_costs_long_parts": -0.3114513133283837,
+     "before_costs_short_parts": 0.5418522994802798,
+     "exposure": 0.8715269745375759,
+     "stakes": {
+      "lost": 15,
+      "positions_begun": 2803,
+      "lost_share": 0.005351409204423832,
+      "money_lost": 0.050991037466304984,
+      "money_lost_a_year": 0.026895561669366068,
+      "lost_by_year": {
+       "2025": 9,
+       "2026": 6
+      },
+      "owed_to_an_old_entry_price": 11,
+      "days_scaled": 230,
+      "least_share_of_a_part": 0.46796663299210195,
+      "left_out_by_scaling": 0.03206308684572715,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.910633852027437,
+      "stakes_largest": 1.0142844999826637,
+      "return_on_money_at_stake": 0.21430128478003332,
+      "least_free_money": 2.4803048735542935e-17,
+      "largest_gap_of_the_ledger": 1.2656542480726785e-14,
+      "largest_loss_of_a_stake": 0.8609602059211319,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 15,
+       "forced at an open": 0,
+       "dropped before the fill": 0,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.784702645874098,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "dearer way": {
+     "days": 692.0,
+     "return": 0.1893755242427617,
+     "volatility": 0.13955783281684359,
+     "sharpe": 1.3569680785405938,
+     "largest_loss": 0.11044740957705845,
+     "before_costs": 0.25824996278183376,
+     "cost": 0.06887443853906895,
+     "funding": 0.007935169578089303,
+     "traded_a_day": 0.2813535283591355,
+     "t": 1.755841933508436,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.23525078189168333,
+       "sharpe": 1.6756128931754148,
+       "largest_loss": 0.09799503523907305
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.14020384089451635,
+       "sharpe": 1.0099889411720466,
+       "largest_loss": 0.11044740957705901
+      }
+     },
+     "before_costs_long_parts": -0.3146215209048591,
+     "before_costs_short_parts": 0.5728714836866922,
+     "exposure": 0.9839751481681126,
+     "stakes": {
+      "lost": 296,
+      "positions_begun": 130785,
+      "lost_share": 0.0022632564896586,
+      "money_lost": 0.06914109268238736,
+      "money_lost_a_year": 0.03646892894374478,
+      "lost_by_year": {
+       "2025": 267,
+       "2026": 29
+      },
+      "owed_to_an_old_entry_price": 252,
+      "days_scaled": 230,
+      "least_share_of_a_part": 0.8866792234248351,
+      "left_out_by_scaling": 0.0020436157318361437,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.994813580169928,
+      "stakes_largest": 1.0519177951716332,
+      "return_on_money_at_stake": 0.1903628257772815,
+      "least_free_money": 1.6888535741863245e-17,
+      "largest_gap_of_the_ledger": 9.547918011776346e-15,
+      "largest_loss_of_a_stake": 0.9182097080139485,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 296,
+       "forced at an open": 2,
+       "dropped before the fill": 0,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.762326965689315,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "rest book": {
+     "days": 692.0,
+     "return": 0.11068307018968222,
+     "volatility": 0.10957293614589646,
+     "sharpe": 1.0101314620455877,
+     "largest_loss": 0.14810956940850517,
+     "before_costs": 0.15442517580403015,
+     "cost": 0.043742105614346716,
+     "funding": -0.05888363929555395,
+     "traded_a_day": 0.17885639855077842,
+     "t": 1.234372807707849,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.14662967008247155,
+       "sharpe": 1.431576832866838,
+       "largest_loss": 0.09373259851333993
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.0721534810830398,
+       "sharpe": 0.6173756328454858,
+       "largest_loss": 0.14094444525218452
+      }
+     },
+     "before_costs_long_parts": -0.37741248476515304,
+     "before_costs_short_parts": 0.5318376605691835,
+     "exposure": 0.8771956407509608,
+     "stakes": {
+      "lost": 19,
+      "positions_begun": 3661,
+      "lost_share": 0.00518983884184649,
+      "money_lost": 0.04412825137349193,
+      "money_lost_a_year": 0.023275739525035487,
+      "lost_by_year": {
+       "2025": 15,
+       "2026": 4
+      },
+      "owed_to_an_old_entry_price": 17,
+      "days_scaled": 48,
+      "least_share_of_a_part": 0.5703716225498283,
+      "left_out_by_scaling": 0.004868968513903919,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9127769933469713,
+      "stakes_largest": 1.0253671453143336,
+      "return_on_money_at_stake": 0.12125970636467236,
+      "least_free_money": 3.993185174435719e-16,
+      "largest_gap_of_the_ledger": 7.771561172376096e-15,
+      "largest_loss_of_a_stake": 0.8856143241496409,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 19,
+       "closed late": 0,
+       "ended": 6,
+       "forced": 19,
+       "forced at an open": 0,
+       "dropped before the fill": 2,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.8718049770537214,
+     "least_cover_at": "2025-04-26 08:00:00",
+     "account_once_at_its_limit": false
+    },
+    "known part": {
+     "days": 692.0,
+     "return": 0.05903848231449077,
+     "volatility": 0.13165616063686358,
+     "sharpe": 0.4484293179210336,
+     "largest_loss": 0.15872993329713658,
+     "before_costs": 0.10186246997137219,
+     "cost": 0.04282398765688042,
+     "funding": 0.028550195211725145,
+     "traded_a_day": 0.17429358930180608,
+     "t": 0.6220752742972449,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.09527362045012887,
+       "sharpe": 0.7345730802119014,
+       "largest_loss": 0.10358953381063729
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.020199621678088208,
+       "sharpe": 0.1508708839922885,
+       "largest_loss": 0.09189533596982502
+      }
+     },
+     "before_costs_long_parts": -0.4255659825746864,
+     "before_costs_short_parts": 0.5274284525460579,
+     "exposure": 0.9061761035359672,
+     "stakes": {
+      "lost": 18,
+      "positions_begun": 3261,
+      "lost_share": 0.005519779208831647,
+      "money_lost": 0.07369893415969501,
+      "money_lost_a_year": 0.03887299272874087,
+      "lost_by_year": {
+       "2025": 13,
+       "2026": 5
+      },
+      "owed_to_an_old_entry_price": 15,
+      "days_scaled": 190,
+      "least_share_of_a_part": 0.4544013379691023,
+      "left_out_by_scaling": 0.024609409023290726,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9439744496117778,
+      "stakes_largest": 1.0219409478639467,
+      "return_on_money_at_stake": 0.06254245794340212,
+      "least_free_money": 5.993724256173475e-17,
+      "largest_gap_of_the_ledger": 6.217248937900877e-15,
+      "largest_loss_of_a_stake": 0.9058740057193997,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 16,
+       "closed late": 0,
+       "ended": 6,
+       "forced": 18,
+       "forced at an open": 0,
+       "dropped before the fill": 3,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.793850500220975,
+     "least_cover_at": "2026-08-22 05:00:00",
+     "account_once_at_its_limit": false
+    },
+    "60 largest": {
+     "days": 692.0,
+     "return": 0.26019111345390716,
+     "volatility": 0.15740044030284328,
+     "sharpe": 1.6530520051487243,
+     "largest_loss": 0.11873741420859152,
+     "before_costs": 0.29517524941360795,
+     "cost": 0.0349841359597021,
+     "funding": -0.0008598797508845672,
+     "traded_a_day": 0.1449740074262381,
+     "t": 2.09708454716196,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.3478703880921282,
+       "sharpe": 1.9911654092343494,
+       "largest_loss": 0.11873741420859152
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.16621153165605346,
+       "sharpe": 1.2173964180818937,
+       "largest_loss": 0.11113979396147844
+      }
+     },
+     "before_costs_long_parts": -0.2098364916020853,
+     "before_costs_short_parts": 0.5050117410156941,
+     "exposure": 0.9120406500337631,
+     "stakes": {
+      "lost": 15,
+      "positions_begun": 2002,
+      "lost_share": 0.007492507492507493,
+      "money_lost": 0.06454719742184815,
+      "money_lost_a_year": 0.03404584835111933,
+      "lost_by_year": {
+       "2025": 9,
+       "2026": 6
+      },
+      "owed_to_an_old_entry_price": 11,
+      "days_scaled": 271,
+      "least_share_of_a_part": 0.32030007362664037,
+      "left_out_by_scaling": 0.039380588290724446,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9500938023321784,
+      "stakes_largest": 1.0228196051479028,
+      "return_on_money_at_stake": 0.273858342002885,
+      "least_free_money": 1.6266424498192892e-17,
+      "largest_gap_of_the_ledger": 6.8833827526759706e-15,
+      "largest_loss_of_a_stake": 0.922785236358976,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 18,
+       "closed late": 0,
+       "ended": 4,
+       "forced": 15,
+       "forced at an open": 0,
+       "dropped before the fill": 2,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.7906409929656356,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "leverage own margin": {
+     "days": 692.0,
+     "return": 0.22984464041465852,
+     "volatility": 0.268835319540418,
+     "sharpe": 0.8549644474081187,
+     "largest_loss": 0.20719687408533793,
+     "before_costs": 0.30029088568185286,
+     "cost": 0.07044624526719154,
+     "funding": 0.01455011277531727,
+     "traded_a_day": 0.2869049778540031,
+     "t": 1.1037113080829108,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.19230041847468793,
+       "sharpe": 0.7109746431046342,
+       "largest_loss": 0.19686416561570108
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.2700866507575014,
+       "sharpe": 1.009832399969989,
+       "largest_loss": 0.2071968740853376
+      }
+     },
+     "before_costs_long_parts": -0.6830573641340469,
+     "before_costs_short_parts": 0.983348249815899,
+     "exposure": 1.767183545581714,
+     "stakes": {
+      "lost": 161,
+      "positions_begun": 2920,
+      "lost_share": 0.055136986301369866,
+      "money_lost": 0.5962062622922325,
+      "money_lost_a_year": 0.31447295626685673,
+      "lost_by_year": {
+       "2025": 130,
+       "2026": 31
+      },
+      "owed_to_an_old_entry_price": 81,
+      "days_scaled": 355,
+      "least_share_of_a_part": 0.3588203162471473,
+      "left_out_by_scaling": 0.061578890363400036,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 0.9231321193109779,
+      "stakes_largest": 1.0502730826538758,
+      "return_on_money_at_stake": 0.24898347225336892,
+      "least_free_money": 3.4245071979563484e-17,
+      "largest_gap_of_the_ledger": 9.325873406851315e-15,
+      "largest_loss_of_a_stake": 0.9314326026212782,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 161,
+       "forced at an open": 0,
+       "dropped before the fill": 12,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.4270639845316839,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    },
+    "leverage shared margin": {
+     "days": 692.0,
+     "return": 0.49739182180927743,
+     "volatility": 0.2871916477744953,
+     "sharpe": 1.7319160416525505,
+     "largest_loss": 0.20227239360745952,
+     "before_costs": 0.5727819902008957,
+     "cost": 0.07539016839161869,
+     "funding": 0.012403143918769337,
+     "traded_a_day": 0.3066258573799174,
+     "t": 2.2258109031073614,
+     "years": {
+      "2025": {
+       "days": 358,
+       "return": 0.6016174860322538,
+       "sharpe": 2.0392521745592145,
+       "largest_loss": 0.20227239360745952
+      },
+      "2026": {
+       "days": 334,
+       "return": 0.38567688830081787,
+       "sharpe": 1.382940617074686,
+       "largest_loss": 0.19963403978474903
+      }
+     },
+     "before_costs_long_parts": -0.6382138691281092,
+     "before_costs_short_parts": 1.2109958593290073,
+     "exposure": 1.9003633385291303,
+     "stakes": {
+      "lost": 0,
+      "positions_begun": 2801,
+      "lost_share": 0.0,
+      "money_lost": 0.0,
+      "money_lost_a_year": 0.0,
+      "lost_by_year": {},
+      "owed_to_an_old_entry_price": 0,
+      "days_scaled": 0,
+      "least_share_of_a_part": 1.0,
+      "left_out_by_scaling": 0.0,
+      "uncovered": 0,
+      "uncovered_worst": 0.0,
+      "uncovered_why": {},
+      "nothing_borrowed": true,
+      "stakes_mean": 1.9822414876976493,
+      "stakes_largest": 2.3175185265216616,
+      "return_on_money_at_stake": 0.25092392874240177,
+      "least_free_money": -1.3711053219673823,
+      "largest_gap_of_the_ledger": 9.769962616701378e-15,
+      "largest_loss_of_a_stake": 3.5023829609195523,
+      "counts": {
+       "orders": 4194,
+       "empty": 0,
+       "no trade at the fill": 25,
+       "closed late": 0,
+       "ended": 5,
+       "forced": 0,
+       "forced at an open": 0,
+       "dropped before the fill": 0,
+       "funding beyond the stake": 0
+      }
+     },
+     "least_cover": 0.3343494057687003,
+     "least_cover_at": "2025-05-11 01:00:00",
+     "account_once_at_its_limit": false
+    }
+   }
+  }
+ },
+ "forecasts_sha256": "6cf3ecf79a20c2348d024321e7e17f18f68418d7454165c39c6475844391c47a",
+ "held_jumps": [],
+ "jumps": {},
+ "holes": {
+  "hours": 0,
+  "contracts": 0
+ },
+ "verdict": "CONFIRMED",
+ "rank_correlation_by_quarter": {
+  "2025Q1": 0.10707884752844005,
+  "2025Q2": 0.041724297401290085,
+  "2025Q3": 0.05362851425721181,
+  "2025Q4": 0.036017194114799075,
+  "2026Q1": 0.0331585057459561,
+  "2026Q2": 0.017336312434855863,
+  "2026Q3": 0.07365774648912064,
+  "2026Q4": -0.032650127526974985
+ },
+ "beside": {
+  "Bitcoin": {
+   "days": 692,
+   "return": -0.16384711861610413,
+   "sharpe": -0.38064706325531006,
+   "largest_loss": 0.5297175703520307
+  },
+  "coin trend": {
+   "days": 692,
+   "return": 0.101467420550748,
+   "sharpe": 0.7884467457886732,
+   "largest_loss": 0.15700897317148232
+  },
+  "SPY": {
+   "days": 475,
+   "return": 0.1421869397163391,
+   "sharpe": 0.8033811450004578,
+   "largest_loss": 0.18755228963080572
+  }
+ },
+ "sharpe_left_of_the_check": 1.2918178380769767,
+ "sharpe_of_the_check": 1.2611833842703064,
+ "first_version_main_form": {
+  "2022 to 2024": 1.3799474025022733,
+  "read": 1.7319160416525505
+ },
+ "nothing_borrowed": true,
+ "locks_moved": [
+  "crypto_base.readings.LOCKED_FROM: 2025-01-01 -> 2026-12-01"
+ ],
+ "judged": [
+  "2025-01-08",
+  "2026-11-30"
+ ],
+ "id": "ml_coin_week_rank_v2",
+ "data": "2025 and 2026, read once",
+ "again": null,
+ "frozen": {
+  "sha256": "8af1a6e80c1a50b5a222f6139b7217c58a8f779118f620eef84e95cfbd5f8f3f",
+  "commit": "a37442ddc27b299600dc4ff99583380cda5fb9db"
+ },
+ "seconds": 142.7139539718628,
+ "memory_gb": 2.97587896
+}

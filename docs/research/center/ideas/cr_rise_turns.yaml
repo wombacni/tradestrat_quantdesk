@@ -1,0 +1,20 @@
+id: cr_rise_turns
+department: crypto
+title: Short a coin that has run 30% ahead of the others in a week, once it turns, split by who was trapped
+thesis: >-
+  A coin rises 30 points more than the median coin within seven days and then closes lower for the first time. Sell the perpetual short an hour later, hold seven days, stop at 30%, the other coins held against it. Two groups fixed beforehand: buyers had paid the funding (borrowed
+  buyers are caught) and shorts had paid it and no longer do (the forced buyers are gone).
+who_pays: Late buyers with borrowed money, who must sell when it turns; in the second group those who bought from fleeing shorts. The funding shows for each coin who was crowded.
+source: >-
+  No source measures it (scout, 16 sources, crypto-r02_squeeze.md). Nearest for: median about -3% from day 7 to 14 after organised pumps, one organiser, others 0% (arXiv 2309.06608, parts read); high carry comes before crashes in Bitcoin and Ether (BIS 1087, summary). Against: last week's winners go on by 2.7% a week (Liu, Tsyvinski,
+  Wu, 2014 to 2018, before costs); a high best day goes with higher returns (Ozdamar and others 2021, abstract); negative funding alone says nothing (CoinGlass, 20 coins). Own record: shorting the day's best three earned 0.5 bp a day.
+nearest: [crypto_map, coin_neutral, cr_fall_goes_on, cr_climax_short]
+new: The turn after a week's run as an event, and the split by who paid the funding. Earlier sorts took all winners every day.
+data: >-
+  ext/crypto_archive, in the store. Cases: buyers paid 1,481 (478, 167, 249, 587 a year), shorts paid and stopped 271 (72, 59, 67, 73; 137 weeks). Scatter with stop, hedge and funding 22% and 19%, errors 0.6 and 1.2 points. Chance in 100 for 3% and for 1.5%: 100 and 76; second group 78 and 33. Difference of the groups: 4% seen in 93, 2% in 46.
+  Costs 0.25 points a case. Money, by arithmetic: 1.3% net, 370 cases a year, 5% of the account each, about 24% a year; largest loss 35 to 45%, up to 50 cases fall together in a run of all small coins. The size is a guess, not a finding.
+  Dropped if: net mean not above zero in the first group; 2021 alone carries it; the sign differs between the halves of the years. First cut: years, weeks with more than ten cases, best 20 cases.
+status: rejected
+decision: >-
+  Head, 29 December 2026: most evidence says that last week's winners go on, the size is guessed, and it is close to the climax short, which has the desk's own record behind it.
+date: 2026-12-29

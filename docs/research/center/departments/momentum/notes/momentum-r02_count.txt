@@ -1,0 +1,85 @@
+Industries with a score by year: {1928: 41, 1950: 43, 1970: 49, 2000: 49, 2021: 49}
+
+Spread of difference series (centred within the year) and the lead a year that 80 of 100 samples show
+all industries equally - market              1927-1999: sd  4.9% se 0.58% seen80 1.4% | 1927-2021: sd  5.0% se 0.51% seen80 1.3% | 2000-2021: sd  5.1% se 1.10% seen80 2.7% | 2007-2021: sd  4.2% se 1.09% seen80 2.7%
+best 1 - all equally                         1927-1999: sd 25.5% se 2.99% seen80 7.4% | 1927-2021: sd 26.0% se 2.68% seen80 6.7% | 2000-2021: sd 27.6% se 5.89% seen80 14.6% | 2007-2021: sd 28.4% se 7.36% seen80 18.3%
+best 1 - market                              1927-1999: sd 25.8% se 3.03% seen80 7.5% | 1927-2021: sd 26.3% se 2.70% seen80 6.7% | 2000-2021: sd 27.8% se 5.93% seen80 14.7% | 2007-2021: sd 27.7% se 7.17% seen80 17.8%
+best 1, last month in - last month out       1927-1999: sd 28.5% se 3.35% seen80 8.3% | 1927-2021: sd 27.9% se 2.87% seen80 7.1% | 2000-2021: sd 25.6% se 5.45% seen80 13.6% | 2007-2021: sd 24.3% se 6.27% seen80 15.6%
+   replaced a month: 75% (1928-2021), 72% (2000-2021); same picks as without the last month 31%
+best 3 - all equally                         1927-1999: sd 13.0% se 1.52% seen80 3.8% | 1927-2021: sd 13.5% se 1.38% seen80 3.4% | 2000-2021: sd 15.0% se 3.20% seen80 8.0% | 2007-2021: sd 13.6% se 3.52% seen80 8.7%
+best 3 - market                              1927-1999: sd 13.0% se 1.53% seen80 3.8% | 1927-2021: sd 13.7% se 1.41% seen80 3.5% | 2000-2021: sd 15.7% se 3.36% seen80 8.4% | 2007-2021: sd 13.4% se 3.47% seen80 8.6%
+best 3, last month in - last month out       1927-1999: sd 12.4% se 1.45% seen80 3.6% | 1927-2021: sd 12.3% se 1.26% seen80 3.1% | 2000-2021: sd 12.0% se 2.56% seen80 6.4% | 2007-2021: sd 11.1% se 2.86% seen80 7.1%
+   replaced a month: 60% (1928-2021), 58% (2000-2021); same picks as without the last month 43%
+best 5 - all equally                         1927-1999: sd 10.1% se 1.18% seen80 2.9% | 1927-2021: sd 10.6% se 1.09% seen80 2.7% | 2000-2021: sd 12.2% se 2.61% seen80 6.5% | 2007-2021: sd 10.4% se 2.68% seen80 6.7%
+best 5 - market                              1927-1999: sd 10.0% se 1.18% seen80 2.9% | 1927-2021: sd 10.8% se 1.11% seen80 2.8% | 2000-2021: sd 13.0% se 2.77% seen80 6.9% | 2007-2021: sd 10.1% se 2.62% seen80 6.5%
+best 5, last month in - last month out       1927-1999: sd  8.2% se 0.97% seen80 2.4% | 1927-2021: sd  8.4% se 0.86% seen80 2.1% | 2000-2021: sd  8.7% se 1.86% seen80 4.6% | 2007-2021: sd  8.3% se 2.14% seen80 5.3%
+   replaced a month: 50% (1928-2021), 52% (2000-2021); same picks as without the last month 49%
+best 8 - all equally                         1927-1999: sd  8.4% se 0.99% seen80 2.5% | 1927-2021: sd  8.7% se 0.90% seen80 2.2% | 2000-2021: sd  9.8% se 2.10% seen80 5.2% | 2007-2021: sd  8.5% se 2.21% seen80 5.5%
+best 8 - market                              1927-1999: sd  8.3% se 0.97% seen80 2.4% | 1927-2021: sd  8.9% se 0.91% seen80 2.3% | 2000-2021: sd 10.7% se 2.28% seen80 5.7% | 2007-2021: sd  7.9% se 2.06% seen80 5.1%
+best 8, last month in - last month out       1927-1999: sd  5.8% se 0.68% seen80 1.7% | 1927-2021: sd  6.0% se 0.62% seen80 1.5% | 2000-2021: sd  6.6% se 1.41% seen80 3.5% | 2007-2021: sd  5.8% se 1.50% seen80 3.7%
+   replaced a month: 42% (1928-2021), 44% (2000-2021); same picks as without the last month 57%
+best 16 - all equally                        1927-1999: sd  5.8% se 0.68% seen80 1.7% | 1927-2021: sd  6.0% se 0.61% seen80 1.5% | 2000-2021: sd  6.5% se 1.40% seen80 3.5% | 2007-2021: sd  5.8% se 1.51% seen80 3.8%
+best 16 - market                             1927-1999: sd  5.9% se 0.69% seen80 1.7% | 1927-2021: sd  6.4% se 0.66% seen80 1.6% | 2000-2021: sd  7.7% se 1.64% seen80 4.1% | 2007-2021: sd  5.3% se 1.38% seen80 3.4%
+best 16, last month in - last month out      1927-1999: sd  4.2% se 0.49% seen80 1.2% | 1927-2021: sd  4.1% se 0.42% seen80 1.0% | 2000-2021: sd  3.7% se 0.79% seen80 2.0% | 2007-2021: sd  3.4% se 0.88% seen80 2.2%
+   replaced a month: 29% (1928-2021), 32% (2000-2021); same picks as without the last month 68%
+   spread of 12-month sums over the spread if months were independent, best 5: 1.17
+   spread of 36-month sums over the spread if months were independent, best 5: 1.31
+   spread of 60-month sums over the spread if months were independent, best 5: 1.32
+
+Which picks have a fund
+  2001-2006: industries with a fund 17 of 49; share of the best 3 / 5 / 8 with a fund: 19% / 23% / 26%
+  2007-2011: industries with a fund 35 of 49; share of the best 3 / 5 / 8 with a fund: 59% / 62% / 64%
+  2012-2021: industries with a fund 35 of 49; share of the best 3 / 5 / 8 with a fund: 64% / 69% / 71%
+  picks of the best 5 without a fund, 2007-2021, months: {'FabPr': 41, 'Txtls': 38, 'Autos': 33, 'Smoke': 30, 'Ships': 30, 'Soda': 27, 'Rubbr': 18, 'Toys': 18, 'Boxes': 16, 'LabEq': 16, 'Beer': 13, 'Agric': 6}
+
+How closely the fund follows its industry, both less the market, 2007-2021, each year's mean out: slope of fund on industry, share explained, spread of the rest
+          fund  months  slope  explained  rest
+industry                                      
+Agric      MOO     171   0.29       0.18  0.12
+Food       XLP     180   0.65       0.63  0.06
+Hshld      XLP     180   0.70       0.69  0.05
+Hlth       IHF     180   0.63       0.40  0.10
+MedEq      IHI     180   0.90       0.82  0.04
+Drugs      IHE     180   0.80       0.66  0.06
+Chems      XLB     180   0.78       0.75  0.05
+BldMt      PKB     180   0.69       0.52  0.09
+Cnstr      ITB     180   1.13       0.56  0.15
+Steel      SLX     180   0.97       0.68  0.14
+Mach       XLI     180   0.35       0.35  0.06
+Aero       ITA     180   0.67       0.76  0.05
+Guns       ITA     180   0.38       0.23  0.10
+Gold       GDX     180   0.93       0.84  0.15
+Mines      XME     180   0.76       0.51  0.17
+Coal       XME     180   0.44       0.48  0.18
+Oil        XLE     180   0.99       0.96  0.04
+Util       XLU     180   1.10       0.96  0.03
+Telcm      IYZ     180   0.79       0.35  0.09
+Hardw      IYW     180   0.33       0.25  0.07
+Softw      IGV     180   0.87       0.48  0.07
+Chips     SOXX     180   0.79       0.43  0.10
+Trans      IYT     180   0.94       0.81  0.05
+Rtail      XRT     180   0.61       0.10  0.16
+Meals      PEJ     180   0.47       0.11  0.13
+Fun        PEJ     180   0.32       0.20  0.12
+Banks      KBE     180   1.24       0.83  0.08
+Insur      KIE     180   0.88       0.50  0.08
+RlEst      IYR     180   0.37       0.32  0.12
+Fin        IAI     180   1.05       0.80  0.05
+Clths      XRT     180   0.43       0.12  0.16
+Whlsl      XLI     180   0.38       0.14  0.07
+ElcEq      XLI     180   0.38       0.38  0.06
+BusSv      IGV     180   0.51       0.11  0.09
+Paper      XLB     180   0.16       0.02  0.09
+  weighted by how often picked: slope 0.64, explained 0.46, rest 10.3%
+
+A universe of funds alone (one fund an industry), ranked on their own prices
+  funds with a score at year end: {2001: 8, 2003: 10, 2005: 11, 2007: 25, 2009: 26, 2011: 26, 2013: 26, 2015: 26, 2017: 26, 2019: 26, 2021: 26}
+funds: best 1 - all funds equally            1927-1999: - | 1927-2021: sd 18.9% se 4.29% seen80 10.7% | 2000-2021: sd 18.9% se 4.29% seen80 10.7% | 2007-2021: sd 18.7% se 4.84% seen80 12.0%
+funds: best 1 - SPY                          1927-1999: - | 1927-2021: sd 19.5% se 4.42% seen80 11.0% | 2000-2021: sd 19.5% se 4.42% seen80 11.0% | 2007-2021: sd 19.0% se 4.93% seen80 12.2%
+   replaced a month 71%
+funds: best 3 - all funds equally            1927-1999: - | 1927-2021: sd 11.7% se 2.64% seen80 6.6% | 2000-2021: sd 11.7% se 2.64% seen80 6.6% | 2007-2021: sd 12.0% se 3.12% seen80 7.8%
+funds: best 3 - SPY                          1927-1999: - | 1927-2021: sd 12.2% se 2.77% seen80 6.9% | 2000-2021: sd 12.2% se 2.77% seen80 6.9% | 2007-2021: sd 12.4% se 3.20% seen80 8.0%
+   replaced a month 50%
+funds: best 5 - all funds equally            1927-1999: - | 1927-2021: sd  8.5% se 1.94% seen80 4.8% | 2000-2021: sd  8.5% se 1.94% seen80 4.8% | 2007-2021: sd  9.0% se 2.33% seen80 5.8%
+funds: best 5 - SPY                          1927-1999: - | 1927-2021: sd  9.2% se 2.08% seen80 5.2% | 2000-2021: sd  9.2% se 2.08% seen80 5.2% | 2007-2021: sd  9.6% se 2.49% seen80 6.2%
+   replaced a month 41%

@@ -1,0 +1,22 @@
+id: ef_five_dollar_line
+department: events_flow
+title: Stocks that fall through 5 dollars, bought after the forced sellers are out
+thesis: >-
+  When a stock in a US index closes under 5 dollars for the first time after at least 120 sessions above it, buy at the next close and hold 20 sessions.
+who_pays: >-
+  Funds whose rules bar shares under 5 dollars, and holders whose broker no longer lends on them. The rule is about the price tag, not the company, so it should cost the seller something.
+source: >-
+  No study with a size was found. A web article on trading claims the selling; a study of reverse splits (excerpt) finds that institutions come back above 5 dollars; a CFA Institute post (excerpt) finds hardly any change of risk at 5 dollars, but one at 1 dollar.
+nearest: [search_smid_weekly, search_events, "SW08", "ev03"]
+new: >-
+  The line itself. The comparison is built in: the same first close under 6, 7.50 and 9 dollars, where no rule forces anybody. A plain fall without news (ev03) and four-week losers (SW08) did not come back.
+data: >-
+  444 cases, 390 companies, 62 months: 2016 23, 2017 44, 2018 61, 2019 71, 2020 192 (159 in March), 2021 53. Error over 20 sessions, taken from the lines at 6 and 7.50: 1.07%, without spring 2020 1.3%.
+  There is no source's size. At an assumed 3%: 72 to 88 of 100, at half 30 to 41; for the lead over the other lines, which is the real claim, about 59 and 24. Sixty sessions: 32 to 47.
+  Money at a tenth each: about 50 cases a year outside the crash; 3% before and 0.6% cost would be 12% a year, half of it 4 to 5%, nothing means -3%. Largest loss 40 to 60%: in March 2020 the book fills in days, and 3 to 7% of such stocks lose another 30% within 20 sessions.
+  Spread estimated from daily bars: median near 0, mean 1.0% a round trip; the desk's measured cost for small companies is about 0.3%. Dropped if the line at 5 does no better than the others.
+status: rejected
+decision: >-
+  Head, 29 December 2026: no source gives a size, a third of the cases lie in one month, and 24 chances in 100 for the only contrast that would show the line matters.
+kb:
+date: 2026-12-29

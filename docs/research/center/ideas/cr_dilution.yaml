@@ -1,0 +1,17 @@
+id: cr_dilution
+department: crypto
+title: Short the coins whose supply grows fastest, or before their first large release
+thesis: Tokens for team, investors and rewards come to market by a schedule and are sold. Short the perpetuals of coins with fast growing supply, long those with standing supply, for weeks and with little trading.
+who_pays: Holders of the diluted coin. The sellers received their tokens for almost nothing and sell at any price; a contract fixes the dates.
+source: >-
+  Tokenomist by way of a second page: median -4.85% in the month after an unlock against like coins, -16.3% against Bitcoin, no costs. Guo 2026 (preprint, search excerpt): supply growth goes with lower weekly returns, 3,333 coins, no spread or cost seen. nvinnikov (GitHub, excerpt): short seven days before releases of at least 10%, +6.3% a case net,
+  86 cases. Against: tabusaym (pre-registered, excerpt): no rule passes; the same young coins fall without a release too.
+nearest: [co24, cr_delisting_short, coin_neutral]
+new: Supply was never in the store. A coin's birthday as a stand-in for the first release was counted and found too weak.
+data: >-
+  No free history of releases as known at the time with dead coins exists (note crypto-r02_dilution.md). Best way in: Coin Metrics, market value over price, 864 assets, data request cr_coinmetrics_supply, waits for the owner's word on its licence. Birthday as a stand-in: 122 cases (50, 24, 15, 33), a fall of 7.6% in 28 days would be seen, 4.85% is found in
+  48 of 100, half in 19, and only a part of the coins has such a date. A slow book needs a Sharpe ratio of 1.27. Return at the source's size about 20% a year, a guess. Dropped if the supply figures jump with the vendor's method and not with releases.
+status: needs_data
+decision: >-
+  Head, 29 December 2026: the only source with a release history asks for the owner's word (request cr_coinmetrics_supply). Nothing before that.
+date: 2026-12-29

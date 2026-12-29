@@ -1,0 +1,22 @@
+id: ca_home_market_closed
+department: cross_asset
+title: Fade a country fund that followed the US day while its home market was shut for a holiday
+thesis: >-
+  On home holidays the US-listed fund of Japan, Hong Kong, Korea, Brazil and others is priced by US traders alone; new units cannot be made against home shares. If they follow the US day too far, the price comes back when the
+  home market opens. At 15:40 on the last US day before the reopening: sell the fund if it and the S&P 500 rose strongly since the last home close, buy it if both fell; closing auction in, next opening auction out.
+who_pays: US holders of the fund who trade it as a copy of the US day while nobody can hedge at home.
+source: >-
+  No study of holidays found (four searches). Ma 2015 (thesis, excerpt), all days, 2005 to about 2013: Asian funds 0.2 to 0.9% a month over holding, after 5 bp, mostly 2008 and 2009. Levy, Lieberman 2013 (abstract): the fund reacts more to
+  the S&P 500 than its index does. Against: Ou 2023 (summary): time zones, not overreaction; a private project 2015 to 2026: Tokyo goes on in the direction of the fund's New York day.
+nearest: [idea_t24, search_etf_allocation, search_events]
+new: Only the days without a home price. EA09 faded ten country funds on all days (7.5% a year before 20% of costs) and was dropped; ev47 looked at the Lunar New Year without the size of the move.
+data: >-
+  Country funds and home indices daily from 1996, minute bars of the funds from 2016 (nobody has used them here). Counted: 3,792 fund-days with the home index missing on 1,824 dates to 2021, 1,066 on 516 dates since 2016, when a price of 15:40 exists;
+  a missing index day may also be a hole in the data. Scatter of the day after, against SPY, 107 bp since 2016. With the strongest two fifths about 200 dates: 19 to 28 bp visible. Expected 10 to 20 before about 6 to 8 of cost: power 22 to 84%, at the lower
+  end a coin that rarely falls right.
+  Money: about 35 dates a year at 5 to 10 bp net, 2 to 4% a year for a fully paid account, largest loss perhaps 10%. Decided or not, it does not beat an index.
+status: rejected
+decision: >-
+  Head, 29 December 2026: two to four points a year at best before the spread of a country fund is measured; too small for the owner's aim.
+kb:
+date: 2026-12-29

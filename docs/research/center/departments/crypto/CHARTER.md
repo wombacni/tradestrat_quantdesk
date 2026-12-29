@@ -11,7 +11,8 @@
 
 ## Current direction
 
-**After round 1 (head, 29 December 2026):** the owner looks for new, profitable strategies with a high return; swing accepted, positions fully paid, no leverage. First a new idea with many bets a year and a payer that can be seen in the data; second the coin trend: when does it pay, and can its state be seen in time?
+**After round 2 (head, 29 December 2026):** prices and funding of Binance perpetuals from 2021 to 2026 have been asked so often that no further rule on them alone is started. The next round needs **new data** (supply and releases, if the owner allows Coin Metrics; another source with a time stamp) or a rule that is frozen and judged on days to come. High return, positions fully paid, leverage shown beside.
+Closed besides: shorts on new perpetuals and after hurried buying; the good and bad stretches of the coin trend cannot be told apart with these years.
 Closed: any new form of `America` before the look of its forward plan (after 2027), market filters on it, shorts after falls or delisting notices on 2022 to 2024. A first sight is cut by year and by single case before it becomes a card.
 
 Then:

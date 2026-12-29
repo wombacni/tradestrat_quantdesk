@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py cr_new_perp_short",
+ "data_source": "ext/crypto_archive (Binance USD-margined perpetuals, hourly and 5-minute bars, funding by payment, order book of drawn coins 2023 and 2024)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals, dead coins included",
+ "candidate": "cr_new_perp_short",
+ "known_biases": [
+  "One coin in ten nearly doubled within the week and took the whole stake. Largest loss 59% in 2025 and 2026, fully paid.",
+  "The years to 2024 chose the idea; one week of November 2024 carried three quarters of their gain.",
+  "The stakes are fixed and not adjusted to gains and losses: about 9,000 dollars would have had to be paid in on top of 25,000 to keep five places full."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/cr_new_perp_short.md",
+ "result": "docs/research/next-level/results/cr_new_perp_short/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

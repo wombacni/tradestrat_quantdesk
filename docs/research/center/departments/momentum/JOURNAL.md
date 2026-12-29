@@ -2,16 +2,16 @@
 
 ## Resume here
 
-Round `momentum-r01`: `testing` finished on 28 Dec 2026, **handed in for `result_review`**. Nothing runs. Results, skeptic, recomputation and proposals for round 2 are in `rounds/momentum-r01.md`; draft entry `entries/mo_narrow_or_wide.yaml`; card stays `in_test` until the head has entered the entry (then `tested`, `kb: mo_narrow_or_wide`).
-In short: the three strongest stocks led SPY and their slice over nearly every span to 2021 and in none is it proven (t 1.8); industries proven over 94 years, since 2006 carried by 2020; countries faded since about 2003. No candidate yet.
-Sent back once by the head: the first version called the stock lead over since 2006, from one cut chosen after the yearly table. **Lesson: show every first year, never one late cut, for or against a rule.**
-Next lead: read the head's feedback, then start with a return-seeking rule (proposals on the round page; point 3 there says what could decide the stock lead), every first year shown.
-Open for others: false days in `stock_join` and `us_panel`, the empty loss table in `best_stock`'s loader, JKP `developed` is without the US (`jkp.md` should say so).
+Round `momentum-r02`: `scouting` finished on 29 Dec 2026, **handed in for `ideas_review`**. Nothing runs. Page `rounds/momentum-r02.md`; counts `notes/momentum-r02_count.txt`, `_step.txt`, `_count2.txt`, `_count3.txt` (scripts `r02_*.py`); scouts `notes/momentum-r02_industry_strength.md`, `_sectors_abroad.md`; five cards `mo_sectors_after_2000`, `mo_industry_companies`, `mo_industry_links`, `mo_midcap_winners`, `mo_winners_not_january`.
+In short: no buyable form of industry strength passes the count (at best 25 of 100), the last month's effect looks gone since 2000, and `short_term_mix` had already lost with large companies of strong industries. Advice: close the round.
+Next step only if the head approves `mo_sectors_after_2000`: data request for 35 JKP sector files by `rc-data`, then the plan. No return of any rule was computed.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29 night, lead of r02: count, two scouts, five cards, page; handed in with the advice to close.
+- 2026-12-29 night, lead of r02: round opened, handbook, record and store read, counting begins.
 - 2026-12-28 night, lead: real run read, skeptic and checker started.
 - 2026-12-28 night, lead: result review answered: tables of all first years, headline, entry (`low_power`) and proposals corrected.
 - 2026-12-28 night, lead: skeptic (stands with limits) and checker (agrees) read, country index repeated, results, entry and proposals written, handed in.

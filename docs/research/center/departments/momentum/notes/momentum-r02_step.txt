@@ -1,0 +1,64 @@
+companies with a code and a price: 5458 | industries: 49
+
+Industry by industry, July 2016 to 2021: the 3 and the 5 most traded companies, equal parts, against the published industry (slope, explained, rest)
+       slope3  expl3  rest3  slope5  expl5  rest5  names
+Aero     0.98   0.69   0.13    0.83   0.77   0.09   28.0
+Agric    0.54   0.14   0.19    0.48   0.16   0.16   10.0
+Autos    0.74   0.61   0.16    0.82   0.59   0.19   79.0
+Banks    1.33   0.80   0.08    1.16   0.68   0.09  561.0
+Beer     0.94   0.83   0.05    0.81   0.68   0.07   19.0
+BldMt    1.01   0.64   0.09    1.06   0.73   0.07   59.0
+Books    0.66   0.45   0.11    0.96   0.69   0.09   24.0
+Boxes    1.30   0.79   0.08    1.24   0.90   0.05   16.0
+BusSv    1.04   0.37   0.11    1.03   0.36   0.11  356.0
+Chems    1.22   0.58   0.10    1.17   0.66   0.08   88.0
+Chips    1.04   0.39   0.18    0.80   0.36   0.14  200.0
+Clths    0.95   0.65   0.09    1.04   0.58   0.11   39.0
+Cnstr    1.45   0.85   0.10    1.11   0.85   0.07   69.0
+Coal     1.06   0.80   0.20    1.05   0.73   0.23   12.0
+Drugs    0.95   0.16   0.23    0.99   0.35   0.14  796.0
+ElcEq    1.16   0.21   0.27    1.22   0.36   0.19   53.0
+FabPr    0.51   0.19   0.24    0.46   0.26   0.18   14.0
+Fin      1.05   0.66   0.07    0.88   0.70   0.05  409.0
+Food     0.89   0.30   0.16    0.91   0.57   0.10   62.0
+Fun      0.59   0.24   0.17    0.54   0.11   0.25   61.0
+Gold     1.06   0.73   0.19    0.88   0.73   0.16   23.0
+Guns     0.28   0.02   0.26    0.25   0.02   0.25   23.0
+Hardw    0.62   0.48   0.08    0.68   0.51   0.09   60.0
+Hlth     1.09   0.49   0.14    1.02   0.51   0.13  108.0
+Hshld    1.01   0.77   0.07    0.82   0.76   0.05   56.0
+Insur    1.08   0.62   0.08    1.32   0.70   0.08  153.0
+LabEq    1.52   0.76   0.08    1.00   0.76   0.05   85.0
+Mach     1.39   0.83   0.07    1.12   0.84   0.06  130.0
+Meals    1.01   0.59   0.10    0.78   0.37   0.12  100.0
+MedEq    0.70   0.43   0.08    0.88   0.54   0.08  193.0
+Mines    1.00   0.61   0.16    0.89   0.62   0.14   35.0
+Oil      0.98   0.83   0.11    1.12   0.92   0.08  188.0
+Other    0.44   0.16   0.09    0.32   0.10   0.09   27.0
+Paper    0.83   0.52   0.07    0.61   0.28   0.09   26.0
+PerSv    0.98   0.17   0.23    0.85   0.30   0.14   51.0
+RlEst    0.18   0.06   0.12    0.43   0.38   0.09   74.0
+Rtail    1.15   0.67   0.07    1.08   0.65   0.07  212.0
+Rubbr    0.63   0.13   0.16    0.55   0.17   0.12   19.0
+Ships    0.83   0.75   0.07    0.96   0.78   0.07   10.0
+Smoke    0.81   0.79   0.08    0.56   0.27   0.18    7.0
+Soda     0.19   0.02   0.19    0.23   0.03   0.17    7.0
+Softw    1.21   0.43   0.11    1.29   0.64   0.08  394.0
+Steel    1.18   0.78   0.14    1.25   0.79   0.14   38.0
+Telcm    1.03   0.28   0.16    1.02   0.40   0.12  120.0
+Toys     0.60   0.28   0.20    0.61   0.33   0.18   26.0
+Trans    0.97   0.34   0.15    1.22   0.47   0.15  103.0
+Txtls    0.90   0.79   0.11    0.69   0.61   0.13    7.0
+Util     1.12   0.86   0.06    1.10   0.91   0.05  119.0
+Whlsl    1.12   0.36   0.12    1.14   0.46   0.10  109.0
+
+The whole book: best k published industries by strength, last month in, against the same picks bought
+  best 3, 3 companies each (9 names): slope 0.70, explained 0.49, rest 9.1%, months 66 | spread against the market 13.2%
+  best 3, 5 companies each (15 names): slope 0.65, explained 0.53, rest 7.9%, months 66 | spread against the market 11.9%
+  best 5, 3 companies each (15 names): slope 0.78, explained 0.56, rest 6.4%, months 66 | spread against the market 10.0%
+  best 5, 5 companies each (25 names): slope 0.74, explained 0.65, rest 4.9%, months 66 | spread against the market 8.7%
+  best 8, 3 companies each (24 names): slope 0.85, explained 0.59, rest 5.1%, months 66 | spread against the market 8.3%
+  best 8, 5 companies each (40 names): slope 0.75, explained 0.56, rest 4.8%, months 66 | spread against the market 7.6%
+  best 3 by funds, 2007-2021, index where none: slope 0.42, explained 0.32, rest 8.0%, months 180 | best with a fund: slope 0.48, explained 0.29, rest 9.9%, months 180
+  best 5 by funds, 2007-2021, index where none: slope 0.51, explained 0.44, rest 5.7%, months 180 | best with a fund: slope 0.57, explained 0.43, rest 6.5%, months 180
+  best 8 by funds, 2007-2021, index where none: slope 0.56, explained 0.54, rest 4.0%, months 180 | best with a fund: slope 0.72, explained 0.53, rest 5.2%, months 180

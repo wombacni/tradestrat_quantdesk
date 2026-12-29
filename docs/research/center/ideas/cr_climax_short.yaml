@@ -1,0 +1,26 @@
+id: cr_climax_short
+department: crypto
+title: Short a coin for three days after an hour of hurried buying
+thesis: >-
+  In one hour a coin jumps by at least four of its usual hours, on at least five times its usual volume, at least 55% of it from buyers who cross the spread. One hour later sell the perpetual short, close after 72 hours, stop at 25%, one case a coin in
+  72 hours, fixed stake, the other coins held long against it. Definition word for word from crypto_map B3, no new setting.
+who_pays: >-
+  The buyers in a hurry of that one hour; they are counted in the data trade by trade. They keep paying because a jump brings attention, and attention brings buyers who do not wait. In 78 of 100 cases buyers were also paying the funding the day before.
+source: >-
+  Own record, crypto_map B3, recomputed there with own code: -60 bp in 72 hours against moves of the same size without that volume (spot, 5,993 cases, p 0.011, one of 154 price tests), every year from 2020 to 2024 below zero (-38, -95, -37, -64, -55), same on perpetuals (-54). Median case -230
+  bp. Against: without the best 1% of cases -27; the 20 largest coins +20; the map judged that no reversed trade was worth a plan on its figures, and other avoid-signals (K2, K1b) vanished on perpetuals. crypto_engine2_context: no support for turning after an impulse.
+nearest: [crypto_map, crypto_engine2_context, crypto_models, coin_neutral]
+new: >-
+  The short itself was never computed, only the warning not to buy. The signal is one hour long but held three days, so it is no signal of the closed group up to four hours; the head may see that differently.
+data: >-
+  ext/crypto_archive, in the store. Cases on perpetuals: 2,938 (221, 463, 1,124, 1,130 a year; 1,022 days, a fifth of them on the busiest 5% of days). Scatter of these cases with the stop: 10.2%, error 19 bp; by week the same. Costs: 15 bp for the short (5 bp a side, half-spread 2.6 bp in the mean), about 5 more for a hedge kept as one position. Of 54
+  bp gross 34 are left: seen in 56 of 100 on 2021 to 2024, about 77 with as many cases again in 2025 and 2026. Half of the size (27 gross, 7 net): 10 and 12 of 100, and nothing to earn. Whether the gross effect is there at all: 88 and 41 of 100.
+  Money, by arithmetic: 5% of the account a case, at most 20 at once, 1,127 cases as in 2023 and 2024: 19% a year, half size 4%; swing 17% a year, largest loss about 25%. On average only 30% of the money is at work, so leverage is a real choice here: twice the stake gives 38% with a
+  loss near 45%; the stop at 25% lies inside the forced closing at about +45%. A program is needed: three cases a day at any hour.
+  Dropped if: net mean not above zero; 2024 below zero; gone with a fill two hours later; gone without the best 1% of cases; only coins below 20 million dollars a day; no lead over the same jump without the buyers.
+  First cut: years, size of coin, best 30 cases. Not blind to 2024; 2025 and 2026 unread for it, 10 October 2025 is known.
+status: rejected
+decision: >-
+  Head, 29 December 2026: approved first, withdrawn before any plan was frozen or any result computed. The card's -54 to -60 bp weigh by weeks; counted case by case, as an account pays, the record says 36 bp, and costs with the hedge take 29. A plain short lost. The chance to pass both steps is 7 in 100. Lead and skeptic
+  advise the same. The warning not to buy in such an hour stays. Arithmetic: departments/crypto/notes/crypto-r02_climax_arithmetic.md.
+date: 2026-12-29

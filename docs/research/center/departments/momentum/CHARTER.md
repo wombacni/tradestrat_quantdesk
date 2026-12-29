@@ -17,9 +17,8 @@
 From round 2 on, the first card must be a rule that seeks a high return, stated in money a year with its largest loss beside the index. Measurements of risk alone come second.
 His paper books are not a subject of the department's research or criticism unless he asks.
 
-1. **A buyable form of industry strength** (head, after round 1): industries ranked with the last month in, held through companies or funds one can buy; the step to buyable is planned from the start. Concentration was round 1: the best three S&P 500 stocks led over nearly every span
-   from 2001 to 2021 and cannot be told from luck; industries were carried by 2020 since 2006; countries faded. Not again on those years.
-   **Two faults of round 1, not to be repeated:** the expected effect must be computed for the contrast that is tested; a sentence "since year X" needs the table of all first years, also when the cut speaks against the rule.
+1. **After round 2 (head, 29 December 2026): the department rests.** Two rounds ended undecided. Strength among the best three S&P 500 stocks, countries, industries bought through companies or funds, learned links and mid-sized winners are all closed on data to 2021, because the lead that can be expected (0 to 2 points) is far below what the sample can show (6 to 13).
+   It starts again with another market, another kind of data, or a rule judged on days to come. **Faults not to be repeated:** the expected effect must be computed for the contrast that is tested; a sentence "since year X" needs the table of all first years; an entry that the search names first is read before the count.
 2. **Settings that adapt** are measured by `models` in its first round (head, 28 December 2026), so that two teams do not count the same trials. Here they enter only as the second form of a rule that is
    tested anyway (handbook, section 5).
 3. **Crash behaviour:** what the literature knows about momentum crashes that is not one of the rules tried here.

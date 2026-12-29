@@ -1,0 +1,9 @@
+filings of holders over a tenth, stock in an index, from 5 dollars, 3 million a day: 3536 {2016: 348, 2017: 629, 2018: 545, 2019: 477, 2020: 647, 2021: 890}
+sold at least three days of usual volume and 20 million dollars: 204 {2016: 27, 2017: 38, 2018: 33, 2019: 24, 2020: 34, 2021: 48} stocks 128
+  of them the seller keeps under a twentieth of what he sold (he is out): 38 {2016: 5, 2017: 11, 2018: 4, 2019: 5, 2020: 5, 2021: 8} stocks 31 weeks 37
+  of them he keeps more than he sold (more to come): 135 {2016: 16, 2017: 19, 2018: 25, 2019: 12, 2020: 26, 2021: 37}
+  size in days of usual volume, median: 8.1 value, median, million: 129
+big sale, 20 sessions from the next close                      cases   189 clusters  129 | scatter of a case  12.6% | error  0.96% (from 0.78% to 1.23%) | 80 of 100 see  2.4% | at 1.0%: 27, half 13; at 2.0%: 67, half 27
+big sale, 60 sessions from the next close                      cases   184 clusters  126 | scatter of a case  25.5% | error  1.91% (from 1.39% to 2.52%) | 80 of 100 see  4.7% | at 1.0%: 13, half 8; at 2.0%: 28, half 13
+big sale, seller out, 20 sessions from the next close          cases    35 clusters   33 | scatter of a case   8.6% | error  1.44% (from 1.19% to 1.78%) | 80 of 100 see  3.6% | at 1.0%: 17, half 10; at 2.0%: 40, half 17
+big sale, seller out, 60 sessions from the next close          cases    34 clusters   32 | scatter of a case  14.7% | error  2.52% (from 1.96% to 3.24%) | 80 of 100 see  6.3% | at 1.0%: 11, half 7; at 2.0%: 20, half 11

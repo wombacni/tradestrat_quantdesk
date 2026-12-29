@@ -1,0 +1,67 @@
+stamps 2020-01-01 01:00:00 2025-01-01 00:00:00 | eligible a day by year {2020: 28.0, 2021: 107.0, 2022: 128.0, 2023: 171.0, 2024: 240.0, 2025: 310.0}
+
+map, one a coin in 24 hours: 3288, by year {2021: 244, 2022: 515, 2023: 1275, 2024: 1254}, coins 309, days with a case 1049, most on a day 22, share on the 5% busiest days 19%
+
+map, one a coin in 72 hours: 2938, by year {2021: 221, 2022: 463, 2023: 1124, 2024: 1130}, coins 309, days with a case 1022, most on a day 20, share on the 5% busiest days 19%
+  half-spread at the case: median 1.9 bp, mean 2.6, 95 of 100 6.3; move of the hour median 4.0%; share with buyers paying funding in the day before 78%
+  held 24 h: n 2937, deviation 7.7%, worst 1% of shorts -31%, error 14 bp (alone 14, by day 14, by week 14), seen 36 bp; chance for 20, 30, 40, 60 bp: 40, 67, 87, 99; days as units: error 18 bp; stopped 0.0%
+  held 24 h, stop 25%: n 2937, deviation 7.3%, worst 1% of shorts -28%, error 14 bp (alone 14, by day 13, by week 14), seen 34 bp; chance for 20, 30, 40, 60 bp: 43, 71, 90, 100; days as units: error 19 bp; stopped 2.9%
+     open at once: mean 2.0, median 1, 95 of 100 7, most 23
+  held 72 h: n 2934, deviation 12.0%, worst 1% of shorts -43%, error 22 bp (alone 22, by day 22, by week 22), seen 55 bp; chance for 20, 30, 40, 60 bp: 23, 38, 56, 85; days as units: error 32 bp; stopped 0.0%
+     2021: n 221, deviation 19.5%
+     2022: n 463, deviation 11.7%
+     2023: n 1124, deviation 10.4%
+     2024: n 1126, deviation 11.6%
+  held 72 h, stop 25%: n 2934, deviation 10.2%, worst 1% of shorts -31%, error 19 bp (alone 19, by day 19, by week 19), seen 47 bp; chance for 20, 30, 40, 60 bp: 28, 47, 68, 94; days as units: error 27 bp; stopped 8.0%
+     2021: n 221, deviation 14.2%
+     2022: n 463, deviation 11.0%
+     2023: n 1124, deviation 9.2%
+     2024: n 1126, deviation 10.0%
+     open at once: mean 6.0, median 4, 95 of 100 18, most 43
+  held 168 h: n 2927, deviation 18.3%, worst 1% of shorts -66%, error 41 bp (alone 34, by day 38, by week 41), seen 102 bp; chance for 20, 30, 40, 60 bp: 12, 18, 25, 43; days as units: error 47 bp; stopped 0.0%
+  held 168 h, stop 25%: n 2927, deviation 13.1%, worst 1% of shorts -33%, error 25 bp (alone 24, by day 24, by week 25), seen 63 bp; chance for 20, 30, 40, 60 bp: 20, 32, 48, 77; days as units: error 33 bp; stopped 17.1%
+     open at once: mean 14.0, median 10, 95 of 100 41, most 71
+
+strong, one a coin in 24 hours: 741, by year {2021: 54, 2022: 116, 2023: 317, 2024: 254}, coins 225, days with a case 496, most on a day 8, share on the 5% busiest days 14%
+
+strong, one a coin in 72 hours: 700, by year {2021: 50, 2022: 108, 2023: 297, 2024: 245}, coins 225, days with a case 480, most on a day 8, share on the 5% busiest days 14%
+  half-spread at the case: median 2.2 bp, mean 3.2, 95 of 100 6.9; move of the hour median 5.9%; share with buyers paying funding in the day before 71%
+  held 24 h: n 700, deviation 9.0%, worst 1% of shorts -40%, error 34 bp (alone 34, by day 34, by week 31), seen 85 bp; chance for 20, 30, 40, 60 bp: 14, 22, 32, 55; days as units: error 38 bp; stopped 0.0%
+  held 24 h, stop 25%: n 700, deviation 8.5%, worst 1% of shorts -30%, error 32 bp (alone 32, by day 31, by week 29), seen 80 bp; chance for 20, 30, 40, 60 bp: 15, 24, 35, 59; days as units: error 36 bp; stopped 5.1%
+     open at once: mean 0.5, median 0, 95 of 100 2, most 14
+  held 72 h: n 697, deviation 12.9%, worst 1% of shorts -47%, error 49 bp (alone 49, by day 47, by week 48), seen 121 bp; chance for 20, 30, 40, 60 bp: 11, 15, 21, 34; days as units: error 56 bp; stopped 0.0%
+     2021: n 50, deviation 19.5%
+     2022: n 108, deviation 17.9%
+     2023: n 297, deviation 10.7%
+     2024: n 242, deviation 10.8%
+  held 72 h, stop 25%: n 697, deviation 12.2%, worst 1% of shorts -32%, error 46 bp (alone 46, by day 45, by week 45), seen 115 bp; chance for 20, 30, 40, 60 bp: 11, 16, 22, 36; days as units: error 52 bp; stopped 11.6%
+     2021: n 50, deviation 17.2%
+     2022: n 108, deviation 14.3%
+     2023: n 297, deviation 11.3%
+     2024: n 242, deviation 11.0%
+     open at once: mean 1.4, median 1, 95 of 100 5, most 19
+  held 168 h: n 695, deviation 24.8%, worst 1% of shorts -76%, error 94 bp (alone 94, by day 94, by week 94), seen 235 bp; chance for 20, 30, 40, 60 bp: 8, 9, 11, 16; days as units: error 122 bp; stopped 0.0%
+  held 168 h, stop 25%: n 695, deviation 15.6%, worst 1% of shorts -35%, error 59 bp (alone 59, by day 59, by week 58), seen 148 bp; chance for 20, 30, 40, 60 bp: 10, 13, 17, 26; days as units: error 65 bp; stopped 21.3%
+     open at once: mean 3.3, median 2, 95 of 100 11, most 28
+
+same move without volume or buyers, one a coin in 24 hours: 31629, by year {2021: 5103, 2022: 5936, 2023: 8560, 2024: 12030}, coins 359, days with a case 1450, most on a day 277, share on the 5% busiest days 29%
+
+same move without volume or buyers, one a coin in 72 hours: 22479, by year {2021: 3711, 2022: 4231, 2023: 6049, 2024: 8488}, coins 359, days with a case 1444, most on a day 274, share on the 5% busiest days 32%
+  half-spread at the case: median 1.8 bp, mean 2.9, 95 of 100 6.3; move of the hour median 4.2%; share with buyers paying funding in the day before 80%
+  held 24 h: n 22475, deviation 7.4%, worst 1% of shorts -25%, error 5 bp (alone 5, by day 5, by week 5), seen 13 bp; chance for 20, 30, 40, 60 bp: 99, 100, 100, 100; days as units: error 10 bp; stopped 0.0%
+  held 24 h, stop 25%: n 22475, deviation 6.4%, worst 1% of shorts -27%, error 4 bp (alone 4, by day 4, by week 4), seen 11 bp; chance for 20, 30, 40, 60 bp: 100, 100, 100, 100; days as units: error 8 bp; stopped 2.5%
+     open at once: mean 15.4, median 8, 95 of 100 56, most 274
+  held 72 h: n 22444, deviation 12.5%, worst 1% of shorts -40%, error 9 bp (alone 8, by day 9, by week 7), seen 21 bp; chance for 20, 30, 40, 60 bp: 76, 97, 100, 100; days as units: error 16 bp; stopped 0.0%
+     2021: n 3711, deviation 15.6%
+     2022: n 4231, deviation 16.7%
+     2023: n 6049, deviation 8.4%
+     2024: n 8453, deviation 10.8%
+  held 72 h, stop 25%: n 22444, deviation 9.2%, worst 1% of shorts -30%, error 6 bp (alone 6, by day 6, by week 5), seen 16 bp; chance for 20, 30, 40, 60 bp: 93, 100, 100, 100; days as units: error 12 bp; stopped 7.4%
+     2021: n 3711, deviation 11.9%
+     2022: n 4231, deviation 8.3%
+     2023: n 6049, deviation 7.9%
+     2024: n 8453, deviation 9.0%
+     open at once: mean 46.1, median 31, 95 of 100 130, most 281
+  held 168 h: n 22384, deviation 17.7%, worst 1% of shorts -60%, error 13 bp (alone 12, by day 12, by week 13), seen 31 bp; chance for 20, 30, 40, 60 bp: 48, 77, 94, 100; days as units: error 28 bp; stopped 0.0%
+  held 168 h, stop 25%: n 22384, deviation 11.9%, worst 1% of shorts -34%, error 8 bp (alone 8, by day 8, by week 8), seen 20 bp; chance for 20, 30, 40, 60 bp: 79, 98, 100, 100; days as units: error 16 bp; stopped 16.3%
+     open at once: mean 107.2, median 86, 95 of 100 261, most 496
