@@ -1,0 +1,92 @@
+# crypto-r02
+
+Started 29 December 2026. Lead: `rc-lead`. Stage: scouting.
+
+## What I change after the last feedback
+
+- **A new idea with a payer who can be seen in the data comes first**, the coin trend second, as the head asked. `America`, falls, notices, stops and filters on them are not touched.
+- **Count before reading.** Raw ideas get a line, then a count of separate cases by year and a scatter from the same kind of cases (lesson 43), then the chance to see the effect. Scouts go only to what survives.
+- **No first sight.** The count prints numbers of cases, scatter, turnover and overlap with known signals. Outcomes are centred within each year before anything is measured (lesson 42) and their mean is never printed.
+- Years and single cases are the first cut of any card, written on it now, not after the figures.
+- Access: a site's robots.txt and terms are read before the first request; the closed sites of `crypto-r01` and `cross_asset-r01` stay closed.
+
+## Raw ideas, before any count
+
+Searched first with `research_center.py search` (35 word pairs). "Known" is what the desk has already seen beside it.
+
+| # | Idea | Who pays | Known beside it |
+|---|---|---|---|
+| 1 | **End of a squeeze:** short a coin that shot up while shorts paid for it, once their payment stops and the price turns | late buyers; the forced buyers are gone | `crypto_map` K2: shorting the day's best three earned 0.5 bp a day; the state of the shorts was not looked at |
+| 2 | **The first lock-up cliff:** short a coin around its first birthday (and half birthday), when team and early investors usually get their first tokens | holders who do not read the calendar | unlocks "not in the store"; the birthday as a stand-in is new |
+| 3 | **Dilution:** short the coins whose supply grows fastest, buy those whose supply stands still | holders of the diluted coin; sellers are insiders | not tested, supply not in the store |
+| 4 | **Peers:** buy a coin whose closest coins have already risen | those who watch one coin only | K1b: laggards of the whole market lag on; peers were never used |
+| 5 | **Trend against the crowd:** follow the trend only where the many small accounts lean against it | small accounts that fade the move | both signals alone are in `coin_neutral`; where they meet was not looked at |
+| 6 | **Break-even sellers:** coins far below or above what their holders paid on average | holders who sell winners early and keep losers | nothing on it; probably close to momentum |
+| 7 | **Coins carried by perpetuals:** trading in the perpetual far above trading in the coin itself | borrowed traders | models had the two order balances, not the two sizes |
+| 8 | **Fading attention:** coins whose trading has dried up since a peak | those who arrived at the peak | models had volume over usual, up to 28 days |
+| 9 | **Arrival at Coinbase** of a coin that already has a perpetual | buyers on the news | the Korean form was closed for too few cases |
+| 10 | **First week of a new perpetual** goes on in its direction for some weeks | early sellers, slow buyers | K3 and "young" took all new ones on one side |
+| 11 | **Shorter funding interval:** the exchange shortens the interval because one side is crowded | the crowded side | not tested |
+| 12 | *Second question:* what tells good from bad stretches of the coin trend | | five looks on record, none conditional |
+
+## The count
+
+Code `scripts/research/center/crypto/r02_count.py`, output [`crypto-r02_count.txt`](../notes/crypto-r02_count.txt). Perpetuals to 30 December 2024, dead ones included. No return of a rule: outcomes are centred within each year and only their scatter is printed, against the mean of the 60 largest perpetuals.
+"Seen" = the smallest mean effect found in 80 of 100 cases, one-sided 5%. One case a coin within 14 days.
+
+| # | Idea | Separate cases 2021, 22, 23, 24 | Scatter | Seen | Goes on? |
+|---|---|---|---|---|---|
+| **1** | End of a squeeze, rise of 30% beyond the coins, payment over | **271:** 72, 59, 67, 73 (137 weeks) | 24% in 7 days | **3.9% a case** | **yes** |
+| 1 | the same with 50% | 136: 39, 34, 32, 31 | 31% | 7.0% | as a stricter form |
+| 1c | the same rise, buyers paid | 1,481 | 26% | 1.8% | as the comparison |
+| **2** | First birthday, from three weeks before | 122: 50, 24, 15, 33 | 18% in 14 days, 33% in 28 | 4.1%; 7.6% | with a better date |
+| 2 | Half birthday | 134: 48, 15, 18, 53 | 25%; 33% | 5.3%; 7.1% | with a better date |
+| **3** | Dilution | not countable, supply is not in the store | like the other slow books | about 24% a year | scout: data and size |
+| 4 | Peers | daily, 60 coins | 16% to 27% a year | 20% held 3 days, costs 12% | scout: size |
+| **5** | Trend against the crowd | from December 2021; 1,086 up, 1,251 down | 57% a year, 0.88 with its opposite | difference of 44% a year | **no:** cannot be told from plain trend |
+| 6 | Break-even sellers | daily | 25% a year | 32% a year | **no:** 0.67 with momentum, 0.58 with the crowd signal |
+| 7 | Carried by perpetuals | daily, turned over once a quarter | 19% a year | 24% a year | overlap at most 0.18 with every known signal; no source for a size |
+| 8 | Fading attention | daily | 17 to 23% a year | 22 to 29% a year | **no:** 0.45 with momentum, no size |
+| 9 | Arrival at Coinbase | 57: 25, 20, 3, 9 | 35% in 7 days | 12% | **no:** too few |
+| 10 | First week of a new perpetual | 284: 48, 23, 89, 124 | 39% in 14 days | 6.5% | only with a size of 6% or more |
+| 11 | Shorter funding interval | 73: 1, 4, 44, 24 | 26% in 7 days | 7.7% | **no:** nearly all in two years |
+
+A ranking of coins needs a Sharpe ratio of 1.27 to be seen in 80 of 100 cases on these 3.8 years. Cases with a date do better: few positions, each with a payer.
+
+**Second and third count** (`r02_count2.py`, `r02_count_climax.py`; outputs [`count2`](../notes/crypto-r02_count2.txt), [`climax`](../notes/crypto-r02_count_climax.txt)), after rereading the desk's own tables of `crypto_map`:
+
+| # | Idea | Separate cases 2021, 22, 23, 24 | Scatter | Seen | Goes on? |
+|---|---|---|---|---|---|
+| **12** | New perpetual, day 2 to 9 | **295:** 49, 22, 95, 129 (123 weeks) | 32%; 35% as traded | 5.3% as traded | **yes** |
+| 12 | only coins known on spot for 30 days | 147: 34, 15, 59, 39 | 24% as traded | 5.1% | second form |
+| **13** | An hour of hurried buying, 72 hours, one a coin in that time | **2,938:** 221, 463, 1,124, 1,130 (1,022 days) | 10.2% with a stop at 25% | **0.47%** | **yes** |
+| 1 | End of a squeeze, as traded with hedge, funding, stop at 30% | 268 | 19% | 3.1% | as a group of one idea |
+| 1c | The same rise, buyers paid, as traded | 1,468 | 22% | 1.6% | **yes** |
+| | Spot listing at Binance after the perpetual | 7 | | | **no** |
+
+**What the count killed:** trend against the crowd, break-even sellers, fading attention, arrival at Coinbase, shorter funding interval, spot listing after the perpetual, birthdays as a stand-in for releases. Peers: a day's lead of the closest coins has nothing left for costs of 12% a year at three days' holding; the one source gives a figure for one day only, and at the desk
+late followers went on lagging (K1b).
+
+**The second question, the coin trend's good and bad stretches: not decidable.** The book swings 14% a year and earns 12. A state that splits the days in halves would have to separate them by about 36 points a year to be seen on 2021 to 2024, and by about 23 with all years since 2018. That is two to three times what the book earns. No card.
+
+**What was seen of outcomes, to be fair:** only centred scatter, and in two outputs the share of shorts that would have hit a stop (8% within 72 hours for idea 13). The figures of `crypto_map` for ideas 12 and 13 were on record before; they make 2021 to 2024 not blind for both. The perpetual panel holds later years; every table was cut at 30 December 2024 before use.
+
+## Sources read
+
+Two scouts: [squeeze](../notes/crypto-r02_squeeze.md) (16 sources), [dilution](../notes/crypto-r02_dilution.md) (16). Mostly excerpts and abstracts. Neither found a source that measures ideas 1 or 2 as we mean them.
+Closed for everybody from now on: tokenomist.ai, centaur.reading.ac.uk, core.ac.uk, digitalcommons.fairfield.edu, mdpi.com, acfr.aut.ac.nz, ink.library.smu.edu.sg, messari.io, blockworks. eprints.gla.ac.uk bars this kind of program.
+**Slips:** both scouts asked some sites before, or at the same time as, looking at robots.txt. None of the pages read is forbidden by it.
+
+## Ideas and decisions
+
+Money by arithmetic from the size on record, fully paid; no rule was computed. Chance = to see the size after costs, one-sided 5%, 2021 to 2024, then with 2025 and 2026 added.
+
+| Order | Card | Who pays | Cases | Chance at full size; at half | A year; at half | Largest loss | My odds that it holds |
+|---|---|---|---|---|---|---|---|
+| 1 | [`cr_new_perp_short`](../../../ideas/cr_new_perp_short.yaml) | buyers of the first days | 295 | 57, 83; 23, 36 | 26%; 12% (10% a coin) | 40 to 50% | 1 in 5 |
+| 2 | [`cr_climax_short`](../../../ideas/cr_climax_short.yaml) | buyers in a hurry, counted | 2,938 | 56, 77; 10, 12 | 19%; 4% (5% a case) | about 25% | 1 in 6 |
+| 3 | [`cr_rise_turns`](../../../ideas/cr_rise_turns.yaml) | late buyers on credit | 1,468 and 268 | 100; 76 (3%, 1.5% a case, guessed) | 24% at 1.3% net | 35 to 45% | 1 in 10 |
+| 4 | [`cr_perp_share`](../../../ideas/cr_perp_share.yaml) | weak | daily, 60 coins | 54; 23 | 33%; 15% | about 50% | 1 in 15 |
+| 5 | [`cr_dilution`](../../../ideas/cr_dilution.yaml) | holders of the diluted coin | needs data | not known | about 20%, guessed | not known | needs data first |
+
+## Feedback of the head

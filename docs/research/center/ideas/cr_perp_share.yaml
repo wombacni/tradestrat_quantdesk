@@ -1,0 +1,17 @@
+id: cr_perp_share
+department: crypto
+title: Short coins that trade mostly as perpetuals, buy those that trade mostly as coins
+thesis: >-
+  Rank the 60 largest perpetuals by dollar volume of 28 days in the perpetual over that in the coin itself; long the lowest, short the highest fifth, a seventh of the book renewed each day. Bad news and borrowed bets go to the perpetual, owners trade the coin.
+who_pays: Holders who do not see that the trading around them is borrowed. This is a weak payer, nobody is forced.
+source: >-
+  By likeness only: Johnson and So 2012, option volume over share volume in US stocks, lowest less highest tenth about 0.34% a week (from memory, not opened). Nothing on coins was looked for.
+nearest: [crypto_models, crypto_map, coin_neutral]
+new: The two volumes against each other; the models had the two order balances and the price gap. Rank overlap with the eight known signals at most 0.18.
+data: >-
+  ext/crypto_archive, in the store, 60 coins a day, 3.8 years. Swing of one unit of money on both sides together 19% a year, costs 1.1%, cheap because ranks hardly move (0.98 after a week). The likeness gives about 17% a year for one unit: chance 54 in 100, half of it 23. That also means few separate bets: old coins
+  such as BCH, EOS and ETC sit in the top fifth 7 days in 10. Fully paid, one unit long and one short: about 33% a year, half 15%, largest loss about 50%. Dropped if one of the four years carries it or fewer than ten coins do.
+status: rejected
+decision: >-
+  Head, 29 December 2026: nobody is forced or hurried, and the daily book would be another cross-coin signal of the kind that failed in coin_neutral.
+date: 2026-12-29

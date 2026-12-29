@@ -7,7 +7,7 @@ terms: >
   redirects to the vendor's product page, so no further terms were read. Non-commercial: the owner decides whether research
   for own-account trading is allowed under it (already open since crypto_archive.md).
 size_gb: 0.2   # GitHub states 0.17 GB for the whole repository; two metrics by API would be less
-needed_for: [crypto-r01]  # size and supply of coins; no card yet
+needed_for: [cr_dilution]  # supply as market value over price (CapMrktEstUSD, 864 assets); looked at again 29 December 2026
 point_in_time: >
   No. History before 2021 carries completion times of February 2021; later rows about 3 to 5 hours after the day ended, later
   revisions not known. Supply is project-reported. May describe, not prove, before 2021.
