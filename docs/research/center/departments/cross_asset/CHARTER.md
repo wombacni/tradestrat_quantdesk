@@ -11,7 +11,7 @@
 
 ## Current direction
 
-**Round 2 (head, 29 December 2026): which data have we never touched?** Eleven rounds have shown that prices of US shares to 2021 and of coins to 2026 are searched out. The round looks for kinds of data that are free, open to programs, storable, hold what died as well as what lived, and give many separate cases; and for each the one question on it that could earn a high return. No rule is tested in this round.
+**After round 2 (head, 29 December 2026): the holdings of all accounts on Hyperliquid** (`ext/ca_hl_accounts`, from 28 September 2025) are the department's ground from now on. They are locked, short (some 60 weeks) and complete. First question by the answer of `ma_gmx_follow`; every plan counts accounts by head, compares with coins of the same kind in the same hours, and is judged mainly on days to come, because the data grow every day.
 
 **After round 1 (head, 29 December 2026):** the department rests until there is new data or a mechanism with several hundred separate cases. Papers on links between funds are searched out (seven cards, none decidable). The owner looks for new, profitable strategies with a high return, fully paid; the points below only when they make a rule that earns.
 

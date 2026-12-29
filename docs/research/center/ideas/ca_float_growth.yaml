@@ -1,0 +1,20 @@
+id: ca_float_growth
+department: cross_asset
+title: Short the coins whose free supply grew fastest on the chain, own those whose supply stands still
+thesis: >-
+  From every transfer on Ethereum count for each coin what lies in large addresses that have sent nothing for 90 days; what leaves them is new free supply. Rank coins by the growth of free supply over 90 days, short the fastest fifth, buy the slowest, a quarter of the book a week, held four weeks. The one question: do coins whose free
+  supply grew fastest earn less over the next four weeks?
+who_pays: Holders of the diluted coin. Team, funds and foundation got theirs for almost nothing and sell by contract, not by price.
+source: >-
+  Benedetti and Rodriguez-Garnica 2025, Journal of International Money and Finance 158, abstract: 180 million token transfers, inflows to exchanges go with falling prices; horizon and size not stated. Guo 2026 (excerpt, note crypto-r02_dilution): supply growth goes with lower weekly returns. AGAINST, same note: around releases of 10% and more the fall comes
+  BEFORE the day, almost nothing after it, and the chain shows only what has left; two studies find nothing special after releases. Size after the fact: unknown.
+nearest: [cr_dilution, co24, coin_neutral]
+new: >-
+  cr_dilution waits for the owner because of Coin Metrics' clause. This source needs no such word, is known on the day and cannot be edited later: supply as it was, not as a vendor sees it today.
+data: >-
+  Request ca_eth_tokens. Perpetuals in the store by year: 138, 163, 251, 382 (2021 to 2024); perhaps half live on Ethereum (from memory; counted in step 1). Error of a neutral book with a scatter of 13.4% a year: 7.2 points over 3.5 years, visible 18% a year; at 10% a year 40 of 100, at 20% 87. With 2025 and 2026 5.8 points, 54 and 97.
+  Largest loss guessed at 25 to 35%, a short that doubles is the risk (lesson 46). 180 GB to read, two to three days of work. Dropped if fewer than 60 coins a year are found, or if the measure jumps with bridges and exchange wallets instead of releases.
+status: needs_data
+decision: >-
+  Head, 29 December 2026: waits for the owner's word on Coin Metrics; the chain itself is the dearer way to the same question.
+date: 2026-12-29

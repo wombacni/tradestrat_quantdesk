@@ -133,6 +133,18 @@ export const NOTES = {
     why: "New money from one region reaches prices there first and the rest of the market a little later.",
     risks: "The signal hardly ranks the coins any more, the later gain came from the short side in a falling market, and it needs very low fees.",
   },
+  ma_gmx_follow: {
+    summary: "Copies each month the 50 traders with the best record on the exchange GMX, a few minutes behind them, at Binance.",
+    steps: [
+      "On the first of the month every busy account that usually holds for 12 hours or more gets a score from the past six months.",
+      "The best 50 are followed with 1,250 dollars each, fully paid.",
+      "A new position is bought or sold short at the first 5-minute price at least 60 seconds after the trader's own.",
+      "It is closed when the trader has halved the position, at the latest after 30 days.",
+      "Full result: docs/research/next-level/results/ma_gmx_follow/RESULT.md.",
+    ],
+    why: "Every trade on this exchange is public. If some traders are better and stay better, a follower could share in it.",
+    risks: "A good record did not carry over, copying costs about 15% of the account a year, and the account follows the coin market up and down.",
+  },
   ml_coin_week_rank_v2: {
     summary: "Three learning models rank coins by how they should do over the next week. The best fifth is bought, the worst fifth sold short, every position paid in full.",
     steps: [

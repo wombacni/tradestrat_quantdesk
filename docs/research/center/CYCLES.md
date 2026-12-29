@@ -3,6 +3,33 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 2: 29 December 2026, six rounds
+
+**One strategy confirmed, as a thin yes.** Five others fell, three of them before a test.
+
+| Round | Question | Answer |
+|---|---|---|
+| `models-r02` | Does the learned week-ahead ranking of coins earn money, fully paid, in years it never saw? | **Yes: 21.9% a year after costs in 2025 and 2026, largest loss 11.1%.** To reckon with 7 to 8% |
+| `crypto-r02` | Short a coin in the week after its first perpetual? | Nothing left after costs, largest loss 59% |
+| `masters-r02` | Follow the traders with the best public record? | Lost 33% a year |
+| `cross_asset-r02` | Which data have we never touched? | Holdings of all accounts on Hyperliquid, found and loaded; club coins fell |
+| `momentum-r02` | A buyable form of industry strength? | Not decidable, expected lead 0 to 2 points |
+| `events_flow-r02` | Who must sell over weeks? | Costs take what is left, or too few cases |
+
+**What the cycle taught**
+
+1. **The yes came from many small bets and a cheap way of holding,** not from a new signal. The same signals had lost when they were traded daily.
+2. **The owner's instinct was better than the gate.** The first form missed a hurdle that had been built too high; one clear claim decided it.
+3. **Counting first works.** Three rounds ended within an hour or two each and cost no year.
+4. **Rising markets make masters.** Two of the tests looked good to the end of 2024 only because coins rose; the comparison with the same coins showed it both times.
+5. **New data are worth more than new ideas on old data.** Hyperliquid's archive opens two kinds of question nobody here could ask before.
+
+**What changes**
+
+- First comes the confirmed ranking: unchanged, on days to come, if the owner says yes.
+- `crypto` and `cross_asset` work on Hyperliquid. `momentum`, `events_flow` and `masters` rest until there is new data.
+- A gate now needs a gain of the chosen themselves, an error beside it, and a trial on made-up worlds.
+
 ## Cycle 1: 28 and 29 December 2026, six rounds
 
 **No new strategy that can be trusted.** Six rounds closed, one still open (`models-r02`, the week-ahead ranking of coins).

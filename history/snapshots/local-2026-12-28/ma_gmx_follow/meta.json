@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py ma_gmx_follow",
+ "data_source": "ext/ma_gmx_accounts (5.59 million position changes, 176,102 accounts, private numbers, losers included); ext/crypto_archive (Binance USD-margined perpetuals, 5-minute bars, funding)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals, all accounts of GMX version 2 including those that lost everything",
+ "candidate": "ma_gmx_follow",
+ "known_biases": [
+  "The gain to the end of 2024 was the rise of the coins: the same coins in the usual proportions made as much without the choice of traders.",
+  "In 2025 and 2026 the account stood 75% below its top, fully paid; with a loan it would have been closed by force.",
+  "The stakes are fixed and not adjusted to gains and losses, so keeping all places full would have taken fresh money."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ma_gmx_follow.md",
+ "result": "docs/research/next-level/results/ma_gmx_follow/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

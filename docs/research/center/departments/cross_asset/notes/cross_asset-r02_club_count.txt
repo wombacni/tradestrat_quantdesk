@@ -1,0 +1,70 @@
+== 1. Trading volume around the kick-off as read, against the same hour on days without a match (median of the ratio); the hour with the most
+ACM    europe       matches  46 busiest hour +0 | -6:3.4 -5:2.7 -4:2.5 -3:2.4 -2:2.4 -1:2.6 +0:3.5 +1:3.4 +2:3.4 +3:1.6 +4:1.1 +5:1.3 +6:1.2
+ACM    home country matches 179 busiest hour +1 | -6:1.7 -5:1.9 -4:1.7 -3:1.8 -2:1.8 -1:1.8 +0:2.0 +1:2.2 +2:1.9 +3:1.5 +4:1.4 +5:1.3 +6:1.2
+ASR    europe       matches  62 busiest hour -1 | -6:2.3 -5:2.9 -4:2.8 -3:2.6 -2:2.5 -1:3.5 +0:3.2 +1:3.3 +2:2.4 +3:1.7 +4:1.8 +5:1.3 +6:1.5
+ASR    home country matches 176 busiest hour +1 | -6:1.8 -5:1.8 -4:1.9 -3:1.7 -2:1.6 -1:2.0 +0:1.9 +1:2.3 +2:2.2 +3:1.7 +4:1.7 +5:1.6 +6:1.4
+ATM    europe       matches  40 busiest hour -4 | -6:2.9 -5:2.5 -4:3.4 -3:3.1 -2:2.7 -1:3.0 +0:3.2 +1:3.2 +2:2.7 +3:1.5 +4:1.4 +5:1.6 +6:1.2
+ATM    home country matches 186 busiest hour +1 | -6:1.9 -5:1.8 -4:1.8 -3:1.8 -2:1.8 -1:1.9 +0:1.8 +1:2.0 +2:1.8 +3:1.4 +4:1.3 +5:1.2 +6:1.1
+BAR    europe       matches  44 busiest hour +0 | -6:2.5 -5:2.3 -4:3.1 -3:2.2 -2:2.2 -1:2.3 +0:3.5 +1:2.9 +2:3.0 +3:1.8 +4:1.2 +5:1.3 +6:1.0
+BAR    home country matches 187 busiest hour +1 | -6:1.8 -5:1.8 -4:1.4 -3:1.7 -2:1.8 -1:1.8 +0:2.1 +1:2.6 +2:2.5 +3:1.8 +4:1.3 +5:1.3 +6:1.3
+CITY   europe       matches  54 busiest hour +1 | -6:3.1 -5:3.0 -4:2.7 -3:2.5 -2:3.2 -1:2.5 +0:4.6 +1:6.3 +2:3.3 +3:1.6 +4:1.9 +5:1.5 +6:1.8
+CITY   home country matches 206 busiest hour +0 | -6:1.7 -5:1.7 -4:2.0 -3:1.9 -2:2.0 -1:2.0 +0:2.7 +1:2.5 +2:2.6 +3:1.9 +4:1.8 +5:1.5 +6:1.5
+JUV    europe       matches  36 busiest hour +0 | -6:3.0 -5:2.4 -4:2.2 -3:2.2 -2:2.1 -1:2.2 +0:4.0 +1:3.6 +2:1.9 +3:1.2 +4:1.6 +5:1.0 +6:0.9
+JUV    home country matches 190 busiest hour +2 | -6:1.6 -5:2.0 -4:1.7 -3:1.8 -2:1.9 -1:1.7 +0:1.9 +1:2.0 +2:2.0 +3:1.5 +4:1.5 +5:1.1 +6:1.3
+LAZIO  europe       matches  40 busiest hour -6 | -6:1.9 -5:1.8 -4:1.6 -3:1.5 -2:1.6 -1:1.6 +0:1.6 +1:1.3 +2:1.3 +3:1.1 +4:1.1 +5:1.0 +6:1.0
+LAZIO  home country matches 181 busiest hour +0 | -6:1.9 -5:2.0 -4:1.9 -3:1.9 -2:1.6 -1:2.0 +0:2.1 +1:1.9 +2:1.6 +3:1.3 +4:1.4 +5:1.4 +6:1.3
+PORTO  europe       matches  42 busiest hour -4 | -6:2.4 -5:3.0 -4:3.7 -3:3.4 -2:1.8 -1:2.3 +0:1.6 +1:1.7 +2:2.2 +3:1.1 +4:1.5 +5:1.2 +6:1.3
+PORTO  home country matches 154 busiest hour -1 | -6:1.9 -5:1.9 -4:1.6 -3:1.9 -2:1.6 -1:2.0 +0:1.7 +1:1.6 +2:1.6 +3:1.7 +4:1.1 +5:1.1 +6:1.1
+PSG    europe       matches  46 busiest hour +1 | -6:4.1 -5:3.3 -4:3.2 -3:3.3 -2:3.4 -1:3.8 +0:4.5 +1:8.2 +2:3.3 +3:2.1 +4:1.9 +5:1.7 +6:1.4
+PSG    home country matches 165 busiest hour +1 | -6:1.6 -5:1.7 -4:1.8 -3:1.7 -2:1.7 -1:1.9 +0:2.1 +1:2.1 +2:1.6 +3:1.3 +4:1.1 +5:1.1 +6:0.9
+SANTOS home country matches 190 busiest hour -6 | -6:2.1 -5:1.7 -4:1.6 -3:1.7 -2:1.5 -1:1.4 +0:1.6 +1:1.4 +2:1.2 +3:1.0 +4:1.2 +5:1.1 +6:1.2
+
+== 2. Matches with a tradable coin (first bar at least 9 days earlier) 1781 | without a clock 0 | at least 100,000 dollars traded in the day before kick-off's last hour x 24: 1746
+utc     2021  2022  2023  2024
+coin                          
+ACM       40    44    54    52
+ASR       55    49    58    55
+ATM       49    49    50    55
+BAR       29    49    54    52
+CITY      11    53    62    56
+JUV       57    47    53    50
+LAZIO     12    44    54    50
+PORTO      6    42    43    45
+PSG       52    43    47    46
+SANTOS     0    38    38    38
+by year {2021: 311, 2022: 458, 2023: 513, 2024: 499} Europe's cups {2021: 62, 2022: 87, 2023: 88, 2024: 90}
+traded in the hour of entry and of exit, dollars, median 40999 48675 lowest tenth 9888 10071
+
+== 3. Half-spread paid, basis points (mean of 5-minute bars: what buyers paid over what sellers got, halved)
+year    2020  2021  2022  2023  2024
+coin                                
+ACM      NaN   6.2   4.4   4.4   3.9
+ASR      7.7   8.1   4.5   4.5   3.5
+ATM     11.4   7.0  10.8   5.9   3.6
+BAR      NaN   5.4   8.9   7.4   3.4
+CITY     NaN   6.1   7.1   6.9   3.1
+JUV     12.8   6.1   9.5   5.3   3.2
+LAZIO    NaN   3.0   2.6   2.3   3.3
+PORTO    NaN   3.2   1.8   2.3   3.5
+PSG     12.7   5.2   5.6   6.4   3.3
+SANTOS   NaN   5.6   2.6   2.0   2.6
+dollars a day, median, thousands
+year       2020    2021    2022    2023    2024
+coin                                           
+ACM         NaN  2011.0   973.0   475.0   844.0
+ASR      6854.0  1323.0  1123.0   600.0  1427.0
+ATM     10625.0  2271.0   811.0   620.0  1051.0
+BAR         NaN  2312.0   972.0   641.0  1370.0
+CITY        NaN  2245.0  1334.0   696.0  1059.0
+JUV      2857.0  2236.0   983.0   592.0   930.0
+LAZIO       NaN  6954.0  3606.0   937.0  1578.0
+PORTO       NaN  4892.0  3546.0   896.0  1285.0
+PSG      5171.0  3986.0  1611.0   582.0  1354.0
+SANTOS      NaN  2625.0  3794.0  1494.0  3034.0
+
+== 4. Scatter of the 48 hours before kick-off, centred within the year
+cost of a round trip, 10 bp fee a side and the half-spread of the coin: mean 31 bp
+alone                    all            cases 1781 in 179 weeks | scatter  8.6% | error 0.39% | seen in 80 of 100: 0.97% | chance at 0.3% 19, 0.5% 36, 1.0% 82, 1.5% 99
+alone                    Europe's cups  cases  327 in  60 weeks | scatter  8.6% | error 0.74% | seen in 80 of 100: 1.83% | chance at 0.3% 11, 0.5% 17, 1.0% 39, 1.5% 65
+against the other clubs  all            cases 1489 in 179 weeks | scatter  6.4% | error 0.30% | seen in 80 of 100: 0.75% | chance at 0.3% 26, 0.5% 51, 1.0% 95, 1.5% 100
+against the other clubs  Europe's cups  cases  269 in  60 weeks | scatter  5.3% | error 0.41% | seen in 80 of 100: 1.02% | chance at 0.3% 18, 0.5% 34, 1.0% 79, 1.5% 98

@@ -1,0 +1,14 @@
+# Chances of the words of ma_gmx_follow, gate A on the fifty best; arguments 0.157 0.022; centred random books, no result of the rule
+true net a year | gap a month | stopped at A | at B | words of the read
+scatter times 1.0
+   20% | 1.19% | 11 | 3 | {'SHOWN': 62, 'of these 10% a year or more': 55, 'AGAINST': 1, 'NOT SHOWN': 23} | read alone 72
+   10% | 0.86% | 26 | 13 | {'SHOWN': 17, 'of these 10% a year or more': 15, 'AGAINST': 8, 'NOT SHOWN': 35} | read alone 29
+    5% | 0.69% | 37 | 21 | {'SHOWN': 5, 'of these 10% a year or more': 4, 'AGAINST': 12, 'NOT SHOWN': 25} | read alone 13
+    0% | 0.52% | 49 | 26 | {'SHOWN': 1, 'of these 10% a year or more': 1, 'AGAINST': 13, 'NOT SHOWN': 11} | read alone 4
+  -16% | 0.00% | 81 | 18 | {'SHOWN': 0, 'of these 10% a year or more': 0, 'AGAINST': 1, 'NOT SHOWN': 0} | read alone 0
+scatter times 1.5
+   20% | 1.19% | 11 | 10 | {'SHOWN': 34, 'of these 10% a year or more': 31, 'AGAINST': 5, 'NOT SHOWN': 40} | read alone 43
+   10% | 0.86% | 27 | 21 | {'SHOWN': 9, 'of these 10% a year or more': 8, 'AGAINST': 12, 'NOT SHOWN': 32} | read alone 17
+    5% | 0.69% | 37 | 25 | {'SHOWN': 3, 'of these 10% a year or more': 3, 'AGAINST': 14, 'NOT SHOWN': 20} | read alone 9
+    0% | 0.52% | 49 | 27 | {'SHOWN': 1, 'of these 10% a year or more': 1, 'AGAINST': 13, 'NOT SHOWN': 11} | read alone 4
+  -16% | 0.00% | 81 | 16 | {'SHOWN': 0, 'of these 10% a year or more': 0, 'AGAINST': 2, 'NOT SHOWN': 0} | read alone 0

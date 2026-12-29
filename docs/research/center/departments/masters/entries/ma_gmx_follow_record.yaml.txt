@@ -1,0 +1,28 @@
+# Drafts for the head. Series: $QUANTDESK_STORE/nl_results/ma_gmx_follow/record_daily.csv (date, net, net_2x, gross, rf, exposure), 1 October 2023 to 30 November 2026.
+# config/research_records.yaml
+  ma_gmx_follow:
+    name: "Following the best traders of GMX at Binance"
+    files: [ma_gmx_follow/record_daily.csv]
+    split: ["2023-10-01", "2024-12-31", "2025-01-01", "2026-11-30"]
+    calendar: true
+    check: [0.73, -1.79]                            # Sharpe ratio above T-bills, net
+    benchmark: null
+    caveats:
+      - "The gain to the end of 2024 was the rise of the coins: the same coins in the usual proportions made as much without the choice of traders."
+      - "In 2025 and 2026 the account stood 75% below its top, fully paid; with a loan it would have been closed by force."
+      - "The stakes are fixed and not adjusted to gains and losses, so keeping all places full would have taken fresh money."
+# config/audit_verdicts.yaml
+  ma_gmx_follow: {verdict: retire, by: lead, date: "2026-12-29", reason: "Lead's advice after the test, not the audit's: following earlier winners lost a third of the account a year in 2025 and 2026, and their record did not carry over."}
+# site/assets/strategy-notes.js
+  ma_gmx_follow: {
+    summary: "Copies each month the 50 traders with the best record on the exchange GMX, a few minutes behind them, at Binance.",
+    steps: [
+      "On the first of the month every busy account that usually holds for 12 hours or more gets a score from the past six months.",
+      "The best 50 are followed with 1,250 dollars each, fully paid.",
+      "A new position is bought or sold short at the first 5-minute price at least 60 seconds after the trader's own.",
+      "It is closed when the trader has halved the position, at the latest after 30 days.",
+      "Full result: docs/research/next-level/results/ma_gmx_follow/RESULT.md.",
+    ],
+    why: "Every trade on this exchange is public. If some traders are better and stay better, a follower could share in it.",
+    risks: "A good record did not carry over, copying costs about 15% of the account a year, and the account follows the coin market up and down.",
+  },

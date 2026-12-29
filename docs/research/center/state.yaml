@@ -91,9 +91,21 @@ rounds:
   closed: '2026-12-29T02:59:30+00:00'
 - id: masters-r02
   department: masters
-  stage: testing
+  stage: closed
   started: '2026-12-29T02:59:30+00:00'
+  outcome: useful_negative
+  feedback: Following the 50 traders with the best public record on GMX lost 33% of the account a year in 2025 and
+    2026; past winners did not go on winning.
+  closed: '2026-12-29T07:15:41+00:00'
 - id: cross_asset-r02
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-29T04:55:50+00:00'
+  outcome: useful_negative
+  feedback: 'New data found and proved: daily holdings of all accounts on Hyperliquid; football club coins before
+    a match fell in the attack.'
+  closed: '2026-12-29T06:46:14+00:00'
+- id: crypto-r03
+  department: crypto
+  stage: scouting
+  started: '2026-12-29T06:46:52+00:00'

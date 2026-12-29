@@ -1,0 +1,45 @@
+changes 1961707 accounts 150558
+volume in coins without a contract at Binance 0.0002
+closed positions 672820 middle life h 2.1
+eligible accounts by least middle holding time of the last six months:
+          all   2 h  12 h  24 h
+2023-10   467   383   172    90
+2023-11   894   695   300   172
+2023-12  1227   933   424   246
+2024-01  1353  1079   531   304
+2024-02  1451  1121   571   328
+2024-03  1095   855   463   269
+2024-04  1676  1110   556   324
+2024-05  1313   878   455   284
+2024-06  1035   741   369   215
+2024-07   890   669   305   199
+2024-08  1279   850   409   253
+2024-09  1399   902   435   287
+2024-10  1179   727   325   216
+2024-11  1273   856   416   276
+2024-12  2290  1527   777   502
+eligible (12 h) accounts with half their openings within 10 s of another's: [0. 0. 0. 0.]
+coins 91 bars 149473
+chosen month: share of the pool that opens or holds anything 0.8 | scatter of a month's lead between accounts 0.093
+  scatter of the monthly rank correlation, dealt at random 0.044
+  scatter of the monthly rank correlation, share of longs 0.124
+  scatter of the monthly rank correlation, middle holding time 0.06
+  scatter of the monthly rank correlation, volume 0.038
+all 25 {'orders': 14.606, 'traded': 0.592, 'cost': 0.15, 'gross': 0.196, 'most': 0.548, 'net': 0.116, 'swing book': 0.105, 'error book': 0.084, 'swing lead': 0.075, 'error lead': 0.059}
+all 50 {'orders': 28.682, 'traded': 1.216, 'cost': 0.309, 'gross': 0.347, 'most': 0.858, 'net': 0.245, 'swing book': 0.191, 'error book': 0.148, 'swing lead': 0.108, 'error lead': 0.083}
+all 100 {'orders': 47.771, 'traded': 2.007, 'cost': 0.507, 'gross': 0.511, 'most': 0.989, 'net': 0.376, 'swing book': 0.269, 'error book': 0.208, 'swing lead': 0.137, 'error lead': 0.113}
+12 h 25 {'orders': 9.515, 'traded': 0.315, 'cost': 0.079, 'gross': 0.256, 'most': 0.601, 'net': 0.151, 'swing book': 0.122, 'error book': 0.094, 'swing lead': 0.081, 'error lead': 0.063}
+12 h 50 {'orders': 18.532, 'traded': 0.622, 'cost': 0.157, 'gross': 0.43, 'most': 0.895, 'net': 0.277, 'swing book': 0.207, 'error book': 0.161, 'swing lead': 0.119, 'error lead': 0.09}
+12 h 100 {'orders': 25.183, 'traded': 0.788, 'cost': 0.199, 'gross': 0.538, 'most': 0.932, 'net': 0.363, 'swing book': 0.256, 'error book': 0.196, 'swing lead': 0.128, 'error lead': 0.098}
+24 h 25 {'orders': 8.359, 'traded': 0.258, 'cost': 0.065, 'gross': 0.275, 'most': 0.602, 'net': 0.123, 'swing book': 0.115, 'error book': 0.091, 'swing lead': 0.087, 'error lead': 0.065}
+24 h 50 {'orders': 15.786, 'traded': 0.471, 'cost': 0.12, 'gross': 0.451, 'most': 0.883, 'net': 0.275, 'swing book': 0.198, 'error book': 0.156, 'swing lead': 0.117, 'error lead': 0.091}
+24 h 100 {'orders': 20.895, 'traded': 0.571, 'cost': 0.146, 'gross': 0.508, 'most': 0.923, 'net': 0.29, 'swing book': 0.213, 'error book': 0.167, 'swing lead': 0.126, 'error lead': 0.092}
+scatter of a month's gap: mean lead of fifty accounts less that of the rest of the pool
+  dealt at random, most 0.0157
+  dealt at random, least 0.0106
+  share of longs, most 0.0222
+  share of longs, least 0.0166
+  middle holding time, most 0.0119
+  middle holding time, least 0.0166
+  volume, most 0.0135
+  volume, least 0.0166

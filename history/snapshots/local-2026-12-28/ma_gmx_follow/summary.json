@@ -1,0 +1,67 @@
+{
+ "id": "ma_gmx_follow",
+ "name": "Following the best traders of GMX at Binance",
+ "verdict": "no_edge",
+ "verdict_text": "Copying the 50 traders with the best record on one crypto exchange lost a third of the account a year in 2025 and 2026. A good record did not carry over, and copying costs came on top. Positive, but the 95% range includes zero: luck explains it as well.",
+ "metric": "sharpe",
+ "point": 0.7459253398164066,
+ "lo": -1.2158099732965706,
+ "hi": 2.3902875136646826,
+ "double_cost": 0.15179581760905897,
+ "deflated_sharpe": 0.09579298909183004,
+ "n_trials": 34,
+ "period": [
+  "2023-10-02",
+  "2024-12-31"
+ ],
+ "source": "ext/ma_gmx_accounts (5.59 million position changes, 176,102 accounts, private numbers, losers included); ext/crypto_archive (Binance USD-margined perpetuals, 5-minute bars, funding)",
+ "run_date": "2026-12-29",
+ "universe": "crypto perpetuals, all accounts of GMX version 2 including those that lost everything",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "The gain to the end of 2024 was the rise of the coins: the same coins in the usual proportions made as much without the choice of traders.",
+  "In 2025 and 2026 the account stood 75% below its top, fully paid; with a loan it would have been closed by force.",
+  "The stakes are fixed and not adjusted to gains and losses, so keeping all places full would have taken fresh money."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.7459253398164066,
+ "total_sharpe": 0.9569973994579657,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "other_premia",
+ "result_doc": "docs/research/next-level/results/ma_gmx_follow/RESULT.md",
+ "holdout": {
+  "period": [
+   "2025-01-02",
+   "2026-11-30"
+  ],
+  "point": -1.8823662230812275,
+  "lo": -3.190529612948597,
+  "hi": -0.5471374595174623,
+  "double_cost": -2.65971194245804,
+  "excess_sharpe": -1.8823662230812275,
+  "total_sharpe": -1.681046375607952,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-29",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: following earlier winners lost a third of the account a year in 2025 and 2026, and their record did not carry over."
+ }
+}

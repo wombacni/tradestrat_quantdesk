@@ -1,0 +1,331 @@
+{
+ "plan": "ma_gmx_follow",
+ "step": "step_b",
+ "frozen": {
+  "sha256": "00d733ac4beda2dededa40e9b21959d6de8f2b660a7b3e46d991caffbba07335",
+  "commit": "7e7e3604738bc477b620443fb72d327e0e1310a8"
+ },
+ "mended": {},
+ "data": {
+  "changes": {
+   "months": 17,
+   "rows": 1961707,
+   "changes above zero": 1859660,
+   "accounts": 150558,
+   "size in markets not in the list": 0.00020775631487246704
+  },
+  "market": {
+   "contracts": 91,
+   "bars": 8403433,
+   "silent bars inside": 1156,
+   "missing bars inside": 0,
+   "contracts that ended": 2
+  },
+  "changes, content": "5581a057e15d0e9f",
+  "archive, names and sizes": "943b2f648e1b3b7a",
+  "archive files": 1955
+ },
+ "passed": true,
+ "gate": 0.022848613838372743,
+ "figures": {
+  "days": 458,
+  "from": "2023-10-01",
+  "to": "2024-12-31",
+  "sum of money": 0.29271512148297507,
+  "forms": {
+   "main": {
+    "a year": 0.23327733480630108,
+    "largest loss": -0.2294179293651948,
+    "swing": 0.2508354241825092,
+    "lead": {
+     "weeks": 61,
+     "year": 0.02774030396663812,
+     "error": 0.09988811440117319,
+     "t": 0.2777137613713159,
+     "p": 0.3910933979000208
+    },
+    "money at work": 0.46440169807577675,
+    "most money at work": 0.8589509272890655,
+    "orders a day": 16.790393013100438,
+    "turnover a year": 207.07232425986797,
+    "cost a year": 0.14332629515312945,
+    "days invested": 1.0,
+    "left out for lack of room": 202
+   },
+   "costs twice": {
+    "a year": 0.08995103965317158,
+    "largest loss": -0.30864870087198637,
+    "swing": 0.25077627614966586,
+    "lead": {
+     "weeks": 61,
+     "year": -0.1108098763448503,
+     "error": 0.10023606701554943,
+     "t": -1.1054890683975116,
+     "p": 0.8633195479087961
+    },
+    "money at work": 0.46440169807577675,
+    "most money at work": 0.8589509272890655,
+    "orders a day": 16.790393013100438,
+    "turnover a year": 207.07232425986797,
+    "cost a year": 0.2866525903062589,
+    "days invested": 1.0,
+    "left out for lack of room": 202
+   },
+   "one hour instead of 60 seconds": {
+    "a year": 0.21747999871744564,
+    "largest loss": -0.2434003781017827,
+    "swing": 0.24837437482037794,
+    "lead": {
+     "weeks": 61,
+     "year": -0.014150458203770238,
+     "error": 0.0867528272093585,
+     "t": -0.16311235793643106,
+     "p": 0.5645109392160972
+    },
+    "money at work": 0.46349258880071853,
+    "most money at work": 0.8637401209187878,
+    "orders a day": 16.663755458515283,
+    "turnover a year": 206.0950447991717,
+    "cost a year": 0.1426240276314508,
+    "days invested": 1.0,
+    "left out for lack of room": 217
+   },
+   "25 accounts": {
+    "a year": 0.19222702319393759,
+    "largest loss": -0.0800867011120619,
+    "swing": 0.1516636830083646,
+    "lead": {
+     "weeks": 61,
+     "year": 0.08657883813594346,
+     "error": 0.07256608382614364,
+     "t": 1.1931033558786504,
+     "p": 0.11876276231742361
+    },
+    "money at work": 0.29298493115904944,
+    "most money at work": 0.6526754485056435,
+    "orders a day": 9.292576419213974,
+    "turnover a year": 118.12569664897613,
+    "cost a year": 0.08272381075679451,
+    "days invested": 1.0,
+    "left out for lack of room": 1
+   },
+   "100 accounts": {
+    "a year": 0.14295184191680987,
+    "largest loss": -0.27395905210601407,
+    "swing": 0.26035519135697244,
+    "lead": {
+     "weeks": 61,
+     "year": -0.09677435033000543,
+     "error": 0.11454686597887283,
+     "t": -0.8448450291765697,
+     "p": 0.79922316078173
+    },
+    "money at work": 0.5434857626141063,
+    "most money at work": 0.9488192237166031,
+    "orders a day": 23.986899563318776,
+    "turnover a year": 272.5403863221123,
+    "cost a year": 0.18770834259788147,
+    "days invested": 1.0,
+    "left out for lack of room": 3325
+   },
+   "without the best account": {
+    "a year": 0.16817226693187445,
+    "largest loss": -0.22776771265243778,
+    "swing": 0.24112739949708892,
+    "lead": {
+     "weeks": 61,
+     "year": -0.025870821098415205,
+     "error": 0.10877888907969557,
+     "t": -0.237829429196149,
+     "p": 0.5935881546713457
+    },
+    "money at work": 0.46057299159378173,
+    "most money at work": 0.8589509272890655,
+    "orders a day": 16.90174672489083,
+    "turnover a year": 208.19257578397009,
+    "cost a year": 0.1441078205907092,
+    "days invested": 1.0,
+    "left out for lack of room": 191
+   },
+   "without the best month": {
+    "a year": 0.05658526128350991,
+    "largest loss": -0.22309274940071083,
+    "swing": 0.23335318583426992,
+    "lead": {
+     "weeks": 57,
+     "year": 0.02190343515888351,
+     "error": 0.10436913807201716,
+     "t": 0.2098650574633435,
+     "p": 0.41726733002578403
+    },
+    "money at work": 0.4575305055487125,
+    "most money at work": 0.8589509272890655,
+    "orders a day": 15.992990654205608,
+    "turnover a year": 200.62126209361307,
+    "cost a year": 0.13780791396552994,
+    "days invested": 1.0,
+    "left out for lack of room": 202,
+    "which": "2024-11"
+   },
+   "without the best coin": {
+    "a year": 0.13316163497375366,
+    "largest loss": -0.23374361820178305,
+    "swing": 0.2335319660673718,
+    "lead": {
+     "weeks": 61,
+     "year": -0.07375796802426561,
+     "error": 0.11549095971837499,
+     "t": -0.6386471131950467,
+     "p": 0.7372585193988549
+    },
+    "money at work": 0.4579107875119096,
+    "most money at work": 0.8589509272890655,
+    "orders a day": 16.53711790393013,
+    "turnover a year": 205.0724943719756,
+    "cost a year": 0.1412623983336235,
+    "days invested": 1.0,
+    "left out for lack of room": 187,
+    "which": "1000PEPEUSDT"
+   },
+   "long alone": {
+    "a year": 0.4409555889517652,
+    "largest loss": -0.3196971961822963,
+    "swing": 0.3489273382183211,
+    "lead": {
+     "weeks": 61,
+     "year": 0.05712047332497849,
+     "error": 0.0846020660664429,
+     "t": 0.6751664111857325,
+     "p": 0.25108187060151005
+    },
+    "money at work": 0.5504613222724797,
+    "most money at work": 0.9098611898726988,
+    "orders a day": 10.7882096069869,
+    "turnover a year": 135.038805849598,
+    "cost a year": 0.09391558219434935,
+    "days invested": 1.0,
+    "left out for lack of room": 0
+   },
+   "short alone": {
+    "a year": -0.20805794788109122,
+    "largest loss": -0.3501974773079425,
+    "swing": 0.1514924685914528,
+    "lead": {
+     "weeks": 61,
+     "year": -0.029783210328251784,
+     "error": 0.06470980616217661,
+     "t": -0.46025806743430336,
+     "p": 0.6765026497573484
+    },
+    "money at work": 0.2194512308210904,
+    "most money at work": 0.5173360642547072,
+    "orders a day": 6.288209606986899,
+    "turnover a year": 72.88715044659607,
+    "cost a year": 0.04993380175698596,
+    "days invested": 1.0,
+    "left out for lack of room": 0
+   },
+   "with a loan, stakes doubled": {
+    "a year": 0.4667893500876824,
+    "largest loss": -0.45895097098611076,
+    "swing": 0.5016081500934159,
+    "lead": {
+     "weeks": 61,
+     "year": 0.055868737479786365,
+     "error": 0.19975747015030149,
+     "t": 0.27968284459024045,
+     "p": 0.3903413800395083
+    },
+    "money at work": 0.9287631998520446,
+    "most money at work": 1.717901854578131,
+    "orders a day": 16.820960698689955,
+    "turnover a year": 414.20746171701563,
+    "cost a year": 0.28669551408276595,
+    "days invested": 1.0,
+    "left out for lack of room": 202,
+    "closed by force": "no"
+   }
+  },
+  "sharpe above T-bills": {
+   "sharpe": 0.7265504376378276,
+   "lo": -1.0595946297338141,
+   "hi": 2.3835388238435606
+  },
+  "beside": {
+   "the book's usual weights, no costs": {
+    "a year": 0.2428027117565415,
+    "largest loss": -0.17587312911947686,
+    "swing": 0.22342785228761367
+   },
+   "bitcoin, same money at work": {
+    "a year": 0.38298084796340415,
+    "largest loss": -0.20678344840350193,
+    "swing": 0.25159187773804786
+   },
+   "simple trend book, no costs": {
+    "a year": 0.29103573598040305,
+    "largest loss": -0.2357933421154106,
+    "swing": 0.2536429566082204,
+    "lead of the book over it": {
+     "weeks": 61,
+     "year": -0.026129110234182903,
+     "error": 0.2643028809377626,
+     "t": -0.09886048211610572,
+     "p": 0.5392107015213621
+    }
+   }
+  },
+  "stretches": {
+   "2023": {
+    "days": 92,
+    "money": 0.07788291991368672,
+    "largest loss": -0.04825197657107565,
+    "lead": 0.00784150749994712,
+    "usual weights": 0.10891134828691865,
+    "bitcoin": 0.14504002228378948,
+    "money at work": 0.375950476464871
+   },
+   "2024": {
+    "days": 366,
+    "money": 0.21483220156928826,
+    "largest loss": -0.22941792936519478,
+    "lead": 0.019076037569916625,
+    "usual weights": 0.19575616399937162,
+    "bitcoin": 0.3355222472154956,
+    "money at work": 0.4866353384807038
+   },
+   "2023 second half": {
+    "days": 92,
+    "money": 0.07788291991368672,
+    "largest loss": -0.04825197657107565,
+    "lead": 0.00784150749994712,
+    "usual weights": 0.10891134828691865,
+    "bitcoin": 0.14504002228378948,
+    "money at work": 0.375950476464871
+   },
+   "2024 first half": {
+    "days": 182,
+    "money": 0.0795163382951628,
+    "largest loss": -0.1483403243971833,
+    "lead": 0.03391668387020323,
+    "usual weights": 0.0455996544249595,
+    "bitcoin": 0.14648432396952477,
+    "money at work": 0.490104717533893
+   },
+   "2024 second half": {
+    "days": 184,
+    "money": 0.13531586327412548,
+    "largest loss": -0.11896764153132455,
+    "lead": -0.014840646300286562,
+    "usual weights": 0.15015650957441212,
+    "bitcoin": 0.18903792324597085,
+    "money at work": 0.48320367006939713
+   }
+  },
+  "chosen accounts that look like one above them, all months": 0,
+  "chosen a month, least and most": [
+   50,
+   50
+  ]
+ }
+}

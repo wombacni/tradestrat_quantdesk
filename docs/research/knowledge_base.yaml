@@ -11708,3 +11708,91 @@ entries:
   - docs/research/center/departments/models/notes/models-r02_checker_v2.md
   - docs/research/center/departments/models/notes/models-r02_reader_v2.md
   - docs/research/next-level/registry.csv
+
+- id: ca_club_coins
+  title: Holding a football club's coin over the two days before its match
+  family: calendar
+  group: exploratory
+  status: exploratory
+  asset_class: crypto spot, ten football club coins
+  horizon: 48 hours
+  period: 2021-01-01 to 2024-12-31
+  tested_on: '2026-12-29'
+  idea: Buy the club's coin on Binance 48 hours before kick-off, sell in the last hour before kick-off, each match with its own fully paid stake.
+  idea_source: Lead of cross_asset; inferred from published rising volume before and falling prices during and after matches (Ante, Schellinger, Demir 2024, abstract; Demir, Ersan, Popesko 2022)
+  reason: Fans own the coin for the match day and might pay up before it. No source gave a size.
+  data: ext/crypto_archive (Binance spot, 5-minute bars), ext/ca_football (openfootball, public domain)
+  data_read:
+  - Binance spot, ten club coins, 5-minute bars | 2021-01-01 to 2024-12-31 | one screen, then 86 descriptions of the skeptic and the lead
+  locked_read: none; 2025 and 2026 not opened
+  benchmark: the same coin over 48 hours without a match; coins of clubs without a match in the same hours
+  plain: Football club coins rose a little in the two days before a match, but coins of clubs that were not playing rose just as much. It is not the match, and trading in them is too thin for real money.
+  result: >-
+    1,781 matches in 179 weeks. Net of 5 bp a side and the measured half-spread +0.75% a case (error 0.41 by weeks, one-sided p 0.033); 2021 +2.77%, 2022 -0.53%, 2023 +0.80%, 2024 +0.62%; without the ten largest cases +0.33%. At 10 bp a side
+    +0.65%, p 0.056. Against the same coin without a match +0.60, p 0.078. Against coins of clubs without a match in the same hours -0.01 points (error 0.28, 1,318 cases; the lead's stricter own check -0.13, error 0.49, 938 cases). In dollars on 25,000:
+    +38,894, -4,972, +24, +9,453 by year; largest fall 11,407 dollars, 46% of the starting account. Calendars moved by whole weeks pass the same bar in 8 of 100 cases.
+  verdict: >-
+    Screened, no tier. Passed the two conditions written beforehand, thinly, and fell in the attack: the gain belongs to the class of coins and to 2021, not to the match. An effect of half a point is not excluded.
+  failure_class: benchmark_beta
+  trials: 1
+  reopen_if: Club coins get perpetuals with real trading, so that the published fall during and after matches can be sold short; or a class of coins with more trade and the same public calendar appears.
+  notes: >-
+    The second condition of the plan asked only that the case beat its comparison and named no error; it was nearly empty. The comparison with idle clubs should have been the plan's own.
+  sources:
+  - docs/research/center/departments/cross_asset/rounds/cross_asset-r02.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r02_club_screen.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r02_club_skeptic.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r02_club_checker.md
+  - docs/research/next-level/data/ca_football.md
+  - scripts/research/center/cross_asset/trials.csv
+  links:
+    code: scripts/research/center/cross_asset/club_screen.py
+    result: docs/research/center/departments/cross_asset/rounds/cross_asset-r02.md
+
+- id: ma_gmx_follow
+  title: Following each month the 50 accounts with the best record on GMX, a few minutes later at Binance
+  family: other_premia
+  group: followups
+  status: preregistered
+  asset_class: crypto perpetuals, all accounts of GMX version 2 including those that lost everything
+  horizon: from the account's entry until it has halved the position, at most 30 days
+  period: 2023-10-01 to 2024-12-31 (steps A and B); 2025-01-01 to 2026-11-30 (the read)
+  tested_on: '2026-12-29'
+  idea: >-
+    On an exchange that runs on a blockchain every trade of every account is public. Each month score the accounts that usually hold for 12 hours or more by what a follower would have earned beyond their usual positions in the two, four and six months before, and follow the best 50 with a fixed, fully paid stake of 1,250 dollars each at Binance,
+    in at the first 5-minute close at least 60 seconds later.
+  idea_source: Zhai 2026 (arXiv 2608.04373), rankings of Hyperliquid wallets last from ten days to the next ten; Barber, Lee, Liu, Odean 2014, a few day traders go on winning. Against it a study of 2018 on a social trading platform
+  reason: If a few traders time coins better than others and go on doing so, somebody who sees their trades within a minute can share the later part of the move; late traders at Binance pay.
+  data: ext/ma_gmx_accounts (5.59 million position changes, 176,102 accounts, private numbers, losers included); ext/crypto_archive (Binance USD-margined perpetuals, 5-minute bars, funding)
+  data_read:
+  - ext/ma_gmx_accounts with ext/crypto_archive | 2023-08-01 to 2024-12-31 | development, each step once after the freeze; 1 in 32 accounts left out because seen before
+  - ext/ma_gmx_accounts with ext/crypto_archive | 2025-01-01 to 2026-11-30 | the one locked read, 29 December 2026; afterwards two further looks without a verdict (gap by month, books dealt at random)
+  locked_read: 2025-01-01 to 2026-11-30, once, 29 December 2026 (locked_reads.csv)
+  benchmark: the book's own usual positions, the same coins at the mean net position of the 28 days before, without costs
+  headline:
+    value: -28.6
+    lo: -45.6
+    hi: -11.5
+    metric: lead over the book's usual positions in the read, per cent of the account a year after costs (95% interval, whole weeks)
+  plain: Copying the 50 traders with the best record on one crypto exchange lost a third of the account a year in 2025 and 2026. A good record did not carry over, and copying costs came on top.
+  result: >-
+    Read: -33.0% of 25,000 dollars a year after costs, largest loss 74.7%, fully paid; lead -28.6% a year (error 8.6, t -3.32, 99 weeks), before costs -13.0% (-30 to +4). With a loan closed by force on 5 June 2026. Usual positions alone -6.1%, bitcoin with the same money at work -7.2%. 2025 -28.4%, 2026 to November -34.7%. An hour later -30.6%.
+    Development: +23.3% a year, largest loss 22.9%, but the usual positions alone +24.3% and bitcoin +38.3%; lead +2.8% (error 10). The fifty best less the other accounts: +0.55 points a month to 2024, -0.98 after, -0.38 over all 38 months (-0.95 to +0.20). Fifty accounts dealt at random led by -21% and -18% a year.
+  verdict: >-
+    AGAINST by the frozen plan; Tier C. A true lead of zero or more is ruled out. Shown is that following does not pay, not that earlier winners lose afterwards: before costs the lead cannot be told from zero.
+  failure_class: no_gross_edge
+  trials: 34
+  config: config/research/ma_gmx_follow.yaml
+  reopen_if: >-
+    Another exchange with all accounts in the data, the losers included, and a reason why skill should last there; or months from December 2026 on. Other look-backs, holding times or numbers of accounts on GMX to November 2026 are no new test, and neither is a trade against the followed accounts.
+  notes: >-
+    Two gates were passed by a hair in development; made-up accounts without skill pass both in 4 to 14 of 100. The first gate was changed twice before any figure: a rank correlation over all accounts misses skill held by few. Read by the checker, rebuilt by him with own code, every day equal; the skeptic found no error. Not tested: accounts that hold
+    under 12 hours, copying on GMX itself, copying sizes. Closest entries: coin_neutral (Binance's ratio of large accounts as one of eight signals), ma_event_favourites (card only).
+  sources:
+  - docs/research/next-level/results/ma_gmx_follow/RESULT.md
+  - docs/research/next-level/results/ma_gmx_follow/result.json
+  - docs/research/next-level/prereg/ma_gmx_follow.md
+  links:
+    code: scripts/research/center/masters/follow
+    prereg: docs/research/next-level/prereg/ma_gmx_follow.md
+    result: docs/research/next-level/results/ma_gmx_follow/RESULT.md

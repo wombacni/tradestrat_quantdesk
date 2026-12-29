@@ -26,8 +26,8 @@ traps: >
   Known once followed: result by year, and with the delay at 1, 2 and 24 hours. Ten accounts hold about half of all gains, so dollar sums are never used.
 stop: >
   Step A first, no book: rank correlation between the past score and the next month's follower gain under 0.05, or the best fifth no better than the middle, ends it. Then a loss at double cost, one account or one month carrying the result, or no lead over bitcoin at the same exposure.
-status: approved
+status: tested
 decision: >-
   Head, 29 December 2026: a pre-registered test in two steps. Step A, do winners go on winning, measured by what a follower would have got at Binance. A follower's book only if A passes. Development to 31 December 2024; 2025 to November 2026 together are the judge and are read once, on my order.
-kb:
+kb: ma_gmx_follow
 date: 2026-12-29

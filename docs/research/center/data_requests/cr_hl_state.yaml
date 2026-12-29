@@ -1,0 +1,24 @@
+id: cr_hl_state
+department: crypto
+source: Hyperliquid (exchange for perpetuals), market state by minute, table asset_ctxs kept by Amazon in the open bucket "AWS Public Blockchain Data"; order book as raw files of the exchange in the same bucket
+url: https://registry.opendata.aws/aws-public-blockchain/ ; s3://aws-public-blockchain/v1.1/hyperliquid/parquet/asset_ctxs/ ; s3://aws-public-blockchain/v1.1/hyperliquid/mainnet/market_data/
+terms: >
+  As read for ca_hl_accounts on 29 December 2026: registry page "No AWS account required", no robots.txt on registry or bucket (404), no licence named for these tables. So private use only, nothing of them is published, only counts and statistics.
+  NOT the exchange's own buckets where the reader pays. Before this request only names, sizes, the list of tables and the list of fields were read.
+steps: >
+  (a) asset_ctxs, 20 May 2023 to 31 December 2024 ONLY: 592 daily files, 4.24 GB as sent (largest 16 MB). Fields used: time, coin, funding, open_interest, day_ntl_vlm, premium, oracle_px, mark_px, mid_px, impact_bid_px, impact_ask_px (all but prev_day_px). Read into memory
+  day by day, one connection, a pause between files; kept: one row a coin and hour (state at the full hour; mean over the hour of premium and of the gap between the two impact prices; lowest and highest mark price). The impact prices are what an order of a fixed size would have
+  got on both sides, so they give the cost of trading for every hour without the order book. A date check in the program refuses any file of 2025 or later before it is opened.
+  (b) order book as the check of (a): one drawn hour in each of four half-years (May to December 2023, 2024), all coins of that hour, about 5 to 90 MB each, at most 0.3 GB; kept: half-spread and depth by coin and hour.
+size_gb: 0.3   # kept, a guess; 4.5 GB pass through memory. No raw file stays.
+needed_for: [cr_two_venues]
+point_in_time: each row is the state published by the exchange at that minute; files are not rebuilt as far as known
+dead_names: yes, every market of the day, also those that ended later (from the exchange's own record, not from a list of today)
+second_source: >
+  funding of BTC, ETH, ATOM, DYDX, MATIC to 2024 from the exchange's interface (ext/hyperliquid_perps, fetched 28 December 2026) hour by hour; its daily closes of 158 coins; marks against Binance bars in ext/crypto_archive
+store: ext/cr_hl_state (new folder), data sheet docs/research/next-level/data/cr_hl_state.md
+handling: 2025 and 2026 stay closed and are not opened. No account data in these tables.
+status: approved
+decision: >-
+  Head, 29 December 2026: (a) and (b) as asked, 20 May 2023 to 31 December 2024 only. The same open archive as ca_hl_accounts, access checked there: no account, nothing against programs or a private copy; no licence named for the tables, so no row of them is published. The program refuses files dated 2025 or later. Data sheet with the checks of protocol section 7 before the first use.
+date: 2026-12-29

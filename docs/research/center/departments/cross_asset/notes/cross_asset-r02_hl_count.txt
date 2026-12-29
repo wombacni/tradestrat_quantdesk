@@ -1,0 +1,51 @@
+== Accounts that trade in an hour, and those of them that trade in the same hour a month later
+2025-08-15 08 accounts 6248 again 58.6 % | with 20 fills or more 1417 again 70.3 %
+2025-08-15 20 accounts 6122 again 28.3 % | with 20 fills or more 1016 again 47.0 %
+2025-12-15 08 accounts 4691 again 36.8 % | with 20 fills or more 1029 again 53.7 %
+2025-12-15 20 accounts 6699 again 21.5 % | with 20 fills or more 1307 again 49.9 %
+2026-06-15 08 accounts 8665 again 26.2 % | with 20 fills or more 1970 again 56.5 %
+2026-06-15 20 accounts 8628 again 16.6 % | with 20 fills or more 1361 again 44.5 %
+2026-11-15 08 accounts 10103 again 29.0 % | with 20 fills or more 2086 again 61.0 %
+2026-11-15 20 accounts 9243 again 21.4 % | with 20 fills or more 1483 again 49.2 %
+
+== Holdings on 2025-12-15, 08:00
+accounts 66594 | rows without a price 0.3 % | holding 1,000 dollars or more 29128 , 10,000 11914 , 100,000 3636 , a million 776 | markets an account, median 1.0
+all holdings, both sides, million dollars 7655 of them coins 97.4 % | ten largest accounts 25.8 %, hundred largest 58.7 %, own vault 0.4 %
+  from 0 dollars: holds something a month later 66.5 %;  from 1000 dollars: holds something a month later 69.2 %;  from 10000 dollars: holds something a month later 73.2 %;  from 100000 dollars: holds something a month later 77.8 %;
+  a holding of 1,000 dollars or more: same market and side a month later 51.4 %, by money 75.8 %
+coins with a holder 185 | one side of the money, median coin, dollars 700940 | coins with 1 million or more a side 78 | holders of 1,000 dollars or more: median coin 73.0 , coins with 50 or more 123 with 20 or more 178
+largest holder's share of a coin (half is the most): median 16.2 % | ten largest 64.3 %
+largest account on its side: long median 25.1 %, short median 24.9 %; own vault's share of a coin, median 5.2 %
+
+== Holdings on 2026-06-15, 08:00
+accounts 105174 | rows without a price 0.2 % | holding 1,000 dollars or more 44502 , 10,000 18997 , 100,000 5724 , a million 1131 | markets an account, median 1.0
+all holdings, both sides, million dollars 9699 of them coins 69.5 % | ten largest accounts 10.9 %, hundred largest 42.9 %, own vault 0.1 %
+  from 0 dollars: holds something a month later 66.1 %;  from 1000 dollars: holds something a month later 70.2 %;  from 10000 dollars: holds something a month later 74.2 %;  from 100000 dollars: holds something a month later 77.8 %;
+  a holding of 1,000 dollars or more: same market and side a month later 48.7 %, by money 66.2 %
+coins with a holder 178 | one side of the money, median coin, dollars 681137 | coins with 1 million or more a side 78 | holders of 1,000 dollars or more: median coin 74.5 , coins with 50 or more 112 with 20 or more 167
+largest holder's share of a coin (half is the most): median 17.1 % | ten largest 64.0 %
+largest account on its side: long median 26.1 %, short median 23.7 %; own vault's share of a coin, median 2.2 %
+
+== Holdings on 2026-11-15, 08:00
+accounts 125730 | rows without a price 0.9 % | holding 1,000 dollars or more 49978 , 10,000 21395 , 100,000 6148 , a million 1270 | markets an account, median 1.0
+all holdings, both sides, million dollars 11067 of them coins 60.7 % | ten largest accounts 13.9 %, hundred largest 43.6 %, own vault 0.1 %
+  from 0 dollars: holds something a month later 60.0 %;  from 1000 dollars: holds something a month later 63.7 %;  from 10000 dollars: holds something a month later 67.3 %;  from 100000 dollars: holds something a month later 71.2 %;
+  a holding of 1,000 dollars or more: same market and side a month later 46.2 %, by money 56.2 %
+coins with a holder 179 | one side of the money, median coin, dollars 666932 | coins with 1 million or more a side 72 | holders of 1,000 dollars or more: median coin 85.0 , coins with 50 or more 119 with 20 or more 162
+largest holder's share of a coin (half is the most): median 15.4 % | ten largest 60.0 %
+largest account on its side: long median 25.4 %, short median 22.9 %; own vault's share of a coin, median 1.2 %
+
+== Who trades (both hours of a day together)
+2025-08-15 money by kind % {'perp': 94.8, 'spot': 5.2} | accounts 9466 | resting traders on both sides (100 fills, 80% resting) 152 accounts, 25.9 % of money | own vault 0.7 % | 20 largest 36.8 %
+   forced closings: fills 19 accounts 7 markets 13 share of money 0.0 %
+2025-12-15 money by kind % {'hip3': 9.0, 'perp': 87.8, 'spot': 3.2} | accounts 10011 | resting traders on both sides (100 fills, 80% resting) 189 accounts, 19.1 % of money | own vault 1.1 % | 20 largest 28.3 %
+   forced closings: fills 117 accounts 27 markets 10 share of money 0.1 %
+2026-06-15 money by kind % {'hip3': 43.2, 'outcome': 0.0, 'perp': 54.6, 'spot': 2.1} | accounts 14893 | resting traders on both sides (100 fills, 80% resting) 188 accounts, 23.3 % of money | own vault 0.6 % | 20 largest 29.4 %
+   forced closings: fills 305 accounts 74 markets 16 share of money 0.3 %
+2026-11-15 money by kind % {'hip3': 14.2, 'outcome': 0.1, 'perp': 83.6, 'spot': 2.0} | accounts 16218 | resting traders on both sides (100 fills, 80% resting) 258 accounts, 23.4 % of money | own vault 0.1 % | 20 largest 35.5 %
+   forced closings: fills 163 accounts 136 markets 7 share of money 0.1 %
+
+== What an hourly picture does not see: positions opened and closed again between two pictures
+2025-12-15 account-markets 20202 flat before and after 3.6 % of them, 6.7 % of the money traded | holders that trade within the hour 5.4 %
+2026-06-15 account-markets 39433 flat before and after 3.1 % of them, 5.7 % of the money traded | holders that trade within the hour 6.7 %
+2026-11-15 account-markets 41799 flat before and after 3.6 % of them, 3.8 % of the money traded | holders that trade within the hour 6.3 %

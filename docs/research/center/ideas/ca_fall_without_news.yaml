@@ -1,0 +1,18 @@
+id: ca_fall_without_news
+department: cross_asset
+title: Buy smaller US shares after a fall of a tenth on a day without any news about them
+thesis: >-
+  A share of an index falls by 10% or more in a day and no article of the day names a reason. Buy at the next close, hold 20 sessions, fixed stake. The one question: does a large fall without news come back, while a fall with news does not?
+who_pays: Holders who must sell or are frightened by the price alone; the buyer is paid for taking what nobody explains.
+source: >-
+  Chan 2003, Journal of Financial Economics 70, abstract by excerpt: reversal after extreme moves without news, drift after news, mainly in smaller, less liquid shares. No later test with costs found. Size today: unknown.
+nearest: ["N02", x_rs_short_map, ef_resting_bid, search_events, resid_reversal_sp500]
+new: the news itself, dated to the day; events_flow closed its ground "until the text of news" is there
+data: >-
+  Request ca_gdelt_news. Falls of a tenth in the Russell 1000, 2000, S&P 400 and 600, from 5 dollars and 5 million dollars a day: 1,120, 811, 1,295, 1,094, 7,517, 1,918 (2016 to 2021), 13,755 on 1,364 days; how many are without news is unknown, perhaps a third. Scatter over 20 sessions 20%, error by month 0.6 points for all, about 1.0 for a third: visible 2.6%
+  before costs of about 0.5%. More than half of the cases lie in 2020. Companies are found by name in machine-read text: small ones often not, and then "no news" means "name not found". That is the main reason against it.
+  Money: at 2% net, ten places, 12 turns a year at most about 20% beside a market book, largest loss as the index or more.
+status: rejected
+decision: >-
+  Head, 29 December 2026: 1 in 30 by the lead's own odds, more than half of the cases in one year, and no news may only mean that the name was not found.
+date: 2026-12-29

@@ -1,6 +1,6 @@
 # masters-r02
 
-Department `masters`, second round, 29 December 2026. Stage: `scouting`.
+Department `masters`, second round, 29 December 2026. Stage: `result_review`. **The word of the one test: AGAINST.**
 
 **Question.** On exchanges for perpetuals that run on a blockchain the trades of every address are public. Do addresses that won go on winning on days that were not used to pick them, and is anything left for somebody who follows them later, after costs?
 
@@ -115,10 +115,72 @@ No scout was started: the evidence above settles which question to ask, and more
 
 **Untouched, free, seen on the way, terms not finished:** dYdX (each account's history of gain since October 2023); Velocity, formerly Drift (all trades by market and day since 2022); the public sample of Hyperliquid's order record of December 2025 by Albers and others.
 
+**Head, 29 December 2026:** `ma_gmx_follow` approved as a pre-registered test in two steps, development to 31 December 2024, judge January 2025 to November 2026 in one read; `ma_gmx_against` rejected as a test; `ma_hl_follow` waits.
+
+## The plan
+
+[`prereg/ma_gmx_follow.md`](../../../../next-level/prereg/ma_gmx_follow.md), counted first: [count](../notes/masters-r02_count.txt), [chances](../notes/masters-r02_words.txt), [data sheet](../../../../next-level/data/ma_gmx_accounts.md).
+Row for the data index (for the head): `| [ma_gmx_accounts](ma_gmx_accounts.md) | what traders on GMX v2 held, change by change, by private account number | 1.96 million changes, 150,558 accounts, 2023-08 to 2024-12; 1 in 32 accounts left out | limits: sort by block; no gain, leverage or liquidation flag; rows have no second source; nothing by account leaves the store | none; scripts/research/center/masters/gmx_checks.py |`
+
 ## Results, the skeptic, the recomputation
 
-None: no plan was written, no figure of a rule was computed.
+**The skeptic on the plan** ([note](../notes/masters-r02_skeptic_plan.md)): freeze after repairs. The worst fault was mine: step A summed positions opened in the month, while my count had measured everything held; the two agree only at 0.76, and the plan's form partly ranked accounts by long or short. Repaired: y, period edges, open positions at the turn of the month, funding, and chances that were too good (a true 20% a year is now SHOWN in 62 of 100, not 79). Dropped: the one-person rule (7 accounts in 15 months) and the second condition of gate A.
+**The checker before the freeze** ([note](../notes/masters-r02_readings.md)): 50 places with two readings, all settled in section 10 of the plan.
+
+**The program** ([folder](../../../../../../scripts/research/center/masters/follow/)): 29 tests, a second slow program by the quant gives the same trades and leads, the whole path ran on made-up rows, also the ends at A and at B. At the size of the read 3.0 GB and 26 seconds. No real step has run.
+**Gate A was changed a second time, before any figure.** The quant's made-up worlds showed that a rank correlation over all accounts misses skill held by few: a true 20% was stopped in 15 of 40. It now asks for the fifty best against the rest: 8 of 80.
+**The skeptic's second look:** freeze. Without skill the gates let the read be spent in 4 to 14 of 100, more than my table said; SHOWN stays near 0. No fault in the program that changes a figure.
+
+### Development, October 2023 to December 2024 (frozen at 7e7e360473, each step run once)
+
+**Following the fifty best earned 23% a year on 25,000 dollars; holding the same coins in the usual proportions 24% (without costs), bitcoin with the same money at work 38%.** The gain is the rise of the coins, not the choice of accounts. Both gates passed narrowly, so by the plan the read is due. A pass here is no evidence.
+
+| Step | Asked | Found |
+|---|---|---|
+| A: the fifty best against the other eligible accounts | at least +0.50 points a month of the stake | **+0.55**, error 0.44; above zero in 7 of 15 months; the fifty themselves lose 0.51 a month, the rest 1.06 |
+| | no gate | rank correlation of score and later lead +0.001, error 0.019; before costs the fifty make +0.01 a month; no fifth leads before costs |
+| B: the book's lead over its usual weights from 29 October 2023 | above zero | **+2.3% a year**, 95 in 100: -17% to +23%; with October 2023 counted -1.0% |
+
+| Book, 1 October 2023 to 31 December 2024 | Money a year | Largest loss | Lead a year (whole weeks from 30 October 2023) |
+|---|---|---|---|
+| main form, fully paid | +23.3% | -22.9% | +2.8% (error 10) |
+| costs twice | +9.0% | -30.9% | -11.1% |
+| one hour later | +21.7% | -24.3% | -1.4% |
+| without the best account | +16.8% | -22.8% | -2.6% |
+| with a loan, the same book twice | +46.7% | -45.9% | +5.6% (error 20) |
+
+Longs made +44% a year, shorts lost 21%. Costs 14% a year, 17 orders a day. All tables: [`step_a.md`](../../../../next-level/results/ma_gmx_follow/step_a.md), [`step_b.md`](../../../../next-level/results/ma_gmx_follow/step_b.md).
+
+- **Checker** ([A](../notes/masters-r02_check_a.md), [B](../notes/masters-r02_check_b.md)), own code from the plan. A: his first figures gave a gap of +0.67, after one reading of his was mended +0.548 as ours; both pass. B: his first figures are ours, every day of the book equal.
+- **Skeptic** ([A](../notes/masters-r02_skeptic_a.md), [B](../notes/masters-r02_skeptic_b.md)): no error. "The whole gap is the rest being bad." Fifty accounts dealt at random lead by -21% a year; made-up accounts without skill pass both gates in 4 to 14 of 100. So the choice was probably better than dealing, but that means losing nothing, not earning.
+- **A slip of mine:** I first told the head "+2.8% over the whole span"; it is the mean of the whole weeks from 30 October 2023. Over the whole span it is -1.0%.
+- For `ma_gmx_against` (rejected): the lowest fifth does not go on losing more than others, -0.24 points a month before costs, third best of five.
+
+### The read, January 2025 to November 2026: AGAINST
+
+Ordered by the head at 06:08 UTC, entered in `locked_reads.csv` at 06:09, run once by the checker at 07:01. Page: [`RESULT.md`](../../../../next-level/results/ma_gmx_follow/RESULT.md).
+
+- Following the fifty best lost **33.0% of 25,000 dollars a year** after costs, largest loss 74.7%, fully paid. With a loan the account was closed by force on 5 June 2026.
+- Lead over the usual positions **-28.6% a year** (error 8.6, t -3.32); before costs -13.0% (-30 to +4). Usual positions alone -6.1%, bitcoin with the same money at work -7.2%.
+- The fifty best less the other accounts: -0.98 points a month (-1.64 to -0.32), against +0.55 in development; over all 38 months -0.38 (-0.95 to +0.20). Described only, after the word.
+- **Checker** ([note](../notes/masters-r02_check_read.md)): every day of the book equal, same word. **Skeptic** ([note](../notes/masters-r02_skeptic_read.md)): no error that makes the loss; it is spread over weeks, coins and accounts.
+- **A sentence that did not hold.** After development it looked as if the choice at least avoids bad traders. In the read the chosen did worse than 93 of 100 books dealt at random. It is not on the page.
+- Not shown: that earlier winners lose afterwards. No trade against them is proposed: it would be a rule made from the read, and that side pays the costs too.
 
 ## What the next round should do
 
-Step A of card 1 if the head approves it. If ranks do not last, close copying of addresses on GMX for good and leave Hyperliquid as the only open form.
+1. Choosing accounts by past gain on GMX is closed, in every setting; the rows to November 2026 are used up for it.
+2. `ma_hl_follow` should be closed too unless a reason comes up why skill should last there. The study on Hyperliquid finds rankings that last, but worth 2 to 3 basis points in ten seconds, far below the cost of following.
+3. The rows are not used up for questions that do not choose by gain, for instance what the whole crowd holds. I propose none.
+4. For the lessons: a gate that compares the chosen with the rest passes when the rest is bad; ask for a gain of the chosen themselves as well. And a statistic over all cases misses skill held by few: test the gate on made-up worlds with concentrated skill before the freeze.
+
+## Feedback of the head
+
+29 December 2026. **Outcome: `useful_negative`.** A question that many people pay money for, answered with all accounts and the losers included: following earlier winners lost 33% of the account a year. I recomputed return, largest loss and years from the daily series.
+
+- **Good.** Access came first and was corrected twice against the team's own wish. The count turned the idea into one that costs could decide. The gate was tried on made-up worlds and changed before any figure. The team refused a sentence I had asked for, that the choice at least avoids bad traders, because the read did not bear it out.
+- **Weak.** Gate A compared the chosen with the rest and passed while the chosen lost; gate B asked for more than zero without an error. Together they let about one world in ten without skill through, and this was one.
+- **My own part.** I ordered a read that nobody expected to succeed. The plan bound me, and two other ideas fell with it for nothing more.
+- **Kept as lessons 52, 53 and 54.**
+- **Where next.** The department has asked its two questions about people who win. It rests until there is a third kind of source.
+- **Where not.** Any rule that chooses accounts by past gain, on GMX or elsewhere, and any trade against the followed.
