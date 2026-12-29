@@ -1,0 +1,25 @@
+PSG first 2020-12-21 median dollars a day 1383643 scatter 24h % 5.9 scatter 48h % 7.8
+BAR first 2021-04-21 median dollars a day 1165826 scatter 24h % 4.5 scatter 48h % 6.6
+JUV first 2020-12-21 median dollars a day 1088441 scatter 24h % 5.3 scatter 48h % 7.0
+LAZIO first 2021-10-21 median dollars a day 1892243 scatter 24h % 6.5 scatter 48h % 8.3
+PORTO first 2021-11-16 median dollars a day 1518290 scatter 24h % 5.9 scatter 48h % 8.5
+SANTOS first 2021-12-01 median dollars a day 2331483 scatter 24h % 8.5 scatter 48h % 11.9
+ACM first 2021-02-24 median dollars a day 935740 scatter 24h % 5.4 scatter 48h % 7.5
+CITY first 2021-11-10 median dollars a day 1037680 scatter 24h % 4.6 scatter 48h % 5.8
+ATM first 2020-12-30 median dollars a day 1038025 scatter 24h % 6.8 scatter 48h % 9.7
+ASR first 2020-12-30 median dollars a day 1088989 scatter 24h % 6.0 scatter 48h % 8.1
+one coin a day % 5.6 against the other clubs % 3.1 average correlation 0.66
+perpetuals alive by year {2020: 81, 2021: 138, 2022: 163, 2023: 251, 2024: 382}
+coin-weeks {2021: 5895, 2022: 7529, 2023: 10184, 2024: 15043} scatter against the median coin % {2021: 14.9, 2022: 9.8, 2023: 8.7, 2024: 10.4}
+random neutral weekly book, fully paid (half long, half short): scatter a year % 4.6
+  years 1.3 error % 4.1 visible at 80% % 10.1
+  years 1.6 error % 3.7 visible at 80% % 9.1
+  years 2 error % 3.3 visible at 80% % 8.2
+  years 3.5 error % 2.5 visible at 80% % 6.2
+  years 5.5 error % 2.0 visible at 80% % 4.9
+down 10% cases {2016: 1120, 2017: 811, 2018: 1295, 2019: 1094, 2020: 7517, 2021: 1918} days with one 1364
+  next 5 sessions, scatter % 15.7 error of the mean, by week 1.73 %
+  next 20 sessions, scatter % 20.3 error of the mean, by month 0.6 %
+up 10% cases {2016: 1358, 2017: 980, 2018: 1268, 2019: 1285, 2020: 8408, 2021: 2556} days with one 1412
+  next 5 sessions, scatter % 12.6 error of the mean, by week 0.47 %
+  next 20 sessions, scatter % 19.1 error of the mean, by month 0.76 %

@@ -1,0 +1,25 @@
+id: ca_hl_accounts
+department: cross_asset
+source: Hyperliquid (exchange for perpetuals) in the open bucket "AWS Public Blockchain Data" of Amazon; tables kept by Amazon, raw files by Hyperliquid
+url: https://registry.opendata.aws/aws-public-blockchain/ ; s3://aws-public-blockchain/v1.1/hyperliquid/parquet/ ; list of tables https://aws-public-blockchain.s3.us-east-2.amazonaws.com/manifest.json
+terms: >
+  Read 29 December 2026. The registry page says "No AWS account required" and names the open listing command; it states no restriction and links as licence the MIT-0 text of Amazon's examples (read: use without restriction).
+  No robots.txt on the registry or the bucket (404). No licence is stated for the Hyperliquid tables themselves; Hyperliquid's documentation (robots.txt open) states none either and warns that data may be missing. Terms of the exchange, read by masters: use is consent, bots
+  barred only beyond reasonable use. NOT the exchange's own buckets hyperliquid-archive and hl-mainnet-node-data, where the reader pays.
+  Before this request only names and sizes of files, the list of tables and the description of their fields were read, no row.
+steps: >
+  Step 1, asked for now, into scratch, about 0.3 GB: two hourly files of fills from each of four days (15 August and 15 December 2025, 15 June and 15 November 2026) and asset_ctxs of the same four days. Printed: size by column, rows, accounts, busy accounts,
+  list of markets (coins, and perpetuals on shares and goods, which carry a colon in their name), share of forced closings, gaps. No return, no ranking, no mean.
+  Step 2, own decision after step 1: read the fills day by day, only the needed columns, keep one row an account, coin and day (position at the end, traded amount, realised gain, forced or not), nothing raw. Asset_ctxs by hour since May 2023 (funding, open interest, price at which 
+  a real order would have been filled).
+size_gb: 10   # what would be kept after step 2, a guess to be measured in step 1; streamed: 584 days of 0.16 to 1.24 GB, about 350 GB if read whole, perhaps 140 with the needed columns
+needed_for: [ca_money_of_winners, ma_hl_follow]
+point_in_time: every fill carries the time of its block; files appear within 1 to 2 hours by the list of tables. The chain is not changed later; a table may be rebuilt
+dead_names: yes, every account that traded, whatever became of it, and every market, also those that ended. Fills since 25 May 2025, funding and transfers by account since 27 September 2025, market state by minute since 20 May 2023, order book since 15 April 2023
+second_source: raw files of the exchange in the same bucket (node_fills_by_block) for the same hours, made by another party; prices against Binance bars in the store
+handling: >
+  As ma_gmx_accounts: addresses become numbers by a keyed hash on arrival, no row, no table by account and no chart of single accounts leaves the store. All months lie in 2025 and 2026, locked for coins: step 1 joins no price; step 2 and any return only by the head's written order.
+status: approved
+decision: >-
+  Head, 29 December 2026: step 1 only, 0.3 GB into scratch, counts and sizes, no price joined, no result by account. Checked: the registry names Hyperliquid as maintainer of the tables and offers access without an account; nothing bars programs or a private copy; no licence is named for the tables themselves, so nothing of them is published. Step 2 after the count and after the answer of ma_gmx_follow whether winners go on winning.
+date: 2026-12-29

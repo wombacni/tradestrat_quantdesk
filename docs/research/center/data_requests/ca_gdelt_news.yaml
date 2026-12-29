@@ -1,0 +1,18 @@
+id: ca_gdelt_news
+department: cross_asset
+source: GDELT, daily table of the world's news with the companies named, tone and address of each article (Global Knowledge Graph 1.0)
+url: https://data.gdeltproject.org/gkg/index.html
+terms: >
+  "available for unlimited and unrestricted use for any academic, commercial, or governmental use of any kind", redistribution allowed, source and link to be named: seen in search excerpts of gdeltproject.org/about.html only, because the page itself sends programs on to a blog page without terms (29 December 2026).
+  To be read in the original by the head or the owner before anything is loaded. No robots.txt on the data host (404).
+steps: >
+  Step 1: three days (2016, 2018, 2021), about 0.1 GB, into scratch: how many of the 2,000 index members are found by name, and for how many of 200 falls of a tenth an article of the day exists. No return.
+size_gb: 3   # kept: lines that name a member of the US indices; streamed about 85 GB for 2016 to 2021 (files of 20 to 79 MB a day in the listing)
+needed_for: [ca_fall_without_news]
+point_in_time: the file of a day appears the next morning; articles carry the day they were seen. The older daily files are not rewritten (from memory)
+dead_names: articles of the time name companies that have since vanished; prices with dead names are in us_panel
+second_source: a sample of 50 falls against the filings table of the store
+status: refused
+decision: >-
+  Head, 29 December 2026: its idea is rejected.
+date: 2026-12-29

@@ -1,0 +1,20 @@
+id: ca_eth_tokens
+department: cross_asset
+source: Amazon, open bucket "AWS Public Blockchain Data", every token transfer on Ethereum
+url: https://registry.opendata.aws/aws-public-blockchain/ ; s3://aws-public-blockchain/v1.0/eth/token_transfers/
+terms: >
+  Read 29 December 2026. "No AWS account required", no restriction stated, licence link to an MIT-0 text (use without restriction), no robots.txt. Amazon calls the data experimental and not meant for production.
+  Second source, needed to tell which contract is which coin: github.com/trustwallet/assets (see note on the round page), only through raw.githubusercontent.com.
+steps: >
+  Step 1, asked for now, into scratch, about 1.3 GB: token_transfers of ten days, one every five months from January 2021 to October 2024. Printed: size by column, how many coins with a Binance perpetual are found on Ethereum by year, their share of all rows, number of
+  addresses that hold 1% or more. No price.
+  Step 2, own decision: all days 2021 to 2024, needed columns only, keep the transfers of the found coins as balance changes by address and day.
+size_gb: 8   # kept, a guess; streamed about 180 GB for 2021 to 2024 (one file a day, 109 to 142 MB on five days looked up), 2025 and 2026 a further 290
+needed_for: [ca_float_growth]
+point_in_time: time of the block; the chain does not change. The folder of a day is written the same day by the list of tables
+dead_names: yes, every contract that ever moved. Coins that live on their own chain (Solana, Avalanche, Sui and others) are missing, perhaps half of all perpetuals (from memory)
+second_source: totals of a few contracts against their published supply; the logs table of the same bucket is not independent
+status: requested
+decision: >-
+  Head, 29 December 2026: waits. It would stand in for Coin Metrics if the owner says no there; decided after his answer.
+date: 2026-12-29

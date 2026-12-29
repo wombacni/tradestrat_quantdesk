@@ -1,0 +1,2 @@
+timestamp,round,member,idea,params,dataset,period,purpose,result,note
+2026-12-29,cross_asset-r02,lead,ca_fall_without_news,"all shares of us_panel from 5 dollars, fall of 10% or more, next 5 sessions against the median share",ext/us_panel,2016-01 to 2021-12,"description, by mistake","mean -0.3%, median -0.1%, 30,208 cases","slip: a summary printed the mean while I looked for a fault in the scatter; no split by news, no members only, no cost; no choice rests on it"
