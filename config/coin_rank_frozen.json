@@ -22,7 +22,7 @@
  "scripts/research/center/models/week_rank_v2/v2_raw.py": "a4470e9d2301bc2863b5770bb63dd388f619be704440815c0c3b0930d99443ff",
  "scripts/research/center/models/week_rank_v2/v2_settings.py": "ee1900c2075125f9748fbaf1401e46a2d53d91f0f3231d89bc13c7597b549895",
  "scripts/research/center/models/week_rank_v2/v2_tables.py": "bb998298bdecf43a33130c9883c0d0d412aa95018a4051d4f5484ecf55dc5436",
- "scripts/research/center/models/week_rank_states/states.py": "ec00aa98ea27bf67bcba4c0bb90fe2b6d19df8f1c4afce68ec6a77413d42a2f8",
+ "scripts/research/center/models/week_rank_states/states.py": "b9df72dcd590e1a5634c6f7688f32f7409242fe06f9e593324ed1ffcac1f54b7",
  "scripts/research/center/models/week_rank_states/inputs.json": "39e1408e14e14a350ec6d25b5abb354c74e0ce5237e76f3c369ceb9f361deb2a",
  "config/research/crypto_base.yaml": "b4114e565845fdbd620d0e3f71fcdc8748f75a9dc47eafdf3b6e5ada1bfe49ce",
  "config/research/crypto_map.yaml": "712f27ddaea6eadba82389dd7e10eb1fc7b167db853ace49c1704db66358199f",
