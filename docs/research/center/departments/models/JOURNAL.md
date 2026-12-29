@@ -7,22 +7,22 @@ Round `models-r02`, stage `testing` (29 December 2026, night; the owner sleeps, 
 **B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared. **FROZEN at a37442ddc27b (plan 8af1a6e80c1a). The one check is made, never again without a reason: 18.4% a year, largest loss 10.0%, Sharpe ratio 1.26, no fault (`results/ml_coin_week_rank_v2/check/`).** Nobody touches `week_rank_v2/`, the plan or its settings.
 - Plan `prereg/ml_coin_week_rank_v2.md` (eighth draft), settings `config/research/ml_coin_week_rank_v2.yaml`, code `scripts/research/center/models/week_rank_v2/` (99 tests, `ruff` clean). Skeptic four times (`notes/models-r02_skeptic_plan_v2.md`; last word "freeze after five lines", worked in by the lead, not seen by him again), second person's readings (`notes/models-r02_checker_readings_v2.md`), the reader's commands (`notes/models-r02_quant_build_v2.md`).
 - **Second person agrees (29 December):** daily correlation 1.000000000000, the same return, the same 47 lost stakes (`notes/models-r02_checker_v2.md`, `check_week_rank_v2/`). Nobody is running. **Waits for the head's written order for the read, or his no.** The order must say that the second person's check agrees; the head writes it here in the log, with date.
-- **The reader, prepared, nothing opened:** rc-checker a8e383c (the second person; no part in step 1, in the plan or in the programs). Before: 34 GB of disk free (69 GB on 29 December, 02:20), mains power, nothing else heavy (`crypto-r02` waits). `P` = the desk's Python, `R=scripts/research/center/models/week_rank_v2/v2_run.py`, `QUANTDESK_STORE` set each time:
-  1. `$P $R --enter-read "rc-checker a8e383c, second person of version 2" --order "departments/models/JOURNAL.md, log, <date and time of the order>"`; the head commits `locked_reads.csv`.
-  2. `caffeinate -i $P scripts/research_center.py run -- $P $R --read forecasts`, in the background (2 to 2.5 hours); every STOP goes to the head, nothing is repaired.
-  3. The head commits `trials.csv` with the hash. Then `caffeinate -i $P scripts/research_center.py run -- $P $R --read books` (about 10 minutes).
-  Details and what to do at each stop: `notes/models-r02_quant_build_v2.md`. From step 1 on not a letter of the plan changes, and nobody touches `week_rank_v2/`, `week_rank/` or the settings.
-- Expected in the check: about 17 to 18% a year, largest loss about 12%, Sharpe ratio about 1.2. Below 15%: figure and return at stake to the head, he decides. Odds of the read: 11, 10, 32, 47.
-- The read ends on 30 November 2026 (funding files end there). Once the read is entered not a letter of the plan may change.
-**Nothing of 2025 or 2026 is opened or built before the head's written order.** 30 GB of disk stay free. Access sentence for briefs: round page.
+- **THE READ IS RUNNING (entered 2026-12-29T01:27:36Z, committed 9256c600).** Reader: rc-checker a8e383c; note `notes/models-r02_reader_v2.md`. First program started 01:27:49 UTC, detached with `caffeinate`, log `/private/tmp/claude-501/s/348917095205/scratchpad/ml_reader/forecasts.log` (ends with "exit code N").
+  Passed so far: rebuild of late 2024 (0 cells differ), 0 missing files, 0 holes, 0 jumps, 99.9952% of the coin-days equal to the other panel, 0 counts over their limit. The fits run, about two hours.
+  *If it breaks off:* the reader starts the same command again with `--again "<what happened>"`; finished tables and fits are found again. *STOP:* unmended to the head.
+  **Next:** "forecasts complete" with the hash: one line to the head, he commits `trials.csv` and says "committed"; only then the reader starts `caffeinate -i $P scripts/research_center.py run -- $P $R --read books`. Then the word and the figures at once to the head, unchecked; skeptic on the result; result page (both readings of the two wordings; that the reader's readings before the freeze shaped the plan's table of settled points), one entry, daily series of check and read in one file for the head's record (`r02_v2_series.py`).
+  **From now on nobody touches the plan, the settings, `week_rank_v2/` or `week_rank/`.**
+**Files of 2025 and 2026 are opened by the two frozen programs only.** 30 GB of disk stay free. Access sentence for briefs: round page.
 
 ## Log
 
 **2026-12-29 01:20 UTC, ORDER OF THE HEAD OF RESEARCH: the one read of `ml_coin_week_rank_v2`.** The plan is frozen (commit a37442ddc2, plan 8af1a6e80c1a). The check on 2022 to 2024 stands: 18.4% a year against 15% asked, no fault in the engine. The second person's own code agrees by all three measures of the plan (daily correlation 1.000000, return within 0.0000001 points, the same 47 of 47 positions lost).
 I order one read of 1 January 2025 to 30 November 2026 by `rc-checker` a8e383c, who had no part in step 1, the plan or the programs, exactly by section 5 of the plan. He changes nothing, repairs nothing and brings every STOP to me. The verdict is the word the program prints.
+*Correction of the head, 01:40 UTC, while the first program ran:* the reader wrote nothing of step 1 or of the programs, but his readings before the freeze (no figures in them) shaped the plan's table of settled points. "No part in the plan" was too much. The order stands; the result page says it.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r02, reader and lead: read entered on the head's order; first program passed all stops before the fits; fits running.
 - 2026-12-29, models-r02, second person and lead: check of version 2 rebuilt with own code, all three measures met; reader prepared, nothing opened; reported to the head.
 - 2026-12-29, models-r02, lead: version 2 frozen by the head; the one check run (no fault, 18.4% a year); figures sent unchecked; second person started.
 - 2026-12-29, models-r02, skeptic and lead: part 2 judged "freeze after five lines", all worked into plan and programs; 99 tests green; "ready" sent.
