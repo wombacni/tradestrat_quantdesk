@@ -10,6 +10,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[4]
 D = Path(os.environ["QUANTDESK_STORE"]) / "ext/cr_coinmetrics"
+PRIVATE = D / "notes"  # steps of single coins: kept in the store, not in the public repository
 N = ROOT / "docs/research/center/departments/crypto/notes"
 
 

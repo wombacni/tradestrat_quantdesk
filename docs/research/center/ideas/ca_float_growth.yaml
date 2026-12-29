@@ -14,7 +14,7 @@ new: >-
 data: >-
   Request ca_eth_tokens. Perpetuals in the store by year: 138, 163, 251, 382 (2021 to 2024); perhaps half live on Ethereum (from memory; counted in step 1). Error of a neutral book with a scatter of 13.4% a year: 7.2 points over 3.5 years, visible 18% a year; at 10% a year 40 of 100, at 20% 87. With 2025 and 2026 5.8 points, 54 and 97.
   Largest loss guessed at 25 to 35%, a short that doubles is the risk (lesson 46). 180 GB to read, two to three days of work. Dropped if fewer than 60 coins a year are found, or if the measure jumps with bridges and exchange wallets instead of releases.
-status: needs_data
+status: rejected
 decision: >-
-  Head, 29 December 2026: waits for the owner's word on Coin Metrics; the chain itself is the dearer way to the same question.
+  Head, 29 December 2026: falls with cr_dilution. The chain would mend the measure, not the size of the effect, and costs 180 GB of reading.
 date: 2026-12-29

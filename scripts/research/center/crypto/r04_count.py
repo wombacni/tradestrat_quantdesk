@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(ROOT / "scripts/research/neutral"), str(Path(__file__).parent)]
 from crypto_signals import load  # noqa: E402
-from r04_releases import D, N, supply  # noqa: E402
+from r04_releases import D, PRIVATE, supply  # noqa: E402
 
 END = "2024-12-31"
 PANEL = D.parents[1] / "nl_results/coin_neutral/panel/h00"
@@ -59,7 +59,7 @@ def main() -> None:
     rng = np.random.default_rng(20261229)
     pick = pd.concat([x.iloc[np.sort(rng.choice(len(x), min(9, len(x)), replace=False))] for _, x in e[e.step > 0].groupby(e.day.dt.year)])
     out = pick[["coin", "day", "undone30"]].assign(size_pct=(100 * pick.step).round(-1).clip(upper=300).astype(int), cause="", tokens="", public_date="", source_url="", source_kind="", confidence="", remark="")
-    f = N / "crypto-r04_steps.csv"
+    f = PRIVATE / "crypto-r04_steps.csv"
     if not f.exists():
         out.to_csv(f, index=False)
     print(out[["coin", "day", "size_pct", "undone30"]].to_string())

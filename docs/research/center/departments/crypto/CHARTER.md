@@ -11,7 +11,7 @@
 
 ## Current direction
 
-**Round 4 (head, 29 December 2026): supply.** The owner allowed Coin Metrics' free data for private research. One question: do coins whose supply grows fast earn less, by enough to pay for a short after costs and funding? Count first, no return before the head's word. A second card may come from the literature entries of the knowledge base only if a reason for its refusal has fallen.
+**After round 4 (head, 29 December 2026): the department rests.** Supply at Coin Metrics is answered (`cr_dilution`, `ca_float_growth` rejected): large steps are mostly no releases, and plain dilution is too small to be seen. Three rounds without a find, so no fourth of the same kind: it starts again with a question of its own on new data or by the owner's wish. Whether the confirmed ranking holds on coins of a second exchange is asked by `models`.
 
 **After round 3 (head, 29 December 2026):** Hyperliquid's hourly state to 2024 is in the store (`ext/cr_hl_state`, funding of drawn Mondays seen to September 2026). The difference in funding against Binance is closed (`cr_two_venues`): real in 2023, about a T-bill now. The next round needs a question of its own on Hyperliquid, or new data.
 

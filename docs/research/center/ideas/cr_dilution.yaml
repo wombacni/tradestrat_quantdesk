@@ -12,7 +12,7 @@ data: >-
   Counted in crypto-r04 on ext/cr_coinmetrics (market value over price, to 2024): 99, 129, 159, 232 liquid perpetuals a day with a supply figure, 2021 to 2024. Of 17 known releases 8 are seen in full, 5 partly, 4 not; the step comes with or after the release. Of 36 drawn steps 5 are releases, 6 swaps, late counts or an exploit, 25 without a cause found; of 11 steps
   of 50% or more one is a release. Event form: 61, 61, 53, 76 cases, 4.85% seen in 42 of 100, half in 16. Ranked form (up 10% in 91 days, against coins of like age and trading): 4.85% in 97, half in 51, but no source gives a size for it; what plain dilution would bring, 1.3 points in 28 days, is seen in 20, about 6% a year after costs. Funding cancels.
   Lead's advice: reject. Reopen with a list of release dates as known at the time, dead coins included.
-status: needs_data
+status: rejected
 decision: >-
-  Head, 29 December 2026: the owner allowed Coin Metrics' data the same day, the request is approved. First the counts without any return: does market value over price show known releases, for how many coins with a perpetual, by year. Only then a decision on a test.
+  Head, 29 December 2026: counted, no return looked at. Large steps of the supply figure are mostly no releases (5 of 36 drawn), it tells of a release only when it is over, and what plain dilution brings (about 6% a year) shows in 20 of 100 cases. Reopen with release dates as they were known at the time, dead coins included.
 date: 2026-12-29

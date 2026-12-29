@@ -56,7 +56,7 @@ Closed to us by robots and not requested: dydx.foundation, www.coindesk.com, sup
 whitepaper.axieinfinity.com redirect or host partly after or not checked: avalanche.com not checked). Terms pages of the fetched sites were not read. No instructions to
 the reader were followed; the Axie "not found" page invited queries with extra parameters (ignored).
 
-## Task D: causes of 36 one-day supply steps (`crypto-r04_steps.csv`; no data or price seen)
+## Task D: causes of 36 one-day supply steps (`crypto-r04_steps.csv`, in the store; no data or price seen)
 - By cause: release 5 (sure 1, likely 3, doubtful 1), swap 3 (likely 2, doubtful 1), recount 2 (likely 1, doubtful 1), emission 1 (likely), unknown 25.
 - By year (rel/swap/recount/emission/unknown): 2021 0/1/0/0/8; 2022 1/0/1/0/7; 2023 2/1/1/0/5; 2024 2/1/0/1/5.
 - Releases: IMX 2022-11, APT 2023-11, GMT 2023-05, XAI 2024-08, ZETA 2024-10. Vendor day lags the event by 1-3 days (XAI 23 days).

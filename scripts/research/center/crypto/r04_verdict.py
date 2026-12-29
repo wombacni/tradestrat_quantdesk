@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 
 sys.path[:0] = [str(Path(__file__).parent)]
-from r04_count import D, N, panel  # noqa: E402
-from r04_releases import supply  # noqa: E402
+from r04_count import D, panel  # noqa: E402
+from r04_releases import N, PRIVATE, supply  # noqa: E402
 
 S, _ = supply()
 m = pd.read_csv(D / "ticker_map.csv")
@@ -27,7 +27,7 @@ for _, e in r[r.n > 0].iterrows():
 v = pd.DataFrame(rows, columns=["coin", "date", "share"])
 v["seen"] = pd.cut(v.share, [-9, .2, .6, 99], labels=["missed (<20%)", "partly", "seen (60%+)"]).astype(object).fillna("no figure")
 print("sure and likely releases with a count, share of the tokens in S after 30 days\n", v.groupby([v.date.str[:4], "seen"]).size().unstack(fill_value=0), "\n", v.groupby("seen").coin.agg(lambda x: " ".join(x)).to_dict())
-e = pd.read_csv(N / "crypto-r04_steps.csv")
+e = pd.read_csv(PRIVATE / "crypto-r04_steps.csv")
 print("\n36 steps drawn by lot, causes by year\n", e.groupby([e.day.str[:4], "cause"]).size().unstack(fill_value=0))
 print("steps of 50% or more:", e[e.size_pct >= 50][["coin", "day", "size_pct", "cause", "confidence"]].to_string())
 P = panel()

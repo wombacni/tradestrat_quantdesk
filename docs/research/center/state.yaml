@@ -123,8 +123,12 @@ rounds:
   closed: '2026-12-29T10:10:40+00:00'
 - id: crypto-r04
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2026-12-29T11:39:50+00:00'
+  outcome: not_decidable
+  feedback: 'Growing supply: the free figure''s large steps are mostly no releases, and what plain dilution brings
+    is too small to be seen; no test, no return looked at.'
+  closed: '2026-12-29T12:15:06+00:00'
 - id: masters-r03
   department: masters
   stage: closed
@@ -137,3 +141,7 @@ rounds:
   department: cross_asset
   stage: scouting
   started: '2026-12-29T12:14:20+00:00'
+- id: models-r04
+  department: models
+  stage: scouting
+  started: '2026-12-29T12:15:06+00:00'

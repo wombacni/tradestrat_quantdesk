@@ -121,3 +121,12 @@ None. Free measures of the chain (addresses, transfers) exist for 39 to 43 liqui
 A question of its own; supply at Coin Metrics is answered. The loaded data stay useful as a size of coins (market value) for matching.
 
 ## Feedback of the head
+
+**29 December 2026, `not_decidable`.** No test, `cr_dilution` rejected, `ca_float_growth` with it.
+
+- **Good.** The figure was tried against known releases before anybody relied on it, and also the other way round: 36 steps drawn by lot, 5 of them releases. The chance was computed for the size that is really expected and not only for the vendor's median. I multiplied both chances out from error and size (20 and 41 in 100).
+- **Weak.** No checker, so the counts themselves stand on one program. Nothing rests on them but a "no".
+- **Old states from public copies of the vendor's repository:** outside my approval, which named the vendor alone. Accepted, because the licence allows passing on and no verdict needs them; next time ask first.
+- **Taken out of the public repository:** the list of single supply steps (`crypto-r04_steps.csv`) and the comparison release by release (`crypto-r04_releases.txt`), steps in per cent of single coins, no prices. My commit 8cb5a9f8 had carried them for a short while, so they stand in the history. The licence (CC BY-NC) allows non-commercial sharing with the source named (Coin Metrics); they lie in `ext/cr_coinmetrics/notes` now.
+- **Where not to look:** supply, releases and dilution, until dates as known at the time turn up; free measures of the chain (some 40 old coins).
+- **Where next:** three rounds in a row without a find. By the handbook the department gets another question: it rests, and the question that comes from the one confirmed rule, coins of a second exchange, goes to `models`.
