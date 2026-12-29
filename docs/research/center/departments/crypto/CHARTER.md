@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**Round 5 (head, 29 December 2026): against the crowd, with every account in view.** On Binance the share of accounts that are long and large traders against all were among the strongest signals between coins before costs (`crypto_map` B4, `crypto_models`). `ext/ca_hl_accounts` holds every account's position at midnight since 28 September 2025. Does the crowd of small accounts, counted exactly, tell more about the next week than Binance's published ratio? Count first; no holding is joined to a price before the head's written order.
+
 **After round 4 (head, 29 December 2026): the department rests.** Supply at Coin Metrics is answered (`cr_dilution`, `ca_float_growth` rejected): large steps are mostly no releases, and plain dilution is too small to be seen. Three rounds without a find, so no fourth of the same kind: it starts again with a question of its own on new data or by the owner's wish. Whether the confirmed ranking holds on coins of a second exchange is asked by `models`.
 
 **After round 3 (head, 29 December 2026):** Hyperliquid's hourly state to 2024 is in the store (`ext/cr_hl_state`, funding of drawn Mondays seen to September 2026). The difference in funding against Binance is closed (`cr_two_venues`): real in 2023, about a T-bill now. The next round needs a question of its own on Hyperliquid, or new data.

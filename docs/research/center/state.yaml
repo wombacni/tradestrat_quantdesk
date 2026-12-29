@@ -149,3 +149,7 @@ rounds:
   department: models
   stage: testing
   started: '2026-12-29T12:15:06+00:00'
+- id: crypto-r05
+  department: crypto
+  stage: scouting
+  started: '2026-12-29T13:38:05+00:00'

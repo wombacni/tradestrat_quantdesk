@@ -269,7 +269,8 @@ def real(folder: Path) -> None:
     keep += [f"{a}{k}_{r}" for k in STAKES for r in READINGS
              for a in ("n", "state", "cost", "stress")]
     keep += [f"small_{r}" for r in READINGS]
-    t[keep].round(7).to_csv(Path(os.environ["QUANTDESK_STORE"]) / "ext/ca_nonstock_perps/notes/cross_asset-r03_cost.csv", index=False)
+    private = Path(os.environ["QUANTDESK_STORE"]) / "ext/ca_nonstock_perps/notes"
+    t[keep].round(7).to_csv(private / "cross_asset-r03_cost.csv", index=False)
 
 
 def report(t: pd.DataFrame) -> None:

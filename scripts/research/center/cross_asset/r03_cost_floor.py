@@ -19,7 +19,8 @@ NOTES = Path(__file__).resolve().parents[4] / "docs/research/center/departments/
 
 
 def main():
-    t = pd.read_csv(Path(os.environ["QUANTDESK_STORE"]) / "ext/ca_nonstock_perps/notes/cross_asset-r03_cost.csv")
+    private = Path(os.environ["QUANTDESK_STORE"]) / "ext/ca_nonstock_perps/notes"
+    t = pd.read_csv(private / "cross_asset-r03_cost.csv")
     t = t[t.listed].copy()
     t["missing"] = t.state2500_before != "measured"
     t["fee"] = np.where(t.fee_mode == "low", 0.009, 0.090)
