@@ -2,11 +2,13 @@
 
 ## Resume here
 
-**Round `models-r04` (29 December 2026, stage `scouting`): the confirmed rule on coins without a perpetual on Binance.** Page `rounds/models-r04.md`. Counts only, no return before the head's word.
-**Scouting DONE, handed in.** Answer: too few coins, on no day 20 at 5 million dollars in any stored source; Hyperliquid at most 5 at any floor. Checker agrees.
-Files: `notes/models-r04_counts.md`, `_sources.md`, `_checker.md`; `scripts/research/center/models/r04_*.py`, `check/r04_recount.py`; rows in `trials.csv`; cards `ml_coin_week_rank_elsewhere` (advice: reject) and `ml_coin_week_rank_unranked` (same exchange, coins never ranked: runs against the head's fixed point, only on his word).
-Nothing runs. **Next step:** the head's decision on both cards. If he approves the second: recompute its count (`r04_unranked.py`) by a second person first, check half-spreads and positioning of these contracts, then the plan; no return before.
-Open for the head: `api.bitget.com/robots.txt` answered 403, nothing more was asked there; Deribit's terms bar automatic collection while the store holds two such sets.
+**Round `models-r04` (29 December 2026, stage `scouting`): the confirmed rule on coins without a perpetual on Binance.** Page `rounds/models-r04.md`. 
+Stage `testing` since the head's word of 29 December: `elsewhere` rejected; **`ml_coin_week_rank_unranked` approved, pre-registered, two steps.** Prices and returns of 2025 and 2026 stay closed until his written order.
+**Done:** inputs counted without a price (`r04_unranked_data.py`: complete but for the top traders' ratio in 2022), chances (`r04_unranked_chances.py`), draft plan `next-level/prereg/ml_coin_week_rank_unranked.md`, settings `config/research/ml_coin_week_rank_unranked.yaml`.
+**Built and attacked:** program `scripts/research/center/models/week_rank_unranked/` (49 tests; gives the parent's published known part of 2022 to 2024 exactly), hashes `scripts/research/center/models/week_rank_unranked/tables_sha256.json`; checker's readings and the skeptic's faults are in the plan's second draft. No return of the list exists in any year.
+**"Ready" sent to the head.** He must first see the correction: the list is not "coins never ranked" but coin-days left out.
+Nothing runs. **Next step, after his freeze and commit:** `ur_run.py --step1` by `rc-quant` (commands in `notes/models-r04_quant_build.md`), then `rc-checker` rebuilds step 1 with own code, `rc-skeptic` attacks it. STOPPED ends the test. The read only after GO, agreement of both, and the head's written order that names the checker's note.
+`week_rank/`, `week_rank_v2/`, `week_rank_states/`, `quantdesk/coin_rank/` are not edited.
 
 *What follows is round `models-r03`; its next step on 1 January stands.*
 
@@ -33,6 +35,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r04, quant, checker, skeptic and lead: plan and program of `ml_coin_week_rank_unranked` ready for the freeze; no figure of the list computed.
 - 2026-12-29, models-r04, data, quant, checker and lead: coins without a perpetual at Binance counted at five exchanges, too few; two cards; handed in.
 - 2026-12-29, models-r03, lead and skeptic: file of the kept models, proof on 2024, January program walked through, plan of the looks attacked and repaired; models of 2026 made again, equal to the read's; handed in.
 - 2026-12-29, models-r02, skeptic and lead: four attacks answered, page, entry and round finished; handed in.

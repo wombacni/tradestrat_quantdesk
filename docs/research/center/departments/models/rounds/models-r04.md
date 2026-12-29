@@ -1,6 +1,6 @@
 # models-r04: the confirmed coin rule on coins that Binance does not have
 
-Stage: `scouting`. Opened on 29 December 2026. **Counts only: no return and no performance figure of any rule on any coin of another exchange has been computed or looked at.**
+Stage: `testing`. Opened on 29 December 2026. **Up to the section "Results" no return of a rule on these coins has been computed or looked at.**
 
 ## What I change after the last feedback
 
@@ -27,7 +27,7 @@ Bybit perpetual, Hyperliquid, coins other exchange, Bitget, second exchange rank
 | All stored sources together, 2021 to 2024 | 3, 18 | 10, 28 | none, 8%, all from July 2024 |
 
 - **Why:** nearly every coin with volume has a perpetual at Binance. Hyperliquid has 112 to 188 living contracts, but only 4 to 15 of them without one.
-- **The figures of 2026 are at most.** Our list of Binance lacks 241 contracts first seen since December 2025. Two of Bitget's four names above 0.5 million (O and CT) stand there under the same ticker; then Bitget's count is 0, 0, 1 and 2 at 5, 2, 1 and 0.5 million.
+- **The figures of 2026 are at most.** Our list of Binance lacks 241 contracts first seen since December 2025: perpetuals without a spot pair, nearly all on shares, which `config/crypto_archive.yaml` leaves out on purpose; the depot reads the exchange's list anew at every run. Two of Bitget's four names above 0.5 million (O and CT) stand there under the same ticker; then Bitget's count is 0, 0, 1 and 2 at 5, 2, 1 and 0.5 million.
 - **Bybit is no way out.** Its file was asked only for names Binance had listed by the end of 2024, so a coin stands in it because Binance took it later or dropped it. At 1 million 73% of the days belong to coins that came to Binance later. Its true number is higher and unknown; no new request is allowed there.
 - **Not known:** Bitget's past years and whether it serves ended contracts. `api.bitget.com/robots.txt` answered 403 and nothing more was asked. Bitget's own count of today came from the desk account's cache of 28 December: the 160 most traded of its whole list, down to 0.04 million a day.
 
@@ -54,9 +54,11 @@ The confirmed rule ranks only coins that trade enough on Binance *spot*. Most pe
 | | 2024 | 2025 | 2026 |
 |---|---|---|---|
 | Ranked by the rule | 99 to 140 | 88 to 144 | 34 to 55 |
-| Never ranked, and not among the 60 of `coin_neutral` | 88 to 116 | 140 to 190 | 83 to 135 |
+| Not ranked **that day**, and not among the 60 of `coin_neutral` | 88 to 116 | 140 to 190 | 83 to 135 |
 
-So the repetition on other coins that this round looked for lies at the same exchange, with all eight signals and no download. **It runs against the head's fixed point** that Binance's 2022 to 2026 is not asked again; whether coins never ranked are "spent" is his decision. No return of them was looked at. This count is the lead's own and not recomputed.
+**Correction (skeptic, 29 December):** I first called these "coins the rule never ranked". That was wrong. They were not ranked *on that day*: 68% of the coin-days of 2025 and 2026 belong to coins the rule ranked on other days of these years, only 9% (about 12 coins a day) to coins never on either list. New are the coin-weeks, not the coins.
+
+So what can still be asked lies at the same exchange, with all eight signals and no download. **It runs against the head's fixed point** that Binance's 2022 to 2026 is not asked again; whether days on which the rule left a coin out are "spent" is his decision. No return of them was looked at. The count was recomputed later (below).
 
 ## Ideas and decisions
 
@@ -65,7 +67,18 @@ So the repetition on other coins that this round looked for lies at the same exc
 
 *Not proposed:* the same coins with another exchange's prices. `coin_exchanges.md` shows Bybit and Binance 0.2 bp apart in the mean for Bitcoin; it would test the data, which nobody doubts.
 
-## The recomputation
+**Decisions of the head, 29 December 2026:** `ml_coin_week_rank_elsewhere` rejected, too few coins. `ml_coin_week_rank_unranked` approved as a pre-registered test in two steps; the fixed point is lifted "for coins the rule never ranked" (his words rest on my wrong wording, see the correction above; his rule for the list, "not ranked by the parent at that decision", is what is built).
+
+## The plan of the test
+
+[`prereg/ml_coin_week_rank_unranked.md`](../../../../next-level/prereg/ml_coin_week_rank_unranked.md), settings `config/research/ml_coin_week_rank_unranked.yaml`. The inputs were counted first, without a price (`r04_unranked_data.py`): half-spread, funding, open interest and account ratio are there; the top traders' ratio is missing in most of 2022.
+**Chance to pass everything** at a true 7.5, 15 and 22% a year: 15 to 25, 48 to 74 and 80 to 96 of 100, by the swing of the read (8 to 12%). At 15% and the likeliest swing of 10% it is 60; at 12% it is just under one half. A rule without any effect passes step 1 in 37 of 100 cases.
+
+**The skeptic** (`notes/models-r04_skeptic_plan.md`): "freeze after these lines, and only once the head has seen fault 1". Nine faults, all worked in: the wording above; A17 closed (a variant, never Passed); the regression on the parent's books cannot show how much is the old yes; the depot's expectation moves by a formula, not by a word; step 1 is noisier than I had put it. Second look: "do not freeze yet", because a repeated step 1 could have opened the read after a STOPPED. Mended with a test, as were a wrong cost figure and four sentences. **He has not seen these last repairs.**
+**The checker's readings** (`notes/models-r04_checker_readings.md`): 20 sentences with two readings; the plan answers each that can change the result. He recounted the list: my first table had counted one day too few of the seven.
+**The program** (`notes/models-r04_quant_build.md`): gives the parent's published known part of 2022 to 2024 (30.6258% a year) exactly. On 200 empty made-up markets a p of 0.05 came in 6 (10 expected); a planted 15.5% a year was found as 15.5% before costs. 49 tests.
+
+## The recomputation of the count
 
 `rc-checker`, own code, before he opened our figures (`notes/models-r04_checker.md`): **the counts agree**, apart from one day at 2 million, once age and size run on through a renamed contract. In his own first reading 100 days instead of 120 have 20 coins at 1 million. He demanded the word "stored source" and found the 241 contracts missing in our list.
 
