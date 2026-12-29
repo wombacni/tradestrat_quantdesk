@@ -1,0 +1,36 @@
+# Settings of docs/research/next-level/prereg/ml_coin_week_rank_v2.md, part of that plan. Everything not named here is as in ml_coin_week_rank.yaml.
+id: ml_coin_week_rank_v2
+parent: ml_coin_week_rank                 # steps 0 to 5, forecasts, fits, hours, holding time, fee, half-spread, holes: unchanged
+stake:
+  parts_a_side: 84                        # each part puts E / 84 on each side (the parent: E / 42); living parts stay 42
+  netting: true                           # one net position a coin, as in the parent; "dearer way": false
+  backing: 1.0                            # of the value at entry
+  maintenance: 0.05                       # of the value at the present price; a strict choice after a third party's table
+  maintenance_stress: 0.10
+cap_of_equity: 0.04                       # second line only
+check: {start: "2022-01-08", end: "2024-12-31", least_return: 0.15}
+read:
+  decisions: ["2025-01-01 00:00", "2026-11-30 20:00"]
+  start: "2025-01-08"
+  end: "2026-11-30"                       # funding files end with November 2026 (file names)
+  p: 0.05
+  newey_west_days: 10
+  left_out: ["2025-10-10", "2025-10-11"]
+  watch: {fee_bp: 10, sharpe_share_of_check: 0.5, without_best_coins: 3}
+  rest_named_below_share: 0.5             # no gate: below it the first lines name the known signals
+  rebuild_first: ["2024-10-01", "2024-12-31"]
+  panel_agreement: {share: 0.999, close_relative: 0.0001, funding_absolute: 0.0001}
+  # what the comparison does not see: the most that a half-year may have, of the coins that are kept (skeptic: 2 to 6 times the worst of 2022 to 2024)
+  quality:
+    bars_that_do_not_hold_open_and_close: 0.001
+    opens_far_from_the_last_close: 0.005
+    days_on_which_perpetual_and_spot_part: 0.005
+    perpetual_hours_without_a_cost_estimate: 0.03
+    perpetual_days_without_funding: 0.04
+    perpetual_hours_without_open_interest: 0.05
+  jump: {times: 3, pause_hours: 1}
+  hole: {least_contracts: 20}
+second_person: {daily_correlation: 0.999, return_points: 0.005}
+forms_check: [stakes, stress, cap, dearer way]
+forms_read: [stakes, at 10 bp, stress, cap, dearer way, rest book, known part, 60 largest, leverage own margin, leverage shared margin]
+leverage: {parts_a_side: 42, backing: 0.5, maintenance: 0.05}   # own margin; the shared one is the first version's main form

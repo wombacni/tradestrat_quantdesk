@@ -3,18 +3,22 @@
 ## Resume here
 
 Round `models-r02`, stage `testing` (29 December 2026, night; the owner sleeps, decisions come from the head).
-**A. Step 1 of `ml_coin_week_rank`: closed and handed in.** Verdict SUSPECT (run), STOP by the second person's figures; no read by its plan. Result page, draft entry (head enters it; until then `research_center.py check` names one problem: the card's `kb`), card, trial rows, round page are written. Daily series for the head's strategy record: store, `nl_results/center/ml_coin_week_rank/daily.parquet` (columns date, form [main, safe form], net, net_2x, gross, rf, exposure).
-**B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared.
-- Plan: **fourth draft**, `prereg/ml_coin_week_rank_v2.md`, `config/research/ml_coin_week_rank_v2.yaml`; repaired after the skeptic (`notes/models-r02_skeptic_plan_v2.md`), readings of a new checker settled (`notes/models-r02_checker_readings_v2.md`; he is the later second person and reader and must not see results of step 1).
-- Running: quant builds `scripts/research/center/models/week_rank_v2/` on made-up markets, note `notes/models-r02_quant_build_v2.md`; first engine and check, then the two programs of the read.
-- Next: read his code against the plan; skeptic looks at the code; bench test `cd scripts/nl/bench && $PY -m pytest -q tests/test_programme.py -k ml_coin_week_rank`; report to the head; he freezes. Then the check on 2022 to 2024, the second person's rebuild, then the read ON THE HEAD'S WRITTEN ORDER.
-- To put before the head: all conditions together are met in 14% even if 2022 to 2024 came again; odds 4, 51, 45; monthly fits left out of the read; **the read ends on 30 November 2026, because the archive's funding files end there.**
+**A. Step 1 of `ml_coin_week_rank`: closed and ENTERED by the head (42f1988b). Do not edit its result page or entry without telling him.** Verdict SUSPECT (run), STOP by the second person's figures; no read by its plan. Result page, draft entry (head enters it; until then `research_center.py check` names one problem: the card's `kb`), card, trial rows, round page are written. Daily series for the head's strategy record: store, `nl_results/center/ml_coin_week_rank/daily.parquet` (columns date, form [main, safe form], net, net_2x, gross, rf, exposure).
+**B. Version 2, `ml_coin_week_rank_v2`** (owner's word of 28 December, amendment A13): the same ranking, one net position a coin, fixed stakes, fully paid, nothing borrowed or shared. **READY FOR THE FREEZE, "ready" sent on 29 December.**
+- Plan `prereg/ml_coin_week_rank_v2.md` (eighth draft), settings `config/research/ml_coin_week_rank_v2.yaml`, code `scripts/research/center/models/week_rank_v2/` (99 tests, `ruff` clean). Skeptic four times (`notes/models-r02_skeptic_plan_v2.md`; last word "freeze after five lines", worked in by the lead, not seen by him again), second person's readings (`notes/models-r02_checker_readings_v2.md`), the reader's commands (`notes/models-r02_quant_build_v2.md`).
+- **After the freeze:** (1) lead runs the check once: `$PY scripts/research_center.py run -- $PY scripts/research/center/models/week_rank_v2/v2_run.py --check`; figures to the head at once. (2) The NEW checker (agent of the readings of version 2; he must not see results before his own figures stand) rebuilds steps 6 to 12 with own code and compares: correlation 0.999, half a point a year, same positions lost. (3) The read ONLY on the head's written order, by that checker, with the commands of the note.
+- Expected in the check: about 17 to 18% a year, largest loss about 12%, Sharpe ratio about 1.2. Below 15%: figure and return at stake to the head, he decides. Odds of the read: 11, 10, 32, 47.
+- The read ends on 30 November 2026 (funding files end there). Once the read is entered not a letter of the plan may change.
 **Nothing of 2025 or 2026 is opened or built before the head's written order.** 30 GB of disk stay free. Access sentence for briefs: round page.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-29, models-r02, skeptic and lead: part 2 judged "freeze after five lines", all worked into plan and programs; 99 tests green; "ready" sent.
+- 2026-12-29, models-r02, quant and lead: read programs handed in, read by the lead, one fault mended with a test; skeptic on part 2 running. Next: his verdict, then "ready" with file list and commands.
+- 2026-12-29, models-r02, quant, skeptic and lead: check of version 2 ready; skeptic on fifth draft and engine "freeze after six lines and after part 2", lines worked in (sixth draft); quant goes on with the read programs.
+- 2026-12-29, models-r02, lead: step 1 entered by the head; the head's words for the read, their chances and two leverage lines in the fifth draft.
 - 2026-12-29, models-r02, checker and lead: step 1 recomputed (agrees with named differences), all pages closed, handed in. Readings of version 2 settled (fourth draft); funding files end in November 2026, so the read does too.
 - 2026-12-29, models-r02, lead: interim report given; plan of version 2 rewritten for one net position a coin after the head's correction; skeptic told.
 - 2026-12-29, models-r02, lead: result page and draft entry written, holes tested on `coin_neutral`, plan of version 2 drafted; checker and skeptic (on version 2) running.
