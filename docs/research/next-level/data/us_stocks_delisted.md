@@ -1,4 +1,4 @@
-Status: do not use until the main session rules on it.
+Status: released for local research by the owner on 22 December 2026 (`DECISION.md`, section 8, point 3); limits below; `us_panel` goes first from 2016.
 
 # US daily stock history with delisted names (`ext/us_stocks_delisted`)
 

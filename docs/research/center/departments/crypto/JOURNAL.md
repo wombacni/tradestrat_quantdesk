@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**Round `crypto-r04`, stage `scouting`, supply (Coin Metrics), begun 29 December 2026.** Page `rounds/crypto-r04.md`. Running: `rc-data` loads `ext/cr_coinmetrics` (sheet `next-level/data/cr_coinmetrics.md`), `rc-scout` writes a list of releases with public dates (`notes/crypto-r04_releases.csv`, `.md`) without seeing the data.
+Next: lead compares the two (question 2 of the head: does market value over price show releases?), then point in time, then the count. No return, no price after 31 December 2024, before the head's word. Scratch: /private/tmp/claude-501/s/348917095205/scratchpad/crypto-r04.
+
+**Round `crypto-r03`: closed by the head, 29 December 2026 (`useful_negative`, lesson 55).** What follows is its last state.
+
 **Round `crypto-r03`: the ordered look is done and recomputed, 29 December 2026; it waits for the head's word on `cr_two_venues`. Nobody runs.** By the letter above the bar (five widest of the day in 2026: 72 points, bar 28, on single days 42); what was left of the gap a week after choosing: 8, needed 14. Page `rounds/crypto-r03.md`, "Result of the look" and "What a test would need". Lead's advice: no test, close the card.
 Files: `notes/crypto-r03_look.txt`, `_look_before.txt`, `_look_fading.txt`, `_checker.md`, `_count.txt`, `_count2.txt`; data sheet `cr_hl_state.md`; code `r03_look.py`. Closed years seen: funding of 90 Mondays, nothing else.
 If the head orders a test: section "What a test would need" is the list; plan first, then the skeptic; no prices of 2025 and 2026 before the freeze. If he closes: status, entry (none written: no rule met data; the head may want one for the count) and feedback are his.
@@ -26,6 +31,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead (r04): handbook, card, note and feedback read, nine searches, page opened, data engineer and scout briefed.
 - 29 Dec 2026, lead (r03): look run once, recomputed by the checker, four faults of mine mended, page and card corrected, report to the head.
 - 29 Dec 2026, lead (r03): plan of the ordered look written, days drawn, loading begun.
 - 29 Dec 2026, lead (r03): data loaded and checked, two counts, one scout, two cards, report to the head.

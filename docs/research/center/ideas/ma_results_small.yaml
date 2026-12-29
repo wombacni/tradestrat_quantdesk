@@ -1,0 +1,18 @@
+id: ma_results_small
+department: masters
+title: Small companies after a strong reaction to their results, held for five sessions
+thesis: >-
+  A share under 5 million dollars a day whose reaction to its results is in the best fifth of the past year. Bought at the close a session later, sold after five sessions.
+who_pays: Slow holders in shares no analyst follows.
+source: >-
+  Martineau 2022, Critical Finance Review (draft read in part): in the smallest companies the drift is gone since 2016 with analysts' estimates, and lasts at most five days with simple ones. 1.35% a case before costs is the figure on record in idea_hr_earnings_small. Gupta 2026 (private page, summary): +2.6 points in 2023 and 2024, +0.5 in 2025 and 2026.
+nearest: [idea_hr_earnings_small, earn_reaction, earn_react_intraday]
+new: Companies under 5 million dollars a day, with the dead ones. Searched results, surprise, drift, smallest.
+data: >-
+  8-K times and ext/us_panel, 3,236 cases in 1,256 companies (718, 697, 674, 657, 490 for 2017 to 2021). Error 0.16% by weeks. Costs about 0.95% (estimated from daily bars). Chance in 100 at 1.35% before costs 100, half 99; after costs 78, and 0 at half, because half the size is less than the costs.
+  So it can be decided, and the likely answer is that costs eat it. earn_reaction says another holding time is no reason to retest.
+status: rejected
+decision: >-
+  Head, 29 December 2026: at half the published size nothing is left after costs, and the newest source sees at most five days of drift.
+kb:
+date: 2026-12-29
