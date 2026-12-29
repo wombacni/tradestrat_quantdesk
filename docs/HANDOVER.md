@@ -41,7 +41,7 @@ work on without questions unless it is grave: paid data, accounts, accepted term
 
 **Known and left as it is (owner, 29 December 2026):** the public repository does carry price series, the branch `market-cache` and `history/intraday/`. He was told and decided to change nothing now; it is open point 19 in [`WORKPLAN.md`](WORKPLAN.md) for the next clean-up or check of the data layer, details in [`DATA_LAYER.md`](DATA_LAYER.md), "Price series that are public".
 
-**Open for the owner:** the key that turns Hyperliquid addresses into private numbers lies at `~/.config/quantdesk/ca_hl_accounts.key` on his laptop; it belongs into his own backup, without it later days cannot be joined.
+**Open for the owner:** (1) Deribit: by the reading of 29 December its terms allow market data "for personal use only" and bar "systematic or automated data collection"; the store holds two sets fetched by program on 28 December (`deribit_dvol`, `deribit_option_trades`, used once by `coin_options`). Nothing more is fetched there until his word. (2) The key that turns Hyperliquid addresses into private numbers lies at `~/.config/quantdesk/ca_hl_accounts.key` on his laptop; it belongs into his own backup, without it later days cannot be joined.
 
 **Outside the repository:** `quantdesk-private` holds a one-off job "Alpaca auctions" (28 December, done; it can load 2022 on if a read is ordered: the dates are fixed in `auctions_pull.py`). The fourth simulated book "Coin demand from America" runs since 28 December (built by the other session, `docs/DESK_ACCOUNT.md`).
 
