@@ -2,6 +2,8 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
+**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (29 December 2026, evening): the open round, the coin depot that waits for its first purchase, the next steps.
+
 ## Two sessions at once: the engine session finished on 28 December (evening)
 
 Until the evening of 28 December a section stood here that kept a second session off the chart engine's code while its checks ran. **Both stages have run and are merged; the ground is free.** What stays from it:
@@ -36,7 +38,7 @@ The owner sleeps and has asked the head to go on alone; no question to him befor
 | `cross_asset-r03` | perpetuals on shares, gold and currencies, open at weekends: new ground, two-hour bars loaded and unread (`ext/ca_nonstock_perps`); betting against weekend moves (`ca_weekend_giveback`) stopped at the cost (0.47 or 0.51% a round trip, line 0.5%), no gain looked at; **closed 29 December**, look again from July 2027 |
 | `crypto-r05` | against the crowd of small accounts on Hyperliquid, every account counted (`cr_crowd_heads`): measurable and new, but the days there are show even 22% a year in only 32 of 100 cases; unread; **closed 29 December**. Review of the third cycle: `research/center/CYCLES.md` |
 | `models-r04` | can the confirmed coin ranking be widened? Not with other exchanges (too few coins), and not with the days it leaves a coin out: `ml_coin_week_rank_unranked` **stopped** in 2022 to 2024 (-9.0% a year, largest loss 42%), later years unread. The depot's fair expectation goes to about 6.5% a year; **the rule needs 25 coins, not 20** (31 to 35 in late December), plan of the looks amended; **closed 29 December** |
-| `momentum-r03` | **OPEN, saved on 29 December 2026 in the afternoon because the laptop was switched off.** The bought US prices from 1998 (`research/next-level/data/sharadar.md`): (1) a checked panel with endings booked by reason, (2) the frozen best three of the S&P 500 rerun on it, note first, no return before the head's word, (3) a card with counts for concentrated momentum in smaller companies on 1999 to 2015. Go on from "Resume here" in `research/center/departments/momentum/JOURNAL.md`: `signal go`, then an `rc-lead` that resumes |
+| `momentum-r03` | **OPEN, stage testing.** The bought US prices from 1998 (`research/next-level/data/sharadar.md`): panel built, recounted, released; concentrated momentum in smaller companies rejected at the count; the rerun of the best three (`best_stock_d1`) is frozen, its program begun, nothing read on the new data. Next steps: [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md) |
 
 **The owner's words of that day that bind the center** (handbook, sections 4 to 8): new, profitable strategies first, high return, swing accepted, a largest loss up to 50% stops nothing (the number is the head's); fixed stakes, no leverage, no shared margin as the main form; his paper books are no subject unless he asks; Binance first for coins; sites that count use as consent may be read; at least 30 GB free on the laptop; usage limit read once an hour;
 work on without questions unless it is grave: paid data, accounts, accepted terms, paper books, real money. He decided against rewriting the test plan (cross-validation in blocks, spread holdout years): only a small table by market phase for candidates that reach the last test.

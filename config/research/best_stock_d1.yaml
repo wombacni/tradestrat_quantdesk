@@ -1,0 +1,64 @@
+# The rerun of best_stock (best three of the past half year, held half a year) on the bought prices.
+# Plan: docs/research/next-level/prereg/best_stock_d1.md, frozen. Every number here is the plan's; the rule itself stands in config/research/best_stock.yaml.
+id: best_stock_d1
+plan_sha256: 4d9c89a79cb006018e5f33d970e05efd7e1eafb08adb26c1db7eae0b21c75019
+team: center/momentum
+end: "2021-12-31"                        # nothing later is read, by any path
+rule: {watch_months: 6, hold_months: 6, names: 3, lag: 1}      # asserted against three_half_year of config/research/best_stock.yaml
+first:                                   # the argument `first` of mean_book: the first month end from five days before it
+  old: "2001-01-01"                      # as the record
+  new: "1998-08-01"                      # six starts from the signals of July to December 1998
+  cut: "2001-01-01"
+spans:                                   # name: [first day, last day]; the first day is asserted, not looked for
+  "June 2001 to 2014": ["2001-06-04", "2014-12-31"]            # the word
+  "June 2001 to 2021": ["2001-06-04", "2021-12-31"]            # P2 and P4
+  "January 1999 to May 2001": ["1999-01-05", "2001-05-31"]     # P5
+  "1999 to 2015": ["1999-01-05", "2015-12-31"]
+  "2015 to 2021": ["2015-01-02", "2021-12-31"]
+roles: {word: "June 2001 to 2014", P4: "June 2001 to 2021", P5: "January 1999 to May 2001"}
+old_spans: ["June 2001 to 2014", "June 2001 to 2021", "2015 to 2021"]
+first_years: [1999, 2017]                # each to the end, also without the calendar year in which the lead over SPY was largest
+costs:
+  side: [0.0005, 0.0010]                 # the first decides
+  period:                                # half spread of large shares, notes/momentum-r03_costs_and_size.md A1 (an interpolation), by the day of the fill
+    "1998-01-01": 0.0040
+    "2001-04-01": 0.0018
+    "2006-01-01": 0.0008
+    "2016-01-01": 0.0007
+bootstrap: {draws: 10000, seed: 29, level: 0.95, months: 1, beside_months: 6}
+words: {step: 0.01}                      # d a year; edges as in section 5 of the plan
+endings: {table: sharadar_reason_v1, beside: [sharadar_strict_v1, last_price]}     # beside only if a pick ends other than by takeover
+recorded:                                # path A
+  printed: {"return": 0.122, "loss": -0.71, "sharpe": 0.47}    # June 2001 to 2014, results/best_stock/RESULT.md
+  summary: history/snapshots/local-2026-12-28/best_stock/summary.json
+  daily: nl_results/best_stock/three_half_year.parquet         # column `plain`, read to `end` only
+  tolerance: {"return": 0.001, "loss": 0.005, "sharpe": 0.005}
+  depot: {untouched: 159084, mended: 181775}                   # notes/momentum-r01_quant.md: six parts, June 2001 to 2021
+versions: {daily: "daily@705ab3f5", us_stocks_delisted: "us_stocks_delisted@720612c3", us_panel: "us_panel@0d9b2563", rates: "rates@31550498"}
+panel: {meta_sha256_12: "38930961ddc7"}
+datasets:
+  B: "S&P 500 members as scripts/research/best_stock/run.py loads them: [daily@705ab3f5] [us_stocks_delisted@720612c3] [us_panel@0d9b2563]; SPY of the store; T-bill [rates@31550498]"
+  B mended: "S&P 500 members as scripts/research/best_stock/run.py loads them, seven false days set right (config/research/mo_narrow_or_wide.yaml): [daily@705ab3f5] [us_stocks_delisted@720612c3] [us_panel@0d9b2563]; SPY of the store; T-bill [rates@31550498]"
+  C: "ext/sharadar/panel, prices, members and endings [panel meta.json 38930961ddc7]; SPY from ext/sharadar/clean/funds.parquet; T-bill [rates@31550498]"
+  C cut: "as best_stock_d1_new, only the member months the old source could rank [panel meta.json 38930961ddc7] [daily@705ab3f5] [us_stocks_delisted@720612c3] [us_panel@0d9b2563]; T-bill [rates@31550498]"
+rows_at_most: 130
+folders: {old: nl_results/best_stock_d1, new: ext/sharadar/results/best_stock_d1}
+code:                                    # `new` runs only if every one of these files equals the released commit
+  - scripts/research/best_stock/rerun_d1.py
+  - scripts/research/best_stock/run.py
+  - scripts/research/center/momentum/r03_count_rerun.py
+  - scripts/research/center/momentum/r03_wide.py
+  - scripts/research/sharadar/panel.py
+  - config/research/best_stock_d1.yaml
+  - config/research/best_stock.yaml
+  - config/research/mo_narrow_or_wide.yaml
+  - config/research/mo_small_leaders_count.yaml
+  - config/research/sharadar_panel.yaml
+checks:
+  loader: {names: 120, seed: 11, tolerance: 1.0e-9, planted: -0.55, holes: 0.002}
+  endings: {known: 54, missing: 1, picks: 849, tolerance: 1.0e-9}
+  markets: {names: 200, cover: 0.54, swing: 0.46, market_swing: 0.19, market_drift: 0.09, first: "2000-05-31", last: "2014-12-31"}    # swings of notes/momentum-r03_count_rerun.md, section 5
+  no_order: {markets: 1000, mean_within: 0.005, share_within: 0.04, share_low: 0.41, share_flattered: 0.02}     # the table of section 5, error 4.2
+  planted: {markets: 400, a_year: -0.30, flattered_at_least: 0.60}
+  ahead: {names: 120, seed: 12}
+  dress: {names: 700, members: 500, seed: 13}
