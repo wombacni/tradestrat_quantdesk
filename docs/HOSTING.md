@@ -206,3 +206,18 @@ Only for new tests and for data that is downloaded or bought. Nothing on the sit
 7. Set the variable `PUBLIC_SITE` to `off` and unpublish the old site under Settings, Pages.
 8. Private repository `quantdesk-private`: a read-only deploy key; its private half is the secret `PRIVATE_DATA_KEY`. Only after
    steps 6 and 7.
+
+## On the owner's laptop: the yearly fit of the coin ranking
+
+The one thing that needs the laptop. Installed on 29 December 2026 on the owner's word, tried through macOS the same day.
+
+| | |
+|---|---|
+| What starts it | LaunchAgent `~/Library/LaunchAgents/quantdesk.coin-rank-january.plist`: every three hours at 20 past, at login, and after a sleep. Outside its work it ends after a second |
+| What it runs | `january.py --code 9be970b6` from its own checkout `~/Library/Application Support/quantdesk/coin-rank-yearly`, which no other work touches; Python of the main checkout |
+| When it works | from 1 January of each year, once December is complete in Binance's archive (about noon UTC) and the laptop has mains power; about two hours. It says so in a notification at the start, at the end and when it stops |
+| What it changes | the store (new days of the archive, the models of the year) and one folder of the private repository, `coin_rank/models/<year>/`. The depot goes on by itself from there |
+| Its log | `~/Library/Logs/quantdesk.coin-rank-january.log`, and `log.txt` beside the models of the year in the store |
+| After a STOP | look at `stop.json` there, then `january.py --code <commit> --again "<reason>"` |
+| Permission | macOS lets `python3.12` into the Documents folder (given by the owner) |
+| To take it off | `launchctl bootout gui/$(id -u)/quantdesk.coin-rank-january`, then delete the plist. The depot then stands on 31 December of the year whose models it has |
