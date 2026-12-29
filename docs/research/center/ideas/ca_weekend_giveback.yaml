@@ -1,0 +1,33 @@
+id: ca_weekend_giveback
+department: cross_asset
+title: Against the weekend, between stocks - sell the share contracts that ran ahead of the others by Sunday, buy those that fell behind, out after Monday's opening
+thesis: >-
+  While Wall Street is shut from Friday 20:00 to Sunday 20:00 New York time, contracts on single US shares go on trading. Between stocks of one weekend only about a third of the move made by Sunday 18:00 is still there at Monday's opening; two thirds are given back.
+  Rule: on Sunday, two hours of trading before the index futures open, rank the contracts by their move since Friday against the middle contract. Sell the five that ran ahead most, buy the five that fell behind most, ten stakes of a tenth of the money, fully paid, no loan. Close all of them on Monday after the opening. In T-bills or idle the rest of the week.
+who_pays: >-
+  Private traders who push single names on weekend news with nobody beside them who can buy or sell the share at home. Professionals could hold against it, but carry the risk of Monday without a hedge, so they stay small and ask for a price. He goes on paying as long as the home market is shut at weekends and the traders are private;
+  it ends when shares trade at weekends at home, or when market makers grow. Already nearly gone from Sunday 20:00 on, when the night session opens.
+source: >-
+  Wang and Liu, 30 November 2026, arXiv 2611.41257, draft, main text, tables 1 to 6, 9, D2 to D4 read by the lead: 421 shares, 22 exchanges WITHOUT Hyperliquid, 40 weekends 2 February to 23 November 2026. One point of weekend move until 18:00 goes with 0.36 points at the opening (error 0.142), until 19:55 with 0.59 (0.18); same industry 0.39; without the five wildest weekends 0.40.
+  They call it price discovery and test no trade: "given back" is one minus their figure, my reading. By exchange 0.2 to 1.1: BINANCE ALONE 0.90 (error 0.30), nothing left there at 19:55. 0xArchive (vendor), 1 December 2026, twelve weekends on Hyperliquid and Lighter: the Sunday price is nearer to the opening than Friday's close in 49 of 100 cases, which fits about a half given back.
+nearest: [ef_gap_auction, resid_reversal_sp500, x_overnight_only, co11]
+new: >-
+  Contracts, exchange and hours nobody here has touched. ef_gap_auction went against a move that the whole market had already priced overnight; here the move is made by contract traders alone, before any professional price for the share exists. No home price is needed: the gain is the contract's own.
+data: >-
+  Hyperliquid, contracts of the operator xyz. Counted without a price (notes/cross_asset-r03_count.txt): 57 weekends since 29 November 2025 with at least ten US shares in which 30 or more accounts changed their holding over Sunday, 26 of them since July 2026; 14 to 17 shares a weekend at the start, about 60 since September. ONE WEEKEND IS ONE CASE, not the 2,282 share-weekends.
+  Costs: exchange fee 0.009% a side for the taker on 80 of 85 share contracts today (since when is unknown), 0.09% on the others; what a stake of 2,500 dollars pays in the spread on a Sunday is not known, order books of the past are not free, it can be reckoned from what buyers and sellers paid in the trades. Assumed 0.2% for buying and selling, 0.4% beside it. Funding falls due for the crowd's side, mostly in favour of the rule.
+  Chance in 100 with 56 weekends (notes/cross_asset-r03_power.txt, swing taken from the paper's own error, second figure with 1.5 times the swing): full size 99 and 86 at 0.2%, 88 and 60 at 0.4%; HALF SIZE 41 and 24 at 0.2%, 7 and 6 at 0.4%. If contracts move less apart (0.6% instead of 0.85%) full size 97 and 77. With 26 weekends to come 87 and 58, half size 25 and 16.
+  Money by arithmetic, fully paid: 34% a year at full size and 0.2%, 24% at 0.4%, 12% and 1% at half size; swing 9 to 13% a year. With each stake doubled by a loan twice of all that; a sold contract is closed by force after a rise of about 45% at twice, 90% fully paid.
+  A SHARPE RATIO OF 3 AS THE FULL SIZE IMPLIES IS TOO GOOD FOR AN OPEN MARKET WITH FEES OF 0.02%. Expect half or nothing.
+  Not blind: the paper used 40 of the 57 weekends and the vendor twelve; no source has used the weekends from 29 November 2025 to 25 January 2026 or those after 23 November 2026. I have seen the vendor's table of the whole market's weekend move and opening for the twelve; so the market's own weekend move is no form of this card.
+what_one_read_decides: >-
+  Whether the pattern is there on an exchange the paper left out, at prices of the two hours after the ranking, after costs. Not whether it lasts: the same weekends gave the idea. That only weekends to come can say: 26 of them (to the end of June 2027) for the full size, more than two years for half of it.
+stop: >-
+  Before any gain: fewer than 40 weekends with ten contracts that trade in both hours, or a measured round trip above 0.5%. After the read: net mean not above zero one-sided at 5%; no gain without 23 November 2026 and the best three weekends; the same rule begun on Sunday 21:00, when the share trades at home, earns as much (then it is noise of the quotes); losing at double cost; Binance on the same weekends not above zero
+  before costs. The weekend with Nvidia +31% stays in.
+held_by: Ten orders on Sunday between 21:00 and 24:00 German time, ten on Monday afternoon; can be done by hand, easier by program on the server. Hyperliquid would be a new account for real money; not needed for a simulated depot.
+status: approved
+decision: >-
+  Head, 29 December 2026: approved in steps. First the bars are loaded and stay unread, and the cost of trading on twelve Sundays is measured. Above 0.5% a round trip the card is closed without a look at a gain. Below it one plan with one form, attacked, frozen, then one read by my written order; the frozen rule goes on in weekends to come, which alone can say whether it lasts.
+kb:
+date: 2026-12-29

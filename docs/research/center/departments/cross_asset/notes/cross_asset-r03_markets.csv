@@ -1,0 +1,640 @@
+venue,market,name,underlying,kind,kind_doubtful,venues_with_underlying,exchange_category,delisted_today,traded_usd_24h_29dec,open_interest_units_29dec,max_leverage,margin_mode,growth_mode,days_held,first_midnight,last_midnight,days_missing_between,top_share_median,listing_known,files_1d,mb_1d,first_month_bars,last_file,files_1h,mb_1h,files_1m,mb_1m,files_fundingRate,mb_fundingRate,files_metrics,mb_metrics,first_day_metrics,last_day_metrics,weekend_days_metrics,home_minutes_first,home_minutes_last,home_daily_first,home_daily_last,accounts_2025-10,accounts_2025-11,accounts_2025-12,accounts_2026-01,accounts_2026-02,accounts_2026-03,accounts_2026-04,accounts_2026-05,accounts_2026-06,accounts_2026-07,accounts_2026-08,accounts_2026-09,accounts_2026-10,accounts_2026-11,accounts_2026-12
+hl:abcd,abcd:USA500,USA500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,,True,0.0,0.0,25,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:cash,cash:AMZN,AMZN,AMZN,us_share,False,binance hl:cash hl:xyz,,True,0.0,0.0,20,,enabled,155,2026-01-28,2026-07-01,0,0.577,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,21,41,79,76,95,99,82,,,,,
+hl:cash,cash:BTC,BTC,BTC,coin,False,,,True,0.0,0.0,40,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:cash,cash:CAR,CAR,CAR,us_share,False,hl:cash,,True,0.0,0.0,10,strictIsolated,enabled,61,2026-05-01,2026-06-30,0,0.518,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,15,15,,,,,,
+hl:cash,cash:ETH,ETH,ETH,coin,False,,,True,0.0,0.0,40,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:cash,cash:EWY,EWY,EWY,fund,False,binance hl:cash hl:io hl:xyz,,True,0.0,0.0,20,strictIsolated,enabled,120,2026-03-03,2026-06-30,0,0.494,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,58,46,64,50,,,,,,
+hl:cash,cash:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,20,,,146,2026-02-06,2026-07-01,0,0.491,,,,,,,,,,,,,,,,,,,,,,,,,72,152,98,97,80,60,,,,,
+hl:cash,cash:GOOGL,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,20,,enabled,156,2026-01-28,2026-07-02,0,0.718,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,28,44,94,70,81,75,60,,,,,
+hl:cash,cash:HOOD,HOOD,HOOD,us_share,False,binance hl:cash hl:xyz,,True,0.0,0.0,20,,enabled,155,2026-01-29,2026-07-02,0,0.539,,,,,,,,,,,,,,,,,2021-07-29,2026-12-24,2021-07-29,2026-12-23,,,,16,32,79,74,81,65,42,,,,,
+hl:cash,cash:INTC,INTC,INTC,us_share,False,binance hl:cash hl:io hl:xyz,,True,0.0,0.0,20,,enabled,152,2026-01-30,2026-06-30,0,0.502,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,12,26,69,86,101,79,,,,,,
+hl:cash,cash:KWEB,KWEB,KWEB,us_share,False,hl:cash,,True,0.0,0.0,20,,enabled,104,2026-03-19,2026-06-30,0,0.594,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,16,18,27,24,,,,,,
+hl:cash,cash:META,META,META,us_share,False,binance hl:cash hl:io hl:xyz,,True,0.0,0.0,20,,enabled,154,2026-01-29,2026-07-01,0,0.691,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,17,32,53,71,100,94,75,,,,,
+hl:cash,cash:MSFT,MSFT,MSFT,us_share,False,binance hl:cash hl:io hl:xyz,,True,0.0,0.0,20,,enabled,152,2026-01-30,2026-06-30,0,0.44,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,18,30,56,62,67,70,,,,,,
+hl:cash,cash:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,20,,enabled,159,2026-01-24,2026-07-01,0,0.632,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,33,56,118,110,118,104,79,,,,,
+hl:cash,cash:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,20,,enabled,144,2026-02-07,2026-06-30,0,0.373,,,,,,,,,,,,,,,,,,,,,,,,,76,165,118,112,87,,,,,,
+hl:cash,cash:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,20,,enabled,161,2026-01-23,2026-07-02,0,0.368,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,24,50,99,98,94,81,57,,,,,
+hl:cash,cash:USA500,USA500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,,True,0.0,0.0,20,,enabled,163,2026-01-21,2026-07-02,0,0.403,,,,,,,,,,,,,,,,,,,,,,,,74,255,561,319,242,183,138,,,,,
+hl:cash,cash:WTI,WTI,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,,True,0.0,0.0,10,,enabled,111,2026-03-12,2026-06-30,0,0.35,,,,,,,,,,,,,,,,,,,,,,,,,,106,124,96,78,,,,,,
+hl:flx,flx:BTC,BTC,BTC,coin,False,,crypto,True,0.0,0.0,1,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:flx,flx:COIN,COIN,COIN,us_share,False,binance hl:flx hl:xyz,stocks,True,0.0,0.0,10,strictIsolated,enabled,67,2025-11-26,2026-06-18,138,0.811,,,,,,,,,,,,,,,,,2021-04-14,2026-12-24,2021-04-14,2026-12-23,,74,58,52,,,,24,11,,,,,,
+hl:flx,flx:COPPER,COPPER,COPPER,metal,False,binance hl:flx hl:xyz,commodities,True,0.0,0.0,20,strictIsolated,enabled,46,2026-01-21,2026-06-18,103,0.965,,,,,,,,,,,,,,,,,,,,,,,,64,,,40,37,28,,,,,,
+hl:flx,flx:CRCL,CRCL,CRCL,us_share,False,binance hl:flx hl:io hl:xyz,stocks,True,0.0,0.0,5,strictIsolated,enabled,68,2025-11-25,2026-06-18,138,0.615,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,114,115,79,,,,34,16,,,,,,
+hl:flx,flx:GAS,GAS,NATGAS,energy,False,binance hl:flx hl:xyz,commodities,True,0.0,0.0,5,strictIsolated,enabled,58,2026-04-01,2026-06-18,21,0.956,,,,,,,,,,,,,,,,,,,,,,,,,,,14,23,12,,,,,,
+hl:flx,flx:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,commodities,True,0.0,0.0,25,,,149,2025-12-13,2026-06-18,39,0.689,,,,,,,,,,,,,,,,,,,,,,,72,76,88,99,83,76,68,,,,,,
+hl:flx,flx:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,10,,enabled,10,2026-01-22,2026-06-18,138,0.817,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,10,,,,30,16,,,,,,
+hl:flx,flx:OIL,OIL,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,commodities,True,0.0,0.0,15,strictIsolated,enabled,121,2026-01-10,2026-06-18,39,0.563,,,,,,,,,,,,,,,,,,,,,,,,46,139,368,169,116,77,,,,,,
+hl:flx,flx:PALLADIUM,PALLADIUM,PALLADIUM,metal,False,binance hl:flx hl:xyz,commodities,True,0.0,0.0,25,strictIsolated,enabled,102,2026-01-29,2026-06-18,39,0.902,,,,,,,,,,,,,,,,,,,,,,,,26,23,26,18,18,16,,,,,,
+hl:flx,flx:PLATINUM,PLATINUM,PLATINUM,metal,False,binance hl:flx hl:xyz,commodities,True,0.0,0.0,25,strictIsolated,enabled,103,2026-01-28,2026-06-18,39,0.792,,,,,,,,,,,,,,,,,,,,,,,,58,33,40,28,24,16,,,,,,
+hl:flx,flx:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,commodities,True,0.0,0.0,25,,enabled,144,2025-12-18,2026-06-18,39,0.748,,,,,,,,,,,,,,,,,,,,,,,168,170,102,123,61,54,38,,,,,,
+hl:flx,flx:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,10,,enabled,79,2025-11-14,2026-06-18,138,0.546,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,107,139,108,,,,50,20,,,,,,
+hl:flx,flx:USA100,USA100,NDX,index,False,hl:flx hl:km hl:mkts hl:xyz,,True,0.0,0.0,30,,enabled,59,2026-03-31,2026-06-18,21,0.971,,,,,,,,,,,,,,,,,,,,,,,,,,3,10,9,19,,,,,,
+hl:flx,flx:USA500,USA500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,indices,True,0.0,0.0,30,,enabled,73,2026-03-11,2026-06-18,27,0.926,,,,,,,,,,,,,,,,,,,,,,,,,,26,31,27,23,,,,,,
+hl:flx,flx:USDE,USDE,USDE,coin,False,,crypto,True,0.0,0.0,20,,,120,2026-02-20,2026-06-19,0,0.979,,,,,,,,,,,,,,,,,,,,,,,,,8,8,8,11,8,,,,,,
+hl:flx,flx:XMR,XMR,XMR,coin,False,,crypto,True,0.0,0.0,10,,,185,2025-12-17,2026-06-19,0,0.674,,,,,,,,,,,,,,,,,,,,,,,87,149,40,25,28,20,10,,,,,,
+hl:hyna,hyna:1000PEPE,1000PEPE,1000PEPE,coin,False,,,True,0.0,0.0,10,,,201,2026-02-12,2026-08-31,0,0.88,,,,,,,,,,,,,,,,,,,,,,,,,10,14,14,15,9,7,9,,,,
+hl:hyna,hyna:ADA,ADA,ADA,coin,False,,,True,0.0,0.0,10,,,223,2026-01-21,2026-08-31,0,0.826,,,,,,,,,,,,,,,,,,,,,,,,9,12,13,16,14,7,6,5,,,,
+hl:hyna,hyna:BASED,BASED,BASED,coin,False,,,True,0.0,0.0,3,,,151,2026-04-03,2026-08-31,0,0.501,,,,,,,,,,,,,,,,,,,,,,,,,,,56,48,34,35,33,,,,
+hl:hyna,hyna:BCH,BCH,BCH,coin,False,,,True,0.0,0.0,10,,,176,2026-01-21,2026-07-15,0,0.813,,,,,,,,,,,,,,,,,,,,,,,,9,12,12,8,7,4,6,,,,,
+hl:hyna,hyna:BNB,BNB,BNB,coin,False,,,True,0.0,0.0,10,,,236,2026-01-08,2026-08-31,0,0.686,,,,,,,,,,,,,,,,,,,,,,,,40,40,40,40,27,17,15,14,,,,
+hl:hyna,hyna:BTC,BTC,BTC,coin,False,,,True,0.0,0.0,40,,,267,2025-12-10,2026-09-02,0,0.238,,,,,,,,,,,,,,,,,,,,,,,620,848,666,656,590,538,365,280,262,140,,,
+hl:hyna,hyna:DOGE,DOGE,DOGE,coin,False,,,True,0.0,0.0,10,,,235,2026-01-10,2026-09-01,0,0.75,,,,,,,,,,,,,,,,,,,,,,,,32,23,22,23,17,13,10,8,5,,,
+hl:hyna,hyna:ENA,ENA,ENA,coin,False,,,True,0.0,0.0,10,,,226,2026-01-20,2026-09-02,0,0.681,,,,,,,,,,,,,,,,,,,,,,,,46,40,21,21,20,16,15,14,6,,,
+hl:hyna,hyna:ETH,ETH,ETH,coin,False,,,True,0.0,0.0,25,,,267,2025-12-10,2026-09-02,0,0.288,,,,,,,,,,,,,,,,,,,,,,,299,422,308,287,266,256,178,152,143,60,,,
+hl:hyna,hyna:FARTCOIN,FARTCOIN,FARTCOIN,coin,False,,,True,0.0,0.0,10,,,229,2026-01-15,2026-08-31,0,0.682,,,,,,,,,,,,,,,,,,,,,,,,28,30,32,24,19,13,10,11,,,,
+hl:hyna,hyna:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,25,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:hyna,hyna:HYPE,HYPE,HYPE,coin,False,,,True,0.0,0.0,10,,,267,2025-12-10,2026-09-02,0,0.31,,,,,,,,,,,,,,,,,,,,,,,310,393,256,225,182,141,102,91,78,34,,,
+hl:hyna,hyna:IP,IP,IP,coin,False,,,True,0.0,0.0,3,,,160,2026-01-21,2026-07-01,2,0.943,,,,,,,,,,,,,,,,,,,,,,,,10,9,11,12,9,6,4,,,,,
+hl:hyna,hyna:LIGHTER,LIGHTER,LIGHTER,coin,False,,,True,0.0,0.0,5,noCross,,205,2025-12-23,2026-07-15,0,0.564,,,,,,,,,,,,,,,,,,,,,,,148,118,56,37,29,22,19,21,,,,,
+hl:hyna,hyna:LINK,LINK,LINK,coin,False,,,True,0.0,0.0,10,,,222,2026-01-21,2026-08-31,1,0.723,,,,,,,,,,,,,,,,,,,,,,,,20,21,21,19,14,12,12,9,,,,
+hl:hyna,hyna:LIT,LIT,LIT,coin,False,,,True,0.0,0.0,3,noCross,,1,2025-12-22,2025-12-22,0,0.415,,,,,,,,,,,,,,,,,,,,,,,130,,,,,,,,,,,,
+hl:hyna,hyna:LTC,LTC,LTC,coin,False,,,True,0.0,0.0,10,,,223,2026-01-21,2026-08-31,0,0.757,,,,,,,,,,,,,,,,,,,,,,,,12,13,11,8,13,10,8,7,,,,
+hl:hyna,hyna:PUMP,PUMP,PUMP,coin,False,,,True,0.0,0.0,10,,,230,2026-01-16,2026-09-02,0,0.669,,,,,,,,,,,,,,,,,,,,,,,,33,32,29,28,23,21,18,20,17,,,
+hl:hyna,hyna:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,25,,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:hyna,hyna:SOL,SOL,SOL,coin,False,,,True,0.0,0.0,20,,,267,2025-12-10,2026-09-02,0,0.602,,,,,,,,,,,,,,,,,,,,,,,130,152,124,123,105,84,58,54,51,34,,,
+hl:hyna,hyna:SUI,SUI,SUI,coin,False,,,True,0.0,0.0,10,,,231,2026-01-13,2026-08-31,0,0.689,,,,,,,,,,,,,,,,,,,,,,,,29,34,32,24,17,17,15,13,,,,
+hl:hyna,hyna:XMR,XMR,XMR,coin,False,,,True,0.0,0.0,5,noCross,,172,2026-01-22,2026-07-15,3,0.745,,,,,,,,,,,,,,,,,,,,,,,,28,36,18,18,11,16,19,,,,,
+hl:hyna,hyna:XPL,XPL,XPL,coin,False,,,True,0.0,0.0,10,,,223,2026-01-21,2026-08-31,0,0.679,,,,,,,,,,,,,,,,,,,,,,,,16,16,18,15,11,10,6,5,,,,
+hl:hyna,hyna:XRP,XRP,XRP,coin,False,,,True,0.0,0.0,20,,,239,2026-01-06,2026-09-01,0,0.741,,,,,,,,,,,,,,,,,,,,,,,,56,52,50,46,33,19,18,16,9,,,
+hl:hyna,hyna:ZEC,ZEC,ZEC,coin,False,,,True,0.0,0.0,10,,,260,2025-12-16,2026-09-01,0,0.765,,,,,,,,,,,,,,,,,,,,,,,58,59,28,22,24,21,24,13,13,14,,,
+hl:io,io:AAPL,AAPL,AAPL,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,False,445849.0,1388.392,25,,enabled,56,2026-11-03,2026-12-28,0,0.331,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,96,176
+hl:io,io:AMD,AMD,AMD,us_share,False,binance hl:io hl:xyz,stocks,False,283998.0,272.786,15,noCross,enabled,17,2026-12-12,2026-12-28,0,0.528,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,38
+hl:io,io:ANDURIL,ANDURIL,ANDURIL,preipo,False,hl:io hl:xyz,preipo,False,455816.0,5363.348,6,strictIsolated,enabled,5,2026-12-24,2026-12-28,0,0.652,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,270
+hl:io,io:ANTH,ANTH,ANTHROPIC,preipo,True,binance hl:io hl:para hl:vntl hl:xyz,stocks,False,4021115.0,11990.368,15,,enabled,131,2026-08-20,2026-12-28,0,0.421,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,371,2207,2862,2380,1832
+hl:io,io:BA,BA,BA,us_share,False,hl:io,stocks,False,59.0,3.78,10,noCross,enabled,5,2026-12-24,2026-12-28,0,0.757,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,7
+hl:io,io:BYTEDANCE,BYTEDANCE,BYTEDANCE,preipo,False,hl:io,,True,0.0,0.0,3,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:CRCL,CRCL,CRCL,us_share,False,binance hl:flx hl:io hl:xyz,stocks,False,423811.0,3209.422,15,noCross,enabled,55,2026-11-04,2026-12-28,0,0.398,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,,,,,,,,,,,,76,98
+hl:io,io:DEEPSEEK,DEEPSEEK,DEEPSEEK,preipo,False,hl:io hl:xyz,,True,0.0,0.0,6,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:DRAM,DRAM,DRAM,fund,True,binance hl:io hl:xyz,stocks,False,1102919.0,18712.96,25,,enabled,102,2026-09-18,2026-12-28,0,0.321,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,69,192,143,374
+hl:io,io:EWY,EWY,EWY,fund,False,binance hl:cash hl:io hl:xyz,stocks,False,244943.0,11590.32,25,,enabled,101,2026-09-19,2026-12-28,0,0.39,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,46,133,87,160
+hl:io,io:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,25,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:GOOGL,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,stocks,False,159638.0,703.022,25,,enabled,34,2026-11-25,2026-12-28,0,0.46,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,42,138
+hl:io,io:GPRO,GPRO,GPRO,us_share,True,binance hl:io,stocks,False,12350081.0,2412456.2,5,noCross,enabled,118,2026-09-02,2026-12-28,0,0.571,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,136,93,58,46
+hl:io,io:H100,H100,H100,other,True,hl:io hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:INTC,INTC,INTC,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,110702.0,2556.06,15,noCross,enabled,41,2026-11-18,2026-12-28,0,0.537,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,31,48
+hl:io,io:IONQ,IONQ,IONQ,us_share,False,binance hl:io,stocks,False,74623.0,6908.48,10,noCross,enabled,109,2026-09-11,2026-12-28,0,0.366,,,,,,,,,,,,,,,,,,,2021-01-04,2026-12-23,,,,,,,,,,,,38,77,64,86
+hl:io,io:KLSH,KLSH,KALSHI,preipo,False,hl:io hl:xyz,preipo,False,338827.0,1641.6,6,strictIsolated,enabled,2,2026-12-27,2026-12-28,0,0.77,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,31
+hl:io,io:KRAK,KRAK,KRAKEN,preipo,False,hl:io hl:xyz,preipo,False,111878.0,8753.8,6,strictIsolated,enabled,2,2026-12-27,2026-12-28,0,0.935,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,36
+hl:io,io:LMT,LMT,LMT,us_share,False,hl:io,stocks,False,10878.0,92.102,10,noCross,enabled,5,2026-12-24,2026-12-28,0,0.985,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,14
+hl:io,io:META,META,META,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,53307.0,230.706,25,noCross,enabled,40,2026-11-19,2026-12-28,0,0.677,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,36,55
+hl:io,io:MOONSHOT,MOONSHOT,MOONSHOT,preipo,False,binance hl:io,,True,0.0,0.0,6,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:MSFT,MSFT,MSFT,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,480524.0,235.438,25,noCross,enabled,10,2026-12-19,2026-12-28,0,0.807,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,54
+hl:io,io:MU,MU,MU,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,False,1174861.0,1326.342,15,,enabled,38,2026-11-21,2026-12-28,0,0.52,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,36,150
+hl:io,io:NBIS,NBIS,NBIS,us_share,False,binance hl:io hl:xyz,stocks,False,894428.0,12618.38,15,,enabled,122,2026-08-29,2026-12-28,0,0.804,,,,,,,,,,,,,,,,,2024-10-21,2026-12-24,,,,,,,,,,,,,83,162,248,227,446
+hl:io,io:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,False,7656705.0,58980.838,25,,enabled,62,2026-10-28,2026-12-28,0,0.169,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,78,434,1794
+hl:io,io:NVDL,NVDL,NVDL,leveraged_fund,False,binance hl:io,stocks,False,701494.0,35098.26,15,noCross,enabled,28,2026-12-01,2026-12-28,0,0.624,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,34
+hl:io,io:OAI,OAI,OPENAI,preipo,False,binance hl:io hl:vntl hl:xyz,preipo,False,2550993.0,6967.06,6,,enabled,117,2026-09-03,2026-12-28,0,0.216,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,414,533,460,722
+hl:io,io:POLY,POLY,POLY,preipo,False,hl:io hl:xyz,preipo,False,13666.0,3645.6,6,strictIsolated,enabled,2,2026-12-27,2026-12-28,0,0.589,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,30
+hl:io,io:PRL,PRL,PRL,coin,True,,crypto,False,343844.0,4736932.199999999,3,noCross,,75,2026-10-15,2026-12-28,0,0.229,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,507,467,505
+hl:io,io:RBLX,RBLX,RBLX,us_share,False,binance hl:io hl:xyz,,True,0.0,0.0,10,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,2021-03-10,2026-12-23,,,,,,,,,,,,,,,
+hl:io,io:SBE,SBE,SBE,other,True,hl:io,,True,0.0,0.0,6,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:io,io:SKHX,SKHX,SKHYNIX,foreign_share,False,binance hl:io hl:xyz,stocks,False,651227.0,1978.154,15,,enabled,47,2026-11-12,2026-12-28,0,0.736,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,61,258
+hl:io,io:SNDK,SNDK,SNDK,us_share,False,binance hl:io hl:xyz,stocks,False,13282951.0,31030.3322,15,,enabled,131,2026-08-20,2026-12-28,0,0.25,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2025-02-13,2026-12-23,,,,,,,,,,,284,1303,1988,1477,1456
+hl:io,io:SOXL,SOXL,SOXL,leveraged_fund,False,binance hl:io hl:xyz,stocks,False,4481456.0,72246.08,15,noCross,enabled,26,2026-12-03,2026-12-28,0,0.349,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,73
+hl:io,io:SOXS,SOXS,SOXS,leveraged_fund,False,binance hl:io hl:xyz,stocks,False,307145.0,1072.88,15,noCross,enabled,24,2026-12-05,2026-12-28,0,0.577,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,36
+hl:io,io:TCNT,TCNT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,stocks,False,6558.0,1711.9,10,noCross,enabled,84,2026-10-06,2026-12-28,0,0.464,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,58,52,41
+hl:io,io:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,False,495901.0,343.47,25,noCross,enabled,7,2026-12-22,2026-12-28,0,0.621,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,57
+hl:io,io:U,U,U,us_share,False,hl:io hl:xyz,stocks,False,41545.0,3680.16,10,noCross,enabled,12,2026-12-17,2026-12-28,0,0.479,,,,,,,,,,,,,,,,,,,2020-09-18,2026-12-23,,,,,,,,,,,,,,,32
+hl:io,io:UVXY,UVXY,UVXY,leveraged_fund,False,binance hl:io,,False,2044.0,33.96,3,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+hl:io,io:XIAOMI,XIAOMI,XIAOMI,foreign_share,False,binance hl:io hl:km hl:mkts,stocks,False,12046.0,31757.04,10,noCross,enabled,77,2026-10-13,2026-12-28,0,0.545,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,69,60,42
+hl:km,km:AAPL,AAPL,AAPL,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,15,strictIsolated,enabled,133,2026-01-30,2026-06-11,0,0.573,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,38,43,29,26,39,33,,,,,,
+hl:km,km:BABA,BABA,BABA,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,10,strictIsolated,enabled,146,2026-01-16,2026-06-10,0,0.886,,,,,,,,,,,,,,,,,,,,,,,,52,47,31,30,30,23,,,,,,
+hl:km,km:BMNR,BMNR,BMNR,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,10,strictIsolated,,91,2026-03-13,2026-06-11,0,0.732,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,,,,16,26,39,38,,,,,,
+hl:km,km:EUR,EUR,EUR,currency,False,hl:km hl:mkts hl:xyz,FX,True,0.0,0.0,50,strictIsolated,enabled,21,2026-05-01,2026-06-15,25,0.724,,,,,,,,,,,,,,,,,,,,,,,,,,,,28,23,,,,,,
+hl:km,km:GLDMINE,GLDMINE,GLDMINE,index,False,hl:km hl:mkts,indices,True,0.0,0.0,10,strictIsolated,enabled,104,2026-02-27,2026-06-10,0,0.99,,,,,,,,,,,,,,,,,,,,,,,,,25,11,11,16,14,,,,,,
+hl:km,km:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,commodities,True,0.0,0.0,25,strictIsolated,,139,2026-01-29,2026-06-16,0,0.643,,,,,,,,,,,,,,,,,,,,,,,,80,78,76,70,67,48,,,,,,
+hl:km,km:GOOGL,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,15,strictIsolated,enabled,133,2026-01-30,2026-06-11,0,0.875,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,48,66,54,38,43,30,,,,,,
+hl:km,km:JPN225,JPN225,N225,index,False,hl:km hl:mkts hl:xyz,,True,0.0,0.0,25,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:km,km:MU,MU,MU,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,10,strictIsolated,enabled,112,2026-02-25,2026-06-16,0,0.957,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,28,25,30,44,32,,,,,,
+hl:km,km:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,12,strictIsolated,enabled,125,2026-02-12,2026-06-16,0,0.872,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,68,42,40,52,41,,,,,,
+hl:km,km:PLTR,PLTR,PLTR,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,12,strictIsolated,enabled,107,2026-02-25,2026-06-11,0,0.887,,,,,,,,,,,,,,,,,2020-09-30,2026-12-24,2020-09-30,2026-12-23,,,,,42,31,32,26,32,,,,,,
+hl:km,km:RTX,RTX,RTX,us_share,False,hl:km hl:mkts,stocks,True,0.0,0.0,10,strictIsolated,enabled,92,2026-03-11,2026-06-10,0,0.854,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,18,11,14,14,,,,,,
+hl:km,km:SEMI,SEMI,SEMI,index,False,hl:km hl:mkts hl:vntl,indices,True,0.0,0.0,15,strictIsolated,enabled,104,2026-02-27,2026-06-10,0,0.949,,,,,,,,,,,,,,,,,,,,,,,,,24,5,7,14,20,,,,,,
+hl:km,km:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,commodities,True,0.0,0.0,20,strictIsolated,enabled,139,2026-01-29,2026-06-16,0,0.654,,,,,,,,,,,,,,,,,,,,,,,,79,80,83,70,59,46,,,,,,
+hl:km,km:SMALL2000,SMALL2000,SMALL2000,index,False,hl:km hl:mkts,indices,True,0.0,0.0,20,,enabled,154,2026-01-15,2026-06-17,0,0.788,,,,,,,,,,,,,,,,,,,,,,,,72,68,65,44,46,29,,,,,,
+hl:km,km:TENCENT,TENCENT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,stocks,True,0.0,0.0,10,strictIsolated,enabled,62,2026-04-10,2026-06-10,0,0.922,,,,,,,,,,,,,,,,,,,,,,,,,,,10,23,20,,,,,,
+hl:km,km:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,True,0.0,0.0,12,strictIsolated,enabled,146,2026-01-17,2026-06-11,0,0.661,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,61,64,41,51,51,37,,,,,,
+hl:km,km:US500,US500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,indices,True,0.0,0.0,25,,enabled,156,2026-01-13,2026-06-17,0,0.446,,,,,,,,,,,,,,,,,,,,,,,,309,327,286,223,217,182,,,,,,
+hl:km,km:USBOND,USBOND,USBOND,fund,True,hl:km hl:mkts,,True,0.0,0.0,10,strictIsolated,enabled,146,2026-01-22,2026-06-16,0,0.892,,,,,,,,,,,,,,,,,,,,,,,,56,51,37,16,27,24,,,,,,
+hl:km,km:USENERGY,USENERGY,USENERGY,index,False,hl:km hl:mkts,indices,True,0.0,0.0,15,strictIsolated,enabled,127,2026-02-05,2026-06-11,0,0.664,,,,,,,,,,,,,,,,,,,,,,,,,52,39,30,44,43,,,,,,
+hl:km,km:USOIL,USOIL,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,commodities,True,0.0,0.0,10,strictIsolated,enabled,146,2026-01-23,2026-06-17,0,0.695,,,,,,,,,,,,,,,,,,,,,,,,45,54,211,160,114,85,,,,,,
+hl:km,km:USTECH,USTECH,NDX,index,False,hl:flx hl:km hl:mkts hl:xyz,indices,True,0.0,0.0,25,,enabled,155,2026-01-14,2026-06-17,0,0.652,,,,,,,,,,,,,,,,,,,,,,,,78,86,68,66,83,76,,,,,,
+hl:km,km:XIAOMI,XIAOMI,XIAOMI,foreign_share,False,binance hl:io hl:km hl:mkts,stocks,True,0.0,0.0,10,strictIsolated,enabled,62,2026-04-10,2026-06-10,0,0.864,,,,,,,,,,,,,,,,,,,,,,,,,,,16,29,22,,,,,,
+hl:mkts,mkts:AAPL,AAPL,AAPL,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,15,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:BABA,BABA,BABA,us_share,False,binance hl:km hl:mkts hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:BMNR,BMNR,BMNR,us_share,False,binance hl:km hl:mkts hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:BVIV,BVIV,BVIV,coin_index,False,hl:mkts,,True,0.0,0.0,5,strictIsolated,,90,2026-09-30,2026-12-28,0,0.431,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,50,62,57,56
+hl:mkts,mkts:EUR,EUR,EUR,currency,False,hl:km hl:mkts hl:xyz,,True,0.0,0.0,50,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:GLDMINE,GLDMINE,GLDMINE,index,False,hl:km hl:mkts,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,25,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:GOOGL,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,15,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:JPN225,JPN225,N225,index,False,hl:km hl:mkts hl:xyz,,True,0.0,0.0,25,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:MU,MU,MU,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,12,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:PLTR,PLTR,PLTR,us_share,False,binance hl:km hl:mkts hl:xyz,,True,0.0,0.0,12,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2020-09-30,2026-12-24,2020-09-30,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:RTX,RTX,RTX,us_share,False,hl:km hl:mkts,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:SEMI,SEMI,SEMI,index,False,hl:km hl:mkts hl:vntl,,True,0.0,0.0,15,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,,True,0.0,0.0,20,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:SMALL2000,SMALL2000,SMALL2000,index,False,hl:km hl:mkts,indices,True,0.0,0.0,20,,enabled,64,2026-08-27,2026-10-29,0,0.613,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,17,47,60,,
+hl:mkts,mkts:TENCENT,TENCENT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,True,0.0,0.0,12,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+hl:mkts,mkts:US500,US500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,indices,True,0.0,0.0,25,,enabled,120,2026-07-02,2026-10-29,0,0.417,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,114,174,214,130,,
+hl:mkts,mkts:USBOND,USBOND,USBOND,fund,True,hl:km hl:mkts,stocks,True,0.0,0.0,10,strictIsolated,enabled,64,2026-08-27,2026-10-29,0,0.754,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,22,45,77,,
+hl:mkts,mkts:USENERGY,USENERGY,USENERGY,index,False,hl:km hl:mkts,,True,0.0,0.0,15,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:USOIL,USOIL,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:mkts,mkts:USTECH,USTECH,NDX,index,False,hl:flx hl:km hl:mkts hl:xyz,indices,True,0.0,0.0,25,,enabled,120,2026-07-02,2026-10-29,0,0.455,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,126,206,250,274,,
+hl:mkts,mkts:XIAOMI,XIAOMI,XIAOMI,foreign_share,False,binance hl:io hl:km hl:mkts,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:10Y,10Y,10Y,rate,False,hl:para,rates,False,156044.0,311155.0,20,noCross,enabled,137,2026-08-14,2026-12-28,0,0.787,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,18,43,76,67,60
+hl:para,para:2Y,2Y,2Y,rate,False,hl:para,rates,False,25659.0,207436.4,20,noCross,enabled,95,2026-09-25,2026-12-28,0,0.99,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7,22,28,26
+hl:para,para:30Y,30Y,30Y,rate,False,hl:para,rates,False,244.0,15446.6,20,noCross,enabled,95,2026-09-25,2026-12-28,0,0.77,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,8,15,18,17
+hl:para,para:AAOI,AAOI,AAOI,us_share,False,binance hl:para hl:xyz,stock,False,168982.0,7082.26,10,noCross,enabled,151,2026-07-31,2026-12-28,0,0.608,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,7,56,44,41,33,32
+hl:para,para:ANSEM,ANSEM,ANSEM,coin,False,,crypto,True,0.0,0.0,3,noCross,,116,2026-08-26,2026-12-19,0,0.335,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,92,186,158,113,88
+hl:para,para:ANTH,ANTH,ANTHROPIC,preipo,True,binance hl:io hl:para hl:vntl hl:xyz,stocks,False,280342.0,2503.23,10,strictIsolated,enabled,62,2026-10-28,2026-12-28,0,0.533,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,10,14,80
+hl:para,para:AVGO,AVGO,AVGO,us_share,False,binance hl:para hl:xyz,stocks,False,43679.0,589.64,10,noCross,enabled,221,2026-05-22,2026-12-28,0,0.67,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,46,60,41,35,66,63,44,36
+hl:para,para:BTCD,BTCD,BTCD,coin_index,False,hl:para,crypto,False,1125.0,9086.0,20,,,271,2026-04-02,2026-12-28,0,0.628,,,,,,,,,,,,,,,,,,,,,,,,,,,32,45,24,23,24,32,34,24,28
+hl:para,para:CAMBRICON,CAMBRICON,CAMBRICON,foreign_share,False,hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:CIEN,CIEN,CIEN,us_share,False,binance hl:para,stocks,False,46832.0,219.42,10,noCross,enabled,143,2026-08-08,2026-12-28,0,0.818,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,10,26,27,23,23
+hl:para,para:CIFR,CIFR,CIFR,us_share,False,hl:para,stocks,False,74632.0,11601.78,10,noCross,enabled,108,2026-09-12,2026-12-28,0,0.781,,,,,,,,,,,,,,,,,,,2020-12-07,2026-12-23,,,,,,,,,,,,22,44,46,36
+hl:para,para:COHR,COHR,COHR,us_share,False,binance hl:para hl:xyz,stocks,False,29880.0,1401.22,10,noCross,enabled,164,2026-07-18,2026-12-28,0,0.549,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,13,63,62,66,70,66
+hl:para,para:CRDO,CRDO,CRDO,us_share,False,binance hl:para,stocks,False,66531.0,3008.26,10,noCross,enabled,164,2026-07-18,2026-12-28,0,0.513,,,,,,,,,,,,,,,,,,,2022-01-27,2026-12-23,,,,,,,,,,16,31,122,75,58,56
+hl:para,para:CRWD,CRWD,CRWD,us_share,False,binance hl:para hl:xyz,stocks,False,3963.0,179.08,10,noCross,enabled,140,2026-08-11,2026-12-28,0,0.718,,,,,,,,,,,,,,,,,2019-06-12,2026-12-24,2019-06-12,2026-12-23,,,,,,,,,,,16,29,31,26,22
+hl:para,para:DRV,DRV,DRV,coin,False,,crypto,False,81250.0,1423702.0,5,noCross,,69,2026-10-21,2026-12-28,0,0.28,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,59,74,144
+hl:para,para:GDX,GDX,GDX,fund,False,binance hl:para,stocks,False,32905.0,3804.96,10,noCross,enabled,76,2026-10-14,2026-12-28,0,0.716,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,12,20,41
+hl:para,para:GLW,GLW,GLW,us_share,False,binance hl:para hl:xyz,stocks,False,213.0,1385.7,10,noCross,enabled,164,2026-07-18,2026-12-28,0,0.767,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,15,28,43,44,36,30
+hl:para,para:H100,H100,H100,other,True,hl:io hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:HYPE2,HYPE2,HYPE2,coin_index,False,hl:para,crypto,False,6760.0,1758.03,3,,,21,2026-12-08,2026-12-28,0,0.708,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,35
+hl:para,para:IGV,IGV,IGV,fund,False,binance hl:para,stocks,False,10317.0,666.44,10,noCross,enabled,116,2026-09-04,2026-12-28,0,0.948,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,8,16,16,25
+hl:para,para:INNOLIGHT,INNOLIGHT,INNOLIGHT,foreign_share,False,hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:IREN,IREN,IREN,us_share,False,binance hl:para hl:xyz,stocks,False,67194.0,21226.22,10,noCross,enabled,158,2026-07-24,2026-12-28,0,0.672,,,,,,,,,,,,,,,,,,,2021-11-17,2026-12-23,,,,,,,,,,8,70,53,54,46,52
+hl:para,para:LRCX,LRCX,LRCX,us_share,False,binance hl:para hl:xyz,stocks,False,29927.0,1400.14,10,noCross,enabled,161,2026-07-21,2026-12-28,0,0.756,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,7,16,25,43,34,27
+hl:para,para:MELI,MELI,MELI,us_share,False,binance hl:para hl:xyz,stocks,False,15525.0,69.112,10,noCross,enabled,126,2026-08-25,2026-12-28,0,0.662,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,5,12,27,37,32
+hl:para,para:NAVER,NAVER,NAVER,foreign_share,False,binance hl:para,,True,0.0,0.0,10,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:NET,NET,NET,us_share,False,binance hl:para hl:xyz,stocks,False,11372.0,115.28,10,noCross,enabled,145,2026-08-06,2026-12-28,0,0.741,,,,,,,,,,,,,,,,,,,2019-09-13,2026-12-23,,,,,,,,,,,22,26,27,22,26
+hl:para,para:OTHERS,OTHERS,OTHERS,coin_index,False,hl:para,crypto,False,11054.0,1668.98,10,,,271,2026-04-02,2026-12-28,0,0.711,,,,,,,,,,,,,,,,,,,,,,,,,,,34,34,17,17,21,36,46,41,40
+hl:para,para:PAPER,PAPER,PAPER,coin,True,,crypto,True,0.0,0.0,3,noCross,,1,2026-10-19,2026-10-19,0,0.129,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,737,,
+hl:para,para:RDDT,RDDT,RDDT,us_share,False,binance hl:para hl:xyz,stocks,False,1137.0,590.02,10,noCross,enabled,145,2026-08-06,2026-12-28,0,0.665,,,,,,,,,,,,,,,,,2024-03-21,2026-12-24,2024-03-21,2026-12-23,,,,,,,,,,,33,33,32,28,22
+hl:para,para:SMCI,SMCI,SMCI,us_share,False,binance hl:para hl:xyz,stocks,False,23381.0,11050.4,10,noCross,enabled,136,2026-08-15,2026-12-28,0,0.541,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,15,30,40,43,52
+hl:para,para:SMH,SMH,SMH,fund,False,binance hl:para hl:xyz,stocks,False,43806.0,401.074,10,noCross,enabled,82,2026-10-08,2026-12-28,0,0.716,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,11,16,20
+hl:para,para:SOFI,SOFI,SOFI,us_share,False,binance hl:para,stocks,False,4192.0,5875.96,10,noCross,enabled,118,2026-09-02,2026-12-28,0,0.667,,,,,,,,,,,,,,,,,,,2020-11-30,2026-12-23,,,,,,,,,,,,23,58,34,38
+hl:para,para:STX,STX,STX,us_share,False,hl:para hl:xyz,stocks,False,22128.0,445.732,10,noCross,enabled,158,2026-07-24,2026-12-28,0,0.753,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,,,,,,,,,,,,9,22,24,45,41,42
+hl:para,para:TENCENT,TENCENT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,,True,0.0,0.0,10,,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:para,para:TER,TER,TER,us_share,False,binance hl:para,stocks,False,83277.0,805.52,10,noCross,enabled,153,2026-07-29,2026-12-28,0,0.706,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,9,14,18,28,26,27
+hl:para,para:TOTAL2,TOTAL2,TOTAL2,coin_index,False,hl:para,crypto,False,7155.0,361.058,20,,,271,2026-04-02,2026-12-28,0,0.773,,,,,,,,,,,,,,,,,,,,,,,,,,,43,42,26,25,24,50,53,53,45
+hl:para,para:TREAD,TREAD,TREAD,coin,True,,crypto,False,3502.0,72344.0,5,noCross,,103,2026-09-17,2026-12-28,0,0.393,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,94,119,95,53
+hl:para,para:TTWO,TTWO,TTWO,us_share,False,binance hl:para hl:xyz,stocks,False,14459.0,1312.38,10,noCross,enabled,116,2026-09-04,2026-12-28,0,0.635,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,48,115,132,58
+hl:para,para:UNITREE,UNITREE,UNITREE,foreign_share,True,binance hl:para hl:xyz,stocks,False,1710253.0,6713.02,10,noCross,enabled,146,2026-08-05,2026-12-28,0,0.812,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,289,116,106,106,64
+hl:para,para:VAR,VAR,VAR,coin,True,,crypto,False,53060.0,623397.2000000001,5,noCross,,27,2026-12-02,2026-12-28,0,0.269,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,84
+hl:para,para:VST,VST,VST,us_share,False,binance hl:para,stocks,False,5893.0,3521.36,10,noCross,enabled,146,2026-08-05,2026-12-28,0,0.592,,,,,,,,,,,,,,,,,2017-05-10,2026-12-24,2017-05-10,2026-12-23,,,,,,,,,,,45,110,137,82,64
+hl:vntl,vntl:ANTHROPIC,ANTHROPIC,ANTHROPIC,preipo,False,binance hl:io hl:para hl:vntl hl:xyz,preipo,True,0.0,0.0,3,strictIsolated,,202,2025-11-26,2026-06-15,0,0.465,,,,,,,,,,,,,,,,,,,,,,160,157,119,185,236,394,548,629,,,,,,
+hl:vntl,vntl:BIOTECH,BIOTECH,BIOTECH,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,59,2026-02-03,2026-04-02,0,0.902,,,,,,,,,,,,,,,,,,,,,,,,,22,22,16,,,,,,,,
+hl:vntl,vntl:DEFENSE,DEFENSE,DEFENSE,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,62,2026-01-31,2026-04-02,0,0.903,,,,,,,,,,,,,,,,,,,,,,,,12,30,48,24,,,,,,,,
+hl:vntl,vntl:ENERGY,ENERGY,ENERGY,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,59,2026-02-03,2026-04-02,0,0.857,,,,,,,,,,,,,,,,,,,,,,,,,54,70,68,,,,,,,,
+hl:vntl,vntl:GOLDJM,GOLDJM,GOLD,metal,True,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,indices,True,0.0,0.0,20,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:vntl,vntl:INFOTECH,INFOTECH,INFOTECH,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,84,2026-01-09,2026-04-02,0,0.889,,,,,,,,,,,,,,,,,,,,,,,,50,30,19,16,,,,,,,,
+hl:vntl,vntl:MAG7,MAG7,MAG7,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,113,2025-12-11,2026-04-02,0,0.517,,,,,,,,,,,,,,,,,,,,,,,123,176,198,120,121,,,,,,,,
+hl:vntl,vntl:NUCLEAR,NUCLEAR,NUCLEAR,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,62,2026-01-31,2026-04-02,0,0.895,,,,,,,,,,,,,,,,,,,,,,,,19,38,31,30,,,,,,,,
+hl:vntl,vntl:OPENAI,OPENAI,OPENAI,preipo,False,binance hl:io hl:vntl hl:xyz,preipo,True,0.0,0.0,3,strictIsolated,,207,2025-11-21,2026-06-15,0,0.389,,,,,,,,,,,,,,,,,,,,,,205,168,180,118,142,169,229,295,,,,,,
+hl:vntl,vntl:ROBOT,ROBOT,ROBOT,index,False,hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,85,2026-01-08,2026-04-02,0,0.697,,,,,,,,,,,,,,,,,,,,,,,,68,47,39,31,,,,,,,,
+hl:vntl,vntl:SEMIS,SEMIS,SEMI,index,False,hl:km hl:mkts hl:vntl,indices,True,0.0,0.0,20,noCross,enabled,86,2026-01-07,2026-04-02,0,0.779,,,,,,,,,,,,,,,,,,,,,,,,63,72,42,36,,,,,,,,
+hl:vntl,vntl:SILVERJM,SILVERJM,SILVER,metal,True,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,indices,True,0.0,0.0,20,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:vntl,vntl:SOY,SOY,SOY,agri,False,hl:vntl,commodities,True,0.0,0.0,10,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:vntl,vntl:SPACEX,SPACEX,SPACEX,preipo,False,binance hl:vntl hl:xyz,preipo,True,0.0,0.0,3,strictIsolated,,211,2025-11-14,2026-06-12,0,0.444,,,,,,,,,,,,,,,,,,,,,,229,263,259,334,339,390,472,272,,,,,,
+hl:vntl,vntl:WHEAT,WHEAT,WHEAT,agri,False,hl:vntl hl:xyz,commodities,True,0.0,0.0,10,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:AAOI,AAOI,AAOI,us_share,False,binance hl:para hl:xyz,stocks,False,2528580.0,59384.2,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.304,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,161,192,292,246,288
+hl:xyz,xyz:AAPL,AAPL,AAPL,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,False,14670879.0,180124.804,20,,enabled,402,2025-11-22,2026-12-28,0,0.378,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,168,302,320,376,516,635,963,979,1150,1760,1882,1771,1884,1938
+hl:xyz,xyz:ACN,ACN,ACN,us_share,False,binance hl:xyz,stocks,False,2258.0,26.18,10,noCross,enabled,19,2026-12-10,2026-12-28,0,0.604,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,23
+hl:xyz,xyz:ADVANTEST,ADVANTEST,ADVANTEST,foreign_share,False,hl:xyz,stocks,False,12723.0,119.94,10,noCross,enabled,6,2026-12-23,2026-12-28,0,0.665,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,13
+hl:xyz,xyz:ALUMINIUM,ALUMINIUM,ALUMINIUM,metal,False,hl:xyz,commodities,True,0.0,0.0,20,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:AMAT,AMAT,AMAT,us_share,False,binance hl:xyz,stocks,False,429565.0,2378.72,10,noCross,enabled,182,2026-06-30,2026-12-28,0,0.368,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,66,127,256,280,211,204,198
+hl:xyz,xyz:AMD,AMD,AMD,us_share,False,binance hl:io hl:xyz,stocks,False,6708972.0,35393.38,10,noCross,enabled,389,2025-12-05,2026-12-28,0,0.441,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,135,185,198,248,297,803,792,760,940,828,957,1041,882
+hl:xyz,xyz:AMEC,AMEC,AMEC,foreign_share,True,hl:xyz,stocks,False,2991.0,1638.4,10,noCross,enabled,6,2026-12-23,2026-12-28,0,0.782,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,6
+hl:xyz,xyz:AMZN,AMZN,AMZN,us_share,False,binance hl:cash hl:xyz,stocks,False,4235365.0,84999.23,20,,enabled,405,2025-11-19,2026-12-28,0,0.389,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,226,345,359,483,493,552,911,920,1017,1361,1425,1506,1236,1272
+hl:xyz,xyz:ANDURIL,ANDURIL,ANDURIL,preipo,False,hl:io hl:xyz,preipo,False,205014.0,2619.66,5,noCross,enabled,4,2026-12-25,2026-12-28,0,0.322,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,136
+hl:xyz,xyz:ANT,ANT,ANTHROPIC,preipo,True,binance hl:io hl:para hl:vntl hl:xyz,stocks,False,192665734.0,4456428.600000003,10,,enabled,63,2026-10-27,2026-12-28,0,0.195,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1032,2561,6172
+hl:xyz,xyz:APP,APP,APP,us_share,False,binance hl:xyz,stocks,False,12596.0,242.46,10,noCross,enabled,19,2026-12-10,2026-12-28,0,0.412,,,,,,,,,,,,,,,,,2021-04-15,2026-12-24,2021-04-15,2026-12-23,,,,,,,,,,,,,,,52
+hl:xyz,xyz:ARM,ARM,ARM,us_share,False,binance hl:xyz,stocks,False,1219430.0,9417.28,10,noCross,enabled,221,2026-05-22,2026-12-28,0,0.354,,,,,,,,,,,,,,,,,2023-09-14,2026-12-24,,,,,,,,,,78,250,241,267,302,309,292,254
+hl:xyz,xyz:ASML,ASML,ASML,us_share,False,binance hl:xyz,stocks,False,1820640.0,1012.66,10,noCross,enabled,213,2026-05-30,2026-12-28,0,0.444,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,,,,,,,,,,43,169,216,257,284,302,272,300
+hl:xyz,xyz:AVGO,AVGO,AVGO,us_share,False,binance hl:para hl:xyz,stocks,False,1626598.0,18275.5,10,noCross,enabled,208,2026-06-04,2026-12-28,0,0.313,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,290,286,409,748,692,532,592
+hl:xyz,xyz:BABA,BABA,BABA,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,False,683355.0,48427.554,10,noCross,enabled,347,2026-01-16,2026-12-28,0,0.45,,,,,,,,,,,,,,,,,,,,,,,,110,130,181,222,384,334,382,476,551,512,476,452
+hl:xyz,xyz:BB,BB,BB,us_share,False,hl:xyz,stocks,False,1541516.0,446236.6,10,noCross,enabled,216,2026-05-27,2026-12-28,0,0.245,,,,,,,,,,,,,,,,,,,,,,,,,,,,310,488,522,333,320,366,354,432
+hl:xyz,xyz:BE,BE,BE,us_share,False,binance hl:xyz,stocks,False,2165364.0,12924.66,10,noCross,enabled,189,2026-06-23,2026-12-28,0,0.311,,,,,,,,,,,,,,,,,,,2018-07-25,2026-12-23,,,,,,,,,94,177,364,442,406,481,504
+hl:xyz,xyz:BIRD,BIRD,BIRD,us_share,True,hl:xyz,stocks,False,114530.0,79368.8,10,noCross,enabled,256,2026-04-17,2026-12-28,0,0.464,,,,,,,,,,,,,,,,,,,2021-11-03,2026-12-23,,,,,,,86,116,100,94,117,114,114,93,95
+hl:xyz,xyz:BMNR,BMNR,BMNR,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,False,710457.0,261390.9,10,noCross,,115,2026-09-05,2026-12-28,0,0.396,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,,,,,,,,,,126,242,242,279
+hl:xyz,xyz:BOT,BOT,BOT,us_share,True,binance hl:xyz,stocks,False,293465.0,82446.28,10,noCross,enabled,185,2026-06-27,2026-12-28,0,0.287,,,,,,,,,,,,,,,,,,,,,,,,,,,,,202,292,270,250,264,222,218
+hl:xyz,xyz:BRENTOIL,BRENTOIL,BRENT,energy,False,binance hl:xyz,commodities,False,22569071.0,910447.58,20,,enabled,299,2026-03-05,2026-12-28,0,0.233,,,,,,,,,,,,,,,,,,,,,,,,,,2203,3002,2837,2604,2774,2544,2352,2531,2198,1702
+hl:xyz,xyz:BX,BX,BX,us_share,False,binance hl:xyz,stocks,False,127172.0,2273.52,10,noCross,enabled,238,2026-05-05,2026-12-28,0,0.326,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,53,67,82,163,166,175,137,106
+hl:xyz,xyz:CAMBRICON,CAMBRICON,CAMBRICON,foreign_share,False,hl:para hl:xyz,stocks,False,728.0,139.98,10,noCross,enabled,74,2026-10-16,2026-12-28,0,0.632,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,22,26,27
+hl:xyz,xyz:CATL,CATL,CATL,foreign_share,False,hl:xyz,,True,0.0,0.0,10,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:CBRS,CBRS,CBRS,us_share,False,binance hl:xyz,stocks,False,5611745.0,199285.62,10,noCross,enabled,241,2026-05-02,2026-12-28,0,0.467,,,,,,,,,,,,,,,,,,,,,,,,,,,,815,562,503,729,652,747,562,498
+hl:xyz,xyz:CL,CL,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,commodities,False,34941714.0,1118895.0480000002,20,,enabled,356,2026-01-07,2026-12-28,0,0.212,,,,,,,,,,,,,,,,,,,,,,,,133,256,3492,4242,3530,3348,3707,3338,3270,3206,2470,1982
+hl:xyz,xyz:COGNITION,COGNITION,COGNITION,preipo,False,hl:xyz,,False,19560.0,103.6,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:COHR,COHR,COHR,us_share,False,binance hl:para hl:xyz,stocks,False,37929.0,309.8,10,noCross,enabled,19,2026-12-10,2026-12-28,0,0.398,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,39
+hl:xyz,xyz:COIN,COIN,COIN,us_share,False,binance hl:flx hl:xyz,stocks,False,12365928.0,121552.23,10,noCross,enabled,398,2025-11-26,2026-12-28,0,0.236,,,,,,,,,,,,,,,,,2021-04-14,2026-12-24,2021-04-14,2026-12-23,,192,207,222,266,322,338,484,456,457,825,842,989,978,764
+hl:xyz,xyz:COPPER,COPPER,COPPER,metal,False,binance hl:flx hl:xyz,commodities,False,2282706.0,644795.16,20,noCross,enabled,348,2026-01-15,2026-12-28,0,0.286,,,,,,,,,,,,,,,,,,,,,,,,740,1195,1064,806,1113,890,803,890,906,890,752,704
+hl:xyz,xyz:CORN,CORN,CORN,agri,False,hl:xyz,commodities,True,0.0,0.0,20,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:COST,COST,COST,us_share,False,binance hl:xyz,stocks,False,373261.0,4288.5834,20,noCross,enabled,278,2026-03-26,2026-12-28,0,0.386,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,12,28,65,100,130,155,190,180,222,334
+hl:xyz,xyz:CRCL,CRCL,CRCL,us_share,False,binance hl:flx hl:io hl:xyz,stocks,False,18491790.0,1276683.7639999997,10,,enabled,378,2025-12-16,2026-12-28,0,0.312,,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,68,146,208,649,776,983,966,1195,1415,1534,1795,1601,1424
+hl:xyz,xyz:CRUSOE,CRUSOE,CRUSOE,preipo,False,hl:xyz,,False,2431.0,142.0,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:CRWD,CRWD,CRWD,us_share,False,binance hl:para hl:xyz,stocks,False,863998.0,4378.48,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.326,,,,,,,,,,,,,,,,,2019-06-12,2026-12-24,2019-06-12,2026-12-23,,,,,,,,,,,174,185,236,180,266
+hl:xyz,xyz:CRWV,CRWV,CRWV,us_share,False,binance hl:xyz,stocks,False,8211230.0,105440.48,10,noCross,enabled,335,2026-01-28,2026-12-28,0,0.364,,,,,,,,,,,,,,,,,2025-03-28,2026-12-24,2025-03-28,2026-12-23,,,,38,42,65,152,303,395,351,486,484,662,580,620
+hl:xyz,xyz:CVX,CVX,CVX,us_share,False,hl:xyz,stocks,False,14207.0,618.56,10,noCross,enabled,102,2026-09-18,2026-12-28,0,0.52,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,30,49,56,62
+hl:xyz,xyz:CXMT,CXMT,CXMT,foreign_share,True,binance hl:xyz,stocks,False,20066662.0,1740935.6,10,noCross,enabled,166,2026-07-16,2026-12-28,0,0.654,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1733,1445,1216,944,762,578
+hl:xyz,xyz:DEEPSEEK,DEEPSEEK,DEEPSEEK,preipo,False,hl:io hl:xyz,,True,0.0,0.0,5,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:DELL,DELL,DELL,us_share,False,binance hl:xyz,stocks,False,1874707.0,5250.42,10,noCross,enabled,210,2026-06-02,2026-12-28,0,0.377,,,,,,,,,,,,,,,,,2018-12-28,2026-12-24,2018-12-28,2026-12-23,,,,,,,,,188,226,317,424,560,436,344
+hl:xyz,xyz:DKNG,DKNG,DKNG,us_share,False,binance hl:xyz,stocks,False,123074.0,11135.02,10,noCross,enabled,278,2026-03-26,2026-12-28,0,0.472,,,,,,,,,,,,,,,,,,,2019-07-25,2026-12-23,,,,,,8,20,30,74,91,120,144,151,124,106
+hl:xyz,xyz:DRAM,DRAM,DRAM,fund,True,binance hl:io hl:xyz,stocks,False,56836491.0,2329863.599999999,20,,enabled,238,2026-05-05,2026-12-28,0,0.218,,,,,,,,,,,,,,,,,,,,,,,,,,,,623,872,1324,1281,1127,1193,1052,954
+hl:xyz,xyz:DXY,DXY,DXY,currency,False,hl:xyz,fx,True,0.0,0.0,20,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:EBAY,EBAY,EBAY,us_share,False,binance hl:xyz,stocks,False,22510.0,2111.52,10,noCross,enabled,237,2026-05-06,2026-12-28,0,0.405,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,44,64,80,125,117,122,117,106
+hl:xyz,xyz:EUR,EUR,EUR,currency,False,hl:km hl:mkts hl:xyz,fx,False,2344359.0,25276344.0,50,noCross,enabled,211,2025-12-24,2026-12-28,159,0.368,,,,,,,,,,,,,,,,,,,,,,,46,135,242,256,343,343,369,395,459,421,505,557,630
+hl:xyz,xyz:EWJ,EWJ,EWJ,fund,False,binance hl:xyz,stocks,False,228738.0,4679.798,20,noCross,enabled,301,2026-03-03,2026-12-28,0,0.506,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,42,94,92,100,112,137,136,123,114,99
+hl:xyz,xyz:EWT,EWT,EWT,fund,False,binance hl:xyz,stocks,False,172061.0,4626.04,20,noCross,enabled,221,2026-05-22,2026-12-28,0,0.623,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,30,54,88,133,146,141,111,195
+hl:xyz,xyz:EWY,EWY,EWY,fund,False,binance hl:cash hl:io hl:xyz,stocks,False,29563779.0,157722.9459999999,20,noCross,enabled,301,2026-03-03,2026-12-28,0,0.312,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,215,244,341,362,405,420,383,436,408,470
+hl:xyz,xyz:EWZ,EWZ,EWZ,fund,False,binance hl:xyz,stocks,False,351335.0,87758.06,20,noCross,enabled,238,2026-05-05,2026-12-28,0,0.403,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,50,75,99,127,146,222,326,232
+hl:xyz,xyz:GBP,GBP,GBP,currency,False,hl:xyz,fx,False,191721.0,455252.0,50,noCross,enabled,89,2026-05-19,2026-12-19,126,0.599,,,,,,,,,,,,,,,,,,,,,,,,,,,,26,37,46,73,90,132,118,127
+hl:xyz,xyz:GEV,GEV,GEV,us_share,False,binance hl:xyz,stocks,False,289344.0,441.886,10,noCross,enabled,145,2026-08-06,2026-12-28,0,0.325,,,,,,,,,,,,,,,,,2024-04-02,2026-12-24,2024-04-02,2026-12-23,,,,,,,,,,,82,147,137,166,154
+hl:xyz,xyz:GIGADEV,GIGADEV,GIGADEV,foreign_share,False,binance hl:xyz,stocks,False,1893009.0,53206.42,10,noCross,enabled,159,2026-07-23,2026-12-28,0,0.428,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,39,114,126,121,136,128
+hl:xyz,xyz:GLW,GLW,GLW,us_share,False,binance hl:para hl:xyz,stocks,False,48431.0,3161.58,10,noCross,enabled,83,2026-10-07,2026-12-28,0,0.427,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,71,83,77
+hl:xyz,xyz:GME,GME,GME,us_share,False,binance hl:xyz,stocks,False,742741.0,67637.26,10,noCross,enabled,238,2026-05-05,2026-12-28,0,0.344,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,146,165,168,213,258,284,258,252
+hl:xyz,xyz:GOLD,GOLD,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,commodities,False,23600324.0,71488.6904,25,,,371,2025-12-23,2026-12-28,0,0.295,,,,,,,,,,,,,,,,,,,,,,,422,1097,2846,3868,3890,3709,3696,3942,4966,5230,5844,5552,5356
+hl:xyz,xyz:GOOGL,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,stocks,False,13897725.0,818404.5,20,,enabled,405,2025-11-19,2026-12-28,0,0.329,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,677,987,777,926,936,1042,1438,1568,1783,2391,2513,2715,3454,3526
+hl:xyz,xyz:H100,H100,H100,other,True,hl:io hl:para hl:xyz,,True,0.0,0.0,10,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:HIMS,HIMS,HIMS,us_share,False,binance hl:xyz,stocks,False,2955099.0,106132.94,10,noCross,enabled,278,2026-03-26,2026-12-28,0,0.309,,,,,,,,,,,,,,,,,2019-09-13,2026-12-24,2019-09-13,2026-12-23,,,,,,14,118,246,260,239,231,274,294,260,248
+hl:xyz,xyz:HO,HO,HO,energy,False,hl:xyz,commodities,False,47801.0,5494.0,10,noCross,enabled,88,2026-10-02,2026-12-28,0,0.762,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,62,50,32
+hl:xyz,xyz:HOOD,HOOD,HOOD,us_share,False,binance hl:cash hl:xyz,stocks,False,2712631.0,90189.598,10,noCross,enabled,397,2025-11-27,2026-12-28,0,0.262,,,,,,,,,,,,,,,,,2021-07-29,2026-12-24,2021-07-29,2026-12-23,,201,252,274,304,379,435,558,554,580,667,1174,1126,830,714
+hl:xyz,xyz:HYUNDAI,HYUNDAI,HYUNDAI,foreign_share,False,binance hl:xyz,stocks,False,1238677.0,3107.858,10,noCross,enabled,311,2026-02-21,2026-12-28,0,0.311,,,,,,,,,,,,,,,,,,,,,,,,,58,71,62,141,219,254,273,294,330,292,238
+hl:xyz,xyz:IBIDEN,IBIDEN,IBIDEN,foreign_share,False,hl:xyz,stocks,False,3216.0,766.98,10,noCross,enabled,6,2026-12-23,2026-12-28,0,0.946,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,10
+hl:xyz,xyz:IBM,IBM,IBM,us_share,False,binance hl:xyz,stocks,False,388232.0,5364.8,10,noCross,enabled,210,2026-06-02,2026-12-28,0,0.412,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,224,419,345,298,299,263,340
+hl:xyz,xyz:IBOV,IBOV,IBOV,index,True,hl:xyz,,True,0.0,0.0,20,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:ICE,ICE,ICE,us_share,False,hl:xyz,stocks,False,9529.0,168.68,10,noCross,enabled,60,2026-10-30,2026-12-28,0,0.645,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,42,48,34
+hl:xyz,xyz:INNOLIGHT,INNOLIGHT,INNOLIGHT,foreign_share,False,hl:para hl:xyz,,True,0.0,0.0,10,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:INTC,INTC,INTC,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,11350227.0,613301.16,10,,enabled,390,2025-12-04,2026-12-28,0,0.279,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,120,331,274,267,416,1160,1215,1109,1249,1260,1575,2316,1805
+hl:xyz,xyz:IREN,IREN,IREN,us_share,False,binance hl:para hl:xyz,stocks,False,15230545.0,902806.6,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.289,,,,,,,,,,,,,,,,,,,2021-11-17,2026-12-23,,,,,,,,,,,121,207,387,568,535
+hl:xyz,xyz:JIO,JIO,JIO,foreign_share,True,hl:xyz,stocks,False,4540.0,4704.8,10,noCross,enabled,66,2026-10-24,2026-12-28,0,0.908,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,284,126,95
+hl:xyz,xyz:JP225,JP225,N225,index,False,hl:km hl:mkts hl:xyz,indices,False,1137354.0,26.43884,20,noCross,enabled,263,2026-04-10,2026-12-28,0,0.357,,,,,,,,,,,,,,,,,,,,,,,,,,,89,122,232,309,335,346,371,336,292
+hl:xyz,xyz:JPY,JPY,JPY,currency,False,hl:xyz,fx,False,3316518.0,176821.34,50,noCross,enabled,258,2025-12-24,2026-12-28,112,0.326,,,,,,,,,,,,,,,,,,,,,,,54,144,226,246,279,350,400,490,601,566,534,506,595
+hl:xyz,xyz:KALSHI,KALSHI,KALSHI,preipo,False,hl:io hl:xyz,preipo,False,131016.0,10205.2,5,noCross,enabled,3,2026-12-26,2026-12-28,0,0.26,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,136
+hl:xyz,xyz:KIOXIA,KIOXIA,KIOXIA,foreign_share,False,hl:xyz,stocks,False,6599068.0,152548.042,10,noCross,enabled,186,2026-06-26,2026-12-28,0,0.218,,,,,,,,,,,,,,,,,,,,,,,,,,,,,239,334,458,374,369,402,431
+hl:xyz,xyz:KORU,KORU,KORU,leveraged_fund,False,binance hl:xyz,stocks,False,72211681.0,3395215.2,10,noCross,enabled,145,2026-08-06,2026-12-28,0,0.496,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,174,254,466,462,457
+hl:xyz,xyz:KR200,KR200,KR200,index,False,hl:xyz,indices,False,220778.0,1560.8242,20,noCross,enabled,263,2026-04-10,2026-12-28,0,0.318,,,,,,,,,,,,,,,,,,,,,,,,,,,39,92,134,223,299,254,292,244,208
+hl:xyz,xyz:KRAKEN,KRAKEN,KRAKEN,preipo,False,hl:io hl:xyz,preipo,False,94885.0,9464.2,5,noCross,enabled,3,2026-12-26,2026-12-28,0,0.505,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,61
+hl:xyz,xyz:KRE,KRE,KRE,fund,False,hl:xyz,stocks,False,119449.0,7411.0,10,noCross,enabled,15,2026-12-14,2026-12-28,0,0.254,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,66
+hl:xyz,xyz:KRW,KRW,KRW,currency,False,hl:xyz,fx,True,0.0,0.0,50,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:KSTR,KSTR,KSTR,fund,False,binance hl:xyz,stocks,False,131024.0,23514.44,10,noCross,enabled,104,2026-09-16,2026-12-28,0,0.388,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,32,59,108,89
+hl:xyz,xyz:LITE,LITE,LITE,us_share,False,binance hl:xyz,stocks,False,1923617.0,8016.66,10,noCross,enabled,238,2026-05-05,2026-12-28,0,0.337,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,296,346,261,391,337,442,391,276
+hl:xyz,xyz:LLY,LLY,LLY,us_share,False,binance hl:xyz,stocks,False,872171.0,3327.7114,10,noCross,enabled,277,2026-03-27,2026-12-28,0,0.294,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,22,54,124,309,313,391,388,375,485,411
+hl:xyz,xyz:LRCX,LRCX,LRCX,us_share,False,binance hl:para hl:xyz,stocks,False,357121.0,4252.34,10,noCross,enabled,83,2026-10-07,2026-12-28,0,0.513,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,40,92,91
+hl:xyz,xyz:LYTE,LYTE,LYTE,us_share,True,binance hl:xyz,stocks,False,277381.0,28305.88,10,noCross,enabled,144,2026-08-07,2026-12-28,0,0.355,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,158,120,120,102,80
+hl:xyz,xyz:MAGS,MAGS,MAGS,fund,False,hl:xyz,stocks,False,312847.0,10084.54,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.47,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,53,101,105,78,72
+hl:xyz,xyz:MELI,MELI,MELI,us_share,False,binance hl:para hl:xyz,stocks,False,10586.0,3.686,10,noCross,enabled,7,2026-12-22,2026-12-28,0,0.531,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,11
+hl:xyz,xyz:META,META,META,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,11987833.0,35961.058,20,,enabled,403,2025-11-21,2026-12-28,0,0.311,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,252,352,305,318,418,570,1080,950,1091,1438,1494,1934,1523,1412
+hl:xyz,xyz:MINIMAX,MINIMAX,MINIMAX,foreign_share,False,binance hl:xyz,stocks,False,6745242.0,169594.08,10,noCross,enabled,193,2026-06-19,2026-12-28,0,0.342,,,,,,,,,,,,,,,,,,,,,,,,,,,,,162,218,304,308,332,273,329
+hl:xyz,xyz:MRNA,MRNA,MRNA,us_share,False,binance hl:xyz,stocks,False,4845815.0,19434.78,10,noCross,enabled,131,2026-08-20,2026-12-28,0,0.369,,,,,,,,,,,,,,,,,2018-12-07,2026-12-24,2018-12-07,2026-12-23,,,,,,,,,,,357,274,406,362,352
+hl:xyz,xyz:MRVL,MRVL,MRVL,us_share,False,binance hl:xyz,stocks,False,2934198.0,38409.86,10,noCross,enabled,238,2026-05-05,2026-12-28,0,0.251,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,257,1180,808,730,674,596,654,534
+hl:xyz,xyz:MSFT,MSFT,MSFT,us_share,False,binance hl:cash hl:io hl:xyz,stocks,False,2949861.0,40060.286,20,,enabled,404,2025-11-20,2026-12-28,0,0.307,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,209,258,244,445,573,804,1052,1245,1298,1434,1326,1311,1246,1138
+hl:xyz,xyz:MSTR,MSTR,MSTR,us_share,False,binance hl:xyz,stocks,False,3665375.0,499374.626,10,noCross,,391,2025-12-03,2026-12-28,0,0.252,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,298,480,508,582,649,865,1040,1155,1154,1286,1365,1318,1536
+hl:xyz,xyz:MU,MU,MU,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,stocks,False,60631148.0,104719.426,10,,enabled,374,2025-12-20,2026-12-28,0,0.282,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,54,154,327,405,506,1656,2373,2999,2638,2500,2717,2314,2377
+hl:xyz,xyz:MUU,MUU,MUU,leveraged_fund,True,binance hl:xyz,stocks,False,2101021.0,48232.8,10,noCross,enabled,49,2026-11-10,2026-12-28,0,0.338,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,79,142
+hl:xyz,xyz:NATGAS,NATGAS,NATGAS,energy,False,binance hl:flx hl:xyz,commodities,False,11808548.0,3287623.8,10,noCross,enabled,341,2026-01-22,2026-12-28,0,0.422,,,,,,,,,,,,,,,,,,,,,,,,136,163,681,550,453,358,441,490,588,557,532,495
+hl:xyz,xyz:NBIS,NBIS,NBIS,us_share,False,binance hl:io hl:xyz,stocks,False,9977642.0,499990.98,10,noCross,enabled,202,2026-06-10,2026-12-28,0,0.303,,,,,,,,,,,,,,,,,2024-10-21,2026-12-24,,,,,,,,,,,379,566,927,787,1032,1206,1055
+hl:xyz,xyz:NCLD,NCLD,NCLD,us_share,True,hl:xyz,stocks,False,31646.0,12582.1,10,noCross,enabled,144,2026-08-07,2026-12-28,0,0.431,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,77,75,99,90,83
+hl:xyz,xyz:NET,NET,NET,us_share,False,binance hl:para hl:xyz,stocks,False,1567515.0,15145.64,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.366,,,,,,,,,,,,,,,,,,,2019-09-13,2026-12-23,,,,,,,,,,,52,125,141,182,438
+hl:xyz,xyz:NFLX,NFLX,NFLX,us_share,False,binance hl:xyz,stocks,False,1356462.0,54534.88,10,noCross,enabled,385,2025-12-09,2026-12-28,0,0.291,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,136,182,246,285,331,483,486,537,579,626,750,644,633
+hl:xyz,xyz:NIFTY,NIFTY,NIFTY,index,False,hl:xyz,indices,False,12629.0,3.2248,20,noCross,enabled,62,2026-10-28,2026-12-28,0,0.484,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,32,58,52
+hl:xyz,xyz:NOK,NOK,NOK,us_share,False,binance hl:xyz,stocks,False,101487.0,130247.62,10,noCross,enabled,196,2026-06-16,2026-12-28,0,0.36,,,,,,,,,,,,,,,,,,,,,,,,,,,,,164,181,179,206,213,170,222
+hl:xyz,xyz:NOW,NOW,NOW,us_share,False,binance hl:xyz,stocks,False,108588.0,17553.64,10,noCross,enabled,207,2026-06-05,2026-12-28,0,0.445,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,178,210,232,221,222,294,264
+hl:xyz,xyz:NU,NU,NU,us_share,False,hl:xyz,stocks,False,1801.0,341.0,10,noCross,enabled,7,2026-12-22,2026-12-28,0,0.593,,,,,,,,,,,,,,,,,,,2021-12-09,2026-12-23,,,,,,,,,,,,,,,16
+hl:xyz,xyz:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,False,62131129.0,2465854.2220000005,10,,enabled,411,2025-11-13,2026-12-28,0,0.323,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,1034,1241,1086,1174,1948,2134,3312,3828,3790,4023,4507,4516,9940,9592
+hl:xyz,xyz:OPENAI,OPENAI,OPENAI,preipo,False,binance hl:io hl:vntl hl:xyz,preipo,False,212151.0,330.232,5,noCross,enabled,4,2026-12-25,2026-12-28,0,0.226,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,291
+hl:xyz,xyz:ORCL,ORCL,ORCL,us_share,False,binance hl:xyz,stocks,False,1750546.0,58448.204,10,noCross,enabled,388,2025-12-06,2026-12-28,0,0.39,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,176,176,203,274,414,555,624,764,719,871,851,696,738
+hl:xyz,xyz:OURA,OURA,OURA,preipo,False,binance hl:xyz,preipo,True,0.0,0.0,5,noCross,enabled,69,2026-09-24,2026-12-01,0,0.97,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,165,183,144,132
+hl:xyz,xyz:PALLADIUM,PALLADIUM,PALLADIUM,metal,False,binance hl:flx hl:xyz,commodities,False,514981.0,1995.0714,20,noCross,enabled,299,2026-03-05,2026-12-28,0,0.333,,,,,,,,,,,,,,,,,,,,,,,,,,41,73,106,98,102,175,162,194,187,210
+hl:xyz,xyz:PANW,PANW,PANW,us_share,False,binance hl:xyz,stocks,False,913475.0,2837.84,10,noCross,enabled,39,2026-11-20,2026-12-28,0,0.349,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,63,232
+hl:xyz,xyz:PERP,PERP,PERP,other,True,hl:xyz,,False,50550.0,152.4,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:PLATINUM,PLATINUM,PLATINUM,metal,False,binance hl:flx hl:xyz,commodities,False,6395355.0,1611.4552,20,noCross,enabled,335,2026-01-28,2026-12-28,0,0.572,,,,,,,,,,,,,,,,,,,,,,,,186,176,210,226,243,188,187,235,244,241,219,219
+hl:xyz,xyz:PLTR,PLTR,PLTR,us_share,False,binance hl:km hl:mkts hl:xyz,stocks,False,2691708.0,66913.796,10,noCross,enabled,409,2025-11-15,2026-12-28,0,0.366,,,,,,,,,,,,,,,,,2020-09-30,2026-12-24,2020-09-30,2026-12-23,,317,382,369,376,499,532,704,646,545,845,786,754,614,634
+hl:xyz,xyz:POLY,POLY,POLY,preipo,False,hl:io hl:xyz,preipo,False,9257.0,6784.6,5,noCross,enabled,3,2026-12-26,2026-12-28,0,0.423,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,62
+hl:xyz,xyz:PURRDAT,PURRDAT,PURRDAT,us_share,False,hl:xyz,stocks,False,4610954.0,1739692.0,10,noCross,,228,2026-05-15,2026-12-28,0,0.374,,,,,,,,,,,,,,,,,,,,,,,,,,,,165,302,255,220,338,325,365,384
+hl:xyz,xyz:QCOM,QCOM,QCOM,us_share,False,binance hl:xyz,stocks,False,298276.0,9469.96,10,noCross,enabled,189,2026-06-23,2026-12-28,0,0.399,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,114,192,213,250,282,227,229
+hl:xyz,xyz:QNT,QNT,QNT,us_share,True,hl:xyz,stocks,False,714280.0,32767.3,10,noCross,enabled,214,2026-05-29,2026-12-28,0,0.367,,,,,,,,,,,,,,,,,,,,,,,,,,,,380,198,166,183,214,237,192,238
+hl:xyz,xyz:RAMP,RAMP,RAMP,preipo,False,hl:xyz,preipo,False,9969.0,450.8,5,noCross,enabled,3,2026-12-26,2026-12-28,0,0.617,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,49
+hl:xyz,xyz:RBLX,RBLX,RBLX,us_share,False,binance hl:io hl:xyz,stocks,False,227215.0,6053.8,10,noCross,enabled,25,2026-12-04,2026-12-28,0,0.564,,,,,,,,,,,,,,,,,,,2021-03-10,2026-12-23,,,,,,,,,,,,,,,80
+hl:xyz,xyz:RDDT,RDDT,RDDT,us_share,False,binance hl:para hl:xyz,stocks,False,75256.0,2908.58,10,noCross,enabled,132,2026-08-19,2026-12-28,0,0.38,,,,,,,,,,,,,,,,,2024-03-21,2026-12-24,2024-03-21,2026-12-23,,,,,,,,,,,80,127,126,155,116
+hl:xyz,xyz:RELIANCE,RELIANCE,RELIANCE,foreign_share,False,hl:xyz,stocks,False,14547.0,612.4,10,noCross,enabled,62,2026-10-28,2026-12-28,0,0.839,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,16,26,19
+hl:xyz,xyz:REVOLUT,REVOLUT,REVOLUT,preipo,False,hl:xyz,,False,47922.0,172.58,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:RIVN,RIVN,RIVN,us_share,False,binance hl:xyz,stocks,False,288230.0,46798.86,10,noCross,enabled,348,2026-01-15,2026-12-28,0,0.497,,,,,,,,,,,,,,,,,2021-11-10,2026-12-24,2021-11-10,2026-12-23,,,,41,74,81,106,175,140,153,181,192,212,170,145
+hl:xyz,xyz:RKLB,RKLB,RKLB,us_share,False,binance hl:xyz,stocks,False,2885608.0,48639.3,10,noCross,enabled,238,2026-05-05,2026-12-28,0,0.252,,,,,,,,,,,,,,,,,2020-11-24,2026-12-24,2020-11-24,2026-12-23,,,,,,,,390,498,406,452,610,517,432,381
+hl:xyz,xyz:SHAZ,SHAZ,SHAZ,us_share,True,binance hl:xyz,stocks,False,1971179.0,90864.26,10,noCross,enabled,175,2026-07-07,2026-12-28,0,0.481,,,,,,,,,,,,,,,,,,,2026-02-18,2026-12-23,,,,,,,,,,136,185,157,182,162,202
+hl:xyz,xyz:SHEIN,SHEIN,SHEIN,preipo,False,hl:xyz,stocks,False,27909.0,117567.8,10,noCross,enabled,123,2026-08-28,2026-12-28,0,0.469,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,315,270,185,152,144
+hl:xyz,xyz:SILVER,SILVER,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,commodities,False,40315634.0,2227069.1399999997,25,,enabled,367,2025-12-27,2026-12-28,0,0.213,,,,,,,,,,,,,,,,,,,,,,,1090,2138,3052,2787,2932,3314,3100,3034,3226,2672,3087,3174,2870
+hl:xyz,xyz:SKHX,SKHX,SKHYNIX,foreign_share,False,binance hl:io hl:xyz,stocks,False,148601762.0,200596.5979999999,10,,enabled,312,2026-02-20,2026-12-28,0,0.174,,,,,,,,,,,,,,,,,,,,,,,,,182,320,307,802,1582,3592,3427,2718,2918,2406,1904
+hl:xyz,xyz:SKHY,SKHY,SKHY,us_share,True,binance hl:xyz,stocks,False,53464819.0,452356.2799999999,10,,enabled,172,2026-07-10,2026-12-28,0,0.215,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1144,1088,1082,1145,984,816
+hl:xyz,xyz:SMCI,SMCI,SMCI,us_share,False,binance hl:para hl:xyz,stocks,False,7759.0,4019.4,10,noCross,enabled,25,2026-12-04,2026-12-28,0,0.621,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,36
+hl:xyz,xyz:SMH,SMH,SMH,fund,False,binance hl:para hl:xyz,stocks,False,561568.0,5582.918,20,noCross,enabled,196,2026-06-16,2026-12-28,0,0.281,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,161,194,223,224,238,256,246
+hl:xyz,xyz:SMSN,SMSN,SAMSUNG,foreign_share,False,binance hl:xyz,stocks,False,76810087.0,305931.7040000001,10,noCross,enabled,311,2026-02-21,2026-12-28,0,0.289,,,,,,,,,,,,,,,,,,,,,,,,,90,143,168,413,696,885,955,825,1060,914,836
+hl:xyz,xyz:SNAP,SNAP,SNAP,us_share,False,hl:xyz,stocks,True,0.0,0.0,10,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:SNDK,SNDK,SNDK,us_share,False,binance hl:io hl:xyz,stocks,False,63946687.0,462162.4860000001,10,,enabled,349,2026-01-13,2026-12-28,1,0.311,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2025-02-13,2026-12-23,,,,129,314,412,618,1269,1844,2180,2554,2220,2697,2465,1613
+hl:xyz,xyz:SNOW,SNOW,SNOW,us_share,False,binance hl:xyz,stocks,False,37583.0,339.12,10,noCross,enabled,25,2026-12-04,2026-12-28,0,0.6,,,,,,,,,,,,,,,,,,,2020-09-16,2026-12-23,,,,,,,,,,,,,,,29
+hl:xyz,xyz:SNXX,SNXX,SNXX,leveraged_fund,True,binance hl:xyz,stocks,False,5112884.0,69475.6,10,noCross,enabled,103,2026-09-16,2026-12-28,1,0.587,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,61,122,207,207
+hl:xyz,xyz:SOFTBANK,SOFTBANK,SOFTBANK,foreign_share,False,hl:xyz,stocks,False,294202.0,65622.058,10,noCross,enabled,185,2026-06-27,2026-12-28,0,0.422,,,,,,,,,,,,,,,,,,,,,,,,,,,,,54,74,112,168,154,194,199
+hl:xyz,xyz:SOXL,SOXL,SOXL,leveraged_fund,False,binance hl:io hl:xyz,stocks,False,124612166.0,982990.2999999998,10,noCross,enabled,144,2026-08-07,2026-12-28,0,0.281,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,422,540,907,1510,1633
+hl:xyz,xyz:SOXS,SOXS,SOXS,leveraged_fund,False,binance hl:io hl:xyz,stocks,False,22641969.0,226623.8,10,noCross,enabled,34,2026-11-25,2026-12-28,0,0.436,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,220,216
+hl:xyz,xyz:SP500,SP500,SP500,index,False,hl:abcd hl:cash hl:flx hl:km hl:mkts hl:xyz,indices,False,260569620.0,77573.172,50,,enabled,285,2026-03-19,2026-12-28,0,0.21,,,,,,,,,,,,,,,,,,,,,,,,,,1466,4697,6210,7026,7074,7425,5474,5438,5183,5210
+hl:xyz,xyz:SPCX,SPCX,SPACEX,us_share,True,binance hl:vntl hl:xyz,stocks,False,38863319.0,950604.8200000002,20,,enabled,225,2026-05-18,2026-12-28,0,0.199,,,,,,,,,,,,,,,,,2026-06-12,2026-12-24,2026-06-12,2026-12-23,,,,,,,,3932,8570,6387,5934,4842,4652,4403,3912
+hl:xyz,xyz:SSI,SSI,SSI,other,True,hl:xyz,,False,1012.0,38.6,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:STRC,STRC,STRC,us_share,False,binance hl:xyz,stocks,False,1050726.0,135156.2,10,noCross,,189,2026-06-23,2026-12-28,0,0.311,,,,,,,,,,,,,,,,,,,2021-03-08,2026-12-23,,,,,,,,,326,339,320,289,277,314,303
+hl:xyz,xyz:STRIPE,STRIPE,STRIPE,preipo,False,hl:xyz,preipo,False,40580.0,752.88,5,noCross,enabled,3,2026-12-26,2026-12-28,0,0.443,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,101
+hl:xyz,xyz:STX,STX,STX,us_share,False,hl:para hl:xyz,stocks,False,24797.0,68.44,10,noCross,enabled,19,2026-12-10,2026-12-28,0,0.57,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,,,,,,,,,,,,,,,,,22
+hl:xyz,xyz:TENCENT,TENCENT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,stocks,False,6680.0,736.6,10,noCross,enabled,6,2026-12-23,2026-12-28,0,0.755,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,22
+hl:xyz,xyz:THINK,THINK,THINK,other,True,hl:xyz,,False,4500.0,200.0,5,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:TLT,TLT,TLT,fund,False,hl:xyz,stocks,False,1056875.0,108860.74,20,noCross,enabled,102,2026-09-18,2026-12-28,0,0.647,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,76,164,186,221
+hl:xyz,xyz:TQQQ,TQQQ,TQQQ,leveraged_fund,False,binance hl:xyz,stocks,False,484697.0,15187.4,10,noCross,enabled,34,2026-11-25,2026-12-28,0,0.438,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,76,126
+hl:xyz,xyz:TSLA,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,stocks,False,9883178.0,134638.532,20,,enabled,410,2025-11-14,2026-12-28,0,0.211,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,510,1037,1062,1072,1165,1740,1982,1836,1878,2294,2203,2275,2100,2146
+hl:xyz,xyz:TSM,TSM,TSM,us_share,False,binance hl:xyz,stocks,False,2724155.0,45469.638,10,noCross,enabled,328,2026-02-04,2026-12-28,0,0.314,,,,,,,,,,,,,,,,,,,,,,,,,90,131,226,374,424,470,532,537,567,527,542
+hl:xyz,xyz:TTF,TTF,TTF,energy,False,hl:xyz,,True,0.0,0.0,20,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:TTWO,TTWO,TTWO,us_share,False,binance hl:para hl:xyz,stocks,False,437971.0,3601.58,10,noCross,enabled,49,2026-11-10,2026-12-28,0,0.269,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,692,456
+hl:xyz,xyz:TWST,TWST,TWST,us_share,False,binance hl:xyz,stocks,False,1033084.0,9011.46,10,noCross,enabled,83,2026-10-07,2026-12-28,0,0.478,,,,,,,,,,,,,,,,,,,2018-10-31,2026-12-23,,,,,,,,,,,,,45,51,63
+hl:xyz,xyz:U,U,U,us_share,False,hl:io hl:xyz,stocks,False,242132.0,3704.6,10,noCross,enabled,7,2026-12-22,2026-12-28,0,0.642,,,,,,,,,,,,,,,,,,,2020-09-18,2026-12-23,,,,,,,,,,,,,,,29
+hl:xyz,xyz:UMC,UMC,UMC,us_share,False,hl:xyz,stocks,False,77985.0,11640.8,10,noCross,enabled,83,2026-10-07,2026-12-28,0,0.65,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,26,45,53
+hl:xyz,xyz:UNITREE,UNITREE,UNITREE,foreign_share,True,binance hl:para hl:xyz,stocks,False,9320951.0,241513.3,10,noCross,enabled,145,2026-08-06,2026-12-28,0,0.627,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,1030,819,731,622,494
+hl:xyz,xyz:URANIUM,URANIUM,URANIUM,energy,True,hl:xyz,,True,0.0,0.0,10,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:URNM,URNM,URNM,fund,False,binance hl:xyz,stocks,False,147250.0,23015.52,10,noCross,enabled,333,2026-01-30,2026-12-28,0,0.286,,,,,,,,,,,,,,,,,,,,,,,,78,112,166,142,253,202,211,237,252,248,220,190
+hl:xyz,xyz:USAR,USAR,USAR,us_share,False,binance hl:xyz,stocks,False,7447567.0,557428.26,10,noCross,enabled,336,2026-01-27,2026-12-28,0,0.351,,,,,,,,,,,,,,,,,,,2023-07-17,2026-12-23,,,,40,53,65,72,175,191,198,246,296,334,270,284
+hl:xyz,xyz:VIX,VIX,VIX,index,False,hl:xyz,indices,True,0.0,0.0,3,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:VOL,VOL,VOL,index,True,hl:xyz,indices,True,0.0,0.0,10,strictIsolated,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:VXX,VXX,VXX,fund,False,hl:xyz,stocks,True,0.0,0.0,10,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,2018-01-29,2026-12-23,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:WDC,WDC,WDC,us_share,False,binance hl:xyz,stocks,False,2756179.0,6001.636,10,noCross,enabled,202,2026-06-10,2026-12-28,0,0.327,,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,194,177,354,360,435,316,362
+hl:xyz,xyz:WHEAT,WHEAT,WHEAT,agri,False,hl:vntl hl:xyz,commodities,True,0.0,0.0,20,noCross,enabled,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:WULF,WULF,WULF,us_share,False,hl:xyz,stocks,False,16453.0,5756.6,10,noCross,,25,2026-12-04,2026-12-28,0,0.528,,,,,,,,,,,,,,,,,,,2016-01-05,2026-12-23,,,,,,,,,,,,,,,28
+hl:xyz,xyz:XBI,XBI,XBI,fund,False,binance hl:xyz,stocks,False,64603.0,2840.18,10,noCross,enabled,123,2026-08-28,2026-12-28,0,0.466,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,57,82,94,72,76
+hl:xyz,xyz:XLE,XLE,XLE,fund,False,binance hl:xyz,stocks,False,247116.0,12775.72,20,noCross,enabled,238,2026-05-05,2026-12-28,0,0.364,,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,114,128,160,209,226,260,213,198
+hl:xyz,xyz:XYZ100,XYZ100,NDX,index,False,hl:flx hl:km hl:mkts hl:xyz,indices,False,184902607.0,25742.5462,30,,enabled,441,2025-10-14,2026-12-28,0,0.214,,,,,,,,,,,,,,,,,,,,,1012,1792,2012,2153,2254,3160,3754,4485,5261,5363,5271,3514,3646,3880,4126
+hl:xyz,xyz:YMTC,YMTC,YMTC,preipo,False,hl:xyz,,True,0.0,0.0,5,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl:xyz,xyz:ZHIPU,ZHIPU,ZHIPU,foreign_share,False,binance hl:xyz,stocks,False,5243287.0,84081.198,10,noCross,enabled,189,2026-06-23,2026-12-28,0,0.52,,,,,,,,,,,,,,,,,,,,,,,,,,,,,348,298,362,516,458,374,339
+hl:xyz,xyz:ZM,ZM,ZM,us_share,False,binance hl:xyz,stocks,False,78602.0,2362.8,10,noCross,enabled,237,2026-05-06,2026-12-28,0,0.381,,,,,,,,,,,,,,,,,2019-04-18,2026-12-24,2019-04-18,2026-12-23,,,,,,,,70,94,93,134,149,142,125,122
+binance,AAOIUSDT,AAOI,AAOI,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0194,2026-06,2026-12-24,30,0.2179,30,9.2537,6,0.0047,200,2.2241,2026-06-08,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AAPLUSDT,AAPL,AAPL,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ABBVUSDT,ABBV,ABBV,us_share,False,binance,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.0573,26,0.9494,2,0.0011,60,0.3026,2026-10-26,2026-12-24,16,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ACNUSDT,ACN,ACN,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,27,0.0121,2026-09,2026-12-24,27,0.0852,27,1.85,3,0.002,87,0.6063,2026-09-29,2026-12-24,24,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ACUUSDT,ACU,ACU,coin,True,,,,,,,,,,,,,,True,35,0.0274,2026-01,2026-12-24,35,0.3606,35,15.5191,11,0.0124,338,3.6146,2026-01-21,2026-12-24,96,,,,,,,,,,,,,,,,,,,
+binance,ADBEUSDT,ADBE,ADBE,us_share,False,binance,,,,,,,,,,,,,True,30,0.0183,2026-06,2026-12-24,30,0.1901,30,4.8943,6,0.004,197,1.5974,2026-06-11,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AGPUUSDT,AGPU,AGPU,us_share,True,binance,,,,,,,,,,,,,True,27,0.0127,2026-09,2026-12-24,27,0.0983,27,2.7652,3,0.0022,98,0.8741,2026-09-18,2026-12-24,28,,,,,,,,,,,,,,,,,,,
+binance,AKAMUSDT,AKAM,AKAM,us_share,False,binance,,,,,,,,,,,,,True,26,0.0114,2026-10,2026-12-24,26,0.0759,26,1.4639,2,0.0014,80,0.4805,2026-10-06,2026-12-24,22,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ALABUSDT,ALAB,ALAB,us_share,False,binance,,,,,,,,,,,,,True,30,0.0183,2026-06,2026-12-24,30,0.1918,30,6.4846,6,0.004,186,1.8069,2026-06-22,2026-12-24,52,2024-03-20,2026-12-24,2024-03-20,2026-12-23,,,,,,,,,,,,,,,
+binance,AMATUSDT,AMAT,AMAT,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0191,2026-06,2026-12-24,30,0.2093,30,7.6148,6,0.0042,200,2.035,2026-06-08,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AMCUSDT,AMC,AMC,us_share,False,binance,,,,,,,,,,,,,True,27,0.0127,2026-09,2026-12-24,27,0.1,27,2.3807,3,0.002,98,0.7669,2026-09-18,2026-12-24,28,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AMDLUSDT,AMDL,AMDL,leveraged_fund,False,binance,,,,,,,,,,,,,True,25,0.0091,2026-11,2026-12-24,25,0.0412,25,1.2223,1,0.0005,35,0.3456,2026-11-20,2026-12-24,10,,,,,,,,,,,,,,,,,,,
+binance,AMDUSDT,AMD,AMD,us_share,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,31,0.0216,2026-05,2026-12-24,31,0.2589,31,11.3593,7,0.0053,233,2.5565,2026-05-06,2026-12-24,66,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AMGNUSDT,AMGN,AMGN,us_share,False,binance,,,,,,,,,,,,,True,26,0.0103,2026-10,2026-12-24,26,0.0551,26,0.8802,2,0.0011,57,0.2739,2026-10-29,2026-12-24,16,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AMZNUSDT,AMZN,AMZN,us_share,False,binance hl:cash hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ANETUSDT,ANET,ANET,us_share,False,binance,,,,,,,,,,,,,True,27,0.0126,2026-09,2026-12-24,27,0.0947,27,1.9387,3,0.0019,98,0.6322,2026-09-18,2026-12-24,28,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ANTHROPICUSDT,ANTHROPIC,ANTHROPIC,preipo,False,binance hl:io hl:para hl:vntl hl:xyz,,,,,,,,,,,,,True,30,0.0183,2026-06,2026-12-24,30,0.1872,30,6.7038,6,0.0037,206,1.7287,2026-06-02,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,APLDUSDT,APLD,APLD,us_share,False,binance,,,,,,,,,,,,,True,27,0.0125,2026-09,2026-12-24,27,0.0955,27,2.424,3,0.0018,98,0.7982,2026-09-18,2026-12-24,28,,,2022-04-13,2026-12-23,,,,,,,,,,,,,,,
+binance,APPUSDT,APP,APP,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0168,2026-07,2026-12-24,29,0.1688,29,4.9322,5,0.0037,168,1.4942,2026-07-10,2026-12-24,48,2021-04-15,2026-12-24,2021-04-15,2026-12-23,,,,,,,,,,,,,,,
+binance,ARMUSDT,ARM,ARM,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0202,2026-05,2026-12-24,31,0.2295,31,9.5992,7,0.0049,213,2.2938,2026-05-26,2026-12-24,60,2023-09-14,2026-12-24,,,,,,,,,,,,,,,,,
+binance,ARTYUSDT,ARTY,ARTY,coin,False,,,,,,,,,,,,,,True,25,0.0091,2026-11,2026-12-24,25,0.0397,25,0.7532,1,0.0005,37,0.2453,2026-11-18,2026-12-24,10,,,,,,,,,,,,,,,,,,,
+binance,ASMLUSDT,ASML,ASML,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0189,2026-06,2026-12-24,30,0.2046,30,6.4562,6,0.0042,197,1.8396,2026-06-11,2026-12-24,56,2016-01-04,2026-12-24,,,,,,,,,,,,,,,,,
+binance,ASTSUSDT,ASTS,ASTS,us_share,False,binance,,,,,,,,,,,,,True,30,0.0191,2026-06,2026-12-24,30,0.209,30,7.4234,6,0.0044,207,2.1043,2026-06-01,2026-12-24,58,,,2019-11-01,2026-12-23,,,,,,,,,,,,,,,
+binance,AVGOUSDT,AVGO,AVGO,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,32,0.0223,2026-04,2026-12-24,32,0.2629,32,10.383,8,0.0058,249,2.6286,2026-04-20,2026-12-24,70,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,AXTIUSDT,AXTI,AXTI,us_share,False,binance,,,,,,,,,,,,,True,30,0.0192,2026-06,2026-12-24,30,0.2132,30,8.6309,6,0.0045,200,2.1806,2026-06-08,2026-12-24,56,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,BABAUSDT,BABA,BABA,us_share,False,binance hl:km hl:mkts hl:xyz,,,,,,,,,,,,,True,32,0.0218,2026-04,2026-12-24,32,0.2536,32,9.2479,8,0.006,249,2.5679,2026-04-20,2026-12-24,70,,,,,,,,,,,,,,,,,,,
+binance,BACUSDT,BAC,BAC,us_share,False,binance,,,,,,,,,,,,,True,26,0.0106,2026-10,2026-12-24,26,0.0633,26,1.2777,2,0.0012,65,0.4329,2026-10-21,2026-12-24,18,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,BBXUSDT,BBX,BBX,coin,True,,,,,,,,,,,,,,True,30,0.019,2026-06,2026-12-24,30,0.2081,30,6.5566,6,0.0045,207,1.9806,2026-06-01,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,BEUSDT,BE,BE,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0202,2026-05,2026-12-24,31,0.2299,31,9.4823,7,0.0048,213,2.2685,2026-05-26,2026-12-24,60,,,2018-07-25,2026-12-23,,,,,,,,,,,,,,,
+binance,BILLUSDT,BILL,BILL,coin,True,,,,,,,,,,,,,,True,31,0.0215,2026-05,2026-12-24,31,0.261,31,11.6975,7,0.0085,232,2.606,2026-05-07,2026-12-24,66,,,,,,,,,,,,,,,,,,,
+binance,BITOUSDT,BITO,BITO,fund,False,binance,,,,,,,,,,,,,True,29,0.0153,2026-07,2026-12-24,29,0.1338,29,2.8059,5,0.0033,151,0.9665,2026-07-27,2026-12-24,42,2021-10-20,2026-12-23,,,,,,,,,,,,,,,,,
+binance,BMNRUSDT,BMNR,BMNR,us_share,False,binance hl:km hl:mkts hl:xyz,,,,,,,,,,,,,True,30,0.0187,2026-06,2026-12-24,30,0.2032,30,7.5672,6,0.0046,197,2.0826,2026-06-11,2026-12-24,56,,,2025-06-05,2026-12-23,,,,,,,,,,,,,,,
+binance,BNCUSDT,BNC,BNC,us_share,True,binance,,,,,,,,,,,,,True,29,0.0171,2026-07,2026-12-24,29,0.1801,29,6.5121,5,0.0043,169,1.7263,2026-07-09,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,BOTUSDT,BOT,BOT,us_share,True,binance hl:xyz,,,,,,,,,,,,,True,29,0.0166,2026-07,2026-12-24,29,0.1643,29,4.8267,5,0.0041,169,1.5144,2026-07-09,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,BRKBUSDT,BRKB,BRKB,us_share,False,binance,,,,,,,,,,,,,True,31,0.0197,2026-05,2026-12-24,31,0.2082,31,5.2651,7,0.005,221,1.7348,2026-05-18,2026-12-24,62,,,,,,,,,,,,,,,,,,,
+binance,BSPUSDT,BSP,BSP,us_share,True,binance,,,,,,,,,,,,,True,29,0.0169,2026-07,2026-12-24,29,0.1689,29,4.8913,5,0.004,176,1.5342,2026-07-02,2026-12-24,50,,,,,,,,,,,,,,,,,,,
+binance,BWETUSDT,BWET,BWET,energy,True,binance,,,,,,,,,,,,,True,27,0.0123,2026-09,2026-12-24,27,0.0917,27,2.4398,3,0.0021,87,0.7509,2026-09-29,2026-12-24,24,,,,,,,,,,,,,,,,,,,
+binance,BXUSDT,BX,BX,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0182,2026-06,2026-12-24,30,0.189,30,4.8913,6,0.0045,200,1.5759,2026-06-08,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,BYDUSDT,BYD,BYD,foreign_share,True,binance,,,,,,,,,,,,,True,27,0.013,2026-09,2026-12-24,27,0.1027,27,2.2731,3,0.0033,109,0.8102,2026-09-07,2026-12-24,30,,,,,,,,,,,,,,,,,,,
+binance,BZUSDT,BZ,BRENT,energy,False,binance hl:xyz,,,,,,,,,,,,,True,32,0.0238,2026-04,2026-12-24,32,0.3017,32,13.3733,9,0.0111,268,3.0302,2026-04-01,2026-12-24,76,,,,,,,,,,,,,,,,,,,
+binance,CBRSUSDT,CBRS,CBRS,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0208,2026-05,2026-12-24,31,0.2399,31,10.2269,7,0.0052,220,2.4103,2026-05-19,2026-12-24,62,,,,,,,,,,,,,,,,,,,
+binance,CCJUSDT,CCJ,CCJ,us_share,False,binance,,,,,,,,,,,,,True,25,0.009,2026-11,2026-12-24,25,0.0379,25,0.5803,1,0.0005,37,0.1801,2026-11-18,2026-12-24,10,,,,,,,,,,,,,,,,,,,
+binance,CEGUSDT,CEG,CEG,us_share,False,binance,,,,,,,,,,,,,True,26,0.0107,2026-10,2026-12-24,26,0.0636,26,1.1405,2,0.0012,65,0.3641,2026-10-21,2026-12-24,18,2022-02-02,2026-12-24,2022-02-02,2026-12-23,,,,,,,,,,,,,,,
+binance,CIENUSDT,CIEN,CIEN,us_share,False,binance hl:para,,,,,,,,,,,,,True,30,0.018,2026-06,2026-12-24,30,0.1829,30,4.779,6,0.0039,186,1.4961,2026-06-22,2026-12-24,52,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,CLUSDT,CL,WTI,energy,False,binance hl:cash hl:flx hl:km hl:mkts hl:xyz,,,,,,,,,,,,,True,32,0.0241,2026-04,2026-12-24,32,0.3079,32,13.9228,9,0.0111,268,3.0841,2026-04-01,2026-12-24,76,,,,,,,,,,,,,,,,,,,
+binance,COHRUSDT,COHR,COHR,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,31,0.0202,2026-05,2026-12-24,31,0.2264,31,9.0904,7,0.0049,213,2.246,2026-05-26,2026-12-24,60,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,COINUSDT,COIN,COIN,us_share,False,binance hl:flx hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2021-04-14,2026-12-24,2021-04-14,2026-12-23,,,,,,,,,,,,,,,
+binance,COPPERUSDT,COPPER,COPPER,metal,False,binance hl:flx hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,COSTUSDT,COST,COST,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0185,2026-06,2026-12-24,30,0.1895,30,4.6778,6,0.004,199,1.4858,2026-06-09,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,CRCLUSDT,CRCL,CRCL,us_share,False,binance hl:flx hl:io hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,2025-06-05,2026-12-23,,,,,,,,,,,,,,,
+binance,CRDOUSDT,CRDO,CRDO,us_share,False,binance hl:para,,,,,,,,,,,,,True,30,0.019,2026-06,2026-12-24,30,0.2063,30,7.3059,6,0.0042,200,2.0003,2026-06-08,2026-12-24,56,,,2022-01-27,2026-12-23,,,,,,,,,,,,,,,
+binance,CRMLUSDT,CRML,CRML,us_share,True,binance,,,,,,,,,,,,,True,27,0.0122,2026-09,2026-12-24,27,0.0901,27,2.2428,3,0.0018,87,0.6942,2026-09-29,2026-12-24,24,,,,,,,,,,,,,,,,,,,
+binance,CRMUSDT,CRM,CRM,us_share,False,binance,,,,,,,,,,,,,True,30,0.0187,2026-06,2026-12-24,30,0.1958,30,4.7994,6,0.004,205,1.557,2026-06-03,2026-12-24,58,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,CRWDUSDT,CRWD,CRWD,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0188,2026-06,2026-12-24,30,0.2,30,6.0259,6,0.0041,200,1.7947,2026-06-08,2026-12-24,56,2019-06-12,2026-12-24,2019-06-12,2026-12-23,,,,,,,,,,,,,,,
+binance,CRWVUSDT,CRWV,CRWV,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0205,2026-05,2026-12-24,31,0.2333,31,9.2425,7,0.0049,221,2.3593,2026-05-18,2026-12-24,62,2025-03-28,2026-12-24,2025-03-28,2026-12-23,,,,,,,,,,,,,,,
+binance,CSCOUSDT,CSCO,CSCO,us_share,False,binance,,,,,,,,,,,,,True,31,0.0197,2026-05,2026-12-24,31,0.2095,31,5.2082,7,0.0045,224,1.7303,2026-05-15,2026-12-24,64,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,CSOPSAMSUNG2LUSDT,CSOPSAMSUNG2L,CSOPSAMSUNG2L,leveraged_fund,False,binance,,,,,,,,,,,,,True,28,0.0155,2026-08,2026-12-24,28,0.142,28,4.8536,4,0.0051,136,1.368,2026-08-11,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,CSOPSKHYNIX2LUSDT,CSOPSKHYNIX2L,CSOPSKHYNIX2L,leveraged_fund,False,binance,,,,,,,,,,,,,True,28,0.0159,2026-08,2026-12-24,28,0.1533,28,6.17,4,0.0052,136,1.5171,2026-08-11,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,CTRUSDT,CTR,CTR,coin,True,,,,,,,,,,,,,,True,31,0.0201,2026-05,2026-12-24,31,0.2313,31,9.8069,7,0.0082,211,2.2979,2026-05-28,2026-12-24,60,,,,,,,,,,,,,,,,,,,
+binance,CTUSDT,CT,CT,coin,True,,,,,,,,,,,,,,True,26,0.0121,2026-10,2026-12-24,26,0.1011,26,4.479,2,0.0026,85,0.9322,2026-10-01,2026-12-24,24,,,,,,,,,,,,,,,,,,,
+binance,CVNAUSDT,CVNA,CVNA,us_share,False,binance,,,,,,,,,,,,,True,27,0.0121,2026-09,2026-12-24,27,0.0839,27,1.7229,3,0.0018,88,0.5519,2026-09-28,2026-12-24,24,2017-04-28,2026-12-23,2017-04-28,2026-12-23,,,,,,,,,,,,,,,
+binance,CXMTUSDT,CXMT,CXMT,foreign_share,True,binance hl:xyz,,,,,,,,,,,,,True,28,0.015,2026-08,2026-12-24,28,0.1427,28,5.4627,4,0.0045,129,1.3929,2026-08-18,2026-12-24,36,,,,,,,,,,,,,,,,,,,
+binance,CYPHUSDT,CYPH,CYPH,us_share,False,binance,,,,,,,,,,,,,True,27,0.013,2026-09,2026-12-24,27,0.1077,27,3.7598,3,0.0021,98,1.0303,2026-09-18,2026-12-24,28,,,,,,,,,,,,,,,,,,,
+binance,DATAIPUSDT,DATAIP,DATAIP,coin,True,,,,,,,,,,,,,,True,29,0.0171,2026-07,2026-12-24,29,0.1763,29,6.8552,5,0.0069,175,1.8431,2026-07-03,2026-12-24,50,,,,,,,,,,,,,,,,,,,
+binance,DDOGUSDT,DDOG,DDOG,us_share,False,binance,,,,,,,,,,,,,True,27,0.0134,2026-09,2026-12-24,27,0.1093,27,2.3026,3,0.0021,114,0.7598,2026-09-02,2026-12-24,32,2019-09-19,2026-12-24,2019-09-19,2026-12-23,,,,,,,,,,,,,,,
+binance,DELLUSDT,DELL,DELL,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0196,2026-06,2026-12-24,30,0.2197,30,8.7113,6,0.0044,205,2.1316,2026-06-03,2026-12-24,58,2018-12-28,2026-12-24,2018-12-28,2026-12-23,,,,,,,,,,,,,,,
+binance,DISUSDT,DIS,DIS,us_share,False,binance,,,,,,,,,,,,,True,31,0.0194,2026-05,2026-12-24,31,0.2046,31,4.6456,7,0.0046,224,1.5553,2026-05-15,2026-12-24,64,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,DJTUSDT,DJT,DJT,us_share,False,binance,,,,,,,,,,,,,True,28,0.0142,2026-08,2026-12-24,28,0.1251,28,3.5037,4,0.0025,122,1.072,2026-08-25,2026-12-24,34,,,2018-04-16,2026-12-23,,,,,,,,,,,,,,,
+binance,DKNGUSDT,DKNG,DKNG,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.018,2026-06,2026-12-24,30,0.1798,30,4.2001,6,0.004,198,1.4335,2026-06-10,2026-12-24,56,,,2019-07-25,2026-12-23,,,,,,,,,,,,,,,
+binance,DOSUSDT,DOS,DOS,coin,True,,,,,,,,,,,,,,True,28,0.015,2026-08,2026-12-24,28,0.1455,28,6.142,4,0.005,136,1.4778,2026-08-11,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,DRAMUSDT,DRAM,DRAM,fund,True,binance hl:io hl:xyz,,,,,,,,,,,,,True,31,0.0209,2026-05,2026-12-24,31,0.2452,31,10.6448,7,0.0056,221,2.5026,2026-05-18,2026-12-24,62,,,,,,,,,,,,,,,,,,,
+binance,EBAYUSDT,EBAY,EBAY,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.018,2026-06,2026-12-24,30,0.1816,30,3.9246,6,0.0044,199,1.3108,2026-06-09,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,EIDOUSDT,EIDO,EIDO,coin,True,,,,,,,,,,,,,,True,26,0.0106,2026-10,2026-12-24,26,0.0621,26,1.2403,2,0.0012,60,0.4089,2026-10-26,2026-12-24,16,,,,,,,,,,,,,,,,,,,
+binance,EQTUSDT,EQT,EQT,us_share,False,binance,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.057,26,0.9886,2,0.0011,60,0.3152,2026-10-26,2026-12-24,16,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,ETNUSDT,ETN,ETN,us_share,True,binance,,,,,,,,,,,,,True,25,0.0091,2026-11,2026-12-24,25,0.0396,25,0.6186,1,0.0005,37,0.1994,2026-11-18,2026-12-24,10,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,EWJUSDT,EWJ,EWJ,fund,False,binance hl:xyz,,,,,,,,,,,,,True,33,0.0227,2026-03,2026-12-24,33,0.2632,33,7.2082,9,0.0063,281,2.4035,2026-03-19,2026-12-24,80,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,EWTUSDT,EWT,EWT,fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0186,2026-06,2026-12-24,30,0.1983,30,5.371,6,0.0043,207,1.707,2026-06-01,2026-12-24,58,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,EWYUSDT,EWY,EWY,fund,False,binance hl:cash hl:io hl:xyz,,,,,,,,,,,,,True,33,0.0248,2026-03,2026-12-24,33,0.3122,33,13.4991,9,0.007,284,3.1359,2026-03-16,2026-12-24,80,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,EWZSUSDT,EWZS,EWZS,fund,False,binance,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.0601,26,1.3381,2,0.0011,57,0.43,2026-10-29,2026-12-24,16,,,,,,,,,,,,,,,,,,,
+binance,EWZUSDT,EWZ,EWZ,fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.1813,30,4.4902,6,0.004,198,1.5181,2026-06-10,2026-12-24,56,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,FLEXUSDT,FLEX,FLEX,us_share,False,binance,,,,,,,,,,,,,True,29,0.0169,2026-07,2026-12-24,29,0.1653,29,3.9059,5,0.0038,176,1.2557,2026-07-02,2026-12-24,50,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,FLNCUSDT,FLNC,FLNC,us_share,False,binance,,,,,,,,,,,,,True,31,0.02,2026-05,2026-12-24,31,0.221,31,7.2692,7,0.0049,221,2.1553,2026-05-18,2026-12-24,62,,,2021-10-28,2026-12-23,,,,,,,,,,,,,,,
+binance,FRHCUSDT,FRHC,FRHC,us_share,False,binance,,,,,,,,,,,,,True,25,0.0095,2026-11,2026-12-24,25,0.0463,25,0.9791,1,0.0006,43,0.31,2026-11-12,2026-12-24,12,,,2019-10-15,2026-12-23,,,,,,,,,,,,,,,
+binance,FWDIUSDT,FWDI,FWDI,us_share,True,binance,,,,,,,,,,,,,True,29,0.017,2026-07,2026-12-24,29,0.1746,29,5.2347,5,0.0041,169,1.5932,2026-07-09,2026-12-24,48,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GDXUSDT,GDX,GDX,fund,False,binance hl:para,,,,,,,,,,,,,True,28,0.0142,2026-08,2026-12-24,28,0.1222,28,2.8164,4,0.0025,130,0.9261,2026-08-17,2026-12-24,36,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,GEVUSDT,GEV,GEV,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0168,2026-07,2026-12-24,29,0.1659,29,4.2111,5,0.0036,168,1.307,2026-07-10,2026-12-24,48,2024-04-02,2026-12-24,2024-04-02,2026-12-23,,,,,,,,,,,,,,,
+binance,GIGADEVUSDT,GIGADEV,GIGADEV,foreign_share,False,binance hl:xyz,,,,,,,,,,,,,True,28,0.0155,2026-08,2026-12-24,28,0.146,28,4.8718,4,0.0045,144,1.4327,2026-08-03,2026-12-24,40,,,,,,,,,,,,,,,,,,,
+binance,GLWUSDT,GLW,GLW,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0189,2026-06,2026-12-24,30,0.2074,30,8.0607,6,0.0044,197,2.074,2026-06-11,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GMEUSDT,GME,GME,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.1818,30,4.4989,6,0.0037,198,1.5342,2026-06-10,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GOOGLUSDT,GOOGL,GOOGL,us_share,False,binance hl:cash hl:io hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GPROUSDT,GPRO,GPRO,us_share,True,binance hl:io,,,,,,,,,,,,,True,27,0.0135,2026-09,2026-12-24,27,0.1138,27,2.9396,3,0.0023,113,0.9744,2026-09-03,2026-12-24,32,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GSUSDT,GS,GS,us_share,False,binance,,,,,,,,,,,,,True,29,0.0155,2026-07,2026-12-24,29,0.1387,29,2.7329,5,0.003,149,0.8763,2026-07-29,2026-12-24,42,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,GTLBUSDT,GTLB,GTLB,us_share,False,binance,,,,,,,,,,,,,True,27,0.0133,2026-09,2026-12-24,27,0.1064,27,2.3,3,0.0022,114,0.7531,2026-09-02,2026-12-24,32,,,2021-10-14,2026-12-23,,,,,,,,,,,,,,,
+binance,HANMIUSDT,HANMI,HANMI,foreign_share,False,binance,,,,,,,,,,,,,True,28,0.0146,2026-08,2026-12-24,28,0.1271,28,2.9481,4,0.0041,133,0.9294,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,HDUSDT,HD,HD,us_share,False,binance,,,,,,,,,,,,,True,31,0.0196,2026-05,2026-12-24,31,0.2066,31,4.6048,7,0.0047,224,1.4901,2026-05-15,2026-12-24,64,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,HIMSUSDT,HIMS,HIMS,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0183,2026-06,2026-12-24,30,0.1908,30,5.3604,6,0.0038,199,1.7624,2026-06-09,2026-12-24,56,2019-09-13,2026-12-24,2019-09-13,2026-12-23,,,,,,,,,,,,,,,
+binance,HK0625USDT,HK0625,HK0625,foreign_share,True,binance,,,,,,,,,,,,,True,27,0.0133,2026-09,2026-12-24,27,0.1041,27,2.1604,3,0.0032,115,0.6869,2026-09-01,2026-12-24,32,,,,,,,,,,,,,,,,,,,
+binance,HK0700USDT,HK0700,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,,,,,,,,,,,,,True,29,0.0163,2026-07,2026-12-24,29,0.1533,29,3.9303,5,0.0045,156,1.2713,2026-07-22,2026-12-24,44,,,,,,,,,,,,,,,,,,,
+binance,HK0992USDT,HK0992,HK0992,foreign_share,False,binance,,,,,,,,,,,,,True,27,0.0131,2026-09,2026-12-24,27,0.1019,27,2.2897,3,0.0034,109,0.7417,2026-09-07,2026-12-24,30,,,,,,,,,,,,,,,,,,,
+binance,HK1810USDT,HK1810,XIAOMI,foreign_share,False,binance hl:io hl:km hl:mkts,,,,,,,,,,,,,True,29,0.0162,2026-07,2026-12-24,29,0.1536,29,4.5126,5,0.0045,156,1.5042,2026-07-22,2026-12-24,44,,,,,,,,,,,,,,,,,,,
+binance,HK1888USDT,HK1888,HK1888,foreign_share,False,binance,,,,,,,,,,,,,True,25,0.0088,2026-11,2026-12-24,25,0.0316,25,0.5575,1,0.0004,28,0.1806,2026-11-27,2026-12-24,8,,,,,,,,,,,,,,,,,,,
+binance,HOODUSDT,HOOD,HOOD,us_share,False,binance hl:cash hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2021-07-29,2026-12-24,2021-07-29,2026-12-23,,,,,,,,,,,,,,,
+binance,HPEUSDT,HPE,HPE,us_share,False,binance,,,,,,,,,,,,,True,30,0.0183,2026-06,2026-12-24,30,0.1929,30,5.3619,6,0.004,200,1.7191,2026-06-08,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,HUTUSDT,HUT,HUT,us_share,False,binance,,,,,,,,,,,,,True,27,0.0126,2026-09,2026-12-24,27,0.0972,27,2.415,3,0.002,98,0.7719,2026-09-18,2026-12-24,28,,,2021-06-15,2026-12-23,,,,,,,,,,,,,,,
+binance,HYUNDAIUSDT,HYUNDAI,HYUNDAI,foreign_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0192,2026-06,2026-12-24,30,0.2041,30,6.1646,6,0.0062,206,1.8447,2026-06-02,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,IBITUSDT,IBIT,IBIT,fund,False,binance,,,,,,,,,,,,,True,25,0.0091,2026-11,2026-12-24,25,0.0406,25,0.8341,1,0.0004,37,0.2891,2026-11-18,2026-12-24,10,2024-01-11,2026-12-23,,,,,,,,,,,,,,,,,
+binance,IBKRUSDT,IBKR,IBKR,us_share,False,binance,,,,,,,,,,,,,True,26,0.0107,2026-10,2026-12-24,26,0.0652,26,1.3395,2,0.0012,65,0.4352,2026-10-21,2026-12-24,18,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,IBMUSDT,IBM,IBM,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.019,2026-06,2026-12-24,30,0.2059,30,6.9393,6,0.0044,205,2.0112,2026-06-03,2026-12-24,58,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,IGVUSDT,IGV,IGV,fund,False,binance hl:para,,,,,,,,,,,,,True,25,0.009,2026-11,2026-12-24,25,0.0377,25,0.5858,1,0.0005,37,0.178,2026-11-18,2026-12-24,10,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,INTCUSDT,INTC,INTC,us_share,False,binance hl:cash hl:io hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,INTWUSDT,INTW,INTW,leveraged_fund,True,binance,,,,,,,,,,,,,True,29,0.0173,2026-07,2026-12-24,29,0.1814,29,7.3201,5,0.0039,169,1.8343,2026-07-09,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,IONQUSDT,IONQ,IONQ,us_share,False,binance hl:io,,,,,,,,,,,,,True,28,0.014,2026-08,2026-12-24,28,0.1194,28,3.5313,4,0.0024,119,1.0835,2026-08-28,2026-12-24,34,,,2021-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,IRENUSDT,IREN,IREN,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0191,2026-06,2026-12-24,30,0.2106,30,7.7959,6,0.0045,205,2.1325,2026-06-03,2026-12-24,58,,,2021-11-17,2026-12-23,,,,,,,,,,,,,,,
+binance,IWMUSDT,IWM,IWM,fund,False,binance,,,,,,,,,,,,,True,30,0.0181,2026-06,2026-12-24,30,0.1866,30,4.4595,6,0.0038,200,1.4889,2026-06-08,2026-12-24,56,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,JNJUSDT,JNJ,JNJ,us_share,False,binance,,,,,,,,,,,,,True,25,0.009,2026-11,2026-12-24,25,0.0381,25,0.6219,1,0.0005,35,0.211,2026-11-20,2026-12-24,10,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,JPMUSDT,JPM,JPM,us_share,False,binance,,,,,,,,,,,,,True,31,0.0195,2026-05,2026-12-24,31,0.2071,31,4.904,7,0.0046,221,1.6432,2026-05-18,2026-12-24,62,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,KLACUSDT,KLAC,KLAC,us_share,False,binance,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.184,30,5.2235,6,0.0038,186,1.6163,2026-06-22,2026-12-24,52,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,KODEX200USDT,KODEX200,KODEX200,fund,False,binance,,,,,,,,,,,,,True,28,0.0145,2026-08,2026-12-24,28,0.12,28,2.3403,4,0.0041,133,0.7415,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,KORUUSDT,KORU,KORU,leveraged_fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0192,2026-06,2026-12-24,30,0.2197,30,9.8891,6,0.0047,186,2.1932,2026-06-22,2026-12-24,52,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,KOUSDT,KO,KO,us_share,False,binance,,,,,,,,,,,,,True,28,0.0146,2026-08,2026-12-24,28,0.1327,28,3.288,4,0.0027,141,1.1203,2026-08-06,2026-12-24,40,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,KSTRUSDT,KSTR,KSTR,fund,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0169,2026-07,2026-12-24,29,0.1699,29,4.8609,5,0.0041,176,1.5643,2026-07-02,2026-12-24,50,,,,,,,,,,,,,,,,,,,
+binance,KUAISHOUUSDT,KUAISHOU,KUAISHOU,foreign_share,False,binance,,,,,,,,,,,,,True,28,0.015,2026-08,2026-12-24,28,0.1316,28,3.0178,4,0.0039,136,0.9986,2026-08-11,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,LGELECTRONICSUSDT,LGELECTRONICS,LGELECTRONICS,foreign_share,False,binance,,,,,,,,,,,,,True,28,0.015,2026-08,2026-12-24,28,0.127,28,2.8681,4,0.004,133,0.9362,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,LITEUSDT,LITE,LITE,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0212,2026-05,2026-12-24,31,0.2494,31,10.6703,7,0.0051,224,2.4564,2026-05-15,2026-12-24,64,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,LLYUSDT,LLY,LLY,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0191,2026-06,2026-12-24,30,0.2081,30,6.0838,6,0.0042,207,1.8449,2026-06-01,2026-12-24,58,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,LRCXUSDT,LRCX,LRCX,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0181,2026-06,2026-12-24,30,0.1875,30,5.9457,6,0.0041,186,1.7432,2026-06-22,2026-12-24,52,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,LYTEUSDT,LYTE,LYTE,us_share,True,binance hl:xyz,,,,,,,,,,,,,True,28,0.0142,2026-08,2026-12-24,28,0.1211,28,2.8226,4,0.0027,130,0.9508,2026-08-17,2026-12-24,36,,,,,,,,,,,,,,,,,,,
+binance,MARAUSDT,MARA,MARA,us_share,False,binance,,,,,,,,,,,,,True,28,0.0139,2026-08,2026-12-24,28,0.1155,28,2.9709,4,0.0023,119,0.9578,2026-08-28,2026-12-24,34,2017-10-30,2026-12-24,2017-10-30,2026-12-23,,,,,,,,,,,,,,,
+binance,MCDUSDT,MCD,MCD,us_share,False,binance,,,,,,,,,,,,,True,26,0.0115,2026-10,2026-12-24,26,0.0809,26,2.0007,2,0.0014,80,0.6505,2026-10-06,2026-12-24,22,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MDBUSDT,MDB,MDB,us_share,False,binance,,,,,,,,,,,,,True,27,0.0134,2026-09,2026-12-24,27,0.1093,27,2.2365,3,0.002,114,0.7231,2026-09-02,2026-12-24,32,2017-10-19,2026-12-24,2017-10-19,2026-12-23,,,,,,,,,,,,,,,
+binance,MEITUANUSDT,MEITUAN,MEITUAN,foreign_share,False,binance,,,,,,,,,,,,,True,28,0.0147,2026-08,2026-12-24,28,0.1238,28,2.6382,4,0.0037,136,0.9226,2026-08-11,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,MELIUSDT,MELI,MELI,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.0572,26,0.9266,2,0.001,57,0.2883,2026-10-29,2026-12-24,16,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,METAUSDT,META,META,us_share,False,binance hl:cash hl:io hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MINIMAXUSDT,MINIMAX,MINIMAX,foreign_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.017,2026-07,2026-12-24,29,0.1696,29,6.3432,5,0.0052,161,1.7431,2026-07-17,2026-12-24,46,,,,,,,,,,,,,,,,,,,
+binance,MOONSHOTUSDT,MOONSHOT,MOONSHOT,preipo,False,binance hl:io,,,,,,,,,,,,,True,27,0.0125,2026-09,2026-12-24,27,0.0893,27,1.858,3,0.0017,94,0.6032,2026-09-22,2026-12-24,26,,,,,,,,,,,,,,,,,,,
+binance,MPUSDT,MP,MP,us_share,False,binance,,,,,,,,,,,,,True,27,0.0119,2026-09,2026-12-24,27,0.0829,27,1.7748,3,0.0018,87,0.5735,2026-09-29,2026-12-24,24,2020-06-22,2026-12-24,2020-06-22,2026-12-23,,,,,,,,,,,,,,,
+binance,MRKUSDT,MRK,MRK,us_share,False,binance,,,,,,,,,,,,,True,28,0.0136,2026-08,2026-12-24,28,0.1079,28,2.0736,4,0.0025,119,0.6574,2026-08-28,2026-12-24,34,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MRNAUSDT,MRNA,MRNA,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,28,0.0146,2026-08,2026-12-24,28,0.1314,28,4.9018,4,0.0025,122,1.263,2026-08-25,2026-12-24,34,2018-12-07,2026-12-24,2018-12-07,2026-12-23,,,,,,,,,,,,,,,
+binance,MRVLUSDT,MRVL,MRVL,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0212,2026-05,2026-12-24,31,0.251,31,11.1346,7,0.0053,224,2.517,2026-05-15,2026-12-24,64,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MSFTUSDT,MSFT,MSFT,us_share,False,binance hl:cash hl:io hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MSTRUSDT,MSTR,MSTR,us_share,False,binance hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MSTUUSDT,MSTU,MSTU,us_share,False,binance,,,,,,,,,,,,,True,26,0.0115,2026-10,2026-12-24,26,0.0841,26,3.3432,2,0.0015,74,0.8019,2026-10-12,2026-12-24,20,,,,,,,,,,,,,,,,,,,
+binance,MUUSDT,MU,MU,us_share,False,binance hl:io hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,MUUUSDT,MUU,MUU,leveraged_fund,True,binance hl:xyz,,,,,,,,,,,,,True,29,0.0171,2026-07,2026-12-24,29,0.1797,29,7.5894,5,0.0036,162,1.807,2026-07-16,2026-12-24,46,,,,,,,,,,,,,,,,,,,
+binance,MVLLUSDT,MVLL,MVLL,leveraged_fund,False,binance,,,,,,,,,,,,,True,30,0.0182,2026-06,2026-12-24,30,0.1953,30,8.1983,6,0.0043,179,1.9619,2026-06-29,2026-12-24,50,,,,,,,,,,,,,,,,,,,
+binance,NATGASUSDT,NATGAS,NATGAS,energy,False,binance hl:flx hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,NAVERUSDT,NAVER,NAVER,foreign_share,False,binance hl:para,,,,,,,,,,,,,True,28,0.0144,2026-08,2026-12-24,28,0.1208,28,2.3664,4,0.0039,133,0.741,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,NBISUSDT,NBIS,NBIS,us_share,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,31,0.0206,2026-05,2026-12-24,31,0.2373,31,10.4015,7,0.0052,213,2.3807,2026-05-26,2026-12-24,60,2024-10-21,2026-12-24,,,,,,,,,,,,,,,,,
+binance,NETUSDT,NET,NET,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,28,0.0146,2026-08,2026-12-24,28,0.1302,28,3.4779,4,0.0026,130,1.0531,2026-08-17,2026-12-24,36,,,2019-09-13,2026-12-23,,,,,,,,,,,,,,,
+binance,NFLXUSDT,NFLX,NFLX,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0184,2026-06,2026-12-24,30,0.1929,30,5.8005,6,0.004,199,1.8498,2026-06-09,2026-12-24,56,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,NIOUSDT,NIO,NIO,us_share,False,binance,,,,,,,,,,,,,True,25,0.009,2026-11,2026-12-24,25,0.0401,25,0.7726,1,0.0004,35,0.2626,2026-11-20,2026-12-24,10,,,,,,,,,,,,,,,,,,,
+binance,NKEUSDT,NKE,NKE,us_share,False,binance,,,,,,,,,,,,,True,27,0.012,2026-09,2026-12-24,27,0.0846,27,2.0367,3,0.0018,87,0.68,2026-09-29,2026-12-24,24,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,NOKUSDT,NOK,NOK,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0188,2026-06,2026-12-24,30,0.2049,30,6.6247,6,0.0045,207,2.0845,2026-06-01,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,NOWUSDT,NOW,NOW,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0187,2026-06,2026-12-24,30,0.2002,30,5.7603,6,0.0041,205,1.828,2026-06-03,2026-12-24,58,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,NVDAUSDT,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,NVDLUSDT,NVDL,NVDL,leveraged_fund,False,binance hl:io,,,,,,,,,,,,,True,27,0.0135,2026-09,2026-12-24,27,0.1153,27,3.6166,3,0.0022,114,1.0278,2026-09-02,2026-12-24,32,,,,,,,,,,,,,,,,,,,
+binance,NVOUSDT,NVO,NVO,us_share,False,binance,,,,,,,,,,,,,True,30,0.0182,2026-06,2026-12-24,30,0.1881,30,4.4047,6,0.0041,207,1.5044,2026-06-01,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,OKLOUSDT,OKLO,OKLO,us_share,False,binance,,,,,,,,,,,,,True,27,0.0121,2026-09,2026-12-24,27,0.0865,27,2.0843,3,0.0018,88,0.6944,2026-09-28,2026-12-24,24,,,2021-07-08,2026-12-23,,,,,,,,,,,,,,,
+binance,ONDSUSDT,ONDS,ONDS,us_share,False,binance,,,,,,,,,,,,,True,30,0.0188,2026-06,2026-12-24,30,0.2019,30,5.8514,6,0.0041,205,1.8499,2026-06-03,2026-12-24,58,,,2020-12-04,2026-12-23,,,,,,,,,,,,,,,
+binance,OPENAIUSDT,OPENAI,OPENAI,preipo,False,binance hl:io hl:vntl hl:xyz,,,,,,,,,,,,,True,31,0.0203,2026-05,2026-12-24,31,0.227,31,8.3852,7,0.0042,213,2.1892,2026-05-26,2026-12-24,60,,,,,,,,,,,,,,,,,,,
+binance,ORCLUSDT,ORCL,ORCL,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0207,2026-05,2026-12-24,31,0.2375,31,9.5718,7,0.0052,224,2.419,2026-05-15,2026-12-24,64,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,OURAUSDT,OURA,OURA,preipo,False,binance hl:xyz,,,,,,,,,,,,,True,27,0.012,2026-09,2026-12-24,27,0.0814,27,1.4628,3,0.0016,93,0.4284,2026-09-23,2026-12-24,26,,,,,,,,,,,,,,,,,,,
+binance,OUSDT,O,O,coin,True,,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.1937,30,8.3114,6,0.0076,184,1.9668,2026-06-24,2026-12-24,52,,,,,,,,,,,,,,,,,,,
+binance,OXYUSDT,OXY,OXY,us_share,False,binance,,,,,,,,,,,,,True,26,0.0102,2026-10,2026-12-24,26,0.0555,26,0.9851,2,0.001,57,0.3288,2026-10-29,2026-12-24,16,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,PANWUSDT,PANW,PANW,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0163,2026-07,2026-12-24,29,0.1554,29,4.0319,5,0.003,157,1.2363,2026-07-21,2026-12-24,44,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,PATHUSDT,PATH,PATH,us_share,False,binance,,,,,,,,,,,,,True,27,0.0123,2026-09,2026-12-24,27,0.087,27,1.6299,3,0.0018,98,0.5315,2026-09-18,2026-12-24,28,2021-04-21,2026-12-24,2021-04-21,2026-12-23,,,,,,,,,,,,,,,
+binance,PAXGUSDT,PAXG,GOLD,metal_token,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,PAYPUSDT,PAYP,PAYP,us_share,False,binance,,,,,,,,,,,,,True,33,0.0225,2026-03,2026-12-24,33,0.2499,33,6.0926,9,0.0068,277,2.1174,2026-03-23,2026-12-24,78,,,,,,,,,,,,,,,,,,,
+binance,PDDUSDT,PDD,PDD,us_share,False,binance,,,,,,,,,,,,,True,28,0.0137,2026-08,2026-12-24,28,0.1137,28,2.6522,4,0.0026,119,0.8968,2026-08-28,2026-12-24,34,2018-07-26,2026-12-24,,,,,,,,,,,,,,,,,
+binance,PENGUSDT,PENG,PENG,coin,True,,,,,,,,,,,,,,True,29,0.0161,2026-07,2026-12-24,29,0.1557,29,4.8803,5,0.0034,157,1.4441,2026-07-21,2026-12-24,44,,,,,,,,,,,,,,,,,,,
+binance,PFEUSDT,PFE,PFE,us_share,False,binance,,,,,,,,,,,,,True,26,0.0102,2026-10,2026-12-24,26,0.0554,26,1.0456,2,0.001,57,0.3558,2026-10-29,2026-12-24,16,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,PLTRUSDT,PLTR,PLTR,us_share,False,binance hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2020-09-30,2026-12-24,2020-09-30,2026-12-23,,,,,,,,,,,,,,,
+binance,POPMARTUSDT,POPMART,POPMART,foreign_share,False,binance,,,,,,,,,,,,,True,29,0.0158,2026-07,2026-12-24,29,0.14,29,3.1699,5,0.0043,155,1.0977,2026-07-23,2026-12-24,44,,,,,,,,,,,,,,,,,,,
+binance,PYPLUSDT,PYPL,PYPL,us_share,False,binance,,,,,,,,,,,,,True,29,0.0152,2026-07,2026-12-24,29,0.1321,29,2.6833,5,0.0031,149,0.8786,2026-07-29,2026-12-24,42,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,QCOMUSDT,QCOM,QCOM,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.021,2026-05,2026-12-24,31,0.2425,31,9.4548,7,0.0055,233,2.4563,2026-05-06,2026-12-24,66,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,QNTXUSDT,QNTX,QNTX,us_share,False,binance,,,,,,,,,,,,,True,31,0.0194,2026-05,2026-12-24,31,0.2096,31,6.941,7,0.0053,210,2.0677,2026-05-29,2026-12-24,60,,,,,,,,,,,,,,,,,,,
+binance,QQQUSDT,QQQ,NDX(fund),fund,False,binance,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,RAMUSDT,RAM,RAM,coin,True,,,,,,,,,,,,,,True,28,0.0143,2026-08,2026-12-24,28,0.1285,28,4.6337,4,0.0027,122,1.2425,2026-08-25,2026-12-24,34,,,,,,,,,,,,,,,,,,,
+binance,RDDTUSDT,RDDT,RDDT,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,28,0.0151,2026-08,2026-12-24,28,0.1387,28,3.6945,4,0.0028,141,1.1755,2026-08-06,2026-12-24,40,2024-03-21,2026-12-24,2024-03-21,2026-12-23,,,,,,,,,,,,,,,
+binance,RDWUSDT,RDW,RDW,us_share,False,binance,,,,,,,,,,,,,True,26,0.0111,2026-10,2026-12-24,26,0.0738,26,1.6248,2,0.0012,74,0.5436,2026-10-12,2026-12-24,20,,,2021-01-14,2026-12-23,,,,,,,,,,,,,,,
+binance,RIVNUSDT,RIVN,RIVN,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.179,30,4.0296,6,0.0037,198,1.4255,2026-06-10,2026-12-24,56,2021-11-10,2026-12-24,2021-11-10,2026-12-23,,,,,,,,,,,,,,,
+binance,RKLBUSDT,RKLB,RKLB,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0205,2026-05,2026-12-24,31,0.2333,31,9.3485,7,0.0051,221,2.3879,2026-05-18,2026-12-24,62,2020-11-24,2026-12-24,2020-11-24,2026-12-23,,,,,,,,,,,,,,,
+binance,RUMUSDT,RUM,RUM,us_share,False,binance,,,,,,,,,,,,,True,27,0.0121,2026-09,2026-12-24,27,0.0863,27,1.8436,3,0.0019,88,0.5948,2026-09-28,2026-12-24,24,,,2021-04-14,2026-12-23,,,,,,,,,,,,,,,
+binance,SAMSUNGEMUSDT,SAMSUNGEM,SAMSUNGEM,foreign_share,True,binance,,,,,,,,,,,,,True,28,0.0151,2026-08,2026-12-24,28,0.1333,28,3.3862,4,0.0042,133,1.0173,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,SAMSUNGUSDT,SAMSUNG,SAMSUNG,foreign_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0202,2026-06,2026-12-24,30,0.2325,30,10.3161,6,0.0075,206,2.3301,2026-06-02,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,SECZUSDT,SECZ,SECZ,us_share,True,binance,,,,,,,,,,,,,True,27,0.0122,2026-09,2026-12-24,27,0.089,27,2.4106,3,0.0019,87,0.7832,2026-09-29,2026-12-24,24,,,,,,,,,,,,,,,,,,,
+binance,SHAZUSDT,SHAZ,SHAZ,us_share,True,binance hl:xyz,,,,,,,,,,,,,True,29,0.0163,2026-07,2026-12-24,29,0.1593,29,5.272,5,0.0038,157,1.5259,2026-07-21,2026-12-24,44,,,2026-02-18,2026-12-23,,,,,,,,,,,,,,,
+binance,SHOPUSDT,SHOP,SHOP,us_share,False,binance,,,,,,,,,,,,,True,28,0.0144,2026-08,2026-12-24,28,0.1238,28,2.7611,4,0.0025,130,0.9125,2026-08-17,2026-12-24,36,2016-01-04,2026-12-24,,,,,,,,,,,,,,,,,
+binance,SKDDUSDT,SKDD,SKDD,leveraged_fund,True,binance,,,,,,,,,,,,,True,28,0.0146,2026-08,2026-12-24,28,0.1353,28,5.2899,4,0.0029,122,1.2757,2026-08-25,2026-12-24,34,,,,,,,,,,,,,,,,,,,
+binance,SKHYNIXUSDT,SKHYNIX,SKHYNIX,foreign_share,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,30,0.021,2026-06,2026-12-24,30,0.2515,30,11.7109,6,0.0078,206,2.4,2026-06-02,2026-12-24,58,,,,,,,,,,,,,,,,,,,
+binance,SKHYUSDT,SKHY,SKHY,us_share,True,binance hl:xyz,,,,,,,,,,,,,True,29,0.0179,2026-07,2026-12-24,29,0.197,29,8.8885,5,0.0037,168,1.9131,2026-07-10,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,SKUUUSDT,SKUU,SKUU,leveraged_fund,True,binance,,,,,,,,,,,,,True,28,0.0143,2026-08,2026-12-24,28,0.128,28,4.7859,4,0.0028,122,1.2623,2026-08-25,2026-12-24,34,,,,,,,,,,,,,,,,,,,
+binance,SMCIUSDT,SMCI,SMCI,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.1845,30,5.9716,6,0.0039,186,1.8054,2026-06-22,2026-12-24,52,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,SMHUSDT,SMH,SMH,fund,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,29,0.0158,2026-07,2026-12-24,29,0.1486,29,4.2695,5,0.003,149,1.2505,2026-07-29,2026-12-24,42,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,SMRUSDT,SMR,SMR,us_share,False,binance,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.0616,26,1.394,2,0.0011,57,0.4465,2026-10-29,2026-12-24,16,,,2020-12-09,2026-12-23,,,,,,,,,,,,,,,
+binance,SNDKUSDT,SNDK,SNDK,us_share,False,binance hl:io hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2025-02-13,2026-12-23,,,,,,,,,,,,,,,
+binance,SNOWUSDT,SNOW,SNOW,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0167,2026-07,2026-12-24,29,0.1638,29,3.9839,5,0.0035,168,1.266,2026-07-10,2026-12-24,48,,,2020-09-16,2026-12-23,,,,,,,,,,,,,,,
+binance,SNPSUSDT,SNPS,SNPS,us_share,False,binance,,,,,,,,,,,,,True,26,0.0112,2026-10,2026-12-24,26,0.0724,26,1.2868,2,0.0013,74,0.4137,2026-10-12,2026-12-24,20,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,SNXXUSDT,SNXX,SNXX,leveraged_fund,True,binance hl:xyz,,,,,,,,,,,,,True,29,0.0178,2026-07,2026-12-24,29,0.195,29,8.4802,5,0.004,169,1.968,2026-07-09,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,SOFIUSDT,SOFI,SOFI,us_share,False,binance hl:para,,,,,,,,,,,,,True,29,0.0158,2026-07,2026-12-24,29,0.1428,29,3.2272,5,0.0032,157,1.12,2026-07-21,2026-12-24,44,,,2020-11-30,2026-12-23,,,,,,,,,,,,,,,
+binance,SONYUSDT,SONY,SONY,foreign_share,True,binance,,,,,,,,,,,,,True,30,0.0172,2026-06,2026-12-24,30,0.1659,30,3.5742,6,0.0039,186,1.2542,2026-06-22,2026-12-24,52,,,,,,,,,,,,,,,,,,,
+binance,SOXLUSDT,SOXL,SOXL,leveraged_fund,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,31,0.0219,2026-05,2026-12-24,31,0.2692,31,12.5453,7,0.0056,224,2.6312,2026-05-15,2026-12-24,64,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,SOXSUSDT,SOXS,SOXS,leveraged_fund,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,29,0.0175,2026-07,2026-12-24,29,0.1882,29,8.3863,5,0.0038,162,1.8415,2026-07-16,2026-12-24,46,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,SOXXUSDT,SOXX,SOXX,fund,False,binance,,,,,,,,,,,,,True,25,0.0093,2026-11,2026-12-24,25,0.0446,25,1.4677,1,0.0005,37,0.3788,2026-11-18,2026-12-24,10,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,SPCXUSDT,SPCX,SPACEX,us_share,True,binance hl:vntl hl:xyz,,,,,,,,,,,,,True,31,0.0213,2026-05,2026-12-24,31,0.2534,31,11.4782,7,0.0051,218,2.5262,2026-05-21,2026-12-24,62,2026-06-12,2026-12-24,2026-06-12,2026-12-23,,,,,,,,,,,,,,,
+binance,SPYUSDT,SPY,SP500(fund),fund,False,binance,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-23,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,SQQQUSDT,SQQQ,SQQQ,leveraged_fund,False,binance,,,,,,,,,,,,,True,30,0.0179,2026-06,2026-12-24,30,0.1881,30,7.1796,6,0.004,179,1.8771,2026-06-29,2026-12-24,50,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,STARUSDT,STAR,STAR,coin,True,,,,,,,,,,,,,,True,31,0.0208,2026-05,2026-12-24,31,0.246,31,10.7206,7,0.0098,225,2.4882,2026-05-14,2026-12-24,64,,,,,,,,,,,,,,,,,,,
+binance,STMUSDT,STM,STM,us_share,False,binance,,,,,,,,,,,,,True,26,0.0104,2026-10,2026-12-24,26,0.0597,26,1.2077,2,0.0011,60,0.4006,2026-10-26,2026-12-24,16,,,,,,,,,,,,,,,,,,,
+binance,STRCUSDT,STRC,STRC,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0169,2026-07,2026-12-24,29,0.1694,29,4.8046,5,0.0046,176,1.5151,2026-07-02,2026-12-24,50,,,2021-03-08,2026-12-23,,,,,,,,,,,,,,,
+binance,STXXUSDT,STXX,STXX,us_share,False,binance,,,,,,,,,,,,,True,30,0.0189,2026-06,2026-12-24,30,0.2057,30,6.8684,6,0.0048,197,1.9223,2026-06-11,2026-12-24,56,,,,,,,,,,,,,,,,,,,
+binance,TBTUSDT,TBT,TBT,fund,False,binance,,,,,,,,,,,,,True,29,0.0152,2026-07,2026-12-24,29,0.1326,29,2.623,5,0.0037,151,0.867,2026-07-27,2026-12-24,42,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,TEAMUSDT,TEAM,TEAM,us_share,False,binance,,,,,,,,,,,,,True,27,0.0134,2026-09,2026-12-24,27,0.1086,27,2.2071,3,0.0021,114,0.7301,2026-09-02,2026-12-24,32,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,TEMUSDT,TEM,TEM,us_share,False,binance,,,,,,,,,,,,,True,28,0.0139,2026-08,2026-12-24,28,0.1169,28,2.9157,4,0.0024,119,0.9422,2026-08-28,2026-12-24,34,,,2024-06-14,2026-12-23,,,,,,,,,,,,,,,
+binance,TENCENTUSDT,TENCENT,TENCENT,foreign_share,False,binance hl:io hl:km hl:mkts hl:para hl:xyz,,,,,,,,,,,,,True,29,0.0161,2026-07,2026-12-24,29,0.1487,29,3.7628,5,0.0045,156,1.2606,2026-07-22,2026-12-24,44,,,,,,,,,,,,,,,,,,,
+binance,TERUSDT,TER,TER,us_share,False,binance hl:para,,,,,,,,,,,,,True,29,0.0172,2026-07,2026-12-24,29,0.1745,29,4.6867,5,0.0034,176,1.4483,2026-07-02,2026-12-24,50,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,TMFUSDT,TMF,TMF,leveraged_fund,False,binance,,,,,,,,,,,,,True,29,0.0155,2026-07,2026-12-24,29,0.1401,29,3.3506,5,0.0032,151,1.1515,2026-07-27,2026-12-24,42,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,TQQQUSDT,TQQQ,TQQQ,leveraged_fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0182,2026-06,2026-12-24,30,0.1951,30,8.0085,6,0.0042,179,1.9692,2026-06-29,2026-12-24,50,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,TSLAUSDT,TSLA,TSLA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkts hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,TSLLUSDT,TSLL,TSLL,leveraged_fund,False,binance,,,,,,,,,,,,,True,27,0.0134,2026-09,2026-12-24,27,0.1123,27,3.0951,3,0.002,114,0.9865,2026-09-02,2026-12-24,32,,,,,,,,,,,,,,,,,,,
+binance,TSMUSDT,TSM,TSM,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,32,0.0229,2026-04,2026-12-24,32,0.2755,32,10.7762,8,0.0062,263,2.7731,2026-04-06,2026-12-24,74,,,,,,,,,,,,,,,,,,,
+binance,TTWOUSDT,TTWO,TTWO,us_share,False,binance hl:para hl:xyz,,,,,,,,,,,,,True,29,0.0171,2026-07,2026-12-24,29,0.1702,29,4.4958,5,0.0036,176,1.3866,2026-07-02,2026-12-24,50,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,TWSTUSDT,TWST,TWST,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,27,0.0122,2026-09,2026-12-24,27,0.0883,27,2.173,3,0.002,88,0.6993,2026-09-28,2026-12-24,24,,,2018-10-31,2026-12-23,,,,,,,,,,,,,,,
+binance,TXNUSDT,TXN,TXN,us_share,False,binance,,,,,,,,,,,,,True,29,0.0169,2026-07,2026-12-24,29,0.1662,29,3.7119,5,0.0034,176,1.187,2026-07-02,2026-12-24,50,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,TZAUSDT,TZA,TZA,leveraged_fund,False,binance,,,,,,,,,,,,,True,29,0.016,2026-07,2026-12-24,29,0.1501,29,3.5685,5,0.0031,162,1.1921,2026-07-16,2026-12-24,46,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,UBERUSDT,UBER,UBER,us_share,False,binance,,,,,,,,,,,,,True,31,0.0195,2026-05,2026-12-24,31,0.204,31,4.7367,7,0.0045,224,1.5957,2026-05-15,2026-12-24,64,2019-05-10,2026-12-24,2019-05-10,2026-12-23,,,,,,,,,,,,,,,
+binance,UNHUSDT,UNH,UNH,us_share,False,binance,,,,,,,,,,,,,True,27,0.012,2026-09,2026-12-24,27,0.0821,27,1.5806,3,0.0016,87,0.5051,2026-09-29,2026-12-24,24,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,UNITREEUSDT,UNITREE,UNITREE,foreign_share,True,binance hl:para hl:xyz,,,,,,,,,,,,,True,28,0.015,2026-08,2026-12-24,28,0.1383,28,5.3113,4,0.0046,128,1.3613,2026-08-19,2026-12-24,36,,,,,,,,,,,,,,,,,,,
+binance,URNMUSDT,URNM,URNM,fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.018,2026-06,2026-12-24,30,0.1833,30,4.3563,6,0.0045,199,1.4267,2026-06-09,2026-12-24,56,,,,,,,,,,,,,,,,,,,
+binance,USARUSDT,USAR,USAR,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0205,2026-05,2026-12-24,31,0.23,31,7.5767,7,0.005,233,2.2801,2026-05-06,2026-12-24,66,,,2023-07-17,2026-12-23,,,,,,,,,,,,,,,
+binance,USDBRLUSDT,USDBRL,USDBRL,currency,False,binance,,,,,,,,,,,,,True,27,0.0129,2026-09,2026-12-24,27,0.1031,27,2.9623,3,0.0021,95,0.8054,2026-09-21,2026-12-24,26,,,,,,,,,,,,,,,,,,,
+binance,USDEXUSDT,USDEX,USDEX,us_share,False,binance,,,,,,,,,,,,,True,26,0.0116,2026-10,2026-12-24,26,0.0832,26,2.2863,2,0.0016,80,0.7367,2026-10-06,2026-12-24,22,,,,,,,,,,,,,,,,,,,
+binance,UVXYUSDT,UVXY,UVXY,leveraged_fund,False,binance hl:io,,,,,,,,,,,,,True,30,0.0184,2026-06,2026-12-24,30,0.194,30,6.1762,6,0.0044,197,1.8554,2026-06-11,2026-12-24,56,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,VKTXUSDT,VKTX,VKTX,us_share,False,binance,,,,,,,,,,,,,True,26,0.0114,2026-10,2026-12-24,26,0.0763,26,1.6432,2,0.0013,80,0.5341,2026-10-06,2026-12-24,22,,,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,VRTUSDT,VRT,VRT,us_share,False,binance,,,,,,,,,,,,,True,29,0.0167,2026-07,2026-12-24,29,0.1641,29,4.2862,5,0.0035,168,1.3444,2026-07-10,2026-12-24,48,2018-08-02,2026-12-24,2018-07-30,2026-12-23,,,,,,,,,,,,,,,
+binance,VSTUSDT,VST,VST,us_share,False,binance hl:para,,,,,,,,,,,,,True,28,0.0144,2026-08,2026-12-24,28,0.126,28,3.0549,4,0.0025,130,1.0216,2026-08-17,2026-12-24,36,2017-05-10,2026-12-24,2017-05-10,2026-12-23,,,,,,,,,,,,,,,
+binance,VUSDT,V,V,us_share,False,binance,,,,,,,,,,,,,True,31,0.0193,2026-05,2026-12-24,31,0.2044,31,4.5632,7,0.0046,221,1.525,2026-05-18,2026-12-24,62,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,WDCUSDT,WDC,WDC,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,31,0.0203,2026-05,2026-12-24,31,0.2309,31,9.6108,7,0.0049,213,2.2938,2026-05-26,2026-12-24,60,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,WENUSDT,WEN,WEN,coin,False,,,,,,,,,,,,,,True,29,0.0165,2026-07,2026-12-24,29,0.1617,29,3.7659,5,0.0035,169,1.2504,2026-07-09,2026-12-24,48,,,,,,,,,,,,,,,,,,,
+binance,WMTUSDT,WMT,WMT,us_share,False,binance,,,,,,,,,,,,,True,31,0.0194,2026-05,2026-12-24,31,0.2062,31,5.2454,7,0.0046,221,1.767,2026-05-18,2026-12-24,62,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,XAGUSDT,XAG,SILVER,metal,False,binance hl:cash hl:flx hl:hyna hl:km hl:mkts hl:vntl hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,XAUTUSDT,XAUT,GOLD,metal_token,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,XAUUSDT,XAU,GOLD,metal,False,binance hl:cash hl:flx hl:hyna hl:io hl:km hl:mkts hl:vntl hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,XBIUSDT,XBI,XBI,fund,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0163,2026-07,2026-12-24,29,0.1536,29,3.025,5,0.0033,169,0.9722,2026-07-09,2026-12-24,48,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,XIAOMIUSDT,XIAOMI,XIAOMI,foreign_share,False,binance hl:io hl:km hl:mkts,,,,,,,,,,,,,True,25,0.0089,2026-11,2026-12-24,25,0.0341,25,0.752,1,0.0004,28,0.2476,2026-11-27,2026-12-24,8,,,,,,,,,,,,,,,,,,,
+binance,XLEUSDT,XLE,XLE,fund,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.0178,2026-06,2026-12-24,30,0.1806,30,4.1508,6,0.004,198,1.4302,2026-06-10,2026-12-24,56,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,XOMUSDT,XOM,XOM,us_share,False,binance,,,,,,,,,,,,,True,27,0.0121,2026-09,2026-12-24,27,0.0882,27,2.1628,3,0.0019,88,0.7074,2026-09-28,2026-12-24,24,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,XPDUSDT,XPD,PALLADIUM,metal,False,binance hl:flx hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,XPTUSDT,XPT,PLATINUM,metal,False,binance hl:flx hl:xyz,,,,,,,,,,,,,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+binance,ZCSHUSDT,ZCSH,ZCSH,us_share,True,binance,,,,,,,,,,,,,True,26,0.0113,2026-10,2026-12-24,26,0.0779,26,2.444,2,0.0015,74,0.7346,2026-10-12,2026-12-24,20,,,,,,,,,,,,,,,,,,,
+binance,ZHIPUUSDT,ZHIPU,ZHIPU,foreign_share,False,binance hl:xyz,,,,,,,,,,,,,True,29,0.0171,2026-07,2026-12-24,29,0.1754,29,7.1005,5,0.0053,161,1.784,2026-07-17,2026-12-24,46,,,,,,,,,,,,,,,,,,,
+binance,ZHONGJIUSDT,ZHONGJI,ZHONGJI,foreign_share,False,binance,,,,,,,,,,,,,True,28,0.0153,2026-08,2026-12-24,28,0.1432,28,5.4289,4,0.0047,133,1.4288,2026-08-14,2026-12-24,38,,,,,,,,,,,,,,,,,,,
+binance,ZMUSDT,ZM,ZM,us_share,False,binance hl:xyz,,,,,,,,,,,,,True,30,0.018,2026-06,2026-12-24,30,0.1855,30,4.5559,6,0.0043,198,1.4912,2026-06-10,2026-12-24,56,2019-04-18,2026-12-24,2019-04-18,2026-12-23,,,,,,,,,,,,,,,
+binance,ZSUSDT,ZS,ZS,us_share,False,binance,,,,,,,,,,,,,True,27,0.0133,2026-09,2026-12-24,27,0.1089,27,2.29,3,0.0019,114,0.7524,2026-09-02,2026-12-24,32,2018-03-16,2026-12-24,2018-03-16,2026-12-23,,,,,,,,,,,,,,,
+binance,ANDDUSDT,ANDD,ANDD,us_share,True,binance,,,,,,,,,,,,,True,17,0.0059,2026-12,2026-12-24,17,0.0226,17,0.6881,0,0.0,17,0.1767,2026-12-08,2026-12-24,4,,,,,,,,,,,,,,,,,,,
+binance,ANUUUSDT,ANUU,ANUU,us_share,True,binance,,,,,,,,,,,,,True,17,0.0059,2026-12,2026-12-24,17,0.0219,17,0.6809,0,0.0,17,0.1777,2026-12-08,2026-12-24,4,,,,,,,,,,,,,,,,,,,
+binance,ASEUSDT,ASE,ASE,us_share,True,binance,,,,,,,,,,,,,True,22,0.0074,2026-12,2026-12-24,22,0.0253,22,0.367,0,0.0,22,0.1282,2026-12-03,2026-12-24,6,,,,,,,,,,,,,,,,,,,
+binance,DAMDUSDT,DAMD,DAMD,us_share,True,binance,,,,,,,,,,,,,True,17,0.0058,2026-12,2026-12-24,17,0.0205,17,0.4689,0,0.0,17,0.152,2026-12-08,2026-12-24,4,,,,,,,,,,,,,,,,,,,
+binance,FOXCONNUSDT,FOXCONN,FOXCONN,foreign_share,False,binance,,,,,,,,,,,,,True,22,0.0077,2026-12,2026-12-24,22,0.0255,22,0.321,0,0.0,22,0.0957,2026-12-03,2026-12-24,6,,,,,,,,,,,,,,,,,,,
+binance,FTNTUSDT,FTNT,FTNT,us_share,False,binance,,,,,,,,,,,,,True,8,0.0028,2026-12,2026-12-24,8,0.0094,8,0.1499,0,0.0,8,0.0534,2026-12-17,2026-12-24,2,2016-01-04,2026-12-24,2016-01-04,2026-12-23,,,,,,,,,,,,,,,
+binance,IVVUSDT,IVV,SP500(fund),fund,False,binance,,,,,,,,,,,,,True,8,0.0027,2026-12,2026-12-24,8,0.0092,8,0.1272,0,0.0,8,0.0431,2026-12-17,2026-12-24,2,2016-01-04,2026-12-23,,,,,,,,,,,,,,,,,
+binance,JDUSDT,JD,JD,us_share,False,binance,,,,,,,,,,,,,True,8,0.0027,2026-12,2026-12-24,8,0.0092,8,0.1539,0,0.0,8,0.0567,2026-12-17,2026-12-24,2,2016-01-04,2026-12-24,,,,,,,,,,,,,,,,,
+binance,MEDIATEKUSDT,MEDIATEK,MEDIATEK,foreign_share,False,binance,,,,,,,,,,,,,True,22,0.0077,2026-12,2026-12-24,22,0.025,22,0.3287,0,0.0,22,0.1027,2026-12-03,2026-12-24,6,,,,,,,,,,,,,,,,,,,
+binance,NVDUSDT,NVD,NVD,leveraged_fund,True,binance,,,,,,,,,,,,,True,17,0.0059,2026-12,2026-12-24,17,0.0223,17,0.6764,0,0.0,17,0.1737,2026-12-08,2026-12-24,4,,,,,,,,,,,,,,,,,,,
+binance,RBLXUSDT,RBLX,RBLX,us_share,False,binance hl:io hl:xyz,,,,,,,,,,,,,True,8,0.0027,2026-12,2026-12-24,8,0.0092,8,0.1575,0,0.0,8,0.0522,2026-12-17,2026-12-24,2,,,2021-03-10,2026-12-23,,,,,,,,,,,,,,,
+binance,TSMCUSDT,TSMC,TSMC,foreign_share,True,binance,,,,,,,,,,,,,True,8,0.0027,2026-12,2026-12-24,8,0.0092,8,0.1245,0,0.0,8,0.0427,2026-12-17,2026-12-24,2,,,,,,,,,,,,,,,,,,,

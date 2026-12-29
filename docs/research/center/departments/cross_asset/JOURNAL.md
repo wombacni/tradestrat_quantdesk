@@ -2,18 +2,19 @@
 
 ## Resume here
 
-`cross_asset-r02` is **handed in** (29 Dec 2026). Nothing runs. The head's part: feedback, entry `entries/ca_club_coins.yaml`, status of the card `ca_club_coins`, two rows in the data index.
+`cross_asset-r03`, stage `scouting`, is **handed in for the review of ideas** (29 Dec 2026). Nothing runs.
+Page `rounds/cross_asset-r03.md`; notes `cross_asset-r03_access`, `_facts`, `_markets.csv`, `_literature`, `_count`, `_power`; cards `ca_weekend_giveback` (first), `ca_foreign_night`, `ca_perp_carry_home`, `ca_night_bids`; request `ca_nonstock_perps`, field `asked_now`.
+Waits for the head: cards, request A and B, whether the 403 of Binance's listing host is a refusal. No price joined, no gain computed on our data.
+Next after approval: `rc-data` loads A (first one name), then B; no price read; costs decide whether a plan is written.
 
-- `ca_club_coins`: screened once; passes its bar by the letter, falls in the attack; advice: close.
-- `ext/ca_hl_accounts`: 457 days of all holdings, checked, **unread and locked**. Key in `~/.config/quantdesk/ca_hl_accounts.key`. Sheet `docs/research/next-level/data/ca_hl_accounts.md`.
-- `ca_money_of_winners`: `needs_data`, waits for `ma_gmx_follow` and the head's written order; the field `plan_would_need` on its card is the place to start.
-
-`cross_asset-r01` is closed (`not_decidable`).
+Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for any gain, locked; key in `~/.config/quantdesk/ca_hl_accounts.key`.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 29 Dec 2026, lead of round 3: facts, literature, counts, chances, four cards, handed in. Next: head's answer.
+- 29 Dec 2026, lead of round 3: handbook, lessons, feedback read, memory searched, page opened. Next: access check.
 - 29 Dec 2026, lead of round 2: daily holdings loaded and checked, round handed in. Next: head's feedback.
 - 29 Dec 2026, lead of round 2: screen of the club coins run once, checked, attacked; falls. Daily holdings loading. Next: check them, sheet, hand in.
 - 29 Dec 2026, lead of round 2: step 1 of Hyperliquid and the football count done, page section "The counts". Next: head.
