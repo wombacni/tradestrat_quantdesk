@@ -1,8 +1,10 @@
 # ruff: noqa: E501
-"""Loads Sharadar's bulk files (plan "Prices, Full History") into the local store. THE OWNER RUNS IT
-in his own terminal; the key is typed, not shown, and written nowhere.
+"""Loads Sharadar's bulk files (plan "Prices, Full History") into the local store. Either
+the owner runs it in his own terminal and types the key, which is not shown and written nowhere, or
+the one-off job of the private repository runs it (deploy/private/sharadar.yml) with the key from
+that repository's secret SHARADAR_KEY, which he enters himself.
 
-    python scripts/research/sharadar/full_load.py
+    python scripts/research/sharadar/full_load.py [OUT]
 
 The key goes to api.sharadar.com alone and not to the address of the file that it answers with.
 A file that is there and whole is not loaded again. Only names, sizes and sums are printed.
@@ -10,6 +12,7 @@ A file that is there and whole is not loaded again. Only names, sizes and sums a
 import getpass
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -80,11 +83,13 @@ def fetch(table: str, key: str, out: Path, api: str = API) -> dict:
 
 
 def main() -> None:
-    out = main_checkout() / "data/store/ext/sharadar/raw"
+    given = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    out = (given or main_checkout() / "data/store/ext/sharadar") / "raw"
     out.mkdir(parents=True, exist_ok=True)
-    if shutil.disk_usage(out).free < FREE_GB * 1e9:
+    if given is None and shutil.disk_usage(out).free < FREE_GB * 1e9:
         raise SystemExit(f"less than {FREE_GB} GB free on the disk: nothing loaded")
-    key = getpass.getpass("Sharadar key (stays invisible, then Enter): ").strip()
+    key = (os.environ.get("SHARADAR_KEY") or
+           getpass.getpass("Sharadar key (stays invisible, then Enter): ")).strip()
     if not key:
         raise SystemExit("no key typed")
     for table in TABLES:
