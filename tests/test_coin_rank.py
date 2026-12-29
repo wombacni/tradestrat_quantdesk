@@ -248,6 +248,24 @@ def test_which_contracts_are_looked_at():
         "um/daily/metrics/ADAUSDT/ADAUSDT-metrics-2027-02-01.zip")
 
 
+def test_the_estimate_of_funding(tmp_path):
+    t = pd.date_range(START + pd.Timedelta(minutes=1), START + DAY, freq="min")
+    f = pd.DataFrame({"open": 3e-4, "close": 3e-4}, t)
+    f.iloc[960:] = 9e-4
+    how = months.Terms(8)
+    assert pull.estimated(f, START, how) == {8: 1e-4, 16: 1e-4, 24: 4e-4}
+    assert pull.estimated(f, START, months.Terms(8, 0.0)) == {8: 0.0, 16: 0.0, 24: 4e-4}
+    assert pull.estimated(f, START, months.Terms(4))[4] == 5e-5
+    assert 8 not in pull.estimated(f.iloc[400:], START, how)               # half of it is missing
+    stamps = pd.date_range("2026-11-01", periods=6, freq="8h")
+    months.write(tmp_path, "2026-11", {
+        "AUSDT": (8, pd.Series([1e-4, 1e-4, 0, 2e-4, -1e-4, 1e-4], stamps)),
+        "BNBUSDT": (8, pd.Series([0, 0, 1e-4, 0, 3e-5, 0], stamps)),
+        "CUSDT": (4, pd.Series([5e-5, 5e-5, 0, 0, 5e-5, 5e-5], stamps))})
+    assert months.terms(tmp_path) == {"AUSDT": how, "BNBUSDT": months.Terms(8, 0.0),
+                                      "CUSDT": months.Terms(4)}
+
+
 # ------------------------------------------------------------------------- inputs, no look ahead
 @pytest.fixture(scope="module")
 def tables(tmp_path_factory):
@@ -374,6 +392,65 @@ def test_a_changed_past_stops_the_run(depot, tables):
     assert (folder / "book.json").read_text() == before
 
 
+def test_a_coin_first_picked_on_the_second_day(depot, tables, monkeypatch):
+    """Run day by day. The page needs its price of midnight, when nobody kept it yet."""
+    folder, mine, _ = depot
+    late, choose = "C07USDT/C07/0", decide.choose
+
+    def without(p, z, wanted, note):
+        got = choose(p, z, wanted, note)
+        for d in (d for d in got if d.time < START + DAY):
+            for r in d.rows:
+                r["side"] = r["side"] if r["perpetual"] != late else 0
+        for d in (d for d in got if d.time >= START + DAY):
+            next(r for r in d.rows if r["perpetual"] == late)["side"] = 1
+        return got
+    monkeypatch.setattr(decide, "choose", without)
+    go(folder, mine)
+    add(tables, mine, START)
+    assert "C07" not in {p["symbol"] for p in go(folder, mine)["positions"]}
+    add(tables, mine, START + DAY)
+    p = next(p for p in go(folder, mine)["positions"] if p["symbol"] == "C07")
+    t = dy.read(tables, START)
+    night = t.x["um"][dy.FIELDS["um"].index("close"), t.names["um"].index(late), 23]
+    assert p["before"] == pytest.approx(night) and p["entry_date"] == "2026-12-31"
+
+
+def test_a_day_decided_late_sees_what_it_would_have_seen(depot, tables, tmp_path, monkeypatch):
+    """The month's funding came out on 1 January, 13:00: too late for the tables of 31 December,
+    which are taken at noon. Decided on 2 January, that day rests on the estimate all the same."""
+    assert months.first_day(pd.Timestamp("2027-01-01 08:10")) == pd.Timestamp("2026-12-31")
+    assert months.first_day(pd.Timestamp("2027-01-01 13:00")) == pd.Timestamp("2027-01-01")
+    folder, mine, years = depot
+    years.add(2027)
+    late = tmp_path / "late"
+    shutil.copytree(folder, late)
+    stamps = pd.date_range("2026-12-01", "2026-12-31 16:00", freq="8h")
+    true = {f"C{i:02d}USDT": (8, pd.Series(np.random.default_rng(i).normal(0, 1e-3, len(
+        stamps)), stamps)) for i in range(1, 30)}
+    monkeypatch.setattr(pull.cd, "true_funding", lambda *_: true)
+    monkeypatch.setattr(pull, "published", lambda *_: pd.Timestamp("2027-01-01 13:00"))
+    now = pd.Timestamp("2027-01-02 12:11")
+    for d in (START, START + DAY):                             # in time
+        add(tables, mine, d)
+        go(folder, mine)
+    run.true_funding(folder, mine, None, now)
+    add(tables, mine, START + 2 * DAY)
+    go(folder, mine)
+    run.true_funding(late, mine, None, now)                    # all at once, with the file there
+    go(late, mine)
+    files = sorted(f.name for f in (folder / "decisions").iterdir())
+    assert len(files) == 42 + 18 and "2027-01-01T04.csv" in files
+
+    def rows(f):
+        return f.read_text().split("\n", 1)[1]
+    for f in files:
+        assert rows(folder / "decisions" / f) == rows(late / "decisions" / f)
+    note = [decide.read(late / "decisions", pd.Timestamp(t)).note["true_funding_to"] for t in (
+        "2027-01-01 00:00", "2027-01-01 04:00")]
+    assert note == ["", "2026-12"] and len(window.read_market(folder / "market.csv", ["2026-12"]))
+
+
 def test_true_funding_replaces_the_estimate(depot, tables):
     folder, mine, _ = depot
     add(tables, mine, START)
@@ -399,6 +476,70 @@ def test_a_decision_is_kept_as_it_was_made(tmp_path):
         decide.write(tmp_path, d)
     decide.write(tmp_path, decide.Decision(START + 4 * H, [], {"empty": "x"}))
     assert decide.read(tmp_path, START + 4 * H).rows == []
+
+
+def worked_example():
+    """25 coins; the higher the number, the higher all three forecasts; volatility and beta apart
+    from that."""
+    rng, n = np.random.default_rng(2), 25
+    z = {m: np.arange(n, dtype=np.float32)[None] for m in decide.MODELS}
+    return z, np.ones((1, n), bool), rng.permutation(n)[None] / n, rng.permutation(n)[None] / n
+
+
+def test_the_best_fifth_is_bought_and_the_worst_sold(depot, tables):
+    folder, mine, _ = depot
+    b = go(folder, mine)
+    d = decide.read(folder / "decisions", START)
+    top = sorted(d.rows, key=lambda r: r["score"])
+    assert {r["side"] for r in top[-6:]} == {1} and {r["side"] for r in top[:6]} == {-1}
+    times = pd.date_range(START - 10 * DAY, START, freq="h")
+    names = sorted(r["perpetual"] for r in d.rows)
+    o = book.orders(folder / "decisions", names, times, START)[-1]
+    assert {names[j] for j in o.long} == {r["perpetual"] for r in top[-6:]}
+    assert {names[j] for j in o.short} == {r["perpetual"] for r in top[:6]}
+    # what the 42 decisions bought more often than they sold is long on the page
+    net = pd.Series({n: 0 for n in names})
+    for t in decide.times(decide.first_decision(), START):
+        for r in decide.read(folder / "decisions", t).rows:
+            net[r["perpetual"]] += r["side"]
+    side = {p["symbol"]: {"long": 1, "short": -1}[p["side"]] for p in b["positions"]}
+    assert {n.split("USDT")[0]: int(np.sign(x)) for n, x in net.items() if x} == side
+
+
+def test_volatility_and_beta_are_taken_out_of_the_score():
+    z, use, vol, beta = worked_example()
+    plain = decide.score(z, use, vol, beta, START)
+    assert np.corrcoef(plain[0], z["M0"][0])[0, 1] > 0.8
+    # forecasts that are nothing but volatility: nothing is left but the order of equals
+    same = {m: vol.astype(np.float32) for m in decide.MODELS}
+    assert np.abs(decide.score(same, use, vol, beta, START)).max() < 1e-4
+    half = {m: (z["M0"] / 25 + 3 * vol).astype(np.float32) for m in decide.MODELS}
+    s = decide.score(half, use, vol, beta, START)[0]
+    r = frozen.ft.ranks(vol, use)[0]
+    for x in (np.ones(25), r, r * r, frozen.ft.ranks(beta, use)[0]):
+        assert abs(s @ x) < 1e-5
+
+
+def test_the_half_spread_of_an_hour_knows_no_later_one():
+    def hs(cost):
+        """Bars of five minutes whose buyers pay ``cost`` above the sellers, by the hour."""
+        f = bars("2026-12-30", [100.0] * 288, 5)
+        f["high"] = f["low"] = f["close"]                      # no price step larger than that
+        f["taker_buy_quote"] = 5 * 100 * (1 + np.repeat(cost, 12))
+        f["quote_volume"] = f["taker_buy_quote"] + 5 * 100 * (1 - np.repeat(cost, 12))
+        past = {"XUSDT/X/0": np.arange(1, 32) * 1e-4}
+        k = {"name": "XUSDT/X/0", "asset": "X", "last": "2026-12-30 00:00:00", "close": 100.0}
+        row = dy.one("XUSDT", "um", START, dy.Got(bars("2026-12-30", [100.0] * 24), f), k, past,
+                     6)[0][0]
+        return row.x[dy.FIELDS["um"].index("hs")], row.hs_day
+    cost = np.full(24, 20e-4)
+    cost[5], cost[6] = 5e-4, 60e-4
+    x, day = hs(cost)
+    # the larger of the hour's own bars and of the median of the 30 days before: 2 to 31 bp
+    assert x[4] == pytest.approx(20e-4, rel=1e-3) and x[5] == pytest.approx(16.5e-4, rel=1e-3)
+    assert x[6] == pytest.approx(60e-4, rel=1e-3) and day == pytest.approx(20e-4, rel=1e-3)
+    cost[12:] = 90e-4
+    assert (hs(cost)[0][:12] == x[:12]).all() and (hs(cost)[0][12:] != x[12:]).all()
 
 
 def test_equal_scores_hang_on_the_hour_alone():
@@ -437,6 +578,17 @@ def test_forecasts_through_the_kept_models(tables, tmp_path):
     got = decide.choose(p, z, list(p.g.times), {})
     assert len(got) == 6 and all(sum(r["side"] == x for r in d.rows) >= 5 for d in got
                                  for x in (1, -1))
+
+
+def test_a_coin_that_is_new_in_the_book_has_its_price_of_midnight(tmp_path):
+    a, b = a_day(START), a_day(START + DAY)
+    old, new = "C01USDT/C01/0", "C02USDT/C02/0"
+    book.write_prices(tmp_path, a, [old])
+    book.write_prices(tmp_path, b, [old, new], a)
+    p, c = book.read_prices(tmp_path, tmp_path, []), dy.FIELDS["um"].index("close")
+    assert p.m.names == [old, new] and not p.m.traded[:24, 1].any() and p.m.traded[24:, 1].all()
+    assert p.m.mark[23, 1] == a.x["um"][c, a.names["um"].index(new), 23]
+    assert np.isnan(p.m.mark[22, 1]) and p.m.mark[23, 0] == a.x["um"][c, 1, 23]
 
 
 # ---------------------------------------------------------------------------------- the workflow

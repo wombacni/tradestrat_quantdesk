@@ -3,7 +3,8 @@ depot's own code, day by day, from the raw files as the archive had them.
 
     python scripts/coin_rank_seed.py days OUT FIRST LAST     day files <date>.npz
     python scripts/coin_rank_seed.py funding OUT MONTH ...   true funding of ended months
-    python scripts/coin_rank_seed.py premium TO TABLES FIRST LAST     premium index, by day
+    python scripts/coin_rank_seed.py premium TO TABLES FIRST LAST     premium index, by day;
+                                                             a MONTH alone: its monthly files
     python scripts/coin_rank_seed.py estimate OUT TO FUNDING FIRST LAST     estimated funding into
                                                              the day files of a month without a file
     python scripts/coin_rank_seed.py lay OUT FOLDER MARKET   the folder of the private repository
@@ -18,6 +19,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import quote as q
 
 import numpy as np
 import pandas as pd
@@ -25,7 +27,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from quantdesk.coin_demand import fetch as cd_fetch  # noqa: E402
-from quantdesk.coin_demand.tables import provisional  # noqa: E402
 from quantdesk.coin_rank import day as dy  # noqa: E402
 from quantdesk.coin_rank import decide, months, pull, run, window  # noqa: E402
 from quantdesk.coin_rank.frozen import ca, vt  # noqa: E402
@@ -173,7 +174,7 @@ def premium(to: Path, tables: Path, first: pd.Timestamp, last: pd.Timestamp) -> 
 
         def one(s, d=d, folder=folder):
             b = web.get(f"{pull.CFG['fetch']['archive']}/"
-                        f"{pull.key('um', 'premiumIndexKlines', s, '5m', d)}")
+                        f"{pull.key('um', 'premiumIndexKlines', s, '1m', d)}")
             if b:
                 (folder / f"{s}.zip").write_bytes(b)
             return b is not None
@@ -181,33 +182,56 @@ def premium(to: Path, tables: Path, first: pd.Timestamp, last: pd.Timestamp) -> 
             print(f"{d.date()}: {sum(pool.map(one, names))} of {len(names)}", flush=True)
 
 
+def premium_of_month(to: Path, tables: Path, month: str) -> None:
+    """The same in one file a contract, for a month that has ended."""
+    web, folder = cd_fetch.Web(pull.CFG["fetch"]["archive_per_second"]), to / month
+    folder.mkdir(parents=True, exist_ok=True)
+    known = dy.read(tables, pd.Timestamp(month) + pd.offsets.MonthEnd(0)).known["um"]
+    names = [s for s, k in known.items() if k.get("name") and pd.Timestamp(k["last"])
+             > pd.Timestamp(month) and not (folder / f"{s}.zip").exists()]
+
+    def one(s):
+        b = web.get(f"{pull.CFG['fetch']['archive']}/futures/um/monthly/premiumIndexKlines/{q(s)}"
+                    f"/1m/{q(s)}-1m-{month}.zip")
+        if b:
+            (folder / f"{s}.zip").write_bytes(b)
+        return b is not None
+    with ThreadPoolExecutor(pull.CFG["fetch"]["workers"]) as pool:
+        print(f"{month}: {sum(pool.map(one, names))} of {len(names)}")
+
+
+def rates_of(to: Path, s: str, d: pd.Timestamp, how: months.Terms, months_: dict) -> dict | None:
+    """Estimated payments of a day, from its own file or from that of the month."""
+    f, whole = to / f"{d:%Y-%m-%d}/{s}.zip", to / f"{d:%Y-%m}/{s}.zip"
+    if f.exists():
+        return pull.estimated(cd_fetch.bars(f.read_bytes(), 1, traded=False), d, how)
+    if s not in months_ and whole.exists():
+        x = cd_fetch.bars(whole.read_bytes(), 1, traded=False)[["open", "close"]]
+        months_[s] = x.astype(np.float64)
+    return pull.estimated(months_[s], d, how) if s in months_ else None
+
+
 def estimate(out: Path, to: Path, funding: Path, first: pd.Timestamp, last: pd.Timestamp,
              into: Path | None = None) -> None:
     """The day files once more with the estimate of funding, as a live run would have had it."""
-    every = {}
-    for m in months.there(funding):
-        if m < f"{first:%Y-%m}":
-            month = months.read(funding, m)
-            every |= {s: int(e) for s, e in zip(month.symbols, month.every, strict=True) if e}
+    if months.there(funding)[-1] >= f"{first:%Y-%m}":
+        raise SystemExit("this folder holds true funding of the month: a live run had none")
+    terms, whole = months.terms(funding), {}
     k, on = dy.FIELDS["um"].index("funding"), dy.FIELDS["um"].index("trades")
     for d in pd.date_range(first, last):
         t, n = dy.read(out, d), 0
-        grid = pd.date_range(d + pd.Timedelta(minutes=5), d + dy.DAY, freq="5min")
         for i, name in enumerate(t.names["um"]):
-            s = name.split("/")[0]
-            f, x = to / f"{d:%Y-%m-%d}/{s}.zip", np.zeros(24, np.float32)
-            if f.exists():
-                got = provisional(cd_fetch.bars(f.read_bytes(), 5, traded=False).reindex(grid),
-                                  every.get(s, pull.CFG["tables"]["new_every_hours"]))
-                for h, r in got.items():
-                    x[h - 1] = r
-                n += 1
+            s, x = name.split("/")[0], np.zeros(24, np.float32)
+            got = rates_of(to, s, d, terms.get(s, pull.NEW), whole)
+            for h, r in (got or {}).items():
+                x[h - 1] = r
+            n += got is not None
             life = t.known["um"].get(s, {})
             if life.get("name") == name and pd.Timestamp(life["first"]) > d:
                 x[: int(np.argmax(t.x["um"][on, i] > 0))] = 0
             t.x["um"][k, i] = x
             if s in t.known["um"]:
-                t.known["um"][s] |= {"premiumIndexKlines": f.exists()}
+                t.known["um"][s] |= {"premiumIndexKlines": got is not None}
         if into is None:
             (out / f"{d:%Y-%m-%d}.npz").unlink()
         dy.write(into or out, t)
@@ -246,6 +270,8 @@ def main() -> None:
     elif what == "funding":
         for m in more:
             funding(where, m)
+    elif what == "premium" and len(more) == 2:
+        premium_of_month(where, outside(more[0]), more[1])
     elif what == "premium":
         premium(where, outside(more[0]), *(pd.Timestamp(x) for x in more[1:]))
     elif what == "estimate":

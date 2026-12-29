@@ -72,7 +72,10 @@ def forecasts(p: Inputs, s: states.States) -> dict[str, np.ndarray]:
     if list(p.t.names) != list(s.header["inputs"]):
         raise NoModel("the models were made for other inputs")
     tape = md.Tape(p.g, p.t, md.pick_device("cpu"))
-    return s.over_tape(p.t.x, tape, np.arange(len(p.t.m)))
+    try:
+        return s.over_tape(p.t.x, tape, np.arange(len(p.t.m)))
+    except (states.BadStates, RuntimeError, KeyError) as exc:
+        raise NoModel(f"the models of {s.header['year']} do not run: {type(exc).__name__}") from exc
 
 
 def score(z: dict, use: np.ndarray, vol: np.ndarray, beta: np.ndarray, time: pd.Timestamp

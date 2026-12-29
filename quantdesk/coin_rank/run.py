@@ -92,21 +92,23 @@ def make_decisions(folder: Path, tables: Path, last: pd.Timestamp, made_up: bool
             models.of(mine[0])
         except decide.NoModel as exc:
             return str(exc)
+        true = months.usable(folder / "funding", d)
+        p = window.inputs(window.Window(tables, folder / "funding", d, true=true),
+                          window.read_market(file, true))
         market = window.read_market(file)
-        p = window.inputs(window.Window(tables, folder / "funding", d), market)
         if market.index[-1] == d:                              # the year goes on by a day
             window.write_market(file, pd.concat([market, p.market]))
         then = None
         for t in mine:
             try:
                 s = models.of(t)
+                if s is not then:
+                    z, then = decide.forecasts(p, s), s
             except decide.NoModel as exc:
                 return str(exc)
-            if s is not then:
-                z, then = decide.forecasts(p, s), s
             note = {"models": s.header["year"], "models_known_until": s.header["known_until"][:10],
                     "models_sum": s.sum[:16], "tables_to": f"{d:%Y-%m-%d}",
-                    "true_funding_to": (months.there(folder / "funding") or [""])[-1],
+                    "true_funding_to": true[-1] if true else "",
                     "made": book.iso(now_utc())}
             one = decide.choose(p, z, [t], note)[0]
             if one.rows:
@@ -128,7 +130,7 @@ def keep_prices(folder: Path, tables: Path, last: pd.Timestamp) -> int:
             break
         t = dy.read(tables, d)
         book.write_prices(folder / "prices", t, book.wanted(
-            there, max(first, d - book.KEEP), z, t.names["um"]))
+            there, max(first, d - book.KEEP), z, t.names["um"]), dy.read(tables, d - DAY))
         n += 1
     return n
 
@@ -184,7 +186,11 @@ def compute(folder: Path, now: pd.Timestamp, stopped: str | None, silent: tuple 
         state["not_bought_at_the_start"] = d.left_out
         state["provisional"] = d.provisional
         state["parts_scaled"] = len(d.c.scaled)
-        state["free_money_below_zero"] = len(d.c.uncovered)
+        # step 8 of the plan: more than five cases, or one of more than 1%, must be said
+        low = [x for _, x in d.c.uncovered]
+        state["free_money_below_zero"] = {
+            "cases": len(low), "largest_share": -min(low, default=0.0),
+            "must_be_said": len(low) > 5 or min(low, default=0.0) < -0.01}
     state["stopped"] = stopped
     shown, old = book.view(folder, d, stopped is not None, now), load(folder / "book.json")
     if {**old, "generated": 0} != {**shown, "generated": 0}:     # nothing new, nothing to commit
@@ -194,17 +200,20 @@ def compute(folder: Path, now: pd.Timestamp, stopped: str | None, silent: tuple 
 
 
 def true_funding(folder: Path, tables: Path, archive: Archive, now: pd.Timestamp) -> None:
-    """Months that ended since the first table that rests on an estimate."""
-    have = months.there(folder / "funding")
+    """Months that ended since the first table that rests on an estimate, once the tables reach
+    their last day. Their market column is worked out again and kept beside the old one."""
+    have, out = months.there(folder / "funding"), folder / "market_true.csv"
     first = str(pd.Period(have[-1], "M") + 1) if have else f"{decide.first_decision():%Y-%m}"
     last = dy.days_there(tables)[-1]
-    known = dy.read(tables, last).known
-    for m in pull.ended_months(folder / "funding", first, known, archive, now):
-        market = window.read_market(folder / "market.csv")
-        s = window.funding_again(tables, folder / "funding", m, last)
-        s = s[s.index.isin(market.index)]
-        market.loc[s.index, "market_funding"] = s
-        window.write_market(folder / "market.csv", market)
+    if pd.Timestamp(first) + pd.offsets.MonthBegin(1) <= last + DAY:
+        known = dy.read(tables, last).known
+        pull.ended_months(folder / "funding", first, last, known, archive, now)
+    done = out.read_text() if out.exists() else "time,market_funding\n"
+    for m in months.noted(folder / "funding"):
+        if f"\n{m}-" not in done:
+            s = window.funding_again(tables, folder / "funding", m)
+            done += "".join(f"{t:%Y-%m-%dT%H:%M},{float(v)!r}\n" for t, v in s.items())
+            out.write_text(done)
 
 
 def needed(folder: Path, last: pd.Timestamp) -> pd.Timestamp:
@@ -238,15 +247,17 @@ def main(argv: list[str] | None = None) -> int:
     old = set(dy.days_there(a.tables))
     if not a.no_pull:
         archive = Archive(CFG["fetch"], Web(CFG["fetch"]["archive_per_second"]))
-        print(f"days taken: {pull.missing_days(a.tables, archive, a.folder / 'funding', now)}, "
-              f"{time.time() - began:.0f} s")
+
+        def ended():
+            try:
+                true_funding(a.folder, a.tables, archive, now)
+            except (Stop, RuntimeError, OSError) as exc:
+                log.warning("::warning::true funding not taken: %s", exc)
+        n = pull.missing_days(a.tables, archive, a.folder / "funding", now, ended)
+        print(f"days taken: {n}, {time.time() - began:.0f} s")
         new = [a.tables / f"{d:%Y-%m-%d}.npz" for d in dy.days_there(a.tables) if d not in old]
         sign(a.folder, new)
         (a.tables / "new.txt").write_text("".join(f"{f}\n" for f in new))    # to be uploaded
-        try:
-            true_funding(a.folder, a.tables, archive, now)
-        except (Stop, RuntimeError) as exc:
-            log.warning("::warning::true funding not taken: %s", exc)
     last = dy.days_there(a.tables)[-1]
     stopped = make_decisions(a.folder, a.tables, last)
     if stopped:

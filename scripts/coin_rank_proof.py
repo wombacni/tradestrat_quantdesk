@@ -191,7 +191,9 @@ def forecasts(work: Path, tables: Path, file: Path) -> None:
 
 def estimate(work: Path, tables: Path, file: Path, other: Path) -> None:
     """How far the estimated funding of a running month moves forecasts, scores and fifths."""
-    s, rows, moved = models_of(file), [], []
+    s, rows, moved, sets = models_of(file), [], [], ([], [])
+    m = load(work)["m"]
+    at = {n: i for i, n in enumerate(m.names)}
     for d in pd.date_range("2026-11-10", LAST):
         got = []
         for t in (tables, other):
@@ -204,12 +206,21 @@ def estimate(work: Path, tables: Path, file: Path, other: Path) -> None:
         for x, y in zip(one, two, strict=True):
             v = [{(r["perpetual"], r["side"]) for r in q.rows if r["side"]} for q in (x, y)]
             moved.append((len(v[0]), len(v[0] - v[1])))
+            for q, own in ((x, sets[0]), (y, sets[1])):
+                own.append(we.Order(int(m.times.get_loc(q.time)), *(np.array(
+                    [at[r["perpetual"]] for r in q.rows if r["side"] == k], dtype=int)
+                    for k in (1, -1))))
     f, n = pd.concat(rows), np.array(moved)
     print(f"funding estimated instead of true, {len(n)} decisions: largest move of a forecast "
           f"{f['gap'].groupby(level=0).max().round(4).to_dict()}, spread of the forecasts "
           f"{f['spread'].groupby(level=0).mean().round(4).to_dict()}, mean rank correlation "
           f"{f['rank'].groupby(level=0).mean().round(5).to_dict()}; {n[:, 1].sum()} of "
           f"{n[:, 0].sum()} places in the fifths change, in {(n[:, 1] > 0).sum()} decisions")
+    a, b = (pd.Series(engine.run(m, [o for o in own if o.row < len(m.times) - 1], frozen.rules(),
+                                 own[0].row).equity[20::24]).pct_change() for own in sets)
+    print(f"a day's return with the picks of either, same prices and true funding: largest "
+          f"difference {1e4 * (a - b).abs().max():.1f} bp, mean {1e4 * (a - b).abs().mean():.1f}; "
+          f"{len(a) - 1} days")
 
 
 # ----------------------------------------------------------------------- picks, positions, returns

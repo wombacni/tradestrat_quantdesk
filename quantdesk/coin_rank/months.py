@@ -3,17 +3,22 @@ hold the estimate from the premium index (``coin_demand.tables.provisional``).
 
 ``<month>.npz``: the contracts, the hours between their last payments, and every payment as (hour of
 the month, contract, rate). A stamp of 00:00 on the first belongs to the month that begins.
+
+``from.csv`` says from which day on a month's file is used in a decision: the first day whose tables
+are taken after it was published. A day that is decided late sees what it would have seen in time.
 """
 
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-H = pd.Timedelta(hours=1)
+H, DAY = pd.Timedelta(hours=1), pd.Timedelta(days=1)
+RUN = 12 * H                                           # the job runs at noon of the day after
 
 
 @dataclass
@@ -61,12 +66,62 @@ def read(folder: Path, month: str) -> Month:
         return Month(names, f["every"], rate)
 
 
-def every(folder: Path) -> dict[str, int]:
-    """Hours between two payments, by the newest month that names a contract."""
+@dataclass(frozen=True)
+class Terms:
+    """How a contract pays: hours between two payments, and the interest rate of eight hours in the
+    exchange's formula: 0.01%, but nothing for a few (Bitcoin's is 0.01%, that of BNB is zero)."""
+
+    every: int
+    interest: float = 1e-4
+
+
+def note(folder: Path, month: str, published: pd.Timestamp) -> None:
+    """Once. The tables of a day are taken at noon of the next, so a file that came out before that
+    noon counts for the day."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = folder / "from.csv"
+    new = not out.exists()
+    if not new and f"\n{month}," in out.read_text(encoding="utf-8"):
+        return
+    with open(out, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        if new:
+            w.writerow(["month", "published", "from"])
+        w.writerow([month, f"{published:%Y-%m-%dT%H:%M}", f"{first_day(published):%Y-%m-%d}"])
+
+
+def first_day(published: pd.Timestamp) -> pd.Timestamp:
+    return (published - DAY - RUN).normalize() + DAY
+
+
+def noted(folder: Path) -> dict[str, pd.Timestamp]:
+    """Months that came since the depot began -> the first day whose decisions use them."""
+    if not (folder / "from.csv").exists():
+        return {}
+    with open(folder / "from.csv", newline="", encoding="utf-8") as f:
+        got = {r["month"]: pd.Timestamp(r["from"]) for r in csv.DictReader(f)}
+    return {m: d for m, d in got.items() if m in there(folder)}
+
+
+def usable(folder: Path, day: pd.Timestamp) -> list[str]:
+    """Months whose file a decision on the tables of ``day`` may use. One without a note was laid in
+    before the depot began."""
+    start = noted(folder)
+    return [m for m in there(folder) if m not in start or start[m] <= day]
+
+
+def terms(folder: Path, day: pd.Timestamp | None = None) -> dict[str, Terms]:
+    """The terms of each contract by the newest month that names it: its interest is zero if more
+    of its payments were exactly zero than exactly the base rate. ``day``: as they were known when
+    the files of this day were taken."""
     out = {}
-    for m in there(folder):
+    for m in there(folder) if day is None else usable(folder, day - DAY):
         with np.load(folder / f"{m}.npz", allow_pickle=False) as f:
-            out |= {str(s): int(e) for s, e in zip(f["symbols"], f["every"], strict=True) if e}
+            rate, of, hours_ = f["rate"], f["of"], f["every"].astype(int)
+            base = np.isclose(rate, 1e-4 * hours_[of] / 8, atol=1e-9, rtol=0)
+            zero, usual = (np.bincount(of, x, len(hours_)) for x in (rate == 0, base))
+            out |= {str(s): Terms(int(e), 0.0 if z > u else 1e-4) for s, e, z, u in zip(
+                f["symbols"], hours_, zero, usual, strict=True) if e}
     return out
 
 

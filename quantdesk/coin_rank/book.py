@@ -48,17 +48,24 @@ def wanted(decisions: Path, first: pd.Timestamp, last: pd.Timestamp, there: list
     return [n for n in there if symbol_of(n) in own]
 
 
-def write_prices(folder: Path, t: dy.Day, names: list[str]) -> Path:
+def write_prices(folder: Path, t: dy.Day, names: list[str], before: dy.Day | None = None) -> Path:
+    """24 rows a coin, and an hour 0 with nothing but the last price of the day before: a coin that
+    is bought today was not kept then, and the page shows what it cost at midnight."""
     folder.mkdir(parents=True, exist_ok=True)
     out = folder / f"{t.day:%Y-%m-%d}.csv"
     if out.exists():
         raise FileExistsError(out.name)
     at, of = {n: i for i, n in enumerate(t.names["um"])}, [dy.FIELDS["um"].index(f) for f in FIELDS]
+    old = {} if before is None else dict(zip(before.names["um"], pd.DataFrame(
+        before.x["um"][dy.FIELDS["um"].index("close")]).ffill(axis=1).to_numpy()[:, -1],
+        strict=True))
     part = out.with_suffix(".part")
     with open(part, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["coin", "hour", *FIELDS])
         for n in names:
+            if np.isfinite(old.get(n, np.nan)):
+                w.writerow([n, 0, *(str(old[n]) if k == "close" else "" for k in FIELDS)])
             x = t.x["um"][of, at[n]]
             for h in range(24):
                 w.writerow([n, h + 1, *("" if v != v else str(v) for v in x[:, h])])
@@ -81,9 +88,11 @@ def read_prices(folder: Path, funding: Path, more: list[str]) -> Prices:
     kinds = {"coin": str} | dict.fromkeys(FIELDS, np.float32)
     f = pd.concat([pd.read_csv(f, dtype=kinds, encoding="utf-8", keep_default_na=False, na_values=[
         ""]).assign(at=24 * i) for i, f in enumerate(files)], ignore_index=True)
+    night, f = f[f["hour"] == 0], f[f["hour"] > 0]
     names = sorted({*f["coin"], *more})
     times = pd.date_range(days[0] + H, days[-1] + DAY, freq="h")
-    col = f["coin"].map({n: i for i, n in enumerate(names)}).to_numpy()
+    at = {n: i for i, n in enumerate(names)}
+    col = f["coin"].map(at).to_numpy()
     row = (f["at"] + f["hour"] - 1).to_numpy()
     x = {k: np.full((len(times), len(names)), 0.0 if k == "funding" else np.nan, np.float32)
          for k in FIELDS}
@@ -91,7 +100,10 @@ def read_prices(folder: Path, funding: Path, more: list[str]) -> Prices:
         v[row, col] = f[k].to_numpy()
     on = np.isfinite(x["close"])
     true = months.lay_over(x["funding"], times, [symbol_of(n) for n in names], funding)
-    mark = pd.DataFrame(x["close"]).ffill().to_numpy()
+    known, night = x["close"].copy(), night[night["at"] > 0]
+    r, k = night["at"].to_numpy() - 1, night["coin"].map(at).to_numpy()
+    known[r, k] = np.where(on[r, k], known[r, k], night["close"].to_numpy())
+    mark = pd.DataFrame(known).ffill().to_numpy()
     m = we.Market(times, names, x["open"], x["high"], x["low"], mark, on, x["hs"], true)
     return Prices(m, x["funding"], endings(names, on))
 
@@ -256,11 +268,12 @@ def view(folder: Path, d: Depot | None, awaits: bool, now: pd.Timestamp) -> dict
     for j in held:
         q, p, e, (coin, size) = units[j], price[j], x.entry[0, j], coin_of(m.names[j])
         side, base = 1 if q > 0 else -1, e if c.begun[j] > opening else old[j]
+        night = old[j] if np.isfinite(old[j]) else base        # first traded in the last day
         rows.append({
             "symbol": coin, "kind": "coin", "side": "long" if q > 0 else "short",
             "qty": _r(abs(q) * size, 8), "entry": _r(e / size, 12),
             "entry_date": f"{times[c.begun[j]] - H:%Y-%m-%d}", "price": _r(p / size, 12),
-            "before": _r(old[j] / size, 12), "value": _r(q * p, 2), "weight": _r(q * p / value),
+            "before": _r(night / size, 12), "value": _r(q * p, 2), "weight": _r(q * p / value),
             "share": _r(x.units[0, j] * m.mark[last, j] / c.equity[last - a]),
             "today": _r(side * (p / base - 1)), "today_usd": _r(q * (p - base), 2),
             "pnl": _r(side * (p / e - 1)), "pnl_usd": _r(q * (p - e), 2)})

@@ -44,8 +44,11 @@ def life(known: dict) -> dict:
 class Window:
     """Hours of the days ``last`` - n + 1 to ``last``."""
 
-    def __init__(self, folder: Path, funding: Path, last: pd.Timestamp, n: int | None = None):
+    def __init__(self, folder: Path, funding: Path, last: pd.Timestamp, n: int | None = None,
+                 true: list[str] | None = None):
+        """``true``: months of true funding; without it those that could be used on the day."""
         n = n or CFG["tables"]["window_days"]
+        true = months.usable(funding, last) if true is None else true
         days = pd.date_range(last - (n - 1) * DAY, last)
         self.last, self.times = last, pd.date_range(days[0] + H, last + DAY, freq="h")
         self.still = np.zeros(len(self.times), dtype=bool)
@@ -77,7 +80,7 @@ class Window:
                                  {f: x[k].T for k, f in enumerate(fields)})
         self.known = parts[-1].known
         um = self.sides["um"]
-        um.x["funding"] = months.lay_over(um.x["funding"], self.times, um.symbols, funding)
+        um.x["funding"] = months.lay_over(um.x["funding"], self.times, um.symbols, funding, true)
         row = self.row(um)
         um.x["funding"][np.arange(len(self.times))[:, None] < row[None, :]] = 0.0
 
@@ -125,8 +128,14 @@ class Year:
         return self.scale(whole)[-len(x):]
 
 
-def read_market(file: Path) -> pd.DataFrame:
-    f = pd.read_csv(file, index_col=0, parse_dates=True)
+def read_market(file: Path, true: list[str] = ()) -> pd.DataFrame:
+    """The raw market series. ``true``: months whose ``market_funding`` is taken from
+    ``market_true.csv`` beside it, where it was worked out again from the true payments."""
+    f, more = pd.read_csv(file, index_col=0, parse_dates=True), file.with_name("market_true.csv")
+    if more.exists() and len(true):
+        x = pd.read_csv(more, index_col=0, parse_dates=True)["market_funding"]
+        x = x[x.index.strftime("%Y-%m").isin(list(true)) & x.index.isin(f.index)]
+        f.loc[x.index, "market_funding"] = x
     if list(f.columns) != list(YEARLY) or not (f.index[1:] - f.index[:-1] == 4 * H).all():
         raise RuntimeError("market.csv has a hole or other columns")
     return f
@@ -158,10 +167,10 @@ def inputs(win: Window, market: pd.DataFrame, start: pd.Timestamp | None = None)
     return Inputs(g, t, w, pd.DataFrame(year.raw, index=grid[year.new]))
 
 
-def funding_again(folder: Path, funding: Path, month: str, last: pd.Timestamp) -> pd.Series:
+def funding_again(folder: Path, funding: Path, month: str) -> pd.Series:
     """The raw series ``market_funding`` of an ended month, once its true payments are there."""
     a, z = pd.Timestamp(month), pd.Timestamp(month) + pd.offsets.MonthBegin(1)
-    win = Window(folder, funding, min(z - DAY, last), MONTH_DAYS)
+    win = Window(folder, funding, z - DAY, MONTH_DAYS, months.there(funding))
     grid, raw = win.times[np.arange(3, len(win.times), 4)], {}
 
     def keep(x):
