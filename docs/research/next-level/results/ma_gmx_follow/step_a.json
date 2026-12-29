@@ -1,0 +1,197 @@
+{
+ "plan": "ma_gmx_follow",
+ "step": "step_a",
+ "frozen": {
+  "sha256": "00d733ac4beda2dededa40e9b21959d6de8f2b660a7b3e46d991caffbba07335",
+  "commit": "7e7e3604738bc477b620443fb72d327e0e1310a8"
+ },
+ "mended": {},
+ "data": {
+  "changes": {
+   "months": 17,
+   "rows": 1961707,
+   "changes above zero": 1859660,
+   "accounts": 150558,
+   "size in markets not in the list": 0.00020775631487246704
+  },
+  "market": {
+   "contracts": 91,
+   "bars": 8403433,
+   "silent bars inside": 1156,
+   "missing bars inside": 0,
+   "contracts that ended": 2
+  },
+  "changes, content": "5581a057e15d0e9f",
+  "archive, names and sizes": "943b2f648e1b3b7a",
+  "archive files": 1955
+ },
+ "passed": true,
+ "figures": {
+  "gate": 0.005,
+  "best": 50,
+  "best less the rest": 0.005480257641331415,
+  "error of the gap": 0.0043567345124122,
+  "the same without the account that adds most": 0.004178059162015453,
+  "lead of the best": -0.005101218820365279,
+  "lead of the rest": -0.010581476461696694,
+  "mean rank correlation": 0.0013136841471378937,
+  "error of the rank correlation": 0.019353333465140773,
+  "without the costs of both sides": 8.360749334133712e-05,
+  "months": [
+   {
+    "month": "2023-10",
+    "accounts": 169,
+    "best": -0.022940830817901846,
+    "rest": -0.005766750324042179,
+    "best less the rest": -0.017174080493859666,
+    "rank correlation": -0.08072199293918753,
+    "without the costs of both sides": -0.0854134553229576
+   },
+   {
+    "month": "2023-11",
+    "accounts": 298,
+    "best": -0.002723207532610005,
+    "rest": 0.0007615332849021016,
+    "best less the rest": -0.0034847408175121067,
+    "rank correlation": 0.021680520951019928,
+    "without the costs of both sides": 0.013402639898116991
+   },
+   {
+    "month": "2023-12",
+    "accounts": 414,
+    "best": -0.004668888133509519,
+    "rest": -0.02187436015840859,
+    "best less the rest": 0.017205472024899072,
+    "rank correlation": -0.050666673431276434,
+    "without the costs of both sides": -0.051406383508557876
+   },
+   {
+    "month": "2024-01",
+    "accounts": 515,
+    "best": 0.006884802301877511,
+    "rest": -0.020390470859649304,
+    "best less the rest": 0.027275273161526815,
+    "rank correlation": 0.08907395807434727,
+    "without the costs of both sides": 0.09121996603567045
+   },
+   {
+    "month": "2024-02",
+    "accounts": 561,
+    "best": -0.016644460389260624,
+    "rest": -0.012475513966510074,
+    "best less the rest": -0.00416894642275055,
+    "rank correlation": 0.024197351625982313,
+    "without the costs of both sides": 0.01816207426144476
+   },
+   {
+    "month": "2024-03",
+    "accounts": 433,
+    "best": -0.006964272142239798,
+    "rest": -0.02387217647172882,
+    "best less the rest": 0.016907904329489024,
+    "rank correlation": 0.025216727034502492,
+    "without the costs of both sides": 0.025282948362736785
+   },
+   {
+    "month": "2024-04",
+    "accounts": 539,
+    "best": 0.002732657514918371,
+    "rest": 0.002915401154710008,
+    "best less the rest": -0.00018274363979163717,
+    "rank correlation": -0.08128290578058169,
+    "without the costs of both sides": -0.07859683847019173
+   },
+   {
+    "month": "2024-05",
+    "accounts": 430,
+    "best": -0.022982013717744,
+    "rest": -0.012541091486404804,
+    "best less the rest": -0.010440922231339194,
+    "rank correlation": 0.028273063965365292,
+    "without the costs of both sides": 0.024336935828614566
+   },
+   {
+    "month": "2024-06",
+    "accounts": 353,
+    "best": 0.015210754688364168,
+    "rest": -0.0031172232636108095,
+    "best less the rest": 0.018327977951974977,
+    "rank correlation": 0.05604913366725773,
+    "without the costs of both sides": 0.06913433973480271
+   },
+   {
+    "month": "2024-07",
+    "accounts": 294,
+    "best": -0.0349521064197107,
+    "rest": -0.016115058410581043,
+    "best less the rest": -0.018837048009129657,
+    "rank correlation": -0.13851130317343574,
+    "without the costs of both sides": -0.14518235361478427
+   },
+   {
+    "month": "2024-08",
+    "accounts": 395,
+    "best": 0.023970064523337456,
+    "rest": -0.010701051802571289,
+    "best less the rest": 0.034671116325908746,
+    "rank correlation": 0.12805371714964983,
+    "without the costs of both sides": 0.1320677052605344
+   },
+   {
+    "month": "2024-09",
+    "accounts": 422,
+    "best": 0.00024815930557720787,
+    "rest": -0.00963355095174727,
+    "best less the rest": 0.009881710257324478,
+    "rank correlation": 0.0296215564037503,
+    "without the costs of both sides": 0.017972212590504997
+   },
+   {
+    "month": "2024-10",
+    "accounts": 309,
+    "best": -0.013677980915122331,
+    "rest": -0.006424251313623669,
+    "best less the rest": -0.007253729601498662,
+    "rank correlation": -0.09785569895184676,
+    "without the costs of both sides": -0.0935410658868222
+   },
+   {
+    "month": "2024-11",
+    "accounts": 388,
+    "best": -0.021515862234566176,
+    "rest": -0.016347759445386977,
+    "best less the rest": -0.0051681027891791985,
+    "rank correlation": 0.009075805378344824,
+    "without the costs of both sides": 0.004803847186586618
+   },
+   {
+    "month": "2024-12",
+    "accounts": 746,
+    "best": 0.021504901663111083,
+    "rest": -0.0031398229107976916,
+    "best less the rest": 0.024644724573908774,
+    "rank correlation": 0.05750200223317657,
+    "without the costs of both sides": 0.05901154004442146
+   }
+  ],
+  "lead of a month by fifths of the score": {
+   "net": {
+    "lowest fifth": -0.007902182526363285,
+    "second": -0.015086053144128902,
+    "third": -0.016424788132635,
+    "fourth": -0.005881606689628753,
+    "best fifth": -0.006167634121330009
+   },
+   "without costs": {
+    "lowest fifth": -0.0024062992941028204,
+    "second": -0.009477850090043044,
+    "third": -0.010890961006838869,
+    "fourth": 0.00022206652708736929,
+    "best fifth": -0.0009463773417005235
+   }
+  },
+  "best fifth less middle three": 0.006296515200800878,
+  "error of that": 0.002829949809958559,
+  "best fifth above the middle three": true
+ }
+}

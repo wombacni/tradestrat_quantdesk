@@ -131,7 +131,32 @@ Row for the data index (for the head): `| [ma_gmx_accounts](ma_gmx_accounts.md) 
 **Gate A was changed a second time, before any figure.** The quant's made-up worlds showed that a rank correlation over all accounts misses skill held by few: a true 20% was stopped in 15 of 40. It now asks for the fifty best against the rest: 8 of 80.
 **The skeptic's second look:** freeze. Without skill the gates let the read be spent in 4 to 14 of 100, more than my table said; SHOWN stays near 0. No fault in the program that changes a figure.
 
-Result: open.
+### Development, October 2023 to December 2024 (frozen at 7e7e360473, each step run once)
+
+**Following the fifty best earned 23% a year on 25,000 dollars; holding the same coins in the usual proportions 24% (without costs), bitcoin with the same money at work 38%.** The gain is the rise of the coins, not the choice of accounts. Both gates passed narrowly, so by the plan the read is due. A pass here is no evidence.
+
+| Step | Asked | Found |
+|---|---|---|
+| A: the fifty best against the other eligible accounts | at least +0.50 points a month of the stake | **+0.55**, error 0.44; above zero in 7 of 15 months; the fifty themselves lose 0.51 a month, the rest 1.06 |
+| | no gate | rank correlation of score and later lead +0.001, error 0.019; before costs the fifty make +0.01 a month; no fifth leads before costs |
+| B: the book's lead over its usual weights from 29 October 2023 | above zero | **+2.3% a year**, 95 in 100: -17% to +23%; with October 2023 counted -1.0% |
+
+| Book, 1 October 2023 to 31 December 2024 | Money a year | Largest loss | Lead a year (whole weeks from 30 October 2023) |
+|---|---|---|---|
+| main form, fully paid | +23.3% | -22.9% | +2.8% (error 10) |
+| costs twice | +9.0% | -30.9% | -11.1% |
+| one hour later | +21.7% | -24.3% | -1.4% |
+| without the best account | +16.8% | -22.8% | -2.6% |
+| with a loan, the same book twice | +46.7% | -45.9% | +5.6% (error 20) |
+
+Longs made +44% a year, shorts lost 21%. Costs 14% a year, 17 orders a day. All tables: [`step_a.md`](../../../../next-level/results/ma_gmx_follow/step_a.md), [`step_b.md`](../../../../next-level/results/ma_gmx_follow/step_b.md).
+
+- **Checker** ([A](../notes/masters-r02_check_a.md), [B](../notes/masters-r02_check_b.md)), own code from the plan. A: his first figures gave a gap of +0.67, after one reading of his was mended +0.548 as ours; both pass. B: his first figures are ours, every day of the book equal.
+- **Skeptic** ([A](../notes/masters-r02_skeptic_a.md), [B](../notes/masters-r02_skeptic_b.md)): no error. "The whole gap is the rest being bad." Fifty accounts dealt at random lead by -21% a year; made-up accounts without skill pass both gates in 4 to 14 of 100. So the choice was probably better than dealing, but that means losing nothing, not earning.
+- **A slip of mine:** I first told the head "+2.8% over the whole span"; it is the mean of the whole weeks from 30 October 2023. Over the whole span it is -1.0%.
+- For `ma_gmx_against` (rejected): the lowest fifth does not go on losing more than others, -0.24 points a month before costs, third best of five.
+
+Result: the read is open.
 
 ## What the next round should do
 
