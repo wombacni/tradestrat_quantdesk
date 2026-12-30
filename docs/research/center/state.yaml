@@ -175,5 +175,13 @@ rounds:
   started: '2026-12-30T12:36:39+00:00'
 - id: models-r05
   department: models
-  stage: scouting
+  stage: closed
   started: '2026-12-30T12:36:39+00:00'
+  outcome: useful_negative
+  feedback: 'Ranking US shares by price, liquid or thin, is closed at the count: at the size the sources leave after
+    2005 the Sharpe ratio stays under 0.5; next a ground whose swing is small by construction.'
+  closed: '2026-12-30T13:05:17+00:00'
+- id: cross_asset-r04
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-30T13:05:17+00:00'

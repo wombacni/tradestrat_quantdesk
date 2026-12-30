@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): ranking US shares by price is closed at the count,** liquid (`ml_us_long_rank`, `ml_us_neutral_rank`, `ml_us_busy_month`) and thin (`ml_us_thin_shares`): at the size the sources leave after 2005 the ratio stays under 0.5. The department rests, but for the January fit and its log row. It starts again with a ground whose swing is small by construction.
+
 **Round 5 (head, 30 December 2026): the recipe of the confirmed coin ranking on US shares since 1999.** What made the coin rule work was not a new signal but many small bets, few inputs with a reason, a slow and cheap way of holding. Until now shares had five usable years and only survivors before them; `ext/sharadar/panel` has 23 years with the vanished companies, and smaller companies before 2016 were never read here.
 
 1. **Two books from one ranking:** (a) long the best and short the worst, equal money on both sides, neutral to market and industry; (b) only the best, against the index and against all shares it could have bought. Fully paid, fixed stakes.

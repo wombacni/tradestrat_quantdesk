@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**Head, 30 December 2026: the plan of a neutral book of calm against lottery-like shares is dropped before it starts.** `models-r05` found the sources: in the shares that are cheap to borrow such rules earned about nothing after 2004 (Drechsler and Drechsler, draft), the return sits where the fee is.
+
 **After round 3 (head, 29 December 2026): the old store was a list of survivors.** With every S&P 500 member priced the best three of the past half year made only the index's money to 2021 (`best_stock_d1`); strong momentum in smaller companies cannot be decided (`mo_small_leaders`). Next: which records on S&P 500 or Nasdaq-100 members before 2016 stand on the same list (inventory by reading, `multi_premium` with its part `mom_div` first), then frozen reruns on `ext/sharadar/panel`. No other form of the best three, no new rule on few names chosen by past strength alone.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.

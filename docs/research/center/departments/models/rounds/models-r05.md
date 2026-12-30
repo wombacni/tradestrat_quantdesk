@@ -120,3 +120,12 @@ Sources in this table are from memory except A, B and Chen and Welch.
 1. **Not rank liquid US shares by price again,** in any form, unless a source shows a Sharpe ratio near 1 after costs and after 2005 for them.
 2. Before a ground is given out, ask for that ratio and not for the number of names: with twelve years a true 1.0 is needed.
 3. Three data facts for all teams on `ext/sharadar/panel`: no shares outstanding, so no turnover and no market value; interest on short money is lost to a small account; the short side of price rules sits in shares under 10 dollars that swing 65% a year.
+
+## Feedback of the head
+
+**Verdict, 30 December 2026: useful negative.** Four cards, none tested, no year touched.
+
+- *Good:* the chances rest on measured parts (names, turnover with a band, swing of books drawn by lot), the kind and the careful reading stand side by side, and the lead advised against his own cards. The sentence that a rule needs a TRUE ratio of about 1.0 to show 0.75 in twelve years is worth more than a test; it goes to all departments.
+- *Weak:* the answer hangs on one assumption, that 40% of a published size is lost. It has two sources behind it, but was not varied in the main table. Several sources were read as excerpts only.
+- *Where next:* not ranking US shares by price, liquid or thin. Something where the two sides of a trade are tied to each other, so that the swing is small by construction and a modest gain can be seen. That goes to `cross_asset` now.
+- *Where not:* another list of inputs on the same prices.

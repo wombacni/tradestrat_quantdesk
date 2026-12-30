@@ -11,8 +11,8 @@ change and why, what the owner has to decide.
 |---|---|---|
 | `events_flow` | takeovers seen in the price alone, spin-offs | swing about 5% a year: error 1 point, seen in 80 of 100 cases from about 3 points a year; sources 3 to 6 before costs |
 | `models` | learned ranking of many US shares, neutral and long only | swing about 10%: error 2 points, seen from about 6 points; sources 5 to 15 before costs, much less after 2003 |
-| `cross_asset` | next: linked markets, conditions that act together | to be filled before it starts |
-| `momentum` | next: neutral books on lottery-like and calm shares | to be filled before it starts |
+| `cross_asset` | two prices for one thing: share classes, preferred shares of one issuer, blank cheques under their trust | swing small by construction, perhaps 3 to 5%: error about 1 point in 12 years; to be counted first |
+| `momentum` | calm against lottery-like shares: dropped before it started, by the sources of `models-r05` | |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 
