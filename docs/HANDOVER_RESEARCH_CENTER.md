@@ -2,6 +2,27 @@
 
 For a new head of research (`/research-center`) without memory of the old session. **The old session has ended its work; everything is yours, the coin depot included.** Older rounds and the state of the desk: [`HANDOVER.md`](HANDOVER.md).
 
+## 0. FIRST: the permission check, while the owner still sits at the laptop
+
+His word, 30 December: the head checks first whether it has every permission it needs in VS Code, so that **no pop-up and no approval comes while he is away.** Do each line once, really and in small, not by reading settings. Nothing of the research starts before it is through.
+
+| Try | How |
+|---|---|
+| Write in the repository, worktree, commit, push of a branch | new worktree, a commit on a test branch, push, delete that branch |
+| Read and write the store, the private clone, the scratch folder | list `$QUANTDESK_STORE/ext/sharadar`, write and delete a file in `ext/`, `git -C $QUANTDESK_STORE/private_site pull` |
+| Python, tests, heavy computation | `research_center.py check`, one test file, `research_center.py run -- <short command>` |
+| GitHub | `gh auth status`, `gh run list` and `gh workflow run coin-rank.yml` in the private repository, reading a pull request and its checks |
+| Load data | `curl` of one small file from `data.binance.vision` and from Amazon's open bucket; a web search and a page read, by the head and by an agent |
+| Agents | one `rc-scout` and one `rc-quant` that each write a file and run a command: **subagents can be asked separately** |
+| Go on alone | a background command that ends after a minute and wakes the session (`research_center.py wait 1`) |
+| Stay awake | `caffeinate -ims` in the background; `pmset -g assertions` shows it. Settings of the Mac he makes himself: no sleep on mains power, no automatic restart for updates |
+| macOS | a prompt for the Documents folder, removable disks or the network can come once per app: let it come now |
+| Remote control | he opens this session on his phone and sends one message |
+| The usage reading | is there a tool for it here? If not, section 4 says how to go on |
+
+**Then tell him in one list what asked for approval, and the exact entry that he can allow. He gives it, the head does not:** it changes no permission mode, no settings file of permissions and no safety check itself, and it does not get a refused action done another way. What stays refused is left out for the week, and work is planned without it.
+If an approval comes up later all the same: put that step aside, go on with other work, and name it to him in one line.
+
 ## 1. The owner's order for the week (30 December 2026)
 
 He is on holiday **until 6 January 2027**, reachable by phone in urgent cases. The laptop stays on; he works by remote control from the phone, and with VS Code and Claude Code.
