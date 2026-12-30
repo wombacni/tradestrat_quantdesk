@@ -1,0 +1,36 @@
+hurried trade on perpetuals 6.79 bp; most a trade may cost for 'twice', by the way gone each day:
+{1.0: 4.34, 0.75: 4.88, 0.5: 5.59, 0.33: 6.18, 0.25: 6.52, 0.14: 7.0}
+  traded through  A bid, 30 min  filled 88%  saved at equal fees -4.71  -> all in on perpetuals 8.9 bp
+  traded through  B bid, 2 h     filled 93%  saved at equal fees -5.55  -> all in on perpetuals 9.5 bp
+  traded through  C close, 2 h   filled 96%  saved at equal fees -3.26  -> all in on perpetuals 7.1 bp
+  touched         A bid, 30 min  filled 94%  saved at equal fees -0.58  -> all in on perpetuals 4.6 bp
+  touched         B bid, 2 h     filled 96%  saved at equal fees -1.00  -> all in on perpetuals 4.9 bp
+  touched         C close, 2 h   filled 99%  saved at equal fees +0.39  -> all in on perpetuals 3.4 bp
+
+swing of the fully paid book, whole way: 17.0% a year
+ way  bp a trade  edge/cost  % a year  swing  loss, middle  loss, 1 in 10  seen 2022-24  seen 23 months  23 months, half the edge
+1.00           4       2.17     20.18  17.01         18.49          29.17         65.93           49.86                      6.36
+1.00           6       1.45     11.56  17.01         22.50          38.37         32.01           24.05                      1.30
+1.00           8       1.09      2.94  17.01         28.97          50.23          8.92            7.99                      0.17
+1.00          10       0.87     -5.68  17.01         40.69          69.10          1.31            1.76                      0.01
+0.75           4       2.44     18.59  16.06         17.60          27.60         64.10           48.29                      8.09
+0.75           6       1.63     12.14  16.06         20.47          33.72         36.91           27.48                      2.53
+0.75           8       1.22      5.70  16.06         24.98          43.11         15.16           12.43                      0.60
+0.75          10       0.98     -0.74  16.06         31.64          55.31          4.22            4.37                      0.11
+0.50           4       2.79     15.34  14.56         16.63          26.65         57.17           42.58                      9.30
+0.50           6       1.86     11.07  14.56         18.59          30.91         37.14           27.65                      4.19
+0.50           8       1.40      6.79  14.56         21.32          36.00         20.13           15.88                      1.64
+0.50          10       1.12      2.52  14.56         25.23          43.38          8.92            7.99                      0.55
+0.33           4       3.09     11.87  13.14         15.88          26.06         46.87           34.68                      9.36
+0.33           6       2.06      9.04  13.14         17.16          28.52         32.52           24.41                      5.29
+0.33           8       1.55      6.20  13.14         18.98          32.75         20.39           16.05                      2.76
+0.33          10       1.24      3.36  13.14         21.16          37.30         11.46            9.83                      1.33
+0.25           4       3.26      9.62  12.20         15.35          25.35         39.00           28.96                      9.00
+0.25           6       2.17      7.49  12.20         16.64          28.18         28.05           21.31                      5.68
+0.25           8       1.63      5.36  12.20         17.98          31.04         18.85           14.99                      3.41
+0.25          10       1.30      3.24  12.20         19.91          34.21         11.79           10.06                      1.95
+0.14           4       3.50      6.08  10.58         14.83          24.93         25.81           19.78                      7.98
+0.14           6       2.33      4.86  10.58         15.28          26.10         19.81           15.65                      5.87
+0.14           8       1.75      3.65  10.58         16.32          28.29         14.74           12.14                      4.23
+0.14          10       1.40      2.43  10.58         17.77          30.95         10.62            9.22                      2.98
+net % a year needed for 80 in 100 over 699 days, whole way: 30.6

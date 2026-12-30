@@ -195,9 +195,57 @@ rounds:
   closed: '2026-12-30T14:28:18+00:00'
 - id: momentum-r04
   department: momentum
-  stage: testing
+  stage: closed
   started: '2026-12-30T13:52:01+00:00'
+  outcome: useful_negative
+  feedback: Chip shares ran on into the close by 9 bp after big moves in 2020 and 2021, but no further when the
+    leveraged funds were larger; after costs little is left, and the single-share form falls with it.
+  closed: '2026-12-30T15:15:23+00:00'
 - id: masters-r04
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-30T14:28:54+00:00'
+  outcome: useful_negative
+  feedback: 'Spreads inside commodity chains: whether stores are full or empty does not tell a gap that closes from
+    one that widens, and the curve shows most of the closing already; no test.'
+  closed: '2026-12-30T14:59:39+00:00'
+- id: crypto-r06
+  department: crypto
+  stage: testing
+  started: '2026-12-30T14:59:39+00:00'
+- id: events_flow-r04
+  department: events_flow
+  stage: closed
+  started: '2026-12-30T15:16:06+00:00'
+  outcome: repeat
+  feedback: 'Withdrawn before it began: shares thrown out of an index had been dropped twice (ev04, LT42); the head''s
+    own direction, no work was spent.'
+  closed: '2026-12-30T15:16:50+00:00'
+- id: cross_asset-r05
+  department: cross_asset
+  stage: closed
+  started: '2026-12-30T15:16:50+00:00'
+  outcome: useful_negative
+  feedback: The three coin books stacked on an index held in full would lead it by 1 to 1.7 points a year at careful
+    gains, all of it borrowed and not provable in less than 25 years; multi_premium keeps the word Passed.
+  closed: '2026-12-30T15:35:52+00:00'
+- id: momentum-r05
+  department: momentum
+  stage: closed
+  started: '2026-12-30T15:35:52+00:00'
+  outcome: not_decidable
+  feedback: 'Strength split by the crowd''s attention (page views of Wikipedia): no source gives a size, the nearest
+    points the other way, too few coins have an article; nothing was loaded.'
+  closed: '2026-12-30T15:50:33+00:00'
+- id: models-r06
+  department: models
+  stage: closed
+  started: '2026-12-30T15:50:33+00:00'
+  outcome: useful_negative
+  feedback: '175 published stock signals held together: 0.62 before costs a day later, nothing after costs, next
+    to nothing since 2017 even before them; US shares ranked by published signals are closed.'
+  closed: '2026-12-30T16:24:01+00:00'
+- id: masters-r05
+  department: masters
+  stage: scouting
+  started: '2026-12-30T16:25:39+00:00'

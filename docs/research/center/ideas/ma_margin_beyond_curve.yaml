@@ -1,0 +1,24 @@
+id: ma_margin_beyond_curve
+department: masters
+title: Energy margins only as far as the curve does not promise their return already
+thesis: >-
+  Heating oil and gasoline against crude, gasoil against Brent. When a refining margin stands far from its level of the season, refiners change their runs and the gap closes within weeks. The later delivery months
+  know that. So the bet is not the wide gap but the part of its closing that later months do not yet show; bet on closing only there, equal risk for each margin.
+who_pays: Buyers of heating oil or gasoline who must have it this month, and refiners who lock in a margin whatever the price; the first reason holds with an empty store only.
+source: >-
+  Girma and Paulson 1999 (abstract, no figure); Dempster, Medova, Tang 2006 (half-life about six months, 1984 to 2005, parts read); Gottlieb 2017, bachelor thesis (rules fitted to 2011: crack trades of about +6,100 dollars
+  turned to -1,300 and -2,600 in 2012 to 2016). Nobody found closing speed by the state of the store (notes/masters-r04_processing.md).
+nearest: [pairs_vecm, idea_x4_19, line_futures_trend_carry]
+new: Goods tied by a refinery, matched delivery months, settlements of the same minute, and the curve's own forecast taken off first.
+data: >-
+  EIA settlements of contracts 1 to 4 (crude 1983, heating oil 1980, gasoline 2005) and last samples (gasoline 1985, gasoil and Brent 1989). Separate wide gaps to 2005 with full and empty store: heating oil 20 and 40, gasoline 23 and 38,
+  gasoil 19 and 21; 2006 to 2021: 18 and 5, 25 and 8, 18 and 13. With WTI against Brent four series, worth 3 independent ones. Level's half-life to 2005 3 to 6 weeks, NO clear difference between full and empty store (3.4 and 3.0; 3.7 and 4.9; 5.6 and 4.9).
+  Of a gap of 1.00 in the first heating oil contract the third shows 0.52 on the same day; nine weeks later the first stands at 0.36. So at most a sixth of a gap is left to earn, with the season's mean known afterwards.
+chances: >-
+  No source with a ratio. By arithmetic from these levels at best 0.4 to 0.5 before costs for the three together, half of it without hindsight: 48 to 60 in 100 and 20 in 100. Measured 0.75 or more: 10 to 15 in 100 at best.
+  Two or three single orders, no listed spread price found; a minute between the legs moves crude by about 0.1% to either side, as much as the whole cost. Swing of one lot 14,000 to 15,000 dollars a year: too large for 100,000 dollars with three margins.
+  Largest loss 25 to 35% at a swing of 10%; hurricanes, winters, April 2020.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: the later delivery months already show most of the closing, and full or empty stores make no difference to its speed; 20 in 100 without hindsight."
+kb:
+date: 2026-12-30

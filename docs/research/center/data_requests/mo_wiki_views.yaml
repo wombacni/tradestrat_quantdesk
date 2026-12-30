@@ -1,0 +1,26 @@
+id: mo_wiki_views
+department: momentum
+source: Wikimedia Foundation, daily page views per article (pageview_complete dumps; the same figures through the Pageviews REST interface)
+url: https://dumps.wikimedia.org/other/pageview_complete/
+terms: >
+  Read 30 December 2026. Figures: "All Analytics datasets are available under the Creative Commons CC0 public domain dedication" (dumps.wikimedia.org/legal.html).
+  Dumps front page: "we are now enforcing the Wikimedia Foundation User-Agent Policy for dumps downloads", 3 connections per IP, clients that do not respect it may be blocked.
+  User-Agent policy: a bot should send an agent string "supplying some way of contacting you" (email, website or wiki user name).
+  API Usage Guidelines: an operator "must: Follow the User-Agent policy". Robot policy: "Honor every directive in our robots.txt".
+  So a contact is a written condition of both routes. No account, no key, no payment.
+  robots.txt: en.wikipedia.org disallows /w/ and /api/; query.wikidata.org disallows /sparql. Those two are not to be called by us.
+steps: >
+  Needs the owner: a contact to put in the agent string (a throwaway mail address or a wiki user name). Without it nothing is downloaded or called.
+  With it, step 1: one daily file (443 to 500 MB) into scratch, checked against the Pageviews interface for some titles; renames and zero days tested.
+  Step 2: monthly "user" files one at a time, only the rows of the mapped articles kept, the file removed from scratch after its extract.
+size_gb: 8   # stated by the listing: one monthly user file in flight is 2.4 to 5.4 GB (138 months, roughly 500 GB streamed). Kept extract for 6,000 articles: under 1 GB (arithmetic, not measured).
+needed_for: [mo_wiki_coins, mo_wiki_shares]
+point_in_time: >
+  A day is out at about 03:00 to 04:30 UTC of the next day (listing times, December 2026), so day D is not known at 00:00 to 01:00 of D+1. Old files have been rebuilt (dated 2020 and 2021), so history is not as first published.
+  Past figures are rewritten when the bot filter changes (March to August 2025, December 2025 to May 2026, June to October 2026).
+  The design years (to 2024 and 2021) carry no "automated" filter before 29 April 2020 and undercount from June 2021 to January 2022.
+dead_names: articles of vanished coins and companies stay, but under the title of the day; renamed articles have one series per title
+second_source: the Pageviews REST interface against the dumps (same maker, so it checks our reading, not the figure)
+status: refused
+decision: "Head, 30 Dec 2026: not needed, both ideas behind it were rejected at the count. The source is good and free (CC0) but asks programs for a contact; that would need the owner's word."
+date: 2026-12-30

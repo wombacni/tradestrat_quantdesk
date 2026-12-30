@@ -1,0 +1,16 @@
+id: ma_grades_and_metals
+department: masters
+title: Two grades or places of one good, and metals that share a use
+thesis: WTI against Brent, Kansas against Chicago wheat, platinum against gold and palladium, gold against silver; bet that a wide gap closes when ships, mills or factories can switch.
+who_pays: Whoever needs exactly this grade in this place now.
+source: Dunis, Laws, Evans 2006 (abstract, 26% a year, base not stated); Bueyueksahin and others 2012 (the tie between WTI and Brent broke in 2010 while Cushing had no way out). Nothing on wheat or metals found.
+nearest: [pairs_coint, ma_margin_beyond_curve]
+new: Never looked at here.
+data: >-
+  Kansas and Chicago with matched months on 57% of the days, no wide gap that can be measured before 2006 and 13 after; Minneapolis is not in the store. Metals: half-life of the level two and a half to five years,
+  3 to 8 wide gaps each in 2006 to 2021. WTI and Brent: 51 wide gaps to 2005, 55 later, one single pair, and its level moved for years after 2010.
+chances: One pair with a changing level and three without cases. Under 20 in 100. As a hedge between grades the largest loss has no bound that nature sets.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: too few cases, Minneapolis wheat is missing."
+kb:
+date: 2026-12-30

@@ -1,0 +1,20 @@
+id: cr_binance_trades
+department: crypto
+source: Binance public archive, USD-margined perpetuals, daily files of aggregated trades (aggTrades) and of the best bid and offer (bookTicker)
+url: https://data.binance.vision/?prefix=data/futures/um/daily/
+terms: >-
+  Already a source of the desk (docs/research/next-level/data/crypto_archive.md, terms v1.1 of 21 December 2026 and FAQ as read there): CC BY-NC-SA 4.0 with permission for trading one's own funds,
+  automated download allowed, no key, no account, no passing on. robots.txt of the archive host: none (looked up 30 December 2026). Stop on 403, 418, 429 or 451.
+size_gb: 6.6
+needed_for: [cr_patient_orders, cr_patient_day_rank]
+steps: >-
+  Only the files named in departments/crypto/notes/crypto-r06_draw.csv, drawn by lot: 1,296 coin-days on 72 days of 2022 to 2024. Trades 3.5 GB (1,295 files; one of 13 May 2022 does not exist),
+  best prices 3.0 GB (126 files, only 16 May 2023 to 30 March 2024). Sizes from the public listing, no file opened. Into the new folder ext/cr_binance_trades, each file checked against its published checksum.
+  First 20 coin-days with both kinds, to test the rebuilt best price; the rest only if that test passes. Reduced to trades with time, price, quantity and side, and best prices at each change; raw files deleted by the
+  loader that fetched them once the reduced rows agree with them. Finished before 1 January 2027, noon UTC, or paused until the head says that the January fit is done.
+point_in_time: trades and quotes carry the exchange's time in milliseconds; files are sometimes replaced later, the checksum of the day is kept
+dead_names: yes, ended contracts stay in the archive and are in the draw
+second_source: 5-minute bars of the same contracts in the store (high, low, traded value, share bought); trades against bookTicker on 126 coin-days
+status: approved
+decision: "Head, 30 Dec 2026: approved in the smaller form after step 0: only the 126 coin-days that have best prices too, 3.4 GB instead of 6.6, first 20 as a trial. Done before 1 January noon UTC or paused. Raw files deleted by the loader that fetched them once the reduced rows are checked."
+date: 2026-12-30

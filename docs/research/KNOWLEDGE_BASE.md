@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
 | Pre-registered follow-up tests | 63 | 4 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 74 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 76 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **302** | **5** |
+| **All entries** | **304** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -43,7 +43,7 @@ and live results have to confirm it.
 | `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026 | Three coins brought more than half of the gain of 2025 and 2026, and coins first listed in those years most of it. The ranking of the coins got weaker over 2025 and 2026. It is not shown that the learning adds anything to eight simple known signals. Tested on one exchange only. No other data repeats it. Largest loss 11%. A fair expectation is 6 to 7% a year, not the 22% of the test. Its simple signals lost 9% a year from 2022 to 2024 on the days when the rule leaves a coin out. It needs at least 25 coins to choose from and had 31 to 35 in December 2026. | A simulated depot of its own runs since 29 December 2026. |
 | `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short. The trend book only | Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%. On 57 futures markets the same rule kept almost nothing after costs. It is not shown to be more than the trend of Bitcoin. At fees of 25 hundredths of a percent a side little is left. It needs the low fees of an exchange. Largest loss 16% in 2025 and 2026. | Runs in our simulated account since 22 December 2026, with prices of another exchange. |
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid. The book of American demand only | The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026. The gain of 2025 and 2026 came from bets on falling coins in a falling market. Without its ten best days little of the later gain is left. At fees of 25 hundredths of a percent a side nothing is left. Largest loss 11% in 2025 and 2026. A fair expectation is little or no gain. | Runs in a simulated depot of its own since 28 December 2026. |
-| `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. | No depot: the owner decided against one on 29 December 2026. |
+| `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. One part, about 8% of the book, was built to 2016 on a list that lacks vanished companies. Without that part the figures are the same. | No depot: the owner decided against one on 29 December 2026. |
 | `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | The lead for the risk taken is small and within luck. It earned less money than the Nasdaq-100 in both periods: 18% against 21% a year since 2019. The gain is a smaller fall. The long lead comes from the 1970s. From 1975 to 2004 the mix was behind the Nasdaq. With the broad US market instead of the Nasdaq there was no lead. The later years were publicly known when the rule was chosen. Largest loss 34% since 2004, 48% in the years before. | none |
 <!-- /KB -->
 
@@ -422,7 +422,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 4 | 3 |  | 5 |  | 12 |
+| Sessions: overnight, last half hour, intraday momentum |  | 4 | 4 |  | 5 |  | 13 |
 | Calendar and flow effects |  | 5 | 7 |  | 13 |  | 25 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -431,7 +431,7 @@ Counts:
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 4 | 3 |  | 1 |  | 8 |
 | Carry |  |  | 4 |  | 3 |  | 7 |
-| Stock selection on fundamentals and published signals |  | 7 | 6 | 1 | 21 |  | 35 |
+| Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
 | Machine learning |  | 9 | 1 |  | 2 |  | 12 |
@@ -595,6 +595,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `x_intraday_momentum_us` | Intraday momentum on SPY and QQQ (last half hour) (review team F) | exploratory | First half hour signal: SPY -0.6 bp a trade gross, QQQ +0.7 bp; net Sharpe -1.21 and -0.56. Rest-of-day signal: 1.0 and 1.7 bp gross (t 1.2 and 1.6). | nothing | no edge before costs |
 | `x_dax_last_half_hour` | DAX last-half-hour momentum (review team F) | exploratory | Rest-of-day signal: 2.6 bp gross (t 4.8). Net Sharpe filled one minute later: 0.83 [0.10, 1.55] at 1.5 points, 0.51 without 2020, -0.07 at 3 points;… | at most one pre-registered test, only if the owner will trade futures | costs take it |
 | `ef_gap_auction` | Orders in the opening auction against an overnight move, closed in the closing auction | pre-registered test | -13.40 [-24.70, -2.20] lead of both legs over like stocks after cost, bp a day (95% interval) | AGAINST by the frozen plan; Tier C. All five conditions for a read missed. Excludes a lead above about 5 bp b… | no edge before costs |
+| `mo_semis_close` | Semiconductor shares into the close on days when the triple semiconductor funds had to tr… | exploratory | -0.10 [-4.70, 4.50] size slope, bp for an average order, before costs | Gate closed: two of four conditions fixed before the run were missed, both because of the size slope. The run… | a simpler rule does as well |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 
@@ -739,6 +740,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `pre_announce_d1` | Rerun of pre_announce on the checked panel, reused tickers cut | pre-registered test | 0.82 [0.23, 1.63] points a year, one-year cell, reused tickers cut minus not cut | Unchanged in the headline cell; the average of both cells is open (better or unchanged by delisting table, wi… | not a failure (measurement or open) |
 | `ef_results_fall_short` | Short sale of stocks down a tenth on bad results, with a waiting order | exploratory | 31.10 [-3.60, 65.80] return a signal after 7 bp of cost, a signal not filled counts as zero, bp | Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against… | needed a price nobody could trade at |
 | `ef_deal_pins` | Takeover targets recognised from price and volume alone, held to the payment | exploratory | 0.42 [-0.03, 0.87] form A, gain a month over T-bills after costs on the whole account, % | Not dropped, not shown: all five conditions fixed before the run were met, the Sharpe ratio of 0.75 asked for… | the sample cannot decide |
+| `ml_signal_crowd` | Published US stock signals joined into one book, each counted from the year after its pap… | exploratory | Before costs, 2005 to 2021: 1.7% a year at 2.4% swing, Sharpe ratio 0.73 (a day later 0.62; 95% range with blocks of six months 0.02 to 1.22), 0.79 a… | Screened, no tier. Closed at the first gate by a table fixed before the figures. Form A was rebuilt by a seco… | costs take it |
 
 Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: needs data); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 

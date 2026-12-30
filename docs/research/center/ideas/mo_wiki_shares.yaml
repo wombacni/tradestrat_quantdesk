@@ -1,0 +1,21 @@
+id: mo_wiki_shares
+department: momentum
+title: Among US shares that rose, buy those nobody reads about and sell those everybody reads about
+thesis: >-
+  Each month take the fifth of US shares that rose most over a year (without the last month). Split them by the readers of the company's article against its own past and against what the move and the volume usually draw.
+  Buy the quiet third, sell the loud third, held a month, fixed stakes, fully paid.
+who_pays: Private buyers who meet a share because it is talked about.
+source: >-
+  None splits strength by page views. Hou, Peng, Xiong 2009 (part): 49 bp a month in the lowest fifth by turnover, 138 in the highest, 1964 to 2005, so the OPPOSITE direction. The other way round with news as the measure: Chen, He, Tao, Yu 2023 (search summary only).
+  Closest: a replication with page views, 2015 to 2026 (github.com/IoakeimKyrgiafinis/wikiattention, README, not reviewed): 5.8% a year at best before costs, -9.5% after; views do not foretell returns (p 0.24 and 0.19).
+nearest: [mo_small_leaders, best_stock_d1, ml_us_neutral_rank, SW13, P04]
+new: The number of readers.
+data: >-
+  Not loaded, as for mo_wiki_coins. Prices: ext/sharadar/panel, about 2,300 names a month above 2 million dollars a day in 2015 to 2021, 28% of the names of 2015 gone by 2021 (count of models-r05). Share with an article, living and dead: not known.
+  Page views of the US are 5 to 21% too low from June 2021 to January 2022 by a known loss.
+chances: >-
+  Arithmetic, 6.5 years: at 0.30% a month (upper end of the judgement) 0.2% a year after costs, seen in 6 of 100; at half that -0.7%. Even the full 0.89% a month of 1964 to 2005 gives 3.7% a year fully paid and is seen in 48 to 77.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: 0.2% a year is left after costs at the size hoped for, seen in 6 of 100 cases."
+kb:
+date: 2026-12-30

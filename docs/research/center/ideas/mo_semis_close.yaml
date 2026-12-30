@@ -15,7 +15,7 @@ data: >-
 chances: >-
   With the pass rule of the plan (second version, 30 December 2026) the gate opens in 75 of 100 cases if the order pushes by 7 bp, the source's size, in 32 at 5 bp and in 10 at 3.5 bp; in 3 to 6 if semiconductors only drift without any order. The first card said 97 and 54; that was for one figure alone.
   As a trade of its own it is poor: about 4 bp of cost for both sides.
-status: approved
+status: tested
 decision: "Approved by the head, 30 Dec 2026, as the gate: open years, 150 days, orders of a quarter of the usual last half hour, 97 in 100 at 7 bp. If the forced order is not seen here, it is not worth a closed year."
-kb:
+kb: mo_semis_close
 date: 2026-12-30

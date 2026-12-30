@@ -1,0 +1,286 @@
+{
+ "header": "REAL: mo_semis_close, the one run of the gate (momentum-r04). In bp, in the direction of SOXX's move, before costs.",
+ "time": "2026-12-30T14:49:18Z",
+ "span": [
+  "2020-01-02",
+  "2021-12-31"
+ ],
+ "open": false,
+ "conditions": {
+  "1 main figure large enough": true,
+  "2 size slope": false,
+  "3 matched difference": true,
+  "4 all three without the spring of 2020": false
+ },
+ "rule": {
+  "all days": {
+   "main": {
+    "value": 9.037365822392387,
+    "error": 2.014800358662289,
+    "t": 4.485489484622027,
+    "days": 148
+   },
+   "size_slope": {
+    "value": -0.09767426828407168,
+    "error": 2.3279951222575535,
+    "t": -0.04195638871844065,
+    "days": 148
+   },
+   "less_matched": {
+    "value": 11.515510422264937,
+    "error": 2.8147225964928984,
+    "t": 4.091170631384097,
+    "days": 148
+   }
+  },
+  "without the spring of 2020": {
+   "main": {
+    "value": 9.374359175388252,
+    "error": 1.7486557200651003,
+    "t": 5.360894696320929,
+    "days": 111
+   },
+   "size_slope": {
+    "value": -0.3612723828580958,
+    "error": 2.49727504901726,
+    "t": -0.14466663694103918,
+    "days": 111
+   },
+   "less_matched": {
+    "value": 9.579661367353312,
+    "error": 2.093275722022599,
+    "t": 4.576397302356852,
+    "days": 111
+   }
+  }
+ },
+ "described": {
+  "rises only": {
+   "main": {
+    "value": 9.163342997866428,
+    "error": 2.4373327200495623,
+    "t": 3.759578215353419,
+    "days": 84
+   },
+   "size_slope": {
+    "value": -0.8620534790028477,
+    "error": 2.221245491864138,
+    "t": -0.38809464427067253,
+    "days": 84
+   },
+   "less_matched": {
+    "value": 7.804458779173527,
+    "error": 3.4543375558852345,
+    "t": 2.2593214047297985,
+    "days": 84
+   }
+  },
+  "falls only": {
+   "main": {
+    "value": 8.872020779582705,
+    "error": 3.410413496163235,
+    "t": 2.6014501729962825,
+    "days": 64
+   },
+   "size_slope": {
+    "value": 0.07811159628305776,
+    "error": 3.728758179059829,
+    "t": 0.020948421037792497,
+    "days": 64
+   },
+   "less_matched": {
+    "value": 16.38626570382241,
+    "error": 4.631704790806102,
+    "t": 3.537847605561783,
+    "days": 64
+   }
+  },
+  "year 2020": {
+   "main": {
+    "value": 7.427230514618635,
+    "error": 3.147717906013787,
+    "t": 2.3595603978452897,
+    "days": 82
+   },
+   "size_slope": {
+    "value": 2.9423269594634465,
+    "error": 5.37528833907107,
+    "t": 0.5473803029461158,
+    "days": 82
+   },
+   "less_matched": {
+    "value": 11.893278226058527,
+    "error": 4.510827987348245,
+    "t": 2.6366064632515864,
+    "days": 82
+   }
+  },
+  "year 2021": {
+   "main": {
+    "value": 11.03783696235371,
+    "error": 2.2661105929960974,
+    "t": 4.87082889796664,
+    "days": 66
+   },
+   "size_slope": {
+    "value": -0.4604351608130059,
+    "error": 3.5633403242176165,
+    "t": -0.12921447824776636,
+    "days": 66
+   },
+   "less_matched": {
+    "value": 11.04616254482442,
+    "error": 2.9443425824205316,
+    "t": 3.7516566892645407,
+    "days": 66
+   }
+  },
+  "larger less smaller orders of the day": {
+   "difference": {
+    "value": 3.7889012400182565,
+    "error": 1.3146014607770231,
+    "t": 2.8821672218276295,
+    "days": 148
+   }
+  },
+  "after costs of 4 bp": {
+   "main": {
+    "value": 5.037365822392385,
+    "error": 2.014800358662289,
+    "t": 2.500181122529135,
+    "days": 148
+   }
+  },
+  "after costs of 8 bp": {
+   "main": {
+    "value": 1.0373658223923845,
+    "error": 2.014800358662289,
+    "t": 0.5148727604362426,
+    "days": 148
+   }
+  },
+  "without the five best days": {
+   "main": {
+    "value": 6.523571877962009,
+    "error": 1.6642805147507505,
+    "t": 3.919755005326735,
+    "days": 143
+   }
+  },
+  "slope with all days alike": {
+   "size_slope": {
+    "value": 0.3433472963398578,
+    "error": 3.2120328193331473,
+    "t": 0.1068940809923419,
+    "days": 148
+   }
+  },
+  "slope without taking out thinness x move": {
+   "size_slope": {
+    "value": 1.8013081391994892,
+    "error": 1.7156092728149732,
+    "t": 1.0499524383217522,
+    "days": 148
+   }
+  },
+  "slope with sizes rebuilt from flows": {
+   "size_slope": {
+    "value": -1.078936672823213,
+    "error": 2.809143520633297,
+    "t": -0.3840802952566753,
+    "days": 148
+   }
+  },
+  "errors by week": {
+   "main": {
+    "value": 9.037365822392387,
+    "error": 1.8995984518535483,
+    "t": 4.757513785913073,
+    "days": 148
+   },
+   "size_slope": {
+    "value": -0.09767426828407168,
+    "error": 2.085260188162206,
+    "t": -0.04684032661178581,
+    "days": 148
+   },
+   "less_matched": {
+    "value": 11.515510422264937,
+    "error": 2.7211788041074287,
+    "t": 4.231809539631531,
+    "days": 148
+   }
+  },
+  "members less software shares, both over 2% the same way": {
+   "difference": {
+    "value": 11.480927799212212,
+    "error": 3.874502704079801,
+    "t": 2.963200357847975,
+    "days": 71
+   }
+  },
+  "2016 to August 2019, no slope": {
+   "main": {
+    "value": 1.0017687477457158,
+    "error": 1.2806743505388731,
+    "t": 0.7822197323809902,
+    "days": 145
+   },
+   "less_matched": {
+    "value": 5.3465448747144375,
+    "error": 1.3644333398082404,
+    "t": 3.918509405132133,
+    "days": 145
+   }
+  }
+ },
+ "counts": {
+  "days": 148,
+  "days 2020": 82,
+  "days 2021": 66,
+  "members ever": 39,
+  "members with bars": 33,
+  "members with a case": 32,
+  "cases": 4101,
+  "members a day (median)": 28.0,
+  "fewest members on a day": 27,
+  "pool a day (median)": 462.0,
+  "days with software": 71,
+  "worst gap to the matched shares, points (median)": 0.033,
+  "cases whose price at 15:40 is over 30% from the last close": 1,
+  "the same in the pool": 36,
+  "cases whose entry is over 20% from the official close, either way": 0,
+  "the same in the pool ": 1,
+  "days in the spring of 2020": 37,
+  "order / usual half hour (median)": 0.216,
+  "the same with rebuilt sizes": 0.261,
+  "days after the last month with known flows": 11
+ },
+ "counts_early": {
+  "days": 145,
+  "days 2016": 34,
+  "days 2017": 17,
+  "days 2018": 53,
+  "days 2019": 41,
+  "members ever": 30,
+  "members with bars": 28,
+  "members with a case": 28,
+  "cases": 4059,
+  "members a day (median)": 28.0,
+  "fewest members on a day": 27,
+  "pool a day (median)": 434.0,
+  "days with software": 55,
+  "worst gap to the matched shares, points (median)": 0.027,
+  "cases whose price at 15:40 is over 30% from the last close": 1,
+  "the same in the pool": 2,
+  "cases whose entry is over 20% from the official close, either way": 0,
+  "the same in the pool ": 0,
+  "pool rows left out, another share under the label": 42
+ },
+ "fingerprint": "8adff1a70abd3a119303dc378f848945041a7d7501f54716f35f122b822c85ff",
+ "sums": {
+  "r04_gate_run.py": "bbfd462e35d932218b414c8a7698d7f5c5b8aa56c1619c485af0f1eff7534850",
+  "mo_semis_close.yaml": "94553d812fef2ae4ddd7057745affcae57289d7ec82d5b0b36a616d835b88a72"
+ },
+ "commit": "8cccf628"
+}

@@ -147,7 +147,7 @@ to 2021-12-31, coins to 2024-12-31. "Nearest" = closest of the screened ideas.
 
 | Id | Thesis and who pays | Data | Evidence [mem] | Nearest, difference | Trades | Exec | Prior |
 |---|---|---|---|---|---|---|---|
-| N28 | Limit orders instead of market orders for signals that are positive before cost (coin model ranks, IN42, IS): the hurried side pays the spread | `alpaca_minutes`, `crypto_archive` 5-minute and trades | adverse selection usually takes it back | `co15`, `mom_fill`: clock time only. **Needs the owner: the crypto plan allows no second inputs on these years; a cost model, not a new signal** | - | Y | low-medium (saving), not a strategy |
+| N28 | **Run on 27 December 2026 and dropped (catalogue, row `N28`).** Limit orders instead of market orders for signals that are positive before cost (coin model ranks, IN42, IS): the hurried side pays the spread | `alpaca_minutes`, `crypto_archive` 5-minute and trades | adverse selection usually takes it back | `co15`, `mom_fill`: clock time only. **Needs the owner: the crypto plan allows no second inputs on these years; a cost model, not a new signal** | - | Y | low-medium (saving), not a strategy |
 | N29 | Holding bands and slower turnover on the three passing coin rankers (7 bp a day gross, books lose) | stored model fits (`nl_results/crypto_models`) | Garleanu, Pedersen 2013 | programme ran fixed books. **Seen data; needs the owner** | daily | Y | low |
 | N30 | Token unlocks, delistings, stablecoin supply, implied-volatility sizing | **not in the store** (LT38, co26, co24, co33) | scout | - | - | Y | needs data |
 

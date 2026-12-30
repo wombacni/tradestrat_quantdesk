@@ -1,0 +1,29 @@
+id: ma_near_far_store
+department: masters
+title: Near against far delivery of eight goods, side chosen by how full the store is
+thesis: >-
+  In corn, soybeans, Chicago wheat, live cattle, hogs, natural gas, sugar and cotton hold two delivery months of the same good against each other. Store full (near below far):
+  short the near, long the far, because holders of the near month pay storage and interest at every roll. Near already as far below as it has been in five years (the floor): nothing,
+  there is little left to win and a squeeze to lose. Store empty (near above far): long the near, short the far. Each good gets the same risk. Out of the near month before notice of delivery.
+who_pays: >-
+  Funds and other buyers who sit in the near month and roll by the calendar, and producers who sell the far month forward whatever it costs. They pay for being where they need or want to be.
+  For the empty store nobody has shown a payer in the spread itself; that half is theory (Working, storage) and not a source.
+source: >-
+  Bianchi, Fan, Miffre, Zhang 2023 (arXiv 2308.00383), table 1, read by the lead: long near, short fourth month, 1992 to June 2019, before costs: wheat -6.1% (t -2.7), corn -3.9% (t -2.3),
+  hogs -7.0% (t -1.5), live cattle -1.1%, cotton -1.5%, soybeans +0.4%; all 21 goods in one book only -0.46% a year, not different from zero. Szymanowska and others 2014 (abstract): premia between
+  delivery months 1 to 3% a year before costs. Nobody read has measured the gain by the state of the store (notes/masters-r04_calendar_cost.md).
+nearest: [x_futures_eight_signals, ff_t2, x_futures_premia_check, line_futures_trend_carry]
+new: Both legs in one good, so no view on prices and no ranking between markets; the store decides the side; never looked at here.
+data: >-
+  ext/futures_proxies by delivery month: grains and sugar from 1970, soybeans 1981, gas 1994 (settlements), to 2021. Chosen by cost against swing on years to 2005 alone. The eight move independently (worth 7 to 8).
+  Store empty on 14 to 51% of the days to 2005. Swing with an empty store about twice that with a full one (wheat 19 against 6%, gas 25 against 10%, corn 9 against 6%).
+  Stays at the floor: 174 to 2005, 221 later. Last samples, not settlements, for all but gas; after 2005 they are noisy from day to day.
+chances: >-
+  Cost: one listed spread order, measured by Ma and others 2026 for corn, soybeans, live cattle, hogs (1.1 to 2.2 ticks), assumed for the other four (1.5 to 5 ticks); 5 to 17 bp a round trip, 0.2 off the book's
+  Sharpe ratio, 0.34 with two single orders. Source's size carried over to an always short near month: ratio 0.57 before costs, 0.4 after; half size 0.1. Seen in 2006 to 2021: 45 to 48 in 100 at full size, 11 at half.
+  Measured 0.75 or more: 8 in 100 at full size. At a swing of 10%: 1 to 4% a year over T-bills, largest loss 20 to 30%, single worst week about 7% (wheat, 14 usual weeks in one). No link with stocks (correlation -0.03 to 0.06).
+  One contract a good fits 100,000 dollars (swing about 7,400). Fully paid without a loan the swing is 1.4% and the gain about half a per cent a year.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: with the store read from the slope of the curve the rule is carry inside one good, near the line the owner closed; 11 in 100 at half size, half a per cent a year fully paid."
+kb:
+date: 2026-12-30

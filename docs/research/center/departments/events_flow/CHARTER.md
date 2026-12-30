@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**Round 4 (head, 30 December 2026) was withdrawn on the day it was given out: a repeat, and the head's own fault.** Shares thrown out of an index: `ev04` (+1.6 points a year, t 0.3) and `LT42` (3.8 points a year behind small value, largest loss 69 against 46%) had dropped it, and the seller of the idea himself finds no lead in the last ten years. The department rests.
+
 **After round 3 (head, 30 December 2026): the department rests until there are dated deal documents.** Takeovers can be seen from price and volume alone (91 of 100), but calm shares without a jump earned as much on the same days (`ef_deal_pins`), so there is no sign of a pay for waiting. No other wait, exit or number of places on the same prices. The daily bills of `ext/french` are rounded: use them for means over many years, not for single years.
 
 **Round 3 (head, 30 December 2026): deals and separations seen without a text.** New ground: `ext/sharadar/panel`, US common shares from 1999 with the vanished ones, about 6,200 companies that ended by being paid out. Market-neutral books first, high return where the reason carries it.

@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Round `crypto-r06`, stage `testing`: step 0 run and recomputed, 30 December 2026: PASSES by its rule (kind reading 2.2 to 3.4 bp a trade, bar 4.8; strict 5.1 to 6.3, hurried 6.6). The head ordered the small step 1 (126 coin-days, 3.4 GB, 20 first; gate unchanged; no further word needed between the skeptic's "run" and the figure). Plan: section "Plan of step 1, version 2", mended after the skeptic (`notes/crypto-r06_skeptic_plan.md`: "run after mending"). His H1 to H3 touch the headline or the figure judged, and the head said yes to all three (H3 with a condition, written into the plan). Trial passed on 20 of 20; quant (`r06_queue.py`) and checker (`r06_check_queue.py`) are built and wait for `r06_load.py all`; then `replay`, `figures` and `run`, `report`. GO given 30 December 2026: `rc-data` adds the clock test, loads the trial, checks; stop and report to the head if the trial shows a fault that touches the plan. Loader ready and tested (`scripts/research/center/crypto/r06_load.py`, `tests/test_cr_binance_trades.py`, sheet `cr_binance_trades.md` as a draft). State of the loading: `r06_load.py status`.**
+Page `rounds/crypto-r06.md`, "Result of step 0" and "What step 0 changes in step 1".
+Found: `N28` was run on 27 December on spot; the saving is nearly all fee; about 1.0 bp of the kindness cannot happen; what is left hangs on 2.2% of the orders.
+Files: cards `cr_patient_orders`, `cr_patient_day_rank`; request `cr_binance_trades`; notes `crypto-r06_literature.md`, `_draw.csv`, `_chances.txt`, `_step0.txt`, `_step0_build.md`, `_checker.md`; code `r06_draw.py`, `r06_chances.py`, `r06_step0.py`, `r06_check.py`; `tests/test_cr_patient_step0.py`.
+Next, on the head's word on H1 to H3: loader gets the clock test (d) of the trial and (b) over the coin-days that pass; `r06_load.py trial`, `check`; if the limits hold, `all`; `rc-quant` and `rc-checker` side by side from version 2; the one figure against the gate; `r06_chances.py` at the measured cost. Met: stop, report. Missed: draft entry, close both cards. No heavy work from 1 January noon UTC until he says the January fit is done.
+
 **Round `crypto-r05`, stage `scouting`: finished, 29 December 2026; it waits for the head's word on `cr_crowd_heads`. Nobody runs.** Page `rounds/crypto-r05.md` ("The five answers"). Lead's advice: no read, reject; no second card.
 Files: notes `crypto-r05_count.txt`, `_power.txt`, `_check.md`, `_age.txt`, `_literature.md`; code `r05_crowd.py`, `r05_power.py`, `r05_check.py`, `r05_age.py`; card; four rows in `trials.csv`. No price or return of 2025 or 2026 was opened, no holding joined to a price: **the days stay unread for this question.**
 If the head orders a test all the same: main form as fixed on the page, plan first, then skeptic, freeze, one read; ask in the plan what is left after last week's return and funding.
@@ -36,6 +42,9 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead (r06): step 1 planned, attacked, mended to version 2; three points to the head; loader ready, nothing loaded.
+- 30 Dec 2026, lead (r06): step 0 planned, built, recomputed, written down; passes by the kind reading; report to the head.
+- 30 Dec 2026, lead (r06): memory searched, `N28` found, one scout, days drawn, sizes listed, chances and gate written, report to the head.
 - 29 Dec 2026, lead (r05): counts, recomputation and literature in, five answers and card written, report to the head.
 - 29 Dec 2026, lead (r05): handbook, results, lessons read, nine searches, page opened, measure fixed, quant, checker and scout briefed.
 - 29 Dec 2026, lead (r04): data loaded, releases and drawn steps compared, count and chances done, page and card written, report to the head.

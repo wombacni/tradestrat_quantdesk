@@ -1,0 +1,88 @@
+COST as a listed spread at one tick, as used, and as two legs at the source's half spread; drag in units of a year's swing
+                  contract $  swing $ a year   rolls  swing  rt bp, 1 tick  rt bp, used  rt bp, two legs  drag 1 tick  drag used  drag legs
+era     good                                                                                                                               
+to 2005 corn        12437.50         790.732   2.065  0.064         16.482       17.487           32.161        0.079      0.084      0.155
+2006-21 corn        20131.25        1280.840   3.571  0.064         10.183       10.804           19.870        0.073      0.078      0.143
+to 2005 beans       29850.00        1513.761   2.064  0.051          6.868        7.705           14.070        0.041      0.047      0.085
+2006-21 beans       50137.50        2534.528   4.008  0.051          4.089        4.587            8.377        0.041      0.045      0.083
+to 2005 wheat       16750.00        1179.836   2.063  0.070         12.239       19.701           23.881        0.053      0.086      0.104
+2006-21 wheat       28325.00        2978.927   3.888  0.105          7.237       11.650           14.122        0.034      0.054      0.066
+to 2005 live        28404.00        1637.719   2.063  0.058          6.337        8.802           16.336        0.034      0.047      0.087
+2006-21 live        46055.00        2451.406   3.637  0.053          3.908        5.428           10.075        0.034      0.047      0.088
+to 2005 hogs        23108.00        1695.174   2.063  0.073          7.790       12.983           15.233        0.033      0.054      0.064
+2006-21 hogs        31240.00        3345.969   4.446  0.107          5.762        9.603           11.268        0.029      0.049      0.057
+to 2005 meal        17890.00        1102.375   7.940  0.062         10.061       15.651           17.216        0.146      0.227      0.250
+2006-21 meal        32855.00        2146.665   8.115  0.065          5.479        8.522            9.375        0.076      0.119      0.131
+to 2005 soyoil      13386.00         355.214   8.059  0.027         10.459       14.941           32.870        0.357      0.510      1.122
+2006-21 soyoil      22170.00         548.113   8.111  0.025          6.315        9.021           19.847        0.233      0.332      0.731
+to 2005 feeder      40975.00        1260.744   7.025  0.031          5.003       14.155           21.477        0.130      0.369      0.560
+2006-21 feeder      71262.50        2412.766   7.134  0.034          2.877        8.139           12.349        0.069      0.196      0.297
+to 2005 crude       21315.00        1904.135  12.200  0.089          8.445       10.791           26.273        0.125      0.159      0.388
+2006-21 crude       68650.00        6740.588  12.087  0.098          2.622        3.350            8.157        0.035      0.045      0.109
+to 2005 brent       19970.00        1269.079  12.079  0.064          9.014       11.517           24.036        0.186      0.237      0.495
+2006-21 brent       69810.00        2446.234  12.075  0.035          2.578        3.295            6.876        0.096      0.123      0.257
+to 2005 heat        25515.00        2138.543  12.135  0.084          4.782       13.012           25.522        0.075      0.204      0.400
+2006-21 heat        85386.00        1995.114  12.094  0.023          1.429        3.888            7.627        0.080      0.218      0.427
+to 2005 gasoline    26344.50        2694.646  12.012  0.102          4.631       15.791           20.255        0.059      0.201      0.258
+2006-21 gasoline    83466.60        8302.907  12.089  0.099          1.462        4.984            6.393        0.019      0.066      0.084
+to 2005 gas         28200.00        5443.029  12.036  0.193          6.383        9.929           18.440        0.043      0.067      0.125
+2006-21 gas         36875.00        3011.850  12.081  0.082          4.881        7.593           14.102        0.078      0.122      0.226
+to 2005 gold        35980.00         117.323   6.065  0.003          5.003        7.782           12.896        1.084      1.686      2.794
+2006-21 gold       128155.00        2229.879   6.073  0.017          1.405        2.185            3.621        0.057      0.089      0.147
+to 2005 silver      25045.00         267.975   5.990  0.011         13.176       23.158           35.137        0.861      1.513      2.295
+2006-21 silver      88075.00        4229.642   6.228  0.048          3.747        6.585            9.991        0.056      0.099      0.150
+to 2005 copper      21375.00         620.021   6.998  0.029          9.591       15.439           25.731        0.264      0.426      0.709
+2006-21 copper      76650.00        6542.776   7.637  0.085          2.674        4.305            7.175        0.027      0.044      0.073
+to 2005 sugar       10169.60         900.321   4.066  0.089         18.880       24.386           29.893        0.108      0.140      0.171
+2006-21 sugar       17472.00        1190.881   4.193  0.068         10.989       14.194           17.399        0.084      0.108      0.133
+to 2005 cotton      31945.00        2356.134   5.069  0.074          4.069       10.330           30.052        0.033      0.085      0.247
+2006-21 cotton      35967.50        3138.967   6.260  0.087          3.614        9.175           26.691        0.030      0.076      0.222
+to 2005 cocoa       13335.00         513.143   5.064  0.038         13.498       20.997          122.985        0.213      0.331      1.938
+2006-21 cocoa       25020.00        1435.977   5.014  0.057          7.194       11.191           65.548        0.075      0.117      0.687
+        coffee      50737.50         623.738   5.052  0.012          5.272        8.968           29.662        0.260      0.441      1.460
+to 2005 canola       6798.00         330.633   4.194  0.049         14.710       23.536           25.890        0.157      0.251      0.276
+2006-21 canola       9787.00         549.423   5.577  0.056         10.218       16.348           17.983        0.120      0.192      0.211
+goods with drag under 0.15 by the years to 2005 alone: 8 ['corn', 'beans', 'wheat', 'live', 'hogs', 'gas', 'sugar', 'cotton']
+  to 2005: factor from the mean good to the book 2.72; cost takes from the book's Sharpe ratio: 0.14 (1 tick), 0.21 (used), 0.35 (two legs)
+  2006-21: factor from the mean good to the book 2.68; cost takes from the book's Sharpe ratio: 0.13 (1 tick), 0.19 (used), 0.34 (two legs)
+  one contract a good, swing of the account of 100,000 dollars with these goods, years 2006-21: 7,381 dollars
+
+CHANCE in 100 to see a true Sharpe ratio after costs in 16 years, one-sided 5%; and to measure 0.75 or more
+  0.00: seen   5, measured 0.75 or more   0
+  0.10: seen  11, measured 0.75 or more   0
+  0.20: seen  20, measured 0.75 or more   1
+  0.30: seen  33, measured 0.75 or more   4
+  0.40: seen  48, measured 0.75 or more   8
+  0.50: seen  64, measured 0.75 or more  16
+  0.60: seen  77, measured 0.75 or more  27
+  0.75: seen  91, measured 0.75 or more  50
+  1.00: seen  99, measured 0.75 or more  84
+
+CORRELATION of the weekly move of the gap with the S&P 500, all years to 2021 and 2006-21
+     crush  cattle  hog feed  heat-crude  gasoline-crude  gasoil-brent  brent-crude  kansas-chicago  wheat-corn  gold-silver  plat-gold  pallad-plat  cal beans  cal meal  cal soyoil  cal corn  cal wheat  cal kwheat  cal live  cal feeder  cal hogs  cal crude  cal brent  cal heat  cal gasoline  cal gasoil  cal gas  cal gold  cal silver  cal plat  cal pallad  cal copper  cal sugar  cal cotton  cal cocoa  cal cocoa_ldn  cal canola  cal oj  cal oats  cal milk  cal rice  cal millwheat  cal ukwheat  cal robusta  cal coffee
+spx  -0.01    0.06     -0.02       -0.01            0.01         -0.07        -0.02           -0.04        0.00        -0.02       0.00         0.03       0.04      0.04       -0.02      0.01      -0.00        0.01     -0.02       -0.01      0.01      -0.03       0.05      0.00          0.00       -0.01     0.02      0.02        0.08     -0.03       -0.04        0.02       0.01        0.01       0.03          -0.06       -0.01    0.05      0.01     -0.04      0.00           0.02         0.03         0.09       -0.01
+spx  -0.03    0.02     -0.04       -0.09           -0.01         -0.13        -0.00           -0.03        0.01         0.01       0.04         0.01       0.06      0.04        0.04     -0.01      -0.01       -0.09     -0.03        0.03     -0.03      -0.03       0.08     -0.08          0.02       -0.03     0.04      0.04        0.09     -0.08       -0.09        0.02       0.04        0.03      -0.01          -0.08        0.01   -0.01      0.06     -0.07      0.15           0.05         0.04         0.09       -0.01
+
+LAST WEEKS of the near contract: share of delivery months with at least 12 of the 15 sessions before the
+end of the month before delivery, near and next both quoted
+  corn: 32 of 82
+  beans: 31 of 95
+  wheat: 32 of 91
+  live: 88 of 89
+  hogs: 55 of 103
+  meal: 185 of 256
+  soyoil: 187 of 257
+  feeder: 127 of 256
+  crude: 0 of 385
+  brent: 0 of 385
+  heat: 385 of 385
+  gasoline: 3 of 384
+  gas: 315 of 336
+  gold: 185 of 192
+  silver: 129 of 257
+  copper: 113 of 212
+  sugar: 127 of 128
+  cotton: 121 of 160
+  cocoa: 139 of 160
+  coffee: 0 of 74
+  canola: 147 of 147

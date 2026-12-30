@@ -11,6 +11,15 @@
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): the department rests.** The three coin books stacked on an index held in full (`ca_stacked_book`): a lead of 1 to 1.7 points a year at careful gains, all of it borrowed, not provable in less than 25 years. Again only with a part that fairly earns 8% or more on its stake.
+
+**Round 5 (head, 30 December 2026): one book out of the parts that held.** Four rounds of this week ended at the same wall: a single new rule rarely has a Sharpe ratio near 1. Parts that do not move together need less each. The desk has five Passed strategies (`config/passed.yaml`) and has never put them together: three coin books with hardly any market in them, a calm mix of premia, Nasdaq with gold. A neutral book on perpetuals needs only margin money, so it can stand ON TOP of an index held in full instead of in its place. That is the one honest way to more money than the index that the desk has not looked at.
+
+1. **Are the parts sound?** First, by reading alone: `multi_premium` holds up to a fifth of `mom_div`, chosen on the old store that before 2016 is close to a list of survivors (`best_stock_d1`). What did `mom_div_d1` settle, what is left open, can the word Passed stand?
+2. **One rule for the weights, fixed before any joint figure:** the core held in full, each neutral part at the same small risk, no choice by past return, reset once a month, loans and margin at their real price, room for the worst joint day.
+3. **History describes, it does not prove:** all these years are read. State what is measured (links between the parts, on bad days above all) and what is assumed (each part at the fair expectation on its page, not at its test figure). The question is the lead over SPY and QQQ in money, with the largest loss beside it.
+4. **What comes out** is a plan for days to come and a proposal; a depot needs the owner's yes. His running books are not changed or criticised.
+
 **After round 4 (head, 30 December 2026): the department rests.** Preferred shares of one issuer (`ca_pref_sisters`): the cheapest sister led by 1.5 points a year in 2015 to 2018, nothing is left at poor fills, the neutral forms fail; 2019 to 2021 unread until bid and ask prices are there. Share classes and blank cheques rejected at the count.
 
 **Round 4 (head, 30 December 2026): two prices for one thing.** Round `models-r05` showed that a rule needs a true Sharpe ratio near 1 to be seen in twelve years. Such ratios come from a small swing, not from a large gain: two securities tied to each other by contract. They hedge themselves, are often too small for a fund and need no forecast of the market.

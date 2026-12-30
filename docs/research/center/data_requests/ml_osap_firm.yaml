@@ -1,0 +1,18 @@
+id: ml_osap_firm
+department: models
+source: Open Source Asset Pricing (Chen, Zimmermann), firm-level signals, release of October 2026
+url: https://huggingface.co/datasets/OpenSourceAP/CrossSection (branch Data-Release-2026.10, file "Firm Level Characteristics/Predictors.parquet")
+terms: >
+  Read 30 December 2026: licence CC BY 4.0 on the data card, "please cite the paper". robots.txt of huggingface.co allows all. Public file, no account, no key.
+size_gb: 1.93
+needed_for: [ml_signal_crowd]
+steps: >
+  Only if gate 1 answers "open" or "hangs on the cancelling". Into the new folder ext/osap_firm/raw; clean table cut at December 2021, later rows not opened.
+  Then the map by notes/models-r06_map_plan.md: counts only, no name and no pair printed. The table of contents (footer) was read on 30 December: 211 columns, 5,544,521 rows.
+point_in_time: >
+  Signals are dated to the month end at which they could be used by the papers' own rules. Accounts, estimates and industry codes are those of today's files, so later corrections are in it.
+dead_names: yes, all CRSP shares by permanent number, no symbols, no prices, no returns; Price, Size and last month's return are left out
+second_source: ext/sharadar/panel; momentum and nearness to the high computed afresh from our own prices
+status: refused
+decision: "Head, 30 Dec 2026: not needed, gate 1 closed; better cancelling cannot save a book that has 0.44 after trading alone. The way to match it to our prices is written down in models-r06_map_plan.md."
+date: 2026-12-30
