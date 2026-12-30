@@ -1,0 +1,17 @@
+id: ml_osap_costs
+department: models
+source: Open Source Asset Pricing, release of July 2020, portfolios with trading costs (Chen, Velikov spreads)
+url: https://huggingface.co/datasets/OpenSourceAP/CrossSection (branch 2020.07, file "PortCosts/allportretdeccost.parquet")
+terms: >
+  Read 30 December 2026: licence CC BY 4.0 on the data card, "please cite the paper". robots.txt of huggingface.co allows all. Public file, no account, no key.
+size_gb: 0.051
+needed_for: [ml_signal_crowd]
+steps: >
+  Into ext/osap_costs/raw. Only the columns signalname, port, date, turn (and Nstocks) are read, months to December 2021. The columns ret, nret and cost stay unread.
+  Use: share of a side renewed a month for each signal, for the cost line of gate 1. Without it the rule's table by class counts.
+point_in_time: a measured average, used as a cost rate and not as a signal
+dead_names: yes, portfolios over all CRSP shares
+second_source: mean of 15% of a side a month in Chen and Velikov (2020), table 2; Novy-Marx and Velikov, table 3
+status: approved
+decision: "Head, 30 Dec 2026: approved; open licence, 51 MB, only turnover and number of names are read."
+date: 2026-12-30

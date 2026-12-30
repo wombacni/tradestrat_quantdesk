@@ -239,5 +239,5 @@ rounds:
   closed: '2026-12-30T15:50:33+00:00'
 - id: models-r06
   department: models
-  stage: scouting
+  stage: testing
   started: '2026-12-30T15:50:33+00:00'
