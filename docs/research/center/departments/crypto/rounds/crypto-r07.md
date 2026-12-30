@@ -241,3 +241,5 @@ Nothing on this ranking until one of the two exists. This replaces the section o
 - **Weak:** my own gate of 3.8 belonged to 24 bp and not to 14.7; the skeptic saw it. The data sheet came after the first use.
 - **For all departments:** a daily coin rule earns by the minute. Three hours late cost 2.4 bp a trade, as much as the trade itself. Every plan of a daily coin rule states what late orders cost.
 - **Where next:** nothing on this ranking until best prices from the time of the free order exist, or many more months.
+
+**Owner's decision, 30 December 2026 (by Telegram, 22:41): the day-ahead coin ranking is dropped.** 2025 and 2026 are not read for it, and nobody takes it up again without the owner's word, also not when more months or better cost data exist.
