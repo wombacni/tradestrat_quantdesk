@@ -1,0 +1,42 @@
+B. Reversal of large shares while the VIX is at 25 or more; per cent a year on the money, both sides fully paid
+   1999 to 2009, Nagel, size 1: 0.18% a day on a dollar a side; 6.7 before, 5.6 after 3 bp a side; ratio 0.69; seen 72; loss in ten years -14%, one in ten -23%
+   1999 to 2009, Nagel, size 1: 0.18% a day on a dollar a side; 6.7 before, 4.4 after 6 bp a side; ratio 0.56; seen 55; loss in ten years -15%, one in ten -26%
+   1999 to 2009, Drechsler, size 1: 0.17% a day on a dollar a side; 6.4 before, 5.3 after 3 bp a side; ratio 0.66; seen 68; loss in ten years -14%, one in ten -24%
+   1999 to 2009, Drechsler, size 1: 0.17% a day on a dollar a side; 6.4 before, 4.1 after 6 bp a side; ratio 0.52; seen 51; loss in ten years -16%, one in ten -27%
+   1999 to 2009, Nagel, size 0.5: 0.09% a day on a dollar a side; 3.3 before, 2.2 after 3 bp a side; ratio 0.28; seen 23; loss in ten years -19%, one in ten -34%
+   1999 to 2009, Nagel, size 0.5: 0.09% a day on a dollar a side; 3.3 before, 1.1 after 6 bp a side; ratio 0.14; seen 12; loss in ten years -22%, one in ten -40%
+   1999 to 2009, Drechsler, size 0.5: 0.09% a day on a dollar a side; 3.2 before, 2.1 after 3 bp a side; ratio 0.26; seen 21; loss in ten years -20%, one in ten -35%
+   1999 to 2009, Drechsler, size 0.5: 0.09% a day on a dollar a side; 3.2 before, 1.0 after 6 bp a side; ratio 0.12; seen 10; loss in ten years -23%, one in ten -41%
+   2010 to 2021, Nagel, size 1: 0.18% a day on a dollar a side; 2.8 before, 2.4 after 3 bp a side; ratio 0.50; seen 47; loss in ten years -9%, one in ten -16%
+   2010 to 2021, Nagel, size 1: 0.18% a day on a dollar a side; 2.8 before, 1.9 after 6 bp a side; ratio 0.40; seen 35; loss in ten years -10%, one in ten -18%
+   2010 to 2021, Drechsler, size 1: 0.16% a day on a dollar a side; 2.6 before, 2.1 after 3 bp a side; ratio 0.45; seen 41; loss in ten years -10%, one in ten -17%
+   2010 to 2021, Drechsler, size 1: 0.16% a day on a dollar a side; 2.6 before, 1.6 after 6 bp a side; ratio 0.35; seen 29; loss in ten years -11%, one in ten -18%
+   2010 to 2021, Nagel, size 0.5: 0.09% a day on a dollar a side; 1.4 before, 0.9 after 3 bp a side; ratio 0.20; seen 15; loss in ten years -12%, one in ten -22%
+   2010 to 2021, Nagel, size 0.5: 0.09% a day on a dollar a side; 1.4 before, 0.5 after 6 bp a side; ratio 0.10; seen 9; loss in ten years -14%, one in ten -24%
+   2010 to 2021, Drechsler, size 0.5: 0.08% a day on a dollar a side; 1.3 before, 0.8 after 3 bp a side; ratio 0.17; seen 14; loss in ten years -13%, one in ten -22%
+   2010 to 2021, Drechsler, size 0.5: 0.08% a day on a dollar a side; 1.3 before, 0.3 after 6 bp a side; ratio 0.07; seen 8; loss in ten years -14%, one in ten -25%
+   1999 to 2021, Nagel, size 1: 0.18% a day on a dollar a side; 4.7 before, 3.9 after 3 bp a side; ratio 0.60; seen 87; loss in ten years -12%, one in ten -20%
+   1999 to 2021, Nagel, size 1: 0.18% a day on a dollar a side; 4.7 before, 3.1 after 6 bp a side; ratio 0.48; seen 72; loss in ten years -13%, one in ten -22%
+   1999 to 2021, Drechsler, size 1: 0.17% a day on a dollar a side; 4.4 before, 3.6 after 3 bp a side; ratio 0.56; seen 82; loss in ten years -12%, one in ten -21%
+   1999 to 2021, Drechsler, size 1: 0.17% a day on a dollar a side; 4.4 before, 2.8 after 6 bp a side; ratio 0.44; seen 65; loss in ten years -14%, one in ten -24%
+   1999 to 2021, Nagel, size 0.5: 0.09% a day on a dollar a side; 2.3 before, 1.6 after 3 bp a side; ratio 0.24; seen 30; loss in ten years -17%, one in ten -29%
+   1999 to 2021, Nagel, size 0.5: 0.09% a day on a dollar a side; 2.3 before, 0.8 after 6 bp a side; ratio 0.12; seen 14; loss in ten years -19%, one in ten -33%
+   1999 to 2021, Drechsler, size 0.5: 0.08% a day on a dollar a side; 2.2 before, 1.4 after 3 bp a side; ratio 0.22; seen 26; loss in ten years -17%, one in ten -30%
+   1999 to 2021, Drechsler, size 0.5: 0.08% a day on a dollar a side; 2.2 before, 0.6 after 6 bp a side; ratio 0.10; seen 12; loss in ten years -19%, one in ten -34%
+
+C. Futures against last week's hurried speculators (Kang, Rouwenhorst, Tang: 26 goods, 1994 to 2014), one dollar a side
+   days 5 to 10: 0.30% a round, costs 0.29%; 42 rounds a year; fully paid 6.3% before, 0.3% after, 3.3% at half the cost
+   days 5 to 20: 0.45% a round, costs 0.29%; 16 rounds a year; fully paid 3.5% before, 1.3% after, 2.4% at half the cost
+   ratio before costs from t 3.62 in 20.8 years: 0.79; after costs 0.03
+   only after losses of the hedgers (a quarter of the cases, 21.2 against 8.9 bp): 0.53% a round, fully paid 1.3% a year
+
+A. Insiders after a fall: ev02 B, +2.94% in 60 sessions beside shares of like size (t 1.06), 0.2% a round trip
+   stake 1/10, 77% of the money in use, size 1: 8.9% a year
+   stake 1/10, 77% of the money in use, size 0.5: 4.1% a year
+   stake 1/20, 60% of the money in use, size 1: 6.9% a year
+   stake 1/20, 60% of the money in use, size 0.5: 3.2% a year
+   stake 1/40, 42% of the money in use, size 1: 4.8% a year
+   stake 1/40, 42% of the money in use, size 0.5: 2.2% a year
+   stake 1/60, 33% of the money in use, size 1: 3.8% a year
+   stake 1/60, 33% of the money in use, size 0.5: 1.8% a year
+   the same screen as an account: 4.9% a year BEHIND its group (scripts/research/search/events/trials.csv)

@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 7 (head, 31 December 2026): the department rests until a new set of data is in the store.** 111 pairs of data sets, one line each ([table](notes/momentum-r07_pairs.md)): 57 asked before or closed, 16 without any size, three with a size and too little money. Search the table before a pair is proposed.
+
 **Round 7 (head, 31 December 2026): two sets of data that have never met.** The searches of December and of this cycle went through the store one set at a time (`UNTESTED.md`, matrix of data by family). What the owner asks for, linked conditions, lives between the sets: one tells who must act, the other whether it has already happened. This round walks the pairs, in order and on paper, before anybody computes a return.
 
 1. **The table.** Rows and columns are the sets that are fit by their sheets: US prices with the vanished companies since 1998 (`sharadar`), minute bars of large, mid-sized and small companies and of 300 funds, reports with their minute (8-K), insiders' purchases, holdings of funds and of large managers, positions in futures by group (CFTC, 1986 on), futures prices, yield curves of four countries, the volatility family, coins (prices, funding, open interest, trades by size, depth, two exchanges, America and Korea, options index), dates of auctions, releases and expiries. One line a pair: what the two say together that neither says alone; who pays; asked here before or not.

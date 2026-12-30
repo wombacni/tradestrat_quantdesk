@@ -318,5 +318,9 @@ rounds:
   closed: '2026-12-30T23:12:01+00:00'
 - id: momentum-r07
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2026-12-30T23:13:13+00:00'
+  outcome: useful_negative
+  feedback: '111 pairs of data sets walked: 57 asked before or closed, 16 without any size, three with a size that
+    ends at 1 to 4% a year; no pair passes.'
+  closed: '2026-12-30T23:26:11+00:00'
