@@ -14,6 +14,7 @@ change and why, what the owner has to decide.
 | `cross_asset` | two prices for one thing: share classes, preferred shares of one issuer, blank cheques under their trust | swing small by construction, perhaps 3 to 5%: error about 1 point in 12 years; to be counted first |
 | `momentum` | calm against lottery-like shares: dropped before it started, by the sources of `models-r05` | |
 | `momentum` | instead: funds that must trade one share before the close (some 800 leveraged funds started since 2022) | days with a large order, to be counted; design to 2024, one read of 2025 and 2026 |
+| `masters` | spreads inside one commodity chain: refining and crushing margins, near against far delivery, grades | long years, small number of chains that move together; to be counted first |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 

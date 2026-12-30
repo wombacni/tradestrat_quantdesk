@@ -197,3 +197,7 @@ rounds:
   department: momentum
   stage: testing
   started: '2026-12-30T13:52:01+00:00'
+- id: masters-r04
+  department: masters
+  stage: scouting
+  started: '2026-12-30T14:28:54+00:00'
