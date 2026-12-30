@@ -32,7 +32,7 @@ change and why, what the owner has to decide.
 - Two such lines are open now: the day-ahead ranking of coins if patient orders are cheap enough, and the published stock signals taken together instead of one by one.
 - `momentum`, `masters`, `events_flow` and `cross_asset` rest until such a line exists for them.
 
-**Added the same evening, seven more rounds closed** (fifteen in all, one of them withdrawn):
+**Added the same evening, eight more rounds closed** (sixteen in all, one of them withdrawn):
 
 | Round | Question | Answer |
 |---|---|---|
@@ -43,6 +43,7 @@ change and why, what the owner has to decide.
 | `models-r07` | May the daily ranking time the weekly one's trades? | 0.9 points a year, they know the same things |
 | `events_flow-r05` | Coins sent to exchanges as the sign of a sale? | Often enough, but the fall they could cause is too small to be seen |
 | `crypto-r07` | The daily ranking on large coins, where a resting order is free? | 35 bp a day to 2024, but 49, 41, 15 by year; cost not measurable, years after stay unread |
+| `events_flow-r06` | Does Bitcoin turn round after options end? | Fridays 2021 to 2023 yes, a third of it one day; 2024 less than the cost; strong days not testable |
 
 *What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. The token transfers on Ethereum were the last unread data on the list. What is left are costs that fall and days to come.
 

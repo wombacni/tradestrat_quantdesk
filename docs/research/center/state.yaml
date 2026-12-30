@@ -293,8 +293,13 @@ rounds:
   closed: '2026-12-30T20:52:31+00:00'
 - id: events_flow-r06
   department: events_flow
-  stage: testing
+  stage: closed
   started: '2026-12-30T21:46:47+00:00'
+  outcome: useful_negative
+  feedback: 'Bitcoin after the Friday option expiry: 27 bp against the move before it in 2021 to 2023, a third of
+    it one day, 9.7 bp in 2024 at a cost of 11; closed as a calendar rule, days with many options near the price
+    not testable.'
+  closed: '2026-12-30T22:09:25+00:00'
 - id: masters-r06
   department: masters
   stage: scouting

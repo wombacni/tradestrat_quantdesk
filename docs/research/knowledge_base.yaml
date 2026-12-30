@@ -12276,3 +12276,56 @@ entries:
   links:
     code: scripts/research/center/crypto/r07_edge.py
     result: docs/research/center/departments/crypto/rounds/crypto-r07.md
+- id: ef_expiry_friday
+  title: Bitcoin after the weekly option expiry, every Friday from 08:05 to 09:30 UTC
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: crypto, Bitcoin perpetual on Binance
+  horizon: 85 minutes, once a week
+  period: 2021-01-01 to 2024-12-31
+  tested_on: '2026-12-30'
+  idea: >-
+    Most Bitcoin options end on Fridays at 08:00 UTC. Whoever sold them hedges into that moment, and the price should turn round afterwards.
+    Look C buys every Friday at 08:05 and sells at 09:30; look D trades at the same times against the move from 07:00 to 08:00. Both against the same rule on Mondays to Thursdays.
+  idea_source: Weiss, Gaudiosi, Zhou, Webb 2026, Finance Research Letters 107, 110340 (abstract and a press article only); card ef_expiry_turn
+  reason: Sellers of options must trade after the price into the settlement and give the position back afterwards; a private buyer could stand on the other side.
+  data: ext/crypto_archive, five-minute bars of the perpetuals BTCUSDT and ETHUSDT
+  data_read:
+  - BTCUSDT and ETHUSDT, five-minute bars | 2021-01-01 to 2023-12-31 | looks C and D
+  - BTCUSDT, five-minute bars | 2024-01-01 to 2024-12-31 | look D once
+  - 'left unread for this idea: look C in 2024; 2025 and 2026 | - | not opened'
+  locked_read: none; 2025 and 2026 stay unread
+  benchmark: the same rule on Mondays to Thursdays; costs of 11 bp there and back
+  headline:
+    metric: look D in 2024, mean a Friday before costs, bp (range 95%); 11 were asked
+    value: 9.66
+    lo: -7.8
+    hi: 27.2
+  plain: >-
+    Trading Bitcoin after the weekly option expiry on Friday mornings does not pay: apart from one extreme day in 2021, what was left was about as large as the trading costs.
+  result: >-
+    2021 to 2023, 157 Fridays. Look C 12.6 bp before costs (other weekdays -2.3; 1.15 errors): missed. Look D 27.3 bp (other weekdays -0.6; 2.17 errors): both conditions met, 8.5% a year after costs, largest loss 9%.
+    But 29 January 2021 alone gave 1,596 bp, 37% of the sum; without the best three Fridays 11.3 bp. By year 61, 4 and 16 bp. Ether 7.7 bp (0.7 errors).
+    2024, read once for look D: 9.7 bp on 52 Fridays (error 8.9), under the 11 bp fixed before; -0.7% a year after costs, largest loss 7%; without the best three Fridays -1.1 bp.
+  verdict: >-
+    Not met: the calendar form is closed. What was measured in 2024 is no larger than the cost, and a few single Fridays carry it in both spans. The source's own condition, many options near the price, was not tested:
+    Deribit had switched off the public method for open interest at expiry.
+  failure_class: costs
+  trials: 4
+  reopen_if: >-
+    Open interest by strike for 2020 to 2024 can be had from an open source without an account (looks A and B on the round page stand ready); not other hours, last Fridays, coins or cheaper orders on the calendar form.
+  notes: >-
+    Plan and nine readings were written before any price after an expiry was seen. The chances were planned with a swing of 67 bp from hours before the expiry; the Fridays swung 156. Two programs agree to 0.01 bp.
+    Trials: looks C and D on Bitcoin and, shown only, on Ether; cuts by year, last Friday and weekend shown beside them. Nearest earlier work: co05 and co37 in search_crypto_other (monthly and quarterly expiry, days).
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r06.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_sources.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_friday.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_friday_2024.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_checker.md
+  - scripts/research/center/events_flow/trials.csv
+  links:
+    code: scripts/research/center/events_flow/r06_friday.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r06.md
+    config: config/research/ef_expiry_friday.yaml

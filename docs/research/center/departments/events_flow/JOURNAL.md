@@ -2,18 +2,19 @@
 
 ## Resume here
 
-Round `events_flow-r06` is handed in, **blocked** (30 Dec 2026, 22:10 UTC): the approved load was refused at its first call. Page: `rounds/events_flow-r06.md`, last section.
-- Deribit switched the public settlement methods off on 27 November 2026 (changelog). One call made, none repeated. Do not run `r06_load.py`.
-- Neither look A nor B was computed, 2024 is unread for both, no price after 08:00 UTC was read. Quant and checker not started, no row in `trials.csv`, no knowledge-base entry (the idea met no return).
-- The plan (head's answer) and my nine readings stand on the page, written before any figure.
-- Held: sample answers in the store, `ext/ef_deribit_expiries/samples` (359 days of BTC, 25 of ETH, in blocks); too few for the cut. `r06_share.py` reads them there.
-- Next: the head's word: close as not decidable, or wait for the method or another open source by strike.
+Round `events_flow-r06` (30 Dec 2026, 22:09 UTC): the Friday screen is run and missed. Page: `rounds/events_flow-r06.md`.
+- 2021 to 2023: look C failed, look D passed (27.3 bp, one day carries 37% of it). 2024, read once for D: 9.7 bp against 11 asked, missed. The calendar form is closed; the source's own condition is unanswered (no data by strike).
+- Files: `r06_friday.py` (+ test), `r06_check_friday.py`, `config/research/ef_expiry_friday.yaml`, notes `events_flow-r06_friday*.txt`, `_build.md`, `_checker.md`, entry `entries/ef_expiry_friday.yaml`, rows in `trials.csv`.
+- The checker found 2024 again (9.66 bp). Nothing runs, no member is active.
+- Next: handed in for `result_review`; the head enters `ef_expiry_friday` and sets the card `ef_expiry_turn`.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
-- 30 Dec 2026, 22:10 UTC, lead: gate 1 passed (looks A and B), nine readings settled, load refused at the first call, samples kept, handed in as blocked.
+- 30 Dec 2026, 22:09 UTC, lead: verdict on 2021 to 2023 written, 2024 read once for look D, missed; page and draft entry written.
+- 30 Dec 2026, 22:06 UTC, lead: second plan (every Friday), readings settled, quant and checker called.
+- 30 Dec 2026, 22:02 UTC, lead: gate 1 passed (looks A and B), nine readings settled, load refused at the first call, samples kept, handed in as blocked.
 - 30 Dec 2026, 22:00 UTC, lead: swings, costs, chances, two cards and page written; handed in.
 - 30 Dec 2026, 21:50 UTC, lead: round 6 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, 19:40 UTC, lead: counts, three cards, page and data sheet written; handed in.

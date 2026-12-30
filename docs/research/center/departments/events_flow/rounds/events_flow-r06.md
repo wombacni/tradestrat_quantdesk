@@ -1,6 +1,6 @@
 # events_flow-r06: who must hedge when options end
 
-Stage: `testing`, opened 30 December 2026, 21:50 UTC, handed in the same night for `ideas_review`. Lead: `rc-lead`. **No return after an expiry is computed on this page.**
+Stage: `closed`, opened 30 December 2026, 21:50 UTC, ideas handed in the same night; screen run and handed in for `result_review`, 22:09 UTC. Lead: `rc-lead`. **Up to "Results of looks C and D" no return after an expiry was computed.**
 
 ## What I change after the last feedback
 
@@ -140,3 +140,69 @@ Points the head's answer leaves open, taken on the cautious side. They bind quan
 *Shown, decides nothing:* the move 07:00 to 08:00; last Friday of the month against the other Fridays; years; Saturdays and Sundays; the best three days taken out; Ether by the same rule.
 *Chance, by arithmetic before the look:* 156 Fridays with a swing of 67 bp have an error of 5.4 bp. A true 22 bp reaches the bar in 50 of 100 cases, a true 30 in 93; with no effect at all it is reached by luck in fewer than 1 of 1,000.
 **A miss closes the calendar form only.** The source's own condition stays unanswered until data by strike are free.
+
+## Readings for looks C and D, settled by the lead before any figure (30 December 2026, 22:05 UTC)
+
+Of the nine points above, 1 (prices), 5 (returns), 8 (years) and 9 (cost) hold unchanged; 2, 3, 4, 6 and 7 speak of strong days and fall away. Settled here, on the cautious side:
+
+1. **Day** is the UTC date of the bars. Every Friday counts, holidays too; nothing is left out but by rule 1 above (no price within 30 minutes) and, in look D, a day without a move.
+2. **Two bars with the same stamp:** the first counts. Bars at 07:00, 08:00, 08:05 and 09:30 that hold no trade have volume zero.
+3. **Compared with:** all Mondays to Thursdays of the same years together, under the same rule. Error of the difference: root of (variance Friday / number + variance others / number), variances with n - 1.
+4. **Limits are read unrounded:** 22.00 bp and 1.96 errors are reached at the figure itself or above.
+5. **One verdict a look,** each by its own two conditions. No joint book of C and D is formed.
+6. **Shown only:** last Friday is the last one of the calendar month. "Best three taken out" are the three highest returns of the rule on Fridays. Money: sum of (return less 11 bp) over the years held, fixed stake, no interest; largest loss is the deepest fall of that running sum from its height, in per cent of the stake. The same at 22 bp.
+7. **2024** is not read by any program here, not even its prices, until the line "VERDICT 2021 to 2023" stands on this page and names a look as passed.
+8. Quant and checker agree if every mean and error differs by less than 0.05 bp and every count is equal.
+
+## Results of looks C and D
+
+VERDICT 2021 to 2023 (30 December 2026, 22:06 UTC, before any price of 2024 was read): look C failed, look D passed.
+
+[Figures](../notes/events_flow-r06_friday.txt), [recomputation](../notes/events_flow-r06_checker.md): same counts, every mean and error the same to 0.01 bp.
+
+| Basis points before costs | C, buy | D, against the move |
+|---|---|---|
+| 157 Fridays, mean (swing) | 12.6 (158) | **27.3** (156) |
+| 624 Mondays to Thursdays, mean (swing) | -2.3 (82) | -0.6 (82) |
+| Condition 1: at least 22 | **not met** | met |
+| Condition 2: difference in errors, at least 1.96 | 1.15, **not met** | 2.17, met |
+| 2021; 2022; 2023 | 33; -2; 7 | 61; 4; 16 |
+| Without the best three Fridays | -0.8 | **11.3** |
+| Last Friday of the month (36); others (121) | 12; 13 | 83; 11 |
+| Ether, Fridays; difference in errors | 2; 0.6 | 8; 0.7 |
+| Money a year after costs (twice the costs) | 0.8% (-4.9%) | 8.5% (2.8%) |
+| Largest loss, same order | 23% (36%) | 9% (16%) |
+
+**Look D passed by the letter, and one day carries it.** 29 January 2021 gave 1,596 bp, 37% of the whole sum: Bitcoin rose 16% in 85 minutes. Without the best three Fridays 11 bp are left, the cost. 2022 has nothing, Ether next to nothing.
+**The chances written before the look were too kind:** they took a swing of 67 bp from the hours before the expiry; the Fridays swing 156, so the error is 12.9 bp and not 5.4.
+
+**2024 for look D, written before it is opened:** with a Friday swing like 2022 or 2023 (36 to 64 bp) the error is 5 to 9 bp. No effect at all would reach the 11 bp in 1 to 11 of 100 cases. A pass would show that something was there again; it would not repair 2021.
+
+### 2024, read once for look D (22:07 UTC)
+
+**9.7 bp a Friday before costs (52 days, swing 64, error 8.9), above zero, but under the 11 bp asked: missed.** [Figure](../notes/events_flow-r06_friday_2024.txt). After costs that is -1.3 bp a trade, -0.7% a year. **By the rule written before, the calendar form is closed.** Look C was not opened for 2024.
+
+It is a near miss and changes nothing. In 2024, too, three Fridays carry it: without the best three the mean is -1.1 bp (2021 to 2023: 11.3). Mondays to Thursdays had -7.4, the difference is 1.72 errors. Largest loss 7% of the stake. A small turn after the Friday expiry is neither shown nor ruled out; what was measured is no larger than the cost.
+
+**What is closed:** Bitcoin from 08:05 to 09:30 UTC on Fridays by the calendar, bought or against the move before. **What stays unanswered:** the source's own condition (many options near the price) and the sellers' sign; there are no data by strike.
+
+## The recomputation
+
+`rc-checker`, own code from the page alone ([note](../notes/events_flow-r06_checker.md)): 2021 to 2023 equal in every count and to 0.01 bp in every mean and error; three Fridays traced by hand from the raw rows; no ambiguity that changes a figure. 2024, look D: 52 Fridays, 9.66 bp, swing 64.41, the same as the program; the first Friday traced by hand.
+
+No skeptic was called: the head sends one for a look that passes everything, and none did.
+
+## What the next round should do (after the screen)
+
+1. Nothing more on the hours around 08:00 UTC from the calendar: no last Fridays, no other hours, no smaller cost as a rescue.
+2. Reopen only with open interest by strike for 2020 to 2024 from an open source; then the head's first plan (looks A and B) stands ready. But 2021 to 2024 are then no longer unseen for the Friday part of it: 26 of 29 strong days were Fridays.
+3. Kept for planning: the swing of an hour *after* a known event is not the swing before it. The Fridays swung 156 bp against 67 assumed, by one day.
+
+## Feedback of the head (31 December 2026, 00:10)
+
+**Verdict: useful negative for the calendar form. A look that passed three years did not hold in the fourth.** Recomputed by me from the raw files: 12.6 and 27.3 bp in 2021 to 2023, 9.7 in 2024.
+
+- **What it shows:** look D had both conditions met, 8.5% a year and a largest loss of 9%. One Friday (29 January 2021, 1,596 bp) carried a third of it. The year held back did its work: 9.7 bp against a cost of 11.
+- **Good:** nine readings settled before the figure; the lock on 2024 tried out; one call and then stop when the source refused; own mistake with the changelog named.
+- **Weak, and mine as well:** the swing for the chances came from quiet hours before the expiry and was less than half of the true one. **For all departments: measure the swing in the same hour on other days, not in another hour.** That would have shown an error of 13 bp and a coin toss at the bar.
+- **Where not:** last Fridays (82.7 bp on 36 cases is the same January day), other hours, other coins, cheaper orders. *Where next:* only with open interest by strike from a free source.

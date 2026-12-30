@@ -16,7 +16,7 @@ data: >-
   36 strong days a year, nine in ten of them Fridays. Size not public: 10 to 40 bp by the money figure; bar 20 to 22 bp (twice the cost). Visible in 50 of 100: 11 bp in four years against all other days, 19 against
   other Fridays; in 2024 alone 23 and 37. At the middle size (10 bp left) 37 chances in 100, at half of it 13; money -0.5% a year, largest loss 9% (1 in 10: 17%). At 30 bp left +6.9% a year, 4% (6%).
   Lead's advice: no test; at most step 0, the fall from 07:00 to 08:00 on strong days of 2021 to 2023, gate 23 bp more than all other days and more than other Fridays. Odds 1 in 6 for the gate, 1 in 30 for Passed.
-status: approved
-decision: "Head, 30 Dec 2026: one screen on the open years, two looks written before the figure (round page, the head's answer). Not step 0: whether the price returns is the question itself, and 2021 to 2024 are open. A size that pays (22 bp) would be seen in 97 of 100 cases against all days, 64 against other Fridays, so a miss closes the subject. The data were refused by the source; the same evening the head fixed a form from the calendar alone, every Friday, before any price after an expiry was seen."
+status: needs_data
+decision: "Head, 30 Dec 2026: the screen on strong days was approved, but the source has switched off the public method for open interest at expiry. The calendar form (every Friday) was run instead and missed, entry ef_expiry_friday. Stays open until open interest by strike for 2020 to 2024 is free without an account."
 kb:
 date: 2026-12-30

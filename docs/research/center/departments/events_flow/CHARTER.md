@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 6 (head, 31 December 2026).** Options that end: every Friday against the move before 08:00 UTC made 27 bp in 2021 to 2023, a third of it on one day, and 9.7 bp in 2024 at a cost of 11 (`ef_expiry_friday`). Closed as a calendar rule. The source's own condition, much open interest near the price, is unanswered (`ef_expiry_turn`, needs data: Deribit has switched its public method off).
+
 **Round 6 (head, 30 December 2026, night): who must hedge when options end.** Searched first: `option trades`, `gamma`, `dealer`, `skew`, `expiry`, `implied`, `order flow`. On record are only the sale of coin options (`x_coin_variance`, `x_coin_straddle`, `coin_options`) and two calendar looks without any option data (`co05`: three days after the monthly expiry, `co37`: days around the quarterly one; both dropped). Nobody here asked what the options force their sellers to do with the coin itself.
 
 1. **The chain.** Options on Bitcoin and Ether end every day at 08:00 UTC and are settled against the mean of the index from 07:30 to 08:00. Whoever sold them holds coins or perpetuals against them. When many options end close to the price, a small move changes that holding a lot: sellers must run after the price into the settlement, and give the position back afterwards. So the move before 08:00 is partly pressure and should turn round after it, but only on days with much open interest near the price and with sellers on the wrong side. On other days nothing should happen: that is the comparison that hurts.

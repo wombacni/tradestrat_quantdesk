@@ -1,0 +1,50 @@
+events_flow-r06, looks C and D. BTCUSDT perpetual, Binance, 5-minute bars, 1 January 2021 to 31 December 2023. Basis points before costs unless said.
+
+LOOK C, decides: buy every Friday 08:05, sell 09:30
+Fridays: 157 days, mean 12.61, swing 157.56 | Mondays to Thursdays 624 days, mean -2.27, swing 81.65 | difference 14.88, error 12.99, ratio 1.15
+  Fridays: 157 in the calendar, 0 left out without a price within 30 minutes, 0 without a move
+  Mondays to Thursdays: 624 in the calendar, 0 left out without a price within 30 minutes, 0 without a move
+  condition 1, mean at least 22 bp: NOT met (12.6062)
+  condition 2, at least 1.96 errors above the other days: NOT met (1.1453)
+  both met: no
+
+LOOK D, decides: every Friday against the sign of the move 07:00 to 08:00, same times
+Fridays: 157 days, mean 27.31, swing 155.67 | Mondays to Thursdays 624 days, mean -0.56, swing 81.68 | difference 27.87, error 12.85, ratio 2.17
+  Fridays: 157 in the calendar, 0 left out without a price within 30 minutes, 0 without a move
+  Mondays to Thursdays: 624 in the calendar, 0 left out without a price within 30 minutes, 0 without a move
+  condition 1, mean at least 22 bp: met (27.3144)
+  condition 2, at least 1.96 errors above the other days: met (2.1694)
+  both met: yes
+
+SHOWN, DECIDES NOTHING
+Move 07:00 to 08:00. Fridays: 157 days, mean -2.59, swing 67.47 | others 624 days, mean 4.57, swing 64.74 | difference -7.16, error 5.98, ratio -1.20
+
+Look C
+  last Friday of the month: 36 days, mean 11.60, swing 309.52 | other Fridays 121 days, mean 12.91, swing 65.80 | difference -1.31, error 51.93, ratio -0.03
+  2021: 53 days, mean 32.61, swing 261.22 | others 208 days, mean -8.11, swing 111.53 | difference 40.72, error 36.71, ratio 1.11
+  2022: 52 days, mean -2.04, swing 64.43 | others 208 days, mean 2.00, swing 71.66 | difference -4.04, error 10.22, ratio -0.40
+  2023: 52 days, mean 6.87, swing 39.27 | others 208 days, mean -0.72, swing 49.33 | difference 7.58, error 6.43, ratio 1.18
+  Saturdays: 157 days, mean -2.06, swing 58.06
+  Sundays: 157 days, mean -4.00, swing 62.82
+  best three Fridays taken out (2021-01-22, 2021-01-29, 2021-12-31): 154 days, mean -0.82
+  Ether, same rule: 157 days, mean 1.66, swing 131.41 | others 624 days, mean -5.69, swing 115.59 | difference 7.35, error 11.46, ratio 0.64
+  money at 11 bp: 1.61 bp a trade, 0.84% of the stake a year, largest loss 22.73% of the stake
+  money at 22 bp: -9.39 bp a trade, -4.92% of the stake a year, largest loss 36.48% of the stake
+
+Look D
+  last Friday of the month: 36 days, mean 82.74, swing 298.16 | other Fridays 121 days, mean 10.82, swing 66.18 | difference 71.92, error 50.06, ratio 1.44
+  2021: 53 days, mean 60.60, swing 256.08 | others 208 days, mean -10.60, swing 111.32 | difference 71.21, error 36.01, ratio 1.98
+  2022: 52 days, mean 4.26, swing 64.32 | others 208 days, mean 4.44, swing 71.55 | difference -0.19, error 10.21, ratio -0.02
+  2023: 52 days, mean 16.44, swing 36.25 | others 208 days, mean 4.49, swing 49.13 | difference 11.95, error 6.07, ratio 1.97
+  Saturdays: 157 days, mean -4.11, swing 57.95
+  Sundays: 157 days, mean 1.87, swing 62.92
+  best three Fridays taken out (2021-01-29, 2021-05-28, 2021-09-24): 154 days, mean 11.32
+  Ether, same rule: 156 days, mean 7.70, swing 131.61 | others 624 days, mean -0.19, swing 115.73 | difference 7.89, error 11.51, ratio 0.69
+  money at 11 bp: 16.31 bp a trade, 8.54% of the stake a year, largest loss 8.68% of the stake
+  money at 22 bp: 5.31 bp a trade, 2.78% of the stake a year, largest loss 15.85% of the stake
+
+DATA
+  BTCUSDT: 315360 bars, 0 double stamps, 0 missing, 45 without a trade; days that took a later bar at one of the four times: 0
+    days without one of the four prices: 0
+  ETHUSDT: 315360 bars, 0 double stamps, 0 missing, 26 without a trade; days that took a later bar at one of the four times: 0
+    days without one of the four prices: 0
