@@ -1,0 +1,15 @@
+id: cr_usdc_day_rank
+department: crypto
+title: The day-ahead ranking on the 35 most traded coins, long and short, with resting orders that cost no fee
+thesis: Each day buy the best fifth and sell short the worst fifth (7 each) of the stored 24-hour ranking among the 35 most traded perpetuals, fully paid, on contracts settled in USDC, where a resting order is free.
+who_pays: Holders of the coins in the worst fifth and traders in a hurry; the exchange gives up its fee to draw trading to these contracts and can end that any day.
+source: Binance notices of 22 March 2024 and 10 December 2025 (read in full through a page reader, 30 December 2026); own results crypto_models and cr_patient_orders.
+nearest: [cr_patient_orders, cr_patient_day_rank, ml_coin_day_rank, crypto_models]
+new: Only large coins, and a maker fee of 0; the desk has never used contracts settled in USDC. Same forecasts, no new model.
+data: >-
+  Look on 2022 to 2024 (1,095 days): 35.0 bp a day before costs, 49, 41 and 15 by year; at the strength of 2024 judged 24.0 against 12.2 needed. At an assumed 2.5 bp a trade 33% a year, largest loss 23% (middle) to 35% (1 in 10); at half the edge 11%.
+  Chance in 23 unread months: 64 of 100, at 2024's own 14.7 bp 25, at half the judged edge 16. Not measured: the fill on USDC contracts (request cr_usdc_trades, 1.3 GB, gate 3.8 bp a trade, strict reading). Lead's advice: approve the measurement, nothing more. Odds of a confirmed result: 1 in 5.
+status: approved
+decision: "Head, 30 Dec 2026: the measurement of the fill is approved behind its gate (3.8 bp a trade all in, strict reading), and a skeptic on the look at the same time. No plan of a test and no read of 2025 or 2026 yet: that is a decision of its own. Program run again by the head, output equal."
+kb:
+date: 2026-12-30
