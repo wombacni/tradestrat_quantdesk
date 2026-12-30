@@ -2,7 +2,7 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
-**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (29 December 2026, evening): the coin depot that waits for its first purchase, the talk about the teams, the next steps.
+**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (30 December 2026): the owner's order for the week to 6 January, what the head decides alone, data, limits, the coin depot.
 
 ## Two sessions at once: the engine session finished on 28 December (evening)
 
