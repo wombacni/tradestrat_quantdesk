@@ -13,11 +13,11 @@ steps: >-
   Step 2, asked for now, only if step 1 is sound: 96 files in 24 blocks of four days in a row, one every two months of 2021 to 2024 drawn by lot (first asked for as 48 pairs; changed before any reading, because the question whether deposits leave again needs two days after),  about 11 GB if read whole, less with columns only. Printed: deposits against the coin's trade of the same day and against the book within 1%, number of senders, kinds, and the price of the same and the past days. No price after the day.
   Step 3, own decision after step 2: all 1,461 days of 2021 to 2024. Columns token_address, from_address, to_address, value, block_timestamp; the two hashes are not read. Kept: transfers of the 197 coins that touch an exchange or a deposit address, summed by coin, hour, kind and sender. One file at a time, one connection, no raw file kept, pause from 1 January noon UTC until the head says so.
 size_gb: 1.5   # kept, a guess until step 1. Listed exactly for step 3: 165.3 GB in 1,461 files (42.4, 37.2, 38.7, 46.9 by year)
-needed_for: [ef_deposit_event, ef_deposit_rank]
+needed_for: [ef_deposit_event, ef_deposit_rank, ef_new_holders]
 point_in_time: >-
   The transfer carries the time of its block and does not change. Every file of the four years was written again in September 2025, so completeness has to be checked by day. The wallet labels were written from August 2022 on and carry no period of use: a wallet that nobody had labelled by then is missing, and we cannot see which.
 dead_names: contracts of ended coins are in the table; 396 perpetuals of 2021 to 2024 are matched by name, moved contracts with their old address (most of the months from memory, to be checked on the transfers)
 second_source: token_transfers against the logs table of the same bucket (not independent); published supply for three coins; Coin Metrics' free exchange flows exist for Bitcoin and Ether only
-status: approved
-decision: "Head, 30 Dec 2026: steps 1 and 2 approved (one day, then 48 drawn days with the day before, at most 11 GB read in passing, no raw file kept, no price after the day). Step 3 is a decision of its own. The wallet list only as an input for this research, not copied into the repository."
+status: loaded
+decision: "Head, 30 Dec 2026: steps 1 and 2 approved (one day, then 48 drawn days with the day before, at most 11 GB read in passing, no raw file kept, no price after the day). Step 3 is a decision of its own. The wallet list only as an input for this research, not copied into the repository. Steps 1 and 2 are done, 24 blocks of four days lie in the store. Step 3 (165 GB) refused the same evening: no card of the round is approved."
 date: 2026-12-30

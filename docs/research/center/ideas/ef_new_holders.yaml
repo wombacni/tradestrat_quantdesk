@@ -1,0 +1,22 @@
+id: ef_new_holders
+department: events_flow
+title: Own the coins that are cheap for the number of people who use them, short the dear ones
+thesis: >-
+  Count for each token on Ethereum the addresses that sent it (without exchanges, their deposit addresses and pools), divide by its market value, take out the past year, the past week and size, buy the highest fifth of the perpetuals above 10 million dollars a day and short the lowest, a week at a time, half on each side, fully paid.
+  Second form: addresses that appear with the coin for the first time instead of active ones.
+who_pays: Buyers who pay for a story without looking whether anybody uses the coin. In the one source with a measured leg the dear coins fall behind.
+source: >-
+  FOR: Liu, Tsyvinski, Wu 2021 (read in part), price over new addresses, 127 coins, 2018 to mid-2021: 1.9% a week (t 3.6), 30 largest coins 1.5% (t 2.8), slow (1.2% a week still over twelve). Gao, Schweizer (undated, read in part): 1,031 tokens on Ethereum, 2016 to early 2022, active addresses over market value 3.0% a week, by size from small to large 10.7, 5.3, 3.6, 3.3,
+  0.9% (t 1.3; table opened by the lead); surviving tokens only. AGAINST: Cong, Karolyi, Tang, Zhao (draft of 2022): addresses over market value earn nothing (-0.8 and -0.5%); their value factor is the past year turned round, their network growth 2.8 to 4.0% (t 2.0 and 2.8), alpha 3.0 (t 1.8). Nobody measured 2022 to 2024, coins with a perpetual, or
+  costs. Note events_flow-r05_holders_sources.md.
+nearest: [LT26, co33, ca_float_growth, coin_neutral, ml_coin_week_rank_v2]
+new: LT26 and co33 were never run for want of data. Now the addresses can be counted by ourselves, cleaned of exchanges, dead coins included. The past year is taken out inside the rule, because it is the comparison that hurts.
+data: >-
+  Counts on 12 drawn blocks (events_flow-r05_people.txt). Coins with a market value on the day and 20 or more active senders: 40, 46, 44, 61 in 2021 to 2024. Middle coin: 127, 35, 76, 95 active senders a day: few people, easily made up. Exchanges and pools are half of all senders. Rank correlation from day to day 0.89, over four months 0.74: slow, so one day a week is
+  enough and trading is cheap (3% a year assumed). With the past year's return -0.34 (2021 alone -0.65): partly price turned round. Market values of Coin Metrics before end-2022 were written afterwards.
+  Chance in 100 over four years (swing 17% a year): size of the largest fifth 0.9% a week 77; less 40% after publication 36; half of the published 27; half of both 12. Money 20, 11, 9, 4% a year; Sharpe ratio 1.20, 0.65, 0.51, 0.24; largest loss 17 to 26% in the middle, 26 to 42% in one of ten cases, plus the short that doubles.
+  Reading: 209 days, one a week, 13 GB, half an hour on a good line, 6 hours on the line of 30 December, 0.5 GB kept.
+  Lead's advice: a screen on one day a week, main form active senders over market value with the past year taken out; not the whole span. Odds, a judgement: 1 in 15 that it ends as Passed. Dropped if the lead is gone once the past year is taken out, or if 2021 alone carries it.
+status: rejected
+decision: "Head, 30 Dec 2026: rejected. At the size the lead assumes (0.54% a week) four years show it in 36 of 100 cases, at the middle of the scout's own guess in about 12; the ratio earns nothing in Cong and others and 0.9% (t 1.3) in the largest tokens. My own search found one more figure (1.35% a week, t 2.2, sample before 2022) and nothing for 2022 to 2024. A screen could not settle it either way. Reopen with a source that shows it after 2021 among large tokens, or when more years can be read."
+date: 2026-12-30

@@ -1,0 +1,20 @@
+id: cr_usdc_trades
+department: crypto
+source: Binance public archive, perpetuals settled in USDC, daily files of aggregated trades (aggTrades), of best prices (bookTicker) for a test, and monthly funding rates
+url: https://data.binance.vision/?prefix=data/futures/um/daily/
+terms: >-
+  Already a source of the desk (docs/research/next-level/data/crypto_archive.md, terms v1.1 of 21 December 2026 and FAQ as read there): CC BY-NC-SA 4.0 with permission for trading one's own funds,
+  automated download allowed, no key, no account, no passing on. Stop on 403, 418, 429 or 451.
+size_gb: 1.3
+needed_for: [cr_usdc_day_rank]
+steps: >-
+  Only the files named in departments/crypto/notes/crypto-r07_draw.csv, drawn by lot: trades of 27 contracts on 36 days, 10 April to December 2024, 913 files, 0.90 GB; for the test of the rebuilt best price 20 coin-days of
+  January to March 2024, best prices 0.38 GB and trades 0.02 GB; funding 2024 of the same contracts, under 1 MB. Sizes from the public listing, no file opened. The 20 test days first; the rest only if the rebuilt price passes.
+  Into the new folder ext/cr_usdc_trades with the loader of round 6 (checksum, reduced form, raw file deleted once the two agree). No file of 2025 or later.
+  As it went, 30 December 2026: 20 test coin-days and the funding of 2024 loaded (0.26 GB). The rebuilt price failed its test, so the 913 files were NOT loaded.
+point_in_time: trades carry the exchange's time in milliseconds; files are sometimes replaced later, the checksum of the day is kept
+dead_names: yes, the one contract that ended in 2024 (MATIC) is in the draw
+second_source: 5-minute bars of the USDT contracts of the same coins in the store (level and path of the price); trades against best prices on the 20 test days
+status: loaded
+decision: "Head, 30 Dec 2026: approved as written, 1.3 GB, only the files of the draw, 2024 only. Terms: a source of the desk already; disk: 96 GB free; it can change the result, because the gate hangs on it. The 20 test days first; if the rebuilt best price fails there, stop. Load finished before 1 January 12:00 UTC or paused until the head's word. Result: the test failed the same evening, only the 20 test days and the funding file (unread) were loaded, 0.26 GB; the other 913 files were not."
+date: 2026-12-30

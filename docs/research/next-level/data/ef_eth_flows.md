@@ -15,3 +15,13 @@ Loaded 30 December 2026 for request `ef_eth_flows` (department events_flow, step
 | Contracts | `events_flow-r05_contracts.csv` (notes of the department): 396 perpetuals of 2021 to 2024, 197 with a contract, 160 of them named by two lists. The months in which contracts moved are mostly from memory |
 | When known | time of the block. Every file was written again in September 2025: content as of then, not as of the day |
 | Whole span | 1,461 files, 165.3 GB, of which about 92 GB in the five columns; 9 seconds a day on a good line, 2.5 minutes on the slow line of the evening of 30 December; about 3 GB kept |
+
+## Checks
+
+| Check | Result |
+|---|---|
+| Complete | transfers a day against Coin Metrics' `TxTfrCnt` (own node, own program), 27 coins, 48 days: middle ratio 1.00, by coin 1.00 for 22; UMA 1.02, LPT 1.01, BAL 1.06, CRV 1.08, SUSHI 1.11 (why is not known). First block of each day before 00:02, last after 23:57 UTC |
+| Active addresses | senders here against Coin Metrics' active addresses, 27 coins: rank correlation 0.98 |
+| Wallet list | of the dollars that run into collectors found from the transfers alone (30 or more pass-through addresses) it names 74% in 2021, 85, 90, 87% in 2022 to 2024; part of the rest are pools and staking contracts |
+| Deposits | the program's deposits add up to the raw inflow (149 coins of 20 June 2023, middle 1.000; the rest is exchanges filling their own addresses); two cases traced by hand |
+| Not known | whether a deposit is a sale, collateral or custody (Coinbase Prime is on the list); addresses of coins that moved in months taken from memory |

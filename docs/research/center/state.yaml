@@ -259,8 +259,13 @@ rounds:
   closed: '2026-12-30T16:43:55+00:00'
 - id: events_flow-r05
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-30T16:45:08+00:00'
+  outcome: not_decidable
+  feedback: 'Large deposits of coins at exchanges are frequent enough, but the fall they could cause is too small
+    to be seen; users against market value has a chance of one in three to be seen: all three ideas rejected, no
+    return computed.'
+  closed: '2026-12-30T20:16:21+00:00'
 - id: momentum-r06
   department: momentum
   stage: closed
@@ -277,3 +282,12 @@ rounds:
   feedback: Letting the day ranking choose the day of the week ranking's trades is worth about 0.9 points a year
     at the strength of 2024; the two rankings share most of what they know. Rejected at the ceiling.
   closed: '2026-12-30T17:29:17+00:00'
+- id: crypto-r07
+  department: crypto
+  stage: closed
+  started: '2026-12-30T20:20:28+00:00'
+  outcome: not_decidable
+  feedback: 'The day-ahead ranking works on the 35 most traded coins in 2022 to 2024 (35 bp a day before costs)
+    but faded each year; the cost on contracts with free resting orders could not be measured, and the unread months
+    would decide in one case of four: not traded, 2025 and 2026 unread.'
+  closed: '2026-12-30T20:52:31+00:00'

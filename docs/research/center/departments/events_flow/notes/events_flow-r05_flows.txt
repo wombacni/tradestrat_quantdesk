@@ -1,0 +1,55 @@
+0. Completeness: transfers here over Coin Metrics' count, 27 coins, middle 1.001 | by day, middle over coins: least {'2022-05-17': 1.0, '2022-05-18': 1.0, '2022-05-19': 1.0} | by coin, middle: {'1inch': 1.0, 'uni': 1.0, 'srm': 1.0, 'snx': 1.0, 'snt': 1.0, 'ren': 1.0, 'qnt': 1.0, 'powr': 1.0, 'perp': 1.0, 'omg': 1.0, 'yfi': 1.0, 'mana': 1.0, 'mkr': 1.0, 'link': 1.0, 'ldo': 1.0, 'ftt': 1.0, 'cvc': 1.0, 'comp': 1.0, 'bat': 1.0, 'alpha': 1.0, 'aave': 1.0, 'zrx': 1.0, 'lpt': 1.01, 'uma': 1.02, 'bal': 1.06, 'crv': 1.08, 'sushi': 1.11}
+2021-02-16 593493 rows, 111 coins
+2021-05-09 829586 rows, 122 coins
+2021-10-19 453740 rows, 138 coins
+2022-02-19 285510 rows, 146 coins
+2022-05-17 321151 rows, 150 coins
+2022-10-06 245337 rows, 152 coins
+2023-01-05 275205 rows, 155 coins
+2023-06-19 293017 rows, 159 coins
+2023-10-23 437266 rows, 169 coins
+2024-02-17 442705 rows, 175 coins
+2024-05-19 481787 rows, 182 coins
+2024-10-15 444383 rows, 189 coins
+days judged: 24 | liquid coins on the list, mean by year: {2021: 52.0, 2022: 69.0, 2023: 60.0, 2024: 78.0}
+coins a day with any deposit: {2021: 48.0, 2022: 65.0, 2023: 58.0, 2024: 74.0}
+
+2. The money that reaches exchanges, % of dollars by kind and year (moves inside one exchange left out)
+day       2021  2022  2023  2024   all
+kind                                  
+exchange  52.3  50.5  56.0  49.2  51.7
+hub        5.2   6.4   6.4   7.0   6.0
+two-way   10.4   8.4   7.2   7.0   8.7
+mint       2.3   0.1   0.0   0.0   1.0
+one-way   19.7  27.9  27.9  28.9  24.5
+unseen    10.1   6.7   2.5   8.0   8.0
+the same with every coin counted once (mean over coins of its own shares): {'exchange': 48.7, 'hub': 6.9, 'mint': 0.3, 'one-way': 29.2, 'two-way': 7.4, 'unseen': 7.5}
+one-way money by route, %: {'deposit address': 97.2, 'direct': 2.8}
+days with two more days behind them: one-way money that leaves again to the same sender 2.5%; no sale in sight 61.3%; with hubs, mint and unseen also not told apart 76.6%
+beside it, what Ethereum still sees: all deposits of a coin and day over its trade, middle, by home and year, %:
+day               2021  2022  2023  2024
+home                                    
+A Ethereum        9.30  2.81  2.11  3.53
+B several chains  1.99  0.58  0.71  1.79
+no sale in sight by year, %: {2021: 63.1, 2022: 63.7, 2023: 58.2, 2024: 57.5}
+
+1. Large deposits by one one-way sender, cases a week (days drawn x 7)
+day                           2021  2022  2023  2024
+5% of the trade               19.8  44.3  10.5   9.3
+10% of the trade               5.8  10.5   8.2   5.8
+20% of the trade               2.3   3.5   0.0   2.3
+more than the bids within 1%   0.0   0.0  33.8  46.7
+HEADLINE 10% or bids           5.8  10.5  40.8  52.5
+by route: {'deposit address': 93, 'direct': 1} | coins: 36 | most from one coin: {'REEFUSDT': 9, 'MKRUSDT': 8, '1000SHIBUSDT': 8, 'LINKUSDT': 7, 'LPTUSDT': 6} | same sender twice or more: 2
+coins a day with three or more one-way senders, by year: {2021: 44.0, 2022: 52.0, 2023: 51.0, 2024: 69.0} | least: 30
+the same over two days together: {2021: 47.0, 2022: 59.0, 2023: 56.0, 2024: 73.0}
+
+3. What the same day and the past explain of the reading (one-way dollars over the 30-day middle trade), ranks across coins
+days: 24 | explained, adjusted, mean and middle: 0.18 0.2 | rank correlation, mean (t over days): {'ret': '0.01 (0.2)', 'abs': '0.02 (0.6)', 'busy': '0.21 (4.6)', 'past': '0.14 (4.9)', 'med': '0.02 (0.9)', 'sd': '-0.25 (-8.3)'}
+
+4. Ceiling of the move: 1.0 x daily swing x root(deposit / trade of the day)
+  large: 94 cases, middle block 1,801,578 dollars, 1.3% of the trade, 1.6 times the bids within 1%, swing 4.7% | ceiling: quarter, middle, upper quarter 0.34% 0.52% 0.94%, mean 0.96% | half sold before: middle 0.15%
+  large, from 2022: 89 cases, middle block 1,640,506 dollars, 1.1% of the trade, 1.6 times the bids within 1%, swing 4.7% | ceiling: quarter, middle, upper quarter 0.34% 0.50% 0.83%, mean 0.84% | half sold before: middle 0.15%
+  large, through deposit addresses: 93 cases, middle block 1,804,597 dollars, 1.3% of the trade, 1.6 times the bids within 1%, swing 4.7% | ceiling: quarter, middle, upper quarter 0.34% 0.52% 0.95%, mean 0.96% | half sold before: middle 0.15%
+  ranked: middle ceiling by fifth of the reading, all one-way deposits of the day as one block: {1: '0.10%', 2: '0.22%', 3: '0.34%', 4: '0.49%', 5: '0.86%'} | middle share of trade: {1: '0.03%', 2: '0.18%', 3: '0.46%', 4: '1.10%', 5: '2.81%'}
+  same day of the large deposits: middle return of the coin 0.49% | seven days before 5.71% | all coins with deposits, same days: 0.94% 4.44%

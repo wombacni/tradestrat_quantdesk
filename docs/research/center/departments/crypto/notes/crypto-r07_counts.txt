@@ -1,0 +1,15 @@
+coins ranked a day; each side; traded a day (long side 1, short side 1); cost bp a day at 2.5; edge needed for twice
+  all: 35.0; 7.0; 2.44; 6.11; 12.22
+  2022: 35.0; 7.0; 2.40; 6.00; 12.00
+  2023: 35.0; 7.0; 2.50; 6.25; 12.50
+  2024: 35.0; 7.0; 2.43; 6.08; 12.16
+least traded coin of the 35, USD million a day, median by year: {2022: 98.6, 2023: 86.5, 2024: 128.2}
+different coins by year: {2022: 94, 2023: 101, 2024: 108}
+
+SWING of 20 books of RANDOM fifths (no forecast), fully paid: 20.0% a year; by year {2022: 20.2, 2023: 19.2, 2024: 20.5}
+one day 105 bp. Mean of 1,095 days known to +-12.4 bp of the spread, of one year +-21.5
+  seen in 50 of 100 in 23 months: net 24% a year = spread of 19.1 bp a day before costs
+  seen in 80 of 100 in 23 months: net 36% a year = spread of 25.8 bp a day before costs
+  published, all coins on perpetuals, three years: spread 30.0, net 44% a year, seen in 91 of 100, edge over cost 4.9
+  the same at 2024's strength: spread 20.5, net 26% a year, seen in 57 of 100, edge over cost 3.4
+  half of that: spread 10.2, net 8% a year, seen in 13 of 100, edge over cost 1.7

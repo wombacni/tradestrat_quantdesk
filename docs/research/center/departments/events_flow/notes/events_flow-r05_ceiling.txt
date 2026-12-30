@@ -1,0 +1,14 @@
+cases a week n; ceiling middle and mean; the same with half sold before (x 0.29); needed for 50 in 100 over 4 years, and for a Sharpe ratio of 1.0; % a case
+2021-24 10% of trade or bids (headline)  n  27.4 | 0.52 0.96 | 0.15 0.28 | 0.55 0.61 | coins 36, cases 94, days with none 5
+2021-24 10% of trade                     n   7.6 | 2.16 2.29 | 0.63 0.67 | 0.81 0.93 | coins 17, cases 26, days with none 8
+2021-24 20% of trade                     n   2.0 | 2.70 3.23 | 0.79 0.95 | 1.31 1.54 | coins 7, cases 7, days with none 18
+2021-24 5% of trade                      n  21.0 | 2.00 2.04 | 0.59 0.60 | 0.59 0.66 | coins 28, cases 72, days with none 1
+2021-24 2% of trade                      n  61.8 | 1.13 1.37 | 0.33 0.40 | 0.45 0.50 | coins 55, cases 212, days with none 0
+2021-24 1% of trade                      n 115.8 | 0.83 1.06 | 0.24 0.31 | 0.40 0.43 | coins 86, cases 397, days with none 0
+2023-24 10% of trade or bids (headline)  n  46.7 | 0.43 0.59 | 0.12 0.17 | 0.48 0.53 | coins 25, cases 80, days with none 0
+2023-24 10% of trade                     n   7.0 | 1.07 1.42 | 0.31 0.42 | 0.83 0.95 | coins 6, cases 12, days with none 3
+2023-24 20% of trade                     n   1.2 | 2.58 2.58 | 0.76 0.76 | 1.65 1.95 | coins 2, cases 2, days with none 10
+2023-24 5% of trade                      n   9.9 | 1.03 1.27 | 0.30 0.37 | 0.74 0.84 | coins 10, cases 17, days with none 1
+2023-24 2% of trade                      n  49.6 | 0.70 0.78 | 0.20 0.23 | 0.48 0.52 | coins 29, cases 85, days with none 0
+2023-24 1% of trade                      n 105.0 | 0.59 0.63 | 0.17 0.19 | 0.41 0.44 | coins 52, cases 180, days with none 0
+ranked, highest less lowest fifth, mean ceiling of a day's deposits: 1.06, half sold 0.31; needed 0.74 and 0.84 (a week)
