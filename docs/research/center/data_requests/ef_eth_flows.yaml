@@ -1,0 +1,23 @@
+id: ef_eth_flows
+department: events_flow
+source: >-
+  (1) Amazon, open bucket "AWS Public Blockchain Data", every ERC-20 transfer on Ethereum by day. (2) Dune Spellbook on GitHub, file cex_evms_addresses.sql, 4,957 exchange wallets of 328 exchanges; Bitfinex's own list, 16 wallets
+url: >-
+  https://registry.opendata.aws/aws-public-blockchain/ ; s3://aws-public-blockchain/v1.0/eth/token_transfers/date=YYYY-MM-DD/ (us-east-2) ; https://raw.githubusercontent.com/duneanalytics/spellbook/main/dbt_subprojects/hourly_spellbook/models/_sector/cex/addresses/chains/cex_evms_addresses.sql ;
+  https://raw.githubusercontent.com/bitfinexcom/pub/main/wallets.txt
+terms: >-
+  (1) read 29 December 2026 for ca_eth_tokens: "No AWS account required", MIT-0 text, no robots.txt; Amazon calls the data experimental. (2) read 30 December 2026: Business Source License 1.1, copying and non-production use allowed, GPL from 3 March 2027; Bitfinex: no terms in the file.
+  Left out: the DefiLlama adapters (no licence found) and every list scraped from etherscan.io (its terms forbid that).
+steps: >-
+  Step 1, asked for now: ONE day (15 May 2023, 109 MB) and the footers of ten others. Printed: bytes by column, whether value is divided by decimals, rows, seconds, size of the reduced table, share of the day's transfers of three coins seen against the file of their logs; and the two wallet lists put into the store.
+  Step 2, asked for now, only if step 1 is sound: 48 days drawn by lot, one a month of 2021 to 2024, each with the day before (a deposit address is known by its sweep), 96 files, about 11 GB if read whole, less with columns only. Printed: deposits against the coin's trade of the same day and against the book within 1%, number of senders, kinds, and the price of the same and the past days. No price after the day.
+  Step 3, own decision after step 2: all 1,461 days of 2021 to 2024. Columns token_address, from_address, to_address, value, block_timestamp; the two hashes are not read. Kept: transfers of the 197 coins that touch an exchange or a deposit address, summed by coin, hour, kind and sender. One file at a time, one connection, no raw file kept, pause from 1 January noon UTC until the head says so.
+size_gb: 1.5   # kept, a guess until step 1. Listed exactly for step 3: 165.3 GB in 1,461 files (42.4, 37.2, 38.7, 46.9 by year)
+needed_for: [ef_deposit_event, ef_deposit_rank]
+point_in_time: >-
+  The transfer carries the time of its block and does not change. Every file of the four years was written again in September 2025, so completeness has to be checked by day. The wallet labels were written from August 2022 on and carry no period of use: a wallet that nobody had labelled by then is missing, and we cannot see which.
+dead_names: contracts of ended coins are in the table; 396 perpetuals of 2021 to 2024 are matched by name, moved contracts with their old address (most of the months from memory, to be checked on the transfers)
+second_source: token_transfers against the logs table of the same bucket (not independent); published supply for three coins; Coin Metrics' free exchange flows exist for Bitcoin and Ether only
+status: approved
+decision: "Head, 30 Dec 2026: steps 1 and 2 approved (one day, then 48 drawn days with the day before, at most 11 GB read in passing, no raw file kept, no price after the day). Step 3 is a decision of its own. The wallet list only as an input for this research, not copied into the repository."
+date: 2026-12-30
