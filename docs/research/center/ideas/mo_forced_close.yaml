@@ -1,0 +1,26 @@
+id: mo_forced_close
+department: momentum
+title: With the leveraged funds into the closing auction, in single shares where their computed order is large
+thesis: >-
+  A fund that promises L times one share's day must trade L x (L-1) x its size x the day's move before the close, in the direction of the move. At 15:40 New York time the order of all funds on a share is computed from what is known then.
+  Where it is over 5% of the share's usual last half hour, take its side at 15:40 and leave in the closing auction. Long after rises, short after falls, a fixed stake a position, fully paid, nothing held overnight.
+who_pays: >-
+  The holders of the funds. The fund's swap is struck at the official close, so the bank's hedge, and with it the holder, pays whatever the close costs. They keep paying because they buy leverage for a day, not a price.
+source: >-
+  Zhao 2026, arXiv 2608.03703 v4 (in part; US figures carried over from Korea). Barbon and others 2021 (in part; index funds, 2012 to 2019): 44 bp for an order of a whole last half hour, t 4.6. Tuzun 2013 (in part). Against: Lenkey 2024, Ivanov and Lenkey 2014 (in part): flows cancel about half, under 1 bp left.
+  No study found that measures the close in US single shares from their own funds.
+nearest: [IN09, x_intraday_momentum_us, idea_w2_11, IS05, ca_forced_leverage_payback]
+new: >-
+  Single shares instead of four broad funds, the order computed in dollars against the share's own trade instead of a large move alone, and funds that did not exist before 2022. IN09 made 4 bp before costs in 2016 to 2021 and less in the later half, when the funds were larger; that is evidence against this card.
+data: >-
+  Counted to 31 December 2024: 73 funds on 25 shares; order known at 15:40 over 5% of the usual half hour on 495 share-days, 184 separate days, all but four in 2024; COIN 150, TSLA 119, NVDA 107, MSTR 77, SMCI 38: five shares are 99%. Median order 15% of a half hour (rebuilt sizes).
+  Scatter of a day's mean 55 bp, error 4.0 bp, smallest effect seen with 80 in 100: 11 bp (10% line: 13). Size of the funds: quarter reports with monthly flows, known about two months late; a live size misses by 27% (median), 87% in one of ten.
+  2025 and 2026: 165 and 269 shares with a fund; minute bars for 98 and 153 of them, held because they joined an index later (hindsight), so mo_fund_minutes is needed before the read.
+chances: >-
+  Expected before costs 4 bp (0 to 10, judgement). Chance to see it in the design days: 26 in 100 at 4 bp, 64 at 8. In the read, if scatter and days stay as assumed (45 bp, 490 days, not looked at): 64 and 99. Cost 2 to 4 bp a round trip (judgement from the scatter of minute prices; no quotes), so 1 bp net is the middle.
+  A true Sharpe ratio of 1 needs about 4 bp net, 7 before costs. Chance of Passed by judgement: 5 in 100.
+  Money on 2024's 491 cases at 10,000 dollars each: 1 bp net is about 490 dollars a year, 5 bp 2,450, with up to five stakes needed at once; ten times that at 100,000. Worst single case in the design days at most 5.1% of a stake.
+status: approved
+decision: "Approved by the head, 30 Dec 2026, only behind the gate mo_semis_close: if that fails, this one falls with it and no price is looked at. Design to 2024; 2025 and 2026 only by written order."
+kb:
+date: 2026-12-30

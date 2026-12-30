@@ -2,8 +2,14 @@
 
 ## Resume here
 
-**30 December 2026: round `momentum-r04` open, stage `scouting` (leveraged funds on single shares).** Page `rounds/momentum-r04.md`. Two scouts write `notes/momentum-r04_literature.md` and `notes/momentum-r04_sizes.md`; the lead counts with `scripts/research/center/momentum/r04_*.py`, output `notes/momentum-r04_count.md`. Design days end 31 December 2024: nothing later is read, no return after a signal.
-**Next step:** list of funds, sizes, count to 2024, then the cards.
+**30 December 2026: round `momentum-r04`, stage `scouting` finished, handed in for `ideas_review`. Nothing runs, nothing is committed by the department.**
+
+- **Cards:** `mo_semis_close` (gate in open years, run first), `mo_forced_close` (the trade), `mo_late_order` and `mo_forced_close_payback` (advice: reject). Request `mo_fund_minutes` (needs the owner's key; only before a read).
+- **Page** `rounds/momentum-r04.md` with the draft of the plan; count `notes/momentum-r04_count.md`; sources `notes/momentum-r04_literature.md`, `notes/momentum-r04_sizes.md`.
+- **Programs** `scripts/research/center/momentum/r04_*.py`, run in the order funds, sizes, orders, power, known; `theme` and `semis` stand alone. Working files in the session's scratch folder `momentum/`, rebuilt in a few minutes.
+- **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
+
+**Next step:** the head decides on the cards. If the gate is approved: plan of step 1 to `rc-skeptic`, then `rc-quant`.
 
 **Before that (round r03, closed by the head on 29 December):**
 
@@ -20,6 +26,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r04: two scouts, list, sizes, count, four cards, one data request, draft plan; handed in.
 - 2026-12-29 evening, lead of r03: result recomputed (agrees) and attacked (stands with limits); result page, entry, drafts, round page written; handed in.
 - 2026-12-29 19:35, lead of r03: path C run once; headline to the head; checker and skeptic started.
 - 2026-12-29 19:25, lead of r03: rerun ready for the head: lock, 29 tests, seven checks on the final code, B repeats A; C not run.

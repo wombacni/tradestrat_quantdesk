@@ -1,0 +1,16 @@
+id: mo_late_order
+department: momentum
+title: Only orders of the leveraged funds that formed after 14:30, when nobody had time to trade ahead of them
+thesis: >-
+  An order known since the opening has been bought ahead by the close and may be sold into. One that arises in the last hour finds nobody positioned, so the push should still be to come. This is the condition that should tell "goes on into the close" from "is given back".
+who_pays: Holders of the funds; market makers without time to prepare ask for more.
+source: Reasoning; Zhao 2026 (in part) finds in Korea that those ahead had moved the price from the opening on; Lenkey 2024 quoting Brogger, larger and earlier known flows move the price less.
+nearest: [mo_forced_close, IN08]
+new: The age of the order as the condition.
+data: >-
+  Counted to 2024 with sizes and moves known at 15:40: order over 5% of the half hour and at least half of it formed since 14:30 in the same direction: 34 share-days on 26 separate days. Error 17 bp, smallest effect 49 bp.
+chances: Under 10 in 100 at any size a source supports. The lead's advice is to reject; at most a described split inside mo_forced_close.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: 26 days, an effect of 49 bp would be needed."
+kb:
+date: 2026-12-30

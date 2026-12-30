@@ -38,3 +38,7 @@ securities lending collateral is a guess). Against the desk's S&P 500 membership
 
 ## Do not use for
 Daily or monthly index membership; symbols of the report date.
+
+## Fault found on 30 December 2026: the sign of redemptions
+
+Many issuers filed redemptions with a minus. In the files `flows/kind=2019q4` to `2024q1` 25 to 30 of 100 redemptions are below zero, 7 of 100 in 2024q2, none after. `net_flow` subtracts them as they stand, so for these rows money that left the fund is counted as money that came in. **Use `sales + reinvestment - abs(redemption)`; never `net_flow` before the third quarter of 2024.** Found by `momentum-r04`, checked by the head in the raw files. The screen `HO11` (stocks sold by funds with outflows, +18.6 points, 22 months) read that column and is doubtful until rerun; its cleaner measure on other data had already weakened it.

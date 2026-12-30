@@ -1,0 +1,16 @@
+id: mo_forced_close_payback
+department: momentum
+title: Against the leveraged funds, from the closing auction to the next day, in single shares
+thesis: The order pushes the close too far; whoever takes the other side in the auction is paid back by the next day.
+who_pays: Holders of the funds, through the price of the close.
+source: >-
+  Tuzun 2013 (in part), index funds 2006 to 2011: 41 to 81% back by 15:00 next day (lead's reading of the scout's arithmetic). Bogousslavsky, Muravyev 2020 draft (in part): 85% of any auction's push gone by 9:45. Against: Zhao 2026 (in part), US single-share funds, no payback, t under 0.4 in 5,168 cases.
+nearest: [ca_forced_leverage_payback, N09, ef_gap_auction]
+new: Single shares and their own funds.
+data: >-
+  Counted to 2024: order over 10% of the usual half hour on 337 share-days, 146 separate days. The next day scatters by 410 bp a day, error 34 bp, smallest effect 95 bp; at the 20% line 184 bp.
+chances: The payback cannot be larger than the push, 4 to 10 bp. Under 10 in 100, in the design years and in the read. The lead's advice is to reject at the count.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: 146 days, 95 bp would be needed, and the one source on single shares found no payback."
+kb:
+date: 2026-12-30
