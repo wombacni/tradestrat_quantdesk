@@ -1,3 +1,4 @@
+Note of the lead: the column "cent" (one cent as a share of the price) is 100 times too large in this run: 4 to 6 basis points, not 400 to 640. Mended in the code.
 A: 15 calm sessions: pins 2088, 1999-2009 997, 2010-2021 1091; taken over within 250 sessions 0.912, sessions left, quartiles [19. 41. 70.]
   by year {1999: 129, 2000: 120, 2001: 68, 2002: 43, 2003: 49, 2004: 68, 2005: 101, 2006: 146, 2007: 151, 2008: 74, 2009: 48, 2010: 110, 2011: 97, 2012: 100, 2013: 91, 2014: 80, 2015: 96, 2016: 105, 2017: 83, 2018: 81, 2019: 82, 2020: 53, 2021: 113}
   hit rate by year {1999: 0.95, 2000: 0.94, 2001: 0.85, 2002: 0.88, 2003: 0.86, 2004: 0.9, 2005: 0.88, 2006: 0.92, 2007: 0.9, 2008: 0.93, 2009: 0.94}

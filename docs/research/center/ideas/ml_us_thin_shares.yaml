@@ -1,0 +1,20 @@
+id: ml_us_thin_shares
+department: models
+title: 150 small stakes in thinly traded US shares, chosen by a few price inputs, held about half a year, with and without an index hedge
+thesis: >-
+  Among US common shares that trade 0.1 to 2 million dollars a day, from 2 dollars, hold the best sixth by strength, calm and their joints in fixed, fully paid stakes with a wide band; sell a future on the Russell 2000 against them, or leave the market in.
+who_pays: Slow and small holders of companies that funds cannot buy. That large money cannot take the gain away is the reason why it might last.
+source: >-
+  Largest long-leg figure found inside the smallest group: 12-month momentum, smallest fifth of North America, 0.73% a month over the group, 1990 to 2011, before costs (Fama, French 2012, table 2 B, part; subtraction by the scout); 0.50 equal weighted in US microcaps 1963 to 2005 (Fama, French 2008).
+  No source measures it after 2003. Against: Green, Hand, Zhang 2017 (independent effects in microcaps 25 to 8, search excerpt); Chen, Welch 2026 (all shares, middle effect 0.48 to 0.19% a month after 2005).
+nearest: [ml_us_long_rank, mo_small_leaders, ma_insider_small, search_us_stocks, x_rs_smid_map]
+new: Dollars traded below every line the desk has used, hedged with an index so that no single share is borrowed.
+data: >-
+  ext/sharadar/panel. 930 to 1,460 names in 2003 to 2009, 810 to 1,020 in 2010 to 2021. 15% of the book bought a month (measured, band 10/50), 1.8 round trips a year. Half spread 0.18% a side (kind) to 0.42% (careful): 0.6 to 1.5 points a year.
+  150 names by lot swing 7.1% a year against IWM, so a real choice more, 9% assumed. With 40% of the size lost after publication, 2010 to 2021: +3.4 to +4.3 points a year after costs, at half the size +0.8 to +1.7.
+  Chance in 100 to see it 37 to 51, at half 9 to 16. Expected Sharpe ratio hedged 0.38 to 0.48, at half 0.09 to 0.19; Passed asks 0.75, which needs 6.8 points a year.
+  Advice of the lead: reject, but it is the nearest of the four: without any loss of size since 2003 the ratio would be about 0.8.
+status: proposed
+decision:
+kb:
+date: 2026-12-30

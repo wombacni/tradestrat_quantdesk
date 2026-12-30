@@ -1,0 +1,17 @@
+id: ef_deal_wave
+department: events_flow
+title: Companies whose industry shows several pinned shares
+thesis: Each month hold, equally weighted, the unpinned companies of industries (three figures of the SIC code) with at least two pins in the last twelve months, against the companies of all others.
+who_pays: Holders who do not raise the odds that their own company is next.
+source: >-
+  Cremers, Nair, John 2009, Review of Financial Studies (tables read by the lead): firms with a high chance of a takeover beat those with a low one by 11.8% a year equally weighted, 2.9% by value (t 1.64), 1981 to 2004. The industry's recent deals are one of eight inputs, a weak one; price to assets and size do most of it.
+  Song and Walkling 2000 (abstract as quoted by a search): rivals gain on the day of the news; nothing found for later days.
+nearest: [ind_trend, "US23"]
+new: The sign comes from pins, known the same day, not from a deal list.
+data: >-
+  Industry-years with two or more pins: 5 to 29 a year, 158 to 2009, 172 after. At the source's value-weighted size 30 chances in 100, at half 14. The SIC codes are those of today.
+  Below the bar of 50 and without a reason to test it all the same.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: at most 30 in 100 at the full size of a source that is itself not significant."
+kb:
+date: 2026-12-30

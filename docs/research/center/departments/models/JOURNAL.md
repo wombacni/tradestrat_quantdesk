@@ -4,7 +4,8 @@
 
 **Round `models-r05` (30 December 2026, stage `ideas_review`): learned ranking of US shares since 1999.** Page `rounds/models-r05.md`. **No return of a rule or signal has been computed.**
 **Done:** two scouts' notes (`notes/models-r05_what_is_left.md`, `notes/models-r05_costs_borrow.md`), count and chances (`notes/models-r05_counts.md`; programs `r05_count.py`, `r05_chances.py`), three cards: `ml_us_long_rank`, `ml_us_neutral_rank`, `ml_us_busy_month`. The lead advises to test none.
-**Nothing runs. Next step:** the head's word on the cards. Approved: write the plan from the page's draft, then `rc-skeptic`. Rejected: enter the reason on the cards, close the round.
+**Head, 30 December: all three cards rejected;** one extension, thin shares (0.1 to 2 million dollars a day): **done**, card `ml_us_thin_shares`, advice reject (hedged Sharpe ratio 0.38 to 0.48 expected at full size after decay). Notes `models-r05_thin_sources.md`, `models-r05_thin_counts.md`; programs `r05_thin.py`, `r05_thin_chances.py`.
+**Nothing runs. Next step:** the head decides the card, writes his feedback and closes the round.
 
 *What follows is round `models-r04`, closed (`useful_negative`).*
 

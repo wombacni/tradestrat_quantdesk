@@ -1,0 +1,22 @@
+id: ef_deal_pairs
+department: events_flow
+title: Targets paid in shares, found because they begin to follow one other share, bought against that share
+thesis: >-
+  After a jump of 10% on three times the volume a target paid in shares moves with its buyer. If over 20 sessions its returns have a link of 0.95 or more with ONE liquid share it did not follow before (0.6 at most), and what is left of its swing is at most a quarter of the old one, buy it and sell that partner short in the measured ratio.
+  Held until the target is paid out or 250 sessions. The book hedges itself.
+who_pays: >-
+  Holders of the target who do not want the buyer's shares or the risk of a break; the gap stays because closing it needs a short sale and patience.
+source: >-
+  Mitchell and Pulvino 2001 (read): stock deals 1975 to 1998 earned 0.51% a month beyond risk after costs, beta 0.15 in falling and -0.08 in rising months. Mitchell and Pulvino 2010 draft (merger part read): spreads of stock deals 2.1% a year over bills on average 2005 to 2010, 14.2% in October 2008, and all eight large ones then open closed as agreed.
+nearest: [idea_w4_07, search_events, pairs_distance, pairs_coint, pairs_range]
+new: >-
+  Pairs here were chosen by likeness of two going concerns and nothing held them together; this pair has a contract behind it and is recognised by a link that begins with a jump. The partner found was the true buyer in 62 of 100 cases, out of some thousands of possible partners. No earlier work of this kind was found.
+data: >-
+  ext/sharadar/panel. Pairs by year from 1999: 58, 85, 37, 17, 17, 21, 18, 16, 21, 14, 22 (326); 25, 25, 9, 17, 17, 17, 14, 15, 18, 14, 30, 21 (222 from 2010). 74 of 100 taken over within 250 sessions, 62 by the partner found; in 2008 and 2009 only 21 and 32 (days of panic tie everything together).
+  Chance in 100 at 1.2% a case (the source's size, after costs) and half, with a swing of 7.5% a case that is assumed, not measured: 75 and 31 (1999 to 2009), 60 and 24 (2010 to 2021). Unlike the pins 55 of 100 cases to 2009 fall into 1999 to 2001.
+  Cost: two legs, 41 to 107 bp left at completion in Jetley and Ji (stock deals, 51 in 2002 to 2007); about 30 to 60 bp a case here, and the loan of the partner's share (large, cheap; assumed 0.5% a year).
+  Honest money: 1 to 4% a year over T-bills in 1999 to 2001, 0 to 2% after, with only about 4 pairs open at a time.
+status: approved
+decision: "Approved by the head, 30 Dec 2026, as form B of the same screen; one reading, no choice of the link after the figures."
+kb:
+date: 2026-12-30

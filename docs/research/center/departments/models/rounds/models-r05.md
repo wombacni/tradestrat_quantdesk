@@ -73,6 +73,16 @@ Size of the source, 40% taken off after publication, one-sided 5%. "Half" is the
 **The lead's advice: no test of any of the three.** Odds, a judgement: at most 5 in 100 that the first ends as Passed, 2 in 100 for the second. The ground is wide enough and the costs are now small; what fails is the size of the effect against its own swing.
 Looked at and not written as a card: the whole list without its worst tenth (gain about 0.4 points a year, no money over SPY); long the best against an index sold short (swing of the lead without its return).
 
+## Extension of the head: thin shares, 0.1 to 2 million dollars a day
+
+**Decisions, 30 December 2026:** the three cards are rejected on this arithmetic. The head then asked for the shares no fund can hold. Card `ml_us_thin_shares`; tables [`models-r05_thin_counts.md`](../notes/models-r05_thin_counts.md), sources [`models-r05_thin_sources.md`](../notes/models-r05_thin_sources.md).
+
+**It dies at the Sharpe ratio, not at the cost.** Trading is cheaper than feared: 0.18% a side by an estimate scaled to trade data, 0.42% by the desk's own measurement of 2016 to 2021, so 0.6 to 1.5 points a year at 1.8 round trips. There are 810 to 1,460 names a month from 2003 on. But 150 of them drawn by lot already swing 7.1% a year against the index of small companies, and a real choice more (9% assumed). A ratio of 0.75 then needs a lead of 6.8 points a year **after** costs. The largest long-leg figure we found is 8.8 points before costs, from 1990 to 2011; with 40% lost since, 3.4 to 4.3 are left after costs in 2010 to 2021 (ratio 0.38 to 0.48, seen in 37 to 51 of 100 cases), at half the size 0.8 to 1.7 (seen in 9 to 16). Unhedged, on top of the index fund's 12.7% a year, that is 16 to 17% against 15.0% for SPY, at half the size about 14%; the index fund itself lost 59% in 2007 to 2009.
+
+- **What the no hangs on:** the 40%. No source measures the long leg after 2003. With nothing lost the ratio would be about 0.8. Two sources speak for a loss of that order or more: the middle effect over all shares fell by 60% after 2005, and independent effects in microcaps from 25 to 8 in 2003.
+- **What would fake a yes:** a yardstick of thin shares renewed every month is lifted by the bounce between bid and ask, about 1 point a year even from 5 dollars (Asparouhova and others), so it must be held like the book. 0.3 to 1.6% of the names a year go over the counter and 0.2 to 1.0% fail (2003 on); booking those too kindly by half is worth at most half a point.
+- **Room:** 150 stakes of 1,000 dollars are at most 1% of a day's trading in every name, about 0.2% in the middle one; at 5% of a day the book holds about 750,000 dollars. Room is no obstacle for him.
+
 ## Inputs, if the head wants the first card tested all the same
 
 Ranks inside the list less the mean of the industry group, from days to the close of t. Payers are reasons from the literature, not findings.

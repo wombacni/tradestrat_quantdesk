@@ -1,0 +1,19 @@
+id: ef_spinoff_hold
+department: events_flow
+title: Every company split off from another, bought after its first month, held to month 22
+thesis: >-
+  Buy each separated company at the close of its 21st session, a fixed stake each, fully paid, sell after 22 months. All of them, without choosing: a few large winners carry the mean.
+who_pays: Funds that receive shares which do not fit their index or size rules and sell them whatever the price; few analysts follow the new company at first.
+source: >-
+  McConnell, Sibley, Xu 2015 (read): 153 companies 2001 to 2012, +17.1% in 22 months against shares of the same size and value (t 2.16), median -0.1%. McConnell, Ozbilgin, Wahal 2001 (read): 1989 to 1995 nothing certain against matched companies or three factors.
+  Against: Abarbanell, Bushee, Raedy 2003 (abstract): funds sell, prices do not move for it. Houlihan Lokey 2022 (read): median -8.3% after a year, 2019 to 2022.
+nearest: ["ev28", idea_w4_08]
+new: ev28 had 21 cases; the panel has 357 with a price from the first weeks on, vanished ones included.
+data: >-
+  By year from 1999: 16, 12, 13, 13, 9, 11, 9, 10, 13, 20, 6 (132); 8, 12, 16, 18, 36, 35, 26, 15, 21, 12, 12, 14 (225).
+  Chance in 100 at the source's size and half: 65 and 26 (1999 to 2009, mostly the source's own years), 84 and 37 (2010 to 2021). With a sign of forced selling a third of the cases would be left: 32 and 14; so the sign is dropped.
+  Money: 0 to 5 points a year beyond small companies of the same kind, market swing in full, in 2008 worse than the market (-41 against -38%). Not neutral. The mean rests on a handful of names.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: 132 cases with a swing of 97% each, 26 in 100 at half size; with the sign of forced selling 44 cases. Not neutral either."
+kb:
+date: 2026-12-30
