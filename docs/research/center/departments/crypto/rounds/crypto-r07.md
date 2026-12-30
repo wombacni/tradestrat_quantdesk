@@ -1,6 +1,6 @@
 # crypto-r07
 
-Started 30 December 2026. Lead: `rc-lead`. Stage: testing; measurement of the fill approved on 30 December 2026. Question of the head: does a daily or shorter ranking of coins, from forecasts already stored, earn at least twice its cost when it trades only coins that have a contract with a free resting order (Binance perpetuals settled in USDC)?
+Started 30 December 2026. Lead: `rc-lead`. Stage: closed. Question of the head: does a daily or shorter ranking of coins, from forecasts already stored, earn at least twice its cost when it trades only coins that have a contract with a free resting order (Binance perpetuals settled in USDC)?
 
 ## What I change after the last feedback
 
@@ -138,3 +138,106 @@ What decides from here is not the three-year figure. **The edge of these coins f
 3. **Could he trade it?** 14 positions renewed every day, one hour of resting orders: what a day missed or an order filled a few hours late costs.
 
 If the gate is passed and the skeptic leaves the look standing, the next step is a full plan, with pool, fits month by month, costs and stop rules frozen before a price of 2025 is seen.
+
+## Plan of the measurement (30 December 2026, 21 UTC, before any trade or quote of a USDC contract was opened)
+
+It fills in "Step 3" above. Where a word could be read two ways, the dearer reading is taken. **One figure decides.**
+
+**Orders.** At the start of every five-minute bar from 00:00 to 22:55 UTC, one purchase and one sale at the rebuilt best price, sent at that moment, arriving one second later, resting until one hour after the moment, never moved.
+
+**Rebuilt best price at a time:** bid = price of the last trade of that day a seller forced (`is_buyer_maker` true), offer = price of the last trade a buyer forced, both up to and including that millisecond. If bid is not below offer, the newer of the two stands and the other lies one price step away from it (at equal times the later row is the newer). Price step = smallest difference between two different prices of that contract that day. Middle = mean of both.
+
+**Would trade at once:** a purchase whose price is at or above the rebuilt offer at its arrival, a sale mirrored. It pays its own price (not the better one) and 4 bp.
+**Filled resting, strict:** the first trade after the arrival and up to the end of the hour whose price is beyond ours (below a purchase, above a sale), whoever forced it. Whole order, our price, fee 0. A trade at our price does not fill.
+**Remainder:** at the end of the hour at the rebuilt best price of the other side then, plus 4 bp.
+**Cost** = paid beyond the middle at the moment, signed by the side, as a share of that middle, plus the fee.
+
+**Old prices.** A moment is *fresh* if both last trades are at most five minutes old. Moments without a trade on both sides so far that day are left out of everything. Two figures: fresh moments only; all moments. **The dearer of the two goes on.** The share that is not fresh is shown.
+
+**Weights.** Mean over all orders of a coin-day (both sides, only moments that have both), then every coin-day counts alike.
+
+**Interval.** The 36 days drawn again, within a drawn day its coin-days drawn again, 5,000 times, 5 to 95%. It stands beside the figure and decides nothing.
+
+**The test of the rebuilt price, 20 coin-days of January to March 2024, first.** At the same 276 moments, rebuilt against the true best prices shown at that millisecond (bookTicker, last row), fresh moments, mean of each coin-day, coin-days alike:
+1. *middle:* rebuilt less true, bp, with its sign. (Signed by the order's side, as "Step 3" says, it is zero by construction when a purchase and a sale stand at every moment; so the plain sign is taken.) Stop at 0.3 or more either way.
+2. *half the spread:* rebuilt less true. Stop at 0.3 or more either way.
+All moments, the size of the error without sign and thirds are shown.
+3. *Added, only against us:* the strict cost of the same orders on these coin-days once with rebuilt and once with true best prices (true price for the order, the middle, the check on arrival and the remainder; the fills from the trades in both). If the true ones are dearer, the difference is **added** to the figure; if cheaper, nothing is taken off.
+
+**The judged figure = the dearer of fresh and all, plus that addition. Gate: at most 3.80 bp, not rounded.**
+Quotes that end before the hour is over or a coin-day whose trades do not reach the hour: use what is there, count it.
+
+**Shown, decides nothing:** the parts (fee, price of the filled, run away, taken at once); share filled, taken, missed; a touch fills; thirds of the coin-days by the value traded that day; moments 00:30 to 02:30 UTC against the others; the side the ranking of that day's 00 UTC wants (upper half purchase, lower sale) against the other; days to 3 July against later ones; USD 1,000 and 5,000 as a share of what trades in the hour. By the strict reading the size of the order does not change its fill.
+**Funding beside it:** funding of the USDC contract less that of the USDT contract of the same coin, 2024, bp a day, mean and by coin; and on the positions of the ranking that have one (from May 2024), what it changes a day.
+
+**Looks:** 3 of the test, 2 costs (fresh, all), 1 touch, 3 thirds, 2 hours, 2 sides, 2 periods, 1 funding = 16. One decides. No other wait, price or form.
+**Who:** lead loads; `rc-quant` builds (tests on made-up trades first); `rc-checker` recomputes from this section alone; differences on the figure: the dearer counts.
+
+## Result of the measurement (30 December 2026): stopped at its test
+
+**The rebuilt best price failed. Half the spread came out 0.70 bp too wide, the limit was 0.3. So the 913 files were not loaded and there is no figure for the gate: neither met nor missed.** Two programs, written apart, agree to the last digit shown.
+Tables [`crypto-r07_fill_test.txt`](../notes/crypto-r07_fill_test.txt), readings [`crypto-r07_fill_build.md`](../notes/crypto-r07_fill_build.md), recomputation [`crypto-r07_fill_checker.md`](../notes/crypto-r07_fill_checker.md).
+
+| 20 coin-days, 8 January to 26 March 2024, bp | Found | One error | Limit | |
+|---|---|---|---|---|
+| Middle, rebuilt less true | -0.12 | 0.04 | 0.3 | holds |
+| **Half the spread, rebuilt less true** (true 0.72, rebuilt 1.42) | **+0.70** | 0.07 | 0.3 | **stop** |
+| Strict cost of the same orders: rebuilt; true | 3.00; 2.98 | 0.18 (difference) | shown | no addition |
+
+- **It is no accident of a few days:** too wide on all 20. The two smaller coins, 1000PEPE and WLD, are among the worst (1.5 and 1.4). *Likely reason, not tested:* after a move one of the two last trades is old news, and the gap between them stays too wide.
+- **The equal cost does not lift the stop.** The parts differ: 6% of the orders take at once by the rebuilt price, 13% by the true one; run away 3.9 against 3.0 bp. Two errors cancel here, and nobody knows whether they cancel on thinner coins or later months.
+- **What the 3.0 bp is not:** the cost for this rule. 18 of the 20 coin-days are six large coins (Bitcoin, Ether, Solana, XRP, Dogecoin, BNB), all before the free order began. One error is 0.33.
+- **Not computed, because the measurement stopped:** hours, side the ranking wants, periods, funding of the USDC contracts. The funding file is loaded and unread; 0.26 GB lie in the store.
+- *Fault of mine:* the data sheet was written after the first use and not before, as section 6 of the handbook asks. The checks of the loader (checksum, read back, order of time, missing numbers) had run before.
+
+## The skeptic
+
+[`crypto-r07_skeptic.md`](../notes/crypto-r07_skeptic.md). **Verdict: "the look stands with limits, as a description of 2022 to 2024 ... As a forecast it is weaker than the page says. I expect about 15 bp a day in 2025 and 2026, not 24, and one chance in three that 23 months show it."** No error found, no hidden bet. I recomputed his link and the late orders with my own code: equal to within 0.3 bp.
+
+1. **A second strategy?** Yes over three years, not shown for 2024. Daily link with the confirmed week book 0.16, on its worst days near zero.
+
+| % a year, one error | 2022 to 2024 | 2024 alone |
+|---|---|---|
+| Day book beside the week book | 47.7 ± 13.1 | 13.6 ± 23.7 |
+| Week book beside the day book | 13.0 ± 6.9 | 7.8 ± 11.7 |
+
+2. **How strong, how likely?** At 2.5 bp a trade the true edge must be **20.8 bp** to be seen in half of the cases (my plan said 19, with a smaller swing), at 3.8 bp 24.0. He signs **33 of 100**; his starting views give 7 to 89. 0.684 is defensible for the end of 2024 (shrinkage gives 25 bp), but holds no discount for the years after: 14.7 is the better guess there.
+3. **Could he trade it?** A missed day costs 0.06% of the money. **Late orders cost the strategy.**
+
+| All orders late by | Edge, bp a day | 2024 | 2024 a year at 2.5 bp |
+|---|---|---|---|
+| on time, 01:00 UTC | 35.0 | 14.7 | 16% |
+| 3 hours | 29.2 | 5.8 | -1% |
+| 6 hours | 26.1 | 3.2 | -5% |
+| 12 hours | 21.7 | 0.0 | -11% |
+
+- **His points that change the decision:** (a) at 14.7 bp the first rule (twice the cost) allows only **3.0 bp a trade**, not 3.8; (b) by the week ranking's result page only 49 coins a day had a forecast in 2026 and 34 in its third quarter, so a pool of 35 may not exist: count first; (c) a purchase and a sale at every moment hide what the ranking loses while its own orders rest, up to about 0.8 bp a trade (suspected).
+- **Limits he adds:** three coins (TRB, SOL, WAVES) bring 12 of the 35 bp; at 14.7 bp the largest loss is 30% in the middle case and **49% in 1 of 10**.
+
+## What the lead makes of it now
+
+**No full plan and no read of the 23 months now.** Reasons, by weight:
+1. **The case for cheap trading is not shown,** and the bar is lower than I set it. If 2024 is the guess, 3.0 bp is the most a trade may cost. The only strict figure we have, on six of the largest coins, stands at 3.0.
+2. **The read would probably not decide.** One chance in three, and a miss would close nothing: at 14.7 bp a true gain stays unseen in 75 of 100 cases.
+3. **2024 needs orders on the minute.** Three hours late and that year's gain is gone.
+4. I accept the skeptic's correction: 24.0 was the wrong figure to judge the future by. The look passed its rules; the rules were kind.
+
+*My odds:* a confirmed result from the 23 months 3 in 10; confirmed **and** cheap enough to trade 1 in 6 (before: 1 in 5).
+
+**What could still be done, only on the head's word and as a new, counted measurement** (I have seen the 20 coin-days, so it is not blind): the strict cost at the TRUE best prices of USDC contracts, which exist from January to 30 March 2024. It needs no rebuilt price, but these are 13 contracts and three months before the free order. It would not answer what a queue at a free price does. I advise against it.
+**What would change my mind:** forecasts written down day by day from now on for the 35 coins, without money, as a by-product of a depot that runs anyway; or a source of best prices for the time of the free order.
+
+## What the next round should do
+
+Nothing on this ranking until one of the two exists. This replaces the section of the same name further up. For any coin rule that wants the free order: cost on USDC contracts is **unknown**, and trades alone cannot give it.
+
+## Feedback of the head (30 December 2026)
+
+**Verdict: closed as not decidable. The find is real for 2022 to 2024 and new: the day ranking works on the 35 most traded coins, and it is not the week ranking again (daily link 0.16). It is not a strategy: it faded every year and nobody knows what trading it costs.**
+
+- **2025 and 2026 stay unread.** The rule was fixed before the look: 23 months must show the gain in half of the cases. I had called 14.7 bp the best guess for the years ahead; there it is 25 of 100 at 2.5 bp a trade, 15 at 3.8 (recomputed). A rule that passes only at the kinder of two figures has not passed.
+- **Waiting costs nothing.** The archive does not change, so forecasts fitted month by month can be made later from the same files. At 24 bp, 16 months decide in half of the cases, at 14.7 it takes 67. So the question comes back by itself with more months, or never.
+- **Good:** the test of the rebuilt price stood before the load and stopped it, although the cost it gave looked fine (3.00 against a gate of 3.8). The lead said why that figure must not be used. The program and the checker agree to the last digit.
+- **Weak:** my own gate of 3.8 belonged to 24 bp and not to 14.7; the skeptic saw it. The data sheet came after the first use.
+- **For all departments:** a daily coin rule earns by the minute. Three hours late cost 2.4 bp a trade, as much as the trade itself. Every plan of a daily coin rule states what late orders cost.
+- **Where next:** nothing on this ranking until best prices from the time of the free order exist, or many more months.

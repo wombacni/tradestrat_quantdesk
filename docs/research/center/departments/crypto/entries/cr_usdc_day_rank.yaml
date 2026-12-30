@@ -14,6 +14,7 @@ reason: Holders of the worst coins lose to the ranking; the exchange gives up it
 data: stored forecasts of crypto_models (trees, 24 hours, monthly fits); hourly bars and funding of USDT perpetuals from ext/crypto_archive
 data_read:
 - crypto_base/dev, hourly bars and funding of perpetuals | 2022-01-01 to 2024-12-31 | return of the ranking on the 35 most traded coins, and on coins with a USDC contract in 2024
+- ext/cr_usdc_trades, 20 coin-days | 2024-01-08 to 2024-03-26 | test whether best prices can be rebuilt from trades; no return
 - 'left unread for this ranking: 2025 and 2026 | - | not opened'
 locked_read: none; 2025 and 2026 stay unread for this ranking
 benchmark: twice the trading cost (12.2 bp a day at 2.5 bp a trade); the mean of the 35 coins for each side
@@ -23,22 +24,28 @@ headline:
   hi: 48.8
   metric: best less worst fifth, bp a day before trading costs, funding counted, 2022 to 2024 (95% range)
 plain: >-
-  Our daily coin ranking also worked on the 35 most traded coins from 2022 to 2024, but it weakened every year. Whether it can be traded cheaply enough where resting orders are free is not yet measured.
+  Our daily coin ranking also worked on the 35 most traded coins from 2022 to 2024, but it weakened every year. Whether it can be traded cheaply enough could not be measured, so we do not trade it.
 result: >-
   35.0 bp a day (49.1, 41.4, 14.7 by year); judged at the strength of 2024 (x 0.684) 24.0 against 12.2 needed. Fully paid at an assumed 2.5 bp a trade 33% a year, largest loss 23% (middle) and 35% (1 in 10) in three years; at half the edge 11%.
   A net gain of the judged size is seen in 64 of 100 cases in 23 months, one of 2024's own size in 25. Four-hour ranking dropped by published figures.
-verdict: Worth a measurement of the fill, not a claim. Both stop rules fixed before the figure hold at the judged strength; the second would fail at the raw figure of 2024. The cost of 2.5 bp is assumed.
-failure_class: none
+verdict: >-
+  The look holds as a description of 2022 to 2024, not as a forecast. The skeptic expects about 15 bp in 2025 and 2026 and a visible gain in 33 of 100 cases. The cost on the free contracts was not measured: best prices rebuilt from trades failed their test (half the spread 0.70 bp too wide, limit 0.3). No plan, no read.
+failure_class: low_power
 trials: 2
 reopen_if: >-
-  Open. Next is the cost on the USDC contracts' own trades (gate 3.8 bp a trade, strict reading).
+  Best prices of USDC contracts from the time of the free order become available, or the forecasts for the 35 most traded coins have been written down day by day for a year or more.
 notes: >-
-  These years were read many times and the models were chosen with a view of them. Recomputed with own code: 35.8 bp, judged 24.5, 66 of 100; the gap comes from beta of young coins. No skeptic has attacked it yet. The fee of 0 can end any day.
+  These years were read many times and the models were chosen with a view of them. Recomputed with own code: 35.8 bp, judged 24.5, 66 of 100. Daily link with the confirmed week ranking 0.16; beside it 47.7% a year (error 13.1), in 2024 alone 13.6 (23.7).
+  Orders three hours late leave 5.8 bp in 2024. Three coins bring 12 of the 35 bp. The fee of 0 can end any day.
 sources:
 - docs/research/center/departments/crypto/rounds/crypto-r07.md
 - docs/research/center/departments/crypto/notes/crypto-r07_counts.txt
 - docs/research/center/departments/crypto/notes/crypto-r07_edge.txt
 - docs/research/center/departments/crypto/notes/crypto-r07_checker.md
+- docs/research/center/departments/crypto/notes/crypto-r07_skeptic.md
+- docs/research/center/departments/crypto/notes/crypto-r07_fill_test.txt
+- docs/research/center/departments/crypto/notes/crypto-r07_fill_checker.md
+- docs/research/next-level/data/cr_usdc_trades.md
 links:
   code: scripts/research/center/crypto/r07_edge.py
   result: docs/research/center/departments/crypto/rounds/crypto-r07.md

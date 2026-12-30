@@ -1,0 +1,18 @@
+# crypto-r07: what a resting order on Binance perpetuals settled in USDC costs, strict reading from single trades.
+# All values are those of "Plan of the measurement" in departments/crypto/rounds/crypto-r07.md. None is to be tried or changed.
+moments: 276            # every five minutes, 00:00 to 22:55 UTC
+step_ms: 300000
+delay_ms: 1000          # sent at the moment, arrives one second later
+wait_ms: 3600000        # rests until one hour after the moment
+fresh_ms: 300000        # both last trades at most this old
+taker_bp: 4.0
+maker_bp: 0.0
+gate_bp: 3.8
+stop_bp: 0.3            # test of the rebuilt best price, middle and half the spread, either way
+draws: 5000
+seed: 20261230
+range: [0.05, 0.95]
+free_until: "2024-07-03"
+usd: [1000, 5000]
+first_day: "2024-01-01"
+last_day: "2024-12-31"

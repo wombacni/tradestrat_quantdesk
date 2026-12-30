@@ -32,7 +32,7 @@ change and why, what the owner has to decide.
 - Two such lines are open now: the day-ahead ranking of coins if patient orders are cheap enough, and the published stock signals taken together instead of one by one.
 - `momentum`, `masters`, `events_flow` and `cross_asset` rest until such a line exists for them.
 
-**Added the same evening, five more rounds closed** (thirteen in all, one of them withdrawn):
+**Added the same evening, seven more rounds closed** (fifteen in all, one of them withdrawn):
 
 | Round | Question | Answer |
 |---|---|---|
@@ -41,8 +41,10 @@ change and why, what the owner has to decide.
 | `masters-r05` | What has our own cost assumption killed? | Nothing: 47 verdicts stay, the best rule faded when it was published |
 | `momentum-r06` | Which of 84 published rules is still strong on later years after costs? | None |
 | `models-r07` | May the daily ranking time the weekly one's trades? | 0.9 points a year, they know the same things |
+| `events_flow-r05` | Coins sent to exchanges as the sign of a sale? | Often enough, but the fall they could cause is too small to be seen |
+| `crypto-r07` | The daily ranking on large coins, where a resting order is free? | 35 bp a day to 2024, but 49, 41, 15 by year; cost not measurable, years after stay unread |
 
-*What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. What is left is data nobody has read for this (`events_flow-r05`: token transfers on Ethereum) and days to come.
+*What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. The token transfers on Ethereum were the last unread data on the list. What is left are costs that fall and days to come.
 
 **The head's own search for the next ground, 30 December 2026, evening** (so that nobody walks it again)
 
@@ -52,7 +54,7 @@ change and why, what the owner has to decide.
 | Links between funds within the day (minute bars of 300 funds, unread) | `IN12` and `CF25` found 0.0 bp and -0.1% a year before costs |
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
-| Coins on contracts with a free resting order | **open**: `crypto-r07` |
+| Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.
 

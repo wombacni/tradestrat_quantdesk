@@ -1,0 +1,50 @@
+TEST OF THE REBUILT BEST PRICE. Coin-days in the draw 20, there 20
+moments used 5500 of 5520; fresh 5497 (99.9%); left out: no trade on both sides yet 20, no quote 0
+moments whose true quote is older than a minute 0; true bid at or above offer 0; coin-days: trades end before 23:55 0, quotes 0; rows with time running back: trades 0, quotes 0; breaks in the trades' numbers 0
+
+bp, fresh moments
+        coin        day  moments  fresh  fresh middle  fresh middle size  fresh half  fresh half size  fresh true half  fresh cost rebuilt  fresh cost true
+     BNBUSDC 2024-01-20      275    274        -0.111              1.753       0.537            0.935            0.564               0.798            0.325
+     BNBUSDC 2024-03-01      275    275        -0.008              1.781       0.607            0.861            0.500               1.174            1.410
+     BNBUSDC 2024-03-03      275    275        -0.243              1.699       0.537            0.844            0.537               1.619            1.404
+     BTCUSDC 2024-02-24      275    275        -0.066              0.461       0.280            0.280            0.010               1.606            1.545
+     BTCUSDC 2024-03-14      275    275        -0.047              0.743       0.409            0.414            0.013               2.112            2.174
+    DOGEUSDC 2024-02-16      275    274        -0.316              2.479       0.519            0.690            0.706               5.679            4.733
+    DOGEUSDC 2024-02-18      275    274        -0.144              2.688       0.621            0.747            0.685               3.669            3.466
+    DOGEUSDC 2024-03-25      275    275        -0.218              2.000       0.604            1.182            0.867               3.519            5.215
+     ETHUSDC 2024-02-05      275    275         0.078              1.226       0.496            0.497            0.022               2.043            2.433
+     ETHUSDC 2024-03-05      275    275         0.082              1.362       0.905            0.986            0.132               4.165            3.294
+     SOLUSDC 2024-01-08      275    275        -0.082              3.691       0.892            2.031            1.390               3.712            3.356
+     SOLUSDC 2024-01-12      275    275        -0.064              2.521       0.498            1.392            0.936               1.504            1.984
+     SOLUSDC 2024-01-25      275    275         0.285              2.339       0.762            1.209            0.574               2.527            3.949
+     SOLUSDC 2024-02-17      275    275         0.103              1.651       0.583            0.825            0.277               2.234            2.095
+     SOLUSDC 2024-03-02      275    275        -0.309              2.463       0.716            1.327            0.722               2.312            1.898
+     XRPUSDC 2024-02-01      275    275        -0.286              2.798       0.726            0.777            1.043               4.539            3.527
+     XRPUSDC 2024-03-19      275    275        -0.015              2.433       0.691            0.940            1.037               3.312            3.084
+     XRPUSDC 2024-03-23      275    275        -0.073              1.892       0.706            0.747            0.833               2.523            2.877
+1000PEPEUSDC 2024-03-26      275    275        -0.294              2.747       1.481            2.027            1.143               5.251            6.423
+     WLDUSDC 2024-03-26      275    275        -0.605              4.952       1.448            2.726            2.494               5.697            4.370
+
+FRESH MOMENTS, mean of the coin-days, bp (one error over the coin-days)
+  middle: -0.1166 (0.044); thirds by value traded, small to large -0.245 -0.049 -0.046
+  middle size: +2.1839 (0.223); thirds by value traded, small to large +2.593 +2.406 +1.448
+  half: +0.7009 (0.067); thirds by value traded, small to large +0.713 +0.789 +0.583
+  half size: +1.0718 (0.134); thirds by value traded, small to large +1.083 +1.345 +0.741
+  true half: +0.7241 (0.128); thirds by value traded, small to large +0.933 +0.860 +0.322
+  cost rebuilt: +2.9997 (0.333); thirds by value traded, small to large +3.311 +3.039 +2.592
+  cost true: +2.9781 (0.331); thirds by value traded, small to large +2.748 +3.700 +2.405
+  cost true less rebuilt: -0.0216 (0.177)
+
+ALL MOMENTS, mean of the coin-days, bp (one error over the coin-days)
+  middle: -0.1150 (0.044); thirds by value traded, small to large -0.240 -0.049 -0.046
+  middle size: +2.1848 (0.223); thirds by value traded, small to large +2.595 +2.406 +1.448
+  half: +0.7014 (0.067); thirds by value traded, small to large +0.715 +0.789 +0.583
+  half size: +1.0722 (0.134); thirds by value traded, small to large +1.084 +1.345 +0.741
+  true half: +0.7241 (0.128); thirds by value traded, small to large +0.933 +0.860 +0.322
+  cost rebuilt: +2.9988 (0.332); thirds by value traded, small to large +3.308 +3.039 +2.592
+  cost true: +2.9806 (0.332); thirds by value traded, small to large +2.755 +3.700 +2.405
+  cost true less rebuilt: -0.0182 (0.176)
+
+LINE 1, middle, fresh: -0.1166 bp, stop at 0.3 either way: passed
+LINE 2, half the spread, fresh: +0.7009 bp, stop at 0.3 either way: STOP
+LINE 3, addition to the judged figure (larger of fresh and all, at least 0): 0.0 bp

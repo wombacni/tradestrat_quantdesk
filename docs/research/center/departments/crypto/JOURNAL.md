@@ -2,10 +2,10 @@
 
 ## Resume here
 
-**Round `crypto-r07`: look done and recomputed, 30 December 2026; it waits for the head's word on `cr_usdc_day_rank` and on the request `cr_usdc_trades`. Nobody runs, nothing is loaded.** Page `rounds/crypto-r07.md`.
-Resting orders are free on USDC contracts since at the latest 10 December 2025, until further notice, and can cost again any day. The stored 24-hour ranking on the 35 most traded coins: 35.0 bp a day (49, 41, 15 by year), judged 24.0 against 12.2, seen in 64 of 100: no stop rule fires. At 2024's own 14.7 bp only 25 of 100. Checker: 24.5 and 66.
-Files: notes `crypto-r07_counts.txt`, `_edge.txt`, `_checker.md`, `_usdc_contracts.csv`, `_sizes.csv`, `_draw.csv`; code `r07_edge.py`, `r07_check.py`, `r07_sizes.py`; card, request, draft entry `entries/cr_usdc_day_rank.yaml`; five rows in `trials.csv`.
-If the head approves: load the 20 test days, test the rebuilt best price, then the 913 files, measure by the section "Step 3" (gate 3.8 bp, strict). Skeptic before any freeze. No heavy computation from 1 January 12:00 UTC. 2025 and 2026 stay unread for this ranking.
+**Round `crypto-r07`: handed in, 30 December 2026; it waits for the head's result review. Nobody runs.** Page `rounds/crypto-r07.md`.
+The look passed its rules (35.0 bp a day, 49, 41, 15 by year; judged 24.0 against 12.2). The measurement of the fill STOPPED at its test: best prices cannot be rebuilt from trades (half the spread 0.70 bp too wide, limit 0.3; quant and checker equal). The 913 files are not loaded, the gate has no figure. Skeptic: stands as a description, expect about 15 bp in 2025 and 2026, seen in 33 of 100, at that strength a trade may cost 3.0 bp; three hours late 2024 earns nothing. Lead's advice: no plan, no read.
+Files: notes `crypto-r07_*` (counts, edge, checker, skeptic, fill_build, fill_test, fill_checker, draw, sizes, usdc_contracts); code `r07_edge.py`, `r07_check.py`, `r07_load.py`, `r07_fill.py` with test, `r07_check_fill.py`, `r07_sizes.py`, `skeptic/r07_*.py`; `config/research/cr_usdc_fill.yaml`; sheet `cr_usdc_trades.md`; card, request, draft entry `entries/cr_usdc_day_rank.yaml`; `trials.csv`.
+Open for the head: card's status, entry into the knowledge base, index row of the data sheet, feedback. 2025 and 2026 stay unread for this ranking.
 
 **Round `crypto-r06`: handed in, 30 December 2026; it waits for the head's result review. Nobody runs.** A patient order on perpetuals costs 4.5 bp a trade in all (4.05 to 4.95), hurried 6.6; the gate was 4.3: NOT MET. (Condition 4 of the gate: met by the head's word after both figures were known, 0.41%; the program's own reading 1.62% misses.) Page `rounds/crypto-r06.md`, "Result of step 1".
 Files: draft `entries/cr_patient_orders.yaml`; cards `cr_patient_orders` (tested), `cr_patient_day_rank` (rejected); notes `crypto-r06_step0.txt`, `_step0_build.md`, `_checker.md`, `_skeptic_plan.md`, `_queue.txt`, `_queue_build.md`, `_checker_queue.md`, `_literature.md`, `_draw.csv`, `_chances.txt`; code `r06_*.py`; tests `test_cr_patient_step0.py`, `test_cr_patient_queue.py`, `test_cr_binance_trades.py`; data `ext/cr_binance_trades` (2.2 GB), sheet `cr_binance_trades.md`; stored replays `nl_results/center/crypto/patient`, `patient_check`.
@@ -46,6 +46,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead (r07): gate 1: plan of the measurement written, 20 test days loaded, test failed on the spread, stopped; skeptic's attack taken; round handed in.
 - 30 Dec 2026, lead (r07): look run once, recomputed, request for trades of USDC contracts written, card and entry drafted, report to the head.
 - 30 Dec 2026, lead (r07): charter and round 6 read, fee pages read, counts made, plan of the look written before any return.
 - 30 Dec 2026, lead (r06): data loaded and checked, replay run and recomputed (4.51; 4.50), gate missed, entry drafted, cards closed, round handed in.

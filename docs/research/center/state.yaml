@@ -284,5 +284,10 @@ rounds:
   closed: '2026-12-30T17:29:17+00:00'
 - id: crypto-r07
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-30T20:20:28+00:00'
+  outcome: not_decidable
+  feedback: 'The day-ahead ranking works on the 35 most traded coins in 2022 to 2024 (35 bp a day before costs)
+    but faded each year; the cost on contracts with free resting orders could not be measured, and the unread months
+    would decide in one case of four: not traded, 2025 and 2026 unread.'
+  closed: '2026-12-30T20:52:31+00:00'

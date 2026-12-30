@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 65 | 4 |
+| Pre-registered follow-up tests | 66 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 76 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **306** | **5** |
+| **All entries** | **307** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -434,7 +434,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
-| Machine learning |  | 9 | 2 |  | 2 |  | 13 |
+| Machine learning |  | 9 | 3 |  | 2 |  | 14 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -777,6 +777,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | passed |
 | `ml_coin_week_rank_unranked` | The confirmed coin rule's eight signals on Binance perpetuals on the days when the rule l… | pre-registered test | -0.61 [-1.98, 0.81] Sharpe ratio, net, fully paid, 2022 to 2024 | STOPPED by the frozen plan (more than zero was asked, with and without 2022). The loss is within chance (t -1… | no edge before costs |
 | `cr_patient_orders` | Measurement: what a patient order costs on coin perpetuals, and whether the day-ahead ran… | exploratory | 4.51 [4.05, 4.95] cost of a trade in all, bp, one hour at the best price, cautious queue, USD 1,000 (range 5 to 95%); gate 4.3 | Gate not met, narrowly: 4.5 against 4.3, the range holds the gate. No book, cr_patient_day_rank closed with i… | costs take it |
+| `cr_usdc_day_rank` | First look: the day-ahead ranking of coins on the 35 most traded perpetuals, at the cost… | exploratory | 35.00 [21.30, 48.80] best less worst fifth, bp a day before trading costs, funding counted, 2022 to 2024 (95% range) | The look holds as a description of 2022 to 2024, not as a forecast. The skeptic expects about 15 bp in 2025 a… | the sample cannot decide |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 
