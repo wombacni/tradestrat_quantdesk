@@ -2,6 +2,18 @@
 
 ## Resume here
 
+**30 December 2026: round `momentum-r04`, stage `testing`: the gate `mo_semis_close`. Plan attacked, repaired (second version), not run.**
+
+- **Decisions of the head:** gate approved; `mo_forced_close` only behind it, with its own plan and attack; the other two rejected.
+- **Files:** `rounds/momentum-r04.md`, `config/research/mo_semis_close.yaml`, count `notes/momentum-r04_gate_raw.txt`, program `scripts/research/center/momentum/r04_gate_count.py`. Odds of the pass rule `r04_gate_rule.py`. Skeptic's attack on the first version `notes/momentum-r04_skeptic_plan.md`.
+- **No figure in the direction of a signal has been computed.** The case table `gate_cases.pkl` in the scratch folder holds returns: nobody prints a mean from it before the head's word.
+- **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
+
+**The head has taken the second version (30 December).** Go through without another stop, unless the skeptic changes a pass condition: then stop and tell him.
+**Next step:** `rc-quant` writes `scripts/research/center/momentum/r04_gate_run.py` and tests it with random day signs (note `notes/momentum-r04_quant.md`); then `rc-skeptic` on program and plan (`notes/momentum-r04_skeptic_program.md`); one run; `rc-checker` (`notes/momentum-r04_checker.md`); write-up with how IN09 fits.
+
+**Before that (round r03, closed by the head on 29 December):**
+
 **29 December 2026, evening: round `momentum-r03` finished and handed in for `result_review`. Nothing runs, nothing is committed by the department.**
 
 - **Panel** `ext/sharadar/panel/` (1998 to 2021, meta 38930961ddc7): built, repaired, rebuilt by a second person row by row, released by the head. Read it with `scripts/research/sharadar/panel.py` `load`. Missed on record: daily correlation with RSP 0.994 instead of 0.995, the fund's closing price. Leave out `unit` lines; a share that leaves the exchange is sold at its first price over the counter.
@@ -15,6 +27,8 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r04: gate approved; plan written, attacked, pass rule rebuilt on the funds' size; reported before the run.
+- 2026-12-30, lead of r04: two scouts, list, sizes, count, four cards, one data request, draft plan; handed in.
 - 2026-12-29 evening, lead of r03: result recomputed (agrees) and attacked (stands with limits); result page, entry, drafts, round page written; handed in.
 - 2026-12-29 19:35, lead of r03: path C run once; headline to the head; checker and skeptic started.
 - 2026-12-29 19:25, lead of r03: rerun ready for the head: lock, 29 tests, seven checks on the final code, B repeats A; C not run.

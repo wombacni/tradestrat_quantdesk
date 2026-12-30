@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**`cross_asset-r04`, stage `testing`, screen of 2015 to 2018 run, attacked, recomputed and handed in (30 Dec 2026).** Nothing runs.
+No drop line fired: lead of (a) +1.50 points a year, +0.15 at the hard fill (luck by the skeptic's word). (b) -1.78% a year, (c) +1.78%, both not shown. Page: sections "Results" to "What the next round should do". Notes `_screen.txt`, `_quant.md`, `_checker_result.md`, `_skeptic_result.md`. Draft entry `entries/ca_pref_sisters.yaml`. Cards `ca_pref_cheap_sister`, `ca_pref_stretched` stand at `in_test`.
+**Waits for the head in writing: one run on 2019 to 2021, or close.** The lead advises to close.
+If he orders the run: first repair the dividends with data known at the time only (`r04_repair.py` uses the whole life of a line), let the head write down what a failure by the hard fill alone means, then `pref_sisters.py` with the later end (it refuses it today), once; checker recomputes. If he closes: cards to `tested` with `kb: ca_pref_sisters`, entry into the knowledge base by the head.
+Scratch is rebuilt with `r04_lines.py`, then `r04_repair.py`.
+
+Before that (round 3):
+
+
 `cross_asset-r03`, stage `testing`, **step B handed in** (29 Dec 2026). Nothing runs.
 Bars (part A) in `ext/ca_nonstock_perps`, closed, sheet written. Costs of 12 weekends measured and recomputed: 0.472% (quant) or 0.513% (checker's reading of one sentence) against the line of 0.5%, mostly charge for what could not be measured; 63% of the Sunday windows unmeasured. Page section "Step B: result".
 Waits for the head: reading of the fee sentence; close, or go on with busy contracts only (2,000 trades from Saturday to Sunday 18:00, three a side).
@@ -14,6 +23,15 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead of round 4: result attacked and recomputed, page, entry, rows, cards written, handed in. Next: head's decision on 2019 to 2021.
+- 30 Dec 2026, lead of round 4: run done, nothing fires by a hair at the hard fill; checker and skeptic started. Next: their word, write up.
+- 30 Dec 2026, lead of round 4: go received, quant started. Next: skeptic and checker on the result.
+- 30 Dec 2026, lead of round 4: recount agrees, one fault mended; skeptic attacked the plan, second version written, reported. Next: head's go.
+- 30 Dec 2026, lead of round 4: gates 1 and 2 passed. Next: recount, plan, skeptic.
+- 30 Dec 2026, lead of round 4: cards 1 and 2 approved as one screen, 3 and 4 rejected. Next: gate 1, dividends.
+- 30 Dec 2026, lead of round 4: missing dividends found, figures rerun without those lines, chances, four cards, page, handed in. Next: head's answer.
+- 30 Dec 2026, lead of round 4: two scouts back, three grounds counted. Next: chances, cards.
+- 30 Dec 2026, lead of round 4: handbook, lessons, feedback read, memory searched (15 searches), page opened. Next: scouts, counts.
 - 29 Dec 2026, lead of round 3: costs measured, recomputed, handed in. Next: head.
 - 29 Dec 2026, lead of round 3: gate 1 answered, step A started. Next: cost plan.
 - 29 Dec 2026, lead of round 3: facts, literature, counts, chances, four cards, handed in. Next: head's answer.

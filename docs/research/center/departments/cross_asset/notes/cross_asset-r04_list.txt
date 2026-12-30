@@ -1,0 +1,28 @@
+share of line-days of 10 to 35 dollars and 100,000 dollars a day that stay, and why the others leave
+        on       unpaid       changed       lines       never on       repaired lines on      
+gone False True   False True    False True  False True     False True              False True 
+y                                                                                             
+2015  0.92  0.88   0.05  0.12    0.03  0.00    45   329        3    41               0.0  82.0
+2016  0.86  0.90   0.03  0.10    0.10  0.00    49   370        1    33               0.0  76.0
+2017  0.78  0.92   0.08  0.07    0.14  0.01    79   358       10    31               0.0  55.0
+2018  0.84  0.92   0.06  0.07    0.10  0.01   112   323       13    23               0.0  14.0
+2019  0.86  0.90   0.06  0.09    0.08  0.01   162   308       21    27               0.0  11.0
+2020  0.90  0.89   0.05  0.10    0.06  0.01   207   303       15    33               0.0  11.0
+2021  0.91  0.88   0.04  0.11    0.05  0.01   273   258       13    24               0.0   8.0
+
+issuers with two or more on the list, and their series, middle day of the year:
+date     2015  2016  2017  2018  2019  2020  2021
+issuers    51    56    59    61    70    82    83
+series    188   201   207   218   235   259   250
+smallest and largest day by year, issuers: {2015: (46, 56), 2016: (49, 63), 2017: (53, 63), 2018: (57, 69), 2019: (66, 74), 2020: (58, 92), 2021: (78, 88)}
+
+the gap on the list, 2015 to 2018
+
+all, last price: issuers 99; middle issuer, root of the mean squared change % 1:0.67 2:0.86 3:0.97 5:1.15 10:1.41 21:1.80 42:2.16 63:2.45 126:2.92 250:3.28
+   : noise 0.25%  pulls (half-life: sd %) {2: 0.55, 10: 0.67, 20: 0.05, 80: 2.27, 160: 0.08}  stays 0.00% a year  worst miss 3%
+
+all, middle of the day's range: issuers 99; middle issuer, root of the mean squared change % 1:0.53 2:0.73 3:0.84 5:1.03 10:1.34 21:1.78 42:2.13 63:2.36 126:2.88 250:3.13
+   : noise 0.12%  pulls (half-life: sd %) {2: 0.35, 10: 0.88, 40: 0.4, 80: 2.1}  stays 0.00% a year  worst miss 5%
+
+only lines with dividends on file: issuers 84; middle issuer, root of the mean squared change % 1:0.70 2:0.88 3:0.99 5:1.15 10:1.41 21:1.82 42:2.17 63:2.40 126:2.92 250:3.33
+   : noise 0.31%  pulls (half-life: sd %) {2: 0.5, 10: 0.73, 20: 0.52, 80: 1.54, 160: 1.88}  stays 0.00% a year  worst miss 4%

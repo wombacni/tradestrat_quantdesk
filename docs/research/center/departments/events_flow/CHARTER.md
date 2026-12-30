@@ -10,6 +10,16 @@
 
 ## Current direction
 
+**After round 3 (head, 30 December 2026): the department rests until there are dated deal documents.** Takeovers can be seen from price and volume alone (91 of 100), but calm shares without a jump earned as much on the same days (`ef_deal_pins`), so there is no sign of a pay for waiting. No other wait, exit or number of places on the same prices. The daily bills of `ext/french` are rounded: use them for means over many years, not for single years.
+
+**Round 3 (head, 30 December 2026): deals and separations seen without a text.** New ground: `ext/sharadar/panel`, US common shares from 1999 with the vanished ones, about 6,200 companies that ended by being paid out. Market-neutral books first, high return where the reason carries it.
+
+1. **A takeover shows in the price alone.** After the offer the share jumps on heavy volume and then stops moving: its swing collapses and it no longer follows the market. A rule that sees this needs no deal terms, and deals that later break are in it by themselves (the table `actions` lists only deals that closed: never select by it). Who sells to us: holders who take the jump and do not want the risk of a break. Earns the last per cent up to the payment, with a small market exposure that grows in falls; that has to be measured, not assumed.
+2. **The chain behind it:** if many such pinned shares fall *together* without news of their own, the funds that hold them are being forced out (Mitchell, Pedersen and Pulvino on slow-moving capital). One share that falls *alone* is news about its deal. The two cases call for opposite actions. This is the kind of linked reasoning the owner asks for.
+3. **Spin-offs** (579 in the table): funds sell what does not fit them. Only with the sign of forced selling itself (volume far above normal with a falling price, then drying up), and only if the count carries it.
+
+Limits: blank-cheque companies are pinned by construction, keep them apart by the flag. Book every ending by its reason, on the cautious side. The announcement day itself is never earned: lag 1. Years: develop on 1999 to 2009, one confirming run on 2010 to 2021, 2022 on only by the head's written order.
+
 **After round 2 (head, 29 December 2026): the department rests.** The opening of the day and dated events of US shares to 2021 are closed: costs take what the sources still find, or the cases are too few. It starts again when a source with the text of news, the terms of lock-ups or quotes is there. The owner looks for new, profitable strategies with a high return, fully paid; his paper books are no subject.
 
 Then:

@@ -2,15 +2,22 @@
 
 ## Resume here
 
-Round `events_flow-r02` is handed in for `ideas_review` (29 Dec 2026). Nothing runs, no member was started. Page: `rounds/events_flow-r02.md`.
-- Five cards: `ef_lockup_short`, `ef_october_losers`, `ef_five_dollar_line`, `ef_big_holder_sale`, `ef_new_listing_index_buy`. Advice: test none, close the round.
-- Counts: `scripts/research/center/events_flow/r02_count.py` to `r02_count4.py`, outputs `notes/events_flow-r02_count*.txt`. No return of a rule was computed; no row in `trials.csv`.
-- Next: the head's decision. If he approves a card, write the plan of the screen on the round page first.
+Round `events_flow-r03` is handed in for `result_review` (30 Dec 2026). Nothing runs, no member is active. Page: `rounds/events_flow-r03.md`.
+- Result: form A not dropped, not shown (0.42% a month over bills, t 1.84, Sharpe ratio 0.55 against 0.75); calm shares on the same days earned as much. Skeptic: stands with limits. Checker: agrees, 0.37 to 0.42 by one point the plan left open.
+- Files: draft entry `entries/ef_deal_pins.yaml` (for all three cards), notes `events_flow-r03_*`, code `deal_pins.py`, `deal_pins_test.py`, `check_deal_pins.py`, settings `config/research/ef_deal_pins.yaml`, rows in `trials.csv`; daily series in the store, `nl_results/center/ef_deal_pins/`.
+- Next: the head's verdict. No second version, no year from 2010 on without his word.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: skeptic and checker back, result, entry, cards, trial rows written; round handed in.
+- 30 Dec 2026, quant: run done once, counts found again; lead: skeptic and checker called.
+- 30 Dec 2026, lead: head's go, quant started.
+- 30 Dec 2026, lead: skeptic's six musts worked in, plan ready for the head.
+- 30 Dec 2026, lead: head approved cards 1 to 3 as one screen; plan written, skeptic called.
+- 30 Dec 2026, lead: four counts, spread and chances done, five cards, round page with draft plan; handed in.
+- 30 Dec 2026, lead: round 3 opened, both scouts back (deals; spin-offs and the chain), count begins.
 - 29 Dec 2026, lead: counts done, five cards and round page written, round handed in; two sites closed (Aalto, Melbourne).
 - 29 Dec 2026, 02:49 UTC, lead: round 2 opened (forced sellers over weeks); memory read before any count.
 - 29 Dec 2026, lead: ef_gap_auction run once, attacked, recomputed; result page, entry, record draft written; round handed in.

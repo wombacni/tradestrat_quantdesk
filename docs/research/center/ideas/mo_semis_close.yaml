@@ -1,0 +1,21 @@
+id: mo_semis_close
+department: momentum
+title: The same order of the triple semiconductor funds in their member shares, 2019 to 2021, as the check of the mechanism
+thesis: >-
+  The triple semiconductor funds (SOXL, SOXS) must trade 6 and 12 times their size times the index's move in some 30 shares. On days when the index has moved over 2% by 15:40, (a) hold all members in the direction of the move, less 1.2 times QQQ, to the close; (b) see whether the push grows with the size of the funds over time, inside the same share.
+  If orders of a quarter of a half hour leave no trace here, the smaller ones of mo_forced_close will not either.
+who_pays: Holders of the triple funds, as in mo_forced_close.
+source: As mo_forced_close; Barbon and others 2021 sorted all US shares by such orders, 2012 to 2019, 4.7 bp a day for both sides together before costs (lead's arithmetic).
+nearest: [IN09, mo_forced_close]
+new: >-
+  IN09 traded the fund SMH among four funds on the size of the move alone and never computed an order. New is the order by member, and the comparison between members on the same day, which takes out plain momentum. The years are open and were read for SMH, not for this.
+data: >-
+  33 of 39 members with minute bars, September 2019 to 2021, funds 0.6 to 4.3 billion dollars. Index move over 2%: 150 days (84 in 2020, 63 in 2021), median order 23% of the usual half hour, more than the 15% of the single shares. By the plan's rules (reports already filed, from January 2020) 148 days and 22%; error 2.1 bp for (a), 2.4 for (b).
+  Fault to repair: the bars are held for shares that were index members at some time (hindsight); for a trade of 20 minutes in both directions small, to be stated.
+chances: >-
+  With the pass rule of the plan (second version, 30 December 2026) the gate opens in 75 of 100 cases if the order pushes by 7 bp, the source's size, in 32 at 5 bp and in 10 at 3.5 bp; in 3 to 6 if semiconductors only drift without any order. The first card said 97 and 54; that was for one figure alone.
+  As a trade of its own it is poor: about 4 bp of cost for both sides.
+status: approved
+decision: "Approved by the head, 30 Dec 2026, as the gate: open years, 150 days, orders of a quarter of the usual last half hour, 97 in 100 at 7 bp. If the forced order is not seen here, it is not worth a closed year."
+kb:
+date: 2026-12-30

@@ -1,0 +1,27 @@
+# Gate mo_semis_close (momentum-r04). Fixed before any figure in the direction of a signal was seen. Plan: rounds/momentum-r04.md
+years: {start: 2020-01-02, end: 2021-12-31}
+event: {index: SOXX, move_over: 0.02, seen_at: "15:40"}
+entry: {bar: "15:41", price: open, latest_bar: "15:45"}
+exit: official close
+hedge: {fund: QQQ, multiple: 1.2}
+order:
+  funds: {SOXL: 6, SOXS: 12}          # L x (L - 1)
+  size: last report filed before the day, carried by the fund's price
+  weights: SOXL's own share lines in that report
+  usual_half_hour: {from: "15:30", median_of_days: 20, least_days: 10}
+controls: {pool: [sp500, ndx100], leave_out_sic: ["3674", "3559"], nearest: 3}
+spring_2020: {start: 2020-02-20, end: 2020-04-30}
+size_slope:
+  returns: members, 15:41 to the official close, in the direction of SOXX's move
+  on: known order, cut at its 99th percentile, divided by its mean
+  taken_out: [day effects, share effects, thinness of the day x size of the move]   # thinness = weight / usual half hour
+  move: mean absolute move of the members to 15:40
+  day_weight: 1 / mean squared daily move of SOXX in the 20 days before
+  errors: residuals of the full regression, by day
+pass:                                 # all of it, else the gate stays closed
+  main_bp_at_least: 5
+  main_errors_over: 1.65
+  size_slope_errors_over: 1.65
+  less_matched_over: 0
+  without_spring_2020_over_zero: [main, size_slope, less_matched]
+cost_bp: {once: 4, double: 8}         # members 2.5 a round trip, hedge 1.2, rounded up; judgement

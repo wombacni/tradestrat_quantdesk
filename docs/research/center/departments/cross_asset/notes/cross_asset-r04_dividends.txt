@@ -1,0 +1,18 @@
+whole years of usable series: 1046 | by number of dividends on file: {0: 188, 1: 4, 2: 10, 3: 17, 4: 798, 5: 7, 7: 1, 12: 21}
+yield of the year, deciles %: [0.0, 0.0, 5.0, 5.8, 6.9, 8.3, 8.9]
+issuer-years with two or more: 216 | none paid on any: 23 | one series without any while a sister has some: 45 | numbers differ by two or more: 46
+fall of the price in shares of the dividend, two days before the file's date to two after, middle: {-2: -0.02, -1: -0.06, 0: 0.82, 1: 0.0, 2: 0.0} cases 5035
+cases in which the day before fell by more than half of it and the day itself by less than a quarter: 0.021
+
+share of series-years without any dividend on file, still listed today against ended since, by year
+      size        mean      
+gone False True  False True 
+y                           
+2015    35   251  0.03  0.39
+2016    39   276  0.03  0.28
+2017    54   254  0.02  0.19
+2018    84   246  0.01  0.08
+2019   118   241  0.01  0.10
+2020   175   228  0.00  0.11
+2021   224   179  0.00  0.12
+issuers with two or more series that pay on file: {2015: 40, 2016: 49, 2017: 54, 2018: 63, 2019: 68, 2020: 87, 2021: 81} their series {2015: 131, 2016: 172, 2017: 192, 2018: 232, 2019: 247, 2020: 287, 2021: 268}

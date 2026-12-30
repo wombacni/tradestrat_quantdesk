@@ -11,6 +11,17 @@
 
 ## Current direction
 
+**After round 4 (head, 30 December 2026): the department rests.** Preferred shares of one issuer (`ca_pref_sisters`): the cheapest sister led by 1.5 points a year in 2015 to 2018, nothing is left at poor fills, the neutral forms fail; 2019 to 2021 unread until bid and ask prices are there. Share classes and blank cheques rejected at the count.
+
+**Round 4 (head, 30 December 2026): two prices for one thing.** Round `models-r05` showed that a rule needs a true Sharpe ratio near 1 to be seen in twelve years. Such ratios come from a small swing, not from a large gain: two securities tied to each other by contract. They hedge themselves, are often too small for a fund and need no forecast of the market.
+
+1. **Two share classes of one company** (`ext/sharadar`, about 50 to 100 at a time since 1999, with the vanished ones): same cash flows, other votes or other trade. The gap between them wanders and comes back; it jumps for good when the classes are merged into one or a buyer pays one class more. What tells the two apart is the chain to be found.
+2. **Several preferred shares or small bonds of one issuer** (about 500 to 800 lines from 2015): same debtor, nearly the same claim, prices set by private holders who look at the coupon and not at the yield. Holding always the cheapest of an issuer's series against its other series needs no short sale if it is measured against holding all. Coupons can be read from the dividends; accrued dividends and the right of the issuer to call at 25 dollars are the traps.
+3. **Blank-cheque companies under the money in their trust:** a floor (the holder may ask for his share of the trust) and a free ticket on a deal. Few before 2020, hundreds in 2021, so the cases of the open years cluster; say honestly whether the locked years from 2022 could decide.
+4. Anything else in the store that is one thing with two prices (units and their parts, tracking shares, funds on the same index with a different crowd), if the count carries it.
+
+Bounce between bid and ask is the great enemy here: a gap seen at the last price is often no gap. Lag 1, and a check with days without trade left out. Years: design to 2009 (point 2: to 2018), confirm once to 2021, 2022 on only by written order.
+
 **After round 3 (head, 29 December 2026): the department rests.** Perpetuals on shares, gold and currencies (`ext/ca_nonstock_perps`, unread) are young and thin: giving back weekend moves (`ca_weekend_giveback`) stopped at the cost, 0.5% a round trip, most of it assumed. Look again from July 2027 with the same cost program. The next question comes with the review of cycle 3.
 
 **After round 2 (head, 29 December 2026): the holdings of all accounts on Hyperliquid** (`ext/ca_hl_accounts`, from 28 September 2025) are the department's ground from now on. They are locked, short (some 60 weeks) and complete. First question by the answer of `ma_gmx_follow`; every plan counts accounts by head, compares with coins of the same kind in the same hours, and is judged mainly on days to come, because the data grow every day.

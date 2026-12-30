@@ -1,0 +1,60 @@
+reports [('2019-10-31', '2019-12-26'), ('2020-01-31', '2020-03-30'), ('2020-04-30', '2020-06-25'), ('2020-07-31', '2020-09-25'), ('2020-10-31', '2020-12-28'), ('2021-01-31', '2021-03-31'), ('2021-04-30', '2021-06-28'), ('2021-07-31', '2021-09-27'), ('2021-10-31', '2021-12-28')]
+event days 148 {2020: 82, 2021: 66} of them 20 Feb to 30 Apr 2020: 37
+members ever 39 with bars 33 cases 4101 of 4868 a day 28.0
+order known / usual half hour: median 0.216 by year {2020: 0.153, 2021: 0.325} upper half / lower half medians 0.298 0.155
+pool a day 462 software a day 29
+worst gap in the move between a member and its three controls: median 0.03 points, 90th 0.24
+members moving against the index at 15:40: 0.03
+event days on which software moved over 2% the same way 71
+
+scatter by day, bp (one random sign a day)
+  all                             main               days 148 sd  26.0 error  2.1 smallest   6.0
+  all                             large_less_small   days 148 sd  16.4 error  1.3 smallest   3.8
+  all                             less_matched       days 148 sd  36.0 error  3.0 smallest   8.3
+  all                             plain              days 148 sd  88.3 error  7.3 smallest  20.3
+  without 20 Feb to 30 Apr 2020   main               days 111 sd  20.6 error  2.0 smallest   5.5
+  without 20 Feb to 30 Apr 2020   large_less_small   days 111 sd  10.3 error  1.0 smallest   2.7
+  without 20 Feb to 30 Apr 2020   less_matched       days 111 sd  24.0 error  2.3 smallest   6.4
+  without 20 Feb to 30 Apr 2020   plain              days 111 sd  37.4 error  3.5 smallest   9.9
+
+how often would the gate open, of 100 (20,000 draws of day signs)
+   rule 1: main >= 5 and > 1.65 errors, other two above zero, main above zero without spring 2020;  rule 2: also less_matched > 1.65 errors;  rule 3: also both others > 1.65 errors;  rule 4: rule 1 and the mean of the two t values > 1.65/sqrt2
+   nothing                                      0     0     0     0
+   order 4 bp                                  31    17    11    27
+   order 7 bp                                  82    65    61    81
+   order 10 bp                                 99    95    95    99
+   plain momentum 7 bp, no order effect        24     3     0     5
+   momentum 4 and order 4                      83    36    23    66
+
+## hedge multiple against scatter, who sits in the larger half
+0 88.3
+0.8 34.3
+1 26.4
+1.2 26.0
+1.4 33.6
+1.6 45.3
+share of cases in the larger half by share: always 6 never 7 of 32
+median |move| to 15:40, larger/smaller half 0.032 0.0324 half hour $m 28.5 90.1
+abs r over 500bp 34
+
+## error rates of the pass rule after the skeptic (r04_gate_rule.py); column RULE is the plan's
+slope   error  2.0 bp for an average order; without the spring  1.7; share of the squared scatter in the spring 0.51
+strict  error  2.2 bp for an average order; without the spring  1.6; share of the squared scatter in the spring 0.57
+size    error  3.3 bp for an average order; without the spring  2.1; share of the squared scatter in the spring 0.77
+sizew   error  2.4 bp for an average order; without the spring  2.6; share of the squared scatter in the spring 0.12
+
+gate opens, of 100. base: main >= 5 bp and > 1.65 errors, less_matched > 0, both > 0 without the spring
+truth                                                    base  +slope  +strict   +size  size1.28 +weighted weigh1.28   RULE
+nothing                                                     1       0        0       0         0         0         0      0
+order pushes 3.5 bp                                        23      15       13       5         7        10        13     10
+order pushes 5 bp                                          48      41       38      18        25        32        38     32
+order pushes 7 bp                                          82      79       78      53        63        74        78     75
+order pushes 10 bp                                         99      99       99      89        94        99        99     99
+sector drifts 7 bp                                         82       5        4       3         6         5         9      5
+sector drifts 7 bp, thin half 3 more                       95       5        5       3         7         6        11      6
+drift grows with the move, mean 7                          81       4        4       3         6         5         9      5
+drift and lag of the thin grow with the move, mean 7       82       7        4       1         3         3         6      3
+drift, and lag grows with move and thinness of the day     80      44       35       3         6         4         8      5
+the same, half as large, and order 4                       87      77       72      28        39        44        56     45
+sector 4 and order 4                                       92      58       53      29        42        47        60     48
+mean order 0.263 median 0.216 99th 0.93

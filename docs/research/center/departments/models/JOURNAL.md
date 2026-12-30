@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**Round `models-r05` (30 December 2026, stage `ideas_review`): learned ranking of US shares since 1999.** Page `rounds/models-r05.md`. **No return of a rule or signal has been computed.**
+**Done:** two scouts' notes (`notes/models-r05_what_is_left.md`, `notes/models-r05_costs_borrow.md`), count and chances (`notes/models-r05_counts.md`; programs `r05_count.py`, `r05_chances.py`), three cards: `ml_us_long_rank`, `ml_us_neutral_rank`, `ml_us_busy_month`. The lead advises to test none.
+**Head, 30 December: all three cards rejected;** one extension, thin shares (0.1 to 2 million dollars a day): **done**, card `ml_us_thin_shares`, advice reject (hedged Sharpe ratio 0.38 to 0.48 expected at full size after decay). Notes `models-r05_thin_sources.md`, `models-r05_thin_counts.md`; programs `r05_thin.py`, `r05_thin_chances.py`.
+**Nothing runs. Next step:** the head decides the card, writes his feedback and closes the round.
+
+*What follows is round `models-r04`, closed (`useful_negative`).*
+
 **Round `models-r04` (29 December 2026, stage `scouting`): the confirmed rule on coins without a perpetual on Binance.** Page `rounds/models-r04.md`. 
 Stage `testing` since the head's word of 29 December: `elsewhere` rejected; **`ml_coin_week_rank_unranked` approved, pre-registered, two steps.** Prices and returns of 2025 and 2026 stay closed until his written order.
 **Done:** inputs counted without a price (`r04_unranked_data.py`: complete but for the top traders' ratio in 2022), chances (`r04_unranked_chances.py`), draft plan `next-level/prereg/ml_coin_week_rank_unranked.md`, settings `config/research/ml_coin_week_rank_unranked.yaml`.
@@ -37,6 +44,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, models-r05, lead and two scouts: names, costs, borrowing and chances of a learned ranking of US shares; three cards, advice to test none; handed in to the head.
 - 2026-12-29, models-r04, lead and checker: step 1 of `ml_coin_week_rank_unranked` run once, STOPPED (-9.0% a year); rebuilt with own code, equal; result page, entry, record draft handed in.
 - 2026-12-29, models-r04, quant, checker, skeptic and lead: plan and program of `ml_coin_week_rank_unranked` ready for the freeze; no figure of the list computed.
 - 2026-12-29, models-r04, data, quant, checker and lead: coins without a perpetual at Binance counted at five exchanges, too few; two cards; handed in.

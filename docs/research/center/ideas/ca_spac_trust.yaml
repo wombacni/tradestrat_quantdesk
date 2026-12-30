@@ -1,0 +1,18 @@
+id: ca_spac_trust
+department: cross_asset
+title: Blank-cheque companies bought under the money in their trust and held to redemption
+thesis: Buy the share under its part of the trust, hand it in at the merger vote or the end, sell earlier if it rises above the trust. A floor by contract and a free ticket on good news.
+who_pays: Funds that lent for the offering and must sell (2008, March 2020, 2022); in calm years nobody, the discount is about the T-bill rate.
+source: >-
+  Gahng, Ritter, Zhang 2023 (part): units at the offering 2010 to 2020 made 23.9% a year, the middle one 5.6%, those that were wound up 2.0%: the gain is the warrant and the merger, not the discount. Yield to the trust over 12% in 2008 (Mitchell and Pulvino, through a lecture note); funds report 4 to 6% in 2022 to 2024 (summaries, sellers), 0 to 1.5 points above T-bills.
+nearest: [ev32, idea_w4_07]
+new: Prices with the ended ones are now in the store.
+data: >-
+  Lines before a merger on file: 3 to 55 a year from 2006 to 2019, mostly without trade; 223 in 2020, 799 in 2021 (331 of them above 200,000 dollars a day). In 2021 the middle price was 9.90, a third of the days under 9.80, next to none under 9.60: a discount of 1 to 2% for about a year of waiting. Last days by year: 196, 283, 142 in 2022 to 2024, so those who bought in 2021 are paid in locked years.
+  Neither the trust a share (6 to 10 dollars before 2010) nor the deadline is in the store; both stand in filings.
+chances: >-
+  The open years hold one wave and cannot decide anything. The locked years 2022 to 2024 could, with some 600 endings, but they are one wave as well, and what is to be expected is 0 to 1.5 points a year over T-bills, 0 to 150 dollars on 10,000, against an error of 1 to 3% in a trust value guessed without filings. Passed 3 in 100. Advice: reject.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: one wave of cases (2020 and 2021), and the money in the trust and the deadline are not in the store."
+kb:
+date: 2026-12-30

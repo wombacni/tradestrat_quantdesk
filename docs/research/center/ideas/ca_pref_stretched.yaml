@@ -1,0 +1,28 @@
+id: ca_pref_stretched
+department: cross_asset
+title: Buy the preferred share that fell behind its sisters of the same issuer, against the fund of all preferreds
+thesis: >-
+  Many US companies have several listed preferred shares of 25 dollars: same debtor, same rank, prices set by private holders. When one series stands 1.5 to 2.5% lower against its sisters than it did on average over half a year,
+  buy it a day later with a fixed, fully paid stake and sell when two thirds of the gap are gone or after 40 sessions. Against it the fund of all preferreds (PFF) is sold short, so that neither rates nor the market decide.
+  THE CHAIN, each link with its payer: (1) the price fell with much volume in this series and none in the sisters: one seller in need, the gap should close; (2) it fell in silence: thin quotes, no payer, leave it out; (3) it stood above 25 dollars and fell to it: the issuer may call, the gap is the lost premium and stays;
+  (4) its dividend was not raised or paid when the sisters' was: another claim, out; (5) all preferreds fell in that month: sellers in need are many, gaps are wide and close later.
+who_pays: >-
+  A holder who sells one series in a market of 100,000 to 1,000,000 dollars a day and does not look at the sister; index funds that must trim a line at the month's end. He goes on paying because the sum a line is too small for a fund and the dear sister can hardly be borrowed. That is a reason, not a finding.
+source: >-
+  No paper and no costed test of relative value between series of one issuer was found (notes/cross_asset-r04_scout_preferreds.md): SIZE UNKNOWN. Stickel 1991 (abstract): on the day of the dividend the price falls by less than the dividend. Citi, 25 March 2020 (read in full): in March 2020 terms of coupon and call drove large differences inside bank debt. A blog of 2017 (part): borrowing the dear Wells Fargo series cost 10 to 11% a year.
+nearest: [pairs_range, idea_x4_14, LT25, resid_reversal_sp500]
+new: >-
+  The tie is a contract with one debtor, not a statistic: the earlier pairs died because the tie was chance (pairs_vecm) or because nothing came back before costs (pairs_range, -0.24). Here the coming back is seen before any rule: the gap between two sisters moves 0.6% in a day, 1.8% in a month and only 3.4% in a year; if it wandered freely it would be 10%. Nobody here has read a single preferred share.
+data: >-
+  Complete only from 2015: the file takes up 390 series in 2014, ended ones are in it (535 ended by 2021, seven of ten at 25 dollars). Issuers with two or more series of 100,000 dollars a day whose dividends are on file: 40, 49, 54, 63 (2015 to 2018), 68, 87, 81 (2019 to 2021), 131 to 287 series.
+  Cases to 2018, a series stretched after 21 calm days: by 1.5% 109, 180, 167, 223; by 2.5% 57, 108, 84, 108, in 49 issuers. Of 378 cases 73 had volume in the one line alone, 113 none, 163 stood above 25, 107 came in a falling month.
+  TRAP FOUND: 18% of the series-years have no dividend on file, among later ended series 39% in 2015 and 8 to 12% from 2018. Such a line falls at each payment and climbs back, a false gap that closes. All figures here leave these lines out, which leaves out more of the ended ones: to be repaired before the test.
+  Bounce: with the middle of the day's range instead of the last price the pull stays, so it is not only bounce; in the busiest series (over a million a day) it is weaker and slower.
+  COST: spread by an estimator 0.35% (quartiles 0.24 and 0.48%), so 0.4% to buy and sell, 0.6% as the hard case; no quotes. Shorting PFF: fee assumed at 1% a year.
+chances: >-
+  By a made-up market with the measured shape: gain a case 0.5 to 1.0% before costs at a gap of 2.5%, held about a month, 7 to 8 open at a time; a busy stake makes +1.1 to +6.7% a year after 0.4%, -0.5 to +4.4% after 0.6%. If half of the pull is really a lasting change: -0.6 to -1.5%, nothing left. Swing against PFF 3 to 4% a year. Expected ratio 0.3 to 1.0.
+  Chance to see it in 2019 to 2021 about 35 in 100, chance to end as Passed about 10 (judgement). Money: about 100 to 300 dollars a year on 10,000, 1,000 to 3,000 on 100,000; largest loss 8 to 12%, more in a March 2020, when an issuer's preferreds fell apart from the fund.
+status: tested
+decision: "Approved by the head, 30 Dec 2026, as variants (b) and (c) of the same screen; the neutral form, second line beside the headline."
+kb: ca_pref_sisters
+date: 2026-12-30

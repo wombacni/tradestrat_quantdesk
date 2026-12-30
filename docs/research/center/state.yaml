@@ -169,3 +169,35 @@ rounds:
   feedback: 'The best three S&P 500 stocks of the past half year were flattered by missing companies: 3.1 instead
     of 13.0% a year to 2014, the index''s money to 2021; no longer Passed.'
   closed: '2026-12-29T18:50:10+00:00'
+- id: events_flow-r03
+  department: events_flow
+  stage: closed
+  started: '2026-12-30T12:36:39+00:00'
+  outcome: not_decidable
+  feedback: Takeover targets seen from price and volume alone made 7.8% a year from 1999 to 2009 with a largest
+    loss of 13%, but calm shares without a jump did as well; 2010 on stays unopened.
+  closed: '2026-12-30T13:51:23+00:00'
+- id: models-r05
+  department: models
+  stage: closed
+  started: '2026-12-30T12:36:39+00:00'
+  outcome: useful_negative
+  feedback: 'Ranking US shares by price, liquid or thin, is closed at the count: at the size the sources leave after
+    2005 the Sharpe ratio stays under 0.5; next a ground whose swing is small by construction.'
+  closed: '2026-12-30T13:05:17+00:00'
+- id: cross_asset-r04
+  department: cross_asset
+  stage: closed
+  started: '2026-12-30T13:05:17+00:00'
+  outcome: not_decidable
+  feedback: Holding always the cheapest preferred share of an issuer led its sisters by 1.5 points a year in 2015
+    to 2018, but at poor fills nothing is left and the neutral forms fail; 2019 to 2021 stay unread.
+  closed: '2026-12-30T14:28:18+00:00'
+- id: momentum-r04
+  department: momentum
+  stage: testing
+  started: '2026-12-30T13:52:01+00:00'
+- id: masters-r04
+  department: masters
+  stage: scouting
+  started: '2026-12-30T14:28:54+00:00'

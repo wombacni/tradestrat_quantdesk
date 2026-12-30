@@ -1,0 +1,22 @@
+id: ml_us_neutral_rank
+department: models
+title: The same ranking of 2,000 US shares as a neutral book, long the best and short the worst tenth
+thesis: >-
+  Best tenth long, worst tenth short, equal risk on both sides, no net bet on the market or an industry, same inputs, band and yearly refit as ml_us_long_rank.
+who_pays: >-
+  Buyers of wild and lottery-like shares and holders of past losers. But lenders take most of it: the return of price rules on the short side sits in the shares that are dear to borrow, where it is the pay for that fee.
+source: >-
+  Size as in ml_us_long_rank (Li, Rossi, Yan, Zheng 2025). Against: Drechsler, Drechsler, draft 2014 (part): in the 80% of shares that are cheap to borrow, momentum, volatility and jump rules earned -0.15 to -0.10% a month in 2004 to 2013.
+  Muravyev, Pearson, Pollet (search summary only): 162 published effects 0.15% a month before fees and -0.02 after, from 2006. Green, Hand, Zhang 2017 (abstract): nothing outside the smallest shares since 2003.
+nearest: [ml_smid_rank_ls, x_rs_short_models, xs_premia, loser_eom, sector_rel_reversal_conditioned, reversal_lowturn]
+new: 23 years with the vanished companies, slow holding (cost about 0.7 points a year since 2010 instead of 42 bp a week), fees by tier.
+data: >-
+  ext/sharadar/panel, about 170 to 250 names a side. Books drawn by lot swing 4.6% a year (1999 to 2009) and 3.4% (2010 to 2021) with a dollar on each side; a real ranking also bets on styles, 10% assumed, the source's own book has about 20%.
+  A year, a dollar long and a dollar short, 2010 to 2021: 7.1 points before costs at the source's size after decay, less 0.7 trading, 1.2 fees, 0.5 interest that a small account does not get on the short money: 4.7 above T-bills, 1.1 at half the size.
+  Fully paid (half the money on each side): 2.3 and 0.6 points above T-bills, largest loss 15 to 20% (judgement). In 2022 to 2026, with T-bills at 3.8%: +0.6 and -1.1.
+  Error 2.9 points (a dollar each side); chance in 100 to see it 49 and 11 in 2010 to 2021, 9 and 2 in 2022 to 2026. Chance to show the Sharpe ratio of 0.75 that Passed asks: 16 and 1. Expected ratio 0.47 and 0.11.
+  The worst tenth is no mirror of the best: 26% of it under 10 dollars, middle share swings 65% a year against 33%, so equal money is a bet against wild shares. Advice of the lead: reject.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: expected Sharpe ratio 0.47 at best in 2010 to 2021, 0.75 shown in 16 of 100 cases; interest lost on short proceeds and fees take the rest since 2022."
+kb:
+date: 2026-12-30

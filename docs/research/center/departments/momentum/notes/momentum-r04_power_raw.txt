@@ -1,0 +1,59 @@
+size known on the day against the rebuilt size, funds over $ 20000000 fund-days 8265
+  roll  known on  90% of fund-days; |log miss| median 0.37 90th 1.75; median -0.32
+  turn  known on  90% of fund-days; |log miss| median 0.33 90th 0.80; median 0.01
+  mix   known on  90% of fund-days; |log miss| median 0.27 90th 0.87; median -0.20
+  turnover alone: size / 20-day turnover, median 4.21 sd of log 0.9
+  a share's funds together, quarters over 200m: known / rebuilt, quantiles [0.08, 0.47, 0.77, 0.9, 1.02]
+days where the official close is over 5% from the 15:40 price: 1
+
+scatter of the trade 15:40 to the auction, and the smallest mean seen with 80 in 100 (2.8 errors), bp; days weighted equally, one random sign a day
+  order > 2%  plain            share-days  835 days 281  sd a trade    68  sd a day    44  error  2.6  smallest   7.3   without the five wildest days   6.6
+  order > 2%  hedged with QQQ  share-days  835 days 281  sd a trade    64  sd a day    38  error  2.2  smallest   6.3   without the five wildest days   5.6
+  order > 5%  plain            share-days  561 days 222  sd a trade    73  sd a day    53  error  3.6  smallest  10.0   without the five wildest days   8.9
+  order > 5%  hedged with QQQ  share-days  561 days 222  sd a trade    70  sd a day    48  error  3.2  smallest   9.1   without the five wildest days   8.1
+  order >10%  plain            share-days  381 days 194  sd a trade    79  sd a day    64  error  4.6  smallest  12.9   without the five wildest days  11.3
+  order >10%  hedged with QQQ  share-days  381 days 194  sd a trade    77  sd a day    59  error  4.3  smallest  11.9   without the five wildest days  10.6
+  order >20%  plain            share-days  200 days 128  sd a trade    93  sd a day    85  error  7.5  smallest  21.1   without the five wildest days  16.1
+  order >20%  hedged with QQQ  share-days  200 days 128  sd a trade    92  sd a day    84  error  7.4  smallest  20.8   without the five wildest days  16.0
+  order / usual half hour on days over 5%: median 0.152 mean 0.236 ; order / day's dollars median 0.0127
+  days with one share only 52 two 71 three or more 99
+  controls in the same shares: move over 2%, order under 1% of the half hour: share-days 1315 days 487 {2023: 620, 2022: 379, 2024: 316}
+  move to 15:40 over 2% of all share-days: 2124
+shares with a fund by end of 2024: 25, with Alpaca minute bars 21, with Nasdaq auctions 16
+shares with a fund by end of 2025: 165, with Alpaca minute bars 98, with Nasdaq auctions 55
+shares with a fund by end of 2026: 269, with Alpaca minute bars 153, with Nasdaq auctions 73
+without minute bars: ACHR, AEHR, AFRM, AMPX, ANT, APLD, ASST, ASTS, AUR, AXTI, BABA, BB, BBAI, BE, BLSH, BMNR, BRK.B, BTDR, CBRS, CIFR, CLS, CORZ, CPNG, CRCL, CRDO, CRML, DJT, DKNG, DNN, EOSE, ETOR, FCEL, FIG, FIGR, FLY, FN, FPS, FUTU, GEMI, GLXY, GOLD, GRAB, HAWK, HUT, INFQ, IONQ, IREN, JOBY, KEEL, LAC, LEU, LMND, LONG, LUNR, LWLG, MRAM, NET, NIO, NNE, NOK, NU, NVO, NVTS, OKLO, ONDS, OPEN, OSCR, OSS, OUST, PAAS, PBR, PL, PLUG, POET, PONY, PURE, PURR, QBTS, QNT, QS, QUBT, RBLX, RCAT, RDW, RGTI, RIOT, RKT, SBET, SKHY, SMR, SNAP, SNOW, SOFI, SOL, SOUN, SPOT, STM, TEM, TSEM, TSM, U, UEC, UMAC, UMC, UPST, UPXI, USAR, UUUU, VALE, VELO, VOYG, WULF, WYFI, XNDU, XPEV, ZETA
+
+## r04_theme.py
+Semiconductor Bull 3X      2020-10-31 order for a 3% day $   271m, share lines matched 30; order / rough half hour: median 0.342, 90th 0.582, members over 10%: 28
+Semiconductor Bull 3X      2021-10-31 order for a 3% day $   821m, share lines matched 30; order / rough half hour: median 0.810, 90th 1.312, members over 10%: 29
+Semiconductor Bull 3X      2024-10-31 order for a 3% day $  2002m, share lines matched 30; order / rough half hour: median 1.219, 90th 1.810, members over 10%: 29
+S&P Biotech Bull 3X        2020-10-31 order for a 3% day $    77m, share lines matched 138; order / rough half hour: median 0.309, 90th 0.530, members over 10%: 122
+S&P Biotech Bull 3X        2021-10-31 order for a 3% day $   159m, share lines matched 187; order / rough half hour: median 0.712, 90th 1.306, members over 10%: 174
+S&P Biotech Bull 3X        2024-10-31 order for a 3% day $   192m, share lines matched 141; order / rough half hour: median 0.451, 90th 0.692, members over 10%: 136
+
+## r04_known.py
+order known at 15:40 against the rebuilt one
+  over 5%: rebuilt 561 known 495 both 451  separate days known 184 {2024: 491, 2022: 3, 2023: 1}  shares {'COIN': 150, 'TSLA': 119, 'NVDA': 107, 'MSTR': 77, 'SMCI': 38, 'PLTR': 3, 'MU': 1}
+  over 10%: rebuilt 381 known 337 both 294  separate days known 147 {2024: 336, 2022: 1}  shares {'COIN': 107, 'TSLA': 73, 'MSTR': 67, 'NVDA': 59, 'SMCI': 30, 'PLTR': 1}
+  over 20%: rebuilt 200 known 166 both 129  separate days known 86 {2024: 165, 2022: 1}  shares {'MSTR': 57, 'COIN': 52, 'TSLA': 23, 'SMCI': 20, 'NVDA': 14}
+scatter, size and move as known, one random sign a day, bp
+  15:40 to auction, order over 5%                      share-days  495 days 184 sd a day   55 error   4.0 smallest  11.3
+  15:40 to auction, order over 10%                     share-days  337 days 147 sd a day   56 error   4.6 smallest  12.9
+  15:40 to auction, order over 20%                     share-days  166 days  86 sd a day   82 error   8.8 smallest  24.6
+  late-forming: over 5%, half of it since 14:30, same way share-days   34 days  26 sd a day   89 error  17.4 smallest  48.8
+  early: over 5%, less than a fifth of it since 14:30  share-days  302 days 164 sd a day   75 error   5.9 smallest  16.4
+  auction to next auction, order over 10%              share-days  337 days 146 sd a day  410 error  33.9 smallest  94.9
+  auction to next auction, order over 20%              share-days  166 days  85 sd a day  605 error  65.6 smallest 183.8
+largest unsigned move 15:40 to auction in one share, bp 513 99th pct 273
+share-days a day on days over 10%: {'mean': 2.29, 'max': 5.0}
+
+## r04_semis.py
+SOXL reports 9 size $m [634, 829, 1081, 1430, 1319, 2554, 4276, 4128, 4281] SOXS [239, 245, 185, 121, 94, 87, 78, 125, 139]
+members ever 39 with bars 33
+index move over 2%: days 150 {2020: 84, 2021: 63, 2019: 3}, order / usual half hour median 0.23
+   members with the move, less 1.2 QQQ           sd a day   24 error  2.0 smallest  5.5 bp
+   larger half of the orders less smaller half   sd a day   23 error  1.9 smallest  5.2 bp
+index move over 3%: days 75 {2020: 46, 2021: 29}, order / usual half hour median 0.28
+   members with the move, less 1.2 QQQ           sd a day   28 error  3.2 smallest  9.0 bp
+   larger half of the orders less smaller half   sd a day   31 error  3.5 smallest  9.9 bp

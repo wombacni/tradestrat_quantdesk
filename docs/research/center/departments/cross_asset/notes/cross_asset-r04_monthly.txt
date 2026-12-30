@@ -1,0 +1,7 @@
+hard fill, any line-day: buy 0.17% over the close, sell 0.18% under it, a change 0.35%; with half a spread a side (0.17 or 0.25) about 0.75%
+
+floor 100,000 to come and to stay: issuers {2014: 42, 2015: 51, 2016: 55, 2017: 59, 2018: 61, 2019: 70, 2020: 81, 2021: 83}, series {2014: 128, 2015: 188, 2016: 200, 2017: 209, 2018: 218, 2019: 237, 2020: 258, 2021: 252}
+   stretches 302 at 150 issuers, middle 6 months; lines leaving {'dollars': 602, 'price': 92, 'unpaid or changed': 122, 'ended': 238}
+
+100,000 to come, 50,000 to stay: issuers {2014: 42, 2015: 59, 2016: 63, 2017: 66, 2018: 71, 2019: 77, 2020: 92, 2021: 93}, series {2014: 128, 2015: 206, 2016: 219, 2017: 231, 2018: 243, 2019: 255, 2020: 290, 2021: 282}
+   stretches 224 at 152 issuers, middle 17 months; lines leaving {'dollars': 182, 'price': 97, 'unpaid or changed': 137, 'ended': 260}

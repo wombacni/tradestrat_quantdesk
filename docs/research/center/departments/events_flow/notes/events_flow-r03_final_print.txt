@@ -1,0 +1,173 @@
+Screen ef_deal_pins (events_flow-r03), forms A, B, C, 1999 to 2009; plan and readings in the notes of the round. Statistics only.
+
+=== Form A, pins held to the payment (the headline) ===
+On the whole account: 0.420% a month over bills, error 0.228%, t 1.84, Sharpe 0.55, swing 2.62%, 7.83% a year, largest loss -13.1%
+Sharpe 95% interval 0.04 to 1.18; months 132; best three months left out: 0.223% a month
+At double cost: 0.384% a month over bills, error 0.228%, t 1.68, Sharpe 0.51, swing 2.62%, 7.37% a year, largest loss -13.3%
+On invested money only: 0.553% a month over bills, error 0.271%, t 2.04, months with a position 132
+100,000 dollars became 229,177; bills 137,957 (2.97% a year); market 121,127 (1.76% a year, largest loss -54.6%)
+Invested share of the account 79.7%, places used 16.1 of 20, all taken on 25% of days; purchases and sales 3.29 times the account a year
+Signals 997, placed 679 (62 a year); {'placed': 679, 'no place': 315, 'no trade': 3}; bought later than the next close 0; open at the end 14; least cash 0.000000; stakes under a twentieth 17
+Signals without a place, by year: {1999: 42, 2000: 26, 2001: 8, 2004: 19, 2005: 42, 2006: 89, 2007: 73, 2008: 16} for want of cash: 0
+Year: return, bills, market; mean a month over bills; invested share
+  1999: 20.00%, 5.17%, 25.99%; 1.262%; 77%
+  2000: 7.78%, 5.82%, -11.69%; 0.170%; 86%
+  2001: 3.08%, 3.73%, -11.31%; 0.009%; 85%
+  2002: -2.29%, 2.55%, -20.38%; -0.387%; 62%
+  2003: 15.10%, 0.00%, 30.38%; 1.183%; 74%
+  2004: 4.55%, 1.08%, 11.75%; 0.319%; 89%
+  2005: 10.47%, 2.77%, 5.84%; 0.622%; 92%
+  2006: 8.12%, 5.15%, 15.76%; 0.246%; 94%
+  2007: 11.76%, 4.70%, 5.82%; 0.551%; 93%
+  2008: 0.10%, 1.91%, -36.46%; -0.121%; 80%
+  2009: 9.42%, 0.00%, 28.43%; 0.761%; 44%
+  1999 to 2001: 0.481% a month over bills, t 0.71
+  2000 to 2002: -0.069% a month over bills, t -0.16
+  2002 to 2009: 0.397% a month over bills, t 2.12
+  2003 to 2006: 0.592% a month over bills, t 2.16
+  2007 to 2009: 0.397% a month over bills, t 1.40
+  2008 to 2008: -0.121% a month over bills, t -0.17
+Three worst months, over bills, with the market's: 2001-09: -9.90% (market -9.25%); 1999-07: -9.87% (market -3.49%); 2008-09: -5.30% (market -9.37%)
+Lines (intercept a month):
+  market, month and month before (decides): 0.416%, error 0.151%, t 2.76; slopes {'mkt': 0.287, 'mkt before': -0.029}
+  with size and value: 0.353%, error 0.145%, t 2.44; slopes {'mkt': 0.273, 'mkt before': -0.041, 'smb': 0.092, 'smb before': 0.023, 'hml': -0.007, 'hml before': 0.011}
+  market times invested share: 0.457%, error 0.146%, t 3.13; slopes {'own': 0.427, 'own before': -0.046}
+  falling and rising months apart: 0.564%, error 0.353%, t 1.60; slopes {'down': 0.319, 'down before': -0.03, 'up': 0.244, 'up before': -0.034}
+  daily, five days before too (a month = 21 days): 0.395%, error 0.159%, t 2.48; slopes {'market, all days together': 0.215}
+Gain a case after costs, over bills: mean 1.56%, middle 0.78%, swing 12.0%; above zero 80%; cases ended 665
+Ten best cases, after costs: 73.9%, 71.9%, 65.0%, 58.5%, 53.8%, 43.2%, 42.3%, 40.9%, 40.1%, 39.2% | ten worst: -100.2%, -74.0%, -73.1%, -61.4%, -57.9%, -56.4%, -46.9%, -43.3%, -38.7%, -34.2%
+  their part of the account, sums: best 26.4%, worst -29.3%, all 81.3%
+
+What drops form A (each must be met):
+  1. at least 0.10% a month over bills after costs: 0.420% met
+  2. above zero at double cost: 0.384% met
+  3. the part beyond the market above zero: 0.416% met
+  4. 2002 to 2009 alone above zero: 0.397% met
+  5. mean of the 17 neighbours at least 0.067%: 0.534% met
+  Sharpe ratio 0.55 against 0.75 for a frozen plan: not reached; 2% a year over bills: 5.15%
+
+The 17 neighbours of A: mean 0.534% a month over bills, ratio to the headline 1.27 (decides nothing); least 0.143%, most 1.160%
+  10 sessions: mean 0.809% of 6 settings, signals 1289 to 3362
+  15 sessions: mean 0.499% of 5 settings, signals 867 to 1537
+  20 sessions: mean 0.289% of 6 settings, signals 696 to 1072
+  each (sessions, part of the old swing, closes within): (10, 0.25, 0.02): 0.721%; (10, 0.25, 0.03): 0.663%; (10, 0.25, 0.05): 1.081%; (10, 0.333, 0.02): 0.579%; (10, 0.333, 0.03): 1.160%; (10, 0.333, 0.05): 0.652%; (15, 0.25, 0.02): 0.343%; (15, 0.25, 0.05): 0.582%; (15, 0.333, 0.02): 0.411%; (15, 0.333, 0.03): 0.559%; (15, 0.333, 0.05): 0.598%; (20, 0.25, 0.02): 0.154%; (20, 0.25, 0.03): 0.143%; (20, 0.25, 0.05): 0.479%; (20, 0.333, 0.02): 0.167%; (20, 0.333, 0.03): 0.188%; (20, 0.333, 0.05): 0.604%
+
+=== Endings of form A ===
+Placed cases by ending: {'paid': 613, 'none': 62, 'regulatory': 1, 'deal_terms_unknown': 1, 'good_standing': 1, 'deal_pattern': 1} | all signals bought: {'paid': 890, 'none': 95, 'deal_pattern': 4, 'good_standing': 2, 'regulatory': 1, 'bankruptcy': 1, 'deal_terms_unknown': 1}
+Payment of takeovers against the last price, sum over all cases as a share of the account: up 8.44% in 417 cases, down -2.48% in 90, together 5.96% = 0.07 of the whole gain of all cases after costs (81.25%; over bills 53.00%)
+Payments further than 5% from the last price, booked at the last price: up 6, down 13; their sum would have been -6.46% of the account at the stake
+Endings that are no takeover: 2, sum of what the table takes -3.26% of the account = -0.025% a month
+  payments believed to 30%: 0.367% a month over bills, error 0.228%, t 1.61, Sharpe 0.48, swing 2.62%, 7.16% a year, largest loss -13.1%
+  sharadar_reason_v1, payments to 5%: 0.436% a month over bills, error 0.226%, t 1.93, Sharpe 0.58, swing 2.59%, 8.05% a year, largest loss -13.1%
+  every takeover at its last price: 0.375% a month over bills, error 0.228%, t 1.65, Sharpe 0.50, swing 2.62%, 7.26% a year, largest loss -13.3%
+
+=== Taken over or not (form A, placed) ===
+  taken over: 615 cases, 70% of holding days, mean gain after costs 2.89%, over bills 2.20%, middle days 38, sum of the account 88.8%
+  not taken over: 50 cases, 28% of holding days, mean gain after costs -5.50%, over bills -8.32%, middle days 250, sum of the account -13.8%
+  open on the last day: 14 cases, 2% of holding days, mean gain after costs 8.85%, over bills 8.85%, middle days 35, sum of the account 6.2%
+
+Without the ten best cases (their places earn bills): 0.233% a month over bills, error 0.218%, t 1.07, Sharpe 0.32, swing 2.50%, 5.49% a year, largest loss -13.3%
+
+=== Form B, target against partner (decides nothing; long and short together up to twice the stake) ===
+On the whole account: -0.117% a month over bills, error 0.550%, t -0.21, Sharpe -0.06, swing 6.32%, -0.64% a year, largest loss -48.4%
+Sharpe 95% interval -0.70 to 0.30; months 132; best three months left out: -0.674% a month
+At double cost: -0.165% a month over bills, error 0.558%, t -0.30, Sharpe -0.09, swing 6.41%, -1.27% a year, largest loss -50.0%
+On invested money only: 0.429% a month over bills, error 1.372%, t 0.31, months with a position 132
+100,000 dollars became 93,221; bills 137,957 (2.97% a year); market 121,127 (1.76% a year, largest loss -54.6%)
+Invested share of the account 37.1%, places used 7.6 of 20, all taken on 2% of days; purchases and sales 1.68 times the account a year
+Signals 326, placed 302 (27 a year); {'placed': 302, 'no place': 23, 'no trade': 1}; bought later than the next close 0; open at the end 19; least cash 0.000000; stakes under a twentieth 2
+Signals without a place, by year: {2000: 23} for want of cash: 0
+Year: return, bills, market; mean a month over bills; invested share
+  1999: -9.81%, 5.17%, 25.99%; -1.219%; 53%
+  2000: -26.69%, 5.82%, -11.69%; -1.240%; 68%
+  2001: 7.91%, 3.73%, -11.31%; 0.344%; 53%
+  2002: 3.44%, 2.55%, -20.38%; 0.075%; 27%
+  2003: 2.51%, 0.00%, 30.38%; 0.211%; 20%
+  2004: 17.98%, 1.08%, 11.75%; 1.305%; 40%
+  2005: 3.81%, 2.77%, 5.84%; 0.087%; 28%
+  2006: -0.99%, 5.15%, 15.76%; -0.491%; 22%
+  2007: 3.49%, 4.70%, 5.82%; -0.096%; 29%
+  2008: -0.27%, 1.91%, -36.46%; -0.178%; 18%
+  2009: -1.55%, 0.00%, 28.43%; -0.088%; 52%
+  1999 to 2001: -0.705% a month over bills, t -0.35
+  2000 to 2002: -0.274% a month over bills, t -0.14
+  2002 to 2009: 0.103% a month over bills, t 0.70
+  2003 to 2006: 0.278% a month over bills, t 1.49
+  2007 to 2009: -0.121% a month over bills, t -0.41
+  2008 to 2008: -0.178% a month over bills, t -0.81
+Three worst months, over bills, with the market's: 2000-02: -34.01% (market 2.45%); 2000-06: -14.23% (market 4.60%); 2000-04: -10.77% (market -6.37%)
+Lines (intercept a month):
+  market, month and month before (decides): -0.123%, error 0.323%, t -0.38; slopes {'mkt': 0.092, 'mkt before': 0.106}
+  with size and value: 0.058%, error 0.304%, t 0.19; slopes {'mkt': 0.25, 'mkt before': 0.091, 'smb': -0.783, 'smb before': 0.308, 'hml': 0.283, 'hml before': -0.085}
+  market times invested share: -0.114%, error 0.346%, t -0.33; slopes {'own': 0.263, 'own before': 0.365}
+  falling and rising months apart: 0.031%, error 0.403%, t 0.08; slopes {'down': 0.021, 'down before': 0.215, 'up': 0.185, 'up before': -0.029}
+  daily, five days before too (a month = 21 days): -0.209%, error 0.389%, t -0.54; slopes {'market, all days together': -0.015}
+Gain a case after costs, over bills: mean -1.98%, middle -0.01%, swing 45.7%; above zero 50%; cases ended 283
+Ten best cases, after costs: 181.1%, 149.9%, 121.4%, 94.9%, 69.3%, 54.1%, 48.3%, 47.5%, 45.9%, 40.7% | ten worst: -652.6%, -224.3%, -98.2%, -82.8%, -78.2%, -72.3%, -62.5%, -44.4%, -40.4%, -37.7%
+  their part of the account, sums: best 42.6%, worst -69.7%, all -15.9%
+Placed pairs ended by: target 208, partner first 52, sold after 250 sessions 23
+Second line, bills less 0.5% on the proceeds of the short: -0.028% a month over bills, error 0.532%, t -0.05, Sharpe -0.02, swing 6.11%, 0.57% a year, largest loss -45.1%
+
+=== Form C, one book of A, B and second stakes ===
+On the whole account: 0.432% a month over bills, error 0.283%, t 1.52, Sharpe 0.46, swing 3.26%, 7.76% a year, largest loss -22.9%
+Sharpe 95% interval -0.06 to 1.00; months 132; best three months left out: 0.179% a month
+At double cost: 0.376% a month over bills, error 0.283%, t 1.33, Sharpe 0.40, swing 3.25%, 7.04% a year, largest loss -24.0%
+On invested money only: 0.500% a month over bills, error 0.327%, t 1.53, months with a position 132
+100,000 dollars became 227,427; bills 137,957 (2.97% a year); market 121,127 (1.76% a year, largest loss -54.6%)
+Invested share of the account 85.9%, places used 17.8 of 20, all taken on 42% of days; purchases and sales 3.82 times the account a year
+Signals 1353, placed 730 (66 a year); {'placed': 730, 'no place': 618, 'no trade': 5}; bought later than the next close 0; open at the end 20; least cash 0.000000; stakes under a twentieth 51
+Signals without a place, by year: {1999: 92, 2000: 120, 2001: 38, 2002: 6, 2003: 12, 2004: 36, 2005: 55, 2006: 101, 2007: 102, 2008: 34, 2009: 22} for want of cash: 0
+Year: return, bills, market; mean a month over bills; invested share
+  1999: 18.77%, 5.17%, 25.99%; 1.177%; 89%
+  2000: -1.03%, 5.82%, -11.69%; -0.412%; 87%
+  2001: 12.18%, 3.73%, -11.31%; 0.707%; 90%
+  2002: 0.61%, 2.55%, -20.38%; -0.142%; 73%
+  2003: 18.45%, 0.00%, 30.38%; 1.427%; 86%
+  2004: 16.80%, 1.08%, 11.75%; 1.252%; 89%
+  2005: 13.89%, 2.77%, 5.84%; 0.871%; 94%
+  2006: 0.68%, 5.15%, 15.76%; -0.337%; 95%
+  2007: 1.71%, 4.70%, 5.82%; -0.226%; 93%
+  2008: -4.90%, 1.91%, -36.46%; -0.551%; 78%
+  2009: 11.73%, 0.00%, 28.43%; 0.981%; 71%
+  1999 to 2001: 0.490% a month over bills, t 0.59
+  2000 to 2002: 0.051% a month over bills, t 0.08
+  2002 to 2009: 0.409% a month over bills, t 1.72
+  2003 to 2006: 0.803% a month over bills, t 2.60
+  2007 to 2009: 0.068% a month over bills, t 0.16
+  2008 to 2008: -0.551% a month over bills, t -0.84
+Three worst months, over bills, with the market's: 1999-07: -9.73% (market -3.49%); 2000-04: -9.66% (market -6.37%); 2000-02: -8.19% (market 2.45%)
+Lines (intercept a month):
+  market, month and month before (decides): 0.427%, error 0.218%, t 1.96; slopes {'mkt': 0.295, 'mkt before': -0.008}
+  with size and value: 0.360%, error 0.213%, t 1.69; slopes {'mkt': 0.295, 'mkt before': -0.031, 'smb': 0.018, 'smb before': 0.107, 'hml': 0.02, 'hml before': -0.008}
+  market times invested share: 0.420%, error 0.213%, t 1.97; slopes {'own': 0.4, 'own before': 0.001}
+  falling and rising months apart: 0.572%, error 0.484%, t 1.18; slopes {'down': 0.312, 'down before': 0.005, 'up': 0.271, 'up before': -0.03}
+  daily, five days before too (a month = 21 days): 0.411%, error 0.238%, t 1.72; slopes {'market, all days together': 0.215}
+Gain a case after costs, over bills: mean 1.46%, middle 0.66%, swing 19.4%; above zero 73%; cases ended 710
+Ten best cases, after costs: 181.1%, 149.9%, 121.4%, 94.9%, 73.9%, 71.9%, 69.3%, 65.0%, 58.5%, 54.1% | ten worst: -224.3%, -98.2%, -82.8%, -78.2%, -74.0%, -73.1%, -72.3%, -62.5%, -61.4%, -60.5%
+  their part of the account, sums: best 45.8%, worst -44.4%, all 84.2%
+
+What drops form C (each must be met):
+  1. at least 0.10% a month over bills after costs: 0.432% met
+  2. above zero at double cost: 0.376% met
+  3. the part beyond the market above zero: 0.427% met
+  4. 2002 to 2009 alone above zero: 0.409% met
+  5. mean of the 17 neighbours at least 0.067%: 0.351% met
+  Sharpe ratio 0.46 against 0.75 for a frozen plan: not reached; 2% a year over bills: 5.30%
+  neighbours of C: mean 0.351%, ratio 0.81; C less A 0.15% a year (the mix of pins and pairs)
+  placed by kind {'pin': 529, 'pair': 158, 'second': 43} signals by kind {'pin': 985, 'pair': 288, 'second': 80} dropped because the company was signalled before 50
+C without second stakes: 0.418% a month over bills, error 0.281%, t 1.49, Sharpe 0.45, swing 3.23%, 7.59% a year, largest loss -21.7%
+Second stakes by themselves:
+  wanted and bought or buyable: 79 in 40 weeks, mean gain a case after costs 2.71%, over bills 2.54%, error by week 0.74%, t 3.43
+  placed: 43 in 31 weeks, mean gain a case after costs 3.07%, over bills 2.90%, error by week 1.23%, t 2.35
+  wanted 80, {'placed': 43, 'no place': 36, 'no trade': 1}, by year {1999: 8, 2000: 4, 2001: 11, 2002: 3, 2003: 12, 2004: 5, 2005: 8, 2007: 10, 2008: 11, 2009: 8}
+
+=== Checks of point 7 ===
+All pins at equal stakes, fully invested, renewal not charged (24.5 held on average, days without any 3): 0.490% a month over bills, error 0.274%, t 1.79, Sharpe 0.54, swing 3.14%, 8.54% a year, largest loss -29.0%
+Rule of ev01 without its filing (4642 signals, placed 288, taken over within the holding 31%): 0.503% a month over bills, error 0.617%, t 0.81, Sharpe 0.25, swing 7.09%, 6.14% a year, largest loss -63.2%
+  beyond the market 0.478%, t 1.19, slopes {'mkt': 1.129, 'mkt before': 0.167}
+Calm shares without a jump, in the places and on the days of the pins (fewer than five for 17 pins): 0.298% a month over bills, error 0.192%, t 1.55, Sharpe 0.47, swing 2.20%, 6.39% a year, largest loss -24.5%
+  beyond the market 0.290%, t 1.64, slopes {'mkt': 0.237, 'mkt before': 0.097}
+  all signals: 994 cases, pin over bills 0.79%, its five calm shares 0.78%, difference 0.01%, error by month of purchase 0.59%, t 0.02
+  placed: 679 cases, pin over bills 1.56%, its five calm shares 1.26%, difference 0.30%, error by month of purchase 0.63%, t 0.48
+
+Prices nobody could trade: cases of A with a day of 50% or more 1, with a price that came back the next day 1; bought at the last price on file 1

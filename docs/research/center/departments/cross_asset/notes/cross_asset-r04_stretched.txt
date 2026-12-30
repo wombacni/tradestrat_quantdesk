@@ -1,0 +1,16 @@
+one issuer's preferreds against all others, swing % a year, quartiles over 61 issuers: [5.2, 6.3, 7.7, 15.6]
+ten issuers at a time: 2.0 (middle) to 3.1% a year (mean square)
+
+made-up market: a series `need` % under the others against its own mean of 126 days is bought a day later, sold at a third of the gap or after 40 sessions
+middle issuer, all         full need 1.5: gain a case 0.65% (swing 0.80), held 18 sessions, cases a year 384, open at a time 27; a stake kept busy, % a year after 0.4 a round trip +3.5, after 0.6 +0.7
+middle issuer, all         full need 2.5: gain a case 0.98% (swing 0.89), held 22 sessions, cases a year 81, open at a time 7; a stake kept busy, % a year after 0.4 a round trip +6.7, after 0.6 +4.4
+middle issuer, all         half need 1.5: gain a case 0.26% (swing 1.26), held 24 sessions, cases a year 445, open at a time 42; a stake kept busy, % a year after 0.4 a round trip -1.5, after 0.6 -3.7
+middle issuer, all         half need 2.5: gain a case 0.33% (swing 1.41), held 29 sessions, cases a year 172, open at a time 20; a stake kept busy, % a year after 0.4 a round trip -0.6, after 0.6 -2.4
+without the 10 wildest     full need 1.5: gain a case 0.54% (swing 0.82), held 17 sessions, cases a year 419, open at a time 28; a stake kept busy, % a year after 0.4 a round trip +2.1, after 0.6 -0.9
+without the 10 wildest     full need 2.5: gain a case 0.79% (swing 0.97), held 22 sessions, cases a year 88, open at a time 8; a stake kept busy, % a year after 0.4 a round trip +4.5, after 0.6 +2.2
+without the 10 wildest     half need 1.5: gain a case 0.21% (swing 1.24), held 23 sessions, cases a year 475, open at a time 43; a stake kept busy, % a year after 0.4 a round trip -2.1, after 0.6 -4.3
+without the 10 wildest     half need 2.5: gain a case 0.28% (swing 1.39), held 28 sessions, cases a year 189, open at a time 21; a stake kept busy, % a year after 0.4 a round trip -1.0, after 0.6 -2.8
+busiest, middle of range   full need 1.5: gain a case 0.35% (swing 0.96), held 28 sessions, cases a year 246, open at a time 27; a stake kept busy, % a year after 0.4 a round trip -0.5, after 0.6 -2.3
+busiest, middle of range   full need 2.5: gain a case 0.54% (swing 1.04), held 32 sessions, cases a year 52, open at a time 7; a stake kept busy, % a year after 0.4 a round trip +1.1, after 0.6 -0.5
+busiest, middle of range   half need 1.5: gain a case 0.17% (swing 1.09), held 30 sessions, cases a year 276, open at a time 32; a stake kept busy, % a year after 0.4 a round trip -2.0, after 0.6 -3.7
+busiest, middle of range   half need 2.5: gain a case 0.20% (swing 1.18), held 34 sessions, cases a year 73, open at a time 10; a stake kept busy, % a year after 0.4 a round trip -1.5, after 0.6 -3.0

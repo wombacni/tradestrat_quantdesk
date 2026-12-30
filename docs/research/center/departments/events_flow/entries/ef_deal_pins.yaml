@@ -1,0 +1,50 @@
+id: ef_deal_pins
+title: Takeover targets recognised from price and volume alone, held to the payment
+family: factor_themes
+group: exploratory
+status: exploratory
+asset_class: US common shares, vanished companies included
+horizon: months
+period: 1999-01-01 to 2009-12-31
+tested_on: '2026-12-30'
+idea: >-
+  A share that jumps by 10% on three times its volume and then stands still for 15 sessions is mostly a takeover target. Buy it a day later, a twentieth of the account each, fully paid, and hold it to the payment or 250 sessions (form A).
+  Beside it: targets paid in shares, bought against the one share they begin to follow (form B), and one book of both with a second stake when many pinned shares fall together (form C).
+idea_source: Charter of events_flow, round 3 (30 Dec 2026); Mitchell and Pulvino 2001; Van Tassel 2016; cards ef_deal_pins, ef_deal_pairs, ef_pins_fall_together
+reason: Holders take the jump and leave the last per cent and the risk of a break to others. A share that stands still after a jump should show this without any text.
+data: ext/sharadar/panel (daily, endings booked by reason), ext/french (market, bills, size, value)
+data_read:
+- ext/sharadar/panel, pinned shares and their partners | 1999-01-01 to 2009-12-31 | one screen, three forms
+- ext/sharadar/panel, number of signals only, no return | 2010-01-01 to 2021-12-31 | count
+locked_read: none; no return after 2009 was read
+benchmark: T-bills; the market; calm shares without a jump on the same days; the looser rule of ev01
+headline:
+  metric: form A, gain a month over T-bills after costs on the whole account, %
+  value: 0.42
+  lo: -0.03
+  hi: 0.87
+plain: Shares that jumped and then stood still, a sign of a takeover, made 7.8% a year from 1999 to 2009 against 3.0% for cash, but calm shares without a jump did about as well, so it is not shown that takeovers pay.
+result: >-
+  Recognition works: 997 signals, 91 of 100 taken over within 250 sessions. Form A: 7.8% a year (bills 3.0, market 1.8), largest loss 13%, 0.42% a month over bills (t 1.84), Sharpe ratio 0.55, 0.38% at double cost, beyond the market 0.42% (t 2.8); the 17 neighbouring settings 0.53%.
+  Calm shares without a jump on the same days 0.30% a month; pin less calm share 0.01% a case (error 0.59). Taken over +2.2% a case over bills, the 50 false ones -8.3%. Without the ten best cases 0.23% (t 1.1).
+  Form B -0.6% a year, largest loss 48%. Form C 7.8% a year, largest loss 23%; second stakes in joint falls +2.9% a case, 1.1% less the market (t 1.1).
+verdict: >-
+  Not dropped, not shown: all five conditions fixed before the run were met, the Sharpe ratio of 0.75 asked for a frozen plan was not. That takeovers are the reason is not shown, since calm shares earned as much. Exploratory, no tier; 2010 to 2021 were not opened for it.
+failure_class: low_power
+trials: 50
+reopen_if: Dated deal documents (agreement, cash or shares, price, conditions, day of a break) for years with many deals; not other waits, exits or places on price and volume alone.
+notes: >-
+  Recomputed with own code: 0.37 to 0.42% a month, by when the place of a sale is free again, a point the plan left open. One wrong price across a month end swells the monthly swing; carried flat t is 2.30 and the Sharpe ratio 0.69.
+  The 15 sessions were chosen by the share taken over in the same years. Trials: about 50 books and case means, neighbours and diagnosis included. Nearest earlier work: ev01 in search_events, 2016 to 2021.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r03.md
+- docs/research/center/departments/events_flow/notes/events_flow-r03_final_print.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r03_build.md
+- docs/research/center/departments/events_flow/notes/events_flow-r03_skeptic_plan.md
+- docs/research/center/departments/events_flow/notes/events_flow-r03_skeptic_result.md
+- docs/research/center/departments/events_flow/notes/events_flow-r03_checker.md
+- scripts/research/center/events_flow/trials.csv
+links:
+  code: scripts/research/center/events_flow/deal_pins.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r03.md
+  config: config/research/ef_deal_pins.yaml

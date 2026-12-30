@@ -1,0 +1,20 @@
+id: ef_pins_fall_together
+department: events_flow
+title: Pinned shares that fall together are being sold by force, one that falls alone has news
+thesis: >-
+  A pinned share stands 2 to 10% below its own middle close of the last ten sessions. If at least a quarter of all pinned shares stand 1% lower on the same day, buy and hold 20 sessions; if it falls alone, do nothing.
+who_pays: >-
+  Funds of the merger trade that must cut positions at the same time (margin calls, redemptions); the offer is an anchor that ordinary shares do not have.
+source: >-
+  Mitchell, Pedersen, Pulvino 2007 and Mitchell and Pulvino 2010 (merger parts read): 1987 and October 2008, spread from 2.1 to 14.2% a year. Man Institute 2020 (excerpt, sells the strategy): under 3 to over 20% in March 2020. No study of ordinary weeks was found: size there unknown.
+nearest: ["ev03", idea_a7, HO11]
+new: >-
+  Pressure is told from news by what the OTHER pinned shares do, not by a missing filing (ev03 did that and found 17 bp).
+data: >-
+  1999 to 2009, falls counted as signals, nothing after them looked at: 401 falls of 2% or more, 90 of them together in 31 weeks (1999 9, 2000 2, 2001 13, 2002 2, 2003 6, 2004 1, 2005 9, 2006 0, 2007 31, 2008 12, 2009 5), 311 alone. At 1.5%: 108 together in 42 weeks, 409 alone.
+  Smallest effect seen half the time for the joint falls: 1.1% in 20 sessions; at 1.5% (half of a fall of 3% comes back) 73 in 100, at 0.75% 30. The contrast with the falls alone: 66 and 27. Scatter assumed, not measured.
+  Money: about ten cases a year, at most 1% a year for the account. Not worth a book of its own; it belongs to ef_deal_pins as the rule for what to do in a fall.
+status: tested
+decision: "Approved by the head, 30 Dec 2026, only inside form C of the screen: the rule that tells forced selling from news by what the other pinned shares do."
+kb: ef_deal_pins
+date: 2026-12-30

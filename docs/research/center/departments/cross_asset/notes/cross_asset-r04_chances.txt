@@ -1,0 +1,51 @@
+spread estimate of preferreds from 100,000 dollars a day, quartiles in %, by year
+      0.25  0.50  0.75
+y                     
+2014  0.33  0.49  0.66
+2015  0.16  0.29  0.45
+2016  0.22  0.39  0.58
+2017  0.24  0.34  0.46
+2018  0.21  0.36  0.50
+2019  0.25  0.34  0.46
+2020  0.00  0.56  1.43
+2021  0.26  0.36  0.48
+issuers in the fit 80
+preferreds, mean issuer: noise 0.40%  pulls (half-life: sd %) {2: 0.78, 20: 1.53, 160: 3.04}  stays 0.84% a year  worst miss 5%
+preferreds, middle issuer: noise 0.30%  pulls (half-life: sd %) {2: 0.19, 5: 0.57, 10: 0.92, 160: 2.24}  stays 2.20% a year  worst miss 4%
+preferreds, mean without the 10 wildest: noise 0.36%  pulls (half-life: sd %) {2: 0.49, 10: 0.61, 20: 0.97}  stays 3.66% a year  worst miss 3%
+
+issuers with two or more usable series (100,000 dollars a day), middle day by year: {2015: 39.0, 2016: 43.5, 2017: 50.0, 2018: 58.0}
+swing a year of the lead of a book drawn by lot (one series an issuer against all of it), monthly, middle and 90th: [0.66 0.73]
+
+made-up market, 60 issuers, lead over holding all series, % a year; ratio = lead over its swing; swing raised by half for what issuers share
+mean issuer                  full change when 1.5% cheaper, 7.4 changes a year | cost 0.0: +7.58 swing 1.30 ratio +5.85 chance 3y 100 4y 100 | cost 0.4: +4.62 swing 1.31 ratio +3.52 chance 3y 100 4y 100 | cost 0.8: +1.65 swing 1.36 ratio +1.22 chance 3y 68 4y 78
+mean issuer                  full change when 2.5% cheaper, 3.7 changes a year | cost 0.0: +5.47 swing 1.30 ratio +4.20 chance 3y 100 4y 100 | cost 0.4: +4.00 swing 1.31 ratio +3.06 chance 3y 100 4y 100 | cost 0.8: +2.54 swing 1.33 ratio +1.91 chance 3y 95 4y 99
+mean issuer                  full change when 4.0% cheaper, 1.8 changes a year | cost 0.0: +3.81 swing 1.33 ratio +2.86 chance 3y 100 4y 100 | cost 0.4: +3.11 swing 1.33 ratio +2.33 chance 3y 99 4y 100 | cost 0.8: +2.40 swing 1.34 ratio +1.79 chance 3y 93 4y 97
+mean issuer                  half change when 1.5% cheaper, 5.1 changes a year | cost 0.0: +2.06 swing 1.27 ratio +1.63 chance 3y 88 4y 95 | cost 0.4: +0.00 swing 1.28 ratio +0.00 chance 3y 5 4y 5 | cost 0.8: -2.05 swing 1.31 ratio -1.57 chance 3y 0 4y 0
+mean issuer                  half change when 2.5% cheaper, 3.0 changes a year | cost 0.0: +1.70 swing 1.27 ratio +1.34 chance 3y 75 4y 85 | cost 0.4: +0.48 swing 1.28 ratio +0.38 chance 3y 16 4y 19 | cost 0.8: -0.73 swing 1.30 ratio -0.56 chance 3y 0 4y 0
+mean issuer                  half change when 4.0% cheaper, 1.9 changes a year | cost 0.0: +1.28 swing 1.27 ratio +1.01 chance 3y 54 4y 65 | cost 0.4: +0.53 swing 1.27 ratio +0.41 chance 3y 18 4y 21 | cost 0.8: -0.23 swing 1.28 ratio -0.18 chance 3y 3 4y 2
+middle issuer                full change when 1.5% cheaper, 4.8 changes a year | cost 0.0: +4.50 swing 0.90 ratio +5.01 chance 3y 100 4y 100 | cost 0.4: +2.58 swing 0.91 ratio +2.84 chance 3y 100 4y 100 | cost 0.8: +0.67 swing 0.96 ratio +0.70 chance 3y 33 4y 40
+middle issuer                full change when 2.5% cheaper, 2.4 changes a year | cost 0.0: +3.18 swing 0.89 ratio +3.56 chance 3y 100 4y 100 | cost 0.4: +2.24 swing 0.90 ratio +2.48 chance 3y 100 4y 100 | cost 0.8: +1.29 swing 0.92 ratio +1.40 chance 3y 78 4y 88
+middle issuer                full change when 4.0% cheaper, 0.9 changes a year | cost 0.0: +1.73 swing 0.89 ratio +1.95 chance 3y 96 4y 99 | cost 0.4: +1.38 swing 0.89 ratio +1.55 chance 3y 85 4y 93 | cost 0.8: +1.03 swing 0.90 ratio +1.15 chance 3y 63 4y 74
+middle issuer                half change when 1.5% cheaper, 3.8 changes a year | cost 0.0: +1.57 swing 0.90 ratio +1.75 chance 3y 92 4y 97 | cost 0.4: +0.06 swing 0.91 ratio +0.06 chance 3y 6 4y 6 | cost 0.8: -1.45 swing 0.96 ratio -1.52 chance 3y 0 4y 0
+middle issuer                half change when 2.5% cheaper, 2.2 changes a year | cost 0.0: +1.10 swing 0.90 ratio +1.22 chance 3y 68 4y 79 | cost 0.4: +0.22 swing 0.92 ratio +0.24 chance 3y 11 4y 12 | cost 0.8: -0.66 swing 0.95 ratio -0.70 chance 3y 0 4y 0
+middle issuer                half change when 4.0% cheaper, 1.2 changes a year | cost 0.0: +0.73 swing 0.91 ratio +0.80 chance 3y 40 4y 48 | cost 0.4: +0.26 swing 0.92 ratio +0.28 chance 3y 12 4y 14 | cost 0.8: -0.21 swing 0.93 ratio -0.23 chance 3y 2 4y 2
+mean without the 10 wildest  full change when 1.5% cheaper, 4.7 changes a year | cost 0.0: +3.85 swing 0.93 ratio +4.15 chance 3y 100 4y 100 | cost 0.4: +1.95 swing 0.94 ratio +2.08 chance 3y 97 4y 99 | cost 0.8: +0.06 swing 0.98 ratio +0.06 chance 3y 6 4y 6
+mean without the 10 wildest  full change when 2.5% cheaper, 2.3 changes a year | cost 0.0: +2.59 swing 0.93 ratio +2.78 chance 3y 100 4y 100 | cost 0.4: +1.67 swing 0.93 ratio +1.79 chance 3y 93 4y 97 | cost 0.8: +0.75 swing 0.95 ratio +0.79 chance 3y 39 4y 48
+mean without the 10 wildest  full change when 4.0% cheaper, 0.9 changes a year | cost 0.0: +1.48 swing 0.94 ratio +1.58 chance 3y 86 4y 93 | cost 0.4: +1.12 swing 0.94 ratio +1.19 chance 3y 66 4y 77 | cost 0.8: +0.76 swing 0.95 ratio +0.81 chance 3y 40 4y 49
+mean without the 10 wildest  half change when 1.5% cheaper, 3.9 changes a year | cost 0.0: +1.31 swing 0.93 ratio +1.41 chance 3y 79 4y 88 | cost 0.4: -0.23 swing 0.94 ratio -0.24 chance 3y 2 4y 2 | cost 0.8: -1.78 swing 0.99 ratio -1.80 chance 3y 0 4y 0
+mean without the 10 wildest  half change when 2.5% cheaper, 2.3 changes a year | cost 0.0: +0.96 swing 0.94 ratio +1.03 chance 3y 55 4y 66 | cost 0.4: +0.05 swing 0.94 ratio +0.06 chance 3y 6 4y 6 | cost 0.8: -0.85 swing 0.96 ratio -0.88 chance 3y 0 4y 0
+mean without the 10 wildest  half change when 4.0% cheaper, 1.2 changes a year | cost 0.0: +0.58 swing 0.94 ratio +0.61 chance 3y 28 4y 34 | cost 0.4: +0.09 swing 0.95 ratio +0.09 chance 3y 7 4y 7 | cost 0.8: -0.40 swing 0.96 ratio -0.42 chance 3y 1 4y 1
+
+share classes with a first-year link above 0.8 and 250,000 dollars in the thinner line, by year: {1997: 0, 1998: 16, 1999: 21, 2000: 20, 2001: 16, 2002: 19, 2003: 16, 2004: 17, 2005: 21, 2006: 20, 2007: 21, 2008: 18, 2009: 15, 2010: 16, 2011: 16, 2012: 14, 2013: 15, 2014: 16, 2015: 20, 2016: 25, 2017: 25, 2018: 25, 2019: 23, 2020: 22, 2021: 22}
+pairs in the fit 52
+classes, mean pair: noise 0.84%  pulls (half-life: sd %) {2: 0.61, 5: 1.13, 160: 4.4}  stays 4.38% a year  worst miss 3%
+mean pair    full change when 1.5% cheaper, 7.5 changes a year | cost 0.0: +4.81 swing 2.17 ratio +2.22 chance 11y 100 | cost 0.2: +3.32 swing 2.17 ratio +1.53 chance 11y 100 | cost 0.4: +1.82 swing 2.19 ratio +0.83 chance 11y 87
+mean pair    full change when 3.0% cheaper, 2.8 changes a year | cost 0.0: +3.25 swing 2.19 ratio +1.48 chance 11y 100 | cost 0.2: +2.69 swing 2.19 ratio +1.23 chance 11y 99 | cost 0.4: +2.13 swing 2.20 ratio +0.97 chance 11y 94
+mean pair    half change when 1.5% cheaper, 5.4 changes a year | cost 0.0: +1.38 swing 2.18 ratio +0.63 chance 11y 67 | cost 0.2: +0.30 swing 2.19 ratio +0.14 chance 11y 12 | cost 0.4: -0.77 swing 2.21 ratio -0.35 chance 11y 0
+mean pair    half change when 3.0% cheaper, 2.5 changes a year | cost 0.0: +0.94 swing 2.18 ratio +0.43 chance 11y 42 | cost 0.2: +0.45 swing 2.18 ratio +0.20 chance 11y 17 | cost 0.4: -0.05 swing 2.18 ratio -0.02 chance 11y 4
+classes, middle pair: noise 0.58%  pulls (half-life: sd %) {2: 0.69, 40: 1.68}  stays 5.55% a year  worst miss 10%
+middle pair  full change when 1.5% cheaper, 4.7 changes a year | cost 0.0: +2.55 swing 1.75 ratio +1.46 chance 11y 100 | cost 0.2: +1.61 swing 1.75 ratio +0.92 chance 11y 92 | cost 0.4: +0.68 swing 1.76 ratio +0.38 chance 11y 35
+middle pair  full change when 3.0% cheaper, 1.9 changes a year | cost 0.0: +2.03 swing 1.77 ratio +1.15 chance 11y 98 | cost 0.2: +1.64 swing 1.77 ratio +0.93 chance 11y 92 | cost 0.4: +1.25 swing 1.77 ratio +0.71 chance 11y 76
+middle pair  half change when 1.5% cheaper, 4.1 changes a year | cost 0.0: +1.11 swing 1.64 ratio +0.68 chance 11y 73 | cost 0.2: +0.29 swing 1.64 ratio +0.18 chance 11y 14 | cost 0.4: -0.54 swing 1.65 ratio -0.33 chance 11y 0
+middle pair  half change when 3.0% cheaper, 1.9 changes a year | cost 0.0: +0.90 swing 1.65 ratio +0.55 chance 11y 57 | cost 0.2: +0.52 swing 1.65 ratio +0.31 chance 11y 27 | cost 0.4: +0.13 swing 1.66 ratio +0.08 chance 11y 8

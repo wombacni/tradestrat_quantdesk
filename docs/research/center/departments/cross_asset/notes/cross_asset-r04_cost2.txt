@@ -1,0 +1,23 @@
+spread in % of the price; a change costs one spread. By year
+      lines  AR middle  AR 75th  AR pooled  CS middle  CS 75th  Roll middle  Roll 75th
+2015  227.0       0.26     0.38       0.27       0.08     0.12         0.33       0.55
+2016  272.0       0.36     0.55       0.36       0.11     0.20         0.41       0.77
+2017  261.0       0.31     0.42       0.37       0.12     0.17         0.37       0.55
+2018  271.0       0.31     0.49       0.50       0.12     0.19         0.44       0.66
+2019  289.0       0.32     0.44       0.34       0.11     0.15         0.38       0.58
+2020  338.0       0.42     1.17      -0.79       0.09     0.18         0.91       1.34
+2021  344.0       0.35     0.48       0.50       0.13     0.18         0.42       0.58
+
+                                  lines  AR middle  AR 75th  AR pooled  CS middle  CS 75th  Roll middle  Roll 75th
+2015 to 2018, all days            409.0       0.34     0.50       0.39       0.11     0.18         0.46       0.76
+  cheap against own mean by 1.5%  249.0       0.30     0.51       0.39       0.11     0.19         0.47       0.85
+  dear by 1.5%                    275.0       0.39     0.54       0.38       0.13     0.21         0.47       0.73
+  100k to 300k a day              143.0       0.48     0.61       0.52       0.15     0.21         0.73       0.98
+  over 300k a day                 249.0       0.26     0.40       0.27       0.10     0.16         0.34       0.51
+2019 to 2021, all days            445.0       0.34     0.68       0.30       0.10     0.16         0.60       0.91
+  without February to May 2020    437.0       0.36     0.52       0.47       0.12     0.17         0.44       0.70
+
+how much trades, share of line-days on the list
+2015 to 2018: no trade 0.05%; under 5,000 dollars 0.1%; under 20,000 0.7%; under 50,000 2.6%; middle 532,755; last price at the day's high or low 27%
+2019 to 2021: no trade 0.02%; under 5,000 dollars 0.1%; under 20,000 0.6%; under 50,000 2.6%; middle 511,984; last price at the day's high or low 25%
+2015 to 2018, cheap by 1.5%: no trade 0.00%; under 5,000 dollars 0.0%; under 20,000 0.4%; under 50,000 1.8%; middle 551,070; last price at the day's high or low 25%
