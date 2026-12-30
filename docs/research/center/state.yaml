@@ -295,3 +295,7 @@ rounds:
   department: events_flow
   stage: scouting
   started: '2026-12-30T21:46:47+00:00'
+- id: masters-r06
+  department: masters
+  stage: scouting
+  started: '2026-12-30T21:47:47+00:00'
