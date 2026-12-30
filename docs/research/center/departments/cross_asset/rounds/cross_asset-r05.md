@@ -170,3 +170,4 @@ His attacks on the alignment of the days and on the fully paid series in a share
 - *Where next:* nothing until a part fairly earns 8% or more on its stake (`crypto-r06` may bring one).
 - *Where not:* other weights, other cores.
 - The records of `coin_neutral` and `coin_premia` seem to be dated one day late. It moves no verdict; it goes to the open points of the work plan, because the records of running books are not changed in passing.
+- *Added the same evening:* a second person checked the dates. True for America, only half true for the trend; a plain shift would make that record worse ([note](../../../../notes/coin_record_dates.md)).
