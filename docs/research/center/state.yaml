@@ -293,7 +293,7 @@ rounds:
   closed: '2026-12-30T20:52:31+00:00'
 - id: events_flow-r06
   department: events_flow
-  stage: scouting
+  stage: testing
   started: '2026-12-30T21:46:47+00:00'
 - id: masters-r06
   department: masters

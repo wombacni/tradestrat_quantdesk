@@ -2,17 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r05` is handed in for `ideas_review` (30 Dec 2026, evening). Page: `rounds/events_flow-r05.md`. No return after a deposit or an address count has been computed.
-- Deposits to exchanges: enough coins and cases, but the ceiling of the move is too small (condition 4). Advice: reject `ef_deposit_event`, `ef_deposit_rank`.
-- Addresses against market value: `ef_new_holders`, a source gives a size; advice: a screen on one day a week (209 days, 13 GB), or nothing.
-- Code: `r05_count.py`, `r05_load.py`, `r05_flows.py` (+ test), `r05_ceiling.py`, `r05_collectors.py`, `r05_people.py`, `r05_chances.py`, `r05_book_chances.py`; notes `events_flow-r05_*`; request `ef_eth_flows` (steps 1 and 2 done, 3 not advised); data sheet `ef_eth_flows.md`. Judged days: `EF_DAYS=judged_days.txt`.
-- Side check on all 24 blocks: `notes/events_flow-r05_all_days.txt`; same picture, condition 4a holds there narrowly, 4b fails everywhere. Nothing runs, no member is active.
-- Next: the head's decision on the three cards.
+Round `events_flow-r06` (options that end, Bitcoin) is handed in for `ideas_review` (30 Dec 2026, night). Page: `rounds/events_flow-r06.md`. No return after 08:00 UTC has been computed, nothing was loaded into the store.
+- The source's size is not public (publisher and SSRN refuse programs); by its money figure 10 to 40 bp, the bar is 20 to 22. Strong days are nearly all Fridays. 2024 alone cannot decide. The side of trades is missing before November 2024.
+- Cards: `ef_expiry_turn` (no test; at most step 0), `ef_expiry_run` (reject). Request `ef_deribit_expiries` (open interest by strike, 10 minutes). Positions up to 21 September 2021 must be halved.
+- Code: `r06_power.py`, `r06_chances.py`, `r06_share.py` (reads the sample answers in scratch, `events_flow-r06/data/out`); notes `events_flow-r06_*`. Nothing runs, no member is active.
+- Next: the head's decision. If step 0 is approved: load, then only the fall 07:00 to 08:00 on strong days of 2021 to 2023 by the gate on the page.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 22:00 UTC, lead: swings, costs, chances, two cards and page written; handed in.
+- 30 Dec 2026, 21:50 UTC, lead: round 6 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, 19:40 UTC, lead: counts, three cards, page and data sheet written; handed in.
 - 30 Dec 2026, 19:30 UTC, lead: clock: first half of the drawn days judged.
 - 30 Dec 2026, 17:30 UTC, lead: head's second question (addresses), scout called and back.

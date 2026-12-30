@@ -1,0 +1,22 @@
+id: ef_expiry_turn
+department: events_flow
+title: Buy Bitcoin at 08:05 UTC after days on which many options ended close to the price
+thesis: >-
+  Sellers of options hedge into the settlement (mean of 07:30 to 08:00 UTC) and push the price down; afterwards the pressure is gone and the price returns.
+  Buy the perpetual at 08:05, sell at 09:30, only when open interest within 2% of the price at 07:00 lies above the 90th percentile of the 365 days before. Fully paid, no funding paid.
+who_pays: >-
+  Hedgers of short option positions, who must sell into 08:00 whatever the price. Against: professional desks see the same open interest live, and the study is out since June 2026.
+source: >-
+  Weiss, Gaudiosi, Zhou, Webb 2026, Finance Research Letters 107, 110340, doi 10.1016/j.frl.2026.110340; abstract and a press article only, publisher refuses programs; notes/events_flow-r06_sources.md.
+nearest: [x_option_expiry_week, search_crypto_other, coin_options]
+new: >-
+  co05 and co37 looked at the calendar only. New is the open interest by strike on each day, and the hours around the settlement. momentum-r06 listed the study (C18) and passed over it for want of a size.
+data: >-
+  Open interest at delivery by strike, 2021 to 2024, request ef_deribit_expiries (10 minutes, 0.05 GB, not loaded); 5-minute bars in the store. No side of trades before November 2024, so the sellers' sign cannot be tested.
+  36 strong days a year, nine in ten of them Fridays. Size not public: 10 to 40 bp by the money figure; bar 20 to 22 bp (twice the cost). Visible in 50 of 100: 11 bp in four years against all other days, 19 against
+  other Fridays; in 2024 alone 23 and 37. At the middle size (10 bp left) 37 chances in 100, at half of it 13; money -0.5% a year, largest loss 9% (1 in 10: 17%). At 30 bp left +6.9% a year, 4% (6%).
+  Lead's advice: no test; at most step 0, the fall from 07:00 to 08:00 on strong days of 2021 to 2023, gate 23 bp more than all other days and more than other Fridays. Odds 1 in 6 for the gate, 1 in 30 for Passed.
+status: approved
+decision: "Head, 30 Dec 2026: one screen on the open years, two looks written before the figure (round page, the head's answer). Not step 0: whether the price returns is the question itself, and 2021 to 2024 are open. A size that pays (22 bp) would be seen in 97 of 100 cases against all days, 64 against other Fridays, so a miss closes the subject."
+kb:
+date: 2026-12-30

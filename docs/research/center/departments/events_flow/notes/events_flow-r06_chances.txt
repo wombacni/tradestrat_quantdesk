@@ -1,0 +1,44 @@
+1. SIZE IMPLIED BY THE SOURCE (press article: 500 million dollars and these contracts end on an average day; abstract: about 50 million dollars a year change hands)
+contracts whose payoff moves with the price: 46%, 84 billion dollars a year
+spread over all days 6.0 bp; if half of the contracts end on the strong days 11.9; if 30% do 19.9; if 70% do 8.5
+the settlement is a mean of the last half hour: with an even fall from 07:00 it holds three quarters of the fall, so the price at 08:00 is off by 15.9 in the middle case
+needed to look significant (t 1.96) on 106 days (all strong days of 2021 to 2023), swing 70 bp: 13.4 bp
+needed to look significant (t 1.96) on 53 days (half of them, negative sign), swing 70 bp: 18.9 bp
+the same with the contracts I count in the samples (7,900 a day, 23% pay out, 55% of these on strong days, 35,000 dollars a coin as a round price): 22 bp over all days, 39 on strong days. The source counts 14,244 a day; positions of Deribit are doubled up to 21 September 2021
+
+2. COST, basis points a trade
+BTCUSDT: half-spread middle 0.50, nine in ten below 0.73 (1096 days 2022 to 2024); hurried 5.50
+ETHUSDT: half-spread middle 0.50, nine in ten below 0.92 (1096 days 2022 to 2024); hurried 5.50
+Bitcoin there and back: hurried 11.0, twice 22.0; patient, at the 4.5 measured over all coins (not for Bitcoin alone) 9.0, twice 18.0
+
+3. WHAT IS LEFT AT 08:05, bp, against twice the hurried cost
+size low      6.0: left 50% 3.0, 80% 4.8, 95% 5.7
+size middle  11.9: left 50% 6.0, 80% 9.5, 95% 11.3
+size high    18.9: left 50% 9.5, 80% 15.1, 95% 18.0
+size needed for twice the hurried cost: 44 bp if 50% is left, 27 bp if 80% is left, 23 bp if 95% is left
+
+4. CHANCES IN 100 to see it against the other days at the same hour (two-sided, 5%), by what is left at 08:05
+left, bp:                    4.8    9.5   15.1   22.0   30.0   31.3
+low, 2024              4 y     17     51     89    100    100    100
+low, 2024              1 y      7     17     35     63     88     91
+middle, four years     4 y     13     37     74     97    100    100
+middle, four years     1 y      6     13     25     47     73     77
+high, widened by 1.11  4 y     11     31     65     93    100    100
+high, widened by 1.11  1 y      6     11     21     40     64     68
+visible in 50 of 100: low, 2024: four years 9 bp, one year 19; middle, four years: four years 11 bp, one year 23; high, widened by 1.11: four years 13 bp, one year 25
+
+4b. AGAINST OTHER FRIDAYS (26 of 29 strong days in the samples are Fridays: 33 of 52 a year), Friday swing FRI
+4 y: visible in 50 of 100: 19 bp; chances 5 bp 7, 10 bp 17, 15 bp 36, 22 bp 64, 30 bp 89, 31 bp 91
+1 y: visible in 50 of 100: 37 bp; chances 5 bp 4, 10 bp 7, 15 bp 12, 22 bp 21, 30 bp 35, 31 bp 38
+
+4c. STEP 0, the fall from 07:00 to 08:00 alone, 2021 to 2023, about 110 strong days
+against all other days: error 6.2 bp; gate 23 bp is met by a true fall of 12 in 4, of 16 in 13, of 30 in 87, of 40 in 100 of 100
+against other Fridays: error 11.2 bp; gate 23 bp is met by a true fall of 12 in 16, of 16 in 27, of 30 in 73, of 40 in 94 of 100
+
+5. MONEY, fully paid, 36.5 trades a year, middle swing, four years (20,000 made-up runs, normal law)
+left   4.8 bp:  -2.3% a year; largest loss middle 13%, one in ten 22%
+left   9.5 bp:  -0.5% a year; largest loss middle 9%, one in ten 17%
+left  15.1 bp:  +1.5% a year; largest loss middle 7%, one in ten 12%
+left  22.0 bp:  +4.0% a year; largest loss middle 5%, one in ten 8%
+left  30.0 bp:  +6.9% a year; largest loss middle 4%, one in ten 6%
+left  31.3 bp:  +7.4% a year; largest loss middle 3%, one in ten 5%
