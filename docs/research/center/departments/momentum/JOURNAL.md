@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**30 December 2026: round `momentum-r04`, stage `testing`: the gate `mo_semis_close`. Plan attacked, repaired (second version), not run.**
+**30 December 2026: round `momentum-r04`, stage `testing`: the gate `mo_semis_close`. Second version run once: closed.**
 
 - **Decisions of the head:** gate approved; `mo_forced_close` only behind it, with its own plan and attack; the other two rejected.
 - **Files:** `rounds/momentum-r04.md`, `config/research/mo_semis_close.yaml`, count `notes/momentum-r04_gate_raw.txt`, program `scripts/research/center/momentum/r04_gate_count.py`. Odds of the pass rule `r04_gate_rule.py`. Skeptic's attack on the first version `notes/momentum-r04_skeptic_plan.md`.
@@ -10,7 +10,8 @@
 - **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
 
 **The head has taken the second version (30 December).** Go through without another stop, unless the skeptic changes a pass condition: then stop and tell him.
-**Next step:** `rc-quant` writes `scripts/research/center/momentum/r04_gate_run.py` and tests it with random day signs (note `notes/momentum-r04_quant.md`); then `rc-skeptic` on program and plan (`notes/momentum-r04_skeptic_program.md`); one run; `rc-checker` (`notes/momentum-r04_checker.md`); write-up with how IN09 fits.
+**The one real run has been made (30 December): gate CLOSED.** `notes/momentum-r04_gate_result.{txt,json}`, 20 rows in `trials.csv`. Main figure +9.0 bp (t 4.5), matched difference +11.5 (t 4.1), size slope -0.1 (error 2.3), and -0.4 without the spring. `mo_forced_close` falls; nothing of 2022 on is computed.
+**Next step:** `rc-checker` recomputes from the plan (`notes/momentum-r04_checker.md`); then write-up: result on the round page, draft entry `entries/mo_semis_close.yaml`, both cards, how IN09 fits, what would reopen.
 
 **Before that (round r03, closed by the head on 29 December):**
 

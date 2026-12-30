@@ -97,7 +97,17 @@ Anything else keeps the gate closed: `mo_forced_close` falls with it and no retu
 - **5 bp is not a trade.** After 4 bp of cost about 1 is left. The gate asks whether the mechanism is there.
 
 **Rows in the log:** one for each figure of the pass rule, one for each described line.
-**Not done yet:** the program of the run is not written. The skeptic has not seen this second version; he should attack it together with that program, before the run.
+### Written before the run (after the skeptic's second attack, [note](../notes/momentum-r04_skeptic_program.md): release, no pass condition changed)
+
+Program `scripts/research/center/momentum/r04_gate_run.py` ([quant's note](../notes/momentum-r04_quant.md), 22 tests, `tests/test_mo_semis_close.py`), sha256 `bbfd462e35d932218b414c8a7698d7f5c5b8aa56c1619c485af0f1eff7534850`; settings `94553d812fef2ae4ddd7057745affcae57289d7ec82d5b0b36a616d835b88a72`; case table `8adff1a70abd3a11`. The program was not yet committed when the run was made (only the head commits); the sums stand for it.
+
+- **If it opens:** the push grew with the funds' size *or with time*; the test cannot separate the two. 70% of what the slope uses is thinness times the calendar, 63% lies in 2021. Without any push by the funds the gate opens in 12 of 100 if thin shares ran 3 bp further only in 2021, in 21 to 51 if that lag grew evenly over the two years.
+- **A false cause not named so far:** thin shares follow the sector more in calm markets: 34 of 100 in the extreme form.
+- **If it stays closed:** where the push follows the funds' rebuilt size and not the one carried by price, the gate opens in 51 of 100 at 7 bp, not in 75. About an even chance to miss an effect as large as the source's.
+- **For the slope 1.65 errors mean 6 in 100 by chance, not 5;** 1.79 would be 5. A t between the two is said in the first line of the result.
+- **Reading the described lines:** without the five best days chance alone gives -2.3 bp; the slope of 2020 has an error of 6.5 bp and shows nothing; the errors by week rest on about 75 weeks; the line against software has no hedge; costs are only taken off, no second test.
+- **2016 to August 2019** has an error of 1.3 bp. A main figure there as large as in 2020 and 2021 speaks for plain momentum and not for the funds.
+- **Choices of the program:** the slope without weights and without the last term are two lines; flows of November and December 2021 stand in a report filed in 2022 and are not read; numbers missing in the settings file stand in the block `PLAN`; in 2016 to 2019, 42 pool rows with another share under the label are left out (added after the plan, described line only).
 
 ## Slips
 

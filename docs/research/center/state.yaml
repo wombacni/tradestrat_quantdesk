@@ -199,5 +199,13 @@ rounds:
   started: '2026-12-30T13:52:01+00:00'
 - id: masters-r04
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-30T14:28:54+00:00'
+  outcome: useful_negative
+  feedback: 'Spreads inside commodity chains: whether stores are full or empty does not tell a gap that closes from
+    one that widens, and the curve shows most of the closing already; no test.'
+  closed: '2026-12-30T14:59:39+00:00'
+- id: crypto-r06
+  department: crypto
+  stage: scouting
+  started: '2026-12-30T14:59:39+00:00'

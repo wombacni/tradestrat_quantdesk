@@ -1,0 +1,91 @@
+REAL: mo_semis_close, the one run of the gate (momentum-r04). In bp, in the direction of SOXX's move, before costs.
+
+gate CLOSED
+
+  met      1 main figure large enough
+  not met  2 size slope
+  met      3 matched difference
+  not met  4 all three without the spring of 2020
+
+figures of the pass rule
+  all days                                                  main          +9.0 bp, error 2.0, t +4.49, 148 days
+  all days                                                  size_slope    -0.1 bp, error 2.3, t -0.04, 148 days
+  all days                                                  less_matched  +11.5 bp, error 2.8, t +4.09, 148 days
+  without the spring of 2020                                main          +9.4 bp, error 1.7, t +5.36, 111 days
+  without the spring of 2020                                size_slope    -0.4 bp, error 2.5, t -0.14, 111 days
+  without the spring of 2020                                less_matched  +9.6 bp, error 2.1, t +4.58, 111 days
+
+described, decides nothing
+  rises only                                                main          +9.2 bp, error 2.4, t +3.76, 84 days
+  rises only                                                size_slope    -0.9 bp, error 2.2, t -0.39, 84 days
+  rises only                                                less_matched  +7.8 bp, error 3.5, t +2.26, 84 days
+  falls only                                                main          +8.9 bp, error 3.4, t +2.60, 64 days
+  falls only                                                size_slope    +0.1 bp, error 3.7, t +0.02, 64 days
+  falls only                                                less_matched  +16.4 bp, error 4.6, t +3.54, 64 days
+  year 2020                                                 main          +7.4 bp, error 3.1, t +2.36, 82 days
+  year 2020                                                 size_slope    +2.9 bp, error 5.4, t +0.55, 82 days
+  year 2020                                                 less_matched  +11.9 bp, error 4.5, t +2.64, 82 days
+  year 2021                                                 main          +11.0 bp, error 2.3, t +4.87, 66 days
+  year 2021                                                 size_slope    -0.5 bp, error 3.6, t -0.13, 66 days
+  year 2021                                                 less_matched  +11.0 bp, error 2.9, t +3.75, 66 days
+  larger less smaller orders of the day                     difference    +3.8 bp, error 1.3, t +2.88, 148 days
+  after costs of 4 bp                                       main          +5.0 bp, error 2.0, t +2.50, 148 days
+  after costs of 8 bp                                       main          +1.0 bp, error 2.0, t +0.51, 148 days
+  without the five best days                                main          +6.5 bp, error 1.7, t +3.92, 143 days
+  slope with all days alike                                 size_slope    +0.3 bp, error 3.2, t +0.11, 148 days
+  slope without taking out thinness x move                  size_slope    +1.8 bp, error 1.7, t +1.05, 148 days
+  slope with sizes rebuilt from flows                       size_slope    -1.1 bp, error 2.8, t -0.38, 148 days
+  errors by week                                            main          +9.0 bp, error 1.9, t +4.76, 148 days
+  errors by week                                            size_slope    -0.1 bp, error 2.1, t -0.05, 148 days
+  errors by week                                            less_matched  +11.5 bp, error 2.7, t +4.23, 148 days
+  members less software shares, both over 2% the same way   difference    +11.5 bp, error 3.9, t +2.96, 71 days
+  2016 to August 2019, no slope                             main          +1.0 bp, error 1.3, t +0.78, 145 days
+  2016 to August 2019, no slope                             less_matched  +5.3 bp, error 1.4, t +3.92, 145 days
+
+table 2020 to 2021
+  days: 148
+  days 2020: 82
+  days 2021: 66
+  members ever: 39
+  members with bars: 33
+  members with a case: 32
+  cases: 4101
+  members a day (median): 28.0
+  fewest members on a day: 27
+  pool a day (median): 462.0
+  days with software: 71
+  worst gap to the matched shares, points (median): 0.033
+  cases whose price at 15:40 is over 30% from the last close: 1
+  the same in the pool: 36
+  cases whose entry is over 20% from the official close, either way: 0
+  the same in the pool : 1
+  days in the spring of 2020: 37
+  order / usual half hour (median): 0.216
+  the same with rebuilt sizes: 0.261
+  days after the last month with known flows: 11
+
+table 2016 to August 2019
+  days: 145
+  days 2016: 34
+  days 2017: 17
+  days 2018: 53
+  days 2019: 41
+  members ever: 30
+  members with bars: 28
+  members with a case: 28
+  cases: 4059
+  members a day (median): 28.0
+  fewest members on a day: 27
+  pool a day (median): 434.0
+  days with software: 55
+  worst gap to the matched shares, points (median): 0.027
+  cases whose price at 15:40 is over 30% from the last close: 1
+  the same in the pool: 2
+  cases whose entry is over 20% from the official close, either way: 0
+  the same in the pool : 0
+  pool rows left out, another share under the label: 42
+
+case table 8adff1a70abd3a11
+sha256 r04_gate_run.py bbfd462e35d932218b414c8a7698d7f5c5b8aa56c1619c485af0f1eff7534850
+sha256 mo_semis_close.yaml 94553d812fef2ae4ddd7057745affcae57289d7ec82d5b0b36a616d835b88a72
+code 8cccf628

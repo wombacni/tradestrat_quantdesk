@@ -1,0 +1,16 @@
+id: ma_last_weeks_long
+department: masters
+title: Stay in the near month while others flee from delivery
+thesis: Long the expiring month, short the next, over the last 15 days of trading. Buyers who do not want the goods sell out in time, sellers have to buy back, and the near month rises against the next.
+who_pays: Sellers who must close and cannot deliver; the reward goes to those who can take delivery.
+source: Yan, Irwin, Sanders, Smith 2024, NCCC-134 (text read by the lead, figures not) - 27 goods, 1990 to 2021, +0.65% over 15 days, alike before and after 2007, with full and with empty store; energy falls first. Before costs, no swing or ratio stated.
+nearest: [ff_t2, search_events]
+new: Delivery itself as the reason; never looked at here.
+data: >-
+  In most goods notice of delivery comes 10 to 12 trading days before the last one, so most of the window lies in the time in which a private account must be out (brokers close it). The store quotes near and next in the
+  15 days before the month of delivery for 88 of 89 months in live cattle and 127 of 128 in sugar, but only for a third of the grains, and never in it.
+chances: Not reckoned; the paper does not say how much comes before notice. The larger part cannot be held.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: a private account must leave the near month before the window begins."
+kb:
+date: 2026-12-30

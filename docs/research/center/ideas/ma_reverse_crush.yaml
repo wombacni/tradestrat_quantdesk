@@ -1,0 +1,18 @@
+id: ma_reverse_crush
+department: masters
+title: Take the soybean mills' margin hedge off their hands
+thesis: Mills sell meal and oil and buy beans months ahead to lock in their margin. Take the other side, long meal and oil, short beans of the same season, from more than three months ahead to one month before delivery.
+who_pays: Mills that want their margin fixed. The authors argue that nobody else naturally holds the opposite in all three markets.
+source: >-
+  Li and Hayes 2022, J. Futures Markets 42(3); the authors' digest read in full by the lead: November margin 1962 to 2019 overstated by about 1.5% of the bean price, 0.03 dollars a bushel; costs not mentioned.
+  A doubt of the lead: their text says that hedging presses the margin DOWN, which rewards the owner of the margin, while the finding says that it was too HIGH. Read the article before use.
+nearest: [x_futures_eight_signals]
+new: Three goods of one mill; never looked at here.
+data: >-
+  The store cannot carry it: beans, meal and oil with matched delivery months on 70 days a year, only near harvest, until 2015 (37% of days). One season a year: 16 cases in 2006 to 2021.
+  The years of the source cover the years that should confirm.
+chances: Gain 1.5% against a swing of about 4% in half a year, ratio 0.3 after costs; seen 33 in 100 at full size, 11 to 15 at half. 11, 9 and 10 contracts for a clean ratio, far beyond 100,000 dollars; smaller sets do not match well.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: matched delivery months on 37 of 100 days only, and the source's reason points against its finding."
+kb:
+date: 2026-12-30

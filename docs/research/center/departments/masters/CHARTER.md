@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 4 (head, 30 December 2026): the department rests.** Spreads inside commodity chains are closed at the count: the state of the store does not tell a gap that closes from one that widens, the curve shows most of the closing already, and matched delivery months are missing for beans, cattle and Kansas wheat.
+
 **Round 4 (head, 30 December 2026): what spread traders in commodities know.** Raw material and product, near and far delivery, two grades of one grain are tied by nature: a refinery, a mill, a tank or a ship closes the gap when it pays. The spread traders have written about it for decades, the desk has never looked (no entry for crack, crush, calendar spread or grade spread). Two legs hedge each other, the spread of futures is a tick, and the histories are long: energy by contract from 1983, 36 farm markets, 21 metals, positions of hedgers and speculators from 1986 (`ext/futures_proxies`).
 
 1. **The chain, not the chart.** A wide refining margin makes refiners buy crude and sell products weeks later; a wide crush margin sets the mills to work; a full tank pushes the near delivery under the far one until storage pays, an empty one lets it shoot up without a bound. So the same distance from the mean means opposite things with full and with empty stores. That is the condition to be found, with the slope of the curve itself as the measure of the store, the season, and the positions of hedgers.

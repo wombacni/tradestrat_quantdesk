@@ -11,6 +11,13 @@
 
 ## Current direction
 
+**Round 6 (head, 30 December 2026): the price of being in a hurry.** The learned day-ahead ranking of `crypto_models` is the strongest ranking the desk has measured: 38 bp a day between the best and the worst fifth before costs (2022 to 2024, trees; about 20 at the strength of 2024). `ml_coin_day_rank` was refused because every trade was charged as a hurried one: 5 bp fee and half the spread a side, 16 bp a day against an edge of 20 to 30. Nobody here has ever measured what a patient order costs (`N28`, listed, never run). A resting order pays about 2 bp and no spread, but it is filled when the market comes against it and left standing when the market runs away. Both can be measured honestly from single trades, which Binance publishes for every contract and day.
+
+1. **First the order, not the strategy.** For the perpetuals the ranking trades: a resting order at the best price or a little behind, for one to a few hours after the decision, the rest taken at the market. Filled only when a trade went THROUGH the price, not when it touched it. What does it cost in all against the price at the decision: fee, the move against us after the fill, the move missed without a fill? By size of coin, hour, volatility, and **by the side the ranking asks for**, because a good forecast makes one's own orders miss.
+2. **Then the arithmetic:** the ranking's edge at the strength of 2024 against that cost. Gate: at least twice.
+3. **Only then a book:** long the best, short the worst fifth, fully paid, fixed stakes, stored forecasts of 2022 to 2024, no new model. The step to unseen days (2025 and 2026 are spent for other coin rules, not for this one) by written order only.
+4. The same measure tells what the confirmed week ranking and other rules that died of costs could save. That is a by-product and no reason to touch a running depot.
+
 **After round 5 (head, 29 December 2026): the department rests.** The crowd of small accounts at Hyperliquid can be measured, is new and hardly related to Binance's ratios, but 427 days cannot decide what it is worth (`cr_crowd_heads`, unread). No question on `ext/ca_hl_accounts` before the end of 2028 unless a source gives an effect above 40% a year.
 
 **After round 4 (head, 29 December 2026): the department rests.** Supply at Coin Metrics is answered (`cr_dilution`, `ca_float_growth` rejected): large steps are mostly no releases, and plain dilution is too small to be seen. Three rounds without a find, so no fourth of the same kind: it starts again with a question of its own on new data or by the owner's wish. Whether the confirmed ranking holds on coins of a second exchange is asked by `models`.

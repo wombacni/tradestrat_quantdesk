@@ -2,12 +2,13 @@
 
 ## Resume here
 
-Round `masters-r03`, 29 December 2026. Order: judge the 92 literature entries, then new ground.
-Stage `testing`, **step 1 done and checked: 0.80% a round trip (checker 0.81%) against a bar of 0.6%. Missed.** 78% of the sides are uncovered; other readings of the assumption give 0.54 to 1.04%. Results on the round page; notes `masters-r03_cost.md`, `masters-r03_check_cost.md`; code `r03_cost.py`, `check_cost.py`. Nothing runs.
-Next: the head closes the round. Step 2 (draft plan) was not begun.
-**Lesson of this round: read an area page to its end.** The last section of `news_clock.md` had already answered what a card asked.
-Scratch: /private/tmp/claude-501/s/348917095205/scratchpad/masters-r03.
-Round 2 is closed (`ma_gmx_follow` AGAINST). Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, and the lists of `cross_asset-r02` and `events_flow-r02`.
+Round `masters-r04`, 30 December 2026, stage `scouting`: spreads inside commodity chains. Nothing of a rule's return may be computed.
+**Stage `scouting` handed in, nothing runs.** Page `rounds/masters-r04.md` (sources, count, five cards, plan points), notes `masters-r04_processing.md`, `masters-r04_calendar_cost.md`, `masters-r04_count.txt`, `masters-r04_count2.txt`; code `r04_panel.py`, `r04_count.py`, `r04_count2.py`; two rows in `trials.csv`.
+Result: nobody has published the condition; the store carries only energy margins (worth 3 series) and near-far pairs (8 cheap goods worth 7 to 8); ratio after costs about 0.4 at full size. My advice: close without a test.
+Next: the head's answer. If he wants a test: write the plan from the six points on the page, gate on years to 2005, skeptic first. If he closes: set the cards to his decision.
+**Lesson: take the curve's own forecast off before believing that a wide gap closes.**
+Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/masters.
+Rounds 1 to 3 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, those of `masters-r03`, and the lists of the other departments.
 
 ## Log
 
@@ -15,6 +16,9 @@ Round 2 is closed (`ma_gmx_follow` AGAINST). Closed sites: stats-data.hyperliqui
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: count done, five cards and page written, advice to close; report to the head.
+- 30 Dec 2026, lead: both scouts in; condition unpublished.
+- 30 Dec 2026, lead: `masters-r04` opened, memory searched.
 - 29 Dec 2026, lead: step 1 finished, quant and checker agree, bar missed; report to the head.
 - 29 Dec 2026, lead: fault corrected (evening quotes had been measured on 27 December), plan of step 1 written, quant started.
 - 29 Dec 2026, lead: 92 entries judged, two scouts in, counts done, five cards written; report to the head.
