@@ -1,6 +1,6 @@
 # Round events_flow-r03
 
-30 December 2026. Stage: `scouting` finished, handed in for `ideas_review`. Two scouts (deals; spin-offs and the chain behind takeovers). **No return after a signal was computed.**
+30 December 2026. Stage: `testing`, plan written, no return computed yet. Two scouts (deals; spin-offs and the chain behind takeovers). **No return after a signal was computed.**
 
 ## What I change after the last feedback
 
@@ -70,19 +70,93 @@ Expectations, losses and odds are arithmetic and judgement. **Said plainly: none
 
 **My advice: screen 1 to 3 together as one question, leave 4 and 5.** Three forms are allowed; they are the three first cards.
 
+**Decision of the head, 30 December 2026:** cards 1 to 3 approved as one screen with three forms, 1999 to 2009; 4 and 5 rejected.
+
 **Searched:** merger arbitrage; takeover; deal spread; spin-off; pinned; cash tender; slow-moving capital; fire sale; forced selling funds; deal break; low volatility; calm stocks; volatility collapse; merger; acquisition; rivals; SPAC; liquidity provision.
 
-## Plan of the screen, draft (nothing runs before the head's word)
+## Plan of the screen
 
-1. **Years:** 1999 to 2009. One confirming run on 2010 to 2021 only if the screen holds; 2010 to 2015 shown apart, because `ev01` read 2016 to 2021. 2022 on closed.
-2. **Form A, pins:** the rule above; seen at the close of day t, bought at the close of t+1; a stake of a twentieth of the account, at most 20 positions, first come first served, the rest in T-bills; held to the last price, then the ending as booked by its reason on the panel's cautious table, or 250 sessions. No exit on a fall (two reasons known beforehand: `ev01`, and no drift after breaks).
-3. **Form B, pairs:** link 0.95, new, calm; target long, partner short in the ratio measured at the signal and never changed; same stake, short leg at most as large; loan 0.5% a year, no interest on the proceeds.
-4. **Form C, one book:** A and B in the same 20 places, and a second stake for a pin that has fallen 2% or more on a day on which a quarter of the pins stand 1% lower; a pin that falls alone gets nothing.
-5. **Costs:** a side 16 bp to 2002, 11 bp after, twice that as the second line; no sale is charged where the holder is paid.
-6. **Yardsticks:** T-bills; the market in rising and falling months apart; `ev01`'s looser rule; and calm shares without a jump, matched by swing and dollars traded, so that "calm" is not mistaken for "deal".
-7. **Dropped if** form A or C, after costs, earns under 0.10% a month over T-bills, or its part beyond the market is not above zero, or the gain rests on 1999 to 2001 alone. **Worth a frozen plan if** the Sharpe ratio is 0.75 or more, because the later years must reach that for Passed (P3).
-8. **Beside it,** without choosing: the average of the neighbouring settings (10, 15, 20 sessions; a quarter, a third; 2, 3, 5%). Shown with it: 2000 to 2002, 2008, the ten worst cases, the result without the ten best.
-9. **Open, for the skeptic:** endings with unknown terms booked at zero; ending days a day late; the rule's look at the share taken over; twenty places when 37 pins are open.
+One screen, three forms, 1999 to 2009 (head, 30 December 2026). Written before any return was computed. The program reads no day after 31 December 2009; days of 1998 serve only as the past of a signal.
+
+**0. What is claimed.** Takeover targets recognised from price and volume alone earn more than T-bills after costs, because holders pay to be rid of the wait and of the risk of a break.
+
+**The headline is one figure:** form A, mean gain a month over T-bills, after costs, on the money of the whole account with idle cash in bills, 132 months. Beside it the same on invested money only (days with at least one position, weighted by value). Forms B and C are second lines. Three looks, counted as three.
+
+**Before any return is read** the program must find the counts again: 997 pins and 326 pairs, 1999 to 2009.
+
+**1. Form A, pins.** Signal at the close of day t. The code is `signals(d, BASE | {"days": 15})` of `r03_count.py`; in words:
+- Day j: return at least 10 points above the market's middle share; dollars traded at least 3 times their median of the 60 sessions before; common share, the company's main line, on an exchange; 60 returns before j on file.
+- First t from j+16 to j+60 at which the last 15 daily returns, all after j, have a standard deviation of at most a quarter of that of the 60 sessions before j, closes within 3% of each other, trading on each of the 15 days, a median of at least 1 million dollars a day and a price of at least 3 dollars. A new jump of 10% ends the wait and starts its own. A company signals again only 250 sessions after its last signal. Signals from the first session of 1999; those of 1998 only block repeats; the book starts empty, in cash.
+- **Bought at the close of t+1.** No trading that day or gone: the next session with trading, at most five sessions, then dropped.
+- **Stake:** the smaller of a twentieth of the account's value at the close before and the free cash after cost; never topped up or trimmed; cash is never below zero. At most 20 positions; first come first served, on one day the larger median of dollars in the 15 sessions first. Idle cash earns the bill rate of the day.
+- **Held** to the last price and its booked ending, or sold at the close of the 250th session after the purchase. No exit on a fall. Money of an ending is free from the session after the last price. What is open on 31 December 2009 stands at its last close, without a sale's cost; its number is given.
+
+**2. Form B, pairs.** The code is `candidates(d, 0.10)` and `first_only()` of `r03_count3.py` with link 0.95, link before of 0.6 at most or not on file, rest at most a quarter of the old swing. It differs from form A on purpose, as counted: looks at j+21, 26, ... 56; a second jump does not end the wait; the market's middle share is that of shares from 3 dollars. The partner trades at least 5 million dollars a day, the target 1 million.
+- Target bought at the close of t+1, partner sold short at the same close for slope times the stake (slope of the 20 sessions, at most 1.0); numbers of shares never change. One place of the twenty. Gains and losses of the open short are kept apart from the free cash.
+- Loan 0.5% a year; no interest on the proceeds; the short pays the partner's dividends (total returns). Second line: bills less 0.5% on the proceeds, as a fund gets them.
+- When the target ends, the partner is bought back at the target's last close, at cost. When the partner ends first, both legs are closed at its last close; the short pays the partner's payment if it lies above that close, everything else counts as zero: **never a gain from the partner's ending.**
+- B decides nothing. Long and short together are up to twice the stake, so it is no fully paid form in the owner's sense.
+
+**3. Form C, one book.** A and B in the same twenty places, a company once (the first signal counts). **Second stake:** a pin of form A held in the book closes 2 to 10% below its median close of the ten sessions before, while at least 10 pins are alive and at least a quarter of them stand 1% or more below theirs. Bought at the next close, held 20 sessions or to the end, once in 20 sessions a share, only if one of the twenty places is free. A pin that falls alone gets nothing. *Alive:* every signalled pin of form A, placed or not, not ended, at most 250 sessions old, not a tenth below its best close since the signal.
+- **C less A shows the mix of pins and pairs, not the rule for falls:** joint falls come when the places are full (31 of 90 in 2007). So the second stakes are reported by themselves (wanted, placed, mean gain a case after costs, error by week), and C once without them.
+
+**4. Costs.** A side 16 bp to the end of 2002, 11 bp after (half the measured spread of the calm window); second line: twice that. Every purchase, sale, short and purchase back pays; brokerage is meant to be inside. No sale is charged for the endings `paid`, `deal_terms_unknown` and `deal_pattern`; one for every other ending and for the 250th session.
+
+**5. Endings.** Headline on the cautious table `sharadar_strict_v1`: payment where known **and within 5% of the last close**; a payment further away, up or down, counts as the last close, because a share calm within 3% does not jump by that much at the end and the entry is more likely wrong; zero where the terms are missing or not believed, -30% for a disappearance in good standing, -100% for bankruptcy, removal and the unknown. Beside it: the payments as the panel believes them (to 30%), `sharadar_reason_v1`, and "last price paid". Counts by reason, and the sum of the few endings that are no takeover (two placed cases weigh about 0.05% a month).
+- **Shown apart:** the sum over all cases of what the booked payment adds to the last price, gains and losses, as a share of the whole gain. The payment day may be a day late in the file and holds a price nobody could sell at.
+- If the headline with every takeover at its last price is under 0.10% a month, the result reads "hangs on the endings" and is not worth a frozen plan.
+
+**6. The setting is not innocent.** The 15 sessions were chosen by the share taken over in these same years. So the mean of the 17 neighbours (10, 15, 20 sessions; a quarter, a third; 2, 3, 5%; without the headline's own) stands directly beside the headline. **The headline counts only if that mean has its sign and at least two thirds of its size** (head's word). The means of the 10, 15 and 20 session groups are shown apart.
+- **Change asked of the head, before the run:** "that mean is at least 0.067% a month (two thirds of the first bar)"; the ratio is printed and decides nothing. Reason: six of the 17 use 10 sessions, where 69 instead of 91 of 100 are deals, so a true rule must look worse there. If the neighbours earn 60% of the headline (assumed), a true 0.30% passes in 35 to 38 of 100 cases as it stands and in 84 as proposed; a worthless rule in 9 to 14 and 12 to 15. **Word of the head, 30 December 2026, before any return was computed: taken as proposed.** The bar of two thirds of the headline is replaced by "at least 0.067% a month"; the ratio is printed and decides nothing.
+
+**7. Checks, no further forms.**
+- **All pins at equal stakes,** whatever their number, brought back each day to the same share of the account, before the cost of that renewal, purchases and sales charged: what "first come first served" does. Signals without a place, by year.
+- **Rule of `ev01` without its filing:** jump of 10% against the market's middle share on day d, closes of d to d+3 within 2.5%, seen at d+3, bought at d+4; no condition on volume or on the past swing; 1 million dollars a day (median of d to d+3), 3 dollars, main line, on an exchange; all else as form A.
+- **Calm shares without a deal:** at each signal the five nearest in the sum of two ranks (swing of 15 sessions; median dollars of 15 sessions) among common main lines on an exchange, 3 dollars, 1 million dollars, traded on all 15 days, no jump of 10% in the 75 sessions before; a share may serve several pins. Held over the pin's own days, own endings, same costs. Those days are known only afterwards: a comparison on equal days, no book anyone could hold. Small jumps hide deals among them too.
+- By year; 2000 to 2002, 2003 to 2006, 2007 to 2009, 2008 alone; ten best and ten worst cases as figures without names; the headline without the ten best.
+
+**8. Beyond the market.** Market, bills, size and value from French's daily table, all over bills. **The line that decides:** monthly gain over bills on the market's of the same and the month before; the intercept is "the part beyond the market" (error by Newey and West, three lags). Beside it, deciding nothing: with size and value, same lags; with the market multiplied by the invested share of the evening before; falling and rising months apart, each with its lag; daily with five lags, because thin shares answer late. If the sign changes between the lines the text says so: a third of the money is not in deals, and small cheap shares did well from 2000 to 2006. The three worst months are named, with the market's.
+
+**9. What is reported.** Money: what 100,000 dollars became beside bills and the market, return a year, largest loss on daily closes, share of the account invested, cases, turnover; then Sharpe ratio, error, t. One-sided 5%.
+
+**10. What drops it.** Any of these for form A:
+1. under 0.10% a month over bills after costs;
+2. zero or less at double cost;
+3. the part beyond the market zero or less;
+4. 2002 to 2009 alone zero or less (it rests on 1999 to 2001);
+5. point 6 not met.
+
+Condition 2 will hardly ever act: double cost takes only about 0.035% a month. Condition 4 is the one that catches a gain of the first years.
+
+Form C is judged by the same five (its neighbours: A's 17 with B unchanged) and never replaces the headline.
+**Worth a frozen plan** from a Sharpe ratio of 0.75 on the account's money; all five met without it reads "not dropped, not shown". A gain of less than 2% a year over bills is reported as true but too small for the owner, unless form C shows clearly more: at least 1 point a year above A and a Sharpe ratio not below A's.
+
+**11. What can be seen.** 679 of the 997 pins find a place, 62 a year, 16 places used on average. Pins that are not taken over are 10 of 100 cases but hold 30 of 100 days, as ordinary shares. So 0.2 to 0.3% a month can be hoped for on the account's money, about 1.2% a case at the upper end; swing 1.1 to 1.4%.
+- True 0.30%: all five met in 87 to 94 of 100 cases if the neighbours earn as much, in 35 to 38 if they earn 60%; a Sharpe ratio of 0.75 is reached in 56 to 60. True 0.13%: 0.75 in 8 to 10. Worthless: 9 to 14 pass the five, at most 1 reaches 0.75.
+- A pass without 0.75 therefore says little, and a "no" is weak evidence against a small gain.
+
+**12. What the rule cannot tell.** A target above its offer because a higher bid is awaited, and one hardly below it, look like any other pin; neither can be filtered, both are held. The rule cannot tell a deal that will break, nor the size of the gap that is left; it cannot see before a year has passed that a pin is no deal. The kind of share and the industry are today's labels.
+
+**13. The program.** `scripts/research/center/events_flow/deal_pins.py`, settings in `config/research/ef_deal_pins.yaml`. It writes statistics only: no prices, no names, no history of a share. Before the real run, `deal_pins_test.py` on made-up shares: a pin that is paid; one that breaks; one that moves to another market; a pair; a signal at t unchanged when everything after t is altered, and a purchase that earns nothing of t+1; a made-up market without any gain, which must give minus the costs, and one with a planted gain, which must come out.
+Also: a payment 25% off, an election; an ending on t+1; no trade from t+1 to t+5; two signals on one day with one place left; twenty grown places and a new signal (cash never below zero); a partner that vanishes at -100% (no gain), its dividends; a pin open on the last day; the sale at exactly 250 sessions; later endings and later `primary` altered as well as later prices; a book that is 0.3 of the market a day late, whose intercept must be zero.
+Rows in `trials.csv`: A, B, C, one for the 17 neighbours, one for each check.
+**After the run:** `rc-skeptic` on the result; `rc-checker` with own code if it is not dropped.
+
+### What the skeptic said about the plan, and what was changed
+
+[`skeptic_plan`](../notes/events_flow-r03_skeptic_plan.md), 30 December 2026: "stands with these limits". No return was computed. All six musts are in the text above, except that point 6 waits for the head.
+
+| Objection | Answer |
+|---|---|
+| Payments up to 30% off the last close are believed; the mean distance is as large as the hoped gain a case | limit of 5%, up and down; "hangs on the endings" now acts at 0.10% |
+| The neighbour condition stops a true rule | change asked of the head, point 6 |
+| Form B's signal differs from A's in the code; the ending of the partner can be read two ways | functions named, counts to be found again; never a gain |
+| Form C cannot show the rule for falls | second stakes reported by themselves |
+| Cash could fall below zero | smaller of stake and free cash |
+| Double cost never acts; 0.75 is reached in 6 of 10 true cases | said in 10 and 11 |
+| Market alone is too kind a judge | four more lines beside it, the first decides |
+
+Not taken: half a sixteenth as the cost until April 2001 (under 0.01% a month, the second cost line covers it).
 
 ## Results
 

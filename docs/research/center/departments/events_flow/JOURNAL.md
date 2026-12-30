@@ -2,16 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r03` is handed in for `ideas_review` (30 Dec 2026). Nothing runs, no member is active. Page: `rounds/events_flow-r03.md` (draft plan of the screen in it).
-- Five cards, best first: `ef_deal_pins`, `ef_deal_pairs`, `ef_pins_fall_together`, `ef_spinoff_hold`, `ef_deal_wave`. Advice: screen the first three as one question, leave the rest.
-- Counts: `scripts/research/center/events_flow/r03_count.py` to `r03_count4.py`, `r03_power.py`; outputs `notes/events_flow-r03_*.txt`; scouts `notes/events_flow-r03_scout_*.md`. No return after a signal; no row in `trials.csv`.
-- `ev01` ran a looser form on 2016 to 2021: name it, those years are not unread.
-- Next: the head's decision. If approved: finish the plan on the round page, `rc-skeptic` on the plan, then `rc-quant` on 1999 to 2009.
+Round `events_flow-r03`, stage `testing` (30 Dec 2026). Page: `rounds/events_flow-r03.md`. **No return computed yet; the head's "go" is needed before the run.**
+- Approved: `ef_deal_pins`, `ef_deal_pairs`, `ef_pins_fall_together` as one screen with forms A, B, C, 1999 to 2009 only. Rejected: `ef_spinoff_hold`, `ef_deal_wave`.
+- Plan written, attacked (`notes/events_flow-r03_skeptic_plan.md`) and repaired on the round page. Open for the head: the change of the neighbour condition (point 6). Reported to him; waits for "go".
+- After "go": `rc-quant` builds `deal_pins.py` and `deal_pins_test.py`, runs once; then `rc-skeptic` on the result, `rc-checker` if not dropped.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: skeptic's six musts worked in, plan ready for the head.
+- 30 Dec 2026, lead: head approved cards 1 to 3 as one screen; plan written, skeptic called.
 - 30 Dec 2026, lead: four counts, spread and chances done, five cards, round page with draft plan; handed in.
 - 30 Dec 2026, lead: round 3 opened, both scouts back (deals; spin-offs and the chain), count begins.
 - 29 Dec 2026, lead: counts done, five cards and round page written, round handed in; two sites closed (Aalto, Melbourne).

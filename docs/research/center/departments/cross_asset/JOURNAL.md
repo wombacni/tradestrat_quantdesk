@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**`cross_asset-r04`, stage `scouting`, running (30 Dec 2026).** Page `rounds/cross_asset-r04.md` opened. Two scouts write `notes/cross_asset-r04_scout_classes_spacs.md` and `notes/cross_asset-r04_scout_preferreds.md`. The lead counts with `scripts/research/center/cross_asset/r04_*.py`, output in `notes/cross_asset-r04_*.txt`. Next: counts, cards `ideas/ca_*.yaml`, report. No return of a rule before the head's answer.
+
+Before that (round 3):
+
+
 `cross_asset-r03`, stage `testing`, **step B handed in** (29 Dec 2026). Nothing runs.
 Bars (part A) in `ext/ca_nonstock_perps`, closed, sheet written. Costs of 12 weekends measured and recomputed: 0.472% (quant) or 0.513% (checker's reading of one sentence) against the line of 0.5%, mostly charge for what could not be measured; 63% of the Sunday windows unmeasured. Page section "Step B: result".
 Waits for the head: reading of the fee sentence; close, or go on with busy contracts only (2,000 trades from Saturday to Sunday 18:00, three a side).
@@ -14,6 +19,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead of round 4: handbook, lessons, feedback read, memory searched (15 searches), page opened. Next: scouts, counts.
 - 29 Dec 2026, lead of round 3: costs measured, recomputed, handed in. Next: head.
 - 29 Dec 2026, lead of round 3: gate 1 answered, step A started. Next: cost plan.
 - 29 Dec 2026, lead of round 3: facts, literature, counts, chances, four cards, handed in. Next: head's answer.

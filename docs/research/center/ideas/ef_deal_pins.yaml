@@ -17,7 +17,7 @@ data: >-
   ext/sharadar/panel. Pins by year from 1999: 129, 120, 68, 43, 49, 68, 101, 146, 151, 74, 48 (997 to 2009, 85 to 95 of 100 taken over within 250 sessions, middle 41 sessions later); 110, 97, 100, 91, 80, 96, 105, 83, 81, 82, 53, 113 (1,091 from 2010). Open at a time: 18 on average, 7 in 2002 and 2009, 37 in 2007.
   Chance in 100 at the source's size, 0.55% a month, and half: swing 1.7%: 98 and 58 (1999 to 2009), 99 and 62 (2010 to 2021); at a swing of 2.2%: 89 and 41, 91 and 44. Smallest effect seen half the time: 0.24% a month.
   Cost: spread inside the pin window, estimated from high, low and close, middle 32 bp (1999 to 2000), 19 to 22 bp after (both estimators read too high in calm shares); a payment costs no sale, so about 11 to 16 bp a case.
-  Honest money: 1 to 3% a year over T-bills to 2009, 0 to 2% after, largest loss 5 to 15%. No high return; a calm, nearly neutral book.
+  Honest money: 1 to 3% a year over T-bills to 2009, 0 to 2% after, largest loss 5 to 15%. No high return; a calm book, hoped to be nearly neutral (ev01 had a beta of 0.56).
   Weak: the 15 sessions were chosen among ten settings by the share taken over in 1999 to 2009 (no return seen); 2016 to 2021 were read by ev01 in a looser form; the arithmetic from the spreads alone (1.2% left, one in twenty breaks) gives about nothing over bills after 2002.
 status: approved
 decision: "Approved by the head, 30 Dec 2026, as a screen on 1999 to 2009: 997 cases, nine in ten true deals without a list of closed deals, and the chance to see the source's size is 89 to 98 in 100. Expected money is modest."
