@@ -1,0 +1,19 @@
+id: ca_pref_cheap_sister
+department: cross_asset
+title: Hold of every issuer always the preferred share that is cheapest against its sisters, without any short sale
+thesis: >-
+  For each issuer with two or more preferred shares of 25 dollars hold one: the series that stands lowest against its sisters, measured against its own average of half a year. Change only when another is at least 2% cheaper, about three to four times a year. The yardstick is holding all series of the same issuers in equal parts. Nothing is sold short, so it can be done at once.
+who_pays: As for ca_pref_stretched; whoever owns a series for its coupon and does not swap it for the cheaper sister.
+source: The same (notes/cross_asset-r04_scout_preferreds.md); size unknown.
+nearest: [pairs_range, idea_x4_14, ca_pref_stretched]
+new: No short sale and no forecast of the market; the claim is a lead over the same issuers, so rates, credit and market fall out of the measure.
+data: >-
+  As for ca_pref_stretched: 40 to 63 issuers in 2015 to 2018, 68 to 87 in 2019 to 2021. A book drawn by lot (one series an issuer) swings only 0.66% a year against all of them: this is the most decidable claim the desk has had.
+  Cost a change 0.35 to 0.4% (one spread).
+chances: >-
+  Made-up market with the measured shape, changes at 2%: lead after 0.4% a change +0.6 (busiest series) to +2.5% a year (middle issuer), ratio of the lead to its own swing 0.9 to 2.7; after 0.6% +0.1 to +1.6%. With half of the pull: -0.4 to +0.1%, nothing. Chance to see it in the three years 2019 to 2021: 49 to 100 in 100 at full size, 0 to 9 at half; by judgement 45.
+  WHAT IT IS NOT: a high return. It lifts a book of preferreds that made 2.2% a year in 2015 to 2018 and 10.2% in 2019 to 2021 (PFF; SPY 7.1 and 25.9%), with largest losses of 10 and 34%, 64% in 2008. A ratio of 0.75 for the whole book is out of reach in most years, so Passed is unlikely (5 in 100). Money: 60 to 250 dollars a year more on 10,000.
+status: approved
+decision: "Approved by the head, 30 Dec 2026, as variant (a) and headline of one screen on 2015 to 2018, behind the repair of missing dividends and the cost gate: the lead over the sisters swings under 1% a year, so even a small gain can be seen."
+kb:
+date: 2026-12-30

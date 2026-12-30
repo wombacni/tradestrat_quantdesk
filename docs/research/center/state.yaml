@@ -183,5 +183,5 @@ rounds:
   closed: '2026-12-30T13:05:17+00:00'
 - id: cross_asset-r04
   department: cross_asset
-  stage: scouting
+  stage: testing
   started: '2026-12-30T13:05:17+00:00'

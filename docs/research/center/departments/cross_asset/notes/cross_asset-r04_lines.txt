@@ -1,0 +1,11 @@
+spacunitseparation rows: ticker equals contraticker 0 of 1424
+companies with two or more common lines, no blank-cheque trace: 449 lines 920
+companies with a blank-cheque trace: 1393 lines 2755
+kind
+spac      1768
+pfd       1104
+cls        878
+etd        385
+cefpfd      66
+stocks 3448272 days
+funds 568230 days

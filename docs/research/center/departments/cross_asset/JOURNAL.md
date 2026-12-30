@@ -2,7 +2,10 @@
 
 ## Resume here
 
-**`cross_asset-r04`, stage `scouting`, running (30 Dec 2026).** Page `rounds/cross_asset-r04.md` opened. Two scouts write `notes/cross_asset-r04_scout_classes_spacs.md` and `notes/cross_asset-r04_scout_preferreds.md`. The lead counts with `scripts/research/center/cross_asset/r04_*.py`, output in `notes/cross_asset-r04_*.txt`. Next: counts, cards `ideas/ca_*.yaml`, report. No return of a rule before the head's answer.
+**`cross_asset-r04`, stage `scouting`, handed in (30 Dec 2026).** Nothing runs. No return of a rule was computed.
+Done: two scouts, counts of three grounds, shape of the gap (preferreds to 2018, classes to 2009), made-up markets, four cards `ideas/ca_pref_stretched`, `ca_pref_cheap_sister`, `ca_class_pairs`, `ca_spac_trust`; page `rounds/cross_asset-r04.md` with a draft of the plan. Scripts `r04_*.py` (order: `r04_lines.py` first, it writes the days to scratch `cross_asset/`, then the others with `PYTHONPATH=scripts/research/center/cross_asset`).
+Waits for the head: approve one screen (cards 1 and 2 together) or close.
+Next if approved: repair or rule out missing dividends of preferreds, then the cost gate, then the written plan and `rc-skeptic`. No return before that. 2019 to 2021 stay closed until 2015 to 2018 passed.
 
 Before that (round 3):
 
@@ -19,6 +22,8 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead of round 4: missing dividends found, figures rerun without those lines, chances, four cards, page, handed in. Next: head's answer.
+- 30 Dec 2026, lead of round 4: two scouts back, three grounds counted. Next: chances, cards.
 - 30 Dec 2026, lead of round 4: handbook, lessons, feedback read, memory searched (15 searches), page opened. Next: scouts, counts.
 - 29 Dec 2026, lead of round 3: costs measured, recomputed, handed in. Next: head.
 - 29 Dec 2026, lead of round 3: gate 1 answered, step A started. Next: cost plan.

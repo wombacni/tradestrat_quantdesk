@@ -1,0 +1,42 @@
+
+100k to 300k, last price: issuers 63, middle issuer, root of mean squared change % 1:0.69 2:0.89 3:1.01 5:1.19 10:1.52 21:1.90 42:2.08 63:2.41 126:2.88 250:3.70
+   : noise 0.29%  pulls (half-life: sd %) {5: 0.84, 10: 0.81}  stays 3.29% a year  worst miss 6%
+
+100k to 300k, middle of the day's range: issuers 63, middle issuer, root of mean squared change % 1:0.56 2:0.75 3:0.87 5:1.07 10:1.38 21:1.82 42:2.08 63:2.21 126:2.81 250:3.66
+   : noise 0.17%  pulls (half-life: sd %) {5: 0.57, 10: 0.99}  stays 3.23% a year  worst miss 8%
+
+300k to 1m, last price: issuers 56, middle issuer, root of mean squared change % 1:0.62 2:0.81 3:0.95 5:1.11 10:1.42 21:1.61 42:2.05 63:2.42 126:2.69 250:3.31
+   : noise 0.11%  pulls (half-life: sd %) {2: 0.65, 5: 0.13, 20: 0.4, 40: 1.43}  stays 2.35% a year  worst miss 9%
+
+300k to 1m, middle of the day's range: issuers 56, middle issuer, root of mean squared change % 1:0.52 2:0.70 3:0.82 5:1.01 10:1.26 21:1.53 42:1.99 63:2.39 126:2.66 250:3.24
+   : noise 0.00%  pulls (half-life: sd %) {2: 0.54, 40: 1.58}  stays 2.21% a year  worst miss 11%
+
+over 1m, last price: issuers 22, middle issuer, root of mean squared change % 1:0.46 2:0.62 3:0.72 5:0.86 10:1.16 21:1.64 42:2.07 63:2.66 126:3.12 250:3.98
+   : noise 0.14%  pulls (half-life: sd %) {2: 0.28, 40: 1.17, 80: 1.61}  stays 2.87% a year  worst miss 12%
+
+over 1m, middle of the day's range: issuers 22, middle issuer, root of mean squared change % 1:0.38 2:0.54 3:0.67 5:0.82 10:1.13 21:1.61 42:2.06 63:2.65 126:3.11 250:3.97
+   : noise 0.00%  pulls (half-life: sd %) {2: 0.16, 40: 1.52, 80: 0.9}  stays 3.10% a year  worst miss 12%
+
+2014, from 100k, last price: issuers 35, middle issuer, root of mean squared change % 1:0.53 2:0.64 3:0.76 5:0.94 10:1.19 21:1.51 42:1.61 63:2.49 126:2.39 250:4.37
+   : noise 0.21%  pulls (half-life: sd %) {5: 0.72}  stays 3.46% a year  worst miss 33%
+
+2015, from 100k, last price: issuers 43, middle issuer, root of mean squared change % 1:0.52 2:0.68 3:0.78 5:0.96 10:1.24 21:1.57 42:1.91 63:2.09 126:2.52 250:2.75
+   : noise 0.20%  pulls (half-life: sd %) {5: 0.55, 10: 0.61, 40: 0.55, 80: 1.78}  stays 0.00% a year  worst miss 3%
+
+2016, from 100k, last price: issuers 50, middle issuer, root of mean squared change % 1:0.73 2:0.98 3:1.10 5:1.25 10:1.57 21:1.89 42:2.46 63:2.81 126:3.40 250:3.49
+   : noise 0.24%  pulls (half-life: sd %) {2: 0.69, 40: 1.52, 80: 2.02}  stays 0.00% a year  worst miss 8%
+
+2017, from 100k, last price: issuers 58, middle issuer, root of mean squared change % 1:0.55 2:0.71 3:0.83 5:0.94 10:1.20 21:1.43 42:1.77 63:1.94 126:2.88 250:3.41
+   : noise 0.16%  pulls (half-life: sd %) {2: 0.48, 5: 0.49, 160: 1.6}  stays 2.79% a year  worst miss 15%
+
+2018, from 100k, last price: issuers 65, middle issuer, root of mean squared change % 1:0.62 2:0.80 3:0.93 5:1.05 10:1.36 21:1.75 42:2.02 63:2.05 126:2.20 250:3.87
+   : noise 0.25%  pulls (half-life: sd %) {5: 0.76, 10: 0.76}  stays 2.73% a year  worst miss 34%
+
+series with four or more dividends to 2018: 547 | coupon quartiles [5.2, 6.0, 6.95, 8.12, 12.0] | steady (9 of 10 the same): 405 | paid monthly 32
+pairs of sisters with coupons known: 521 | both steady 295 | and coupons within 0.5 point 161 | within 1 point 239 | issuers behind the last 52
+
+separate cases (a series, 21 calm days before), by year; and how many carry each condition
+cheaper than usual by 1.5%:  {2006: 2, 2007: 3, 2008: 4, 2009: 4, 2010: 2, 2011: 5, 2012: 6, 2013: 3, 2014: 3, 2015: 109, 2016: 180, 2017: 167, 2018: 223} issuers 61 weeks 214
+    {'busy': 141, 'quiet': 217, 'fast': 572, 'above25': 355, 'down': 168} of 711
+cheaper than usual by 2.5%:  {2006: 2, 2007: 3, 2008: 4, 2009: 3, 2010: 2, 2011: 1, 2012: 3, 2013: 2, 2014: 1, 2015: 57, 2016: 108, 2017: 84, 2018: 108} issuers 49 weeks 164
+    {'busy': 73, 'quiet': 113, 'fast': 270, 'above25': 163, 'down': 107} of 378

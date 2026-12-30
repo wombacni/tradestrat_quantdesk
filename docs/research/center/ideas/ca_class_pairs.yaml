@@ -1,0 +1,22 @@
+id: ca_class_pairs
+department: cross_asset
+title: Two share classes of one company, the cheaper against the dearer
+thesis: >-
+  Two classes with the same cash flows and other votes. Buy the one that fell behind against its usual distance, sell the other short or, without a short sale, hold the cheaper one instead of both. THE CHAIN: a gap opened by volume in one line alone closes; a gap opened by a rise of the VOTING line, or while an offer for the company stands, may be a buyer who pays the votes more, and stays;
+  a gap that vanishes in one day is the merging of the classes and pays whoever held the cheaper line.
+who_pays: Funds that may hold only one class, index funds, holders in a hurry in the thin line.
+source: >-
+  Schultz and Shive 2010 through a lecture note of 2026 (secondary, part): 100 pairs, 1993 to 2006, quotes within the day, 0.11% a day at a gap of 2.5% after the spread, without borrowing fee and commission; nothing after 2006 found. De Jong, Rosenthal, van Dijk 2009 (part): twins of two countries, 8.6% a year beyond risk after costs, but a swing of 31 to 35% and up to nine years of waiting: twins are not calm. Of the takeovers of 1960 to 1980 40% paid the votes more (summary only).
+nearest: [pairs_range, pairs_coint, pairs_vecm]
+new: >-
+  1999 to 2015 and the vanished pairs are unread. NOT new for 2017 to 2021: pairs_range T8 held 17 such pairs, ratio 0.81 before costs and 0.04 after.
+data: >-
+  60 to 80 pairs at a time from 1998 to 2021, but the thinner line trades 20,000 to 120,000 dollars a day. With 250,000 dollars a day and a close link in the first year only 14 to 25 pairs a year. 76 lines ended alone, seven by a takeover; for 64 the file gives no reason, so merged classes cannot be told from the action.
+  The gap to 2009, thinner line over 250,000 dollars: 1.6% in a day, 4.6% in a month, 11% in a year, and the same on days on which both traded well; under 50,000 dollars 4.2% in a day, that is bounce. The gap swings about three times as much as between preferreds.
+chances: >-
+  Made-up market, 15 pairs, half the lead of a book with both sides: +0.7 to +3.3% a year after 0.2 to 0.4% a change, ratio 0.4 to 1.5; with half the pull -0.8 to +0.5%. The desk's own reading of 2017 to 2021 says the cost eats it. Chance to see it in 2010 to 2021 about 40 in 100, Passed 5 to 8; expected ratio 0.2 to 0.5; largest loss 15 to 20%, one takeover with unequal pay alone can cost a pair 20% and more.
+  The form without a short sale carries the whole market and is an index of 15 companies with a lead of a point or two.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: 14 to 25 pairs a year, tested once in pairs_range T8 (0.81 before costs, 0.04 after), and no condition with enough cases that would change this."
+kb:
+date: 2026-12-30
