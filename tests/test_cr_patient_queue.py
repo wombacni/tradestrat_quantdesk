@@ -1,6 +1,7 @@
 # ruff: noqa: E501
 """crypto-r06, step 1, on made-up books: each rule of the queue by hand for a purchase and the mirrored sale, a slow plain twin of the
 replay, and the figures on made-up orders without and with a planted effect. No real quote or trade is read."""
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -452,6 +453,9 @@ DAYS = {"net": np.zeros(1096), "coin": np.full(1096, .01)}
 
 
 def show(y, **k):
+    """The arithmetic of the book at the end of `figures` reads the ranking's speeds, which lie in the store only."""
+    if not (Path(os.environ.get("QUANTDESK_STORE", "/none")) / "nl_results/center/ml_coin_rank_ls/speeds.csv").exists():
+        pytest.skip("needs the store")
     lines = []
     out = q.figures(y, own_orders(), DAYS, say=lines.append, draws=600, **k)
     return out, "\n".join(map(str, lines))
@@ -526,7 +530,6 @@ def test_draws_keep_days_together():
 
 
 def test_chances_can_be_imported_and_says_the_same():
-    import os
     if not (Path(os.environ.get("QUANTDESK_STORE", "/none")) / "nl_results/center/ml_coin_rank_ls/speeds.csv").exists():
         pytest.skip("needs the store")
     got = subprocess.run([sys.executable, str(ROOT / "scripts/research/center/crypto/r06_chances.py")], capture_output=True, text=True, check=True).stdout
