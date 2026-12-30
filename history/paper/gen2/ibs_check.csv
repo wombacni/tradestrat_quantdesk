@@ -19,3 +19,7 @@ date,symbol,feed,ibs_snapshot,ibs_daily,snapshot_entry,snapshot_exit,daily_entry
 2026-12-29,QQQ,iex,0.27060783,0.23611926,False,False,False,False
 2026-12-29,IWM,iex,0.41538462,0.44220034,False,False,False,False
 2026-12-29,DIA,iex,0.67955801,0.45719929,False,True,False,False
+2026-12-30,SPY,iex,0.29051681,0.26668773,False,False,False,False
+2026-12-30,QQQ,iex,0.33144705,0.33680176,False,False,False,False
+2026-12-30,IWM,iex,0.16165414,0.17901005,False,False,False,False
+2026-12-30,DIA,iex,0.22402597,0.14873439,False,False,True,False
