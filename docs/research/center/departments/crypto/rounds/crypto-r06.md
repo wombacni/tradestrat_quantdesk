@@ -154,6 +154,62 @@ The best split with hindsight is F6 for all, 2.2 bp: no split. By group only the
 4. That share is put on the ranking's own orders of all days. Forms: F2 (main) and F5.
 5. *Weak:* ten months, one market phase, no 2022, and nobody's own fill. Those ahead who cancel are not seen.
 
+## Plan of step 1, version 2 (30 December 2026, before any trade or quote file is loaded)
+
+**Word of the head, 30 December 2026, before any trade or quote was loaded:** H1, H2 and H3 taken as proposed. Condition on H3: if the transfer to 01:00 is not shown, the dearest figure stands beside the headline in every sentence that names the gate, and a gate met only by the headline is called "met, transfer not shown"; the book then has to earn its bar at the dearest figure too. The gate of 4.3 bp is unchanged.
+
+Word of the head: the small form; the gate stays as written before step 0. This plan replaces "Step 1" and "Step 2" further up. Known when it was written: all figures of step 0. Not known: any fill by the queue.
+Version 2 takes in the [skeptic's attack](../notes/crypto-r06_skeptic_plan.md), which quotes the words of version 1 it replaced. **H1 to H3 touch the headline's rule or the figure that is judged: the head decides them, nothing is loaded before.**
+
+**One question.** How does the cost of an order with a real place in the queue compare with the kind and the strict cost from bars? The answer is one number, **theta** = (queue - kind) / (strict - kind). It is measured on drawn days and put on the ranking's own orders of all days.
+**Theta is taken as it comes and never cut; values below 0 are expected,** because the bars charge orders that take (a fifth) and the true best price does not: from about -0.9 (a touch fills) to +0.4 (one step through) on a made-up best price. For the same orders two more readings come from the trades: touched at the true best price, and traded one price step beyond it.
+The place of the queue between THESE two is what is said about the queue; they decide nothing.
+
+**Data.** The 126 coin-days with quotes of `crypto-r06_draw.csv` (21 days, 85 contracts, May 2023 to March 2024): bookTicker (best prices and the quantity shown there, every change) and aggTrades. The first 20 are the trial. Best prices need not be rebuilt any more.
+*Trial, fixed limits:* (a) five-minute bars made of the trades equal those in the store (high, low) in 99 of 100 bars; (b) at least 90 of 100 trades forced by sellers, by quantity, print at the best bid shown just before or below it, in the middle coin-day, and the same for buyers; (c) no hole over 10 minutes in the quotes of more than one coin-day in ten. A coin-day that fails (a) or has such a hole falls out and is named. (b) is taken over the coin-days that pass (a) and (c); "just before" = a strictly earlier millisecond. If (b) fails, stop and report: then the quotes and the trades do not belong together.
+(d) **Clock:** how many trades fit the quotes when these are shifted by -250, -100, 0, 100, 250 milliseconds; if another shift than 0 fits best by more than 2 points, stop and report.
+
+**Orders.** At the start of every five-minute bar from 00:00 to 22:55 UTC, one purchase and one sale, USD 1,000 (headline) and 5,000. Two forms: **F2** (one hour, left standing): it alone is judged. **F5** (one hour, looked at every five minutes; moved only if the best price is another than ours, then to the back) is shown.
+*Queue reading:* the order is sent for the best price shown at the moment and arrives one second later.
+- If the other side has come to our price by then, it takes: that price, 5 bp.
+- Otherwise it stands behind the whole quantity shown at our price on arrival. If our price is better than all others of our side, nobody is ahead. If the best bid is above our purchase on arrival (best offer below our sale), our level is not shown; everything shown when our price is the best again is ahead of us. If our level disappears later, those ahead are held; when it is shown again, they are the smaller of the held and the shown.
+- **Headline, cautious:** those ahead shrink by trades at our price; besides, never are more ahead of us than are shown. (Whoever cancels stood behind us as long as that is possible.)
+  **H1:** they are cut to the shown quantity only by the LARGEST quantity shown at our price within 250 milliseconds before and after; at equal times the trade comes first. *Else a trade that the quotes show before the trade file does is counted twice, which is too kind.* Makes the headline dearer or leaves it.
+- **Second bound, kinder:** cancellations come from before and behind us in proportion.
+- At our price only trades forced by the other side count (sellers for a purchase). Filled as soon as they have eaten those ahead and ours, in parts if need be. A trade beyond our price fills us whole.
+- **H2:** if the best offer comes to or below our purchase after arrival (mirrored for the sale) without a trade in the file, we are filled at our price for 2 bp. *Then nobody else is left at our price and that seller would have met us.* Makes the headline a little cheaper; the share filled this way is shown.
+- The rest takes the best price of the other side shown at the end of the hour, 5 bp, nothing else.
+- First quote of the day if it comes within 10 seconds, else the moment is left out for both sides.
+- Hidden orders and what happens within one millisecond are not seen; both make the truth dearer.
+*Kind and strict for the same orders:* from the five-minute bars, exactly as in step 0, F2 and F5, with one change on the head's word: **an order whose bar opens beyond its limit takes: open, half-spread and 5 bp.** That holds in both readings, so the one open point between program and checker is gone. (Exactly at the limit is a touch.) In the final figure it drops out (0.05 bp).
+Half-spread for these orders: the hourly table one full hour before the hour of the moment, as 00:00 for 01:00.
+Cost is taken against the middle price at the moment, in the bars against the first trade. With a purchase and a sale at every moment the difference between the two references cancels.
+
+**The figure.** Kind and strict of the ranking's own orders, all 51,827 of step 0, with the change above, then **cost = kind + theta x (strict - kind)**. Theta is the ratio of the sums over all calibration orders; all orders of a coin-day count alike, a coin-day that falls out leaves both sums. *Beside it:* the plain difference (queue - kind) added instead of the ratio.
+
+**The gate, unchanged, F2, cautious queue, rounded to one decimal:**
+1. at most **4.3 bp** a trade in the whole, for USD 1,000 and for 5,000; and in two of three thirds by size at most the bar of the third: 4.3 times its published spread over that of all coins (`models.csv`): large 4.1, middle 3.6, small 6.8. By third the common theta of that size of order is used, thetas by third are shown;
+2. strict reading (with the change above) at most **8.7 bp** (*already met: 6.3, computed by the skeptic; it decides nothing any more*);
+3. an order is at most 1% of what trades during the wait in nine of ten cases, over all three years, a turned position with its true size (*USD 5,000 stands on the edge: 91.9 to 92.7 of 100*);
+4. largest single loss while an order rests at most 1% of the capital, largest loss of one wait from uneven fills at most 5%, by the strict reading.
+The point estimate is judged, the range stands in the same line. If F5 alone met it, that is no pass; the head is told.
+
+**Does theta carry over from any hour and any side to 01:00 UTC with a forecast?** Fixed now:
+- **Hour:** moments between 00:30 and 02:30 UTC against all others.
+- **Forecast:** the side the ranking of that day's 00 UTC wants (purchase for a coin in its upper half, sale in its lower) against the other side. Coins the ranking does not hold that day are left out of this test only.
+- **Running away:** share the queue fills of the orders touched and not traded through, in three equal groups by how far the price ran by the end of the hour. This says why; theta already weighs each order by its cost.
+- **H3, the line.** Tested is the share the queue fills among the orders touched and not traded through at the true best price, days drawn again; the difference is turned into bp with the cost of a missed order. **The transfer fails if it makes the figure dearer by more than 0.5 bp AND its range (5 to 95%) leaves out zero; then the dearest is judged.** Dearer by more than 0.5 with zero in the range: the headline is judged, and "transfer to 01:00 not shown" stands beside it.
+  *Version 1 judged the dearest at 0.5 bp without asking for the range. In made-up worlds without any difference that line was crossed by noise in 6 to 38 of 100 and lost up to 9 of 100 honest passes. The new line is milder; a true 0.5 is not reliably seen by either.*
+
+**What it says about 2024.** Theta by coarse and fine price step (step above or below 1 bp of the price), put together in the mix of the ranking's orders of 2024, on the kind and strict costs of 2024. Beside it theta of January to March 2024 alone. The bar for that is 4.5 (edge 20.5, 2.29 traded in 2024); it is shown, the gate is the one above.
+*Cover:* share of the 2024 orders whose half-spread, price step and daily turnover all lie between the 5th and 95th percentile of the calibration coin-days. Under 80 of 100: "not shown for 2024" is written beside the figure; likely, since spread and step alone give 82. For small groups (hour, 2024, fine steps) the plain difference is shown first.
+
+**Errors.** Overlapping orders are no cases. Days are drawn again (21), within them coin-days; for the ranking's own costs calendar months. Both together 5,000 times; range 5 to 95%. *Expected (skeptic, on made-up best prices):* about 0.3 bp either way, 0.5 in the harsher readings. **The gate turns where the queue fills about 26 to 32 of 100 orders in doubt;** near that it is a coin toss.
+
+**Looks:** F2 and F5, two sizes, two bounds = 8 thetas; touched and one step beyond at the true best price; 2 transfer tests; 3 thirds; 3 groups of running away; 2 for 2024. One headline. Nothing is chosen after the figures.
+
+**Who:** `rc-skeptic` on this plan; `rc-data` loads after his "run"; `rc-quant` builds, tests on made-up quotes first; `rc-checker` recomputes theta and the figure from this section alone.
+
 ## The gate, before any figure
 
 1. **Cost:** all-in cost of the ranking's own orders by the *queue* reading at most **4.3 bp a trade** (edge at 2024's strength at least twice the cost), in the whole and in two of three thirds, edge taken by third.
@@ -175,5 +231,5 @@ Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
 *Before step 0:* approve step 0 alone, load only if it passes. **Word of the head, 30 December 2026:** so ordered.
 
-**After step 0:** the rule says pass, my judgement says barely alive. Odds that the gate is met: 1 in 15 (before: 1 in 12). A pass would still be confirmed by 23 new months only half the time.
+**After step 0:** the rule says pass, my judgement says barely alive. Odds that the gate is met: 1 in 15 (before: 1 in 12). *Corrected after the skeptic's attack: about 1 in 3. My 1 in 15 counted the orders that take against the queue; the gate is nearer than step 0 made it look. Odds of a confirmed book: 1 in 12.* A pass would still be confirmed by 23 new months only half the time.
 Two honest ways: (a) the small step 1 above, after the skeptic, for a number every coin rule here can use; (b) close both cards now on the arithmetic. **I would take (a),** because it is half the data and ends the question for all coin rules, not because I expect the book.
