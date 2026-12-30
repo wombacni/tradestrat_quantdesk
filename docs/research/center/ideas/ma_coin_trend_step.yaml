@@ -1,0 +1,22 @@
+id: ma_coin_trend_step
+department: masters
+title: The coin trend rule only on coins whose price step is large against a day's swing
+thesis: >-
+  The frozen trend rule of coin_neutral (sign over 7, 14, 28, 56 and 112 days, 60 most traded perpetuals), held only in the half of the coins with the larger step. In futures trends lived on after 2009 where
+  the step is large, because followers can still trade there without pushing the price away.
+who_pays: By the source, traders who push a move further and later buyers of it. Nobody is forced. For coins this is carried over by me, no source has measured it.
+source: Kurth, Eisler, Rej, Bouchaud, 2 July 2026, Is Trend Still Your Friend?, https://arxiv.org/abs/2607.01550 (read - signal, results by step, mechanism, data, appendix F). About futures, not coins; the authors' house sells trend funds.
+nearest: [coin_neutral, crypto_map, crypto_trend, cr_trend_held_size]
+new: The size of the price step was never a condition here (search of 30 December - tick, step, decimals, granularity; only order fills were measured with it). A linked condition, no ranking of coins by expected gain.
+data: >-
+  Hourly bars of ext/crypto_archive, March 2021 to 2024, no download, no locked year. The rule itself is known there (0.92), the split is not. 2025 and 2026 are spent for the trend family; the judge would be days to come.
+chances: >-
+  Count of 30 December (r06_tick_coins.py, no return shown): 30 coins in each half; the halves move together (0.87), so the difference of two ratios has an error of 0.26 in 3.8 years. Seen with a gap of 1.1 (the futures' own) in nearly
+  every case, of 0.55 in 68 of 100, of 0.3 in 31. At a swing of 20% about 27% of the account is in the market; 18% a year at the known ratio, 24% if the condition adds 0.28; largest loss 27 to 31% in the middle case, 38 to 43% in one of ten.
+  AGAINST: the middle step of a coin is 0.0006 to 0.004 of a day's swing, below the middle of the futures' dead half (0.008). By the source's own yardstick nearly all coins belong to the half where trends died, and yet the rule paid there. So the
+  reason does not carry over in level, at most in order. Large steps also go with less traded coins (-0.28).
+  Dropped if the gap is below 0.43 (1.645 errors), or vanishes within the more traded and the less traded half.
+status: tested
+decision: "Head, 30 Dec 2026: the one look on 2021 to 2024, plan written on the round page first. The odds are small, but the condition was never asked, the data lie here, the bar is fixed (a gap of 0.43 between the two ratios, and in both halves by trading volume), and coin trend is the only coin rule with a high return the owner keeps under observation. A pass changes nothing in the running book."
+kb: ma_coin_trend_step
+date: 2026-12-30

@@ -1,0 +1,132 @@
+masters-r06, counts of 30 December 2026. No return of any rule: each year's mean is taken out before a swing is measured.
+
+=== r06_tick_futures.py
+markets 69
+large   False  True 
+cls                 
+Ags         3     12
+Bond        3     11
+Equity      8      4
+FX         10      6
+Metals      5      0
+OilGas      6      1
+step over a day's swing, middle of the half: {False: 0.0079, True: 0.0227}
+large: COFFEE, MSCISING, CANOLA, CHF, SOYOIL, AUD, SOYBEAN, NZD, BUND, SOYMEAL, NIKKEI, GILT, MXP, CAD10, LEANHOG, OAT, LIVECOW, REDWHEAT, EU-DIV30, RUR, WHEAT, GASOIL, ZAR, TOPIX, SUGAR11, CORN, US5, BTP3, US10, CAD5, BOBL, JGB, SHATZ, MILLWHEAT
+small: US2, US30, PALLAD, DX, HEATOIL-ICE, NASDAQ, GASOILINE, HEATOIL, HANG, DAX, CNH, PLAT, COTTON, GOLD, EUR, PLN, FTSE100, BRENT_W, CAC, CRUDE_W, JPY, AEX, NOK, SP500, SEK, SILVER, GAS_US, COPPER, GBP, CAD, FTSECHINAA, SUGAR_WHITE, BTP, BRE, FEEDCOW
+tau 5: link of the halves 0.60
+tau 10: link of the halves 0.57
+tau 20: link of the halves 0.53
+tau 50: link of the halves 0.41
+swing a year when the average money in the market equals the account; cost as a ratio to swing
+                     n  swing_per_notional  cost_ratio
+5  large         34.0               0.020       0.126
+   small         35.0               0.036       0.100
+   large bonds   11.0               0.016       0.074
+   large others  23.0               0.066       0.114
+   all           69.0               0.023       0.126
+10 large         34.0               0.020       0.084
+   small         35.0               0.036       0.068
+   large bonds   11.0               0.016       0.048
+   large others  23.0               0.066       0.075
+   all           69.0               0.023       0.086
+20 large         34.0               0.019       0.063
+   small         35.0               0.035       0.052
+   large bonds   11.0               0.015       0.036
+   large others  23.0               0.066       0.056
+   all           69.0               0.021       0.066
+50 large         34.0               0.018       0.052
+   small         35.0               0.034       0.044
+   large bonds   11.0               0.016       0.026
+   large others  23.0               0.065       0.046
+   all           69.0               0.020       0.057
+
+=== r06_tick_coins.py
+coins a day in the 60: {2021: 60.0, 2022: 60.0, 2023: 60.0, 2024: 60.0} with a step known: {2021: 58.5, 2022: 60.0, 2023: 60.0, 2024: 59.0}
+step over a day's swing, 5/25/50/75/95 in 100 by year
+        0.05    0.25    0.50    0.75    0.95
+2021  0.0001  0.0003  0.0006  0.0013  0.0037
+2022  0.0005  0.0014  0.0026  0.0054  0.0127
+2023  0.0006  0.0018  0.0042  0.0075  0.0239
+2024  0.0002  0.0006  0.0013  0.0034  0.0086
+step in bp of the price, same
+      0.05  0.25  0.50  0.75  0.95
+2021  0.05  0.20  0.39  0.87  2.40
+2022  0.36  0.99  1.64  3.52  8.46
+2023  0.38  0.86  1.50  3.16  9.26
+2024  0.10  0.36  0.71  1.72  4.16
+large step  coins 30 | swing a year 7.3% | money in the market 0.10 | traded a year 13 times | cost a year 0.88% | half spread bp 1.44
+small step  coins 29 | swing a year 5.6% | money in the market 0.08 | traded a year 11 times | cost a year 0.67% | half spread bp 0.98
+all         coins 59 | swing a year 6.3% | money in the market 0.09 | traded a year 11 times | cost a year 0.71% | half spread bp 1.18
+link of the two halves 0.87; years 3.8; error of a ratio 0.51; error of the difference of two ratios 0.26
+rank link of step with dollar volume -0.28 with volatility -0.22
+share of large-step coins still large a year later 0.73
+steps read off for known coins, December 2023: {'ADAUSDT/ADA/0': np.float64(0.0001), 'BTCUSDT/BTC/0': np.float64(nan), 'DOGEUSDT/DOGE/0': np.float64(1e-05), 'ETHUSDT/ETH/0': np.float64(0.01), 'LTCUSDT/LTC/0': np.float64(0.01), 'SOLUSDT/SOL/0': np.float64(0.001), 'TRXUSDT/TRX/0': np.float64(1e-05), 'XRPUSDT/XRP/0': np.float64(0.0001)}
+more traded half large-step coins 13.0 small-step 17.0
+less traded half large-step coins 17.0 small-step 13.0
+
+=== r06_famous_count.py
+(327319, 27) ['knowledge_date', 'ticker', 'ticker_at_filing', 'cusip', 'manager', 'manager_cik', 'period_of_report', 'prev_period', 'status', 'newly_disclosed', 'shares', 'value_usd', 'weight', 'rank', 'n_positions', 'prev_shares', 'prev_weight', 'prev_rank', 'shares_chg_pct', 'weight_chg', 'quarters_held', 'rising_streak', 'quarters_absent', 'split_ratio', 'is_etf', 'value_flagged', 'issuer_name']
+manager
+citadel            44098
+millennium         38884
+two_sigma          37505
+point72            37031
+bridgewater        36723
+renaissance        34718
+de_shaw            32215
+soros              13268
+ark                 8164
+coatue              6158
+viking              5166
+tiger_global        3916
+duquesne            3761
+third_point         3235
+berkshire           2767
+appaloosa           2706
+greenlight          2659
+lone_pine           2429
+elliott             2372
+baupost             2150
+melvin              1978
+altimeter           1662
+valueact             992
+scion                651
+trian                622
+tci                  616
+pershing_square      577
+himalaya             296
+who   berkshire  pershing_square  scion  trian
+year                                          
+2013          1                0      0      0
+2014          9                5      0      2
+2015          8                4      0      3
+2016         10                2      7      0
+2017          6                1      0      3
+2018          7                3      0      2
+2019          7                4     26      1
+2020         11                2     29      3
+2021          7                1     27      2
+2022         13                2     19      1
+2023         13                4     47      3
+2024          6                4     23      4
+2025          8                3     15      0
+2026          9               10      0      3
+
+=== r06_chances.py
+futures, 2010-2021, ratio before cost 1.1 and 0.55, cost 0.084, error 0.29
+  all 34 large-step, fully paid: ratio 1.02, 2.0% a year above bills, chance 97%, loss -3%, 1 in 10 -5%
+  all 34 large-step, fully paid: ratio 0.47, 0.9% a year above bills, chance 49%, loss -5%, 1 in 10 -7%
+  23 without bonds, fully paid: ratio 1.02, 6.7% a year above bills, chance 97%, loss -10%, 1 in 10 -15%
+  23 without bonds, fully paid: ratio 0.47, 3.1% a year above bills, chance 49%, loss -14%, 1 in 10 -23%
+  all 34 at five times the account: ratio 1.02, 10.2% a year above bills, chance 97%, loss -16%, 1 in 10 -22%
+  all 34 at five times the account: ratio 0.47, 4.7% a year above bills, chance 49%, loss -21%, 1 in 10 -32%
+coins, large step against small step, 3.8 years, error of the difference 0.26
+  gap 1.1: chance 100%
+  gap 0.55: chance 68%
+  gap 0.3: chance 31%
+  book of the large steps at 20% swing, ratio 0.92: 18% a year, loss -31%, 1 in 10 -43%
+  book of the large steps at 20% swing, ratio 1.20: 24% a year, loss -27%, 1 in 10 -38%
+  book of the large steps at 20% swing, ratio 1.47: 29% a year, loss -25%, 1 in 10 -34%
+famous managers: swing from the source's error 1.5 bp a day over 6,400 days 19%
+  before 8.1%, after four round trips of 0.5% 6.1%, chance in 8.4 years 24%; loss of the lead -42%, 1 in 10 -60%
+  before 4.0%, after four round trips of 0.5% 2.0%, chance in 8.4 years 9%; loss of the lead -49%, 1 in 10 -68%

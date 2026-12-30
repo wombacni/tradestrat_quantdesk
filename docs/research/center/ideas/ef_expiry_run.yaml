@@ -1,0 +1,17 @@
+id: ef_expiry_run
+department: events_flow
+title: Sell Bitcoin an hour before many options end close to the price, close before the settlement
+thesis: >-
+  The same pressure as in ef_expiry_turn, taken on its way: sell the perpetual at 07:05 UTC on days with much open interest near the price, buy back at 07:55. Fully paid, no funding paid.
+who_pays: Hedgers of short option positions who sell after us, up to 08:00.
+source: Weiss, Gaudiosi, Zhou, Webb 2026, as in ef_expiry_turn; abstract and press article only.
+nearest: [x_option_expiry_week, search_crypto_other, coin_options]
+new: Open interest by strike instead of the calendar, and the hour before the settlement.
+data: >-
+  As ef_expiry_turn. Open interest is known at delivery only and stands in for 07:00 (samples: 0.1 to 1.3% of a day's total traded in that hour, up to 65% in a single strike).
+  The fall at 08:00 is about 16 bp by the money figure and the source's contracts, before what is lost at entry; the bar is 20 to 22 bp. The direction (down) rests on a press article.
+  Lead's advice: reject; step 0 of ef_expiry_turn measures the same fall.
+status: rejected
+decision: "Head, 30 Dec 2026: as advised. The fall before the expiry is shown beside the screen of ef_expiry_turn and decides nothing."
+kb:
+date: 2026-12-30

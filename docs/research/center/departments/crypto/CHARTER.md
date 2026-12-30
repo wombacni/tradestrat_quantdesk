@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**Owner's decision, 30 December 2026 (by Telegram, 22:41): the day-ahead coin ranking is dropped.** 2025 and 2026 are not read for it, and nobody takes it up again without the owner's word, also not when more months or better cost data exist.
+
 **After round 7 (head, 30 December 2026): the department rests.** On the 35 most traded coins the day-ahead ranking earned 35 bp a day before costs in 2022 to 2024, but 49, 41 and 15 by year; it moves apart from the week ranking (0.16). Contracts settled in USDC take no fee for resting orders since December 2025, but what a fill costs there cannot be measured from trades alone (`cr_usdc_day_rank`). At the strength of 2024 the unread months would decide in one case of four, so they stay unread. Orders three hours late cost as much as the trade itself.
 
 **Round 7 (head, 30 December 2026): what cost has killed among coins, where resting orders are free.** Searched first: `USDC`, fee, zero, maker, promotion, rebate. The desk has never used Binance's perpetuals settled in USDC. An announcement of April 2024 set their maker fee to 0 for ordinary accounts (taker 0.017% then); search summaries of 2025 and late 2026 still show 0% and about 0.04%. Counted in the archive's listing: 42 contracts, the first six from January 2024, 26 running in July 2024, 32 in March 2025, 41 in November 2026, one ended (MATIC, renamed).

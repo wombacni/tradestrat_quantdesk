@@ -1,0 +1,10 @@
+# Settings of looks C and D of events_flow-r06 (the calendar form of `ef_expiry_turn`). Plan, which binds:
+# docs/research/center/departments/events_flow/rounds/events_flow-r06.md, "The head's second answer" and the readings below it.
+# Written before any return was computed; nothing here changes after the run.
+coins: {main: BTCUSDT, shown: ETHUSDT}
+clocks: {before: "07:00", expiry: "08:00", entry: "08:05", exit: "09:30"}   # UTC, open of the bar that starts then
+wait_minutes: 30                 # to the next bar with a trade; later than that the day is left out
+cost_bp: [11, 22]                # there and back, and twice that
+bar: {mean_bp: 22.0, errors: 1.96}
+bar_2024: {above_bp: 0.0, mean_bp: 11.0}
+best_out: 3

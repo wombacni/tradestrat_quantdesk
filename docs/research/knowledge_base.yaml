@@ -12260,7 +12260,7 @@ entries:
   failure_class: low_power
   trials: 2
   reopen_if: >-
-    Best prices of USDC contracts from the time of the free order become available, or the forecasts for the 35 most traded coins have been written down day by day for a year or more.
+    Only on the owner's word: dropped by the owner on 30 December 2026. What would have to be new: best prices of USDC contracts from the time of the free order, or many more months.
   notes: >-
     These years were read many times and the models were chosen with a view of them. Recomputed with own code: 35.8 bp, judged 24.5, 66 of 100. Daily link with the confirmed week ranking 0.16; beside it 47.7% a year (error 13.1), in 2024 alone 13.6 (23.7).
     Orders three hours late leave 5.8 bp in 2024. Three coins bring 12 of the 35 bp. The fee of 0 can end any day.
@@ -12276,3 +12276,95 @@ entries:
   links:
     code: scripts/research/center/crypto/r07_edge.py
     result: docs/research/center/departments/crypto/rounds/crypto-r07.md
+- id: ef_expiry_friday
+  title: Bitcoin after the weekly option expiry, every Friday from 08:05 to 09:30 UTC
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: crypto, Bitcoin perpetual on Binance
+  horizon: 85 minutes, once a week
+  period: 2021-01-01 to 2024-12-31
+  tested_on: '2026-12-30'
+  idea: >-
+    Most Bitcoin options end on Fridays at 08:00 UTC. Whoever sold them hedges into that moment, and the price should turn round afterwards.
+    Look C buys every Friday at 08:05 and sells at 09:30; look D trades at the same times against the move from 07:00 to 08:00. Both against the same rule on Mondays to Thursdays.
+  idea_source: Weiss, Gaudiosi, Zhou, Webb 2026, Finance Research Letters 107, 110340 (abstract and a press article only); card ef_expiry_turn
+  reason: Sellers of options must trade after the price into the settlement and give the position back afterwards; a private buyer could stand on the other side.
+  data: ext/crypto_archive, five-minute bars of the perpetuals BTCUSDT and ETHUSDT
+  data_read:
+  - BTCUSDT and ETHUSDT, five-minute bars | 2021-01-01 to 2023-12-31 | looks C and D
+  - BTCUSDT, five-minute bars | 2024-01-01 to 2024-12-31 | look D once
+  - 'left unread for this idea: look C in 2024; 2025 and 2026 | - | not opened'
+  locked_read: none; 2025 and 2026 stay unread
+  benchmark: the same rule on Mondays to Thursdays; costs of 11 bp there and back
+  headline:
+    metric: look D in 2024, mean a Friday before costs, bp (range 95%); 11 were asked
+    value: 9.66
+    lo: -7.8
+    hi: 27.2
+  plain: >-
+    Trading Bitcoin after the weekly option expiry on Friday mornings does not pay: apart from one extreme day in 2021, what was left was about as large as the trading costs.
+  result: >-
+    2021 to 2023, 157 Fridays. Look C 12.6 bp before costs (other weekdays -2.3; 1.15 errors): missed. Look D 27.3 bp (other weekdays -0.6; 2.17 errors): both conditions met, 8.5% a year after costs, largest loss 9%.
+    But 29 January 2021 alone gave 1,596 bp, 37% of the sum; without the best three Fridays 11.3 bp. By year 61, 4 and 16 bp. Ether 7.7 bp (0.7 errors).
+    2024, read once for look D: 9.7 bp on 52 Fridays (error 8.9), under the 11 bp fixed before; -0.7% a year after costs, largest loss 7%; without the best three Fridays -1.1 bp.
+  verdict: >-
+    Not met: the calendar form is closed. What was measured in 2024 is no larger than the cost, and a few single Fridays carry it in both spans. The source's own condition, many options near the price, was not tested:
+    Deribit had switched off the public method for open interest at expiry.
+  failure_class: costs
+  trials: 4
+  reopen_if: >-
+    Open interest by strike for 2020 to 2024 can be had from an open source without an account (looks A and B on the round page stand ready); not other hours, last Fridays, coins or cheaper orders on the calendar form.
+  notes: >-
+    Plan and nine readings were written before any price after an expiry was seen. The chances were planned with a swing of 67 bp from hours before the expiry; the Fridays swung 156. Two programs agree to 0.01 bp.
+    Trials: looks C and D on Bitcoin and, shown only, on Ether; cuts by year, last Friday and weekend shown beside them. Nearest earlier work: co05 and co37 in search_crypto_other (monthly and quarterly expiry, days).
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r06.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_sources.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_friday.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_friday_2024.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r06_checker.md
+  - scripts/research/center/events_flow/trials.csv
+  links:
+    code: scripts/research/center/events_flow/r06_friday.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r06.md
+    config: config/research/ef_expiry_friday.yaml
+- id: ma_coin_trend_step
+  title: The coin trend rule split by the size of the price step
+  family: trend
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals, dead coins included
+  horizon: days to weeks
+  period: 2021-03-01 to 2024-12-29
+  tested_on: '2026-12-30'
+  idea: >-
+    Does the known trend rule on 60 coin perpetuals earn its money in the coins whose price step is large against a usual day's swing? Each day the coins are split at the middle; the rule itself is unchanged.
+  idea_source: Kurth, Eisler, Rej, Bouchaud 2026, arXiv 2607.01550, who find it for futures; carried over to coins by the department masters
+  reason: Where the price step is large the order book is deep, so followers of a trend can still trade and keep the move going. Measured for futures only.
+  data: ext/crypto_archive (Binance USD-margined perpetuals, hourly bars, funding; price steps from the raw price text)
+  data_read:
+  - ext/crypto_archive perpetuals | 2021-03-01 to 2024-12-29 | development, known for the whole rule, not for the split
+  locked_read: none; 2025 and 2026 unopened by this split
+  benchmark: the same rule in the other half of the coins
+  headline:
+    value: 0.35
+    lo: -0.34
+    hi: 1.04
+    metric: Sharpe ratio of the large-step half less that of the other half, after costs (value plus and minus 1.96 errors)
+  plain: Following trends in coins paid a little better where prices move in larger steps, but the difference is within the range of chance. The rule stays as it is.
+  result: >-
+    Ratio 1.04 against 0.69 after costs, lead 0.35 with an error of 0.35; needed were 0.58. More traded coins 0.19, less traded 0.55. The large half brought 8.3 of the 12.4% a year of the whole book, whose largest loss was 15%. Lead by year 0.18, 0.62, 0.00, 0.66. Rank link of the step with the past 112 days -0.36.
+  verdict: Bar fixed before the look missed. Closed; no tier.
+  failure_class: low_power
+  trials: 1
+  reopen_if: A source that measures it on coins with years after 2024, or some twelve further years of the running coin trend book.
+  notes: >-
+    Recomputed with own code to the same figures. A true lead of 0.55 would have passed in 47 of 100 cases, so this is no proof against the condition. Without June 2024 the lead is 0.23 (described after the look). By the futures' yardstick nearly all coins have small steps.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r06.md
+  - docs/research/center/departments/masters/notes/masters-r06_look.md
+  - docs/research/center/departments/masters/notes/masters-r06_check.md
+  links:
+    code: scripts/research/center/masters/r06_step_split.py
+    result: docs/research/center/departments/masters/rounds/masters-r06.md

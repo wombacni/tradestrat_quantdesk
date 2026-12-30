@@ -2,13 +2,10 @@
 
 ## Resume here
 
-Round `masters-r05`, 30 December 2026, stage `scouting`: what the desk's own cost assumption has killed. Page `rounds/masters-r05.md`.
-**Stage `scouting` handed in, nothing runs.** Page (cost rule in two versions, fade, list, cards), notes `masters-r05_fade.txt`, `_list.txt`, `_band_margin.txt`, `_skeptic.md`; code `r05_quotes.py`, `r05_fade.py`, `r05_list.py`, `r05_band_margin.py`; three rows in `trials.csv`; draft entry `entries/ma_band_true_cost.yaml`; cards `ma_band_true_cost`, `ma_night_and_band`; data request `ma_index_minutes_2012_2015` (nothing loaded).
-Result: no gain of the band visible since May 2024 before cost, a break not shown; no verdict on the four funds changes at the measured cost. My advice: close without a test or download.
-Next: the head's answer. If he closes: set both cards and the request to his decision. **Lesson: look first at the figure without any cost; what fails there no cost rule saves. Saved series of the bench are already net of the T-bill.**
-No joint figure of night and band before the head's word. Paper books are not touched.
-Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/masters5.
-Rounds 1 to 4 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, interactivebrokers.com, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, those of `masters-r03` and `masters-r04`, and the lists of the other departments.
+Round `masters-r06`, 30 December 2026: **handed in, nothing runs.** The one look at `ma_coin_trend_step` missed its bar (lead 0.35, needed 0.58), recomputed with own code to the same figures. Page `rounds/masters-r06.md`; notes `masters-r06_look.md`, `_check.md`, `_table.md`, `_count.txt`; draft entry `entries/ma_coin_trend_step.yaml`; card set to `tested`; code `scripts/research/center/masters/r06_step_split.py`, `recheck_ma_coin_trend_step.py`; daily series only in the store, `nl_results/center/ma_coin_trend_step/`.
+Next: the head's review and entry into the knowledge base. No other split on these years.
+**Lessons:** measure the error on the very book before promising chances (0.35 instead of 0.26 made 47 in 100 out of 68). Look at the file after writing a plan, before starting a member.
+Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 ## Log
 
@@ -16,6 +13,11 @@ Rounds 1 to 4 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliq
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: look taken once, bar missed, checker agrees; entry, page and card written; report to the head.
+- 30 Dec 2026, lead: gate 1 answered, plan of the one look written (second attempt), quant goes on.
+- 30 Dec 2026, lead: finds joined, three counted, cards and page written, advice none; report to the head.
+- 30 Dec 2026, lead: both scouts in, nothing with a gain after costs.
+- 30 Dec 2026, lead: `masters-r06` opened, listings of arXiv July to December fetched, scouts started.
 - 30 Dec 2026, lead: list, page, cards and draft entry done; report to the head.
 - 30 Dec 2026, lead: skeptic and data engineer back; list begun.
 - 30 Dec 2026, lead: fade computed and reproduced against the record, skeptic started.

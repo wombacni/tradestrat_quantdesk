@@ -1,0 +1,20 @@
+id: ma_futures_trend_step
+department: masters
+title: Trend on futures with a large price step only (bonds, grains, meat)
+thesis: Follow trends of 5 to 50 days, long and short, only in the half of the futures whose price step is large against a day's swing. The source finds trends alive there and dead in the other half since 2009.
+who_pays: Hedgers and slow investors who trade against a move; by the source the followers' own orders keep it going, and only a deep order book lets them trade.
+source: Kurth, Eisler, Rej, Bouchaud, 2 July 2026, https://arxiv.org/abs/2607.01550 (read - signal, results by step, mechanism, data, appendix F). 101 futures, 1995 to 2025, filled a day later; ratio 1.0 to 1.2 with large steps after 2009, about zero with small ones; no charge for costs stated. The house sells trend funds.
+nearest: [line_futures_trend_carry, x_futures_trend_check, x_futures_eight_signals, xa_trend, ml_decay_weighted_speeds]
+new: >-
+  The condition. The line was closed because a true ratio of 0.2 to 0.3 cannot be seen; the source gives about 1 for half of the markets, which can.
+data: >-
+  ext/futures_proxies, 2010 to 2021, 34 markets with a large and 35 with a small step (r06_tick_futures.py). The same years and mostly the same markets as the source, read here three times for trend, so a look would be a rebuild, no new evidence.
+  Nothing after March 2024.
+chances: >-
+  Costs take 0.05 to 0.13 of the ratio (half the quoted spread, change of contract included). Chance in 12 years 97 in 100 at the source's size, 49 at half of it.
+  Fully paid the book is mostly short bonds with a swing of 2% - 2.0% a year above T-bills, 0.9% at half; without bonds 6.7% and 3.1%, largest loss 10 to 14%, 15 to 23% in one of ten. At five times the account 10.2% and 4.7%, loss 16 to 21%, 22 to 32% in one of ten.
+  34 whole contracts are worth millions; the desk's own note asked for 200,000 dollars on margin.
+status: rejected
+decision: "Head, 30 Dec 2026: not taken up. Trend on futures is one of the three lines the owner closed, and only the owner reopens it; a look would rebuild the source on its own years, and fully paid it gives 2 points a year above T-bills. Named to the owner as the one find with a ratio near 1."
+kb:
+date: 2026-12-30

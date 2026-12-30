@@ -1,0 +1,27 @@
+id: ef_deribit_expiries
+department: events_flow
+source: Deribit, public market-data interface, no key (www.deribit.com)
+url: https://www.deribit.com/api/v2/public/get_last_settlements_by_currency
+terms: >
+  Terms bar "systematic or automated data collection", personal use allowed (read 29 December 2026, models-r04_sources.md;
+  not read again here). The owner was told and allows private use (29 December 2026). No account or key. Not to be republished.
+size_gb: 0.05
+needed_for: [ef_expiry_turn, ef_expiry_run]
+calls: >
+  GET get_last_settlements_by_currency?currency=BTC|ETH&type=delivery&count=1000&search_start_timestamp=1735635600000
+  (31 December 2024, 09:00 UTC), then ...&continuation=<token> until the oldest row is before 1 January 2020 (a year before 2021 for the trailing cut).
+  About 125 calls for 2021 to 2024, some 25 more for 2020 (estimate from rows a day in sample pages), 1.5 s apart, under 10 minutes, one connection,
+  generic client name. No end time beyond 2024 is possible: paging runs backwards from the start.
+point_in_time: >
+  Each row is the position at delivery, 08:00 UTC, published after it. NOT known before 08:00 as published; it stands in
+  for the 07:00 open interest, off by at most the volume traded 07:00-08:00 in that strike (samples: 0.1 to 1.3 % of the
+  day's total, up to 65 % in a single strike of a daily expiry; trades to measure it exist only from November 2024).
+  Rows up to about 21 September 2021 count twice the open interest (halve them). Later corrections: not known.
+dead_names: all expired instruments since 2017 are served; listed strikes with no row are taken as zero open interest (inferred)
+second_source: >
+  published expiry totals, checked for 3 expiries (26 March 2021 about 100,400 BTC, after halving; 24 September 2021
+  nearly 65,000; 29 December 2023 more than 178,000 BTC and 3.5 bn USD of ether). No second source by strike.
+status: refused
+decision: "Head, 30 Dec 2026: approved as written, 0.05 GB, one connection, 1.5 s apart, nothing after 31 December 2024. The owner cleared Deribit for private research on 29 December 2026 knowing its terms. Stop at the first refusal or limit message. It can change the result: without it no strong day can be named. Later the same evening: refused by the source, closed. The method is not called again and not replaced by another way in; the sample answers may stay as the basis of the counts already made and are used for nothing else."
+date: 2026-12-30
+outcome: "Not loaded. 30 Dec 2026, 22:01 UTC: first call answered 400, method_switched_off_by_admin; stopped after one call. Deribit switched both public settlement methods off on 27 Nov 2026 (changelog), no end named. Only the sample answers of the check are held (3 MB)."

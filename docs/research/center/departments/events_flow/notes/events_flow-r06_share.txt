@@ -1,0 +1,11 @@
+320 days, 2021-01-01 to 2024-12-27 | share of even positions {'to 21 Sep 2021': 1.0, 'after': 0.5}
+
+2021 to 2023: 284 days, 7900 contracts end a day, middle 2031; pay out at settlement 23%; Fridays hold 77% of all
+  within 1% of the price: 6% of all; top tenth 29 days, 25 of them Fridays, holds 52% of all and 53% of those that pay out; near the price: strong day middle 1407, other days 251
+  within 2% of the price: 11% of all; top tenth 29 days, 26 of them Fridays, holds 52% of all and 55% of those that pay out; near the price: strong day middle 2925, other days 469
+  within 5% of the price: 25% of all; top tenth 29 days, 26 of them Fridays, holds 57% of all and 58% of those that pay out; near the price: strong day middle 6664, other days 983
+
+2024: 36 days, 12321 contracts end a day, middle 3350; pay out at settlement 30%; Fridays hold 77% of all
+  within 1% of the price: 9% of all; top tenth 4 days, 3 of them Fridays, holds 62% of all and 71% of those that pay out; near the price: strong day middle 3345, other days 693
+  within 2% of the price: 15% of all; top tenth 4 days, 3 of them Fridays, holds 63% of all and 71% of those that pay out; near the price: strong day middle 5760, other days 1161
+  within 5% of the price: 32% of all; top tenth 4 days, 4 of them Fridays, holds 66% of all and 72% of those that pay out; near the price: strong day middle 13921, other days 2323

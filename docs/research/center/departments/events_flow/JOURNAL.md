@@ -2,17 +2,21 @@
 
 ## Resume here
 
-Round `events_flow-r05` is handed in for `ideas_review` (30 Dec 2026, evening). Page: `rounds/events_flow-r05.md`. No return after a deposit or an address count has been computed.
-- Deposits to exchanges: enough coins and cases, but the ceiling of the move is too small (condition 4). Advice: reject `ef_deposit_event`, `ef_deposit_rank`.
-- Addresses against market value: `ef_new_holders`, a source gives a size; advice: a screen on one day a week (209 days, 13 GB), or nothing.
-- Code: `r05_count.py`, `r05_load.py`, `r05_flows.py` (+ test), `r05_ceiling.py`, `r05_collectors.py`, `r05_people.py`, `r05_chances.py`, `r05_book_chances.py`; notes `events_flow-r05_*`; request `ef_eth_flows` (steps 1 and 2 done, 3 not advised); data sheet `ef_eth_flows.md`. Judged days: `EF_DAYS=judged_days.txt`.
-- Side check on all 24 blocks: `notes/events_flow-r05_all_days.txt`; same picture, condition 4a holds there narrowly, 4b fails everywhere. Nothing runs, no member is active.
-- Next: the head's decision on the three cards.
+Round `events_flow-r06` (30 Dec 2026, 22:09 UTC): the Friday screen is run and missed. Page: `rounds/events_flow-r06.md`.
+- 2021 to 2023: look C failed, look D passed (27.3 bp, one day carries 37% of it). 2024, read once for D: 9.7 bp against 11 asked, missed. The calendar form is closed; the source's own condition is unanswered (no data by strike).
+- Files: `r06_friday.py` (+ test), `r06_check_friday.py`, `config/research/ef_expiry_friday.yaml`, notes `events_flow-r06_friday*.txt`, `_build.md`, `_checker.md`, entry `entries/ef_expiry_friday.yaml`, rows in `trials.csv`.
+- The checker found 2024 again (9.66 bp). Nothing runs, no member is active.
+- Next: handed in for `result_review`; the head enters `ef_expiry_friday` and sets the card `ef_expiry_turn`.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 22:09 UTC, lead: verdict on 2021 to 2023 written, 2024 read once for look D, missed; page and draft entry written.
+- 30 Dec 2026, 22:06 UTC, lead: second plan (every Friday), readings settled, quant and checker called.
+- 30 Dec 2026, 22:02 UTC, lead: gate 1 passed (looks A and B), nine readings settled, load refused at the first call, samples kept, handed in as blocked.
+- 30 Dec 2026, 22:00 UTC, lead: swings, costs, chances, two cards and page written; handed in.
+- 30 Dec 2026, 21:50 UTC, lead: round 6 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, 19:40 UTC, lead: counts, three cards, page and data sheet written; handed in.
 - 30 Dec 2026, 19:30 UTC, lead: clock: first half of the drawn days judged.
 - 30 Dec 2026, 17:30 UTC, lead: head's second question (addresses), scout called and back.

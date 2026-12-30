@@ -569,6 +569,9 @@ Ranked by the prior that the effect is real **and** that this owner can capture 
 - Screen:       not possible. Forward log on paper: for each new case the price against the offer on the day after the news. If it trades above the offer by more than a few percent, the claim is paid for.
 - Versus dropped: LT10, `ev01` and `ev27` are US deals; nothing German was listed.
 - Next step:    owner's decision whether such a slow side pocket interests him. Tax and the bank's handling of claims are open.
+- Added:        30 Dec 2026, head of the research center. [German Takeover Report, vol. 11](https://www.finexpert.info/fileadmin/user_upload/capital_market_data/Report/2019_Report/Takeover_Report_2025_V11.pdf) [part: endgame pages 32 to 36], bids of 2005 to 2024: finished cases raised the cash by **8.4% on average**, not 35%;
+                raised were 37 of 74 finished cases under company law, 12 of 24 under merger law, 10 of about 40 after domination agreements; 4.4 to 6.3 years. About 156 squeeze-outs after a bid in twenty years, eight a year. The Federal Court has since 2023 allowed the share price alone as the measure (search summaries).
+                *Arithmetic:* eight cases a year with 12% of the money each, bought exactly at the offer, would add some 8% of the account a year, paid five years later; every per cent paid above the offer takes about 1 point off. That premium after the news is given by no source found, and prices of vanished German companies are not in the store. **Dropped; nothing here can decide it.**
 
 ### LT39: Europe's winners as the momentum half            status: idea
 - Group:        momentum, allocation

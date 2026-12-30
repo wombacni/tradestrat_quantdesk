@@ -1,0 +1,17 @@
+id: ma_famous_new_buys
+department: masters
+title: Buy what the five best-known investors have newly bought, the day after their quarterly report
+thesis: Own each new position of Berkshire, Icahn, Scion, Pershing Square and Trian for 63 sessions from the second day after the filing.
+who_pays: Private investors who hear of the purchase later and buy it dearer; sellers who did not read the report.
+source: Smolinski, Saridevi, 12 October 2026, The Buffett Effect, https://arxiv.org/abs/2610.17231 (read - introduction, sample, tables 3, 10 and 15, limits). A day later 3.2 bp a day over 63 days before costs, 2000 to 2025, error about 1.5; like managers without a name earn nothing.
+nearest: [idea_w4_11, search_us_stocks, ma_gmx_follow]
+new: The fame of the manager. HO12 (large new positions of all managers, 5,900 cases) found nothing, which agrees with the source's group without a name.
+data: >-
+  ext/sec_13f from June 2013, four of the five (Icahn is missing), chosen today for being known. Count without a price (r06_famous_count.py) - 192 new positions from 2014 to 2021, 24 a year in four short seasons, 89 of them Scion's.
+chances: >-
+  The source's own error means a swing of about 19% a year around the market. After four round trips of 0.5% (assumed) 6% a year are left, 2% at half size. Chance in 8.4 years 24 in 100, at half size 9. Largest loss of the lead alone 42 to 49%, 60 to 68% in one of ten.
+  The authors call it unlikely to be a trading rule, the effect rests on five persons and is largest in small shares. Fame was read off in 2026, a rolling form is smaller.
+status: rejected
+decision: "Head, 30 Dec 2026: seen in 24 of 100 cases, five persons, the authors warn against trading it."
+kb:
+date: 2026-12-30
