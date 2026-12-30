@@ -23,6 +23,8 @@ His word, 30 December: the head checks first whether it has every permission it 
 **Then tell him in one list what asked for approval, and the exact entry that he can allow. He gives it, the head does not:** it changes no permission mode, no settings file of permissions and no safety check itself, and it does not get a refused action done another way. What stays refused is left out for the week, and work is planned without it.
 If an approval comes up later all the same: put that step aside, go on with other work, and name it to him in one line.
 
+**Done on 30 December 2026, 13:20 (VS Code session):** repository, branches, both remotes, store, scratch folder, tests, starting a private job, downloads, web search and page reading, `rc-scout`, `rc-quant` and `rc-lead` with a member of its own, background commands: each tried once, none refused. No usage tool exists in this session (section 4 says how to go on).
+
 ## 1. The owner's order for the week (30 December 2026)
 
 He is on holiday **until 6 January 2027**, reachable by phone in urgent cases. The laptop stays on; he works by remote control from the phone, and with VS Code and Claude Code.
