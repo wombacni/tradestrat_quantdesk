@@ -51,6 +51,8 @@ change and why, what the owner has to decide.
 | `models` | second round: published signals joined | closed at the gate: nothing after costs |
 | `masters` | second round: rules on the largest index funds at the measured cost instead of the assumed one | `intraday_band` 1.28 and 1.36 before costs, 0.25 bp measured against 1 bp charged |
 | `events_flow` | third round: tokens sent to exchanges as the sign of a sale to come | many separate cases, coins, new data: size of the effect and number of coins to be found first |
+| `momentum` | third round: a hunt through 84 published rules by size | none stands |
+| `models` | third round: the day ranking times the trades of the week ranking | a difference between two like books, so a small swing by construction; three years of daily decisions |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 

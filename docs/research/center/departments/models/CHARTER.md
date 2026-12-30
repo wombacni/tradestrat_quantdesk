@@ -10,6 +10,13 @@
 
 ## Current direction
 
+**Round 7 (head, 30 December 2026): two clocks.** The desk has two learned rankings of the same coins. The one for a week ahead is confirmed, thinly, and trades little. The one for a day ahead ranks more sharply (20 to 38 bp a day between the best and the worst fifth) and dies of its own trading (`cr_patient_day_rank`). **A book that has to trade anyway can choose the hour: the fast ranking then costs nothing.** A coin the week ranking wants to buy and the day ranking expects to fall is bought a day later; one it wants to sell and the day ranking expects to rise is kept a day longer. Searched first: nothing on record about two horizons, timing of trades or an aim between a slow and a fast signal.
+
+1. **The claim is the difference,** the week book with its trades timed against the same week book without: same coins, same stakes, hardly more trading. That difference swings little, so even a small gain can be seen. It is no third version of the week ranking, whose rule, files, depot and January program are not touched; the earlier rule "no third version on 2022 to 2026" stands for the ranking itself.
+2. **One form, few settings, a reason for each:** how long a trade may wait at most, what counts as disagreement; the average over the sensible settings as the headline. Costs as measured (`cr_patient_orders`: 6.6 bp hurried, 4.5 patient, all in).
+3. **Against it:** both rankings share their inputs, so within the coins the week ranking picks the day ranking may say little that is new; waiting leaves money idle and the picks of the week age; the day ranking has faded from year to year.
+4. **Years:** 2022 to 2024 to build (seen). For 2025 and 2026 the week book's return is known, the day ranking's forecasts do not exist yet and the difference is unread: one read behind a frozen plan, by written order, after the January fit.
+
 **After round 6 (head, 30 December 2026): the department rests.** 175 published stock signals joined (`ml_signal_crowd`): ratio 0.62 before costs a day later, nothing after costs, next to nothing before costs since 2017. US shares ranked by published signals, one by one or together, are closed. What stays: the January fit, and the fingerprint map (`models-r06_map_plan.md`).
 
 **Round 6 (head, 30 December 2026): two hundred small truths at once.** Of 176 published stock signals about as many beat the market after 2005 as chance would give (`x_published_single_signals`): one by one they are dead. Nobody here has asked what they are worth TOGETHER (`idea_w4_13`, refused on paper). Signals that each earn little and hardly move together can make a calm book, and accounts, results, estimates and payouts know what prices do not: `models-r05` closed ranking by price alone, not this.
