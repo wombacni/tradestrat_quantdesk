@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Round `models-r07` (30 December 2026, stage `scouting`): two clocks.** Page `rounds/models-r07.md`. Searches done (nothing on record), files read.
+**Done:** `r07_tables.py`, `r07_links.py`, `r07_ceiling.py`, `r07_more.py`, `r07_chances.py` in `scripts/research/center/models/`; outputs in `notes/models-r07_tables.txt`; round page; card `ml_two_clocks`. **Ceiling at 2024's strength 0.9 points a year for the average of nine settings, line of the head 2: stop.** No return of a timed book computed.
+**Skeptic:** the NO stands after repairs, all but one in (`notes/models-r07_skeptic.md`): laxer waits reach 1.7 (three days) and 2.7 (a week) at 2024's strength, but none measured would be seen in 23 months in more than 39 of 100 cases at that strength.
+**Handed in; nothing runs. Next step:** the head decides the card (advice: reject), writes his feedback, closes the round. No knowledge-base entry drafted: no return of the rule was looked at.
+**No heavy computation and no chip from 1 January noon UTC until the January fit is done.**
+
+*What follows is round `models-r06`, closed (`useful_negative`).*
+
 **Round `models-r06` (30 December 2026, stage `result_review`): the published signals joined.** Page `rounds/models-r06.md`.
 **Done:** sources, code of the portfolios read, counts (`r06_counts.py`), rule of gate 1 on the page, made-up books and chances (`r06_gate1_plan.py`), rehearsal of the fingerprint map (`r06_fingerprint.py`: two vendors, 98.6% found, no wrong share seen beyond the 27 known symbols).
 **Skeptic on the rule:** stands after repairs, all in (`notes/models-r06_skeptic_rule.md`). **Map plan:** `notes/models-r06_map_plan.md`. **Requests:** `ml_osap_costs` (51 MB, for the gate), `ml_osap_firm` (1.93 GB, only after it). **Card:** `ml_signal_crowd`.
@@ -54,6 +62,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, models-r07, lead and skeptic: two clocks counted and priced by arithmetic, too small to be seen; card with advice to reject; no return of a timed book; handed in.
 - 2026-12-30, models-r06, quant, checker, skeptic and lead: gate 1 run once, closed; rebuilt with own code, equal; entry, page, map note handed in.
 - 2026-12-30, models-r06, lead and skeptic: rule of gate 1 written, attacked and repaired; map by fingerprint planned and rehearsed; two requests, one card; no joined figure; handed in to the head.
 - 2026-12-30, models-r05, lead and two scouts: names, costs, borrowing and chances of a learned ranking of US shares; three cards, advice to test none; handed in to the head.

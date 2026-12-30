@@ -6,7 +6,10 @@ Round `events_flow-r05`, stage `scouting`, opened 30 Dec 2026, 16:50 UTC (deposi
 - Done: `notes/events_flow-r05_wallets.md`, `_contracts.csv`, `_sizes.md` (no size for tokens found), `_count.txt` (question 1: enough coins, 53, 68, 74, 93 a week).
 - Head approved steps 1 and 2 of `data_requests/ef_eth_flows.yaml` (17:05 UTC); step 3 (165 GB) is his later decision. What step 2 must show stands on the round page, written before any reading.
 - Step 1 done (17:15 UTC): a day costs 9 s and 63 MB (five of eleven columns), 1.6 MB kept; value is undivided. Step 2 runs: `r05_load.py days <drawn_days.txt>`, days in the store `ext/ef_eth_flows/days/`, can be started again, it skips what is there.
-- Next: `r05_flows.py` (the four conditions of the round page), cards, report. No return after a deposit. Wallet list only in the store.
+- The line slowed from 9 to 0.5 MB/s at 17:10 UTC. Load restarted 17:28 UTC, every second block first: `r05_load.py days $(cat <scratch>/order.txt)`. Rule on the round page: at 19:30 UTC judge all 24 blocks if there, else the first half (12 blocks, first 48 days of `order.txt`), by the clock. `r05_flows.py` reads `drawn_days.txt`: for the half, write those 48 days there in the order of the calendar.
+- Data sheet begun: `docs/research/next-level/data/ef_eth_flows.md` (add the checks from the output of `r05_flows.py`).
+- Written and tested on made-up transfers: `r05_flows.py` (the four conditions), `r05_collectors.py` (does the wallet list miss exchanges). Run both when all 96 days lie there (97 files with the trial day), print to `notes/events_flow-r05_flows.txt` and `_collectors.txt`; then cards, report.
+- No return after a deposit. Wallet list and addresses only in the store.
 
 ## Log
 

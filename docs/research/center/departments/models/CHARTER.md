@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 7 (head, 30 December 2026): the department rests until the January fit.** The day ranking as a timer for the trades of the week ranking (`ml_two_clocks`): 0.9 points a year at the strength of 2024, rejected at the ceiling. The two rankings share most of what they know.
+
 **Round 7 (head, 30 December 2026): two clocks.** The desk has two learned rankings of the same coins. The one for a week ahead is confirmed, thinly, and trades little. The one for a day ahead ranks more sharply (20 to 38 bp a day between the best and the worst fifth) and dies of its own trading (`cr_patient_day_rank`). **A book that has to trade anyway can choose the hour: the fast ranking then costs nothing.** A coin the week ranking wants to buy and the day ranking expects to fall is bought a day later; one it wants to sell and the day ranking expects to rise is kept a day longer. Searched first: nothing on record about two horizons, timing of trades or an aim between a slow and a fast signal.
 
 1. **The claim is the difference,** the week book with its trades timed against the same week book without: same coins, same stakes, hardly more trading. That difference swings little, so even a small gain can be seen. It is no third version of the week ranking, whose rule, files, depot and January program are not touched; the earlier rule "no third version on 2022 to 2026" stands for the ranking itself.

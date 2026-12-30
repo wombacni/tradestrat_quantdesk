@@ -1,0 +1,17 @@
+# ef_eth_flows: transfers of 204 token contracts on Ethereum, drawn days of 2021 to 2024
+
+Loaded 30 December 2026 for request `ef_eth_flows` (department events_flow, steps 1 and 2). Store: `data/store/ext/ef_eth_flows/`. Code: `scripts/research/center/events_flow/r05_load.py` (loader), `r05_flows.py` (deposits), `r05_collectors.py` (what the wallet list misses).
+
+**Verdict: limits. The transfers are complete; who stands behind an address is known only by lists written from August 2022 on. Good for counts and sizes; a rule built on it would carry labels of later years.**
+
+| | |
+|---|---|
+| Source | Amazon's open bucket `aws-public-blockchain`, `v1.0/eth/token_transfers/date=YYYY-MM-DD/`, one file a day, 94 to 241 MB. No account, no key; MIT-0 text. Read by column ranges over one connection, no raw file kept |
+| Read | token, from, to, value, time of block: 55 to 83 MB a day of the file (the hashes are left out) |
+| `days/<date>.parquet` | transfers of the listed contracts, addresses as 20 bytes, value in the smallest unit (**not** divided by the decimals; the export pads addresses to 32 bytes) |
+| Days | 24 blocks of four days in a row, one every two months, first day by lot (`drawn_days.txt`), and 15 May 2023 |
+| `exchange_wallets.csv` | 4,957 addresses of Dune Spellbook (Business Source License 1.1, non-production use) and 16 of Bitfinex's own list. **Never committed.** |
+| `ledger.jsonl` | bytes, rows, first and last block time, seconds of each day |
+| Contracts | `events_flow-r05_contracts.csv` (notes of the department): 396 perpetuals of 2021 to 2024, 197 with a contract, 160 of them named by two lists. The months in which contracts moved are mostly from memory |
+| When known | time of the block. Every file was written again in September 2025: content as of then, not as of the day |
+| Whole span | 1,461 files, 165.3 GB, of which about 92 GB in the five columns; 9 seconds a day on a good line, 2.5 minutes on the slow line of the evening of 30 December; about 3 GB kept |
