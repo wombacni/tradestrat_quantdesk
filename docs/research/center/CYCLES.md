@@ -48,6 +48,8 @@ change and why, what the owner has to decide.
 | `events_flow` | second round (shares the index funds had to sell) withdrawn before the start: `ev04` and `LT42` had dropped it | |
 | `cross_asset` | second round: the Passed parts stacked on an index core | parts hardly linked, coin years only from 2021: history describes, days to come decide |
 | `momentum` | second round: attention of the crowd (page views of Wikipedia) told against strength | coins: weekly bets on some 100 names from 2017; shares: 6.5 years with thousands of names; to be counted first |
+| `models` | second round: published signals joined | closed at the gate: nothing after costs |
+| `masters` | second round: rules on the largest index funds at the measured cost instead of the assumed one | `intraday_band` 1.28 and 1.36 before costs, 0.25 bp measured against 1 bp charged |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 

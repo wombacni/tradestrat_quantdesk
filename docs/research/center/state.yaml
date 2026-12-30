@@ -245,3 +245,7 @@ rounds:
   feedback: '175 published stock signals held together: 0.62 before costs a day later, nothing after costs, next
     to nothing since 2017 even before them; US shares ranked by published signals are closed.'
   closed: '2026-12-30T16:24:01+00:00'
+- id: masters-r05
+  department: masters
+  stage: scouting
+  started: '2026-12-30T16:25:39+00:00'
