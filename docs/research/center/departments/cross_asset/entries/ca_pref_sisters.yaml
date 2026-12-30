@@ -1,0 +1,41 @@
+id: ca_pref_sisters
+title: Holding of each issuer the preferred share that is cheapest against its sisters
+family: pairs
+group: exploratory
+status: exploratory
+asset_class: US preferred shares of 25 dollars, several series of one issuer; the fund PFF sold short in the neutral forms
+horizon: months
+period: 2015-01-01 to 2018-12-31
+tested_on: '2026-12-30'
+idea: >-
+  For each issuer with two or more listed preferred shares hold the one that stands lowest against its sisters, measured against the last 126 sessions; change when another is over 2% cheaper on two sessions running. Beside it: a line 2.5% under its sisters bought against PFF.
+idea_source: Lead of cross_asset on the head's direction "two prices for one thing"; no source with a size was found
+reason: Private holders sell one series in a thin market without looking at the sister; the sum a line is too small for a fund and the dear sister can hardly be borrowed. A reason, not a finding.
+data: ext/sharadar (stocks, actions, tickers); missing dividends of 92 lines repaired from the price's falls
+data_read:
+- US preferred shares, daily, about 413 lines of 106 issuers | 2015-01-01 to 2018-12-31 | one screen of three forms, then the checks of the skeptic and the checker
+- the gap between sisters | 2015-01-01 to 2018-12-31 | described before the plan was written, so these years could only drop the idea
+locked_read: none; no price of 2019 or later was used for a return
+benchmark: all listed preferred shares of the same issuers in equal parts; T-bills for the neutral forms
+plain: Swapping into the cheapest of a company's preferred shares beat holding them all by 1.5 points a year in 2015 to 2018. With poor fills almost nothing was left, and a plain mix of shares and bonds earned more.
+result: >-
+  Lead over the sisters +1.50 points a year (error 0.63) at 0.41% a change, +2.29 before costs, +0.72 at twice the spread, +0.15 (error 0.56) at the hard fill. By year +1.48, +1.78, +1.74, +1.02. Without the three best issuers +1.20, with the middle of the day's range +1.22, with filed dividends only +1.84.
+  Whole book 4.19% a year, largest loss -13.7%, ratio 0.64 over T-bills; holding all 2.65%, PFF 2.16%, 60% SPY and 40% IEF 5.12%, SPY 7.15%. Neutral form against PFF -1.78% a year (largest loss -11.8%, ratio -0.54), hard fill -9.87%; the same only after volume in the one line +1.78% (-2.3%, 0.42), hard fill -0.15%.
+verdict: >-
+  Screened, no tier. None of the four drop lines fired, the hard fill only by 0.15 points, which is luck. Recomputed with own code (+1.50, +0.13). These years had been seen before the plan and support nothing. The neutral forms are not shown. Head, 30 December 2026: closed as not decidable; 2019 to 2021 stay unread, because the sign hangs on the fill and no bid and ask prices are in the store.
+failure_class: untradable_fill
+trials: 7
+reopen_if: Real bid and ask prices of preferred shares come into the store, so that the fill need not be assumed.
+notes: >-
+  Call date, kind of coupon and rank are not in the store. The repair of dividends uses the whole life of a line. No credit crisis lies in the four years. PFF was charged 0.17% a side, more than it costs; at 0.02% the neutral forms would have made 0.93 and 2.42% a year (arithmetic, not planned).
+sources:
+- docs/research/center/departments/cross_asset/rounds/cross_asset-r04.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r04_screen.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r04_quant.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r04_checker_result.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r04_skeptic_result.md
+- scripts/research/center/cross_asset/trials.csv
+links:
+  code: scripts/research/center/cross_asset/pref_sisters.py
+  config: config/research/ca_pref_sisters.yaml
+  result: docs/research/center/departments/cross_asset/rounds/cross_asset-r04.md

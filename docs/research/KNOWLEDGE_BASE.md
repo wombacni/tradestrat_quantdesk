@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
 | Pre-registered follow-up tests | 63 | 4 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 73 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 74 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **301** | **5** |
+| **All entries** | **302** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -418,7 +418,7 @@ Counts:
 | Trend (long or cash on an asset's own trend) | 1 | 7 | 4 | 1 | 2 |  | 15 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
-| Pairs and relative value | 2 | 2 |  |  |  | 2 | 6 |
+| Pairs and relative value | 2 | 2 | 1 |  |  | 2 | 7 |
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
@@ -543,6 +543,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `pairs_classic` | Classic pairs on hand-picked pairs (rolling hedge ratio) | removed early, no record | Sharpe -0.04 with 5 round trips in 20 years: the combined entry gate almost never opens. First published figure; no corrected record exists because p… | Replaced by pairs with discovery on 13 Dec 2026; kept in the config for comparison | chosen with hindsight |
 | `etf_basket_arbitrage` | ETF against its fitted constituent basket (XLK, XLE) | removed early, no record | No result was recorded. Removed the same day in release 0.7.0; the reason is written nowhere. | Removed on 13 Dec 2026 without a recorded result | not a failure (measurement or open) |
 | `pairs_range` | Stock pairs with an economic tie, in ranges and outside them, with the companies that dis… | pre-registered test | -1.56 [-2.45, -0.64] excess Sharpe, industry pairs, grid average, net, 2017-2021 | Tier C, did not pass; both routes to a locked read closed | no edge before costs |
+| `ca_pref_sisters` | Holding of each issuer the preferred share that is cheapest against its sisters | exploratory | Lead over the sisters +1.50 points a year (error 0.63) at 0.41% a change, +2.29 before costs, +0.72 at twice the spread, +0.15 (error 0.56) at the ha… | Screened, no tier. None of the four drop lines fired, the hard fill only by 0.15 points, which is luck. Recom… | needed a price nobody could trade at |
 
 ### Swing, breakout and pullback setups
 

@@ -1,0 +1,70 @@
+cross_asset-r04, screen on preferred sisters, 2015-01-01 to 2018-12-31 (last day of any input)
+list in force, middle month of the year: issuers {2015: 58.5, 2016: 62.5, 2017: 66.0, 2018: 70.0} lines {2015: 204.0, 2016: 218.0, 2017: 230.5, 2018: 241.5}
+issuer-months on the list without any gap to measure: 35 of 3076
+lines ever on the list 413 | of these with sessions missing between first and last day 0 sessions 0
+listed lines ended by 31 Dec 2018: 114 | with the 30% taken off 7 | last day in the last five sessions 0
+
+A. DROP LINES (lead, book less yardstick, points a year: mean of the 48 monthly differences times 12)
+1. headline cost +1.50 (needs 0.5); hard fill +0.15 (needs above 0): does not fire
+2. without the three issuers that gave most +1.20: does not fire
+3. signal and fill on the middle of the range +1.22: does not fire
+4. only lines with all dividends on file +1.84 (issuers a month 51): does not fire
+lead: error 0.63 (months in blocks of three, 10000 draws), 90% range +0.47 to +2.54, share of draws at or under zero 0.0088
+hard fill: error 0.56, share of draws at or under zero 0.3937
+before costs +2.29; at twice the spread +0.72; without its three best months +1.00; months above zero 34 of 48
+costs, points a year: book 1.10 (of it setting stakes equal 0.07), yardstick 0.32; at the hard fill 2.83 and 0.74
+
+B. (a) AS A WHOLE BOOK, daily figures, costs in; the funds without costs
+book (a)                 4.19% a year | swing  5.39% | largest loss -13.71% | ratio over T-bills  0.64 (-0.67 to 2.07) | 10,000 became 11,782
+yardstick                2.65% a year | swing  5.31% | largest loss -13.07% | ratio over T-bills  0.36 (-0.84 to 1.71) | 10,000 became 11,100
+book (a), hard fill      2.35% a year | swing  5.39% | largest loss -14.19% | ratio over T-bills  0.31 (-1.04 to 1.72) | 10,000 became 10,973
+yardstick, hard fill     2.21% a year | swing  5.30% | largest loss -13.11% | ratio over T-bills  0.28 (-0.91 to 1.64) | 10,000 became 10,913
+PFF                      2.16% a year | swing  5.25% | largest loss  -9.71% | ratio over T-bills  0.28 (-0.72 to 1.29) | 10,000 became 10,890
+60% SPY, 40% IEF         5.12% a year | swing  7.60% | largest loss -10.59% | ratio over T-bills  0.59 (-0.13 to 1.58) | 10,000 became 12,205
+SPY                      7.15% a year | swing 13.63% | largest loss -19.34% | ratio over T-bills  0.51 (-0.22 to 1.49) | 10,000 became 13,172
+T-bills                  0.82% a year
+issuers a month 63.3 (from 55 to 74), lines in the yardstick 221
+changes a year: free 127 (2.01 an issuer), forced 4; a new line after an ended one 5; issuers coming on 35, going 14; held lines ended 9
+orders a year: 308 for changes, comers and goers; 712 small ones that set the stakes equal each month; turnover 5.4 times the book a year (buying and selling added)
+not regular: {'no gap, issuer left out': 36, 'no row at the fill': 0, 'largest gap not over twice, another was': 10}
+
+C. STRETCHED LINES AGAINST PFF, return on the whole capital, T-bills on the rest
+(b) headline cost   -1.78% a year | swing  4.62% | largest loss -11.75% | ratio over T-bills -0.54 (-1.65 to 0.49) | 10,000 became 9,307
+(b) hard fill       -9.87% a year | swing  4.69% | largest loss -34.79% | ratio over T-bills -2.37 (-3.45 to -1.43) | 10,000 became 6,605
+    closed cases 722 in 87 issuers, by year of entry {2014: 7, 2015: 186, 2016: 219, 2017: 148, 2018: 162}, open at the end 20; ended by {'gap': 541, 'time': 155, 'off the list': 16, 'ended': 10}; {'no free place': 709, 'again within five sessions': 211}
+    mean gain a case against PFF: before costs +0.64%, after -0.19% (error, cases taken as separate, 0.22), hard fill -1.12%; the line alone +0.88%; held 20 sessions; gains above zero after costs 51%
+    capital at work: mean 72.7%, most 101%; the PFF side alone (move, fee, spread) -5.74 points a year of the capital
+(c) headline cost    1.78% a year | swing  2.32% | largest loss  -2.28% | ratio over T-bills  0.42 (-0.45 to 1.30) | 10,000 became 10,731
+(c) hard fill       -0.15% a year | swing  2.33% | largest loss  -2.88% | ratio over T-bills -0.40 (-1.40 to 0.44) | 10,000 became 9,940
+    closed cases 166 in 57 issuers, by year of entry {2015: 34, 2016: 41, 2017: 27, 2018: 64}, open at the end 8; ended by {'gap': 134, 'time': 28, 'off the list': 3, 'ended': 1}; {'no free place': 0, 'again within five sessions': 14}
+    mean gain a case against PFF: before costs +1.45%, after +0.62% (error, cases taken as separate, 0.35), hard fill -0.29%; the line alone +1.87%; held 17 sessions; gains above zero after costs 62%
+    capital at work: mean 14.6%, most 65%; the PFF side alone (move, fee, spread) -1.61 points a year of the capital
+
+D. SHOWN BESIDE, DECIDING NOTHING
+lead by year, points: headline {2015: 1.48, 2016: 1.78, 2017: 1.74, 2018: 1.02} | hard fill {2015: 0.0, 2016: -0.26, 2017: 1.11, 2018: -0.23} | before costs {2015: 2.24, 2016: 2.73, 2017: 2.37, 2018: 1.82}
+November 2016: lead +0.82% in the month, 41 free changes; lead of the four years without it +1.33
+issuers: 106 ever in the book, 72 gave more than nothing; the three best gave +0.36 of +1.50 points a year, the three worst -0.11
+where the lead before costs was made (+2.28 points a year in all):
+  held since the first list or the issuer's coming   27% of the time, lead +0.31 points a year; a stake kept there all year  +1.18
+  held since a forced change                        5% of the time, lead +0.11 points a year; a stake kept there all year  +2.38
+  held since a free change                         68% of the time, lead +1.89 points a year; a stake kept there all year  +2.79
+  last change up to 126 sessions ago               76% of the time, lead +2.02 points a year; a stake kept there all year  +2.68
+  last change older than 126 sessions              24% of the time, lead +0.30 points a year; a stake kept there all year  +1.26
+  within 90 sessions of its end (known only later)    5% of the time, lead -0.02 points a year; a stake kept there all year  -0.30
+  not so                                           95% of the time, lead +2.33 points a year; a stake kept there all year  +2.49
+  line above 25 dollars                            65% of the time, lead +0.51 points a year; a stake kept there all year  +0.79
+  line at or under 25 dollars                      35% of the time, lead +1.81 points a year; a stake kept there all year  +5.16
+  over 300,000 dollars a day                       56% of the time, lead +1.37 points a year; a stake kept there all year  +2.44
+  up to 300,000 dollars a day                      44% of the time, lead +0.95 points a year; a stake kept there all year  +2.21
+  coupon under the sisters' mean                   43% of the time, lead +1.04 points a year; a stake kept there all year  +2.46
+  coupon as the sisters                            12% of the time, lead +0.17 points a year; a stake kept there all year  +1.47
+  coupon above the sisters' mean                   45% of the time, lead +1.10 points a year; a stake kept there all year  +2.45
+  taken on a day with under 50,000 dollars          8% of the time, lead +0.13 points a year; a stake kept there all year  +1.73
+  taken on a day with under 20,000 dollars          2% of the time, lead +0.13 points a year; a stake kept there all year  +6.39
+  money waiting after an ended line: -0.03 points a year
+  free changes by year {2015: 109, 2016: 152, 2017: 105, 2018: 143}; the thinner line traded under 50,000 dollars that day in 7.1%, under 20,000 in 2.8%
+  a free change costs 0.41% at the headline and 1.10% at the hard fill (middle 0.76%; the plan reckoned with 0.40 and 0.75)
+  the 20 best issuer-days gave +0.36, the 20 worst -0.34 of +2.28 points a year
+100 books by lot, headline cost: lead middle -0.38, 5th to 95th -0.69 to -0.11, best +0.19; as good as the rule or better 0; free changes a year 76
+
+series of the books, no securities: nl_results/center/ca_pref_sisters of the store, 1006 sessions, 48 months

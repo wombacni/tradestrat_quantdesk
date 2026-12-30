@@ -9,7 +9,8 @@
 - **No figure in the direction of a signal has been computed.** The case table `gate_cases.pkl` in the scratch folder holds returns: nobody prints a mean from it before the head's word.
 - **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
 
-**Next step:** the head's word on the plan. Then `rc-quant` writes the run from the page and the settings file and tests it with random day signs; `rc-skeptic` attacks program and second version; then one run, `rc-checker` recomputes.
+**The head has taken the second version (30 December).** Go through without another stop, unless the skeptic changes a pass condition: then stop and tell him.
+**Next step:** `rc-quant` writes `scripts/research/center/momentum/r04_gate_run.py` and tests it with random day signs (note `notes/momentum-r04_quant.md`); then `rc-skeptic` on program and plan (`notes/momentum-r04_skeptic_program.md`); one run; `rc-checker` (`notes/momentum-r04_checker.md`); write-up with how IN09 fits.
 
 **Before that (round r03, closed by the head on 29 December):**
 

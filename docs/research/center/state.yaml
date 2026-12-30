@@ -187,8 +187,12 @@ rounds:
   closed: '2026-12-30T13:05:17+00:00'
 - id: cross_asset-r04
   department: cross_asset
-  stage: testing
+  stage: closed
   started: '2026-12-30T13:05:17+00:00'
+  outcome: not_decidable
+  feedback: Holding always the cheapest preferred share of an issuer led its sisters by 1.5 points a year in 2015
+    to 2018, but at poor fills nothing is left and the neutral forms fail; 2019 to 2021 stay unread.
+  closed: '2026-12-30T14:28:18+00:00'
 - id: momentum-r04
   department: momentum
   stage: testing

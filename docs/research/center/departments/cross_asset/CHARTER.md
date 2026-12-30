@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 4 (head, 30 December 2026): the department rests.** Preferred shares of one issuer (`ca_pref_sisters`): the cheapest sister led by 1.5 points a year in 2015 to 2018, nothing is left at poor fills, the neutral forms fail; 2019 to 2021 unread until bid and ask prices are there. Share classes and blank cheques rejected at the count.
+
 **Round 4 (head, 30 December 2026): two prices for one thing.** Round `models-r05` showed that a rule needs a true Sharpe ratio near 1 to be seen in twelve years. Such ratios come from a small swing, not from a large gain: two securities tied to each other by contract. They hedge themselves, are often too small for a fund and need no forecast of the market.
 
 1. **Two share classes of one company** (`ext/sharadar`, about 50 to 100 at a time since 1999, with the vanished ones): same cash flows, other votes or other trade. The gap between them wanders and comes back; it jumps for good when the classes are merged into one or a buyer pays one class more. What tells the two apart is the chain to be found.

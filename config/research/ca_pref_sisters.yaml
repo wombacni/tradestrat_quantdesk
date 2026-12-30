@@ -1,0 +1,47 @@
+# Screen of round cross_asset-r04: preferred shares of one issuer, always the cheapest sister (a), stretched ones
+# against PFF (b, c). Plan: docs/research/center/departments/cross_asset/rounds/cross_asset-r04.md, "Plan of the screen,
+# second version". Code: scripts/research/center/cross_asset/pref_sisters.py. One setting each, no grid.
+window:
+  start: "2015-01-01"
+  end: "2018-12-31"          # hard limit: every input is cut here right after loading; 2019 to 2021 needs the head's order
+  latest_allowed: "2018-12-31"
+  calendar_from: "2014-01-01" # history for the 126 sessions
+list:                          # spec, definitions 1 to 5; the rest is in r04_list.line
+  min_days: 63                 # a line needs this many days of prices
+  come_usd: 100000             # middle dollars a day (63 sessions) to come on
+  stay_usd: 50000              # to stay: stops issuers flickering on and off (skeptic, fault 2)
+  min_lines: 2                 # an issuer needs two lines
+signal:
+  look: 126                    # half a year: what the gap is measured against
+  look_min: 60
+  need: 0.02                   # (a) a change costs 0.4%, bounce about 0.6%: well above both
+  sessions: 2                  # two sessions running: no single wrong print
+stretched:                     # (b), (c)
+  need: 0.025
+  out_share: 0.3333333333      # out when a third of the gap at entry is left
+  max_sessions: 40
+  places: 20                   # stake a twentieth
+  fee_short: 0.01              # a year, assumed
+  busy: 1.5                    # (c) dollars of the last five sessions against the line's middle
+  busy_sessions: 5
+  high_sessions: 21            # (c) no close above par plus one dividend
+  par: 25.0
+costs:
+  big_usd: 300000
+  half_spread_big: 0.0017      # half of 0.34% (Abdi and Ranaldo, middle)
+  half_spread_small: 0.0025    # lines under 300,000 dollars a day
+  half_spread_pff: 0.0017      # the plan's figure for lines above 300,000; true spread is smaller (worse reading)
+endings:
+  par_low: 24.0                # called: paid at the last price
+  par_high: 26.0
+  bad_under: 15.0
+  bad_cut: 0.30
+drop:
+  lead_min: 0.5                # points a year at the headline cost
+  without_top: 3
+test:
+  block_months: 3
+  draws: 10000
+  seed: 20261230
+  lot_books: 100
+  lot_shift: [21, 126]

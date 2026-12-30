@@ -158,3 +158,63 @@ Made-up markets with the measured shape after the dividends were mended ([`outpu
 By judgement: 45 in 100 that it passes 2015 to 2018, 30 that 2019 to 2021 then show it, 3 to 5 for Passed.
 
 **What (a) is worth to the owner, in one line:** with 60 stakes of 1,000 dollars a lead of half a point to a point and a half is 300 to 900 dollars a year on 60,000, before some 250 orders; **on 10,000 dollars it is not for him, the orders eat it.** It sits on a book of preferreds that made 2.2% a year in 2015 to 2018 and 10.2% in 2019 to 2021 (PFF), while a plain mix of 60% SPY and 40% IEF made 5.2 and 17.9%: a better way to hold preferreds, not a reason to hold them.
+
+## Results: 2015 to 2018, one run
+
+30 December 2026, on the head's "go". Every input cut at 31 December 2018. Output [`screen`](../notes/cross_asset-r04_screen.txt), readings and trials on made-up lines [`quant`](../notes/cross_asset-r04_quant.md). Three rows in `trials.csv`, four more for looks of the skeptic and the checker.
+
+**No drop line fires. The hard fill passes by 0.15 points with an error of 0.56, and that is luck, not support.**
+
+| Lead of (a) over all sisters, points a year | Figure | Recomputed | |
+|---|---|---|---|
+| 1. headline cost (0.41% a change) | **+1.50**, error 0.63 | +1.50 | needs 0.5 |
+| 1. hard fill (1.10% a change) | **+0.15**, error 0.56 | +0.13 | needs above zero |
+| 2. without the three best issuers | +1.20 | +1.19 | |
+| 3. middle of the day's range | +1.22 | +1.22 | |
+| 4. dividends all on file | +1.84 | +1.82 | |
+| Before costs; at twice the spread | +2.29; +0.72 | +2.28; - | shown beside |
+
+By year +1.48, +1.78, +1.74, +1.02; at the hard fill 0.00, -0.26, +1.11, -0.23. Best of 100 books by lot +0.19.
+
+| 2015 to 2018 | A year | Largest loss | Ratio over T-bills | 10,000 dollars became |
+|---|---|---|---|---|
+| **(a), the whole book** | 4.19% | -13.7% | 0.64 | 11,782 |
+| All sisters | 2.65% | -13.1% | 0.36 | 11,100 |
+| (a) at the hard fill | 2.35% | -14.2% | 0.31 | 10,973 |
+| PFF | 2.16% | -9.7% | 0.28 | 10,890 |
+| 60% SPY, 40% IEF | 5.12% | -10.6% | 0.59 | 12,205 |
+| SPY | 7.15% | -19.3% | 0.51 | 13,172 |
+| **(b), neutral, against PFF** | **-1.78%** | -11.8% | **-0.54** | 9,307 |
+| (b) at the hard fill | -9.87% | -34.8% | -2.37 | 6,605 |
+| **(c), neutral, only after volume in the one line** | **+1.78%** | -2.3% | **0.42** | 10,731 |
+| (c) at the hard fill | -0.15% | -2.9% | -0.40 | 9,940 |
+
+**The neutral forms are no find.** (b): 722 cases, +0.64% each before costs, -0.19% after. (c): 166 cases, +0.62% after costs with an error of 0.39 by months; 2016 made it, without its five best cases +0.15%. The fund's side was charged 0.17%, more than it costs; at 0.02% (arithmetic, not planned) (b) makes 0.93 and (c) 2.42% a year, T-bills made 0.82%.
+
+## The skeptic on the result
+
+[`Note`](../notes/cross_asset-r04_skeptic_result.md): **stands with limits.** He used the quant's engine.
+- **A sentence of the quant was wrong and is corrected in his note:** the next day does not run away from a late buyer by 0.37%. That is the mean of the rises alone; the true move is 0.1% a change. With a signal a day older the lead is still +1.20.
+- The hard fill is a fine on how much a line swings, dearest on wild days. In 2019 to 2021 it would judge the spring of 2020 as much as the idea.
+- *Attacked in vain:* favourable readings, the side of the spread (0.2 points), falling issuers, hidden market risk, the repair, reading ahead.
+
+## The recomputation
+
+[`Note`](../notes/cross_asset-r04_checker_result.md): own code from the plan, months linked 0.999 with the quant's. His first figure at the hard fill was -0.64: he had charged a second half spread. The plan's "0.75% a change" speaks for the quant's reading, and he says so. **But the sign of that line hangs on the reading.** No reading ahead in the trades; the repaired dividends use the whole life of a line, which must be mended before 2019 is opened.
+
+## What the next round should do
+
+Decision of the head: the one run on 2019 to 2021, or close.
+- *For:* a clean lead, recomputed, that no attack broke.
+- *Against:* the skeptic reckons 25 to 30 in 100 that all three conditions are met. A miss would most likely come from the hard fill in spring 2020 and refute nothing. A pass would give about 950 dollars a year on 63,000, for some 1,000 orders, on a book that earns less than a plain mix. The neutral form the owner looks for is not in it.
+- **The lead's advice: do not read, close as "not decidable for want of real bid and ask prices".** The years stay unread for a day on which quotes are there.
+
+## Feedback of the head
+
+**Verdict, 30 December 2026: not decidable.** The yearly returns of all books were computed again from the saved series and agree. 2019 to 2021 are not read.
+
+- *Good:* the lead corrected my direction with a test I had missed, repaired the dividends before he looked at a return, said what he had already seen, and advised against his own find. The best-prepared screen of the center so far.
+- *Weak:* the plan reckoned the hard fill at 0.75% a change and it came to 1.10; a sentence about it could be read in two ways, and on it hangs the sign. PFF's own cost was forgotten.
+- *What stands:* a swap into the cheapest sister gained 1.5 points a year before the question of the fill, in every one of four years. It is a better way to hold preferred shares, and no strategy for the owner: the neutral forms earned less than T-bills or hung on five cases.
+- *Where next:* things tied by nature and not by contract, traded where the spread is a tick: linked futures. That goes to `masters`.
+- *Where not:* another threshold or list for the sisters without bid and ask prices.
