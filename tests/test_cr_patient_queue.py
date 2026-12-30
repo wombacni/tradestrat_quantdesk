@@ -347,6 +347,86 @@ def test_the_slow_twin_agrees():
     assert n > 7000 and part > 80 and by_quote > 50
 
 
+def by_the_millisecond(quotes, trades, moment, sale, form, R):
+    """A second plain way, for whole hours: what is shown at every millisecond of the hour as one array, the largest within reach of each
+    by a moving window, trades one after the other. Raw files, published order. Gives cost, resting, taken, by a quote: sizes x bounds."""
+    t, b, bq, a, aq = (np.asarray(v) for v in quotes)
+    o = np.argsort(t, kind="stable")
+    t, b, bq, a, aq = t[o], np.round(b[o], 10), bq[o], np.round(a[o], 10), aq[o]
+    tt, tp, tv, sold = (np.asarray(v) for v in trades)
+    tp = np.round(tp, 10)
+    if sale:
+        b, bq, a, tp, sold = -a, aq, -b, -tp, ~sold
+    if t[0] > moment + R.first:
+        return None
+    sent, end = max(moment, int(t[0])) if t[0] > moment else moment, moment + R.wait
+    clock = np.arange(sent, end + 1)
+    at = np.searchsorted(t, clock, "right") - 1            # the last quote of every millisecond
+    B, Q_, A = b[at], bq[at], a[at]
+    new = np.diff(at, prepend=at[0]) > 0
+    k = np.flatnonzero((tt > sent) & (tt < end))
+    deals = [(int(tt[i]) - sent, tp[i], tv[i], bool(sold[i])) for i in k]
+    P0, mid, big = B[0], (B[0] + A[0]) / 2, len(clock)
+    pieces, P, arrive = [], P0, R.delay
+    for look in range(moment + R.look, end, R.look) if form == "F5" else []:
+        if B[look - sent] != P:
+            pieces.append((arrive, look - sent + R.delay, P))
+            P, arrive = B[look - sent], look - sent + R.delay
+    pieces.append((arrive, end - 1 - sent, P))
+    out = np.zeros((4, 2, 2))
+    for u, usd in enumerate(q.USD):
+        for bound in range(2):
+            size = usd / abs(P0)
+            left, paid, took, quote = size, 0.0, 0.0, 0.0
+            for T, last, P in pieces:
+                if left <= 1e-9 * size:
+                    break
+                if A[T] <= P:
+                    paid, took, left = paid + left * A[T], left, 0.0
+                    break
+                see = np.where(B == P, Q_, np.where(B < P, 0.0, -np.inf))
+                open_ = np.flatnonzero(see[T:last + 1] >= 0)
+                start = T + open_[0] if len(open_) else big                # from here on there is a queue to count
+                ahead = see[start] if start < big else np.inf
+                hits = np.flatnonzero(A[T + 1:last + 1] <= P)
+                cross = T + 1 + hits[0] if len(hits) else big
+                if bound == CAU:
+                    reach = pd.Series(see).rolling(2 * R.near + 1, center=True, min_periods=1).max().to_numpy()
+                    reach = np.where((see >= 0) & (np.arange(big) + R.near < big), reach, np.inf)
+                last_shown, done, level = start, start, ahead if start < big else None
+                for ms, x, amount, by_seller in deals:
+                    if ms <= T or ms > min(last, cross) or left <= 1e-9 * size:
+                        continue
+                    if x < P:
+                        paid, left = paid + left * P, 0.0
+                    elif x == P and by_seller and ms > start:
+                        if bound == CAU:
+                            if ms > done + 1:
+                                ahead = min(ahead, reach[done + 1:ms].min())
+                            done = max(done, ms - 1)
+                        else:
+                            for v in np.flatnonzero(new[last_shown + 1:ms]) + last_shown + 1:
+                                if see[v] < 0:
+                                    level = None
+                                else:
+                                    if level is None:
+                                        ahead = min(ahead, see[v])
+                                    elif level > 0:
+                                        ahead *= min(1.0, see[v] / level)
+                                    ahead, level = 0.0 if see[v] == 0 else ahead, see[v]
+                            last_shown = max(last_shown, ms - 1)
+                            level = None if level is None else level - amount
+                        mine = min(left, max(0.0, amount - ahead))
+                        ahead = max(0.0, ahead - amount)
+                        paid, left = paid + mine * P, left - mine
+                if cross < big and left > 1e-9 * size:
+                    paid, quote, left = paid + left * P, quote + left, 0.0
+            left = 0.0 if left <= 1e-9 * size else left
+            paid += left * A[-1]
+            out[:, u, bound] = (-1 if sale else 1) * (paid / size / mid - 1) + 2e-4 + 3e-4 * (took + left) / size, 1 - (took + left) / size, took / size, quote / size
+    return out
+
+
 def test_nothing_after_the_wait_changes_anything():
     g = np.random.default_rng(6)
     for _ in range(60):
@@ -376,6 +456,19 @@ def test_mirror_and_order_of_the_readings():
         assert (filled[:, :, 0] >= filled[:, :, 1] - 1e-9)[:, 0].all()                # F2: the small order is filled at least as far
         assert (filled[a["beyond"][ok], 0] == 1).all()                                # a trade beyond fills
         assert (filled[(~a["touched"] & ~a["beyond"] & ~a["takes"])[ok], 0] == a["crossed"][ok][(~a["touched"] & ~a["takes"])[ok], 0]).all()
+
+
+def test_the_way_by_the_millisecond_agrees():
+    g = np.random.default_rng(15)
+    for _ in range(150):
+        quotes, trades = book(g)
+        if quotes[0][0] > 5:
+            continue
+        x = q.replay(quotes, trades, 0, 3, 150, TINY)
+        for m, i, f in np.ndindex(3, 2, 2):
+            y = by_the_millisecond(quotes, trades, m * 150, bool(i), q.FORMS[f], TINY)
+            for v, k in zip(y, ("cost", "filled", "took", "crossed"), strict=True):
+                np.testing.assert_allclose(x[k][m, i, f], v, atol=1e-9, err_msg=k)
 
 
 # ------------------------------------------------------------------------------------------------- bars

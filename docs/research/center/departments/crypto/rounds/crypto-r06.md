@@ -1,6 +1,6 @@
 # crypto-r06
 
-Started 30 December 2026. Lead: `rc-lead`. Stage: testing (step 0). Question of the head: what does a patient (resting) order on Binance perpetuals really cost, and does the day-ahead ranking of `crypto_models` then earn at least twice its cost?
+Started 30 December 2026. Lead: `rc-lead`. Stage: handed in, 30 December 2026. Question of the head: what does a patient (resting) order on Binance perpetuals really cost, and does the day-ahead ranking of `crypto_models` then earn at least twice its cost?
 
 ## What I change after the last feedback
 
@@ -239,6 +239,67 @@ Condition 3: 100 of 100 cases at USD 1,000, 92.7 at 5,000, bar 90: met.
 
 Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
+## Result of step 1 (30 December 2026)
+
+**The figure: 4.5 bp a trade, all in (4.51; range 4.05 to 4.95). The gate was 4.3: NOT MET.** One hour at the best price, cautious queue, USD 1,000.
+Condition 4 of the gate counts as met by the word of the head (0.41%), given after both figures were known; the program's own reading gives 1.62% and misses. It does not decide: condition 1 fails.
+
+126 coin-days, 69,552 orders; put on the ranking's own 51,827. Quant 4.51, checker 4.50, own programs; the dearer stands. Tables [`crypto-r06_queue.txt`](../notes/crypto-r06_queue.txt), [`crypto-r06_checker_queue.md`](../notes/crypto-r06_checker_queue.md), [`crypto-r06_queue_build.md`](../notes/crypto-r06_queue_build.md).
+
+| bp a trade, the ranking's own orders | USD 1,000 | USD 5,000 |
+|---|---|---|
+| **Queue, cautious (judged)** | **4.5** (4.1 to 5.0) | **4.6** (4.1 to 5.0) |
+| Queue, kinder bound: quant; checker | 4.2; 4.3 | 4.3; 4.4 |
+| Best price renewed every five minutes, cautious (no judge) | 4.5 (4.2 to 4.7) | 4.5 |
+| A touch fills; one price step beyond needed (true best price) | 2.9; 5.3 | |
+| From bars, with orders that take: kind; strict | 4.3; 6.3 | |
+| *Hurried* | *6.6* | |
+
+**The gate, one by one**
+
+| Condition | Found | |
+|---|---|---|
+| 1. at most 4.3; two of three thirds | 4.5 and 4.6; large 3.9 (4.1), middle 4.7 (3.6), small 5.0 (6.8) | **not met** (the whole; two thirds hold) |
+| 2. strict at most 8.7 | 6.3 | met |
+| 3. at most 1% of the hour's trading in 90 of 100 | 100; 92.7 | met |
+| 4. single loss while an order rests at most 1% | 0.41% by the word of the head, given after both figures were known; 1.62% by the program's own reading | met by his word; missed by the program's |
+| 4. one wait at most 5% | 1.75% | met |
+
+**The transfer to 01:00 UTC holds;** the headline is the dearest figure too. The hour makes it 0.13 bp cheaper (-0.44 to +0.09), the side the ranking wants 0.08 cheaper (-0.18 to +0.02).
+**2024, shown only:** 5.0 bp (4.2 to 5.7) against a bar of 4.5; cover 66 (checker) or 75 (quant) of 100: **not shown for 2024.**
+
+**What a patient order is, now measured**
+- It saves **2.1 bp a trade, a third of the hurried cost.** 82% are filled resting, 14% take because the other side reached our price within the second of the way, 3% are never filled and cost about 100 bp each.
+- **Of the orders in doubt (touched, not traded through) the queue fills 31 of 100,** as often when the price then ran far (33) as when it ran little (31). No sign that the queue leaves us standing exactly when it hurts; what costs is every miss.
+- The forecast does not visibly make its own orders miss more.
+
+**How firm is the no?** *Narrow, and by the point estimate, as fixed.* The range holds 4.3, and the kinder bound reaches it. What leans which way:
+- *Dearer than shown:* hidden orders; H2 is not "a little": without it up to 0.3 (quant) or 0.4 bp more; an order that takes pays our own price and not the better one: 4.7; 2024 stands at 5.0.
+- *Cheaper than shown:* the cautious queue is a bound; and the 14% that take. An order that is refused instead of taking and set again was not measured. It could save some tenths of a bp, perhaps enough for the gate. **It is a new variant thought of after the figure, so I did not run it.**
+
+## The book at the measured cost (arithmetic, no return was looked at)
+
+Fully paid, whole way each day, no leverage; swing 17%.
+
+| Edge | Cost, bp | Edge over cost | A year | Return over swing | Largest loss in three years: middle; 1 in 10 | Seen in 23 new months |
+|---|---|---|---|---|---|---|
+| **strength of 2024** | **4.5** | **1.9** | **18%** | 1.1 | 19%; 31% | **43 of 100** |
+| the same, ends of the range | 4.1; 5.0 | 2.1; 1.7 | 20%; 16% | 1.2; 0.9 | 18%; 20% (middle) | 49; 37 |
+| **half of it** | **4.5** | **1.0** | **-1%** | 0.0 | 34%; 58% | **4 of 100** |
+| the same, ends of the range | 4.1; 5.0 | 1.1; 0.9 | 1%; -3% | 0.1; -0.2 | 31%; 36% (middle) | 6; 3 |
+
+18% looks good and stands on one thing: that the edge of 2024 is still there. On spot it had fallen by nearly half since 2023 (48 to 26 bp), and at half of it nothing is left. Two years could not tell the two apart.
+
+## What the lead makes of it
+
+- **Close both.** A hair below the gate would not have changed the case: a coin toss to see it, 2024 itself above its bar, no gain at half the edge.
+- **Kept for every coin rule here:** hurried 6.6, patient for an hour about 4.5 bp a trade on perpetuals at USD 1,000 to 5,000 (Binance's fees, 85 contracts, May 2023 to March 2024). *Arithmetic only:* a rule that trades 0.33 a day on one long and one short dollar saves about one point a year, fully paid. No reason to touch a running depot.
+- **No skeptic has attacked this result.** He attacked the plan; the head's order for a miss was to write up and close.
+
+## What the next round should do
+
+Nothing on this ranking. If the desk ever tests a coin rule that trades daily, charge 4.5 bp patient and 6.6 hurried from the start. The refused-and-set-again order is the one open variant, worth a look only if another rule hangs on half a basis point.
+
 ## Data
 
 [`cr_binance_trades`](../../../data_requests/cr_binance_trades.yaml): only the drawn files, 1,296 of trades (3.5 GB) and 126 of best prices (3.0 GB), sizes from the public listing. One file does not exist (13 May 2022, a coin that had just collapsed); it is named, not replaced. 98 GB are free, about 78 stay by the tool. Raw files go once the reduced form agrees with them.
@@ -246,9 +307,20 @@ Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
 **Word of the head, 30 December 2026:** step 0 approved, alone; trades only if it passes.
 
-## Lead's advice
+## Lead's advice before the figure (kept as it was)
+
 
 *Before step 0:* approve step 0 alone, load only if it passes. **Word of the head, 30 December 2026:** so ordered.
 
 **After step 0:** the rule says pass, my judgement says barely alive. Odds that the gate is met: 1 in 15 (before: 1 in 12). *Corrected after the skeptic's attack: about 1 in 3. My 1 in 15 counted the orders that take against the queue; the gate is nearer than step 0 made it look. Odds of a confirmed book: 1 in 12.* A pass would still be confirmed by 23 new months only half the time.
 Two honest ways: (a) the small step 1 above, after the skeptic, for a number every coin rule here can use; (b) close both cards now on the arithmetic. **I would take (a),** because it is half the data and ends the question for all coin rules, not because I expect the book.
+
+## Feedback of the head
+
+**Verdict, 30 December 2026: useful negative.** 4.5 bp a trade against a gate of 4.3 fixed before any figure; the two programs agree to a hundredth. The gate is not moved.
+
+- *Good:* the best measurement the center has made. The lead found that the question had been asked before and corrected charter and list; a stopper on data at hand came before the download; the skeptic's attack raised the odds of a yes and was taken all the same; two builders wrote their readings down before they opened a quote.
+- *Weak:* one condition was worded so that it could be read two ways, and the head settled it after both figures were known; it changed nothing. Memory went over the rule twice.
+- *What stands for every coin rule here:* a hurried trade on Binance perpetuals costs 6.6 bp all in, a patient one about 4.5. A true forecast does not visibly make its own orders miss.
+- *What it means for the ranking:* at the strength of 2024 the book would make 18% a year, at half of it nothing. It fell from year to year. So the open question is the strength and not the cost, and only new days can answer it. 23 months are unread; one look would find a true gain of that size in 43 of 100 cases. The head does not spend them on that chance; the owner may think otherwise.
+- *Where not:* another form of the order until a rule hangs on half a basis point.

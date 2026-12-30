@@ -1,0 +1,50 @@
+id: cr_patient_orders
+title: 'Measurement: what a patient order costs on coin perpetuals, and whether the day-ahead ranking of coins pays with it'
+family: machine_learning
+group: followups
+status: exploratory
+asset_class: crypto, USDT perpetuals on Binance
+horizon: one day held; orders rest one hour
+period: 2022-01-02 to 2024-12-31 (bars); single trades and quotes of 21 drawn days, May 2023 to March 2024
+tested_on: '2026-12-30'
+idea: >-
+  The learned day-ahead ranking of coins (crypto_models) died of the cost of hurried trades. Let its orders rest one hour at the best price, take the rest at the market, and measure the cost in all with a real place in the queue.
+  Gate fixed before any figure: at most 4.3 bp a trade, which is half the ranking's edge at the strength of 2024.
+idea_source: own results crypto_models, ml_coin_day_rank and N28 of search_crypto_other; Albers and others 2025 (excerpt)
+reason: Traders in a hurry pay the spread and the higher fee; against it, a resting order is filled when the price comes against it and missed when it runs away.
+data: ext/crypto_archive (five-minute bars of perpetuals), ext/cr_binance_trades (single trades and best prices, 126 coin-days drawn by lot), stored forecasts of crypto_models
+data_read:
+- crypto_base/dev, five-minute bars of perpetuals | 2022-01-01 to 2024-12-31 | cost of the ranking's own orders, no return of a rule
+- ext/cr_binance_trades, 126 coin-days | 2023-05-20 to 2024-03-18 | fills by place in the queue
+- 'left unread for this ranking: 2025 and 2026 | - | not opened'
+locked_read: none; 2025 and 2026 stay unread for this ranking
+benchmark: the same orders taken at the market at once (6.6 bp a trade)
+headline:
+  value: 4.51
+  lo: 4.05
+  hi: 4.95
+  metric: cost of a trade in all, bp, one hour at the best price, cautious queue, USD 1,000 (range 5 to 95%); gate 4.3
+plain: >-
+  Patient orders cut the cost of trading coin futures by about a third. That was not quite enough: our daily coin ranking would still give up half of its edge in costs, so we do not trade it.
+result: >-
+  Kind reading from bars (a touch fills) 3.3 bp, with orders charged that would take 4.3; strict (traded through) 5.9 to 6.3; by the queue 4.5 (USD 5,000: 4.6; kinder bound 4.2 to 4.3); hurried 6.6. 82% are filled resting, 14% take on arrival, 3% are missed and cost about 100 bp each.
+  The queue fills 31 of 100 orders that were touched and not traded through. The ranking's hour and side change nothing visible. 2024 alone 5.0 against 4.5, not shown.
+  At 4.5 bp the fully paid book would make 18% a year at the edge of 2024 and -1% at half of it, swing 17% (arithmetic).
+verdict: >-
+  Gate not met, narrowly: 4.5 against 4.3, the range holds the gate. No book, cr_patient_day_rank closed with it. The condition on the largest single loss while an order rests counts as met (0.41%) by the word of the head, given after both figures were known; the program's own reading gives 1.62% and misses.
+failure_class: costs
+trials: 14
+reopen_if: >-
+  The ranking is shown on new days to have kept the edge of 2024 or more; or another rule hangs on half a basis point, then first the order that is refused instead of taking and set again (not measured, thought of after the figure).
+notes: >-
+  Ten months of quotes, one exchange, nobody's own fill; hidden orders are not seen. Two programs, 4.51 and 4.50. N28 (27 December, spot, bars, equal fees) had found patient orders dearer than hurried ones; here the fee gap of 3 bp turns that round. trials: six forms on bars, eight thetas.
+sources:
+- docs/research/center/departments/crypto/rounds/crypto-r06.md
+- docs/research/center/departments/crypto/notes/crypto-r06_step0.txt
+- docs/research/center/departments/crypto/notes/crypto-r06_queue.txt
+- docs/research/center/departments/crypto/notes/crypto-r06_checker_queue.md
+- docs/research/center/departments/crypto/notes/crypto-r06_skeptic_plan.md
+- docs/research/next-level/data/cr_binance_trades.md
+links:
+  code: scripts/research/center/crypto/r06_queue.py
+  result: docs/research/center/departments/crypto/rounds/crypto-r06.md

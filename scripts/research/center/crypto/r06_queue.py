@@ -372,11 +372,17 @@ def read_day(root, symbol, day):
     import pyarrow.parquet as pq
     import r06_load as load
 
-    def cols(kind, names):
-        t = pq.read_table(load.reduced_path(root, load.key_of(symbol, kind, day)), columns=names)
-        return [t.column(n).to_numpy() for n in names]
-    return (cols("bookTicker", ["transaction_time", "bid_price", "bid_qty", "ask_price", "ask_qty"]),
-            cols("aggTrades", ["time", "price", "quantity", "buyer_is_maker"]))
+    def cols(kind, names, take=slice(None)):
+        f = load.reduced_path(root, load.key_of(symbol, kind, day))
+        for n in names:                                                       # one column at a time, for the memory
+            yield pq.read_table(f, columns=[n]).column(0).to_numpy()[take]
+    t = next(cols("bookTicker", ["transaction_time"]))
+    o = np.argsort(t, kind="stable") if (np.diff(t) < 0).any() else np.arange(len(t))
+    t = t[o]
+    o = o[np.append(t[1:] != t[:-1], True)]                                   # last quote of each millisecond, as `sides` would do (1)
+    del t
+    return (list(cols("bookTicker", ["transaction_time", "bid_price", "bid_qty", "ask_price", "ask_qty"], o)),
+            list(cols("aggTrades", ["time", "price", "quantity", "buyer_is_maker"])))
 
 
 def draw(fallen=()):
@@ -673,10 +679,12 @@ def figures(y, R, days, say=print, draws=5000):
     e = uneven(R, days)
     four = e["single"] <= .01 and max(e["wait by the mean coin"], e["wait by the missed orders"]) <= .05
     say(f"  4. largest single loss {100 * e['single']:.2f}% against 1 (of orders not filled {100 * e['single, not filled']:.2f}%); one wait {100 * e['wait by the mean coin']:.2f}% (mean coin), {100 * e['wait by the missed orders']:.2f}% (missed orders) against 5: {'met' if four else 'NOT met'}")
+    say("     Word of the head, AFTER both figures were known: an order rests until it is filled, so the figure of orders not filled counts and the condition is met. The program judges by its own reading, written before.")
     first_ = good["dearest"] if j["fails"] else good["headline"]
     met = first_ and strict <= 8.7 and three and four
     word = "NOT MET" if not met else "MET, TRANSFER NOT SHOWN" if j["unclear"] and not good["dearest"] else "MET" + (", at the dearest figure too" if good["dearest"] else "")
     out["gate"] = word
+    say(f"  Conditions one by one: 1 {'met' if first_ else 'NOT met'}, 2 {'met' if strict <= 8.7 else 'NOT met'}, 3 {'met' if three else 'NOT met'}, 4 {'met' if four else 'NOT met'} (by the word of the head {'met' if e['single, not filled'] <= .01 and max(e['wait by the mean coin'], e['wait by the missed orders']) <= .05 else 'NOT met'})")
     say(f"  Judged: {'dearest' if j['fails'] else 'headline'}. {word}. Dearest figure {1e4 * j['dearest']:.2f} bp" + (", transfer to 01:00 not shown" if j["unclear"] else ""))
     lo, hi = np.nanquantile(head["figure"][1:], [.05, .95])
     say("\nTHE BOOK, fully paid, whole way, no leverage; arithmetic, no return was looked at\n" + the_book({"headline": head["figure"][0], "dearest": j["dearest"], "low end": lo, "high end": hi}).to_string(index=False))

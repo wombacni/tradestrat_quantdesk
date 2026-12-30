@@ -2,15 +2,16 @@
 
 ## Resume here
 
-Round `events_flow-r03` is handed in for `result_review` (30 Dec 2026). Nothing runs, no member is active. Page: `rounds/events_flow-r03.md`.
-- Result: form A not dropped, not shown (0.42% a month over bills, t 1.84, Sharpe ratio 0.55 against 0.75); calm shares on the same days earned as much. Skeptic: stands with limits. Checker: agrees, 0.37 to 0.42 by one point the plan left open.
-- Files: draft entry `entries/ef_deal_pins.yaml` (for all three cards), notes `events_flow-r03_*`, code `deal_pins.py`, `deal_pins_test.py`, `check_deal_pins.py`, settings `config/research/ef_deal_pins.yaml`, rows in `trials.csv`; daily series in the store, `nl_results/center/ef_deal_pins/`.
-- Next: the head's verdict. No second version, no year from 2010 on without his word.
+Round `events_flow-r05`, stage `scouting`, opened 30 Dec 2026, 16:50 UTC (deposits of Ethereum tokens to exchanges). Page: `rounds/events_flow-r05.md`. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/events5`.
+- Running: `rc-data` (contracts and wallets, writes `notes/events_flow-r05_wallets.md` and `_contracts.csv`), `rc-scout` (sizes, writes `notes/events_flow-r05_sizes.md`), lead (count of coins by week, `notes/events_flow-r05_count.txt`).
+- No return after a deposit may be looked at. No data file of Amazon's bucket is read before the head approves `data_requests/ef_eth_flows.yaml`.
+- Next: join coins and contracts, request, chances, cards, report.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 16:50 UTC, lead: round 5 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, lead: skeptic and checker back, result, entry, cards, trial rows written; round handed in.
 - 30 Dec 2026, quant: run done once, counts found again; lead: skeptic and checker called.
 - 30 Dec 2026, lead: head's go, quant started.

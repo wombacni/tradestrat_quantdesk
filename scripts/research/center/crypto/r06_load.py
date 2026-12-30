@@ -273,14 +273,39 @@ def write_reduced(kind: str, body: bytes, part: Path, day: str, rows: int = CHUN
     return s
 
 
+class Window:
+    """Rows of a parquet table from front to back, held one piece at a time."""
+
+    def __init__(self, table: Path, rows: int = CHUNK):
+        f = pq.ParquetFile(table)
+        self.names, self.n = f.schema_arrow.names, f.metadata.num_rows
+        self.batches = f.iter_batches(batch_size=rows)
+        self.held = {n: np.empty(0, t) for n, t in zip(self.names, self._types(f), strict=True)}
+        self.start = 0
+
+    @staticmethod
+    def _types(f):
+        return [t.to_pandas_dtype() for t in f.schema_arrow.types]
+
+    def get(self, a: int, b: int) -> dict[str, np.ndarray]:
+        """Rows a to b - 1; `a` may not go back before the `a` of the call before."""
+        parts = {n: [v[a - self.start :]] for n, v in self.held.items()}
+        have = len(parts[self.names[0]][0])
+        while have < b - a:
+            batch = next(self.batches)
+            for n in self.names:
+                parts[n].append(batch.column(n).to_numpy(zero_copy_only=False))
+            have += batch.num_rows
+        self.held, self.start = {n: np.concatenate(v) for n, v in parts.items()}, a
+        return {n: v[: b - a] for n, v in self.held.items()}
+
+
 def verify(kind: str, body: bytes, table: Path, rows: int = CHUNK) -> None:
-    """Reads the table back against the zip. Trades: rows, sum of quantity, first and last row.
-    Quotes: the series rebuilt from the table equals the zip at every row."""
-    red = pq.read_table(table)
-    if red.schema.names != SCHEMA[kind].names:
+    """Reads the table back against the zip, both in pieces. Trades: rows, sum of quantity, first
+    and last row. Quotes: the series rebuilt from the table equals the zip at every row."""
+    red = Window(table, rows)
+    if red.names != SCHEMA[kind].names:
         raise ValueError("table: unexpected columns")
-    red = {n: red.column(n).to_numpy() for n in red.schema.names}
-    n_red = len(next(iter(red.values())))
     lines = ca.count_rows(body)
     seen, used, total, first, last, before = 0, 0, 0.0, None, None, None
     for f in chunks(body, kind, rows):
@@ -297,24 +322,30 @@ def verify(kind: str, body: bytes, table: Path, rows: int = CHUNK) -> None:
         v = np.column_stack([d[c] for c in QUOTE])
         mask = changed(v, before)
         before = v[-1].copy()
-        at = used + np.cumsum(mask) - 1  # the row of the table that stands at each row of the zip
-        used += int(mask.sum())
-        if used > n_red or any((red[c][at] != d[c]).any() for c in QUOTE):
+        new = int(mask.sum())
+        if used + new > red.n:
             raise ValueError("rebuilt quotes differ from the zip")
-        if any((red[c][at[mask]] != d[c][mask]).any() for c in d):
+        lo = max(used - 1, 0)  # the last row of the piece before still stands at the first rows
+        got = red.get(lo, used + new)
+        at = used - lo + np.cumsum(mask) - 1  # the row of the table that stands at each row
+        used += new
+        if any((got[c][at] != d[c]).any() for c in QUOTE):
+            raise ValueError("rebuilt quotes differ from the zip")
+        if any((got[c][at[mask]] != d[c][mask]).any() for c in d):
             raise ValueError("a row of changed quotes differs from the zip")
     if seen != lines:
         raise ValueError(f"rows read and lines in the zip differ ({seen} against {lines})")
     if kind == "bookTicker":
-        if used != n_red:
+        if used != red.n:
             raise ValueError("table has rows the zip does not give")
         return
-    if n_red != lines:
-        raise ValueError(f"row count differs ({n_red} against {lines})")
-    if not np.isclose(red["quantity"].sum(), total, rtol=1e-9, atol=1e-9):
+    if red.n != lines:
+        raise ValueError(f"row count differs ({red.n} against {lines})")
+    whole = Window(table, rows).get(0, red.n)  # trade days are small
+    if not np.isclose(whole["quantity"].sum(), total, rtol=1e-9, atol=1e-9):
         raise ValueError("sum of quantity differs")
     for k in SCHEMA[kind].names:
-        if red[k][0] != first[k] or red[k][-1] != last[k]:
+        if whole[k][0] != first[k] or whole[k][-1] != last[k]:
             raise ValueError("first or last row differs")
 
 
@@ -618,6 +649,15 @@ def verdict(rows: list[dict]) -> dict:
     }
 
 
+def read_columns(path: Path, names: list[str] | None = None) -> pd.DataFrame:
+    """A table read a column at a time and not copied together: the largest quote day would
+    otherwise stand in memory more than twice."""
+    names = names or pq.read_schema(path).names
+    cols = {n: pq.read_table(path, columns=[n]).column(0).to_numpy() for n in names}
+    pa.default_memory_pool().release_unused()
+    return pd.DataFrame(cols, copy=False)
+
+
 def check(root: Path, store: Path, draw: pd.DataFrame, say=print) -> dict:
     root = Path(root)
     ledger, bars = ca.Ledger(root), Bars(store)
@@ -629,10 +669,9 @@ def check(root: Path, store: Path, draw: pd.DataFrame, say=print) -> dict:
         if not all(done(root, k, ledger) for k in keys.values()):
             open_.append(i)
             continue
-        t = pd.read_parquet(reduced_path(root, keys["aggTrades"]))
-        q = pd.read_parquet(
-            reduced_path(root, keys["bookTicker"]), columns=["transaction_time", *QUOTE]
-        )
+        t = q = None  # the day before goes first
+        t = read_columns(reduced_path(root, keys["aggTrades"]))
+        q = read_columns(reduced_path(root, keys["bookTicker"]), ["transaction_time", *QUOTE])
         st, sq = (ledger.seen[keys[k]]["stats"] for k in KINDS)
         stored = bars.day(x.symbol, day)
         r = {"day": day, "symbol": x.symbol, "third": x.third, "trial": i in trial}

@@ -211,8 +211,12 @@ rounds:
   closed: '2026-12-30T14:59:39+00:00'
 - id: crypto-r06
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-30T14:59:39+00:00'
+  outcome: useful_negative
+  feedback: A patient order on coin perpetuals costs 4.5 bp a trade all in, a hurried one 6.6; the day-ahead ranking
+    needed 4.3 and stays closed, 2025 and 2026 unread for it.
+  closed: '2026-12-30T16:49:51+00:00'
 - id: events_flow-r04
   department: events_flow
   stage: closed
