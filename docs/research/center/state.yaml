@@ -253,3 +253,7 @@ rounds:
   feedback: 'Our cost for the four largest index funds was too high, but it killed no good rule: 47 verdicts stay,
     and the intraday band shows no visible gain even before costs since its paper came out in May 2024.'
   closed: '2026-12-30T16:43:55+00:00'
+- id: events_flow-r05
+  department: events_flow
+  stage: scouting
+  started: '2026-12-30T16:45:08+00:00'
