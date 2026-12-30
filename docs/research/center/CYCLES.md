@@ -3,6 +3,35 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4, review: 30 December 2026, eight rounds closed
+
+**No new strategy, no locked year spent.** Three screens ran, five rounds ended at the count. Two rounds are open (`crypto-r06`, `models-r06`).
+
+| Round | Question | Answer |
+|---|---|---|
+| `models-r05` | The recipe of the coin ranking on US shares since 1999? | Too small after 2005 by the sources: ratio under 0.5, liquid or thin |
+| `events_flow-r03` | Takeovers seen in the price alone? | 7.8% a year 1999 to 2009, largest loss 13%, but calm shares without a jump did as well |
+| `cross_asset-r04` | Two prices for one thing? | The cheapest preferred share of an issuer led by 1.5 points a year; nothing left at poor fills |
+| `masters-r04` | Spreads inside commodity chains? | The state of the store does not tell a gap that closes from one that widens |
+| `momentum-r04` | Funds that must trade before the close? | Chip shares ran on by 9 bp, but no further when the funds were larger |
+| `cross_asset-r05` | The Passed parts on top of an index? | 1 to 1.7 points a year ahead, all of it borrowed, not provable in 25 years |
+| `momentum-r05` | Strength with and without attention? | Nobody has measured a size; nothing loaded |
+| `events_flow-r04` | Shares thrown out of an index? | Withdrawn, a repeat; the head's fault |
+
+**What the cycle taught**
+
+1. **The bar in one figure:** to show a Sharpe ratio of 0.75 in twelve years four times out of five, a rule needs a true one of about 1.0 after costs. Asked first, this question ends most ideas in an hour.
+2. **The comparison that hurts belongs inside the rule.** Calm shares without a takeover, sister lines, the size of the funds: each time the plain figure looked good and the comparison took the story away.
+3. **More years did not bring more strategies.** The bought prices since 1998 made questions decidable; the answers were no. That is what they were bought for.
+4. **Directions of the head need the search too.** One was a repeat, one named a measurement as missing that had been made.
+5. **A fault in data came to light by using them:** redemptions with the wrong sign in the fund reports to early 2024.
+
+**What changes**
+
+- A round begins with one line: which source or measurement gives a true ratio near 1, or which cost could fall.
+- Two such lines are open now: the day-ahead ranking of coins if patient orders are cheap enough, and the published stock signals taken together instead of one by one.
+- `momentum`, `masters`, `events_flow` and `cross_asset` rest until such a line exists for them.
+
 ## Cycle 4: opened on 30 December 2026
 
 **What changes at the start, by the new head.** The departments keep their names and files; what they do is cut by ground, as the old head proposed. Everything starts on the bought US prices, because only there are enough years.
