@@ -12026,7 +12026,7 @@ entries:
     Whole book 4.19% a year, largest loss -13.7%, ratio 0.64 over T-bills; holding all 2.65%, PFF 2.16%, 60% SPY and 40% IEF 5.12%, SPY 7.15%. Neutral form against PFF -1.78% a year (largest loss -11.8%, ratio -0.54), hard fill -9.87%; the same only after volume in the one line +1.78% (-2.3%, 0.42), hard fill -0.15%.
   verdict: >-
     Screened, no tier. None of the four drop lines fired, the hard fill only by 0.15 points, which is luck. Recomputed with own code (+1.50, +0.13). These years had been seen before the plan and support nothing. The neutral forms are not shown. Head, 30 December 2026: closed as not decidable; 2019 to 2021 stay unread, because the sign hangs on the fill and no bid and ask prices are in the store.
-  failure_class: untradable_fill
+  failure_class: not_testable
   trials: 7
   reopen_if: Real bid and ask prices of preferred shares come into the store, so that the fill need not be assumed.
   notes: >-
