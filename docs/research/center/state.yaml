@@ -215,5 +215,13 @@ rounds:
   started: '2026-12-30T14:59:39+00:00'
 - id: events_flow-r04
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-30T15:16:06+00:00'
+  outcome: repeat
+  feedback: 'Withdrawn before it began: shares thrown out of an index had been dropped twice (ev04, LT42); the head''s
+    own direction, no work was spent.'
+  closed: '2026-12-30T15:16:50+00:00'
+- id: cross_asset-r05
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-30T15:16:50+00:00'

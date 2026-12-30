@@ -10,13 +10,7 @@
 
 ## Current direction
 
-**Round 4 (head, 30 December 2026): what the index funds had to throw out.** A company that shrinks falls out of the S&P 500 or out of the thousand largest. Funds that copy the list sell it at any price around a known day; nobody has to buy. Practitioners report that such shares beat the market for years afterwards (Research Affiliates sells a fund on it: read them as sellers), older papers report a rebound within months. The desk looked at index changes only from 2007 or 2016 on and without most of the vanished companies. `ext/sharadar` has every removal since 1998 with the prices of those that died later.
-
-1. **Two lists:** (a) the true removals from the S&P 500, takeovers and mergers taken out by what was known on the day; (b) a much larger one built by our own rule, shares that fall out of the largest 500 or 1,000 by dollars traded or by the best stand-in for size there is, with a band.
-2. **The condition that has to tell two kinds apart:** thrown out because it was forgotten, or because it is dying. What marks the end of forced selling (volume far above normal around the day, then drying up; the fall inside the weeks before the day against the fall of the year before), and what marks a company on its way to nothing.
-3. **Against whom:** not only against SPY. A fallen share is a small, cheap, wild loser: compare it with shares that fell as much and are as large and were NOT on a list. Without that lead there is no index effect, only an old one.
-
-Held one to three years in many small fixed stakes, long only; beside it hedged with an index. High return is the aim, a largest loss up to 50% stops nothing. Years: design on 1999 to 2009, one confirming run on 2010 to 2021 (say what the desk has seen of them), 2022 on closed.
+**Round 4 (head, 30 December 2026) was withdrawn on the day it was given out: a repeat, and the head's own fault.** Shares thrown out of an index: `ev04` (+1.6 points a year, t 0.3) and `LT42` (3.8 points a year behind small value, largest loss 69 against 46%) had dropped it, and the seller of the idea himself finds no lead in the last ten years. The department rests.
 
 **After round 3 (head, 30 December 2026): the department rests until there are dated deal documents.** Takeovers can be seen from price and volume alone (91 of 100), but calm shares without a jump earned as much on the same days (`ef_deal_pins`), so there is no sign of a pay for waiting. No other wait, exit or number of places on the same prices. The daily bills of `ext/french` are rounded: use them for means over many years, not for single years.
 

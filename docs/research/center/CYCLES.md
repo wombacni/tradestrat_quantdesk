@@ -16,7 +16,8 @@ change and why, what the owner has to decide.
 | `momentum` | instead: funds that must trade one share before the close (some 800 leveraged funds started since 2022) | days with a large order, to be counted; design to 2024, one read of 2025 and 2026 |
 | `masters` | spreads inside one commodity chain: refining and crushing margins, near against far delivery, grades | long years, small number of chains that move together; to be counted first |
 | `crypto` | what a patient order costs, for the day-ahead ranking that died of 16 bp a day | edge 20 to 38 bp a day, three years of daily bets: decidable if the cost falls under 10 bp |
-| `events_flow` | second round: shares the index funds had to sell | 10 to 20 true removals a year, some 100 by an own list; lead over the market perhaps 5 points a year with a swing near 12: error 2.5 over 23 years; to be counted first |
+| `events_flow` | second round (shares the index funds had to sell) withdrawn before the start: `ev04` and `LT42` had dropped it | |
+| `cross_asset` | second round: the Passed parts stacked on an index core | parts hardly linked, coin years only from 2021: history describes, days to come decide |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 
