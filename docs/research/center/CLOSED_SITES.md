@@ -1,0 +1,19 @@
+# Sites that are closed to us
+
+One list for all departments, joined on 30 December 2026 by `masters-r06` from the notes of the rounds. A site stands here because robots.txt or the terms bar programs, because it refused once, or because its terms lie behind a bot check. It is not opened again, and neither are copies, mirrors or archived versions of it. A search summary may be quoted and is marked as such.
+
+**Every brief to a scout names this file.** Whoever meets a new refusal adds the site here and says so in the hand-in.
+
+- arXiv: export.arxiv.org whole; arxiv.org/api and /search. Allowed at arxiv.org only: /abs /pdf /html /list, 15 seconds apart.
+- ssrn.com nber.org cepr.org sciencedirect.com mdpi.com researchsquare.com pmc.ncbi.nlm.nih.gov core.ac.uk cambridge.org spglobal.com
+- alphaarchitect.com aqr.com cfainstitute.org seekingalpha.com medium.com all substack sites risk.net meketa.com cfr.pub equibles.com businessperspectives.org
+- sec.gov cftc.gov cmegroup.com ice.com eia.gov interactivebrokers.com imf.org dmo.gov.uk aft.gouv.fr dt.mef.gov.it asic.gov.au OCC (theocc.com) FINRA jpx.co.jp
+- kalshi.com polymarket.com binance.com (www, developers, fapi) coinbase.com pages, bitmex.com kraken.com kucoin.com bitget.com mexc.com gate.com gatedata.org bithumb.com bitstamp gemini
+- app.hyperliquid.xyz stats-data.hyperliquid.xyz docs.trade.xyz app.trade.xyz paragon.trade dune.com theblock.co messari.io blockworks cryptoslate.com coindesk.com defillama.com tokenomist.ai dydx.foundation support.coingecko.com farside.co.uk
+- direxion.com graniteshares REX Tradr artemis.bm sbai.org twse.com.tw tpex.org.tw
+- universities: acfr.aut.ac.nz academicweb.nd.edu repositorio.ucp.pt run.unl.pt novaresearch.unl.pt research.tilburguniversity.edu mpra.ub.uni-muenchen.de ageconsearch.umn.edu arefiles.ucdavis.edu ink.library.smu.edu.sg research-information.bris.ac.uk centaur.reading.ac.uk digitalcommons.fairfield.edu pureadmin.qub.ac.uk openaccess.city.ac.uk research-api.cbs.dk livrepository.liverpool.ac.uk ucd.ie ifo.de research.aalto.fi aaltodoc.aalto.fi fbe.unimelb.edu.au drops.dagstuhl.de repository.upenn.edu deepblue.lib.umich.edu dash.harvard.edu tuprints utupub.fi tdr.lib.ntu.edu.tw jyx.jyu.fi link.springer.com fraser.stlouisfed.org
+- bankofcanada.ca bundesbank.de
+
+**`binance.com` does not mean the archive:** `data.binance.vision` is open under its own terms ([data sheet](../next-level/data/crypto_archive.md)).
+
+**Slips against this list, found by the head on 30 December 2026.** `binance.com` was closed on 29 December (`cross_asset-r03`: the terms page answers with a bot check). `crypto-r06` and `crypto-r07` read fee pages there on 30 December, because robots.txt allows them and nobody had told them of the closing. The fee figures of the two rounds rest on these pages; no verdict does. From now on fees of Binance are quoted from search summaries or from the contract's own trades. The head read one paper at `bankofcanada.ca` the same evening, before the site refused the scouts.

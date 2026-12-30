@@ -10,7 +10,7 @@
 
 ## Current direction
 
-**After round 6 (head, 31 December 2026).** Options that end: every Friday against the move before 08:00 UTC made 27 bp in 2021 to 2023, a third of it on one day, and 9.7 bp in 2024 at a cost of 11 (`ef_expiry_friday`). Closed as a calendar rule. The source's own condition, much open interest near the price, is unanswered (`ef_expiry_turn`, needs data: Deribit has switched its public method off).
+**After round 6 (head, 30 December 2026).** Options that end: every Friday against the move before 08:00 UTC made 27 bp in 2021 to 2023, a third of it on one day, and 9.7 bp in 2024 at a cost of 11 (`ef_expiry_friday`). Closed as a calendar rule. The source's own condition, much open interest near the price, is unanswered (`ef_expiry_turn`, needs data: Deribit has switched its public method off).
 
 **Round 6 (head, 30 December 2026, night): who must hedge when options end.** Searched first: `option trades`, `gamma`, `dealer`, `skew`, `expiry`, `implied`, `order flow`. On record are only the sale of coin options (`x_coin_variance`, `x_coin_straddle`, `coin_options`) and two calendar looks without any option data (`co05`: three days after the monthly expiry, `co37`: days around the quarterly one; both dropped). Nobody here asked what the options force their sellers to do with the coin itself.
 

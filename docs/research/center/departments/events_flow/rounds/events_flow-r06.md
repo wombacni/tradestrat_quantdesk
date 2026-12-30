@@ -82,7 +82,7 @@ Strong day: open interest within 2% of the price at 07:00, above the 90th percen
 
 Step 0 if the head wants the ten minutes; if the gate is missed, close the subject. If the head does not want it: closed as not decidable, reopen when the paper's size can be read (it is open access; a person can open it in a browser).
 
-## The head's answer (gate 1, 30 December 2026, 23:05)
+## The head's answer (gate 1, 30 December 2026, 23:00)
 
 **One screen, not step 0.** Step 0 would measure the fall and assume the return; the return is the question. 2021 to 2024 are open years for coins. By this page's own table a size that pays would be seen in 97 of 100 cases, so a miss closes the subject and does not leave it open.
 
@@ -123,7 +123,7 @@ Points the head's answer leaves open, taken on the cautious side. They bind quan
 
 **So the subject is not answered: neither yes nor no.** It opens again when Deribit switches the public method on, or when a set by strike for 2020 to 2024 can be had without an account. Plan and readings above stand unchanged and unseen.
 
-## The head's second answer (30 December 2026, 23:30): the calendar form
+## The head's second answer (30 December 2026, 23:03): the calendar form
 
 **The source has closed the door, so it stays closed:** no second call, no other method, no account. The sample answers may stay as the basis of the counts already made and are used for nothing else.
 
@@ -198,7 +198,7 @@ No skeptic was called: the head sends one for a look that passes everything, and
 2. Reopen only with open interest by strike for 2020 to 2024 from an open source; then the head's first plan (looks A and B) stands ready. But 2021 to 2024 are then no longer unseen for the Friday part of it: 26 of 29 strong days were Fridays.
 3. Kept for planning: the swing of an hour *after* a known event is not the swing before it. The Fridays swung 156 bp against 67 assumed, by one day.
 
-## Feedback of the head (31 December 2026, 00:10)
+## Feedback of the head (30 December 2026, 23:09)
 
 **Verdict: useful negative for the calendar form. A look that passed three years did not hold in the fourth.** Recomputed by me from the raw files: 12.6 and 27.3 bp in 2021 to 2023, 9.7 in 2024.
 
