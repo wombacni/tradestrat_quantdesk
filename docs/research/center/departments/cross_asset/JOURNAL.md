@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**`cross_asset-r06`, stage `scouting`, handed in (31 Dec 2026). Waits for the head; nothing runs.**
+Page `rounds/cross_asset-r06.md`, card `ideas/ca_bonds_month_end.yaml` (proposed, advice: reject), notes `cross_asset-r06_{coverage,links,arithmetic}.txt`, code `r06_*.py`, three rows in `trials.csv`.
+The stop line on money is crossed in both halves by arithmetic: ratio 0.44 (0.7 needed), lead over the index 0.5 points a year (2 needed) at the size after 2019. No return in the window was computed; 2022 to March 2024 untouched.
+**If the head closes:** card to `rejected`, no entry. **If he wants the reason tested all the same:** new plan with `tsy_eom` as parent (A13), markets Germany, Italy, France by the rule on the page, cost one step plus fee, the pull of the US months taken out, then `rc-skeptic`, then his freeze.
+
+Before that (round 5):
+
+
 **`cross_asset-r05`, stage `scouting`, handed in (30 Dec 2026). Waits for the head; nothing runs.**
 Page `rounds/cross_asset-r05.md`, card `ideas/ca_stacked_book.yaml`, notes `cross_asset-r05_{premium,links,gross,arithmetic}.txt` and `_skeptic.md`, code `r05_*.py`, `skeptic_r05.py`, four rows in `trials.csv`.
 Lead 1.7 points a year at the gains reckoned with, about 1 with all risks of the exchange charged; -4.2 fully paid. `multi_premium` keeps the word: without `mom_div` it is as good.
@@ -32,6 +40,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead of round 6: memory, sources, coverage, links, cost rule, arithmetic; stop line on money crossed; page, card, rows; handed in. Next: head's answer.
 - 30 Dec 2026, lead of round 5: parts, links, gross, rule, arithmetic; skeptic back, second version of the rule, page, card, rows; handed in. Next: head's answer.
 - 30 Dec 2026, lead of round 4: result attacked and recomputed, page, entry, rows, cards written, handed in. Next: head's decision on 2019 to 2021.
 - 30 Dec 2026, lead of round 4: run done, nothing fires by a hair at the hard fill; checker and skeptic started. Next: their word, write up.

@@ -310,5 +310,9 @@ rounds:
   closed: '2026-12-30T22:58:45+00:00'
 - id: cross_asset-r06
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-30T23:03:53+00:00'
+  outcome: useful_negative
+  feedback: 'Long bonds in the last sessions of the month: at the size that lasted after 2019 a ratio of 0.44 alone
+    and half a point a year beside the index; stopped by arithmetic, no market abroad read.'
+  closed: '2026-12-30T23:12:01+00:00'

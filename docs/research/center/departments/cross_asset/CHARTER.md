@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 6 (head, 31 December 2026): the department rests.** Long bonds at the end of the month: at the size that lasted after 2019 a ratio of 0.44 alone and half a point a year beside the index (`ca_bonds_month_end`, stopped by arithmetic). No bonds by the calendar any more, in no country.
+
 **Round 6 (head, 31 December 2026): who must buy long bonds at the end of the month.** A tested rule, taken up again for one reason: its verdict hung on a cost that looks wrong. `tsy_eom` (long US government bonds for the last 2 to 5 sessions of a month) made 0.71 per unit of swing in 2002 to 2018 and 0.44 in 2019 to 2026, and was called falsified because four foreign markets together had t 1.15 with 1.5 needed. The British (3.8) and the Canadian future (4.9) confirmed it; the Swiss one was charged 0.83% a month, 25 price steps a side, and pulled the whole under the line; without it t is 3.6, before costs 4.2. The result page itself says "probably too high, but not shown". Its entry reopens for bond markets nobody has loaded.
 
 1. **The chain.** Bond indices let short papers drop out and take new long ones in at the last price of the month. Funds that follow them and insurers measured against them must buy length on that day whatever the price. Those who know it buy a few days before. So the pay is for whoever holds the bonds before the forced buyers come, and nothing should be there on other days, in markets whose index is changed daily, or in short bonds.
