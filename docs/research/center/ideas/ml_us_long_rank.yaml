@@ -1,0 +1,26 @@
+id: ml_us_long_rank
+department: models
+title: The best hundred or so of 2,000 US shares, ranked by few price inputs that act together, held about five months, long only
+thesis: >-
+  Each month end rank all US common shares from 5 dollars with 2 million dollars traded a day (prices of 2021) by about ten inputs from price, volume and company actions; hold the best tenth in equal, fully paid
+  stakes, sell a share only when it leaves the best three tenths. The headline is a ridge on the inputs and three named joints, fitted on earlier years only.
+who_pays: >-
+  Holders who sell winners early and hear of slow news late; buyers of lottery-like shares, whose shares the rule leaves out. On the long side alone the payment is small: Chen and Welch 2026 (draft, part read) find
+  the long leg of the best price effects 0.04 to 0.05% a month over the market after 2005, which is not told apart from zero.
+source: >-
+  Li, Rossi, Yan, Zheng 2025, JFE 172 (lead: sections 3.6, 4 and table 7 read), https://www.lehigh.edu/~xuy219/research/JFE_2025.pdf: learned tenths from past returns alone, long less short, value weighted, 0.78 to 0.98% a month, Sharpe
+  ratio 0.46 to 0.66, 1987 to 2019 before costs; after their costs -0.29 to -0.40. They give no long side. Half of it for the long side is an assumption (Israel, Moskowitz 2013, abstract, for momentum).
+nearest: [x_rs_short_models, ml_smid_rank_ls, short_term_mix, learned_weights_v2, trend_factor, search_us_stocks, mo_small_leaders, discovery]
+new: >-
+  1999 to 2015 with the vanished companies, four times the breadth of the S&P 500 members, about five months of holding instead of one or two weeks (18% of the book bought a month, measured; the weekly card assumed 70% a week).
+  Not new: the inputs. short_term_mix ranked S&P 500 members with much the same idea and had a rank correlation of 0.001 after 2019.
+data: >-
+  ext/sharadar/panel. 1,690 to 2,560 names a month, 40 to 67% of those before 2010 gone by 2021. First fit 1999 to 2002, judged 2003 to 2009, one run on 2010 to 2021.
+  Assumed: 40% of the source's size lost after publication, a lead over the list that swings 6% a year (desk's record 4.4 to 7.3). Error of the lead a year 2.3 points in 2003 to 2009, 1.7 in 2010 to 2021, 2.7 in 2022 to 2026.
+  Lead over the whole list after costs, 2010 to 2021: 3.2 points at the source's size after decay, 1.4 at half. Chance in 100 to see it: 58 and 21 (2003 to 2009, no decay: 77 and 29; 2022 to 2026: 32 and 13).
+  Over SPY, if the list trails it by 2 points as in 2016 to 2021: +1.2 and -0.6 points, chance 11 and 3. Cost 0.3 points a year since 2010, 1.9 in 1999 and 2000.
+  Money in 2010 to 2021: 14.5 to 16.5% a year against about 15% for SPY, with more swing and a largest loss of 55 to 60% in a 2008 (judgement). Its Sharpe ratio would lie below the market's 1.03, so condition P4 of Passed fails even at the full size.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: even at the source's full size it only matches SPY in money with more swing, misses P4, and would be seen over SPY in 11 of 100 cases."
+kb:
+date: 2026-12-30

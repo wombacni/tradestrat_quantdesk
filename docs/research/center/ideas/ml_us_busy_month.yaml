@@ -1,0 +1,17 @@
+id: ml_us_busy_month
+department: models
+title: Last month's winners go on when their turnover was high, large US shares
+thesis: Among the shares with the highest turnover (shares traded over shares outstanding) buy last month's best and sell last month's worst, renewed every month.
+who_pays: Holders who react too little to news that others trade on. High turnover marks months with news; without it a move is a price concession that is given back.
+source: >-
+  Medhat, Schmeling 2022, RFS 35, Short-term momentum (abstract, and figures from a search summary: 1.37% a month, t 4.74, highest tenth by turnover; the years 1963 to 2018 are from memory). Strongest among the largest shares by the abstract.
+nearest: [sector_rel_reversal_conditioned, reversal_lowturn, resid_reversal_sp500, short_term_mix]
+new: The side that goes on. The desk tested only the side that turns back, four times, and lost.
+data: >-
+  Cannot be built for the design years: turnover needs the shares outstanding, and the bought prices do not hold them. Dollars traded against the share's own year is another quantity. From 2009 on they stand in the companies' filings, so 2010 to 2021 would have no years before it to design on.
+  Nothing of last month's order is left a month later (measured link of ranks 0.00 for return times own activity), so slow holding cannot save cost. A dollar each side, 40% lost after publication: 9.8 points a year less 2.2 to 3.9 trading and 1.7 fees and interest: 4.3 to 6.0, at half the size -0.6 to 1.1.
+  Swing of the source's book 26% a year: chance in 100 to see it in 2010 to 2021 14 to 20, at half 4 to 7. Expected Sharpe ratio 0.2. Advice of the lead: reject.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: needs shares outstanding, which the bought prices lack for the design years, and would be seen in at most 20 of 100 cases."
+kb:
+date: 2026-12-30

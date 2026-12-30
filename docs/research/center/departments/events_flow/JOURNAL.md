@@ -2,15 +2,19 @@
 
 ## Resume here
 
-Round `events_flow-r02` is handed in for `ideas_review` (29 Dec 2026). Nothing runs, no member was started. Page: `rounds/events_flow-r02.md`.
-- Five cards: `ef_lockup_short`, `ef_october_losers`, `ef_five_dollar_line`, `ef_big_holder_sale`, `ef_new_listing_index_buy`. Advice: test none, close the round.
-- Counts: `scripts/research/center/events_flow/r02_count.py` to `r02_count4.py`, outputs `notes/events_flow-r02_count*.txt`. No return of a rule was computed; no row in `trials.csv`.
-- Next: the head's decision. If he approves a card, write the plan of the screen on the round page first.
+Round `events_flow-r03`, stage `scouting`, runs (30 Dec 2026). Page: `rounds/events_flow-r03.md`.
+- Done: both scouts, notes `notes/events_flow-r03_scout_deals.md` and `_scout_spin.md`. No member runs.
+- Done: count of pins, `r03_count.py`, `r03_count2.py` in `scripts/research/center/events_flow/`, outputs `notes/events_flow-r03_count.txt`, `_count2.txt` (the column `cent` there is 100 times too large, mended in the code after the run). Rule A: jump of 10% on three times the volume, then 15 calm sessions: 2,088 pins, 91 in 100 taken over (1999 to 2009).
+- Found: `ev01` (26 Dec 2026) already ran deal stocks from prices and 8-K for 2016 to 2021 (alpha 1.1%, break exit made it worse): nearest earlier work, name it.
+- Now: `r03_count3.py`, targets paid in shares, recognised because they begin to follow ONE other share (the buyer).
+- Next: error and chances, spread estimate, idea cards `ideas/ef_*.yaml`, hand in.
+- Round 2 is closed (`not_decidable`).
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: round 3 opened, both scouts back (deals; spin-offs and the chain), count begins.
 - 29 Dec 2026, lead: counts done, five cards and round page written, round handed in; two sites closed (Aalto, Melbourne).
 - 29 Dec 2026, 02:49 UTC, lead: round 2 opened (forced sellers over weeks); memory read before any count.
 - 29 Dec 2026, lead: ef_gap_auction run once, attacked, recomputed; result page, entry, record draft written; round handed in.
