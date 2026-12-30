@@ -316,3 +316,7 @@ rounds:
   feedback: 'Long bonds in the last sessions of the month: at the size that lasted after 2019 a ratio of 0.44 alone
     and half a point a year beside the index; stopped by arithmetic, no market abroad read.'
   closed: '2026-12-30T23:12:01+00:00'
+- id: momentum-r07
+  department: momentum
+  stage: scouting
+  started: '2026-12-30T23:13:13+00:00'

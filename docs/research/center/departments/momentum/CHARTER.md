@@ -13,6 +13,15 @@
 
 ## Current direction
 
+**Round 7 (head, 31 December 2026): two sets of data that have never met.** The searches of December and of this cycle went through the store one set at a time (`UNTESTED.md`, matrix of data by family). What the owner asks for, linked conditions, lives between the sets: one tells who must act, the other whether it has already happened. This round walks the pairs, in order and on paper, before anybody computes a return.
+
+1. **The table.** Rows and columns are the sets that are fit by their sheets: US prices with the vanished companies since 1998 (`sharadar`), minute bars of large, mid-sized and small companies and of 300 funds, reports with their minute (8-K), insiders' purchases, holdings of funds and of large managers, positions in futures by group (CFTC, 1986 on), futures prices, yield curves of four countries, the volatility family, coins (prices, funding, open interest, trades by size, depth, two exchanges, America and Korea, options index), dates of auctions, releases and expiries. One line a pair: what the two say together that neither says alone; who pays; asked here before or not.
+2. **The money first.** A pair becomes a candidate only when a line of arithmetic allows one of these: about 10% a year above the index or above T-bills, fully paid, after the desk's measured costs; or, neutral, a true ratio of 0.8 with at least 4% a year. Cases a year, gain a case, cost a case, stakes held at the same time. Most pairs end here, and that is meant to be so.
+3. **Return first, neutral second. Few conditions:** two sets, at most three conditions, each with a reason written down before a count.
+4. **Not again,** also not in a new costume: what stands under "Learned here already" in round 6 below, plus Fridays and option expiries, coin rankings, price steps, bonds by the calendar, earnings weeks, leaders and followers within the day (`IN12`, `CF25`).
+
+*Stop:* no pair passes point 2 with a size from a source or from the desk's own published figures: then the table is the result. A size that is only hoped for does not count.
+
 **After round 6 (head, 30 December 2026): the department rests.** 84 published rules since about 2023 held against five conditions, none stands (`notes/momentum-r06_table.md`): search that table before a paper is proposed. No further walk through the literature before the end of 2027.
 
 **Round 6 (head, 30 December 2026): the hunt turned round.** Ten rounds began with an idea and ended at its size. This one begins with the size. It looks through what was written and shown since about 2023, in every field and not only momentum, for rules that meet ALL of this:
