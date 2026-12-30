@@ -9,7 +9,7 @@ new: Only the price of trading; same forecasts, no new model. Starts only if cr_
 data: >-
   2022 to 2024 seen many times; 2025 and 2026 (23 months) unread for this ranking, by written order only. At 4, 6, 8, 10 bp a trade the fully paid book makes 20, 12, 3, -6% a year at a swing of 17% and a largest loss of 18 to 41% (middle case).
   Chance to see it in 23 months: 50, 24, 8, 2 of 100; at half the edge 6 or less. 80 of 100 would need 31% a year, and free trading would give 37%. Lead's odds of a confirmed result: 1 in 40.
-status: proposed
-decision:
+status: approved
+decision: "Approved by the head, 30 Dec 2026, only behind the gate of cr_patient_orders: at most 4.3 bp a trade all in."
 kb:
 date: 2026-12-30

@@ -15,7 +15,7 @@ new: >-
 data: >-
   Step 0: 5-minute bars of all perpetuals, in the store, 46,934 orders at 00 UTC, 2022 to 2024. Step 1: single trades of 72 drawn days, 1,296 coin-days (request cr_binance_trades). The ranking's orders
   on drawn days alone show about 2.7 bp a trade, on all days about 0.7, against a bar of 4.3. From N28 the cost on perpetuals comes out at 4.6 (kind) to 8.9 bp (strict). Lead's odds for the gate: 1 in 12.
-status: proposed
-decision:
+status: approved
+decision: "Approved by the head, 30 Dec 2026, step by step: first step 0 on the bars in the store, with the kindest reading of a fill; single trades only if a form costs 4.8 bp or less there."
 kb:
 date: 2026-12-30

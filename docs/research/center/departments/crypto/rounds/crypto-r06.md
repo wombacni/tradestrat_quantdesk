@@ -94,7 +94,8 @@ Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
 ## Data
 
-[`cr_binance_trades`](../../../data_requests/cr_binance_trades.yaml): SIZES_LINE
+[`cr_binance_trades`](../../../data_requests/cr_binance_trades.yaml): only the drawn files, 1,296 of trades (3.5 GB) and 126 of best prices (3.0 GB), sizes from the public listing. One file does not exist (13 May 2022, a coin that had just collapsed); it is named, not replaced. 98 GB are free, about 78 stay by the tool. Raw files go once the reduced form agrees with them.
+**Order of loading:** 20 coin-days with both kinds first; the rest only if the rebuilt best price passes its test. All before 1 January, noon UTC, or after the head's word.
 
 ## Lead's advice
 

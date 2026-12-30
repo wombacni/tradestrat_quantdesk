@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**30 December 2026: round `momentum-r05`, stage `scouting`, in work.** Page `rounds/momentum-r05.md`. Scratch `/private/tmp/claude-501/s/873273256953/scratchpad/momentum5`.
+- Done: record searched (nothing on attention), page opened.
+- Running: rc-data (source, terms, request `mo_wiki_views`, note `notes/momentum-r05_source.md`), rc-scout (note `notes/momentum-r05_literature.md`).
+- Next: the lead makes the map (coins, shares), then the count, then cards.
+- Closed: no return after a reading; prices of coins after 2024 and shares after 2021. No heavy computation from 1 January, noon UTC, until the head frees it.
+
+**Round r04, closed by the head on 30 December:**
+
 **30 December 2026: round `momentum-r04` finished and handed in for `result_review`. Nothing runs, nothing is committed by the department.**
 
 - **Gate `mo_semis_close` run once: closed.** Chip shares ran on into the close (+9.0 bp, t 4.5), but not further when the funds were larger (slope -0.1, error 2.3). Recomputed (agrees), attacked twice. Entry draft `entries/mo_semis_close.yaml`.
@@ -26,6 +34,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r05: round opened, record searched, data engineer and scout briefed.
 - 2026-12-30, lead of r04: program tested blind, attacked, run once (closed), recomputed, IN09 bridged, written up; handed in.
 - 2026-12-30, lead of r04: gate approved; plan written, attacked, pass rule rebuilt on the funds' size; reported before the run.
 - 2026-12-30, lead of r04: two scouts, list, sizes, count, four cards, one data request, draft plan; handed in.
