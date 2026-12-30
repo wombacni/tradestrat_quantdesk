@@ -308,3 +308,7 @@ rounds:
   feedback: '2,146 finance papers since July 2026 hold no rule with a gain after costs that fits; coin trend split
     by the size of the price step: 1.04 against 0.69, a lead within chance, the rule stays as it is.'
   closed: '2026-12-30T22:58:45+00:00'
+- id: cross_asset-r06
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-30T23:03:53+00:00'
