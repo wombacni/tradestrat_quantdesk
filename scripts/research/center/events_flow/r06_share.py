@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """events_flow-r06: how much of the ending Bitcoin options falls on days with much open interest near the price. No return.
 
-    python -I r06_share.py <folder with the sample answers of Deribit>   -> prints; copy in notes/events_flow-r06_share.txt
+    python -I r06_share.py $QUANTDESK_STORE/ext/ef_deribit_expiries/samples   -> prints; copy in notes/events_flow-r06_share.txt
 
 Sample pages of get_last_settlements_by_currency (type delivery), 2021 to 2024 only. The price is the settlement itself. Up to 21 September 2021 positions are halved.
 """

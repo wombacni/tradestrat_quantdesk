@@ -2,16 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r06` (options that end, Bitcoin) is handed in for `ideas_review` (30 Dec 2026, night). Page: `rounds/events_flow-r06.md`. No return after 08:00 UTC has been computed, nothing was loaded into the store.
-- The source's size is not public (publisher and SSRN refuse programs); by its money figure 10 to 40 bp, the bar is 20 to 22. Strong days are nearly all Fridays. 2024 alone cannot decide. The side of trades is missing before November 2024.
-- Cards: `ef_expiry_turn` (no test; at most step 0), `ef_expiry_run` (reject). Request `ef_deribit_expiries` (open interest by strike, 10 minutes). Positions up to 21 September 2021 must be halved.
-- Code: `r06_power.py`, `r06_chances.py`, `r06_share.py` (reads the sample answers in scratch, `events_flow-r06/data/out`); notes `events_flow-r06_*`. Nothing runs, no member is active.
-- Next: the head's decision. If step 0 is approved: load, then only the fall 07:00 to 08:00 on strong days of 2021 to 2023 by the gate on the page.
+Round `events_flow-r06` is handed in, **blocked** (30 Dec 2026, 22:10 UTC): the approved load was refused at its first call. Page: `rounds/events_flow-r06.md`, last section.
+- Deribit switched the public settlement methods off on 27 November 2026 (changelog). One call made, none repeated. Do not run `r06_load.py`.
+- Neither look A nor B was computed, 2024 is unread for both, no price after 08:00 UTC was read. Quant and checker not started, no row in `trials.csv`, no knowledge-base entry (the idea met no return).
+- The plan (head's answer) and my nine readings stand on the page, written before any figure.
+- Held: sample answers in the store, `ext/ef_deribit_expiries/samples` (359 days of BTC, 25 of ETH, in blocks); too few for the cut. `r06_share.py` reads them there.
+- Next: the head's word: close as not decidable, or wait for the method or another open source by strike.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 22:10 UTC, lead: gate 1 passed (looks A and B), nine readings settled, load refused at the first call, samples kept, handed in as blocked.
 - 30 Dec 2026, 22:00 UTC, lead: swings, costs, chances, two cards and page written; handed in.
 - 30 Dec 2026, 21:50 UTC, lead: round 6 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, 19:40 UTC, lead: counts, three cards, page and data sheet written; handed in.

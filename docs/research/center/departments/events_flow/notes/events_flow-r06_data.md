@@ -1,5 +1,7 @@
 # events_flow-r06: can open interest of expiring Deribit options be had for 2021 to 2024?
 
+**Correction by the lead, 30 December 2026, 22:05 UTC: the answer below no longer holds.** The method is switched off (error 13025); by Deribit's changelog since 27 November 2026, although it still answered the samples below. Nothing was loaded.
+
 **Answer: yes for open interest by strike and call/put (state at 08:00 UTC), no for who bought and who sold.**
 `public/get_last_settlements_by_currency` (type=delivery) on www.deribit.com, no key, gives one row an expired
 instrument and day back to May 2017, about 125 calls for BTC and ETH 2021-2024. Trades are served only from about

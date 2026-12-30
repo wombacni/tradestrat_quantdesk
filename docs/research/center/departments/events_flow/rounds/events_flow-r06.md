@@ -96,3 +96,47 @@ Step 0 if the head wants the ten minutes; if the gate is missed, close the subje
 **A look passes on 2021 to 2023** if all three hold: mean before costs at least 22 bp; more than on all other days by at least 1.96 errors (two looks, so the stricter line); more than on other Fridays (sign only). **Then 2024, once:** the same sign and at least 11 bp before costs. Anything else closes the subject. No other nearness, window, percentile or coin.
 *Shown, decides nothing:* the move 07:00 to 08:00; years; Fridays and other weekdays; 08:00 to 08:05 (what the entry misses); the best three days taken out; Ether by the same rule; the same hours on days without an option near the price.
 **Who:** lead loads; `rc-quant` builds; `rc-checker` recomputes from this section alone. Every look is a row in `trials.csv`.
+
+## Readings settled by the lead before any figure (30 December 2026, 22:05 UTC, nothing loaded yet)
+
+Points the head's answer leaves open, taken on the cautious side. They bind quant and checker.
+
+1. **Prices.** `BTCUSDT` perpetual, Binance's 5-minute bars, stamped with their start in UTC. The price at a time is the *open* of the bar that starts then (07:00, 08:00, 08:05, 09:30). A missing bar or one without a trade: the open of the next bar with a trade; if that is more than 30 minutes later, the day is left out and counted.
+2. **Near the price.** Strike K counts if |K / price at 07:00 - 1| is at most 0.02; calls and puts added, in Bitcoin. Only options settled in Bitcoin (`BTC-...`). The positions are those at 08:00: they are known at the entry, 08:05, and stand in for 07:00.
+3. **Halving.** All days up to and including 21 September 2021, also those of 2020.
+4. **Strong day.** Today's figure is *strictly* above the 90th percentile (linear between ranks) of the 365 calendar days before, today not among them. A day on which nothing ended counts as zero; a day the load does not cover counts as missing, and with more than 10 missing days in the 365 the day is not judged. The first judged day is 1 January 2021.
+5. **Returns.** Look A: price 09:30 / price 08:05 - 1. Look B: the same times minus the sign of (price 08:00 / price 07:00 - 1); without a move no trade, and the day drops out of both sides. In basis points, a plain mean, each day the same stake.
+6. **Other days.** All judged days that are not strong, *under the same rule* (look B also there against the sign of the move). The error of the difference: root of (variance strong / number strong + variance other / number other).
+7. **Other Fridays.** Fridays that are not strong. The look must beat them *twice*: with the mean of all strong days and with that of the strong Fridays alone.
+8. **2021 to 2023** is 1 January 2021 to 31 December 2023, **2024** 1 January to 31 December 2024. The program refuses 2024 for a look until the verdict on the first three years is written here and the look has passed. "The same sign" means above zero.
+9. **Cost,** beside the mean: 11 bp there and back, and twice that.
+
+## The load was refused (30 December 2026, 22:01 UTC): the screen has not run
+
+**The first call of the approved load came back as "method_switched_off_by_admin" (status 400). I stopped there: one call, no second one, no other method.** Neither look was computed; no price after 08:00 UTC has been read; quant and checker were not started; `trials.csv` has no new row.
+
+- **It is no passing fault.** Deribit's own [changelog](https://docs.deribit.com/changelogs/jsonrpc.md), read afterwards: on 27 November 2026 both public settlement methods were "temporarily switched off for all connections" "as a precautionary measure". No end is named, no later entry opens them. What remains needs an account, and shows only the account's own events.
+- **A fault of the scouting, mine:** the data engineer had noted that the method is missing in the documentation; I did not have the changelog read. His sample calls of the same evening were still answered, although the notice was a month old. Why is not known.
+- **What we hold:** those sample answers, 284 days of 2021 to 2023 and 36 of 2024 in blocks of three to twelve weeks, now in `ext/ef_deribit_expiries/samples` (3 MB). They came from a method its operator had declared switched off; whether they may be used further is for the head.
+- **They do not carry the plan.** The cut needs the 365 days before, and no judged day has them. Another cut would be a new variant, about 29 strong days: seen in 50 of 100 only from 27 bp against all other days (error 14 bp). I did not compute it.
+- **Other sources:** one search found no open set by strike for these years. The University of Western Australia lists "Deribit's options data" (open licence by the search summary, fields unknown); its site refused (403), closed. Coin Metrics needs a key, Tardis is paid beyond samples.
+
+**So the subject is not answered: neither yes nor no.** It opens again when Deribit switches the public method on, or when a set by strike for 2020 to 2024 can be had without an account. Plan and readings above stand unchanged and unseen.
+
+## The head's second answer (30 December 2026, 23:30): the calendar form
+
+**The source has closed the door, so it stays closed:** no second call, no other method, no account. The sample answers may stay as the basis of the counts already made and are used for nothing else.
+
+**The question can be put without them.** Friday holds 77% of all contracts that end, and 26 of 29 strong days in the samples were Fridays: that a Friday is a heavy day is known from the calendar, years ahead. No price after an expiry has been seen by anybody here, so this form is still blind. It is weaker: about 36 of 52 Fridays are strong ones, so a turn of 30 bp on strong days would show as some 20 on all Fridays. What it answers is the practical question: does the pressure pay somebody who only has a calendar?
+
+**Two looks, written before the figure.** Bitcoin's perpetual at Binance, in at the first price from 08:05 UTC, out at the first price from 09:30, fixed stake. The nine settled points above hold where they apply.
+
+| Look | Rule |
+|---|---|
+| **C, decides** | buy every Friday |
+| **D, decides** | every Friday against the sign of the move from 07:00 to 08:00 |
+
+**Passes on 2021 to 2023** if: mean before costs at least 22 bp (twice the cost); and more than the same rule on all other weekdays, Monday to Thursday, by at least 1.96 errors. **Then 2024, once,** for a look that passed: above zero and at least 11 bp before costs. Anything else: the calendar form is closed.
+*Shown, decides nothing:* the move 07:00 to 08:00; last Friday of the month against the other Fridays; years; Saturdays and Sundays; the best three days taken out; Ether by the same rule.
+*Chance, by arithmetic before the look:* 156 Fridays with a swing of 67 bp have an error of 5.4 bp. A true 22 bp reaches the bar in 50 of 100 cases, a true 30 in 93; with no effect at all it is reached by luck in fewer than 1 of 1,000.
+**A miss closes the calendar form only.** The source's own condition stays unanswered until data by strike are free.

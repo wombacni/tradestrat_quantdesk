@@ -21,6 +21,7 @@ dead_names: all expired instruments since 2017 are served; listed strikes with n
 second_source: >
   published expiry totals, checked for 3 expiries (26 March 2021 about 100,400 BTC, after halving; 24 September 2021
   nearly 65,000; 29 December 2023 more than 178,000 BTC and 3.5 bn USD of ether). No second source by strike.
-status: approved
-decision: "Head, 30 Dec 2026: approved as written, 0.05 GB, one connection, 1.5 s apart, nothing after 31 December 2024. The owner cleared Deribit for private research on 29 December 2026 knowing its terms. Stop at the first refusal or limit message. It can change the result: without it no strong day can be named."
+status: refused
+decision: "Head, 30 Dec 2026: approved as written, 0.05 GB, one connection, 1.5 s apart, nothing after 31 December 2024. The owner cleared Deribit for private research on 29 December 2026 knowing its terms. Stop at the first refusal or limit message. It can change the result: without it no strong day can be named. Later the same evening: refused by the source, closed. The method is not called again and not replaced by another way in; the sample answers may stay as the basis of the counts already made and are used for nothing else."
 date: 2026-12-30
+outcome: "Not loaded. 30 Dec 2026, 22:01 UTC: first call answered 400, method_switched_off_by_admin; stopped after one call. Deribit switched both public settlement methods off on 27 Nov 2026 (changelog), no end named. Only the sample answers of the check are held (3 MB)."
