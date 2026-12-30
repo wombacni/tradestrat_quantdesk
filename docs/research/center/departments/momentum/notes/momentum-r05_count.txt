@@ -1,0 +1,55 @@
+
+spot: 480 coins ever, 104 without a price at the end of 2024
+              coins a week          of these gone by end of 2024          
+dollars a day          10m   2m 50m                          10m   2m  50m
+year                                                                      
+2018                     5    7   2                           9%   9%   0%
+2019                     8   16   2                          12%  14%   3%
+2020                    14   32   4                           6%  15%   0%
+2021                   114  190  40                          17%  24%  10%
+2022                    58  180  16                          10%  16%   8%
+2023                    42  127   8                           9%  10%   5%
+2024                    78  218  20                           3%   5%   3%
+
+um: 395 coins ever, 58 without a price at the end of 2024
+              coins a week          of these gone by end of 2024          
+dollars a day          10m   2m 50m                          10m   2m  50m
+year                                                                      
+2020                    15   24   5                           3%   4%   3%
+2021                   108  109  64                          19%  19%  10%
+2022                   130  136  52                          16%  17%   8%
+2023                   134  172  48                          10%  12%   8%
+2024                   176  253  68                           6%   7%   3%
+
+B. Swing a year of a weekly book by lot, fully paid (half long, half short), perpetuals, % (scatter only)
+  pool  all: 5 a side 30.7  8 a side 24.7  13 a side 19.3  20 a side 15.5  33 a side 11.9
+  pool  100: 5 a side 30.2  8 a side 24.6  13 a side 19.5  20 a side 15.7  33 a side 11.8
+  pool   60: 5 a side 30.4  8 a side 24.4  13 a side 19.1  20 a side 15.3  33 a side -
+  pool   30: 5 a side 34.1  8 a side 24.1  13 a side 18.8  20 a side -  33 a side -
+
+C. Coins, fully paid, weekly. Swing by lot x 1.26 (a real ranking) x 0.82 (seven daily parts). Whole book turned each week at 6.8 bp a side: 7.1% a year
+   N coins with an article AND a perpetual above the floor; split = winners' third, its thirds long and short; whole = best against worst fifth of all N by one score
+  split N  38,  4 a side: swing 35.4% | 1.0% a week: net 18.9%, Sharpe 0.53, seen  28, shows 0.75  33, 2025-26  18 | 0.5% a week: net  5.9%, Sharpe 0.17, seen  10, shows 0.75  12, 2025-26   8 | needed for a true Sharpe of 1: 1.6% a week
+  split N  60,  7 a side: swing 27.1% | 1.0% a week: net 18.9%, Sharpe 0.70, seen  40, shows 0.75  46, 2025-26  25 | 0.5% a week: net  5.9%, Sharpe 0.22, seen  11, shows 0.75  14, 2025-26   9 | needed for a true Sharpe of 1: 1.3% a week
+  split N 100, 11 a side: swing 21.6% | 1.0% a week: net 18.9%, Sharpe 0.87, seen  54, shows 0.75  60, 2025-26  33 | 0.5% a week: net  5.9%, Sharpe 0.27, seen  14, shows 0.75  17, 2025-26  10 | needed for a true Sharpe of 1: 1.1% a week
+  split N 150, 17 a side: swing 17.4% | 1.0% a week: net 18.9%, Sharpe 1.09, seen  70, shows 0.75  75, 2025-26  44 | 0.5% a week: net  5.9%, Sharpe 0.34, seen  17, shows 0.75  21, 2025-26  12 | needed for a true Sharpe of 1: 0.9% a week
+  whole N  38,  8 a side: swing 25.4% | 1.0% a week: net 18.9%, Sharpe 0.74, seen  44, shows 0.75  50, 2025-26  27 | 0.5% a week: net  5.9%, Sharpe 0.23, seen  12, shows 0.75  15, 2025-26   9 | needed for a true Sharpe of 1: 1.2% a week
+  whole N  60, 12 a side: swing 20.7% | 1.0% a week: net 18.9%, Sharpe 0.91, seen  57, shows 0.75  63, 2025-26  35 | 0.5% a week: net  5.9%, Sharpe 0.29, seen  14, shows 0.75  18, 2025-26  11 | needed for a true Sharpe of 1: 1.1% a week
+  whole N 100, 20 a side: swing 16.0% | 1.0% a week: net 18.9%, Sharpe 1.18, seen  77, shows 0.75  81, 2025-26  50 | 0.5% a week: net  5.9%, Sharpe 0.37, seen  18, shows 0.75  22, 2025-26  13 | needed for a true Sharpe of 1: 0.9% a week
+  whole N 150, 30 a side: swing 12.9% | 1.0% a week: net 18.9%, Sharpe 1.47, seen  90, shows 0.75  92, 2025-26  65 | 0.5% a week: net  5.9%, Sharpe 0.46, seen  23, shows 0.75  28, 2025-26  16 | needed for a true Sharpe of 1: 0.8% a week
+
+D. Shares 2015-07 to 2021 (6.5 years), monthly, winners' fifth of 2,300 names split by attention, 50 a side at least; swing 8.0% for a dollar each side by lot (models-r05)
+  swing x 1.0: 0.89% a month -> net  3.7% a year fully paid, swing 4.0%, Sharpe  0.93, seen  77, shows 0.75  68
+  swing x 1.0: 0.30% a month -> net  0.2% a year fully paid, swing 4.0%, Sharpe  0.05, seen   6, shows 0.75   4
+  swing x 1.0: 0.15% a month -> net -0.7% a year fully paid, swing 4.0%, Sharpe -0.18, seen   2, shows 0.75   1
+  swing x 1.5: 0.89% a month -> net  3.7% a year fully paid, swing 6.0%, Sharpe  0.62, seen  48, shows 0.75  37
+  swing x 1.5: 0.30% a month -> net  0.2% a year fully paid, swing 6.0%, Sharpe  0.03, seen   6, shows 0.75   3
+  swing x 1.5: 0.15% a month -> net -0.7% a year fully paid, swing 6.0%, Sharpe -0.12, seen   3, shows 0.75   1
+
+E. Largest loss in four years, made-up weeks with fat tails (t with 4 degrees, 4,000 worlds), additive fixed stakes: middle; 1 in 10
+  coins, split, N 60, 1.0% a week: 36%; 62% of the stake money
+  the same, 0.5%: 48%; 86% of the stake money
+  coins, split, N 38, 1.0%: 51%; 91% of the stake money
+  the same, 0.5%: 66%; 114% of the stake money
+  shares, 0.30% a month: 12%; 22% of the stake money
+  shares, 0.89%: 8%; 14% of the stake money

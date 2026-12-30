@@ -1,6 +1,6 @@
 # crypto-r06
 
-Started 30 December 2026. Lead: `rc-lead`. Stage: scouting. Question of the head: what does a patient (resting) order on Binance perpetuals really cost, and does the day-ahead ranking of `crypto_models` then earn at least twice its cost?
+Started 30 December 2026. Lead: `rc-lead`. Stage: testing (step 0). Question of the head: what does a patient (resting) order on Binance perpetuals really cost, and does the day-ahead ranking of `crypto_models` then earn at least twice its cost?
 
 ## What I change after the last feedback
 
@@ -82,6 +82,39 @@ Best price = last close less the estimated half-spread; waits 30 minutes, 1, 2, 
 
 **Step 2, the gate: the ranking's own orders.** Two forms only: the main form and the best cell of step 1. What the forecast adds comes from the bars of all days, the level of the fill from step 1; the drawn trades are the cross-check.
 
+## Plan of step 0, fixed before any figure (30 December 2026)
+
+Order of the head: step 0 alone, no skeptic before it, because it is the kindest reading and can only stop. Nobody has seen a fill or a cost on a perpetual. Years 2022 to 2024.
+
+**Orders.** The ranking's own: trees, 24 hours, fitted monthly, 00 UTC, exactly as in `r02_speeds.py`: freed of volatility and beta, best fifth long, worst fifth short, equal weights, whole way every day. An order is the change of a coin's weight since the day before; its size is the weight of that order in every mean. Contract: the coin's perpetual of that day, for a coin that has left the ranking the one of the day before.
+*Check of the program:* taken at the market these orders must again give 2.36 traded and 16.0 bp a day.
+
+**Moment and prices.** 01:00 UTC. Five-minute bars of the contract. *Reference* = first trade after the moment (open of the bar 01:00 to 01:05), from which the published spread is measured too. *h* = half-spread of the hourly table at 00:00, missing = 20 bp, as in the published cost. Purchase: limit = last close before the bar x (1 - h); sale mirrored. If the bar opens beyond the limit already, the fill is at the open (kind).
+**Kind reading (decides):** a bar whose low is at or below the limit fills it whole, for 2 bp. **Strict reading (beside, decides nothing):** low below the limit by the larger of one price step and 1 bp. **Remainder:** at the first trade after the wait, plus h and 5 bp. No bar with a trade in the last 24 hours, or no open within the hour: the order is left out in every form, and counted.
+Cost = what is paid beyond the reference, signed by the side, plus the fee.
+
+**The forms, all six:**
+
+| | Limit | Wait | |
+|---|---|---|---|
+| F1 | best price (last close less h) | 30 minutes | left standing |
+| F2 | the same | 1 hour | left standing |
+| F3 | the same | 2 hours | left standing |
+| F4 | the same | 4 hours | left standing |
+| F5 | the same | 1 hour | renewed at every five-minute bar from the close before it |
+| F6 | last close itself, inside the spread | 2 hours | left standing; `N28`'s cheapest, in part no resting order; in the list because a stopper must not leave out the kindest |
+
+**Rule: step 0 passes if ANY of the six costs 4.8 bp a trade or less by the kind reading, all orders, all three years.** Point estimate; intervals (calendar months drawn again) are shown and decide nothing. Six looks decide, so the least of six is favoured by chance: right for a stopper, and to be remembered if it passes. Fees are Binance's without the discount for its own coin; the discount is arithmetic beside it and decides nothing.
+
+**Beside it, no gates:**
+1. *By the wish.* Four groups: **strong** (a position turned round, or opened from the outer half of a fifth, rank beyond 0.8 on the scale -1 to 1); **weak openings** (inner half); **closings** (to zero); **small adjustments** (less than a fifth of a position). Hurried and six forms for each, with its share of the trading. The best split, the cheapest way for each group, is **arithmetic with hindsight** and flattered by chance.
+2. *Net position.* With F2, kind reading, before the remainder is taken: sum of the weights held, as a share of the capital of the fully paid book. On the ten days with the largest move of the mean coin between 01:00 and 02:00 UTC, and the largest of all days.
+3. By year and by third of size; strict reading of all six.
+
+**Count of looks:** 6 deciding, 6 strict, 28 by group, 42 by year and third, 1 on the net position. One row each block in `trials.csv`. Built by `rc-quant`; recomputed at the same time by `rc-checker` from this section alone.
+
+**If it stops:** screen, draft entry, `cr_patient_day_rank` closed with it, nothing loaded. **If it passes:** back to the head, skeptic on step 1 before anything is loaded.
+
 ## The gate, before any figure
 
 1. **Cost:** all-in cost of the ranking's own orders by the *queue* reading at most **4.3 bp a trade** (edge at 2024's strength at least twice the cost), in the whole and in two of three thirds, edge taken by third.
@@ -96,6 +129,8 @@ Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
 [`cr_binance_trades`](../../../data_requests/cr_binance_trades.yaml): only the drawn files, 1,296 of trades (3.5 GB) and 126 of best prices (3.0 GB), sizes from the public listing. One file does not exist (13 May 2022, a coin that had just collapsed); it is named, not replaced. 98 GB are free, about 78 stay by the tool. Raw files go once the reduced form agrees with them.
 **Order of loading:** 20 coin-days with both kinds first; the rest only if the rebuilt best price passes its test. All before 1 January, noon UTC, or after the head's word.
+
+**Word of the head, 30 December 2026:** step 0 approved, alone; trades only if it passes.
 
 ## Lead's advice
 

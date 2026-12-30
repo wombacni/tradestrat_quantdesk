@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Round `crypto-r06`, stage `scouting`: cards, plan, gate, request and chances written, 30 December 2026; it waits for the head's word on step 0 and the request. Nobody runs.** Page `rounds/crypto-r06.md`.
+**Round `crypto-r06`, stage `testing`: step 0 approved by the head, alone, 30 December 2026; its plan is fixed on the page ("Plan of step 0"), then `rc-quant` (`r06_step0.py`, `notes/crypto-r06_step0.*`) and `rc-checker` (`r06_check.py`, `notes/crypto-r06_checker.md`) run side by side.** Page `rounds/crypto-r06.md`.
 Found: `N28` was run on 27 December on spot (`search/areas/crypto_other.md`), the charter says never. Nothing measured yet: no fill, no cost, no trade file loaded.
 Files: cards `cr_patient_orders`, `cr_patient_day_rank`; request `cr_binance_trades`; notes `crypto-r06_literature.md`, `_draw.csv` (drawn days, contracts, file sizes), `_chances.txt`; code `r06_draw.py`, `r06_chances.py`.
 Next: step 0 by `rc-quant` (`um_5` bars, plan on the page, stop line 4.8 bp a trade), `rc-skeptic` on the plan before it. Loading only after step 0 passes or by the head's word. No heavy work from 1 January noon UTC until he says the January fit is done.

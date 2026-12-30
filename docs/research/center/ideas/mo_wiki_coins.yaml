@@ -1,0 +1,24 @@
+id: mo_wiki_coins
+department: momentum
+title: Among coins that rose, buy those nobody reads about and sell those everybody reads about
+thesis: >-
+  Each day take the third of coins that rose most in the past week. Compare the readers of each coin's Wikipedia article with its own past eight weeks and with what a move and a volume of that size usually draw.
+  Buy the third with fewer readers than usual, sell the third with more, on perpetuals, held seven days in seven daily parts, fixed stakes, fully paid.
+who_pays: Whoever buys a coin because he has just read of its rise. He keeps coming because a rise is what makes people read.
+source: >-
+  No source has a size for this. ElBahrawy and others 2019 (arXiv 1902.04517, read by a page tool): views against coin returns, before costs, stopped working after January 2018.
+  Liu, Tsyvinski, Wu, version of 2019: momentum 2.5 to 4.1% a week before costs, no split by attention. Grobys and others 2025 (part): momentum of the 30 largest coins gone after July 2020.
+  Against the direction: Hou, Peng, Xiong 2009 (part; US shares, attention = turnover): strength is STRONGER with high attention.
+nearest: [cr_rise_turns, cr_climax_short, crypto_map, coin_neutral, ml_coin_week_rank]
+new: The number of readers. All earlier work here used price, volume, funding or positions; nothing on attention is in the memory.
+data: >-
+  Not loaded: mo_wiki_views waits for the owner (Wikimedia asks programs for a contact). Prices are here: 108, 130, 134, 176 perpetuals a week above 10 million dollars a day in 2021 to 2024 (19, 16, 10, 6% of them gone by the end of 2024).
+  How many have an article is NOT known. The one published count: 23, 34 and 38 coins with a page in 2016, 2017 and 2018.
+chances: >-
+  Arithmetic, notes/momentum-r05_count.txt. Swing measured on books drawn by lot. 1% a week before costs is the upper end of a judgement, not a source; costs 7% a year at 6.8 bp a side.
+  With 60 coins that have an article: 19% a year after costs, true Sharpe ratio 0.70, seen on 2021 to 2024 in 40 of 100; at half the size 6% a year, 0.22 and 11. With 38 coins: 28 and 10. With 100: 54 and 14.
+  Largest loss in four years with 60 coins, made-up weeks: 36% in the middle case, 62% in one of ten; at half the size 48 and 86%. Judgement of the lead: 2 in 100 that it ends as Passed.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: no source gives a size for strength split by page views, the nearest study points the other way, and with 60 coins 0.5% a week would be seen in 11 of 100 cases. Reopen if a source gives a size and 100 coins have an article."
+kb:
+date: 2026-12-30

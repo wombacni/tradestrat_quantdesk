@@ -2,11 +2,13 @@
 
 ## Resume here
 
-**30 December 2026: round `momentum-r05`, stage `scouting`, in work.** Page `rounds/momentum-r05.md`. Scratch `/private/tmp/claude-501/s/873273256953/scratchpad/momentum5`.
-- Done: record searched (nothing on attention), page opened.
-- Running: rc-data (source, terms, request `mo_wiki_views`, note `notes/momentum-r05_source.md`), rc-scout (note `notes/momentum-r05_literature.md`).
-- Next: the lead makes the map (coins, shares), then the count, then cards.
+**30 December 2026: round `momentum-r05`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
+- **No page view loaded.** Wikimedia asks programs for a contact; request `mo_wiki_views` is with the owner. No mirror and no other way round it.
+- Open for that reason: map, coverage by year, own part of attention beyond price and volume.
+- Done: page `rounds/momentum-r05.md`; notes `notes/momentum-r05_source.md`, `_literature.md`, `_count.txt`; program `scripts/research/center/momentum/r05_count.py`; cards `mo_wiki_coins`, `mo_wiki_shares`.
+- **Next step:** the head decides. If a contact comes: step 0 of the draft plan (coverage of coins only, stop under 100). Else close at the count.
 - Closed: no return after a reading; prices of coins after 2024 and shares after 2021. No heavy computation from 1 January, noon UTC, until the head frees it.
+- Sites that refused programs: nber.org, SSRN, cepr.org, acfr.aut.ac.nz, academicweb.nd.edu. Do not use the Ben-Rephael figures in the scout's note (taken after a refusal).
 
 **Round r04, closed by the head on 30 December:**
 
@@ -34,6 +36,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r05: source blocked by the contact condition; literature, breadth and chances done, two cards; handed in.
 - 2026-12-30, lead of r05: round opened, record searched, data engineer and scout briefed.
 - 2026-12-30, lead of r04: program tested blind, attacked, run once (closed), recomputed, IN09 bridged, written up; handed in.
 - 2026-12-30, lead of r04: gate approved; plan written, attacked, pass rule rebuilt on the funds' size; reported before the run.

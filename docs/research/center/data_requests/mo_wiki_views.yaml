@@ -21,6 +21,6 @@ point_in_time: >
   The design years (to 2024 and 2021) carry no "automated" filter before 29 April 2020 and undercount from June 2021 to January 2022.
 dead_names: articles of vanished coins and companies stay, but under the title of the day; renamed articles have one series per title
 second_source: the Pageviews REST interface against the dumps (same maker, so it checks our reading, not the figure)
-status: owner
-decision: "Head, 30 Dec 2026: good source, open licence, but the user-agent policy asks for a contact. Nothing about the owner is sent without his word; he was asked the same day. Until he answers nothing is loaded."
+status: refused
+decision: "Head, 30 Dec 2026: not needed, both ideas behind it were rejected at the count. The source is good and free (CC0) but asks programs for a contact; that would need the owner's word."
 date: 2026-12-30

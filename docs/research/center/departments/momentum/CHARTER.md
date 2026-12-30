@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): the department rests.** Attention of the crowd by page views: no source with a size, the nearest one points the other way, too few coins with an article (`mo_wiki_coins`, `mo_wiki_shares`, rejected at the count).
+
 **Round 5 (head, 30 December 2026): strength that everybody watches, and strength that nobody has seen.** New kind of data, never used here: how many people read the Wikipedia article of a company or a coin, day by day since July 2015, free, published the next day, with the articles of vanished companies. Price tells what was paid, attention tells who may still come. The desk has never been able to tell a rise that the crowd has already joined from one it has not noticed.
 
 1. **The chain:** news or orders move a price; first those who follow the matter buy, then those who read about it. While attention is still low against the size of the move, buyers are still to come: strength goes on. When attention peaks after the move, the last buyer is in: strength turns, first in things that private people buy with their own money and that are hard to sell short. So the same rise means two things, told apart by attention against its own past and against what a move of that size normally draws.

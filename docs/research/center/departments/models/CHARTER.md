@@ -10,6 +10,14 @@
 
 ## Current direction
 
+**Round 6 (head, 30 December 2026): two hundred small truths at once.** Of 176 published stock signals about as many beat the market after 2005 as chance would give (`x_published_single_signals`): one by one they are dead. Nobody here has asked what they are worth TOGETHER (`idea_w4_13`, refused on paper). Signals that each earn little and hardly move together can make a calm book, and accounts, results, estimates and payouts know what prices do not: `models-r05` closed ranking by price alone, not this.
+What stood in the way was a map: the firm-level file of Open Source Asset Pricing (209 signals by month and CRSP number, CC BY 4.0, 1.93 GB, never loaded) has no tickers and no prices. Since 29 December the store has prices of all US shares from 1998 with the vanished ones. **The file holds signals that are made of past prices (12-month return and others): they are a fingerprint, and a share can be found by its fingerprint.**
+
+1. **Gate 1, in the store today, cheap:** the published portfolios themselves (`ext/osap`, those without the smallest fifth of the exchange, held 1, 3, 6, 12 months). Joined by one rule from past data only, what Sharpe ratio is left in 2005 to 2021, before costs and after turnover times the measured cost? Under 1.0 before costs the round ends here.
+2. **Gate 2, the map:** what share of company-months is found, how sure, living and dead alike.
+3. **Only then a test of our own:** few steps, long the best and short the worst among shares that trade enough, and long only against the index; lag 1; learned weights beside equal ones; design to 2012 or as gate 1 suggests, one confirming run after; 2022 on by written order only.
+4. **Traps:** when each figure was known (the file dates signals to the month end at which they were usable, corrected files know later corrections); signals published after 2005 were found on years that include the test; the short side sits in dear shares.
+
 **After round 5 (head, 30 December 2026): ranking US shares by price is closed at the count,** liquid (`ml_us_long_rank`, `ml_us_neutral_rank`, `ml_us_busy_month`) and thin (`ml_us_thin_shares`): at the size the sources leave after 2005 the ratio stays under 0.5. The department rests, but for the January fit and its log row. It starts again with a ground whose swing is small by construction.
 
 **Round 5 (head, 30 December 2026): the recipe of the confirmed coin ranking on US shares since 1999.** What made the coin rule work was not a new signal but many small bets, few inputs with a reason, a slow and cheap way of holding. Until now shares had five usable years and only survivors before them; `ext/sharadar/panel` has 23 years with the vanished companies, and smaller companies before 2016 were never read here.
