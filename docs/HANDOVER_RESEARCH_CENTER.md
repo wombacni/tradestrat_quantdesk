@@ -23,7 +23,7 @@ For a new head of research (`/research-center`) without memory of the old sessio
 
 ## 1. Done: the rerun of the best three, and what it leaves
 
-`momentum-r03` is closed (29 December, evening). With every S&P 500 member priced the best three of the past half year made 3.1 instead of 13.0% a year from June 2001 to 2014 and only the index's money to 2021, with a largest loss of 75% ([result](research/next-level/results/best_stock_d1/RESULT.md)). It is no longer Passed. **Whether its depot runs on is the owner's decision; he has been asked.**
+`momentum-r03` is closed (29 December, evening). With every S&P 500 member priced the best three of the past half year made 3.1 instead of 13.0% a year from June 2001 to 2014 and only the index's money to 2021, with a largest loss of 75% ([result](research/next-level/results/best_stock_d1/RESULT.md)). It is no longer Passed. Its depot runs on, to be watched (owner's word, 30 December).
 
 **The best next job for the new session:** the old store is close to a list of survivors, and other records stand on it.
 1. An inventory by reading only: every record on S&P 500 or Nasdaq-100 members with years before 2016, its first year, its share of missing members, whether it buys or sells the extremes of a ranking. `multi_premium` first: it is Passed and holds up to a fifth `mom_div`. List to start from: entry `best_stock_d1` in the knowledge base.
@@ -38,6 +38,7 @@ For a new head of research (`/research-center`) without memory of the old sessio
 
 - To try again, as often as one likes: `gh workflow run coin-rank.yml -R wombacni/quantdesk-private`. A log line "coins are still missing" means wait; `depot: running` means it has bought. Its own starts (12:11, 14:41, 19:11 UTC) are skipped or late at GitHub: on 29 December the first two did not come.
 - After about 31 December, 12:00 UTC, it goes on without the missing files by its own rule. The purchase counts for 29 December, 01:00 UTC, either way.
+- *State of 30 December, 00:15 UTC:* the same 45 files are missing still, 15 hours after the rest of the day; Binance has probably left them out. The purchase then comes with the first run after 31 December, 12:00 UTC, by itself on GitHub; the coins without a file are not chosen from.
 - When it has bought: `book.json` must pass, the page `#/paper/extra/coin_rank` shows the positions with the next site build; tell the owner. A rehearsal a day earlier gave 33 positions.
 - **1 January:** the fit for 2027 starts by itself on the laptop (LaunchAgent `quantdesk.coin-rank-january`, log `~/Library/Logs/quantdesk.coin-rank-january.log`) and hands over `coin_rank/models/2027/`. Then enter its row in `scripts/research/center/models/trials.csv`.
 - The rule needs 25 coins; 31 to 32 qualified in late December. Expected: about 6.5% a year, not the 21.9% of the test.
