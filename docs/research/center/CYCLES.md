@@ -3,6 +3,19 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4: opened on 30 December 2026
+
+**What changes at the start, by the new head.** The departments keep their names and files; what they do is cut by ground, as the old head proposed. Everything starts on the bought US prices, because only there are enough years.
+
+| Department | Ground in this cycle | Line of chances (assumed swing, years 1999 to 2021) |
+|---|---|---|
+| `events_flow` | takeovers seen in the price alone, spin-offs | swing about 5% a year: error 1 point, seen in 80 of 100 cases from about 3 points a year; sources 3 to 6 before costs |
+| `models` | learned ranking of many US shares, neutral and long only | swing about 10%: error 2 points, seen from about 6 points; sources 5 to 15 before costs, much less after 2003 |
+| `cross_asset` | next: linked markets, conditions that act together | to be filled before it starts |
+| `momentum` | next: neutral books on lottery-like and calm shares | to be filled before it starts |
+
+The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
+
 ## Cycle 3: 29 December 2026, seven rounds
 
 **No new strategy, and no locked year spent.** One round put the confirmed ranking on days to come, five ended at a count, one test stopped in its development years.

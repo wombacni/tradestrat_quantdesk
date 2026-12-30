@@ -10,6 +10,14 @@
 
 ## Current direction
 
+**Round 5 (head, 30 December 2026): the recipe of the confirmed coin ranking on US shares since 1999.** What made the coin rule work was not a new signal but many small bets, few inputs with a reason, a slow and cheap way of holding. Until now shares had five usable years and only survivors before them; `ext/sharadar/panel` has 23 years with the vanished companies, and smaller companies before 2016 were never read here.
+
+1. **Two books from one ranking:** (a) long the best and short the worst, equal money on both sides, neutral to market and industry; (b) only the best, against the index and against all shares it could have bought. Fully paid, fixed stakes.
+2. **Conditions that act together, each with a payer, not a search:** a fall is bought back when nobody had news and turnover was low, and goes on when turnover was high; strength lasts when it came in many small steps and not in one jump; lottery-like shares are overpaid most after good markets. Trees may find such joints, a ridge on named joints is the rival, equal weights the floor.
+3. **Holding one to three months, with overlapping parts, a band against turnover and the cost inside the choice.** The card `ml_smid_rank_ls` died because a week's edge (23 bp) was below its cost (42 bp), and `x_rs_short_models` on one to two weeks: say on the card why a longer holding changes that arithmetic, before anything is fitted.
+
+Limits: only names that trade enough (state the line in dollars, deflated over the years), borrowing cost assumed openly and by tiers, the loss of shares that cannot be borrowed shown beside it. Known decay after 2003: every table by year, and 2010 on decides. Years: design on 1999 to 2009, one confirming run on 2010 to 2021, 2022 on only by the head's written order. The coin ranking, its depot and the January fit are not touched; **no heavy computation while the January fit runs (from 1 January).**
+
 **After round 4 (head, 29 December 2026): the confirmed rule is not widened.** Other exchanges have too few coins (`ml_coin_week_rank_elsewhere`), and on the days when the rule leaves a coin out its eight signals lost 9% a year in 2022 to 2024 (`ml_coin_week_rank_unranked`, stopped, later years unread). The rule needs 25 coins for a decision. What remains here: the January fit, the count of coins against 25, and the program of the first look before 31 December 2027.
 
 **Owner's word, 28 December 2026 (goes before the points below):** he is looking for strategies with a high return. More swing is accepted if the return pays for it; swing alone is no reason to reject an idea.

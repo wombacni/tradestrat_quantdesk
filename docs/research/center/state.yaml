@@ -169,3 +169,11 @@ rounds:
   feedback: 'The best three S&P 500 stocks of the past half year were flattered by missing companies: 3.1 instead
     of 13.0% a year to 2014, the index''s money to 2021; no longer Passed.'
   closed: '2026-12-29T18:50:10+00:00'
+- id: events_flow-r03
+  department: events_flow
+  stage: scouting
+  started: '2026-12-30T12:36:39+00:00'
+- id: models-r05
+  department: models
+  stage: scouting
+  started: '2026-12-30T12:36:39+00:00'
