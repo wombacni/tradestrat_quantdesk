@@ -2,15 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r03`, stage `testing` (30 Dec 2026). Page: `rounds/events_flow-r03.md`. **The one run is ordered; do not run twice: see `trials.csv` and the build note first.**
-- Approved: `ef_deal_pins`, `ef_deal_pairs`, `ef_pins_fall_together` as one screen with forms A, B, C, 1999 to 2009 only. Rejected: `ef_spinoff_hold`, `ef_deal_wave`.
-- Plan written, attacked (`notes/events_flow-r03_skeptic_plan.md`) and repaired on the round page. Open for the head: the change of the neighbour condition (point 6). **"Go" came, point 6 as proposed.** Now: `rc-quant` builds `deal_pins.py` and tests, finds 997 and 326 again, runs once (notes `notes/events_flow-r03_build.md`).
-- After "go": `rc-quant` builds `deal_pins.py` and `deal_pins_test.py`, runs once; then `rc-skeptic` on the result, `rc-checker` if not dropped.
+Round `events_flow-r03` is handed in for `result_review` (30 Dec 2026). Nothing runs, no member is active. Page: `rounds/events_flow-r03.md`.
+- Result: form A not dropped, not shown (0.42% a month over bills, t 1.84, Sharpe ratio 0.55 against 0.75); calm shares on the same days earned as much. Skeptic: stands with limits. Checker: agrees, 0.37 to 0.42 by one point the plan left open.
+- Files: draft entry `entries/ef_deal_pins.yaml` (for all three cards), notes `events_flow-r03_*`, code `deal_pins.py`, `deal_pins_test.py`, `check_deal_pins.py`, settings `config/research/ef_deal_pins.yaml`, rows in `trials.csv`; daily series in the store, `nl_results/center/ef_deal_pins/`.
+- Next: the head's verdict. No second version, no year from 2010 on without his word.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: skeptic and checker back, result, entry, cards, trial rows written; round handed in.
+- 30 Dec 2026, quant: run done once, counts found again; lead: skeptic and checker called.
 - 30 Dec 2026, lead: head's go, quant started.
 - 30 Dec 2026, lead: skeptic's six musts worked in, plan ready for the head.
 - 30 Dec 2026, lead: head approved cards 1 to 3 as one screen; plan written, skeptic called.

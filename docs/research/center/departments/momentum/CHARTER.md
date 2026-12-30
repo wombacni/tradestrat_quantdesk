@@ -13,6 +13,14 @@
 
 ## Current direction
 
+**Round 4 (head, 30 December 2026): strength that must be bought.** A fund that promises L times the day's move of one share has to trade L x (L - 1) x its size x the day's move in that share before the close, in the direction of the move, bull and bear funds alike. The order can be computed before it is sent. Until 2021 such funds stood on broad indices and were small beside their market (`IN08`, `IN09`: 3 to 4 bp, four broad funds, 2016 to 2021). Since 2022 some 800 have been started, most of them on single shares, and in some shares they may be a visible part of the closing trade. That is new ground: the payer is known by name, his hour and his size too.
+
+1. **Count first:** which shares, from when, how large is the computed order against the share's trade in the last half hour and in the closing auction, on how many days is it above 2, 5 and 10%. The size of the funds day by day is the open data question (fund reports by quarter are in the store; price and dollars traded of the funds are in `ext/sharadar`).
+2. **The chain:** the move until 15:40 sets the order; those who know it buy before; the close overshoots; the next morning gives it back, unless there was news of the share's own. So two opposite trades are possible, with it into the close, or against it from the close to the next day. What tells them apart: news or none, crowding, whether bull and bear funds add up, the size of the order.
+3. **Costs and hours decide:** an entry at 15:40 and an exit in the closing auction, or an entry in the closing auction (order by 15:50) and an exit the next day. High return is possible only if the few days with a large order carry it: fixed stakes, fully paid.
+
+**Years.** The thing did not exist before 2022, so there are no open years for it. By order of the head: design on days to 31 December 2024, one read of 2025 and 2026 behind a frozen plan. Nothing after 2024 is looked at before, not even the count of large moves (the number and names of funds may be counted).
+
 **Head, 30 December 2026: the plan of a neutral book of calm against lottery-like shares is dropped before it starts.** `models-r05` found the sources: in the shares that are cheap to borrow such rules earned about nothing after 2004 (Drechsler and Drechsler, draft), the return sits where the fee is.
 
 **After round 3 (head, 29 December 2026): the old store was a list of survivors.** With every S&P 500 member priced the best three of the past half year made only the index's money to 2021 (`best_stock_d1`); strong momentum in smaller companies cannot be decided (`mo_small_leaders`). Next: which records on S&P 500 or Nasdaq-100 members before 2016 stand on the same list (inventory by reading, `multi_premium` with its part `mom_div` first), then frozen reruns on `ext/sharadar/panel`. No other form of the best three, no new rule on few names chosen by past strength alone.

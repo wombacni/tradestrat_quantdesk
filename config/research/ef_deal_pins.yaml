@@ -1,0 +1,23 @@
+# Settings of the screen `ef_deal_pins` (three forms A, B, C), plan: docs/research/center/departments/events_flow/rounds/events_flow-r03.md,
+# "Plan of the screen". Written before any return was computed; nothing here changes after the run. Readings of the plan
+# where it can be read in two ways: docs/research/center/departments/events_flow/notes/events_flow-r03_build.md
+first_year: 1998                 # only as the past of a signal
+start: "1999-01-01"              # first signals; the book starts empty in cash
+end: "2009-12-31"                # no day after this is read; an ending booked later is unknown
+expect: {pins: 997, pairs: 326, falls: 401, falls_together: 90, weeks_together: 31}
+pins: {days: 15, collapse: 0.25, rng: 0.03}                      # the rest is BASE of r03_count.py
+neighbours: {days: [10, 15, 20], collapse: [0.25, 0.333], rng: [0.02, 0.03, 0.05]}
+pairs: {jump: 0.10, link: 0.95, before: 0.60, rest: 0.25, slope_cap: 1.0, loan_a_year: 0.005}
+book: {places: 20, hold: 250, wait_for_trade: 5}
+second: {low: 0.02, high: 0.10, others: 0.01, share: 0.25, alive: 10, hold: 20, pause: 20, middle: 10, sessions: 15}
+cost: {until: "2002-12-31", side_early: 0.0016, side_late: 0.0011}
+endings:
+  table: sharadar_strict_v1
+  payment_within: 0.05           # further from the last close, up or down: the last close
+  takeovers: [paid, deal_terms_unknown, deal_pattern]            # no sale is charged for these
+ev01: {jump: 0.10, after: 3, rng: 0.025, usd: 1000000, price: 3}
+calm: {nearest: 5, sessions: 15, no_jump: 75, jump: 0.10, usd: 1000000, price: 3}
+newey_west: {months: 3, days: 5, day_lags: 5}
+interval: {draws: 10000, block_months: 3, seed: 7}
+bars: {mean: 0.0010, neighbours: 0.00067, sharpe: 0.75, mix_a_year: 0.01}
+spans: [[1999, 2001], [2000, 2002], [2002, 2009], [2003, 2006], [2007, 2009], [2008, 2008]]

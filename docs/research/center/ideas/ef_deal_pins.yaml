@@ -19,7 +19,7 @@ data: >-
   Cost: spread inside the pin window, estimated from high, low and close, middle 32 bp (1999 to 2000), 19 to 22 bp after (both estimators read too high in calm shares); a payment costs no sale, so about 11 to 16 bp a case.
   Honest money: 1 to 3% a year over T-bills to 2009, 0 to 2% after, largest loss 5 to 15%. No high return; a calm book, hoped to be nearly neutral (ev01 had a beta of 0.56).
   Weak: the 15 sessions were chosen among ten settings by the share taken over in 1999 to 2009 (no return seen); 2016 to 2021 were read by ev01 in a looser form; the arithmetic from the spreads alone (1.2% left, one in twenty breaks) gives about nothing over bills after 2002.
-status: approved
+status: tested
 decision: "Approved by the head, 30 Dec 2026, as a screen on 1999 to 2009: 997 cases, nine in ten true deals without a list of closed deals, and the chance to see the source's size is 89 to 98 in 100. Expected money is modest."
-kb:
+kb: ef_deal_pins
 date: 2026-12-30

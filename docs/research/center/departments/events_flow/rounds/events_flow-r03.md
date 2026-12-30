@@ -1,6 +1,6 @@
 # Round events_flow-r03
 
-30 December 2026. Stage: `testing`, plan written, no return computed yet. Two scouts (deals; spin-offs and the chain behind takeovers). **No return after a signal was computed.**
+30 December 2026. Stage: `testing` finished, handed in for `result_review`. Two scouts (deals; spin-offs and the chain behind takeovers). During `scouting` no return after a signal was computed; the one run came after the head's word.
 
 ## What I change after the last feedback
 
@@ -160,6 +160,62 @@ Not taken: half a sixteenth as the cost until April 2001 (under 0.01% a month, t
 
 ## Results
 
-None yet.
+Run once, 30 December 2026 ([print](../notes/events_flow-r03_final_print.txt), [how it was built](../notes/events_flow-r03_build.md)); 997 pins and 326 pairs found again first; 45 tests on made-up shares green. No day after 2009 was read.
+
+**Not dropped, not shown.** Form A met the five conditions, and its Sharpe ratio is 0.55 instead of 0.75. **Calm shares without a jump, on the same days, earned as much: the reason, a pay for waiting on a takeover, is not shown.**
+
+| 1999 to 2009, after costs | A, pins (headline) | B, pairs | C, one book | Calm shares, A's places and days | Bills | Market |
+|---|---|---|---|---|---|---|
+| Over bills a month (t) | **0.42% (1.84)** | -0.12% (-0.2) | 0.43% (1.5) | 0.30% (1.55) | - | about 0 |
+| Return a year | 7.8% | -0.6% | 7.8% | 6.4% | 3.0% | 1.8% |
+| 100,000 dollars became | 229,177 | 93,221 | 227,427 | - | 137,957 | 121,127 |
+| Largest loss | -13% | -48% | -23% | -25% | - | -55% |
+| Sharpe ratio | 0.55 | -0.06 | 0.46 | 0.47 | - | - |
+| Double cost, a month | 0.38% | -0.17% | 0.38% | - | - | - |
+
+On invested money only, A made 0.55% a month (80% of the account was invested).
+
+**The five conditions for A:** 0.42% against 0.10%; double cost 0.38%; beyond the market 0.42% (t 2.8, slope 0.29); 2002 to 2009 alone 0.40%; the 17 neighbours 0.53% against 0.067%. All met. A made 5 points a year over bills, so it is not too small for the owner. It is not certain, and nothing shows that deals are the source.
+
+**What the figure rests on**
+
+- **Deals pay little, false pins cost much.** 615 placed cases were taken over: +2.2% each over bills, 70 of 100 holding days. 50 were not: -8.3% each, 28 of 100 days, and all ten worst cases (down to -100%). 14 were open at the end: +8.9%.
+- **Against calm shares,** all 994 pins: +0.01% a case (error 0.59). Taken over +1.35%, not taken over -14.0%, but these two groups are known only afterwards. The comparison sees only about 1.5% a case, more than the 1.2% hoped for: it disproves nothing. One in five calm shares was taken over later as well.
+- **The surer the deal, the smaller the gain:** 0.81% a month with 10 calm sessions, 0.50 with 15, 0.29 with 20. This is no reason to turn to 10.
+- **Years:** 1999 (+20.0%) and 2003 (+15.1%) are the best; 2000 to 2002 -0.07% a month over bills; 2008 +0.1% for the year, market -36%. Worst months: September 2001 -9.9%, July 1999 -9.9%, September 2008 -5.3%.
+- **Without the ten best of 679 cases:** 0.23% a month, t 1.1.
+- **Endings:** at the last price paid 0.38%, so it does not hang on them. Payments believed to 30%: 0.37%.
+- **All pins at equal stakes:** 0.49% (t 1.8), largest loss 29%. The 315 pins without a place lost 0.9% each over bills: first come first served was lucky.
+- **`ev01`'s looser rule:** 0.50% (t 0.8) with a largest loss of 63% and the market's full swing; only 31 of 100 were taken over.
+
+**Form B fails.** Two false partners rose so far that they cost 6.5 and 2.2 times their stake. A short whose number of shares never changes has no floor.
+
+**Second stakes in joint falls:** 80 wanted, 43 placed, +2.9% each over bills in 20 sessions (t 2.4). Less the market 1.1% (t 1.1); three of 26 episodes bring 68% of it. They add 0.014% a month to the account. A hint from two of about 50 looks, no result.
+
+**An error in the data, found after the run.** One held share has a price that triples and comes back the next session, across a month end. It adds and takes about 11 points of the account. Carried flat the mean is 0.41%, t 2.30, Sharpe ratio 0.69. The headline stays as printed; 0.75 is missed either way. The build note had said that it adds nothing: true for the gain, wrong for the swing.
+
+## The skeptic
+
+[`skeptic_result`](../notes/events_flow-r03_skeptic_result.md): "stands with these limits" as a figure over bills; that takeover targets are the reason is not shown. No fault of the code, no look ahead.
+
+**Does the idea fail or the booking (question of the head)? Neither: the recognition does.** Places and order did no harm. The 250 sessions are where the harm shows, not where it starts. A false pin cannot be told from a deal on the day of purchase; time tells, but late: of the pins still held after 60 sessions 77 of 100 are taken over within the 250, after 120 sessions 46. No exit was computed from that. A later version would have to know, on the day of purchase, that a signed agreement exists, whether and how much cash is paid and on what it depends, and later the day on which it is called off. Even with that knowledge in hindsight the deals brought about 0.68% a month: a ceiling, not an estimate.
+
+## The recomputation
+
+[`checker`](../notes/events_flow-r03_checker.md), own code from the plan: the same 997 pins, every gain a case equal. **The plan was silent on one point:** whether place and money of a sale after 250 sessions are free at that close or the next session. The quant had chosen the next session in writing before the run (0.42%); the checker took the same close (0.37%, Sharpe ratio 0.48). With the same reading the daily series are equal. **So read the headline as 0.37 to 0.42;** the five conditions hold and 0.75 is missed both ways.
+
+## What the next round should do
+
+1. **Not open 2010 to 2021 for this.** Those years would show a true 0.2% a month in 23 to 32 of 100 cases, the spreads were smaller, and the open question (pins against calm shares) has as many cases there as here.
+2. **Nothing more from price and volume alone about takeovers:** no other wait, exit or number of places on 1999 to 2009.
+3. Open again with dated deal documents: form, cash or shares, price, conditions, day of the break. Which free source allows that is a question for the data engineer; sec.gov is not used here.
+4. For plans: say when place and money of a sale are free again, and run bad prints out of the swing before the run (the panel's mark for a price that comes back was at hand and not used for held shares).
 
 ## Feedback of the head
+
+**Verdict, 30 December 2026: not decidable.** The headline was checked against the saved daily series (229,177 dollars, 0.42% a month): it stands.
+
+- *Good:* the lead found that a form of the idea had been run (`ev01`) and corrected my direction; the counts had to come out again before a return was read; the comparison with calm shares, built in before the run, took the story away from a figure that looked good alone. That comparison is the most useful line of the page.
+- *Weak:* the plan left open when the money of a sale is free again, and known bad prints were not kept out. **Found by the head:** the bills of the French daily table are rounded to 0.01% a day, so single years are wrong (2003 and 2009 show 0.00%, true about 1.0 and 0.1%; 1999, 2002, 2006 and 2008 too high). The mean over the eleven years is hardly touched (2.97 against about 3.1% a year) and no condition turns on it, but the yearly column over bills is not to be quoted.
+- *Where next:* a forced trader whose order can be computed in advance, so that nobody has to guess who is on the other side.
+- *Where not:* takeovers from price and volume alone, other waits, exits or places; 2010 to 2021 stay unopened for it.

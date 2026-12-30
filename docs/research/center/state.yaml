@@ -171,8 +171,12 @@ rounds:
   closed: '2026-12-29T18:50:10+00:00'
 - id: events_flow-r03
   department: events_flow
-  stage: testing
+  stage: closed
   started: '2026-12-30T12:36:39+00:00'
+  outcome: not_decidable
+  feedback: Takeover targets seen from price and volume alone made 7.8% a year from 1999 to 2009 with a largest
+    loss of 13%, but calm shares without a jump did as well; 2010 on stays unopened.
+  closed: '2026-12-30T13:51:23+00:00'
 - id: models-r05
   department: models
   stage: closed
@@ -185,3 +189,7 @@ rounds:
   department: cross_asset
   stage: testing
   started: '2026-12-30T13:05:17+00:00'
+- id: momentum-r04
+  department: momentum
+  stage: scouting
+  started: '2026-12-30T13:52:01+00:00'

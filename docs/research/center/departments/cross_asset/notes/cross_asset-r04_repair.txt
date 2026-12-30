@@ -1,0 +1,20 @@
+lines of 25 dollars, half a year of days, 50,000 dollars a day: 791 | ended 542 | without any dividend on file 127
+
+trial on lines with dividends on file, hidden: 516 lines, 4569 dividends
+t from 0, lead from 0: lines 516 (100%) | right month and day in 82.9% of them | dividends: same day 64.1%, within one day 74.1%, within five 85.1% | invented (none within five days) 18.5% | size found over true, 5 to 95 in 100: [0.59, 0.79, 0.93, 1.07, 1.29]
+t from 4, lead from 0: lines 401 (78%) | right month and day in 92.0% of them | dividends: same day 73.2%, within one day 83.1%, within five 92.4% | invented (none within five days) 12.5% | size found over true, 5 to 95 in 100: [0.7, 0.86, 0.97, 1.1, 1.32]
+t from 4, lead from 1: lines 304 (59%) | right month and day in 95.1% of them | dividends: same day 77.2%, within one day 87.1%, within five 95.6% | invented (none within five days) 9.8% | size found over true, 5 to 95 in 100: [0.72, 0.87, 0.98, 1.11, 1.35]
+t from 5, lead from 1.5: lines 244 (47%) | right month and day in 98.8% of them | dividends: same day 81.3%, within one day 91.2%, within five 98.6% | invented (none within five days) 7.3% | size found over true, 5 to 95 in 100: [0.76, 0.9, 1.01, 1.14, 1.4]
+t from 6, lead from 2: lines 183 (35%) | right month and day in 99.5% of them | dividends: same day 84.8%, within one day 92.9%, within five 99.3% | invented (none within five days) 6.8% | size found over true, 5 to 95 in 100: [0.77, 0.9, 1.02, 1.15, 1.4]
+error left in the line's value against its own mean of 126 days, root of the mean square, middle line: 0.38% (nine in ten under 0.78%); without any repair 1.54%
+sessions between found and true, where within five: {-5: 0.002, -4: 0.005, -3: 0.007, -2: 0.023, -1: 0.046, 0: 0.753, 1: 0.071, 2: 0.043, 3: 0.024, 4: 0.015, 5: 0.01}
+
+lines without any dividend: 127 | repaired 92 | years of life, repaired 2.6 left out 1.6
+repaired by year of the end: {2015: 14, 2016: 21, 2017: 43, 2018: 3, 2020: 3, 2021: 8} | left out: {2015: 7, 2016: 8, 2017: 8, 2018: 1, 2019: 1, 2020: 1, 2021: 9}
+size of the found, % of the price a quarter, quartiles: [1.02, 1.25, 1.5, 1.72, 2.04] | on file: [1.1, 1.34, 1.55, 1.91, 2.29]
+
+dividends on file inside the lives: 10312 | price fell a day before the file's date: 156 (1.5%); a day after, which should not happen and measures the false alarms: 130 (1.3%)
+quarters without a dividend between two on file: {'file': 294, 'price fell all the same': 221, 'price did not fall': 2, 'too noisy': 71}
+the same look half a quarter away, where nothing is paid: a fall of that size in 31.4% of 9937
+rows written: {'file': 13661, 'found': 987, 'hole': 221}
+lines with four or more dividends: 616 | steady in nine of ten: 475

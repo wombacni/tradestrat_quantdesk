@@ -2,10 +2,10 @@
 
 ## Resume here
 
-**`cross_asset-r04`, stage `scouting`, handed in (30 Dec 2026).** Nothing runs. No return of a rule was computed.
-Done: two scouts, counts of three grounds, shape of the gap (preferreds to 2018, classes to 2009), made-up markets, four cards `ideas/ca_pref_stretched`, `ca_pref_cheap_sister`, `ca_class_pairs`, `ca_spac_trust`; page `rounds/cross_asset-r04.md` with a draft of the plan. Scripts `r04_*.py` (order: `r04_lines.py` first, it writes the days to scratch `cross_asset/`, then the others with `PYTHONPATH=scripts/research/center/cross_asset`).
-Waits for the head: approve one screen (cards 1 and 2 together) or close.
-Next if approved: repair or rule out missing dividends of preferreds, then the cost gate, then the written plan and `rc-skeptic`. No return before that. 2019 to 2021 stay closed until 2015 to 2018 passed.
+**`cross_asset-r04`, stage `testing`, running (30 Dec 2026).** The head approved `ca_pref_cheap_sister` (headline, variant a) and `ca_pref_stretched` (b, c) as ONE screen; cards 3 and 4 rejected.
+**Gates in this order, stop where one stops:** (1) repair the dividends of preferreds, no return: missing, a day late, skipped, changed coupon; hit rate and inventions tried on series with dividends on file; how many living and ended series leave. (2) Second spread estimate and share of days without trade; above 0.5% a change: close. (3) `rc-checker` recounts list, gap and pull with own code. (4) Plan on the round page, then `rc-skeptic` (first: single wrong or stale prints, gap must stand on two traded days; lasting reasons for cheapness: call date, tax, floating, cumulative, leaving the exchange; lead from calls at 25; days hardly traded for 1,000 to 5,000 dollars). Fill: headline close of t with half the spread, hard case the worse of close and next day's middle. One honest line on the money of (a) against PFF and a plain mix. (5) Report before the run with the final list of what drops it; the head commits the plan and says "go".
+No return of a rule before that. 2015 to 2018 can only drop; 2019 to 2021 once, on the head's order.
+**Step 1 done:** `r04_repair.py`, `r04_list.py`, notes `_repair.txt`, `_list.txt`: 92 of 127 lines without dividends repaired; list 49 to 61 issuers (2015 to 2018), 70 to 82 (2019 to 2021); living and ended lines stay alike (77 to 92% of line-days); the pull is unchanged. **Step 2 done:** `r04_cost2.py`, note `_cost2.txt`: a change costs 0.34 to 0.44% in the middle (three estimates 0.11, 0.34, 0.44), 0.5 to 0.7% for lines of 100,000 to 300,000 dollars a day; gate passed, not by much. **Step 3 done:** recount agrees, one fault found and mended (file dividends of 218 short lines were dropped). **Step 4:** plan stands on the round page ("Plan of the screen"); `rc-skeptic` attacks it, writes `notes/cross_asset-r04_skeptic_plan.md`. Then repair the plan, say what changed, report to the head, wait for his "go". Scratch files are rebuilt with `r04_lines.py`.
 
 Before that (round 3):
 
@@ -22,6 +22,8 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead of round 4: gates 1 and 2 passed. Next: recount, plan, skeptic.
+- 30 Dec 2026, lead of round 4: cards 1 and 2 approved as one screen, 3 and 4 rejected. Next: gate 1, dividends.
 - 30 Dec 2026, lead of round 4: missing dividends found, figures rerun without those lines, chances, four cards, page, handed in. Next: head's answer.
 - 30 Dec 2026, lead of round 4: two scouts back, three grounds counted. Next: chances, cards.
 - 30 Dec 2026, lead of round 4: handbook, lessons, feedback read, memory searched (15 searches), page opened. Next: scouts, counts.

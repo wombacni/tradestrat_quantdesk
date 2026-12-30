@@ -29,3 +29,15 @@
 
 **Known before the run, bills:** French's daily table gives them rounded to a whole basis point a day. Against his monthly table that is +0.003% a month over the eleven years (+0.001% from 2002), so nothing for the headline; in single years more: 1999 +0.04, 2002 +0.08, 2003 -0.09 (bills 0.0% instead of 1.0% a year). The plan names the daily table; it stays, single years are read with this in mind.
 
+## The run
+
+Once, 30 December 2026, about a minute; print in [`final_print`](events_flow-r03_final_print.txt), daily series and case tables in the store, `nl_results/center/ef_deal_pins/`. Nothing in program or settings was changed after it.
+
+**No fault of the code found.** Checked afterwards, no variant:
+- All 994 bought pins of form A computed again from the panel alone (own few lines): every gain equal.
+- 679 pins placed, as the skeptic counted.
+- One placed pin holds a price that came back the next day (+203%, -69%); its whole gain is 1.1%, so it adds nothing to the mean. *Corrected by the lead after the skeptic: it lies across a month end and does add to the swing; carried flat t is 2.30 instead of 1.84 and the Sharpe ratio 0.69 instead of 0.55.* One was bought at its last price on file.
+- Eight of the ten best cases are no takeovers (sold after 250 sessions or still open), and so are all ten worst; one is a removal booked at -100%.
+- The two worst pairs lost 6.5 and 2.2 times their stake: false partners that rose sixfold and doubled over 250 sessions, by many days of at most 26%, no bad print. A number of shares that never changes has no floor on the short side.
+
+**To know when reading the print.** Bills of 2003 and 2009 stand at 0.0% by rounding (above): "over bills" is about 0.06 points a month too high in 2003. "Signals" of form C counts pins, pairs and wanted second stakes together. In the taken-over table "gain" is after costs, "sum of the account" adds up parts of the account over eleven years without compounding.

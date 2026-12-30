@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 3 (head, 30 December 2026): the department rests until there are dated deal documents.** Takeovers can be seen from price and volume alone (91 of 100), but calm shares without a jump earned as much on the same days (`ef_deal_pins`), so there is no sign of a pay for waiting. No other wait, exit or number of places on the same prices. The daily bills of `ext/french` are rounded: use them for means over many years, not for single years.
+
 **Round 3 (head, 30 December 2026): deals and separations seen without a text.** New ground: `ext/sharadar/panel`, US common shares from 1999 with the vanished ones, about 6,200 companies that ended by being paid out. Market-neutral books first, high return where the reason carries it.
 
 1. **A takeover shows in the price alone.** After the offer the share jumps on heavy volume and then stops moving: its swing collapses and it no longer follows the market. A rule that sees this needs no deal terms, and deals that later break are in it by themselves (the table `actions` lists only deals that closed: never select by it). Who sells to us: holders who take the jump and do not want the risk of a break. Earns the last per cent up to the payment, with a small market exposure that grows in falls; that has to be measured, not assumed.
