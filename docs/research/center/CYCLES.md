@@ -32,6 +32,18 @@ change and why, what the owner has to decide.
 - Two such lines are open now: the day-ahead ranking of coins if patient orders are cheap enough, and the published stock signals taken together instead of one by one.
 - `momentum`, `masters`, `events_flow` and `cross_asset` rest until such a line exists for them.
 
+**Added the same evening, five more rounds closed** (thirteen in all, one of them withdrawn):
+
+| Round | Question | Answer |
+|---|---|---|
+| `models-r06` | 175 published stock signals held together? | 0.62 before costs a day later, nothing after them, next to nothing since 2017 |
+| `crypto-r06` | What does a patient coin order cost? | 4.5 bp a trade all in against 6.6 hurried; the daily ranking needed 4.3 |
+| `masters-r05` | What has our own cost assumption killed? | Nothing: 47 verdicts stay, the best rule faded when it was published |
+| `momentum-r06` | Which of 84 published rules is still strong on later years after costs? | None |
+| `models-r07` | May the daily ranking time the weekly one's trades? | 0.9 points a year, they know the same things |
+
+*What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. What is left is data nobody has read for this (`events_flow-r05`: token transfers on Ethereum) and days to come.
+
 ## Cycle 4: opened on 30 December 2026
 
 **What changes at the start, by the new head.** The departments keep their names and files; what they do is cut by ground, as the old head proposed. Everything starts on the bought US prices, because only there are enough years.
@@ -50,6 +62,9 @@ change and why, what the owner has to decide.
 | `momentum` | second round: attention of the crowd (page views of Wikipedia) told against strength | coins: weekly bets on some 100 names from 2017; shares: 6.5 years with thousands of names; to be counted first |
 | `models` | second round: published signals joined | closed at the gate: nothing after costs |
 | `masters` | second round: rules on the largest index funds at the measured cost instead of the assumed one | `intraday_band` 1.28 and 1.36 before costs, 0.25 bp measured against 1 bp charged |
+| `events_flow` | third round: tokens sent to exchanges as the sign of a sale to come | many separate cases, coins, new data: size of the effect and number of coins to be found first |
+| `momentum` | third round: a hunt through 84 published rules by size | none stands |
+| `models` | third round: the day ranking times the trades of the week ranking | a difference between two like books, so a small swing by construction; three years of daily decisions |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 

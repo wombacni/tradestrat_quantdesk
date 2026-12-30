@@ -2,13 +2,13 @@
 
 ## Resume here
 
-Round `masters-r04`, 30 December 2026, stage `scouting`: spreads inside commodity chains. Nothing of a rule's return may be computed.
-**Stage `scouting` handed in, nothing runs.** Page `rounds/masters-r04.md` (sources, count, five cards, plan points), notes `masters-r04_processing.md`, `masters-r04_calendar_cost.md`, `masters-r04_count.txt`, `masters-r04_count2.txt`; code `r04_panel.py`, `r04_count.py`, `r04_count2.py`; two rows in `trials.csv`.
-Result: nobody has published the condition; the store carries only energy margins (worth 3 series) and near-far pairs (8 cheap goods worth 7 to 8); ratio after costs about 0.4 at full size. My advice: close without a test.
-Next: the head's answer. If he wants a test: write the plan from the six points on the page, gate on years to 2005, skeptic first. If he closes: set the cards to his decision.
-**Lesson: take the curve's own forecast off before believing that a wide gap closes.**
-Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/masters.
-Rounds 1 to 3 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, those of `masters-r03`, and the lists of the other departments.
+Round `masters-r05`, 30 December 2026, stage `scouting`: what the desk's own cost assumption has killed. Page `rounds/masters-r05.md`.
+**Stage `scouting` handed in, nothing runs.** Page (cost rule in two versions, fade, list, cards), notes `masters-r05_fade.txt`, `_list.txt`, `_band_margin.txt`, `_skeptic.md`; code `r05_quotes.py`, `r05_fade.py`, `r05_list.py`, `r05_band_margin.py`; three rows in `trials.csv`; draft entry `entries/ma_band_true_cost.yaml`; cards `ma_band_true_cost`, `ma_night_and_band`; data request `ma_index_minutes_2012_2015` (nothing loaded).
+Result: no gain of the band visible since May 2024 before cost, a break not shown; no verdict on the four funds changes at the measured cost. My advice: close without a test or download.
+Next: the head's answer. If he closes: set both cards and the request to his decision. **Lesson: look first at the figure without any cost; what fails there no cost rule saves. Saved series of the bench are already net of the T-bill.**
+No joint figure of night and band before the head's word. Paper books are not touched.
+Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/masters5.
+Rounds 1 to 4 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliquid.xyz, sec.gov, interactivebrokers.com, storage.pardot.com, cfainstitute.org, aqr.com, Kalshi, Polymarket, those of `masters-r03` and `masters-r04`, and the lists of the other departments.
 
 ## Log
 
@@ -16,6 +16,10 @@ Rounds 1 to 3 are closed. Closed sites: stats-data.hyperliquid.xyz, app.hyperliq
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: list, page, cards and draft entry done; report to the head.
+- 30 Dec 2026, lead: skeptic and data engineer back; list begun.
+- 30 Dec 2026, lead: fade computed and reproduced against the record, skeptic started.
+- 30 Dec 2026, lead: `masters-r05` opened, memory searched, cost rule version 1 written before any figure.
 - 30 Dec 2026, lead: count done, five cards and page written, advice to close; report to the head.
 - 30 Dec 2026, lead: both scouts in; condition unpublished.
 - 30 Dec 2026, lead: `masters-r04` opened, memory searched.

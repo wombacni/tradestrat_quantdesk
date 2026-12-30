@@ -10,6 +10,15 @@
 
 ## Current direction
 
+**Round 5 (head, 30 December 2026): the seller announces himself.** Searched first this time: nothing on record for flows to exchanges, wallets or whales; `ca_float_growth` and `cr_dilution` asked for the supply of a coin, not for who sends it where. Who wants to sell a coin on an exchange must first send it there, and on Ethereum every such transfer stands in public, minutes to days before the sale. Amazon's open bucket holds all token transfers by day (about 120 MB a day, no account; read in passing, only the reduced table is kept).
+
+1. **The chain:** a founder, a fund or an early buyer moves a block of tokens to an exchange; then he sells, over hours or days, into a book that is thin for most coins. The price falls while he sells. The other way round: tokens that leave the exchanges are not for sale. What the price has done in the same hours tells whether the sale is over (already fallen) or still to come (not yet).
+2. **What is measured:** for each coin with an Ethereum token and a perpetual at Binance, by day: tokens to and from known exchange wallets against the coin's daily trade and against its own past; how concentrated (one sender or thousands); from whom (wallets that received the tokens at the start, wallets of market makers, other exchanges: a transfer between exchanges or by a market maker is no sale).
+3. **Who pays:** those who buy from the seller without looking at the chain. Against: market makers do look, and paid services sell just this; many deposits serve as margin or for lending; the figure may be known and in the price within minutes.
+4. **Traps:** lists of exchange wallets are made today (a wallet counts from its own first use, and what was unlabelled then is unlabelled now?); a token moved to a new contract; coins with their own chain have no such data, so the list is not all coins; the day's file must have been there in time.
+
+Short the coins with large, concentrated, fresh deposits, long like coins without them, fully paid, days to a week. Coins to 2024; 2025 and 2026 by written order only.
+
 **Round 4 (head, 30 December 2026) was withdrawn on the day it was given out: a repeat, and the head's own fault.** Shares thrown out of an index: `ev04` (+1.6 points a year, t 0.3) and `LT42` (3.8 points a year behind small value, largest loss 69 against 46%) had dropped it, and the seller of the idea himself finds no lead in the last ten years. The department rests.
 
 **After round 3 (head, 30 December 2026): the department rests until there are dated deal documents.** Takeovers can be seen from price and volume alone (91 of 100), but calm shares without a jump earned as much on the same days (`ef_deal_pins`), so there is no sign of a pay for waiting. No other wait, exit or number of places on the same prices. The daily bills of `ext/french` are rounded: use them for means over many years, not for single years.

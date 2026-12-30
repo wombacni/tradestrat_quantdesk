@@ -495,6 +495,27 @@ def start_of(t, t0):
     return None
 
 
+def attribution(v, t0, t_eff):
+    """Readings 4, 9 and 15 taken the other way, one at a time; only to say what hangs on them."""
+
+    def other(key, value, fn):
+        was = OPT[key]
+        OPT[key] = value
+        try:
+            return fn(v, t0, t_eff)
+        finally:
+            OPT[key] = was
+
+    four = other("take_at_limit", True, f2)
+    nine = other("window", 0, f2)
+    return {
+        "alt4": four["cost1000"],
+        "alt9": nine["cost1000"],
+        "alt9k": nine["cost1000k"],
+        "alt15": other("f5_move_any", True, f5)[0],
+    }
+
+
 def one_day(symbol, day, third, ctx):
     q, tr, late = read_tables(symbol, day)
     name = ctx.name(symbol, day)
@@ -534,6 +555,7 @@ def one_day(symbol, day, third, ctx):
             row = {"m": m, "side": v.s, "hs": hs, "step_bp": 1e4 * bar2["step"] / bar2["ref"]}
             row.update(f2(v, t0, t_eff))
             row["f5"], row["f5 moves"] = f5(v, t0, t_eff)
+            row.update(attribution(v, t0, t_eff))
             row.update(
                 {
                     "kind": bar2["kind"],
@@ -554,6 +576,10 @@ def one_day(symbol, day, third, ctx):
         "strict",
         "kind5",
         "strict5",
+        "alt4",
+        "alt9",
+        "alt9k",
+        "alt15",
     ]:
         o[col] = 1e4 * o[col]  # bp from here on
     o["day"], o["symbol"], o["third"] = day, symbol, third
@@ -718,6 +744,7 @@ def report():
     # ---- ranges and the transfer tests
     o["n"] = 1.0
     o["qk"] = o.cost1000 - o.kind
+    o["qk5"] = o.cost5000 - o.kind
     o["sk"] = o.strict - o.kind
     o["d1"] = o.doubt.astype(float)
     o["miss_d"] = np.where(o.doubt, o.miss - o.make, 0.0)
@@ -728,7 +755,7 @@ def report():
         for tag, mask in (("a", a), ("b", b)):
             o[f"{g}_{tag}_n"] = (mask & o.doubt).astype(float)
             o[f"{g}_{tag}_f"] = np.where(mask & o.doubt, o.fill1000, 0.0)
-    cols = ["n", "qk", "sk", "d1", "miss_d"] + [
+    cols = ["n", "qk", "qk5", "sk", "d1", "miss_d"] + [
         f"{g}_{t}_{k}" for g in groups for t in "ab" for k in "nf"
     ]
     cd = o.groupby(["day", "symbol"])[cols].sum().reset_index()
@@ -756,7 +783,7 @@ def report():
             share_b,
         )
 
-    draws = {"theta": [], "figure": [], "hour": [], "side": []}
+    draws = {"theta": [], "figure": [], "theta5": [], "figure5": [], "hour": [], "side": []}
     for _ in range(5000):
         pick = np.concatenate(
             [
@@ -770,12 +797,33 @@ def report():
         k_, s_ = m[0] / m[2], m[1] / m[2]
         draws["theta"].append(th)
         draws["figure"].append(k_ + th * (s_ - k_))
+        th5 = total[col["qk5"]] / total[col["sk"]]
+        draws["theta5"].append(th5)
+        draws["figure5"].append(k_ + th5 * (s_ - k_))
         for g in groups:
             draws[g].append(dearer(total, g)[0])
     q = {k: np.nanquantile(v, [0.05, 0.95]) for k, v in draws.items()}
     print(
         f"\nRANGE 5 to 95%: theta 1000 {q['theta'][0]:+.4f} to {q['theta'][1]:+.4f}; "
         f"figure {q['figure'][0]:.3f} to {q['figure'][1]:.3f}"
+    )
+
+    print(
+        f"RANGE 5 to 95%, USD 5,000: theta {q['theta5'][0]:+.4f} to {q['theta5'][1]:+.4f}; "
+        f"figure {q['figure5'][0]:.3f} to {q['figure5'][1]:.3f}"
+    )
+    place = (o.cost1000 - o.touch).sum() / (o.beyond - o.touch).sum()
+    print(f"PLACE of the queue between touched (0) and one step beyond (1), USD 1,000: {place:.4f}")
+    print("\nATTRIBUTION ONLY (one reading the other way; decides nothing)")
+    for c, label in (
+        ("alt4", "4: taking order at our own price"),
+        ("alt9", "9: H1 off"),
+        ("alt9k", "9: H1 off, proportional"),
+    ):
+        th = ratio(o, c)
+        print(f"  reading {label}: theta {th:+.4f}, figure {K + th * (S - K):.3f}")
+    print(
+        f"  reading 15: F5 moved at any difference: theta F5 {ratio(o, 'alt15', 'kind5', 'strict5'):+.4f}"
     )
 
     total = value.sum(0)

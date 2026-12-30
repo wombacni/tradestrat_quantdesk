@@ -364,3 +364,18 @@ def test_unit_of_the_quoted_quantity(factor):
     assert out["sellers_cases"] == 1 and out["buyers_cases"] == 0
     assert out["sellers_qty_ratio"] == factor
     assert out["sellers_qty_equal"] == (1.0 if factor == 1 else 0.0)
+
+
+def test_verify_in_pieces_sees_one_wrong_row_anywhere(tmp_path):
+    part = tmp_path / "q.parquet"
+    L.write_reduced("bookTicker", quotes(), part, DAY)
+    whole = pd.read_parquet(part)
+    for row in range(len(whole)):
+        for piece in (1, 2, 3, 100):
+            L.write_reduced("bookTicker", quotes(), part, DAY)
+            L.verify("bookTicker", quotes(), part, rows=piece)
+            t = whole.copy()
+            t.loc[row, "ask_qty"] += 1
+            t.to_parquet(part, index=False)
+            with pytest.raises(ValueError):
+                L.verify("bookTicker", quotes(), part, rows=piece)

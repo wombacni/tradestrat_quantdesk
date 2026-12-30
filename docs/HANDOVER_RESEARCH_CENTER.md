@@ -102,7 +102,7 @@ The coin ranking gets new models once a year. **It runs by itself on the laptop;
 
 ## 6. State of the center, and the teams
 
-**State on 30 December 2026, evening (new head):** cycle 4 has eight closed rounds and no new strategy; review in [`CYCLES.md`](research/center/CYCLES.md). Open: `crypto-r06` (what a patient order costs) and `models-r06` (published signals joined). Branch `research/holiday-week`, worktree of the same name; everything is pushed after each stage. The owner gets a short status by Telegram about 9:00 and 19:00 and writes back there (program on his laptop, `~/Library/Application Support/quantdesk/telegram/`; the key is never printed). The table below is the state before that.
+**State on 30 December 2026, evening (new head):** cycle 4 has thirteen closed rounds and no new strategy; review in [`CYCLES.md`](research/center/CYCLES.md). Open: `events_flow-r05` (token transfers to exchanges, users of a coin). Branch `research/holiday-week`, worktree of the same name; everything is pushed after each stage. The owner gets a short status by Telegram about 9:00 and 19:00 and writes back there (program on his laptop, `~/Library/Application Support/quantdesk/telegram/`; the key is never printed). The table below is the state before that.
 
 All rounds are closed, nothing is half done, no lock is open. One confirmed result (the coin ranking), five strategies Passed (`config/passed.yaml`). Reviews: [`CYCLES.md`](research/center/CYCLES.md).
 

@@ -1,0 +1,32 @@
+id: ma_index_minutes_2012_2015
+department: masters
+source: HistData.com, free one-minute bars (generic ASCII) of SPX/USD and NSX/USD, index quotes (CFD kind); the site names no origin of its quotes
+url: https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes
+terms: >-
+  Read 30 Dec 2026. No terms-of-use page was found (sitemap index, FAQ, file specification, About us, one download page; the privacy policy was not opened). FAQ: free data, no warranty, "at your own will and risk".
+  Storing, private use and programs are not mentioned, neither allowed nor forbidden. No account, no key, no captcha on the download page; robots.txt closes only /wp-admin/.
+  A file is fetched by a form (POST to /get.php with a token written into the download page). FTP and automatic updates are paid and are not used.
+size_gb: 0.5     # upper bound by arithmetic, no file opened and no size stated by the source: under 65 bytes a bar x 525,600 minutes a year x 2 indices x 7 years (2012-2018) = 0.48 GB unpacked
+needed_for: [intraday_band]     # an earlier-years reading of the frozen rule; no idea card yet
+steps: >-
+  Only SPXUSD and NSXUSD, one-minute, year files 2012 to 2015 and, for the overlap with the funds, 2016 to 2018 (14 files), one connection, 10 seconds between requests, generic client name,
+  into the new folder data/store/ext/ma_index_minutes_2012_2015/raw/. First 2012 and 2016 only; the rest if the checks below pass. Any refusal, captcha or login ends it.
+point_in_time: bars carry their minute; the files are today's copies, the site updates them and says nothing about later corrections. Time stamps are Eastern Standard Time without daylight saving (the site's specification; one third-party note says otherwise, so check it on the data)
+dead_names: does not apply (two indices); which companies are in an index is inside the quote
+second_source: >-
+  Daily bars in the store (^GSPC, ^NDX in ext/index_daily, their opens mostly not real; SPY, QQQ daily) and the desk's SPY and QQQ minute bars from 4 Jan 2016.
+  Checks: (1) 9:30 to 15:59 New York after time conversion, bars per full session out of 390, gaps and early closes, by year and in the daylight-saving weeks;
+  (2) zero-range and repeated bars; (3) last bar against the index close, high and low against the day's (bp, by year); (4) 2016 to 2018 against SPY and QQQ minute by minute: return correlation, level ratio and its drift, time shift;
+  (5) 50 closes against the daily index, the worst days listed.
+volume: >-
+  None (always zero in the site's specification). No free minute volume of SPY, QQQ or E-mini for 2012 to 2015 was found. Equal weights, as for the German set. To size the effect before reading the old years:
+  on SPY and QQQ 2016 on, the average price at the 12 check times both ways, difference in bp and as a share of the band width, and the share of checks where the price is on another side; levels only, no returns of the rule.
+same_market_A17_P5: >-
+  For: the quote follows the same index (S&P 500, Nasdaq-100) over the same New York hours, and P5 names "another exchange or source for the same kind of asset" and "other years".
+  Against: a CFD bid quote of an unnamed broker is not a traded price or volume, so the rule's volume-weighted average becomes another rule and fills carry no real spread; the head decides.
+not_chosen: >-
+  Dukascopy (USA500.IDX/USD, USATECH.IDX/USD): the site's terms of use (https://www.dukascopy.com/swiss/english/legal-pages/terms-of-use/, read 30 Dec 2026) forbid robots and scrapers without written consent and
+  the construction of "a database of any kind". FirstRate free samples: two weeks of 2026 only. Kaggle: needs an account, and uploads are private copies.
+status: refused
+decision: "Head, 30 Dec 2026: not needed, there is no visible gain left to confirm. The terms of Dukascopy's site forbid programs; HistData names no origin."
+date: 2026-12-30

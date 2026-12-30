@@ -2,15 +2,20 @@
 
 ## Resume here
 
-Round `events_flow-r03` is handed in for `result_review` (30 Dec 2026). Nothing runs, no member is active. Page: `rounds/events_flow-r03.md`.
-- Result: form A not dropped, not shown (0.42% a month over bills, t 1.84, Sharpe ratio 0.55 against 0.75); calm shares on the same days earned as much. Skeptic: stands with limits. Checker: agrees, 0.37 to 0.42 by one point the plan left open.
-- Files: draft entry `entries/ef_deal_pins.yaml` (for all three cards), notes `events_flow-r03_*`, code `deal_pins.py`, `deal_pins_test.py`, `check_deal_pins.py`, settings `config/research/ef_deal_pins.yaml`, rows in `trials.csv`; daily series in the store, `nl_results/center/ef_deal_pins/`.
-- Next: the head's verdict. No second version, no year from 2010 on without his word.
+Round `events_flow-r05`, stage `scouting`, opened 30 Dec 2026, 16:50 UTC (deposits of Ethereum tokens to exchanges). Page: `rounds/events_flow-r05.md`. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/events5`.
+- Done: `notes/events_flow-r05_wallets.md`, `_contracts.csv`, `_sizes.md` (no size for tokens found), `_count.txt` (question 1: enough coins, 53, 68, 74, 93 a week).
+- Head approved steps 1 and 2 of `data_requests/ef_eth_flows.yaml` (17:05 UTC); step 3 (165 GB) is his later decision. What step 2 must show stands on the round page, written before any reading.
+- Step 1 done (17:15 UTC): a day costs 9 s and 63 MB (five of eleven columns), 1.6 MB kept; value is undivided. Step 2 runs: `r05_load.py days <drawn_days.txt>`, days in the store `ext/ef_eth_flows/days/`, can be started again, it skips what is there.
+- The line slowed from 9 to 0.5 MB/s at 17:10 UTC. Load restarted 17:28 UTC, every second block first: `r05_load.py days $(cat <scratch>/order.txt)`. Rule on the round page: at 19:30 UTC judge all 24 blocks if there, else the first half (12 blocks, first 48 days of `order.txt`), by the clock. `r05_flows.py` reads `drawn_days.txt`: for the half, write those 48 days there in the order of the calendar.
+- Data sheet begun: `docs/research/next-level/data/ef_eth_flows.md` (add the checks from the output of `r05_flows.py`).
+- Written and tested on made-up transfers: `r05_flows.py` (the four conditions), `r05_collectors.py` (does the wallet list miss exchanges). Run both when all 96 days lie there (97 files with the trial day), print to `notes/events_flow-r05_flows.txt` and `_collectors.txt`; then cards, report.
+- No return after a deposit. Wallet list and addresses only in the store.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 16:50 UTC, lead: round 5 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, lead: skeptic and checker back, result, entry, cards, trial rows written; round handed in.
 - 30 Dec 2026, quant: run done once, counts found again; lead: skeptic and checker called.
 - 30 Dec 2026, lead: head's go, quant started.

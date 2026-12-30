@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 63 | 4 |
+| Pre-registered follow-up tests | 65 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 76 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **304** | **5** |
+| **All entries** | **306** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -422,7 +422,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 4 | 4 |  | 5 |  | 13 |
+| Sessions: overnight, last half hour, intraday momentum |  | 4 | 5 |  | 5 |  | 14 |
 | Calendar and flow effects |  | 5 | 7 |  | 13 |  | 25 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -434,7 +434,7 @@ Counts:
 | Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
-| Machine learning |  | 9 | 1 |  | 2 |  | 12 |
+| Machine learning |  | 9 | 2 |  | 2 |  | 13 |
 | Method: the bar, power, evidence strength |  | 2 | 10 |  |  |  | 12 |
 <!-- /KB -->
 
@@ -596,6 +596,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `x_dax_last_half_hour` | DAX last-half-hour momentum (review team F) | exploratory | Rest-of-day signal: 2.6 bp gross (t 4.8). Net Sharpe filled one minute later: 0.83 [0.10, 1.55] at 1.5 points, 0.51 without 2020, -0.07 at 3 points;… | at most one pre-registered test, only if the owner will trade futures | costs take it |
 | `ef_gap_auction` | Orders in the opening auction against an overnight move, closed in the closing auction | pre-registered test | -13.40 [-24.70, -2.20] lead of both legs over like stocks after cost, bp a day (95% interval) | AGAINST by the frozen plan; Tier C. All five conditions for a read missed. Excludes a lead above about 5 bp b… | no edge before costs |
 | `mo_semis_close` | Semiconductor shares into the close on days when the triple semiconductor funds had to tr… | exploratory | -0.10 [-4.70, 4.50] size slope, bp for an average order, before costs | Gate closed: two of four conditions fixed before the run were missed, both because of the size slope. The run… | a simpler rule does as well |
+| `ma_band_true_cost` | What the desk's cost assumption did to rules on the four largest index funds, and the noi… | exploratory | 0.35 [-0.92, 1.35] Sharpe ratio of the band before costs since May 2024 (95% interval) | No verdict changes. A break at publication is suggested, not shown (a true ratio of 1.2 gives so poor a stret… | faded after the first sample |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 
@@ -775,6 +776,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `ml_coin_week_rank` | Coins ranked a week ahead by three learners, long the best fifth and short the worst on p… | pre-registered test | 1.38 [0.47, 2.37] Sharpe ratio, main form, net, 2022 to 2024 | SUSPECT by the frozen plan (four of nine hurdles missed); without the error check, and by a second person's f… | a simpler rule does as well |
 | `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of… | pre-registered test | 1.63 [0.33, 2.94] Sharpe ratio of the fully paid book on the locked years, net | CONFIRMED by the frozen plan, Tier C, a thin yes: the form made money after costs in years it had not seen. N… | passed |
 | `ml_coin_week_rank_unranked` | The confirmed coin rule's eight signals on Binance perpetuals on the days when the rule l… | pre-registered test | -0.61 [-1.98, 0.81] Sharpe ratio, net, fully paid, 2022 to 2024 | STOPPED by the frozen plan (more than zero was asked, with and without 2022). The loss is within chance (t -1… | no edge before costs |
+| `cr_patient_orders` | Measurement: what a patient order costs on coin perpetuals, and whether the day-ahead ran… | exploratory | 4.51 [4.05, 4.95] cost of a trade in all, bp, one hour at the best price, cautious queue, USD 1,000 (range 5 to 95%); gate 4.3 | Gate not met, narrowly: 4.5 against 4.3, the range holds the gate. No book, cr_patient_day_rank closed with i… | costs take it |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 

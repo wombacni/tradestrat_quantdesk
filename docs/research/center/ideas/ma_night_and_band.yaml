@@ -1,0 +1,22 @@
+id: ma_night_and_band
+department: masters
+title: The index over night, the noise band by day, one account, no loan
+thesis: >-
+  Buy SPY and QQQ at the close and sell at the open; within the day hold them only while intraday_band says so. A new rule with a plan of its own. No joint figure was computed.
+who_pays: >-
+  By night whoever will not carry the risk over the close; by day as in ma_band_true_cost. The New York Fed (July 2026, as quoted in area intraday, IN24) reports that the night's drift has shrunk since 2020.
+source: x_overnight_only, x_reversal_exit_variants, IN22 of area intraday, intraday_band (all on record here)
+nearest: [x_overnight_only, intraday_band, search_intraday, night_day]
+new: >-
+  The band as the condition for the day. The skeleton is not new: IN22 held QQQ and SPY every night and left out the session after an up session. At the new cost it comes to 1.23 (QQQ) and 0.94 (SPY) in 2010 to 2021,
+  against 1.20 and 0.96 for the same share of all sessions left out by chance and free of cost: nothing gained.
+data: Minute bars 2016 on, all read by the band; opens and closes since 1993. Judge would be days to come.
+chances: >-
+  The night is in both books, so against the funds held the rule wins only if the band earns more than the whole session does, plus the cost of about 500 sides a year for the night and 320 for the band (some fall away when the band is in at the close).
+  On record: session of SPY 5.4% and QQQ 6.6% a year before cost (2010 to 2021), band 6.2% (2016 to 2021), 1.9% since May 2024. Cost about 5% a year in 2016 to 2021, 3.5 to 4% now. Expected: 4 to 6% a year less than the funds held, with a smaller swing.
+  Different years are set side by side here, so this is an expectation, not a result. Smallest lead eleven years could show: about 8% a year (error about 4%, swing of the session about 13%, assumed).
+  Largest loss: not computed; the night carries the gaps. Refuted by: band less session not above 3.5% a year.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: the band would have to beat the whole day session plus 3.5 to 5% of cost a year; expected to trail the funds held by 4 to 6% a year."
+kb:
+date: 2026-12-30

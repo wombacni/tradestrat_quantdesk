@@ -1,0 +1,20 @@
+id: ml_two_clocks
+department: models
+title: "Two clocks: the day-ahead ranking of coins chooses the moment of the trades the week-ahead book makes anyway"
+thesis: >-
+  The confirmed week-ahead book trades 17% of its money a day. A change that the sharper day-ahead ranking is against waits, at most one to three days; the fast ranking then costs no trading of its own.
+who_pays: Holders of coins in the worst fifth of the day ranking, as in crypto_models; here only on the few trades that wait.
+source: >-
+  Own results crypto_models (models.csv, recheck/probes.csv, simple.csv), ml_coin_week_rank_v2, cr_patient_orders, opened. Garleanu and Pedersen 2013, Journal of Finance 68(6), from memory and abstract.
+nearest: [ml_coin_week_rank_v2, ml_coin_day_rank, cr_patient_day_rank, ml_decay_weighted_speeds, ml_band_or_learned_cost]
+new: The claim is the difference between the timed and the untimed week book; no ranking is changed and hardly a trade is added.
+data: >-
+  Stored forecasts 2022 to 2024, 6,575 decisions, 353 orders a day. Ranks of trees (24 h) and week agree by 0.43; 35% of the traded money goes against the trees, 12% far against.
+  Arithmetic from published spreads, points a year, average of nine settings: 1.6, 1.6, 0.9 (2022, 2023, 2024), 0.4 at half of 2024; best single setting to three days 1.4 in 2024.
+  Swing of the difference 1.0 a year (waits by lot). Seen in 80 of 100 cases: 1.5 points in 2022 to 2024, 1.8 in 23 months of 2025 and 2026. Chance there 33 of 100 at 2024's strength, 13 at half.
+  Laxer rule of the skeptic (wait until the day ranking agrees): 1.7 with three days, 2.7 with seven at 2024's strength, 0.7 and 1.2 at half; swing 2.5 and 3.6, seen in 25 to 27 of 100. No waiting rule measured is seen in more than 39 at 2024's strength.
+  Short waits stay under the head's line of 2 points; longer ones pass it only by kind assumptions. Advice of the lead: reject.
+status: rejected
+decision: "Rejected by the head, 30 Dec 2026: worth 0.9 points a year at the strength of 2024 in the form asked for, line 2; laxer forms reach the line only on kind assumptions and could be seen in 25 to 39 of 100 cases. No return was computed."
+kb:
+date: 2026-12-30

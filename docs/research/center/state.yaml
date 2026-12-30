@@ -211,8 +211,12 @@ rounds:
   closed: '2026-12-30T14:59:39+00:00'
 - id: crypto-r06
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-30T14:59:39+00:00'
+  outcome: useful_negative
+  feedback: A patient order on coin perpetuals costs 4.5 bp a trade all in, a hurried one 6.6; the day-ahead ranking
+    needed 4.3 and stays closed, 2025 and 2026 unread for it.
+  closed: '2026-12-30T16:49:51+00:00'
 - id: events_flow-r04
   department: events_flow
   stage: closed
@@ -247,5 +251,29 @@ rounds:
   closed: '2026-12-30T16:24:01+00:00'
 - id: masters-r05
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-30T16:25:39+00:00'
+  outcome: useful_negative
+  feedback: 'Our cost for the four largest index funds was too high, but it killed no good rule: 47 verdicts stay,
+    and the intraday band shows no visible gain even before costs since its paper came out in May 2024.'
+  closed: '2026-12-30T16:43:55+00:00'
+- id: events_flow-r05
+  department: events_flow
+  stage: scouting
+  started: '2026-12-30T16:45:08+00:00'
+- id: momentum-r06
+  department: momentum
+  stage: closed
+  started: '2026-12-30T16:50:29+00:00'
+  outcome: useful_negative
+  feedback: '84 published rules held against five conditions (ratio near 1 after costs, on later years, with a payer,
+    free data, new here): none stands; the table is kept.'
+  closed: '2026-12-30T17:08:48+00:00'
+- id: models-r07
+  department: models
+  stage: closed
+  started: '2026-12-30T17:09:51+00:00'
+  outcome: useful_negative
+  feedback: Letting the day ranking choose the day of the week ranking's trades is worth about 0.9 points a year
+    at the strength of 2024; the two rankings share most of what they know. Rejected at the ceiling.
+  closed: '2026-12-30T17:29:17+00:00'
