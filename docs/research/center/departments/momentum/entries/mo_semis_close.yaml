@@ -1,0 +1,50 @@
+id: mo_semis_close
+title: Semiconductor shares into the close on days when the triple semiconductor funds had to trade
+family: sessions
+group: exploratory
+status: exploratory
+asset_class: US semiconductor shares, hedged with a Nasdaq-100 fund
+horizon: intraday
+period: 2020-01-02 to 2021-12-31
+tested_on: '2026-12-30'
+idea: >-
+  On days when semiconductors have moved over 2% by 15:40, take their direction in the member shares at 15:41 and leave in the closing auction. SOXL and SOXS must trade in these shares before the close; the push should grow with the size of the funds.
+idea_source: Charter of momentum, round 4 (30 Dec 2026); Barbon, Beckmeyer, Buraschi, Moerke 2021; Tuzun 2013; card mo_semis_close
+reason: A fund that promises three times the day must trade 6 or 12 times its size times the move before the close, whatever the price.
+data: ext/alpaca_minutes, ext/sharadar (daily, official close), ext/sec_nport_holdings (sizes and weights, by day of filing)
+data_read:
+- member shares, matched shares, QQQ, SOXX | 2020-01-02 to 2021-12-31 | one screen, one rule
+- the same without the funds' size | 2016-01-04 to 2019-08-31 | described, seen before by IN09 through funds
+locked_read: none; no return after 2021 was read
+benchmark: 1.2 QQQ; three index members with the same move on the same day; the same share when the funds were smaller
+headline:
+  metric: size slope, bp for an average order, before costs
+  value: -0.1
+  lo: -4.7
+  hi: 4.5
+plain: Chip shares ran on into the close after big moves in 2020 and 2021, but no further when the leveraged funds were larger, so the funds are not shown to be the cause. After costs little was left.
+result: >-
+  148 days, 32 shares. Members less 1.2 QQQ from 15:41 to the official close +9.0 bp before costs (t 4.5), less matched shares +11.5 (t 4.1; 11.4 once two missing shares are put in), the same without the spring of 2020.
+  Size slope -0.1 bp for an average order (error 2.3); -1.1 with sizes rebuilt from flows. 2016 to August 2019: +1.0 bp (t 0.8). After 4 bp of cost 7.5% of a stake in two years, largest fall 1.5%; after 8 bp 1.5% and 2.2%.
+  Two thirds of the 9 bp fall between 15:55 and the closing auction.
+verdict: >-
+  Gate closed: two of four conditions fixed before the run were missed, both because of the size slope. The run into the close is real in these two years; the funds are not shown as its cause, and the test cannot see a push that lifts all members alike. The trade on single-share funds (mo_forced_close) falls with it; 2022 on was not opened. Exploratory, no tier.
+failure_class: no_better_than_simpler
+trials: 51
+reopen_if: A change of the funds' order that is no change of time (Direxion's cut from three to two times on 31 March 2020), or true daily sizes of the funds. Not other lines, hours or sectors on the same days.
+notes: >-
+  Recomputed with own code: main 9.11, slope -0.13, matched 11.36, same verdict. A first version of the rule, without the funds' size, would have passed; the skeptic showed that a plain drift of the sector would have opened it in 34 to 77 of 100 cases.
+  Odds of the rule that ran: 75 of 100 at 7 bp, 51 if the push follows the rebuilt sizes, 5 for a plain drift. Fits IN09 (4 bp): that one mixed four funds, had no hedge and sold at 15:55, before the auction.
+sources:
+- docs/research/center/departments/momentum/rounds/momentum-r04.md
+- docs/research/center/departments/momentum/notes/momentum-r04_gate_result.txt
+- docs/research/center/departments/momentum/notes/momentum-r04_in09_steps.txt
+- docs/research/center/departments/momentum/notes/momentum-r04_skeptic_plan.md
+- docs/research/center/departments/momentum/notes/momentum-r04_skeptic_program.md
+- docs/research/center/departments/momentum/notes/momentum-r04_checker.md
+- docs/research/center/departments/momentum/notes/momentum-r04_literature.md
+- scripts/research/center/momentum/trials.csv
+links:
+  code: scripts/research/center/momentum/r04_gate_run.py
+  result: docs/research/center/departments/momentum/rounds/momentum-r04.md
+  config: config/research/mo_semis_close.yaml

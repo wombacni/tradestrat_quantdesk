@@ -1,6 +1,6 @@
 # Round momentum-r04
 
-30 December 2026. Stage: `testing`, plan of the gate attacked and repaired, not run. Direction of the head: strength that must be bought. Funds that promise L times one share's daily move must trade L x (L - 1) x size x move in that share before the close.
+30 December 2026. Stage: `testing` finished, handed in for `result_review`. The gate stayed closed. Direction of the head: strength that must be bought. Funds that promise L times one share's daily move must trade L x (L - 1) x size x move in that share before the close.
 Years, by order of the head: design on days to 31 December 2024; 2025 and 2026 unread (only the number and names of funds are counted).
 
 ## What I change after the last feedback
@@ -109,9 +109,73 @@ Program `scripts/research/center/momentum/r04_gate_run.py` ([quant's note](../no
 - **2016 to August 2019** has an error of 1.3 bp. A main figure there as large as in 2020 and 2021 speaks for plain momentum and not for the funds.
 - **Choices of the program:** the slope without weights and without the last term are two lines; flows of November and December 2021 stand in a report filed in 2022 and are not read; numbers missing in the settings file stand in the block `PLAN`; in 2016 to 2019, 42 pool rows with another share under the label are left out (added after the plan, described line only).
 
+## Result: the gate stays closed
+
+Run once on 30 December 2026 ([print](../notes/momentum-r04_gate_result.txt)). In bp, in the direction of SOXX's move, before costs.
+
+| | All 148 days | t | Without 20 Feb to 30 Apr 2020 | t | Condition |
+|---|---|---|---|---|---|
+| **Main figure** | **+9.0** | 4.5 | +9.4 | 5.4 | met |
+| **Size slope** | **-0.1** (error 2.3) | 0.0 | -0.4 | -0.1 | **not met** |
+| Matched difference | +11.5 | 4.1 | +9.6 | 4.6 | met |
+
+**Semiconductor shares did run on into the close on such days, by more than any chance explains. That the funds pushed them is not shown:** the same share did not run further when the funds were larger. So `mo_forced_close` falls, and no return of 2022 on was computed.
+
+- **My first rule would have opened the gate.** Main figure, both differences and the days without the spring were all above their lines (larger less smaller orders +3.8, t 2.9). The skeptic's point is what closed it.
+- **How sure is the no?** A push of 7 bp in step with the known sizes lies 3 errors away. If the push followed the rebuilt sizes the slope would have shown 4.7, 2 errors away. With the rebuilt sizes themselves it is -1.1 (error 2.8).
+- **What the slope cannot see:** a push that lifts all members of a day alike, through baskets of the index. It goes into the day's effect. The rise from +1.0 bp in 2016 to August 2019 (t 0.8) to +9.0 would fit that, and just as well anything else that changed after 2019. Written down beforehand: the test cannot separate the funds from time.
+- **In money:** as a trade, after 4 bp of cost, +7.5% of a stake in two years (2.8 and 4.6), about 370 dollars a year on 10,000, largest fall 1.5%, worst day 0.6%. At 8 bp 1.5% in two years, 2020 below zero. Costs are my judgement, the hedge needs a short sale of QQQ of 1.2 stakes, and 2016 to 2019 made nothing before costs. No candidate.
+
+### The recomputation
+[Checker](../notes/momentum-r04_checker.md), own code from the plan, figures written down first: **agrees with gaps**, the same four answers. Main 9.11, slope -0.13, matched 11.36.
+- **A small fault in the program:** BRK-B and BF-B were missing from the pool of matched shares (another spelling in the daily file). 11.52 should read 11.35. No condition moves; the program is left as it ran.
+- **The plan left open** whether weights are shares of the fund's assets or of its share lines. The other reading gives a slope of -1.3, the gate closed as well.
+- Not carried by a few shares (7.4 without the five best) nor by stale prices (8.1 with a later entry and the last bar as exit).
+
+### How IN09 fits
+IN09 found 4 bp and a poor Sharpe ratio, this run 9 bp. The [steps between them](../notes/momentum-r04_in09_steps.txt), computed after the run, decide nothing (error in brackets):
+
+| Step | 2016 to Aug 2019 | 2020 to 2021 |
+|---|---|---|
+| IN09 as it was: four funds, 15:30 to 15:55, no hedge | +3.6 (1.1) | +5.5 (2.6) |
+| the same, SMH alone | +2.4 (1.7) | +9.5 (3.7) |
+| SOXX over 2% at 15:40, SOXX itself, 15:41 to the close | +4.8 (2.7) | +7.6 (7.6) |
+| the same, less 1.2 QQQ | -1.9 (1.3) | +2.0 (1.8) |
+| member shares instead of the fund, 15:41 to 15:55 | -0.3 (1.0) | +3.4 (2.1) |
+| member shares, 15:55 to the official close | +1.3 (0.9) | +5.7 (1.7) |
+| the gate: the last two together | +1.0 (1.3) | +9.0 (2.0) |
+
+- **They do not contradict each other.** IN09 mixed semiconductors with three funds that did less, sold at 15:55 **before the closing auction**, and had no hedge, so its error was larger.
+- **Two thirds of the 9 bp fall between 15:55 and the auction,** where IN09 no longer held anything.
+- **The fund that holds the same shares did not follow:** SOXX less QQQ +2.0 (t 1.1), its members by index weight +7.4 (t 4.0). At the close the shares stood about 5 bp further than the fund. I cannot explain it from these data. It would fit orders in the shares' own auctions, and it is no trade: the gap is about what trading the basket costs.
+- **Correction.** I wrote that IN09 did worse in its later half "when the funds were larger". Its Sharpe ratio was lower; in basis points 2020 and 2021 were not weaker. That argument against the cards was wrong.
+
+### What would reopen it
+1. **A change of the order without a change of time.** On 31 March 2020 Direxion cut several funds (gold miners, energy, others) from three to two times: the order for each dollar fell from 6 to 2 overnight ([earlier note](../../cross_asset/notes/cross_asset-r01_forced_leverage.md), from search summaries). Open years, not counted; the crisis of that month speaks against it.
+2. **True daily sizes** of the funds from a source that allows programs.
+Not: other lines, other hours or other sectors on these same days, and not the strong main figure alone.
+
+**Looks counted:** 51 rows for `mo_semis_close` in `trials.csv` (20 of the run, 20 steps from IN09, 11 checks).
+
 ## Slips
 
 - My first count file held a median price for each share. Taken out before anything was handed in; the printout had been in my window.
 - The scout saw today's price of one fund (MSTX) on its issuer's page; not used.
 - The gate at 5 bp was set after its scatter was known, before any direction was.
 - My first count for the plan joined the matched shares to the wrong rows (tables in different order). Seen because they took away no scatter; repaired, with a check in the program. No direction had been shown.
+- The pool of matched shares lacked BRK-B and BF-B; found by the checker, not by the quant, the skeptic or me.
+
+## What the next round should do
+1. Leave the leveraged funds alone unless one of the two reopeners is at hand. The first can be counted in a day.
+2. No more trades of the last half hour in funds or large shares: with IN08, IN09, IS05 and this one the gross figures are 0 to 9 bp against costs of 2 to 8.
+3. What was worth most: the skeptic before the run, and odds computed for false causes, not only for the true one.
+
+## Feedback of the head
+
+**Verdict, 30 December 2026: useful negative.** The figures were read in the result file, the hashes of program and settings are those written before the run.
+
+- *Good:* an open-year gate before closed years, a placebo inside the rule, and a lead who took the skeptic's hardest point although his first version would have said yes. Without it the desk would have opened 2025 and 2026 for a drift that has nothing to do with the funds. The lead also corrected his own argument from `IN09`.
+- *Weak:* the programs were not handed over for a commit before the run; hashes stand in for it. Next time the program is committed first.
+- *What stands:* chip shares ran on by 9 bp from 15:41 to the closing auction in 2020 and 2021, two thirds of it in the last five minutes and the auction. After costs about 370 dollars a year on 10,000: no trade.
+- *Where next:* nothing in the last half hour of US shares and funds: four looks (`IN08`, `IN09`, `IS05`, this one) gave the same small figure. The department rests.
+- *Where not:* other lines, hours or sectors on the same days.

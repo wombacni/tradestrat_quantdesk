@@ -2,16 +2,14 @@
 
 ## Resume here
 
-**30 December 2026: round `momentum-r04`, stage `testing`: the gate `mo_semis_close`. Second version run once: closed.**
+**30 December 2026: round `momentum-r04` finished and handed in for `result_review`. Nothing runs, nothing is committed by the department.**
 
-- **Decisions of the head:** gate approved; `mo_forced_close` only behind it, with its own plan and attack; the other two rejected.
-- **Files:** `rounds/momentum-r04.md`, `config/research/mo_semis_close.yaml`, count `notes/momentum-r04_gate_raw.txt`, program `scripts/research/center/momentum/r04_gate_count.py`. Odds of the pass rule `r04_gate_rule.py`. Skeptic's attack on the first version `notes/momentum-r04_skeptic_plan.md`.
-- **No figure in the direction of a signal has been computed.** The case table `gate_cases.pkl` in the scratch folder holds returns: nobody prints a mean from it before the head's word.
-- **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
+- **Gate `mo_semis_close` run once: closed.** Chip shares ran on into the close (+9.0 bp, t 4.5), but not further when the funds were larger (slope -0.1, error 2.3). Recomputed (agrees), attacked twice. Entry draft `entries/mo_semis_close.yaml`.
+- **`mo_forced_close` falls with it.** No return of 2022 on was computed; those days are as unread as before for this idea.
+- **Page** `rounds/momentum-r04.md` (result, how IN09 fits, what would reopen it). Notes `notes/momentum-r04_*`. Programs `scripts/research/center/momentum/r04_*.py`, `recheck_mo_semis_close.py`; test `tests/test_mo_semis_close.py`.
+- **Remember:** measured multiples, not today's fund names; never `net_flow` from the N-PORT file; share classes are BRK-B in the member lists and BRK.B in Sharadar; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed to programs.
 
-**The head has taken the second version (30 December).** Go through without another stop, unless the skeptic changes a pass condition: then stop and tell him.
-**The one real run has been made (30 December): gate CLOSED.** `notes/momentum-r04_gate_result.{txt,json}`, 20 rows in `trials.csv`. Main figure +9.0 bp (t 4.5), matched difference +11.5 (t 4.1), size slope -0.1 (error 2.3), and -0.4 without the spring. `mo_forced_close` falls; nothing of 2022 on is computed.
-**Next step:** `rc-checker` recomputes from the plan (`notes/momentum-r04_checker.md`); then write-up: result on the round page, draft entry `entries/mo_semis_close.yaml`, both cards, how IN09 fits, what would reopen.
+**Next step:** the head reviews. For the next lead: "What the next round should do" on the round page.
 
 **Before that (round r03, closed by the head on 29 December):**
 
@@ -28,6 +26,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r04: program tested blind, attacked, run once (closed), recomputed, IN09 bridged, written up; handed in.
 - 2026-12-30, lead of r04: gate approved; plan written, attacked, pass rule rebuilt on the funds' size; reported before the run.
 - 2026-12-30, lead of r04: two scouts, list, sizes, count, four cards, one data request, draft plan; handed in.
 - 2026-12-29 evening, lead of r03: result recomputed (agrees) and attacked (stands with limits); result page, entry, drafts, round page written; handed in.

@@ -8,7 +8,8 @@ needed_for: [mo_forced_close]
 point_in_time: bars as traded; the list of shares comes from the first day of their first fund, not from later index membership
 dead_names: funds and shares that ended are to be asked for with the symbol of the day
 second_source: dollars traded a day in ext/sharadar; Nasdaq auctions in ext/databento for the shares both hold
-status: requested
-decision:
+status: refused
+decision: "Head, 30 Dec 2026: not needed any more, the gate mo_semis_close stayed closed. It would also have needed the owner's key."
 date: 2026-12-30
 # Only needed if the design days and mo_semis_close pass. 116 of the 269 shares with a fund by December 2026 have no minute bars. Those that have them are there because they joined an index by December 2026: a read on them alone would lean on hindsight.
+# 30 December 2026: not needed, the gate mo_semis_close stayed closed.

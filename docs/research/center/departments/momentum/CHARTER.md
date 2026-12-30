@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 4 (head, 30 December 2026): the department rests.** Forced orders of leveraged funds: chip shares run on into the close after big moves, but no further when the funds are larger (`mo_semis_close`); the single-share form fell with it, 2022 on unopened. Nothing more in the last half hour of US shares and funds.
+
 **Round 4 (head, 30 December 2026): strength that must be bought.** A fund that promises L times the day's move of one share has to trade L x (L - 1) x its size x the day's move in that share before the close, in the direction of the move, bull and bear funds alike. The order can be computed before it is sent. Until 2021 such funds stood on broad indices and were small beside their market (`IN08`, `IN09`: 3 to 4 bp, four broad funds, 2016 to 2021). Since 2022 some 800 have been started, most of them on single shares, and in some shares they may be a visible part of the closing trade. That is new ground: the payer is known by name, his hour and his size too.
 
 1. **Count first:** which shares, from when, how large is the computed order against the share's trade in the last half hour and in the closing auction, on how many days is it above 2, 5 and 10%. The size of the funds day by day is the open data question (fund reports by quarter are in the store; price and dollars traded of the funds are in `ext/sharadar`).

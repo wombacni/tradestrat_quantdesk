@@ -11,7 +11,7 @@ source: >-
   No study found that measures the close in US single shares from their own funds.
 nearest: [IN09, x_intraday_momentum_us, idea_w2_11, IS05, ca_forced_leverage_payback]
 new: >-
-  Single shares instead of four broad funds, the order computed in dollars against the share's own trade instead of a large move alone, and funds that did not exist before 2022. IN09 made 4 bp before costs in 2016 to 2021 and less in the later half, when the funds were larger; that is evidence against this card.
+  Single shares instead of four broad funds, the order computed in dollars against the share's own trade instead of a large move alone, and funds that did not exist before 2022. IN09 made 4 bp before costs in 2016 to 2021 with a poorer Sharpe ratio in the later half (corrected 30 December 2026: not fewer basis points).
 data: >-
   Counted to 31 December 2024: 73 funds on 25 shares; order known at 15:40 over 5% of the usual half hour on 495 share-days, 184 separate days, all but four in 2024; COIN 150, TSLA 119, NVDA 107, MSTR 77, SMCI 38: five shares are 99%. Median order 15% of a half hour (rebuilt sizes).
   Scatter of a day's mean 55 bp, error 4.0 bp, smallest effect seen with 80 in 100: 11 bp (10% line: 13). Size of the funds: quarter reports with monthly flows, known about two months late; a live size misses by 27% (median), 87% in one of ten.
@@ -20,7 +20,7 @@ chances: >-
   Expected before costs 4 bp (0 to 10, judgement). Chance to see it in the design days: 26 in 100 at 4 bp, 64 at 8. In the read, if scatter and days stay as assumed (45 bp, 490 days, not looked at): 64 and 99. Cost 2 to 4 bp a round trip (judgement from the scatter of minute prices; no quotes), so 1 bp net is the middle.
   A true Sharpe ratio of 1 needs about 4 bp net, 7 before costs. Chance of Passed by judgement: 5 in 100.
   Money on 2024's 491 cases at 10,000 dollars each: 1 bp net is about 490 dollars a year, 5 bp 2,450, with up to five stakes needed at once; ten times that at 100,000. Worst single case in the design days at most 5.1% of a stake.
-status: approved
-decision: "Approved by the head, 30 Dec 2026, only behind the gate mo_semis_close: if that fails, this one falls with it and no price is looked at. Design to 2024; 2025 and 2026 only by written order."
+status: rejected
+decision: "Approved by the head, 30 Dec 2026, only behind the gate mo_semis_close: if that fails, this one falls with it and no price is looked at. Design to 2024; 2025 and 2026 only by written order. The gate stayed closed on 30 Dec 2026 (size slope -0.1 bp, error 2.3), so this card falls; no return of 2022 on was computed."
 kb:
 date: 2026-12-30
