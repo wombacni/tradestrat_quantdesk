@@ -263,5 +263,9 @@ rounds:
   started: '2026-12-30T16:45:08+00:00'
 - id: momentum-r06
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2026-12-30T16:50:29+00:00'
+  outcome: useful_negative
+  feedback: '84 published rules held against five conditions (ratio near 1 after costs, on later years, with a payer,
+    free data, new here): none stands; the table is kept.'
+  closed: '2026-12-30T17:08:48+00:00'

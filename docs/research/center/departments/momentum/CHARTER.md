@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 6 (head, 30 December 2026): the department rests.** 84 published rules since about 2023 held against five conditions, none stands (`notes/momentum-r06_table.md`): search that table before a paper is proposed. No further walk through the literature before the end of 2027.
+
 **Round 6 (head, 30 December 2026): the hunt turned round.** Ten rounds began with an idea and ended at its size. This one begins with the size. It looks through what was written and shown since about 2023, in every field and not only momentum, for rules that meet ALL of this:
 (a) a Sharpe ratio of about 1.0 or more **after stated costs**, or 1.5 before them with a turnover that leaves 1.0 at the desk's measured costs (coin perpetuals 6.6 bp a trade hurried, 4.5 patient; largest index funds about 0.3 to 0.6 a side; large US shares 2 to 4);
 (b) shown on years AFTER the rule was fixed or published, or by somebody else than its author, and of those years at least three since 2015;

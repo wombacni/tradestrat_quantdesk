@@ -1,0 +1,410 @@
+symbol,coin,contract,decimals,from,to,home,grade,source,remark
+1000000MOGUSDT,Mog Coin,0xaaee1a9723aadb7afa2810263653a34ba2c21c7a,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+1000BONKUSDT,Bonk,,,,,own_chain,sure,recall (not looked up),Solana
+1000BTTCUSDT,BitTorrent Chain,,,,,own_chain,likely,recall (not looked up),Tron/BTTC
+1000CATUSDT,Simon's Cat,,,,,bnb,likely,recall (not looked up),
+1000CHEEMSUSDT,Cheems,,,,,bnb,likely,recall (not looked up),
+1000FLOKIUSDT,FLOKI,0xcf0c122c6b73ff809c693db761e7baebe62b6a2e,9,,,multi,sure,trustwallet+uniswap,Ethereum and BNB Chain
+1000LUNCUSDT,Terra Classic,,,,,own_chain,likely,recall (not looked up),
+1000PEPEUSDT,Pepe,0x6982508145454ce325ddbe47a25d4ec3d2311933,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+1000RATSUSDT,rats (BRC-20),,,,,other,sure,recall (not looked up),Bitcoin
+1000SATSUSDT,sats (BRC-20),,,,,other,sure,recall (not looked up),Bitcoin
+1000SHIBUSDT,Shiba Inu,0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce,18,,,ethereum,sure,trustwallet+uniswap,
+1000WHYUSDT,Why,,,,,bnb,likely,recall (not looked up),
+1000XECUSDT,eCash,,,,,own_chain,sure,recall (not looked up),
+1000XUSDT,X Empire,,,,,own_chain,likely,recall (not looked up),TON
+1INCHUSDT,1inch,0x111111111117dc0aa78b770fa6a738034120c302,18,,,ethereum,sure,optimism+trustwallet+uniswap,also bridged to BNB Chain
+1MBABYDOGEUSDT,Baby Doge Coin,0xac57de9c1a09fec648e93eb98875b212db0d460b,9,,,bnb,likely,trustwallet,"Ethereum copy exists, main home BNB Chain"
+AAVEUSDT,Aave,0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+ACEUSDT,Fusionist,,,,,bnb,likely,recall (not looked up),own chain Endurance too
+ACHUSDT,Alchemy Pay,0xed04915c23f00a313a544955524eb7dbd823143d,8,,,ethereum,sure,trustwallet+uniswap,also BNB Chain
+ACTUSDT,The AI Prophecy,,,,,own_chain,likely,recall (not looked up),Solana
+ACXUSDT,Across Protocol,0x44108f0223a3c3028f5fe7aec7f9bb2e66bef82f,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+ADAUSDT,Cardano,,,,,own_chain,sure,recall (not looked up),
+AERGOUSDT,Aergo,0x91af0fbb28aba7e31403cb457106ce79397fd4e6,18,,,multi,sure,trustwallet+uniswap,own chain Aergo plus ERC-20
+AEROUSDT,Aerodrome,,,,,other,likely,recall (not looked up),Base
+AEVOUSDT,Aevo,0xb528edbef013aff855ac3c50b381f253af13b997,18,,,ethereum,sure,trustwallet+uniswap,
+AGIXUSDT,SingularityNET,0x5b7533812759b45c2b44c19e320ba2cd2681b542,8,,,multi,likely,trustwallet,also Cardano; merged into FET from 2024-07
+AGLDUSDT,Adventure Gold,0x32353a6c91143bfd6c7d363b546e62a9a2489a20,18,,,ethereum,sure,trustwallet+uniswap,
+AIUSDT,Sleepless AI,,,,,bnb,likely,recall (not looked up),"ticker clash: the listed AI token on Ethereum is Gensyn, another coin"
+AIXBTUSDT,aixbt,,,,,other,likely,recall (not looked up),Base
+AKROUSDT,Akropolis,0x8ab7404063ec4dbcfd4598215992dc3f8ec853d7,18,,,ethereum,likely,trustwallet,
+AKTUSDT,Akash,,,,,own_chain,likely,recall (not looked up),
+ALGOUSDT,Algorand,,,,,own_chain,sure,recall (not looked up),
+ALICEUSDT,My Neighbor Alice,0xac51066d7bec65dc4589368da368b212745d63e8,6,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+ALPACAUSDT,Alpaca Finance,,,,,bnb,likely,recall (not looked up),
+ALPHAUSDT,Stella (Alpha Venture DAO),0xa1faa113cbe53436df28ff0aee54275c13b40975,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+ALTUSDT,AltLayer,0x8457ca5040ad67fdebbcc8edce889a335bc0fbfb,18,,,ethereum,sure,optimism+trustwallet+uniswap,also BNB Chain
+AMBUSDT,AirDAO (Ambrosus),0x4dc3643dbc642b72c158e7f3d2ff232df61cb6ce,18,,,own_chain,likely,trustwallet,ERC-20 is the pre-mainnet token; native chain since 2019
+ANCUSDT,Anchor Protocol,,,,,own_chain,likely,recall (not looked up),Terra
+ANKRUSDT,Ankr,0x8290333cef9e6d528dd5618fb97a76f268f3edd4,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+ANTUSDT,Aragon,0xa117000000f279d81a1d3cc75430faa017fa5a2e,18,,,ethereum,sure,trustwallet+uniswap,"v1 to v2 swap was in 2020, before the window"
+APEUSDT,ApeCoin,0x4d224452801aced8b2f0aebe155379bb5d594381,18,,,ethereum,sure,trustwallet+uniswap,
+API3USDT,API3,0x0b38210ea11411557c13457d4da7dc6ea731b88a,18,,,ethereum,sure,trustwallet+uniswap,
+APTUSDT,Aptos,,,,,own_chain,sure,recall (not looked up),listed ERC-20 is a wrapper
+ARBUSDT,Arbitrum,0xb50721bcf8d664c30412cfbc6cf7a15145234ad1,18,,,multi,sure,trustwallet+uniswap,most transfers on Arbitrum One; L1 token is the bridge side
+ARKMUSDT,Arkham,0x6e2a43be0b1d33b726f0ca3b8de60b3482b8b050,18,,,ethereum,sure,trustwallet+uniswap,
+ARKUSDT,Ark,,,,,own_chain,likely,recall (not looked up),
+ARPAUSDT,ARPA,0xba50933c268f567bdc86e1ac131be072c6b0b71a,18,,,multi,sure,optimism+trustwallet+uniswap,ERC-20 and BNB Chain
+ARUSDT,Arweave,,,,,own_chain,sure,recall (not looked up),
+ASTRUSDT,Astar,,,,,own_chain,likely,recall (not looked up),
+ATAUSDT,Automata,0xa2120b9e674d3fc3875f415a7df52e382f141225,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+ATOMUSDT,Cosmos,,,,,own_chain,sure,recall (not looked up),
+AUCTIONUSDT,Bounce,0xa9b1eb5908cfc3cdf91f9b8b3a74108598009096,18,,,ethereum,sure,trustwallet+uniswap,
+AUDIOUSDT,Audius,0x18aaa7115705e8be94bffebde57af9bfc265b998,18,,,ethereum,sure,trustwallet+uniswap,also a Solana wrapper
+AVAUSDT,AVA (Travala),0xa6c0c097741d55ecd9a3a7def3a8253fd022ceb9,18,,,multi,sure,trustwallet+uniswap,"ERC-20, BNB Chain"
+AVAXUSDT,Avalanche,,,,,own_chain,sure,recall (not looked up),
+AXLUSDT,Axelar,,,,,own_chain,sure,trustwallet+uniswap,ERC-20 is the bridged form; wrapper contract left out of the column: 0x467719ad09025fcc6cf6f8311755809d45a5e5f3
+AXSUSDT,Axie Infinity,0xbb0e17ef65f82ab018d8edd776e8dd940327b28b,18,,,multi,sure,trustwallet+uniswap,Ethereum and Ronin
+BADGERUSDT,Badger DAO,0x3472a5a71965499acd81997a54bba8d852c6e53d,18,,,ethereum,sure,trustwallet+uniswap,
+BAKEUSDT,BakeryToken,,,,,bnb,likely,recall (not looked up),
+BALUSDT,Balancer,0xba100000625a3754423978a60c9317c58a424e3d,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+BANANAUSDT,Banana Gun,0x38e68a37e401f7271568cecaac63c6b1e19130b4,18,,,ethereum,likely,trustwallet,
+BANDUSDT,Band Protocol,0xba11d00c5f74255f56a5e366f4f77f5a186d7f55,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BandChain
+BANUSDT,Comedian,,,,,own_chain,likely,recall (not looked up),Solana
+BATUSDT,Basic Attention Token,0x0d8775f648430679a709e98d2b0cb6250d2887ef,18,,,ethereum,sure,trustwallet+uniswap,
+BBUSDT,BounceBit,,,,,own_chain,likely,recall (not looked up),
+BCHUSDT,Bitcoin Cash,,,,,own_chain,sure,recall (not looked up),
+BEAMXUSDT,Beam (Merit Circle),0x62d0a8458ed7719fdaf978fe5929c6d342b0bfce,18,2023-10,,ethereum,sure,trustwallet+uniswap,also own subnet; swap from MC
+BEAMXUSDT,Merit Circle MC (predecessor),0x949d48eca67b17269629c7194f4b727d4ef9e5d6,18,,2023-10,ethereum,sure,trustwallet+uniswap,swap into BEAM
+BELUSDT,Bella Protocol,0xa91ac63d040deb1b7a5e4d4134ad23eb0ba07e14,18,,,ethereum,likely,trustwallet,also BNB Chain
+BICOUSDT,Biconomy,0xf17e65822b568b3903685a7c9f496cf7656cc6c2,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+BIGTIMEUSDT,Big Time,0x64bc2ca1be492be7185faa2c8835d9b824c8a194,18,,,ethereum,sure,trustwallet+uniswap,
+BLUEBIRDUSDT,Bluebird index,,,,,other,likely,recall (not looked up),"index contract, not a coin"
+BLURUSDT,Blur,0x5283d291dbcf85356a21ba090e6db59121208b44,18,,,ethereum,sure,trustwallet+uniswap,
+BLZUSDT,Bluzelle,0x5732046a883704404f284ce41ffadd5b007fd668,18,,,multi,sure,trustwallet+uniswap,"ERC-20, BNB Chain, own chain"
+BNBUSDT,BNB,,,,,own_chain,likely,trustwallet,old ERC-20 remnant; home is BNB Chain; wrapper contract left out of the column: 0xb8c77482e45f1f44de1745f52c74426c631bdd52
+BNTUSDT,Bancor,0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c,18,,,ethereum,sure,trustwallet+uniswap,
+BNXUSDT,BinaryX,,,,,bnb,likely,recall (not looked up),
+BNXUSDTSETTLED,BinaryX,,,,,bnb,likely,recall (not looked up),
+BOMEUSDT,Book of Meme,,,,,own_chain,likely,recall (not looked up),Solana; listed ERC-20 is a wrapper
+BONDUSDT,BarnBridge,0x0391d2021f89dc339f60fff84546ea23e337750f,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+BRETTUSDT,Brett,,,,,other,likely,recall (not looked up),Base
+BSVUSDT,Bitcoin SV,,,,,own_chain,sure,recall (not looked up),
+BSWUSDT,Biswap,,,,,bnb,likely,recall (not looked up),
+BTCDOMUSDT,Bitcoin dominance index,,,,,other,likely,recall (not looked up),"index contract, not a coin"
+BTCSTUSDT,BTC Standard Hashrate Token,,,,,bnb,likely,recall (not looked up),
+BTCUSDT,Bitcoin,,,,,own_chain,sure,recall (not looked up),
+BTSUSDT,BitShares,,,,,own_chain,likely,recall (not looked up),
+BTTUSDT,BitTorrent,,,,,own_chain,likely,recall (not looked up),Tron
+BZRXUSDT,bZx Protocol,0x56d811088235f11c8920698a204a5010a788f4b3,18,,,ethereum,likely,trustwallet,
+C98USDT,Coin98,0xae12c5930881c53715b369cec7606b70d8eb229f,18,,,multi,sure,trustwallet+uniswap,"ERC-20, BNB Chain, Solana"
+CAKEUSDT,PancakeSwap,0x152649ea73beab28c5b49b26eb48f7ead6d4c898,18,,,bnb,sure,trustwallet+uniswap,ERC-20 is bridged
+CATIUSDT,Catizen,,,,,own_chain,likely,recall (not looked up),TON
+CELOUSDT,Celo,,,,,own_chain,likely,uniswap,listed ERC-20 is a Wormhole wrapper; wrapper contract left out of the column: 0x3294395e62f4eb6af3f1fcf89f5602d90fb3ef69
+CELRUSDT,Celer Network,0x4f9254c83eb525f9fcf346490bbb3ed28a81c667,18,,,multi,sure,trustwallet+uniswap,
+CETUSUSDT,Cetus,,,,,own_chain,likely,recall (not looked up),Sui
+CFXUSDT,Conflux,,,,,own_chain,likely,recall (not looked up),
+CGPTUSDT,ChainGPT,,,,,multi,likely,recall (not looked up),BNB Chain and Ethereum; contract not established
+CHESSUSDT,Tranchess,,,,,bnb,likely,recall (not looked up),
+CHILLGUYUSDT,Chill Guy,,,,,own_chain,likely,recall (not looked up),Solana
+CHRUSDT,Chromia,0x8a2279d4a90b6fe1c4b30fa660cc9f926797baa2,6,,,multi,sure,trustwallet+uniswap,"ERC-20, BNB Chain, own chain"
+CHZUSDT,Chiliz,0x3506424f91fd33084466f402d5d97f05f8e3b4af,18,,,ethereum,sure,trustwallet+uniswap,own Chiliz Chain from 2023
+CKBUSDT,Nervos,,,,,own_chain,likely,recall (not looked up),
+COCOSUSDT,Cocos-BCX,0x0c6f5f7d555e7518f6841a79436bd2b1eef03381,18,,,own_chain,likely,trustwallet,own chain; ERC-20 remnant; became COMBO on BNB Chain
+COMBOUSDT,COMBO,,,,,bnb,likely,recall (not looked up),
+COMPUSDT,Compound,0xc00e94cb662c3520282e6f5717214004a7f26888,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+COSUSDT,Contentos,,,,,own_chain,likely,recall (not looked up),
+COTIUSDT,COTI,0xddb3422497e61e13543bea06989c0789117555c5,18,,,multi,sure,trustwallet+uniswap,"ERC-20, own chain, BNB Chain"
+COWUSDT,CoW Protocol,0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab,18,,,ethereum,sure,trustwallet+uniswap,
+CRVUSDT,Curve DAO,0xd533a949740bb3306d119cc777fa900ba034cd52,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+CTKUSDT,CertiK (Shentu),,,,,own_chain,likely,recall (not looked up),
+CTSIUSDT,Cartesi,0x491604c0fdf08347dd1fa4ee062a822a5dd06b5d,18,,,ethereum,sure,optimism+trustwallet+uniswap,also BNB Chain
+CVCUSDT,Civic,0x41e5560054824ea6b0732e656e3ad64e20e94e45,8,,,ethereum,sure,trustwallet+uniswap,
+CVXUSDT,Convex,0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b,18,,,ethereum,sure,trustwallet+uniswap,
+CYBERUSDT,CyberConnect,0x14778860e937f509e651192a90589de711fb88a9,18,,,multi,likely,trustwallet,"Ethereum, BNB Chain, Optimism"
+DARUSDT,Mines of Dalarnia,0x081131434f93063751813c619ecca9c4dc7862a3,6,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+DASHUSDT,Dash,,,,,own_chain,sure,recall (not looked up),
+DEFIUSDT,DeFi composite index,,,,,other,likely,recall (not looked up),"index contract, not a coin"
+DEGENUSDT,Degen,,,,,other,likely,recall (not looked up),Base
+DEGOUSDT,Dego Finance,0x88ef27e69108b2633f8e1c184cc37940a075cc02,18,,,multi,likely,trustwallet,ERC-20 and BNB Chain
+DENTUSDT,Dent,0x3597bfd533a99c9aa083587b074434e61eb0a258,8,,,ethereum,sure,trustwallet+uniswap,
+DEXEUSDT,DeXe,0xde4ee8057785a7e8e800db58f9784845a5c2cbd6,18,,,multi,likely,trustwallet,ERC-20 and BNB Chain
+DFUSDT,dForce,0x431ad2ff6a9c365805ebad47ee021148d6f7dbe0,18,,,multi,sure,optimism+trustwallet,
+DGBUSDT,DigiByte,,,,,own_chain,sure,recall (not looked up),
+DIAUSDT,DIA,0x84ca8bc7997272c7cfb4d0cd3d55cd942b3c9419,18,,,ethereum,sure,trustwallet+uniswap,
+DODOUSDT,DODO,0x43dfc4159d86f3a37a5a4b3d4580b888ad7d4ddd,18,,,multi,likely,trustwallet,ERC-20 and BNB Chain
+DODOXUSDT,DODO,0x43dfc4159d86f3a37a5a4b3d4580b888ad7d4ddd,18,,,multi,likely,trustwallet,same coin as DODO
+DOGEUSDT,Dogecoin,,,,,own_chain,sure,recall (not looked up),
+DOGSUSDT,DOGS,,,,,own_chain,likely,recall (not looked up),TON
+DOTECOUSDT,Polkadot ecosystem index,,,,,other,likely,recall (not looked up),index contract
+DOTUSDT,Polkadot,,,,,own_chain,sure,recall (not looked up),
+DRIFTUSDT,Drift,,,,,own_chain,likely,recall (not looked up),Solana
+DUSKUSDT,Dusk,0x940a2db1b7008b6c776d4faaca729d6d4a4aa551,18,,,multi,likely,trustwallet,ERC-20 and BEP-20 until own mainnet (2025)
+DYDXUSDT,dYdX,0x92d6c1e31e14520e676a687f0a93788b716beff5,18,,,multi,sure,trustwallet+uniswap,ethDYDX; own chain from late 2023
+DYMUSDT,Dymension,,,,,own_chain,likely,recall (not looked up),
+EDUUSDT,Open Campus,0xf8173a39c56a554837c4c7f104153a005d284d11,18,,,multi,sure,trustwallet+uniswap,mainly BNB Chain
+EGLDUSDT,MultiversX,,,,,own_chain,sure,recall (not looked up),
+EIGENUSDT,EigenLayer,0xec53bf9167f50cdeb3ae105f56099aaab9061f83,18,2024-10,,ethereum,sure,trustwallet+uniswap,transferable from 2024-10
+ENAUSDT,Ethena,0x57e114b691db790c35207b2e685d4a43181e6061,18,,,ethereum,sure,trustwallet+uniswap,
+ENJUSDT,Enjin Coin,0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c,18,,,ethereum,sure,trustwallet+uniswap,own relay chain from 2023
+ENSUSDT,Ethereum Name Service,0xc18360217d8f7ab5e7c516566761ea12ce7f9d72,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+EOSUSDT,EOS,,,,,own_chain,sure,recall (not looked up),
+ETCUSDT,Ethereum Classic,,,,,own_chain,sure,recall (not looked up),
+ETHFIUSDT,ether.fi,0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb,18,,,ethereum,sure,trustwallet+uniswap,
+ETHUSDT,Ether,,,,,own_chain,sure,recall (not looked up),"native coin of Ethereum: no token contract, not in token_transfers"
+ETHWUSDT,EthereumPoW,,,,,own_chain,likely,recall (not looked up),
+FARTCOINUSDT,Fartcoin,,,,,own_chain,likely,recall (not looked up),Solana
+FETUSDT,Fetch.ai,0xaea46a60368a7bd060eec7df8cba43b7ef41ad85,18,,,multi,sure,optimism+trustwallet+uniswap,ERC-20 main; own chain and BNB Chain
+FIDAUSDT,Bonfida,,,,,own_chain,likely,recall (not looked up),Solana
+FILUSDT,Filecoin,,,,,own_chain,sure,recall (not looked up),
+FIOUSDT,FIO,,,,,own_chain,likely,recall (not looked up),
+FLMUSDT,Flamingo,,,,,own_chain,likely,recall (not looked up),Neo
+FLOWUSDT,Flow,,,,,own_chain,sure,recall (not looked up),
+FLUXUSDT,Flux,,,,,own_chain,doubtful,optimism+trustwallet+uniswap,ERC-20 is a parallel asset; decimals differ between lists (8/18); wrapper contract left out of the column: 0x720cd16b011b987da3518fbf38c3071d4f0d1495
+FOOTBALLUSDT,Football fan token index,,,,,other,likely,recall (not looked up),index contract
+FRONTUSDT,Frontier,0xf8c3527cc04340b208c854e985240c02f7b7793f,18,,,ethereum,likely,trustwallet,also BNB Chain; became SLF in 2024
+FTMUSDT,Fantom,0x4e15361fd6b4bb609fa63c81a2be19d873717870,18,,,multi,sure,trustwallet+uniswap,own chain Opera and ERC-20
+FTTUSDT,FTX Token,0x50d1c9771902476076ecfc8b2a83ad6b9355a4c9,18,,,ethereum,likely,trustwallet,also Solana wrapper
+FXSUSDT,Frax Share,0x3432b6a60d23ca0dfca7761b7ab56459d9c964d0,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+GALAUSDT,Gala,0xd1d2eb1b1e90b638588728b4130137d262c87cae,8,2023-05,,ethereum,sure,trustwallet+uniswap,v2 contract
+GALAUSDT,Gala (v1),0x15d4c048f83bd7e37d49ea4c83a07267ec4203da,8,,2023-05,ethereum,likely,trustwallet,old contract
+GALUSDT,Galxe,0x5faa989af96af85384b8a938c2ede4a7378d9875,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain; became G in 2024-07
+GASUSDT,Neo Gas,,,,,own_chain,likely,recall (not looked up),ticker clash: listed ERC-20 is Gas DAO
+GHSTUSDT,Aavegotchi,0x3f382dbd960e3a9bbceae22651e88158d2791550,18,,,multi,sure,optimism+trustwallet+uniswap,Ethereum and Polygon
+GLMRUSDT,Moonbeam,,,,,own_chain,likely,recall (not looked up),
+GLMUSDT,Golem,0x7dd9c5cba05e151c895fde1cf355c9a1d5da6429,18,,,ethereum,sure,trustwallet+uniswap,
+GMTUSDT,STEPN,0xe3c408bd53c31c085a1746af401a4042954ff740,8,,,multi,likely,trustwallet,mainly Solana and BNB Chain
+GMXUSDT,GMX,,,,,other,likely,recall (not looked up),Arbitrum and Avalanche
+GOATUSDT,Goatseus Maximus,,,,,own_chain,likely,recall (not looked up),Solana
+GRASSUSDT,Grass,,,,,own_chain,likely,recall (not looked up),Solana
+GRTUSDT,The Graph,0xc944e90c64b2c07662a292be6244bdf05cda44a7,18,,,ethereum,sure,optimism+trustwallet+uniswap,moving to Arbitrum from 2023
+GTCUSDT,Gitcoin,0xde30da39c46104798bb5aa3fe8b9e0e1f348163f,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+GUSDT,Gravity,0x9c7beba8f6ef6643abd725e45a4e8387ef260649,18,2024-07,,ethereum,sure,trustwallet+uniswap,also own chain; successor of GAL
+GUSDT,Galxe GAL (predecessor),0x5faa989af96af85384b8a938c2ede4a7378d9875,18,,2024-07,ethereum,sure,trustwallet+uniswap,swap into G
+HBARUSDT,Hedera,,,,,own_chain,sure,recall (not looked up),
+HFTUSDT,Hashflow,0xb3999f658c0391d94a37f7ff328f3fec942bcadc,18,,,ethereum,sure,trustwallet+uniswap,
+HIFIUSDT,Hifi Finance,0x4b9278b94a1112cad404048903b8d343a810b07e,18,2023-01,,ethereum,likely,"web search summary (project token page, exchange swap notices)",
+HIFIUSDT,Mainframe MFT (predecessor),0xdf2c7238198ad8b389666574f2d8bc411a4b7428,18,,2023-01,ethereum,likely,trustwallet,swap into HIFI
+HIGHUSDT,Highstreet,0x71ab77b7dbb4fa7e017bc15090b2163221420282,18,,,multi,sure,trustwallet+uniswap,ERC-20 and BNB Chain
+HIPPOUSDT,sudeng,,,,,own_chain,likely,recall (not looked up),Sui
+HIVEUSDT,Hive,,,,,own_chain,sure,recall (not looked up),
+HMSTRUSDT,Hamster Kombat,,,,,own_chain,likely,recall (not looked up),TON
+HNTUSDT,Helium,,,,,own_chain,likely,recall (not looked up),"own chain, then Solana"
+HOOKUSDT,Hooked Protocol,,,,,bnb,likely,recall (not looked up),
+HOTUSDT,Holo,0x6c6ee5e31d828de241282b9606c8e98ea48526e2,18,,,ethereum,likely,trustwallet,
+ICPUSDT,Internet Computer,,,,,own_chain,sure,recall (not looked up),
+ICXUSDT,ICON,,,,,own_chain,likely,recall (not looked up),
+IDEXUSDT,IDEX,0xb705268213d593b8fd88d3fdeff93aff5cbdcfae,18,,,ethereum,sure,trustwallet+uniswap,
+IDUSDT,SPACE ID,0x2dff88a56767223a5529ea5960da7a3f5f766406,18,,,multi,likely,trustwallet,"BNB Chain and Ethereum; listed ERC-20 'ID' is Everest, another coin"
+ILVUSDT,Illuvium,0x767fe9edc9e0df98e07454847909b5e959d7ca0e,18,,,ethereum,sure,trustwallet+uniswap,
+IMXUSDT,Immutable,0xf57e7e7c23978c3caec3c3548e3d615c346e79ff,18,,,ethereum,sure,trustwallet+uniswap,transfers inside Immutable X are off L1
+INJUSDT,Injective,0xe28b3b32b6c345a34ff64674606124dd5aceca30,18,,,multi,sure,trustwallet+uniswap,own chain and ERC-20
+IOSTUSDT,IOST,,,,,own_chain,likely,recall (not looked up),
+IOTAUSDT,IOTA,,,,,own_chain,likely,recall (not looked up),
+IOTXUSDT,IoTeX,0x6fb3e0a217407efff7ca062d46c26e5d60a14d69,18,,,multi,sure,optimism+trustwallet+uniswap,own chain and ERC-20
+IOUSDT,io.net,,,,,own_chain,likely,recall (not looked up),Solana
+JASMYUSDT,JasmyCoin,0x7420b4b9a0110cdc71fb720908340c03f9bc03ec,18,,,ethereum,sure,trustwallet+uniswap,
+JOEUSDT,Trader Joe,,,,,other,likely,recall (not looked up),Avalanche
+JTOUSDT,Jito,,,,,own_chain,sure,recall (not looked up),Solana
+JUPUSDT,Jupiter,,,,,own_chain,likely,recall (not looked up),Solana; listed ERC-20 'Jupiter' is another project
+KAIAUSDT,Kaia,,,,,own_chain,likely,recall (not looked up),
+KASUSDT,Kaspa,,,,,own_chain,sure,recall (not looked up),
+KAVAUSDT,Kava,,,,,own_chain,sure,recall (not looked up),
+KDAUSDT,Kadena,,,,,own_chain,likely,recall (not looked up),
+KEEPUSDT,Keep Network,0x85eee30c52b0b379b046fb0f85f4f3dc3009afec,18,,,ethereum,sure,trustwallet+uniswap,merged into T in 2022
+KEYUSDT,SelfKey,0x4cc19356f2d37338b9802aa8e8fc58b0373296e7,18,,,ethereum,sure,trustwallet+uniswap,
+KLAYUSDT,Klaytn,,,,,own_chain,likely,recall (not looked up),
+KMNOUSDT,Kamino,,,,,own_chain,likely,recall (not looked up),Solana
+KNCUSDT,Kyber Network Crystal,0xdefa4e8a7bcba345f687a2f1456f5edd9ce97202,18,2021-04,,ethereum,sure,optimism+trustwallet,new contract
+KNCUSDT,Kyber (legacy KNC),0xdd974d5c2e2928dea5f71b9825b8b646686bd200,18,,2021-05,ethereum,sure,trustwallet+uniswap,old contract; swap opened 2021-04
+KOMAUSDT,Koma Inu,,,,,bnb,likely,recall (not looked up),
+KSMUSDT,Kusama,,,,,own_chain,sure,recall (not looked up),
+LDOUSDT,Lido DAO,0x5a98fcbea516cf06857215779fd812ca3bef1b32,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+LEVERUSDT,LeverFi,0x4b5f49487ea7b3609b1ad05459be420548789f1f,18,2022-07,,ethereum,likely,"web search summary (project token page, coingecko page seen in search)",successor of RAMP
+LEVERUSDT,RAMP (predecessor),0x33d0568941c0c64ff7e0fb4fba0b11bd37deed9f,18,,2022-07,ethereum,likely,trustwallet,swap into LEVER
+LINAUSDT,Linear,0x3e9bc21c9b189c09df3ef1b824798658d5011937,18,,,multi,likely,trustwallet,ERC-20 and BNB Chain
+LINKUSDT,Chainlink,0x514910771af9ca656af840dff83e8264ecf986ca,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+LISTAUSDT,Lista DAO,,,,,bnb,likely,recall (not looked up),
+LITUSDT,Litentry,0xb59490ab09a0f526cc7305822ac65f2ab12f9723,18,,,multi,sure,trustwallet+uniswap,ERC-20 and own parachain; 'Lighter' is another LIT
+LOKAUSDT,League of Kingdoms,0x61e90a50137e1f645c9ef4a0d3a4f01477738406,18,,,multi,sure,trustwallet+uniswap,Ethereum and Polygon
+LOOMUSDT,Loom Network,0xa4e8c3ec456107ea67d3075bf9e3df3a75823db0,18,,,ethereum,sure,trustwallet+uniswap,
+LPTUSDT,Livepeer,0x58b6a8a3302369daec383334672404ee733ab239,18,,,ethereum,sure,trustwallet+uniswap,moving to Arbitrum from 2022
+LQTYUSDT,Liquity,0x6dea81c8171d0ba574754ef6f8b412f2ed88c54d,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+LRCUSDT,Loopring,0xbbbbca6a901c926f240b89eacb641d8aec7aeafd,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+LSKUSDT,Lisk,0x6033f7f88332b8db6ad452b7c6d5bb643990ae3f,18,2024-05,,own_chain,sure,optimism+trustwallet+uniswap,own chain until 2024; ERC-20 only from the 2024 migration
+LTCUSDT,Litecoin,,,,,own_chain,sure,recall (not looked up),
+LUMIAUSDT,Lumia (Orion),0xd9343a049d5dbd89cd19dc6bca8c48fb3a0a42a7,18,2024-10,,ethereum,likely,trustwallet,
+LUMIAUSDT,Orion ORN (predecessor),0x0258f474786ddfd37abce6df6bbb1dd5dfc4434a,8,,2024-10,ethereum,sure,trustwallet+uniswap,swap into LUMIA
+LUNA2USDT,Terra 2.0,,,,,own_chain,likely,recall (not looked up),
+LUNAUSDT,Terra (classic),,,,,own_chain,likely,trustwallet,ERC-20 is the wrapped form; wrapper contract left out of the column: 0xd2877702675e6ceb975b4a1dff9fb7baf4c91ea9
+MAGICUSDT,Treasure,0xb0c7a3ba49c7a6eaba6cd4a96c55a1391070ac9a,18,,,multi,likely,trustwallet,mainly Arbitrum
+MANAUSDT,Decentraland,0x0f5d2fb29fb7d3cfee444a200298f468908cc942,18,,,ethereum,sure,trustwallet+uniswap,
+MANTAUSDT,Manta,,,,,own_chain,likely,recall (not looked up),
+MASKUSDT,Mask Network,0x69af81e73a73b40adf4f3d4223cd9b1ece623074,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+MATICUSDT,Polygon,0x7d1afa7b718fb893db30a3abc0cfc608aacfebb0,18,,,ethereum,sure,trustwallet+uniswap,"also gas coin of Polygon PoS, BNB copy"
+MAVIAUSDT,Heroes of Mavia,0x24fcfc492c1393274b6bcd568ac9e225bec93584,18,,,multi,sure,optimism+trustwallet,Ethereum and Base
+MAVUSDT,Maverick,0x7448c7456a97769f6cd04f1e83a4a23ccdc46abd,18,,,multi,likely,trustwallet,
+MBLUSDT,MovieBloc,,,,,own_chain,likely,recall (not looked up),
+MBOXUSDT,Mobox,,,,,bnb,likely,recall (not looked up),
+MDTUSDT,Measurable Data Token,0x814e0908b12a99fecf5bc101bb5d0b8b5cdf7d26,18,,,ethereum,sure,trustwallet+uniswap,
+MEMEUSDT,Memecoin,0xb131f4a55907b10d1f0a50d8ab8fa09ec342cd74,18,,,ethereum,sure,trustwallet+uniswap,
+METISUSDT,Metis,0x9e32b13ce7f2e80a01932b42553652e053d6ed8e,18,,,multi,sure,trustwallet+uniswap,own L2 and ERC-20
+MEUSDT,Magic Eden,,,,,own_chain,likely,recall (not looked up),Solana
+MEWUSDT,cat in a dogs world,,,,,own_chain,likely,recall (not looked up),Solana
+MINAUSDT,Mina,,,,,own_chain,likely,recall (not looked up),
+MINAUSDTSETTLED,Mina,,,,,own_chain,likely,recall (not looked up),
+MKRUSDT,Maker,0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+MOCAUSDT,Moca Network,0xf944e35f95e819e752f3ccb5faf40957d311e8c5,18,,,multi,sure,trustwallet+uniswap,"Ethereum, BNB Chain, Base"
+MOODENGUSDT,Moo Deng,,,,,own_chain,likely,recall (not looked up),Solana
+MORPHOUSDT,Morpho,0x58d97b57bb95320f9a05dc918aef65434969c2b2,18,2024-11,,ethereum,sure,optimism+trustwallet+uniswap,also Base
+MOVEUSDT,Movement,0x3073f7aaa4db83f95e9fff17424f71d4751a3073,8,,,multi,sure,trustwallet+uniswap,own chain and ERC-20
+MOVRUSDT,Moonriver,,,,,own_chain,likely,recall (not looked up),
+MTLUSDT,Metal,0xf433089366899d83a9f26a773d59ec7ecf30355e,8,,,ethereum,sure,trustwallet+uniswap,
+MYROUSDT,Myro,,,,,own_chain,likely,recall (not looked up),Solana
+NEARUSDT,NEAR,,,,,own_chain,sure,recall (not looked up),
+NEIROETHUSDT,"Neiro (ETH, second token)",0xee2a03aa6dacf51c18679c516ad5283d8e7c2637,9,,,ethereum,likely,trustwallet,two coins named Neiro
+NEIROUSDT,First Neiro on Ethereum,0x812ba41e071c7b7fa4ebcfb62df5f45f6fa853ee,9,,,ethereum,sure,trustwallet+uniswap,two coins named Neiro
+NEOUSDT,Neo,,,,,own_chain,sure,recall (not looked up),
+NFPUSDT,NFPrompt,,,,,bnb,likely,recall (not looked up),
+NKNUSDT,NKN,0x5cf04716ba20127f1e2297addcf4b5035000c9eb,18,,,multi,sure,trustwallet+uniswap,own chain and ERC-20
+NMRUSDT,Numeraire,0x1776e1f26f98b1a5df9cd347953a26dd3cb46671,18,,,ethereum,sure,trustwallet+uniswap,
+NOTUSDT,Notcoin,,,,,own_chain,likely,recall (not looked up),TON
+NTRNUSDT,Neutron,,,,,own_chain,likely,recall (not looked up),
+NULSUSDT,Nuls,,,,,own_chain,likely,recall (not looked up),
+NUUSDT,NuCypher,0x4fe83213d56308330ec302a8bd641f1d0113a4cc,18,,,ethereum,sure,trustwallet+uniswap,merged into T in 2022
+OCEANUSDT,Ocean Protocol,0x967da4048cd07ab37855c090aaf366e4ce1b9f48,18,,,ethereum,sure,optimism+trustwallet+uniswap,merged into FET from 2024-07
+OGNUSDT,Origin,0x8207c1ffc5b6804f6024322ccf34f29c3541ae26,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+OMGUSDT,OMG Network,0xd26114cd6ee289accf82350c8d8487fedb8a0c07,18,,,ethereum,likely,trustwallet,
+OMNIUSDT,Omni Network,0x36e66fbbce51e4cd5bd3c62b637eb411b18949d4,18,,,ethereum,sure,trustwallet+uniswap,also own chain
+OMUSDT,MANTRA,0x3593d125a4f7849a1b059e64f4517a86dd60c95d,18,,,multi,sure,optimism+trustwallet,own chain from 2024-10
+ONDOUSDT,Ondo,0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3,18,,,ethereum,sure,trustwallet+uniswap,
+ONEUSDT,Harmony,,,,,own_chain,sure,recall (not looked up),
+ONGUSDT,Ontology Gas,,,,,own_chain,likely,recall (not looked up),
+ONTUSDT,Ontology,,,,,own_chain,sure,recall (not looked up),
+OPUSDT,Optimism,,,,,other,likely,recall (not looked up),OP Mainnet
+ORBSUSDT,Orbs,0xff56cc6b1e6ded347aa0b7676c85ab0b3d08b0fa,18,,,multi,likely,trustwallet,"Ethereum, Polygon, BNB Chain"
+ORCAUSDT,Orca,,,,,own_chain,likely,recall (not looked up),Solana; listed ERC-20 'ORCA' is another project
+ORDIUSDT,ORDI (BRC-20),,,,,other,sure,recall (not looked up),Bitcoin
+OXTUSDT,Orchid,0x4575f41308ec1483f3d399aa9a2826d74da13deb,18,,,ethereum,sure,trustwallet+uniswap,
+PENDLEUSDT,Pendle,0x808507121b80c02388fad14726482e061b8da827,18,,,multi,sure,optimism+trustwallet+uniswap,"Ethereum, Arbitrum"
+PENGUUSDT,Pudgy Penguins,,,,,own_chain,likely,recall (not looked up),Solana
+PEOPLEUSDT,ConstitutionDAO,0x7a58c0be72be218b41c608b7fe7c5bb630736c71,18,,,ethereum,likely,trustwallet,
+PERPUSDT,Perpetual Protocol,0xbc396689893d065f41bc2c6ecbee5e0085233447,18,,,multi,sure,optimism+trustwallet+uniswap,Ethereum and Optimism
+PHAUSDT,Phala,0x6c5ba91642f10282b576d91922ae6448c9d52f4e,18,,,multi,likely,trustwallet,ERC-20 and own chain
+PHBUSDT,Phoenix,,,,,bnb,likely,recall (not looked up),
+PIXELUSDT,Pixels,0x3429d03c6f7521aec737a0bbf2e5ddcef2c3ae31,18,,,multi,likely,trustwallet,Ethereum and Ronin
+PNUTUSDT,Peanut the Squirrel,,,,,own_chain,likely,recall (not looked up),Solana
+POLUSDT,Polygon (POL),0x455e53cbb86018ac2b8092fdcd39d8444affc3f6,18,2023-10,,ethereum,sure,trustwallet+uniswap,successor of MATIC
+POLUSDT,Polygon MATIC (predecessor),0x7d1afa7b718fb893db30a3abc0cfc608aacfebb0,18,,2024-09,ethereum,sure,trustwallet+uniswap,swap into POL
+POLYXUSDT,Polymesh,,,,,own_chain,likely,recall (not looked up),
+PONKEUSDT,Ponke,,,,,own_chain,likely,recall (not looked up),Solana
+POPCATUSDT,Popcat,,,,,own_chain,sure,recall (not looked up),Solana
+PORTALUSDT,Portal,0x1bbe973bef3a977fc51cbed703e8ffdefe001fed,18,,,ethereum,sure,trustwallet+uniswap,
+POWRUSDT,Powerledger,0x595832f8fc6bf59c85c527fec3740a1b7a361269,6,,,ethereum,sure,trustwallet+uniswap,
+PYTHUSDT,Pyth,,,,,own_chain,sure,recall (not looked up),Solana
+QNTUSDT,Quant,0x4a220e6096b25eadb88358cb44068a3248254675,18,,,ethereum,sure,trustwallet+uniswap,
+QTUMUSDT,Qtum,,,,,own_chain,sure,recall (not looked up),
+QUICKUSDT,QuickSwap,0x6c28aef8977c9b773996d0e8376d2ee379446f2f,18,,,multi,sure,trustwallet+uniswap,old QUICK; mainly Polygon
+RADUSDT,Radicle,0x31c8eacbffdd875c74b94b077895bd78cf1e64a3,18,,,ethereum,sure,trustwallet+uniswap,
+RAREUSDT,SuperRare,0xba5bde662c17e2adff1075610382b9b691296350,18,,,ethereum,sure,trustwallet+uniswap,
+RAYSOLUSDT,Raydium,,,,,own_chain,likely,recall (not looked up),Solana
+RAYUSDT,Raydium,,,,,own_chain,likely,recall (not looked up),Solana
+RDNTUSDT,Radiant,,,,,other,likely,recall (not looked up),Arbitrum
+REEFUSDT,Reef,0xfe3e6a25e6b192a42a44ecddcd13796471735acf,18,,,multi,likely,trustwallet,"own chain, ERC-20, BNB Chain"
+REIUSDT,REI Network,,,,,own_chain,likely,recall (not looked up),
+RENDERUSDT,Render (Solana),,,,,own_chain,likely,recall (not looked up),the Solana token
+RENUSDT,Ren,0x408e41876cccdc0f92210600ef50372656052a38,18,,,ethereum,sure,trustwallet+uniswap,
+REZUSDT,Renzo,0x3b50805453023a91a8bf641e279401a0b23fa6f9,18,,,ethereum,sure,trustwallet+uniswap,also BNB Chain
+RIFUSDT,RSK Infrastructure Framework,,,,,other,likely,recall (not looked up),Rootstock
+RLCUSDT,iExec,0x607f4c5bb672230e8672085532f7e901544a7375,9,,,ethereum,sure,trustwallet+uniswap,
+RNDRUSDT,Render,0x6de037ef9ad2725eb40118bb1702ebb27e4aeb24,18,,2023-11,ethereum,sure,trustwallet+uniswap,moved to Solana (RENDER) from late 2023
+RONINUSDT,Ronin,,,,,own_chain,likely,recall (not looked up),
+ROSEUSDT,Oasis,,,,,own_chain,likely,recall (not looked up),
+RPLUSDT,Rocket Pool,0xd33526068d116ce69f19a9ee46f0bd304f21a51f,18,2021-11,,ethereum,sure,optimism+trustwallet+uniswap,new contract
+RPLUSDT,Rocket Pool (old RPL),0xb4efd85c19999d84251304bda99e90b92300bd93,18,,2021-11,ethereum,likely,trustwallet,old contract
+RSRUSDT,Reserve Rights,0x320623b8e4ff03373931769a31fc52a4e78b5d70,18,2022-01,,ethereum,sure,optimism+trustwallet+uniswap,new contract
+RSRUSDT,Reserve Rights (old),0x8762db106b2c2a0bccb3a80d1ed41273552616e8,18,,2022-01,ethereum,likely,trustwallet,old contract
+RUNEUSDT,THORChain,0x3155ba85d5f96b2d030a4966af206230e46849cb,18,,,own_chain,likely,trustwallet,ERC-20 is the pre-mainnet token
+RVNUSDT,Ravencoin,,,,,own_chain,sure,recall (not looked up),
+SAFEUSDT,Safe,0x5afe3855358e112b5647b952709e6165e1c1eeee,18,,,ethereum,sure,trustwallet+uniswap,
+SAGAUSDT,Saga,,,,,own_chain,likely,recall (not looked up),
+SANDUSDT,The Sandbox,0x3845badade8e6dff049820680d1f14bd3903a5d0,18,,,ethereum,sure,trustwallet+uniswap,also Polygon
+SANTOSUSDT,Santos fan token,,,,,other,likely,recall (not looked up),Chiliz/BNB Chain
+SCRTUSDT,Secret,,,,,own_chain,likely,recall (not looked up),
+SCRUSDT,Scroll,,,,,other,likely,recall (not looked up),Scroll L2
+SCUSDT,Siacoin,,,,,own_chain,sure,recall (not looked up),
+SEIUSDT,Sei,,,,,own_chain,sure,recall (not looked up),
+SFPUSDT,SafePal,,,,,bnb,likely,recall (not looked up),
+SKLUSDT,SKALE,0x00c83aecc790e8a4453e5dd3b0b4b3680501a7a7,18,,,ethereum,sure,trustwallet+uniswap,
+SLERFUSDT,Slerf,,,,,own_chain,likely,recall (not looked up),Solana
+SLPUSDT,Smooth Love Potion,0xcc8fa225d80b9c7d42f96e9570156c65d6caaa25,0,,,multi,sure,trustwallet+uniswap,mainly Ronin
+SNTUSDT,Status,0x744d70fdbe2ba4cf95131626614a1763df805b9e,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+SNXUSDT,Synthetix,0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f,18,,,multi,sure,optimism+trustwallet+uniswap,Ethereum and Optimism
+SOLUSDT,Solana,,,,,own_chain,sure,optimism+trustwallet+uniswap,ERC-20 is a Wormhole wrapper; wrapper contract left out of the column: 0xd31a59c85ae9d8edefec411d448f90841571b89c
+SPELLUSDT,Spell,0x090185f2135308bad17527004364ebcc2d37e5f6,18,,,ethereum,sure,trustwallet+uniswap,
+SPXUSDT,SPX6900,0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c,8,,,ethereum,sure,optimism+trustwallet+uniswap,also Solana and Base
+SRMUSDT,Serum,0x476c5e26a75bd202a9683ffd34359c0cc15be0ff,6,,,multi,likely,trustwallet,mainly Solana
+SSVUSDT,SSV Network,0x9d65ff81a3c488d585bbfb0bfe3c7707c7917f54,18,,,ethereum,sure,trustwallet+uniswap,
+STEEMUSDT,Steem,,,,,own_chain,sure,recall (not looked up),
+STGUSDT,Stargate,0xaf5191b0de278c7286d6c7cc6ab6bb8a73ba2cd6,18,,,multi,sure,trustwallet+uniswap,
+STMXUSDT,StormX,0xbe9375c6a420d2eeb258962efb95551a5b722803,18,,,ethereum,likely,trustwallet,
+STORJUSDT,Storj,0xb64ef51c888972c908cfacf59b47c1afbc0ab8ac,8,,,ethereum,sure,trustwallet+uniswap,
+STPTUSDT,STP,0xde7d85157d9714eadf595045cc12ca4a5f3e2adb,18,,,ethereum,likely,trustwallet,
+STRAXUSDT,Stratis,,,,,own_chain,likely,recall (not looked up),
+STRKUSDT,Starknet,0xca14007eff0db1f8135f4c25b34de49ab0d42766,18,,,multi,sure,trustwallet+uniswap,mainly Starknet
+STXUSDT,Stacks,,,,,own_chain,likely,recall (not looked up),ticker clash: listed ERC-20 'STX' is Stox
+SUIUSDT,Sui,,,,,own_chain,sure,recall (not looked up),
+SUNUSDT,Sun (Tron),,,,,own_chain,likely,recall (not looked up),Tron
+SUPERUSDT,SuperVerse,0xe53ec727dbdeb9e2d5456c3be40cff031ab40a55,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+SUSHIUSDT,SushiSwap,0x6b3595068778dd592e39a122f4f5a5cf09c90fe2,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+SWELLUSDT,Swell,0x0a6e7ba5042b38349e437ec6db6214aec7b35676,18,,,ethereum,likely,uniswap,
+SXPUSDT,Solar (Swipe),0x8ce9137d39326ad0cd6491fb5cc0cba0e089b6a9,18,,,multi,sure,trustwallet+uniswap,own chain from 2022
+SYNUSDT,Synapse,0x0f2d719407fdbeff09d87557abb7232601fd9f29,18,,,multi,sure,trustwallet+uniswap,
+SYSUSDT,Syscoin,,,,,own_chain,likely,recall (not looked up),
+TAOUSDT,Bittensor,,,,,own_chain,likely,recall (not looked up),
+THETAUSDT,Theta,,,,,own_chain,likely,recall (not looked up),
+THEUSDT,Thena,,,,,bnb,likely,recall (not looked up),
+TIAUSDT,Celestia,,,,,own_chain,sure,recall (not looked up),
+TLMUSDT,Alien Worlds,0x888888848b652b3e3a0f34c96e00eec0f3a23f72,4,,,multi,sure,trustwallet+uniswap,Ethereum and BNB Chain
+TLMUSDTSETTLED,Alien Worlds,0x888888848b652b3e3a0f34c96e00eec0f3a23f72,4,,,multi,sure,trustwallet+uniswap,same coin
+TNSRUSDT,Tensor,,,,,own_chain,likely,recall (not looked up),Solana
+TOKENUSDT,TokenFi,0x4507cef57c46789ef8d1a19ea45f4216bae2b528,9,,,multi,sure,trustwallet+uniswap,Ethereum and BNB Chain
+TOMOUSDT,TomoChain,,,,,own_chain,likely,recall (not looked up),
+TONUSDT,Toncoin,,,,,own_chain,sure,recall (not looked up),
+TRBUSDT,Tellor,0x88df592f8eb5d7bd38bfef7deb0fbc02cf3778a0,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+TROYUSDT,Troy,,,,,own_chain,likely,recall (not looked up),BNB Beacon/BNB Chain; no Ethereum token established
+TRUUSDT,TrueFi,0x4c19596f5aaff459fa38b0f7ed92f11ae6543784,8,,,ethereum,sure,trustwallet+uniswap,
+TRXUSDT,TRON,,,,,own_chain,sure,optimism+trustwallet,ERC-20 is a bridged form; wrapper contract left out of the column: 0x50327c6c5a14dcade707abad2e27eb517df87ab5
+TURBOUSDT,Turbo,0xa35923162c49cf95e6bf26623385eb431ad920d3,18,,,ethereum,sure,trustwallet+uniswap,
+TUSDT,Threshold,0xcdf7028ceab81fa0c6971208e83fa7872994bee5,18,2022-01,,ethereum,sure,optimism+trustwallet+uniswap,from KEEP and NU
+TUSDT,Keep Network (predecessor),0x85eee30c52b0b379b046fb0f85f4f3dc3009afec,18,,2022-01,ethereum,sure,trustwallet+uniswap,swap into T
+TUSDT,NuCypher (predecessor),0x4fe83213d56308330ec302a8bd641f1d0113a4cc,18,,2022-01,ethereum,sure,trustwallet+uniswap,swap into T
+TWTUSDT,Trust Wallet Token,,,,,bnb,likely,recall (not looked up),
+UMAUSDT,UMA,0x04fa0d235c4abf4bcf4787af4cf447de572ef828,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+UNFIUSDT,Unifi Protocol,0x441761326490cacf7af299725b6292597ee822c2,18,,,multi,likely,uniswap,Ethereum and BNB Chain
+UNIUSDT,Uniswap,0x1f9840a85d5af5bf1d1762f925bdaddc4201f984,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+USUALUSDT,Usual,0xc4441c2be5d8fa8126822b9929ca0b81ea0de38e,18,,,ethereum,sure,trustwallet+uniswap,
+UXLINKUSDT,UXLINK,0x3991b07b2951a4300da8c76e7d2c7edde861fef3,18,,,multi,likely,uniswap,mainly Arbitrum
+VANAUSDT,Vana,,,,,own_chain,likely,recall (not looked up),
+VANRYUSDT,Vanar,0x8de5b80a0c1b02fe4976851d030b36122dbb8624,18,2023-11,,multi,sure,trustwallet+uniswap,successor of TVK; own chain
+VANRYUSDT,Terra Virtua TVK (predecessor),0xd084b83c305dafd76ae3e1b4e1f1fe2ecccb3988,18,,2023-11,multi,sure,trustwallet+uniswap,swap into VANRY
+VELODROMEUSDT,Velodrome,,,,,other,likely,recall (not looked up),Optimism
+VETUSDT,VeChain,,,,,own_chain,likely,recall (not looked up),
+VIDTUSDT,VIDT DAO,0xfef4185594457050cc9c23980d301908fe057bb1,18,,,multi,likely,trustwallet,Ethereum and BNB Chain
+VIRTUALUSDT,Virtuals Protocol,0x44ff8620b8ca30902395a7bd3f2407e1a091bf73,18,,,multi,sure,trustwallet+uniswap,mainly Base from 2024
+VOXELUSDT,Voxies,,,,,other,likely,recall (not looked up),Polygon
+WAVESUSDT,Waves,,,,,own_chain,sure,recall (not looked up),
+WAXPUSDT,WAX,,,,,own_chain,likely,recall (not looked up),
+WIFUSDT,dogwifhat,,,,,own_chain,sure,recall (not looked up),Solana
+WLDUSDT,Worldcoin,0x163f8c2467924be0ae7b5347228cabf260318753,18,,,multi,sure,optimism+trustwallet,mainly Optimism/World Chain
+WOOUSDT,WOO,0x4691937a7508860f876c9c0a2a617e7d9e945d4b,18,,,multi,sure,optimism+trustwallet+uniswap,
+WUSDT,Wormhole,0xb0ffa8000886e57f86dd5264b9582b2ad87b2b91,18,,,multi,likely,trustwallet,mainly Solana
+XAIUSDT,Xai,,,,,other,likely,recall (not looked up),Arbitrum
+XEMUSDT,NEM,,,,,own_chain,sure,recall (not looked up),
+XLMUSDT,Stellar,,,,,own_chain,sure,recall (not looked up),
+XMRUSDT,Monero,,,,,own_chain,sure,recall (not looked up),
+XRPUSDT,XRP,,,,,own_chain,sure,recall (not looked up),
+XTZUSDT,Tezos,,,,,own_chain,sure,recall (not looked up),
+XVGUSDT,Verge,,,,,own_chain,sure,recall (not looked up),
+XVSUSDT,Venus,,,,,bnb,likely,recall (not looked up),
+YFIIUSDT,DFI.money,0xa1d0e215a23d7030842fc67ce582a6afa3ccab83,18,,,ethereum,sure,trustwallet+uniswap,
+YFIUSDT,yearn.finance,0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+YGGUSDT,Yield Guild Games,0x25f8087ead173b73d6e8b84329989a8eea16cf73,18,,,ethereum,sure,optimism+trustwallet+uniswap,
+ZECUSDT,Zcash,,,,,own_chain,sure,recall (not looked up),
+ZENUSDT,Horizen,,,,,own_chain,likely,recall (not looked up),
+ZETAUSDT,ZetaChain,,,,,own_chain,sure,trustwallet+uniswap,ERC-20 form exists; wrapper contract left out of the column: 0xf091867ec603a6628ed83d274e835539d82e9cc8
+ZILUSDT,Zilliqa,,,,,own_chain,likely,recall (not looked up),
+ZKUSDT,ZKsync,,,,,other,likely,recall (not looked up),ZKsync Era
+ZROUSDT,LayerZero,0x6985884c4392d348587b19cb9eaaf157f13271cd,18,,,multi,sure,trustwallet+uniswap,mainly Arbitrum and others
+ZRXUSDT,0x,0xe41d2489571d322189246dafa5ebde1f4699f498,18,,,ethereum,sure,optimism+trustwallet+uniswap,

@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**30 December 2026: round `momentum-r06`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
+- **100 rows, 84 candidates, none stands, no card.** Table `notes/momentum-r06_table.md`; scouts' tables `notes/momentum-r06_coins.md`, `_markets.md`, `_replications.md`; page `rounds/momentum-r06.md`; arithmetic `notes/momentum-r06_chances.txt` from `scripts/research/center/momentum/r06_chances.py`.
+- Nearest: the euro's hours (0.61 after costs 2005 to 2024 by another hand, about 0.2 since 2017), short gas around the storage report (no later years, no payer; UNG minute bars could decide it), Hyperliquid's vault (no rule).
+- No return of a rule computed, no download. Only the file listing of EURUSDT at Binance was looked at.
+- Closed to programs, new: research-information.bris.ac.uk, ink.library.smu.edu.sg, medium.com, research-api.cbs.dk, livrepository.liverpool.ac.uk, artemis.bm, ucd.ie, ifo.de, sbai.org, research.aalto.fi.
+- **Next step:** the head decides: close, or order the one look at the gas report (then: plan on the round page first, one form, skeptic before the run).
+
+**Round r05, closed by the head on 30 December:**
+
 **30 December 2026: round `momentum-r05`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
 - **No page view loaded.** Wikimedia asks programs for a contact; request `mo_wiki_views` is with the owner. No mirror and no other way round it.
 - Open for that reason: map, coverage by year, own part of attention beyond price and volume.
@@ -36,6 +45,8 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r06: 100 rows joined, three near misses checked, none stands, no card; handed in.
+- 2026-12-30, lead of r06: round opened, record read, common brief written, three scouts started.
 - 2026-12-30, lead of r05: source blocked by the contact condition; literature, breadth and chances done, two cards; handed in.
 - 2026-12-30, lead of r05: round opened, record searched, data engineer and scout briefed.
 - 2026-12-30, lead of r04: program tested blind, attacked, run once (closed), recomputed, IN09 bridged, written up; handed in.

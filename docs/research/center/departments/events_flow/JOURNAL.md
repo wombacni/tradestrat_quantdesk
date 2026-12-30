@@ -3,9 +3,10 @@
 ## Resume here
 
 Round `events_flow-r05`, stage `scouting`, opened 30 Dec 2026, 16:50 UTC (deposits of Ethereum tokens to exchanges). Page: `rounds/events_flow-r05.md`. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/events5`.
-- Running: `rc-data` (contracts and wallets, writes `notes/events_flow-r05_wallets.md` and `_contracts.csv`), `rc-scout` (sizes, writes `notes/events_flow-r05_sizes.md`), lead (count of coins by week, `notes/events_flow-r05_count.txt`).
-- No return after a deposit may be looked at. No data file of Amazon's bucket is read before the head approves `data_requests/ef_eth_flows.yaml`.
-- Next: join coins and contracts, request, chances, cards, report.
+- Done: `notes/events_flow-r05_wallets.md`, `_contracts.csv`, `_sizes.md` (no size for tokens found), `_count.txt` (question 1: enough coins, 53, 68, 74, 93 a week).
+- Head approved steps 1 and 2 of `data_requests/ef_eth_flows.yaml` (17:05 UTC); step 3 (165 GB) is his later decision. What step 2 must show stands on the round page, written before any reading.
+- Step 1 done (17:15 UTC): a day costs 9 s and 63 MB (five of eleven columns), 1.6 MB kept; value is undivided. Step 2 runs: `r05_load.py days <drawn_days.txt>`, days in the store `ext/ef_eth_flows/days/`, can be started again, it skips what is there.
+- Next: `r05_flows.py` (the four conditions of the round page), cards, report. No return after a deposit. Wallet list only in the store.
 
 ## Log
 
