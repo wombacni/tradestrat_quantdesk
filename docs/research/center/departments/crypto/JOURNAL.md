@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**Round `crypto-r06`, stage `scouting`: cards, plan, gate, request and chances written, 30 December 2026; it waits for the head's word on step 0 and the request. Nobody runs.** Page `rounds/crypto-r06.md`.
+Found: `N28` was run on 27 December on spot (`search/areas/crypto_other.md`), the charter says never. Nothing measured yet: no fill, no cost, no trade file loaded.
+Files: cards `cr_patient_orders`, `cr_patient_day_rank`; request `cr_binance_trades`; notes `crypto-r06_literature.md`, `_draw.csv` (drawn days, contracts, file sizes), `_chances.txt`; code `r06_draw.py`, `r06_chances.py`.
+Next: step 0 by `rc-quant` (`um_5` bars, plan on the page, stop line 4.8 bp a trade), `rc-skeptic` on the plan before it. Loading only after step 0 passes or by the head's word. No heavy work from 1 January noon UTC until he says the January fit is done.
+
 **Round `crypto-r05`, stage `scouting`: finished, 29 December 2026; it waits for the head's word on `cr_crowd_heads`. Nobody runs.** Page `rounds/crypto-r05.md` ("The five answers"). Lead's advice: no read, reject; no second card.
 Files: notes `crypto-r05_count.txt`, `_power.txt`, `_check.md`, `_age.txt`, `_literature.md`; code `r05_crowd.py`, `r05_power.py`, `r05_check.py`, `r05_age.py`; card; four rows in `trials.csv`. No price or return of 2025 or 2026 was opened, no holding joined to a price: **the days stay unread for this question.**
 If the head orders a test all the same: main form as fixed on the page, plan first, then skeptic, freeze, one read; ask in the plan what is left after last week's return and funding.
@@ -36,6 +41,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead (r06): memory searched, `N28` found, one scout, days drawn, sizes listed, chances and gate written, report to the head.
 - 29 Dec 2026, lead (r05): counts, recomputation and literature in, five answers and card written, report to the head.
 - 29 Dec 2026, lead (r05): handbook, results, lessons read, nine searches, page opened, measure fixed, quant, checker and scout briefed.
 - 29 Dec 2026, lead (r04): data loaded, releases and drawn steps compared, count and chances done, page and card written, report to the head.

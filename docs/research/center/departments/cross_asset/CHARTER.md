@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): the department rests.** The three coin books stacked on an index held in full (`ca_stacked_book`): a lead of 1 to 1.7 points a year at careful gains, all of it borrowed, not provable in less than 25 years. Again only with a part that fairly earns 8% or more on its stake.
+
 **Round 5 (head, 30 December 2026): one book out of the parts that held.** Four rounds of this week ended at the same wall: a single new rule rarely has a Sharpe ratio near 1. Parts that do not move together need less each. The desk has five Passed strategies (`config/passed.yaml`) and has never put them together: three coin books with hardly any market in them, a calm mix of premia, Nasdaq with gold. A neutral book on perpetuals needs only margin money, so it can stand ON TOP of an index held in full instead of in its place. That is the one honest way to more money than the index that the desk has not looked at.
 
 1. **Are the parts sound?** First, by reading alone: `multi_premium` holds up to a fifth of `mom_div`, chosen on the old store that before 2016 is close to a list of survivors (`best_stock_d1`). What did `mom_div_d1` settle, what is left open, can the word Passed stand?

@@ -39,7 +39,7 @@ def draw():
             if not deck:
                 deck = list(rng.permutation(7))            # every weekday once before any comes twice
             wd = deck.pop()
-            k = np.flatnonzero(ok & (days.to_period("M") == mon) & (days.weekday == wd) & (days <= "2024-12-30"))
+            k = np.flatnonzero(ok & (days.to_period("M") == mon) & (days.day_of_week == wd) & (days <= "2024-12-30"))
             k = [q for q in k if q not in got]
             got.append(int(rng.choice(k)))
         for d in sorted(got):
@@ -51,7 +51,7 @@ def draw():
                 c = rng.choice(part, min(A_THIRD, len(part)), replace=False)
                 q = QUOTES[0] <= str(days[d].date()) <= QUOTES[1]
                 for n, x in enumerate(c):
-                    rows.append({"day": days[d].date(), "weekday": days[d].weekday(), "third": ("large", "middle", "small")[third],
+                    rows.append({"day": days[d].date(), "weekday": days[d].day_of_week(), "third": ("large", "middle", "small")[third],
                                  "symbol": um.symbol[pick[d, x]] if "symbol" in um else um.coin[pick[d, x]].split("/")[0],
                                  "coins_that_day": len(j), "quotes": bool(q and n < QUOTES_A_THIRD)})
     x = pd.DataFrame(rows)

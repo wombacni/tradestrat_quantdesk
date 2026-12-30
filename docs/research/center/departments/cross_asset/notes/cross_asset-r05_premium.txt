@@ -1,0 +1,40 @@
+dev 2009-2016  book above bills 5.27% swing 4.58% Sharpe 1.15 (double cost 1.07) | without mom_div 4.74% 4.55% 1.04 (double cost 0.97) | SPY 0.84 60/40 1.06
+   alpha to SPY 3.07%, without 3.30%; to 60/40 1.88%, without 2.16%
+   mean share {'rb_core': 0.432, 'xa_trend': 0.487, 'mom_div': 0.075, 'crypto_trend': 0.006} most mom_div 0.101
+   points a year above bills by part (share the day before x its excess) {'rb_core': 2.17, 'xa_trend': 0.85, 'mom_div': 1.03, 'crypto_trend': 0.69}
+   mom_div alone above bills 15.29% SPY 14.43%
+   if mom_div was flattered by 1 points a year: book loses 0.07 points, Sharpe 1.13, alpha to SPY 2.99%, to 60/40 1.81%
+   if mom_div was flattered by 2 points a year: book loses 0.15 points, Sharpe 1.12, alpha to SPY 2.92%, to 60/40 1.73%
+   if mom_div was flattered by 4 points a year: book loses 0.30 points, Sharpe 1.09, alpha to SPY 2.77%, to 60/40 1.58%
+   if mom_div was flattered by 6 points a year: book loses 0.45 points, Sharpe 1.05, alpha to SPY 2.62%, to 60/40 1.43%
+   flattery of mom_div that would bring the book to the 60/40 Sharpe: 5.6 points a year; to SPY's: 19.1
+dev 2017-2018  book above bills 2.99% swing 3.61% Sharpe 0.83 (double cost 0.72) | without mom_div 2.59% 3.13% 0.83 (double cost 0.71) | SPY 0.53 60/40 0.59
+   alpha to SPY 1.58%, without 1.78%; to 60/40 1.26%, without 1.46%
+   mean share {'rb_core': 0.427, 'xa_trend': 0.42, 'mom_div': 0.099, 'crypto_trend': 0.054} most mom_div 0.113
+   points a year above bills by part (share the day before x its excess) {'rb_core': 1.09, 'xa_trend': 0.03, 'mom_div': 0.82, 'crypto_trend': 1.01}
+   mom_div alone above bills 8.46% SPY 6.90%
+   if mom_div was flattered by 1 points a year: book loses 0.10 points, Sharpe 0.80, alpha to SPY 1.48%, to 60/40 1.16%
+   if mom_div was flattered by 2 points a year: book loses 0.20 points, Sharpe 0.77, alpha to SPY 1.38%, to 60/40 1.06%
+   if mom_div was flattered by 4 points a year: book loses 0.40 points, Sharpe 0.72, alpha to SPY 1.18%, to 60/40 0.87%
+   if mom_div was flattered by 6 points a year: book loses 0.59 points, Sharpe 0.66, alpha to SPY 0.99%, to 60/40 0.67%
+   flattery of mom_div that would bring the book to the 60/40 Sharpe: 8.8 points a year; to SPY's: 10.8
+dev 2009-2018  book above bills 4.81% swing 4.40% Sharpe 1.09 (double cost 1.01) | without mom_div 4.31% 4.31% 1.00 (double cost 0.92) | SPY 0.79 60/40 0.98
+   alpha to SPY 2.76%, without 2.99%; to 60/40 1.74%, without 2.02%
+   mean share {'rb_core': 0.431, 'xa_trend': 0.474, 'mom_div': 0.079, 'crypto_trend': 0.016} most mom_div 0.113
+   points a year above bills by part (share the day before x its excess) {'rb_core': 1.96, 'xa_trend': 0.69, 'mom_div': 0.98, 'crypto_trend': 0.85}
+   mom_div alone above bills 13.93% SPY 12.93%
+   if mom_div was flattered by 1 points a year: book loses 0.08 points, Sharpe 1.08, alpha to SPY 2.68%, to 60/40 1.66%
+   if mom_div was flattered by 2 points a year: book loses 0.16 points, Sharpe 1.06, alpha to SPY 2.60%, to 60/40 1.58%
+   if mom_div was flattered by 4 points a year: book loses 0.32 points, Sharpe 1.02, alpha to SPY 2.44%, to 60/40 1.42%
+   if mom_div was flattered by 6 points a year: book loses 0.48 points, Sharpe 0.99, alpha to SPY 2.28%, to 60/40 1.26%
+   flattery of mom_div that would bring the book to the 60/40 Sharpe: 6.3 points a year; to SPY's: 17.0
+locked 2019-2026  book above bills 4.29% swing 5.47% Sharpe 0.78 (double cost 0.70) | without mom_div 4.15% 5.18% 0.80 (double cost 0.73) | SPY 0.70 60/40 0.64
+   alpha to SPY 1.61%, without 2.17%; to 60/40 1.56%, without 1.93%
+   mean share {'rb_core': 0.408, 'xa_trend': 0.471, 'mom_div': 0.072, 'crypto_trend': 0.049} most mom_div 0.098
+   points a year above bills by part (share the day before x its excess) {'rb_core': 1.98, 'xa_trend': 0.57, 'mom_div': 0.67, 'crypto_trend': 0.68}
+   mom_div alone above bills 12.40% SPY 13.57%
+   if mom_div was flattered by 1 points a year: book loses 0.07 points, Sharpe 0.77, alpha to SPY 1.54%, to 60/40 1.48%
+   if mom_div was flattered by 2 points a year: book loses 0.14 points, Sharpe 0.76, alpha to SPY 1.47%, to 60/40 1.41%
+   if mom_div was flattered by 4 points a year: book loses 0.29 points, Sharpe 0.73, alpha to SPY 1.33%, to 60/40 1.27%
+   if mom_div was flattered by 6 points a year: book loses 0.43 points, Sharpe 0.70, alpha to SPY 1.18%, to 60/40 1.12%
+   flattery of mom_div that would bring the book to the 60/40 Sharpe: 11.2 points a year; to SPY's: 6.2

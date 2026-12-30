@@ -1,0 +1,21 @@
+id: cr_patient_orders
+department: crypto
+title: What a resting order on Binance perpetuals costs in all, for the orders of the day-ahead ranking
+thesis: >-
+  A measurement. An order that rests at the best price pays 2 bp instead of 5 and no spread, but is filled when the price comes against it and left when the price runs away.
+  If all of it costs at most 4.3 bp a trade, the day-ahead ranking earns twice its cost at the strength of 2024.
+who_pays: >-
+  Traders in a hurry (forced closings, takers with loans) pay the spread. Against us: faster traders who take our order when the price is about to pass it, and market makers ahead of us in the queue.
+source: >-
+  Own result N28 (search/areas/crypto_other.md, code and tables opened); Albers and others 2025, arXiv 2502.18625 (excerpt); fee pages of Binance and Bitget read 30 December 2026; notes/crypto-r06_literature.md.
+nearest: [search_crypto_other, crypto_models, ml_coin_day_rank]
+new: >-
+  N28 did this on 27 December for the same ranking on spot, with bars and equal fees, and was dropped (4.7 to 5.5 bp a trade worse than taking; 0.6 to 1.0 worse when a touch fills).
+  New are perpetuals with a fee gap of 3 bp, both sides of a neutral book, true best prices with the queue, and an order renewed at the new best price.
+data: >-
+  Step 0: 5-minute bars of all perpetuals, in the store, 46,934 orders at 00 UTC, 2022 to 2024. Step 1: single trades of 72 drawn days, 1,296 coin-days (request cr_binance_trades). The ranking's orders
+  on drawn days alone show about 2.7 bp a trade, on all days about 0.7, against a bar of 4.3. From N28 the cost on perpetuals comes out at 4.6 (kind) to 8.9 bp (strict). Lead's odds for the gate: 1 in 12.
+status: proposed
+decision:
+kb:
+date: 2026-12-30

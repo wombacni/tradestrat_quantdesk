@@ -13,6 +13,15 @@
 
 ## Current direction
 
+**Round 5 (head, 30 December 2026): strength that everybody watches, and strength that nobody has seen.** New kind of data, never used here: how many people read the Wikipedia article of a company or a coin, day by day since July 2015, free, published the next day, with the articles of vanished companies. Price tells what was paid, attention tells who may still come. The desk has never been able to tell a rise that the crowd has already joined from one it has not noticed.
+
+1. **The chain:** news or orders move a price; first those who follow the matter buy, then those who read about it. While attention is still low against the size of the move, buyers are still to come: strength goes on. When attention peaks after the move, the last buyer is in: strength turns, first in things that private people buy with their own money and that are hard to sell short. So the same rise means two things, told apart by attention against its own past and against what a move of that size normally draws.
+2. **Two grounds:** coins (private buyers, large moves, about 100 to 200 with an article; perpetuals allow the short side) and US shares with the dead ones since 2015. Payer: whoever buys because he has just read of it.
+3. **First the data:** can articles be matched to companies and coins without hindsight (article exists from when, renamed, a word with two meanings), are robots filtered, when is a day's figure out? A map made today by today's fame would be the old list of survivors again.
+4. **Against:** attention follows price, so its own part beyond price and volume is the claim; published attention effects are of 2004 to 2015; `ml_coin_week_rank` already uses volume.
+
+Years: coins design to 2024, shares design 2015 to 2021; everything after by written order only.
+
 **After round 4 (head, 30 December 2026): the department rests.** Forced orders of leveraged funds: chip shares run on into the close after big moves, but no further when the funds are larger (`mo_semis_close`); the single-share form fell with it, 2022 on unopened. Nothing more in the last half hour of US shares and funds.
 
 **Round 4 (head, 30 December 2026): strength that must be bought.** A fund that promises L times the day's move of one share has to trade L x (L - 1) x its size x the day's move in that share before the close, in the direction of the move, bull and bear funds alike. The order can be computed before it is sent. Until 2021 such funds stood on broad indices and were small beside their market (`IN08`, `IN09`: 3 to 4 bp, four broad funds, 2016 to 2021). Since 2022 some 800 have been started, most of them on single shares, and in some shares they may be a visible part of the closing trade. That is new ground: the payer is known by name, his hour and his size too.

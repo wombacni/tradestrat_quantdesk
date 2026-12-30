@@ -223,5 +223,13 @@ rounds:
   closed: '2026-12-30T15:16:50+00:00'
 - id: cross_asset-r05
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-30T15:16:50+00:00'
+  outcome: useful_negative
+  feedback: The three coin books stacked on an index held in full would lead it by 1 to 1.7 points a year at careful
+    gains, all of it borrowed and not provable in less than 25 years; multi_premium keeps the word Passed.
+  closed: '2026-12-30T15:35:52+00:00'
+- id: momentum-r05
+  department: momentum
+  stage: scouting
+  started: '2026-12-30T15:35:52+00:00'

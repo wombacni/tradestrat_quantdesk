@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**`cross_asset-r05`, stage `scouting`, handed in (30 Dec 2026). Waits for the head; nothing runs.**
+Page `rounds/cross_asset-r05.md`, card `ideas/ca_stacked_book.yaml`, notes `cross_asset-r05_{premium,links,gross,arithmetic}.txt` and `_skeptic.md`, code `r05_*.py`, `skeptic_r05.py`, four rows in `trials.csv`.
+Lead 1.7 points a year at the gains reckoned with, about 1 with all risks of the exchange charged; -4.2 fully paid. `multi_premium` keeps the word: without `mom_div` it is as good.
+The lead advises: no joint history, no depot proposal, close. **If the head approves the rule instead:** freeze the second version, write the program of the sum over the three depots (trend on Binance's prices), judge at the end of 2027 and 2028 and never before `ml_coin_week_rank_forward`. If he closes: draft entry `entries/ca_stacked_book.yaml`, card to its new status.
+Rebuild: `r05_gross.py <scratch>` first, then `r05_arithmetic.py <scratch>`, both with PYTHONPATH on the working folder.
+
+Before that (round 4):
+
+
 **`cross_asset-r04`, stage `testing`, screen of 2015 to 2018 run, attacked, recomputed and handed in (30 Dec 2026).** Nothing runs.
 No drop line fired: lead of (a) +1.50 points a year, +0.15 at the hard fill (luck by the skeptic's word). (b) -1.78% a year, (c) +1.78%, both not shown. Page: sections "Results" to "What the next round should do". Notes `_screen.txt`, `_quant.md`, `_checker_result.md`, `_skeptic_result.md`. Draft entry `entries/ca_pref_sisters.yaml`. Cards `ca_pref_cheap_sister`, `ca_pref_stretched` stand at `in_test`.
 **Waits for the head in writing: one run on 2019 to 2021, or close.** The lead advises to close.
@@ -23,6 +32,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead of round 5: parts, links, gross, rule, arithmetic; skeptic back, second version of the rule, page, card, rows; handed in. Next: head's answer.
 - 30 Dec 2026, lead of round 4: result attacked and recomputed, page, entry, rows, cards written, handed in. Next: head's decision on 2019 to 2021.
 - 30 Dec 2026, lead of round 4: run done, nothing fires by a hair at the hard fill; checker and skeptic started. Next: their word, write up.
 - 30 Dec 2026, lead of round 4: go received, quant started. Next: skeptic and checker on the result.

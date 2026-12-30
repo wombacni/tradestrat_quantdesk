@@ -1,0 +1,69 @@
+assumed gain a year on a stake, in %
+          low end  fair  high end  skeptic  half  zero  ranking alone fair
+rank         6.0   6.5       7.0      5.0   2.5   0.0                 6.5
+trend        6.8   9.6      12.3      6.2   3.1   0.0                 0.0
+america      0.0   3.6       7.1      1.2   0.6   0.0                 0.0 
+swing of a stake {'rank': 0.141, 'trend': 0.137, 'america': 0.119}
+
+swing of the three together at stakes of 20%: 4.97% by calendar days, 5.03% by sessions; if unlinked 4.59%; by month 4.74%
+
+ core                    form               case coins loan etc lead mean lead growth swing of lead ahead 1y ahead 3y ahead 5y years to t 1.65 swing core swing
+ SPY                the rule            low end  2.6%    -0.8%      1.8%        1.7%          5.0%      63%      69%      72%              22 17.7%      17.6%
+ SPY                the rule               fair  3.9%    -0.8%      3.1%        3.1%          5.0%      72%      81%      85%               7 17.7%      17.6%
+ SPY                the rule           high end  5.3%    -0.8%      4.5%        4.5%          5.0%      79%      90%      93%               3 17.7%      17.6%
+ SPY                the rule            skeptic  2.5%    -0.8%      1.7%        1.7%          5.0%      62%      68%      71%              25 17.7%      17.6%
+ SPY                the rule               half  1.2%    -0.8%      0.4%        0.4%          5.0%      53%      56%      57%             365 17.7%      17.6%
+ SPY                the rule               zero  0.0%    -0.8%     -0.8%       -0.8%          5.0%      44%      39%      36%             NaN 17.7%      17.6%
+ SPY                the rule ranking alone fair  1.3%    -0.8%      0.5%        0.5%          5.0%      54%      55%      56%             282 17.7%      17.6%
+ SPY           half the size            low end  1.3%    -0.4%      0.9%        0.9%          2.5%      63%      69%      72%              23 17.4%      17.6%
+ SPY           half the size               fair  2.0%    -0.4%      1.5%        1.6%          2.5%      72%      81%      85%               7 17.4%      17.6%
+ SPY           half the size           high end  2.6%    -0.4%      2.2%        2.2%          2.5%      80%      90%      93%               3 17.4%      17.6%
+ SPY           half the size            skeptic  1.2%    -0.4%      0.8%        0.8%          2.5%      62%      68%      71%              26 17.4%      17.6%
+ SPY           half the size               half  0.6%    -0.4%      0.2%        0.2%          2.5%      54%      56%      58%             421 17.4%      17.6%
+ SPY           half the size               zero  0.0%    -0.4%     -0.4%       -0.4%          2.5%      44%      39%      36%             NaN 17.4%      17.6%
+ SPY           half the size ranking alone fair  0.7%    -0.4%      0.2%        0.3%          2.5%      54%      56%      57%             319 17.4%      17.6%
+ SPY account out of the fund            low end  2.6%    -0.6%      1.3%        1.6%          5.5%      61%      66%      69%              48 16.0%      17.6%
+ SPY account out of the fund               fair  3.9%    -0.6%      2.7%        2.9%          5.5%      69%      78%      82%              12 16.0%      17.6%
+ SPY account out of the fund           high end  5.3%    -0.6%      4.0%        4.3%          5.5%      77%      87%      91%               5 16.0%      17.6%
+ SPY account out of the fund            skeptic  2.5%    -0.6%      1.2%        1.5%          5.5%      60%      65%      68%              55 16.0%      17.6%
+ SPY account out of the fund               half  1.2%    -0.6%     -0.0%        0.3%          5.5%      52%      53%      54%             NaN 16.0%      17.6%
+ SPY account out of the fund               zero  0.0%    -0.6%     -1.2%       -1.0%          5.5%      43%      38%      35%             NaN 16.0%      17.6%
+ SPY account out of the fund ranking alone fair  1.3%    -0.6%      0.1%        0.3%          5.5%      52%      53%      54%           32805 16.0%      17.6%
+ QQQ                the rule            low end  2.6%    -0.8%      1.8%        1.8%          5.0%      63%      69%      72%              22 23.7%      23.8%
+ QQQ                the rule               fair  3.9%    -0.8%      3.1%        3.1%          5.0%      72%      81%      85%               7 23.7%      23.8%
+ QQQ                the rule           high end  5.3%    -0.8%      4.5%        4.5%          5.0%      80%      90%      93%               3 23.7%      23.8%
+ QQQ                the rule            skeptic  2.5%    -0.8%      1.7%        1.7%          5.0%      62%      68%      71%              25 23.7%      23.8%
+ QQQ                the rule               half  1.2%    -0.8%      0.4%        0.4%          5.0%      54%      56%      58%             365 23.7%      23.8%
+ QQQ                the rule               zero  0.0%    -0.8%     -0.8%       -0.8%          5.0%      44%      39%      36%             NaN 23.7%      23.8%
+ QQQ                the rule ranking alone fair  1.3%    -0.8%      0.5%        0.5%          5.0%      54%      56%      57%             282 23.7%      23.8%
+ QQQ           half the size            low end  1.3%    -0.4%      0.9%        0.9%          2.5%      63%      70%      73%              23 23.6%      23.8%
+ QQQ           half the size               fair  2.0%    -0.4%      1.5%        1.6%          2.5%      72%      82%      85%               7 23.6%      23.8%
+ QQQ           half the size           high end  2.6%    -0.4%      2.2%        2.3%          2.5%      80%      90%      93%               3 23.6%      23.8%
+ QQQ           half the size            skeptic  1.2%    -0.4%      0.8%        0.9%          2.5%      62%      69%      72%              26 23.6%      23.8%
+ QQQ           half the size               half  0.6%    -0.4%      0.2%        0.2%          2.5%      54%      57%      58%             421 23.6%      23.8%
+ QQQ           half the size               zero  0.0%    -0.4%     -0.4%       -0.4%          2.5%      44%      40%      37%             NaN 23.6%      23.8%
+ QQQ           half the size ranking alone fair  0.7%    -0.4%      0.2%        0.3%          2.5%      54%      56%      57%             319 23.6%      23.8%
+ QQQ account out of the fund            low end  2.6%    -0.6%      1.2%        1.7%          5.8%      61%      67%      70%              65 21.4%      23.8%
+ QQQ account out of the fund               fair  3.9%    -0.6%      2.5%        3.1%          5.8%      69%      78%      83%              14 21.4%      23.8%
+ QQQ account out of the fund           high end  5.3%    -0.6%      3.9%        4.4%          5.8%      77%      87%      91%               6 21.4%      23.8%
+ QQQ account out of the fund            skeptic  2.5%    -0.6%      1.1%        1.6%          5.8%      61%      66%      69%              76 21.4%      23.8%
+ QQQ account out of the fund               half  1.2%    -0.6%     -0.1%        0.4%          5.8%      53%      55%      56%             NaN 21.4%      23.8%
+ QQQ account out of the fund               zero  0.0%    -0.6%     -1.4%       -0.8%          5.8%      44%      40%      37%             NaN 21.4%      23.8%
+ QQQ account out of the fund ranking alone fair  1.3%    -0.6%     -0.1%        0.5%          5.8%      53%      55%      56%             NaN 21.4%      23.8%
+ahead of SPY if the truth is the skeptic's figure, half of it or zero with one chance in three each: {1: '53%', 3: '55%', 5: '57%'} mean lead 0.4%
+break-even: the coins' gains may shrink to 32% of the skeptic's figure
+lead at the skeptic's gains 1.68%; also charged one lost account in 20 years by forced closing of the winning side 1.18%; and exchange failure at 3 instead of 1 in 100 0.97%; a quarter of the coins' gains taxed besides 0.35%
+fully paid stakes, 60% of the net worth, skeptic: out of the fund -4.2%, all by loan -1.6% a year
+fully paid stakes, 60% of the net worth, fair: out of the fund -2.8%, all by loan -0.1% a year
+the same loan put into 10% more SPY: lead 0.44% a year
+a lead with t above 1.65 after two years: {'fair': '22%', 'skeptic': '12%', 'zero': '3%'} | coins below zero after two years: {'fair': '14%', 'skeptic': '24%', 'zero': '50%'}
+largest loss in five years, SPY, fair: index alone middle 23%, one in twenty 39% | stack middle 21%, one in twenty 34% | stack's loss larger in 19%
+largest loss in five years, SPY, skeptic: index alone middle 24%, one in twenty 39% | stack middle 22%, one in twenty 35% | stack's loss larger in 27%
+largest loss in five years, SPY, half: index alone middle 24%, one in twenty 39% | stack middle 22%, one in twenty 37% | stack's loss larger in 34%
+largest loss in five years, SPY, zero: index alone middle 24%, one in twenty 39% | stack middle 23%, one in twenty 39% | stack's loss larger in 44%
+largest loss in five years, QQQ, fair: index alone middle 33%, one in twenty 53% | stack middle 30%, one in twenty 48% | stack's loss larger in 16%
+largest loss in five years, QQQ, skeptic: index alone middle 33%, one in twenty 53% | stack middle 31%, one in twenty 50% | stack's loss larger in 25%
+largest loss in five years, QQQ, half: index alone middle 33%, one in twenty 53% | stack middle 31%, one in twenty 52% | stack's loss larger in 36%
+largest loss in five years, QQQ, zero: index alone middle 33%, one in twenty 53% | stack middle 32%, one in twenty 53% | stack's loss larger in 44%
+coin account (fair): worst day -1.27% of the net worth, worst 5 days -1.92%, worst 21 -3.19%; lowest between resets 7.7%; months below 5%: 0 of 59, below 2.5%: 0; positions over account: mean 4.1, most 6.5, days over eight 0 of 1779
+coin account (zero): worst day -1.28% of the net worth, worst 5 days -1.97%, worst 21 -3.42%; lowest between resets 7.3%; months below 5%: 0 of 59, below 2.5%: 0; positions over account: mean 4.2, most 6.7, days over eight 0 of 1779

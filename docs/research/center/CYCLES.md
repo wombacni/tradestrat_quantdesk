@@ -18,6 +18,7 @@ change and why, what the owner has to decide.
 | `crypto` | what a patient order costs, for the day-ahead ranking that died of 16 bp a day | edge 20 to 38 bp a day, three years of daily bets: decidable if the cost falls under 10 bp |
 | `events_flow` | second round (shares the index funds had to sell) withdrawn before the start: `ev04` and `LT42` had dropped it | |
 | `cross_asset` | second round: the Passed parts stacked on an index core | parts hardly linked, coin years only from 2021: history describes, days to come decide |
+| `momentum` | second round: attention of the crowd (page views of Wikipedia) told against strength | coins: weekly bets on some 100 names from 2017; shares: 6.5 years with thousands of names; to be counted first |
 
 The lines are the head's judgement from published figures, to be replaced by counts in the first stage of each round. Years: develop on 1999 to 2009, confirm once on 2010 to 2021, 2022 on by written order only.
 
