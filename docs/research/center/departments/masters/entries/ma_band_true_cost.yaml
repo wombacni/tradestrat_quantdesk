@@ -1,0 +1,41 @@
+id: ma_band_true_cost
+title: What the desk's cost assumption did to rules on the four largest index funds, and the noise band since its paper
+family: sessions
+group: followups
+status: exploratory
+asset_class: US index funds (SPY, QQQ, IWM, DIA)
+horizon: within the day to a few days
+period: band 2016-01-25 to 2026-12-11; the other rules as on record, mostly to 2021-12-31
+tested_on: '2026-12-30'
+idea: >-
+  Rules on the largest index funds were charged 1 bp a side within the day and 2 bp at the close, while the quoted half spread is about 0.2. Carry the records to a cost rule built from quotes, prices and fees, and look whether the band still earned anything before cost after its paper came out.
+idea_source: the desk's own quotes (x_cost_check); Zarattini, Aziz, Barbon 2024
+reason: A rule judged at too high a cost may have been thrown away wrongly.
+data: saved daily series of intraday_band; figures on record of the other rules; quotes of 54 days 2018 to 2026
+data_read:
+- nl_results/intraday_band, saved daily series | 2016-01-25 to 2026-12-11 | arithmetic on saved series, no rule run
+locked_read: no new one; arithmetic on the saved series of intraday_band, whose later years were read once on 23 December 2026
+benchmark: the same funds held
+headline:
+  value: 0.35
+  lo: -0.92
+  hi: 1.35
+  metric: Sharpe ratio of the band before costs since May 2024 (95% interval)
+plain: Trading the big index funds is cheaper than we had assumed, but that rescues none of our rules. The best of them, following strong moves within the day, has shown no visible gain since it was published in 2024.
+result: >-
+  Band before cost 8.7% a year (ratio 1.62) to April 2024, 1.9% (0.35) since, 0.7 points less than the funds held at equal exposure. At the new cost 0.84 in 2016 to 2021 (SPY held 1.00), 1.13 in 2022 to 2026, 0.12 since May 2024. None of 44 further rows gets a better verdict; the reversal rules of 2016 to 2021 stay below the funds held without any cost.
+verdict: >-
+  No verdict changes. A break at publication is suggested, not shown (a true ratio of 1.2 gives so poor a stretch in 5 of 100 cases). The new cost is an estimate made after the results were known; it raises no tier.
+failure_class: decay
+trials: 1
+reopen_if: Days to come in which the band earns clearly more than the funds held at equal exposure, before cost; then first measure what the seconds between signal and fill cost.
+notes: >-
+  The margin for the move between signal and fill is assumed and decides the band's figure for 2016 to 2021. The paper's form with short sales had 1.01 before cost since May 2024 (t 1.6), 0.26 without its five best days.
+sources:
+- docs/research/center/departments/masters/rounds/masters-r05.md
+- docs/research/center/departments/masters/notes/masters-r05_fade.txt
+- docs/research/center/departments/masters/notes/masters-r05_list.txt
+- docs/research/center/departments/masters/notes/masters-r05_skeptic.md
+links:
+  code: scripts/research/center/masters/r05_fade.py
+  result: docs/research/center/departments/masters/rounds/masters-r05.md

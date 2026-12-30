@@ -128,6 +128,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 18 | R2 treated real moves of March 2020 as splits (added 24 Dec 2026) | MRO and WPX on 9 March 2020 and CHK on 13 March 2020 were real moves. Earlier tests that applied R2 to 2020 (those that import it: `learned_weights_v2`, `ath_trend`, `path_shape`, `reversal_lowturn`, `slope_rank`, `trend_factor`; `ndx_leaders` does not use it) are to be checked in the reruns on better data. | `results/x_rs_filter_map/DEV_NOTES.md`; `config/research/rs_filter.yaml` |
 | 19 | **Price series in the public repository** (added 29 Dec 2026) | For the next clean-up or check of the data layer. The branch `market-cache` carries daily bars of 43 Yahoo and 27 Twelve Data symbols (SPY from 2020), renewed about every half hour on trading days; `history/intraday/` on `main` carries 5-minute bars of QQQ and the DAX from Yahoo since 18 and 21 September 2026, longer with every close run. The owner decided on 29 December to leave both as they are for now. | `docs/DATA_LAYER.md`, "Price series that are public" |
 | 20 | **Two coin records dated a day late** (added 30 Dec 2026) | The records of `coin_neutral` and `coin_premia` seem to carry each day one day late (`_perpetuals` in `scripts/research_record.py`; `three_books.py` alike). No verdict moves; the daily link with SPY shown on the site is too small (-0.11 instead of -0.17 for the trend). To be checked by a second person, then both records written anew. | `docs/research/center/departments/cross_asset/rounds/cross_asset-r05.md` |
+| 21 | **Terms of the source of the DAX minute bars** (added 30 Dec 2026) | The site terms of Dukascopy forbid access by programs and building a database; they do not name the data feed the set came from, and the installed package presents itself as a browser. Nothing more is loaded from there. Whether the set stays in use is the owner's decision. | `docs/research/center/departments/masters/rounds/masters-r05.md` |
 
 **Housekeeping by the owner, 24 Dec 2026 (evening). The table above is kept as the record; these rulings override it.**
 
@@ -169,6 +170,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 18 | Done: checked, no verdict changes (`docs/research/notes/r2_check.md`) |
 | 19 | Open, left as it is by the owner's decision of 29 December 2026; to be taken up with the next clean-up or check of the data layer |
 | 20 | Open, found on 30 December 2026: for the owner after his return |
+| 21 | Open, found on 30 December 2026: for the owner after his return |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two

@@ -1,0 +1,61 @@
+69552 calibration orders, 126 coin-days, 21 days; 51827 orders of the ranking. Ranges: 5 to 95%, 5000 draws.
+Kind and strict from bars, bp: F2 calibration 4.04, 6.13, ranking 4.30, 6.30; F5 calibration 4.04, 6.02, ranking 4.22, 6.12
+
+THETA AND THE FIGURE (headline: F2 1000 cautious)
+                                    cost on the drawn days                  theta           FIGURE bp       by difference resting % took on arrival % by a quote (H2) %
+                   F2 1000 cautious                   4.26   0.10 (-0.01 to 0.21) 4.51 (4.05 to 4.95) 4.52 (4.06 to 5.00)      82.3              14.3              39.9
+                     F2 1000 kinder                   3.89  -0.07 (-0.17 to 0.02) 4.15 (3.72 to 4.60) 4.14 (3.71 to 4.59)      82.8              14.3              26.7
+                   F2 5000 cautious                   4.34    0.14 (0.03 to 0.24) 4.58 (4.13 to 5.03) 4.60 (4.14 to 5.08)      82.2              14.3              46.3
+                     F2 5000 kinder                   4.06   0.01 (-0.08 to 0.09) 4.31 (3.88 to 4.76) 4.31 (3.88 to 4.77)      82.6              14.3              37.2
+                   F5 1000 cautious                   4.28    0.12 (0.01 to 0.22) 4.45 (4.15 to 4.74) 4.46 (4.15 to 4.80)      84.6              15.4              42.7
+                     F5 1000 kinder                   3.88 -0.08 (-0.17 to -0.01) 4.06 (3.79 to 4.33) 4.06 (3.78 to 4.32)      84.6              15.4              28.3
+                   F5 5000 cautious                   4.35    0.15 (0.04 to 0.26) 4.52 (4.22 to 4.81) 4.53 (4.22 to 4.88)      84.5              15.5              49.4
+                     F5 5000 kinder                   4.06   0.01 (-0.07 to 0.09) 4.24 (3.97 to 4.50) 4.24 (3.97 to 4.51)      84.6              15.4              39.3
+        F2 touched, true best price                   2.56 -0.71 (-0.83 to -0.60) 2.88 (2.44 to 3.34) 2.81 (2.27 to 3.34)                                              
+F2 one step beyond, true best price                   5.07    0.50 (0.41 to 0.57) 5.29 (4.83 to 5.74) 5.33 (4.82 to 5.88)                                              
+Place of the headline between touched (0) and one step beyond (1): 0.68
+Headline without any one day: 4.45 to 4.54
+Headline without any one coin-day: 4.45 to 4.53
+
+TRANSFER, share filled of the orders in doubt; all of them missed or none: 2.41 bp
+  hour 00:30 to 02:30: 186 orders in doubt; 36 (27 to 45) % against 30 (27 to 35) %; makes the figure dearer by -0.13 (-0.44 to 0.09) bp (against all orders -0.12)
+  side the ranking wants: 973 orders in doubt; 32 (29 to 37) % against 29 (25 to 34) %; makes the figure dearer by -0.08 (-0.18 to 0.02) bp (against all orders -0.04)
+  hour alone, for the eye: figure by difference 4.46 (3.89 to 5.09), by theta 4.47 (3.86 to 5.05)
+  side alone, for the eye: figure by difference 4.61 (4.10 to 5.19), by theta 4.59 (4.09 to 5.08)
+  dearest 4.51 bp; transfer fails: no; not shown: no
+
+RUNNING AWAY, orders in doubt in three equal groups by the move to the end of the hour
+  653 orders, moved 19 bp: filled 31%
+  652 orders, moved 57 bp: filled 28%
+  652 orders, moved 164 bp: filled 33%
+
+2024 (bar 4.5, shown only)
+  step 1 bp or more: 46% of the trading; kind 5.19, strict 7.79; plain difference 0.33 (-0.04 to 0.79), theta 0.12 (-0.02 to 0.23)
+  finer: 54% of the trading; kind 4.51, strict 5.82; plain difference 0.02 (-0.17 to 0.20), theta 0.03 (-0.21 to 0.29)
+  Put together in the mix of 2024: by difference 4.99 (4.25 to 5.70), by theta 4.98 (4.23 to 5.71)
+  January to March 2024 alone: by difference 4.96 (4.12 to 5.87), theta 0.07 (-0.26 to 0.28), figure 4.96 (4.03 to 5.76)
+  Cover 75 of 100: NOT SHOWN FOR 2024
+
+THE GATE, F2, cautious
+  1. headline, USD 1000: 4.51 (4.05 to 4.95) against 4.3; large 3.87 (3.35 to 4.43) against 4.1, middle 4.67 (4.11 to 5.19) against 3.6, small 5.00 (4.47 to 5.51) against 6.8: NOT met
+  1. headline, USD 5000: 4.58 (4.13 to 5.03) against 4.3; large 3.93 (3.41 to 4.49) against 4.1, middle 4.76 (4.21 to 5.28) against 3.6, small 5.08 (4.55 to 5.59) against 6.8: NOT met
+  1. dearest, USD 1000: 4.51 (4.05 to 4.95) against 4.3; large 3.87 (3.35 to 4.43) against 4.1, middle 4.67 (4.11 to 5.19) against 3.6, small 5.00 (4.47 to 5.51) against 6.8: NOT met
+  1. dearest, USD 5000: 4.58 (4.13 to 5.03) against 4.3; large 3.93 (3.41 to 4.49) against 4.1, middle 4.76 (4.21 to 5.28) against 3.6, small 5.08 (4.55 to 5.59) against 6.8: NOT met
+     thetas by third, USD 1000: large 0.19 (0.05 to 0.34), middle 0.13 (-0.09 to 0.29), small 0.00 (-0.22 to 0.16)
+  2. strict 6.3 against 8.7: met
+  3. at most 1% of what trades: USD 1000 100.0 of 100, USD 5000 92.7 of 100 against 90: met
+  4. largest single loss 1.62% against 1 (of orders not filled 0.41%); one wait 1.58% (mean coin), 1.75% (missed orders) against 5: NOT met
+     Word of the head, AFTER both figures were known: an order rests until it is filled, so the figure of orders not filled counts and the condition is met. The program judges by its own reading, written before.
+  Conditions one by one: 1 NOT met, 2 met, 3 met, 4 NOT met (by the word of the head met)
+  Judged: headline. NOT MET. Dearest figure 4.51 bp
+
+THE BOOK, fully paid, whole way, no leverage; arithmetic, no return was looked at
+edge     cost  bp a trade  edge/cost  % a year  swing  ratio  loss, middle  loss, 1 in 10  seen 23 months
+2024 headline        4.51       1.93     18.00  17.01   1.06         19.36          30.74           42.82
+2024  dearest        4.51       1.93     18.00  17.01   1.06         19.42          31.58           42.82
+2024  low end        4.05       2.14     19.96  17.01   1.17         18.28          29.03           49.15
+2024 high end        4.95       1.75     16.06  17.01   0.94         20.11          33.36           36.76
+half headline        4.51       0.96     -0.71  17.01  -0.04         33.63          57.67            4.43
+half  dearest        4.51       0.96     -0.71  17.01  -0.04         33.50          57.08            4.43
+half  low end        4.05       1.07      1.25  17.01   0.07         31.24          54.05            6.14
+half high end        4.95       0.88     -2.65  17.01  -0.16         36.03          62.41            3.14

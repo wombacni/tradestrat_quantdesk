@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): the department rests.** Rules on SPY, QQQ, IWM and DIA at the measured cost: 47 rows, no verdict changes; the noise band has shown no visible gain even before costs since its paper came out in May 2024 (`ma_band_true_cost`). Holding by night and the band by day would trail the funds held (`ma_night_and_band`).
+
 **Round 5 (head, 30 December 2026): what our own cost assumption has killed.** Rules that trade the largest index funds often were judged at 1 bp a side within the day (`intraday_band`) and 2 bp at the close (the reversal books). On 24 December the desk measured the quoted half spread of just these funds: 0.25 bp in the middle and 0.57 in the dearest tenth within the day, 0.19 and 0.29 at the close (`x_cost_check`). Nobody carried it back. `intraday_band` made 1.28 and 1.36 before costs (2016 to 2021; 2022 to 2026), 0.59 and 0.83 at 1 bp, trades 320 times the account a year, and its entry names the condition for reopening in words: "quote data showing fills well below 1 bp a side". That condition is met. The owner's rule for tested strategies (a sound reason, a better result really expected) is met too.
 
 1. **One cost rule for all, written before any figure:** measured half spread by fund, hour and year, a margin for the move between signal and fill, the seller's fee of each year, the fund's price then (a cent on 100 dollars is more than on 600). Base, and twice.

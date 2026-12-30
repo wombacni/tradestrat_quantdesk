@@ -49,3 +49,9 @@ Quant, 30 December 2026. Program `scripts/research/center/crypto/r06_queue.py`, 
 
 Conditions 3 and 4 need bars only, so they are known: 3 is met (USD 1,000 100.0, USD 5,000 92.7 of 100). **4 fails by reading 27 as written above: 1.62% on 13 May 2022,** a purchase filled at its limit, after which the coin fell by 72% within the hour. An order at the market would have lost the same.
 If "while an order rests" means only orders not (yet) filled, the largest is 0.41% (met). One wait: 1.58 and 1.75% against 5 (met). The program judges by reading 27 and prints both; which one binds is the lead's word before "run".
+
+**Word of the head, 30 December 2026, AFTER both figures were known:** an order rests until it is filled, so 0.41% counts and condition 4 is met. The program keeps its own judgement and prints both with that sentence (two printed lines added before the run; no reading and no computing changed).
+
+## The run
+
+**ETHUSDT 23 February 2024** is published out of time order. As reading 1: sorted by `transaction_time`, stable (published order among equals), then the last quote of each millisecond counts.

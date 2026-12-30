@@ -225,6 +225,8 @@ The point estimate is judged, the range stands in the same line. If F5 alone met
 | only as long as it is not filled | 0.41% | met |
 
 The first is a purchase of 13 May 2022, filled at its limit, after which the coin fell 72% within the hour; an order at the market would have lost practically the same. **The harsher reading stands in the program, and I do not change it, having seen both.** The head decides which one he meant. The other half (one wait, bar 5%): 1.75%, met.
+**Word of the head, 30 December 2026, AFTER both figures were known:** "An order rests until it is filled; after that it is the position that loses, with or without patience. So 0.41% counts and the condition is met." The program's own reading gives 1.62% and misses. Every sentence that names the gate carries this. It does not decide the cost figure.
+**Also his word, before any cost figure:** where quant and checker read the plan differently on something that moves the headline, the dearer reading is the headline and the other stands beside it.
 Condition 3: 100 of 100 cases at USD 1,000, 92.7 at 5,000, bar 90: met.
 
 ## The gate, before any figure
