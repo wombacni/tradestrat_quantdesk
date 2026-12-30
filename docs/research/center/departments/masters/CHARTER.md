@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 6 (head, 31 December 2026): the department rests.** 2,146 papers since July 2026 hold no rule with a gain after costs that fits. The coin trend rule earned 1.04 per unit of swing in coins with a large price step and 0.69 in the others, a lead within chance (`ma_coin_trend_step`). No walk through new papers before the middle of 2027.
+
 **Round 6 (head, 30 December 2026, night): what was found out since July 2026.** The desk has walked the older literature three times (`masters-r03`, `momentum-r06`, the 45 entries of `literature.md`) and will not do it again. Those walks went by subject and by size, not by date. The one new line of this evening (options that end, `events_flow-r06`) came from a paper of September 2026. So this round goes by date: papers and measured practitioner work that appeared from 1 July 2026 on, nothing older.
 
 1. **What to look for:** a mechanism in which somebody must trade (hedges, limits, settlement rules, funds that rebalance, new products with new rules), or a cost that has fallen; markets with many cases a year; liquid instruments; data that are free or already in the store. New products count: perpetuals on shares, coin funds with options, funds with daily options, contracts that run round the clock.

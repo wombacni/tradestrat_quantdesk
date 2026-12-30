@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 67 | 4 |
+| Pre-registered follow-up tests | 68 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 76 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **308** | **5** |
+| **All entries** | **309** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -415,7 +415,7 @@ Counts:
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
 | Momentum (stocks and funds ranked on past return) | 3 | 17 | 9 | 1 | 10 | 1 | 41 |
-| Trend (long or cash on an asset's own trend) | 1 | 7 | 4 | 1 | 2 |  | 15 |
+| Trend (long or cash on an asset's own trend) | 1 | 7 | 5 | 1 | 2 |  | 16 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 | 1 |  |  | 2 | 7 |
@@ -498,6 +498,7 @@ Considered and never tested: Short-term momentum (high-turnover winners) and rev
 | `trend_toolkit` | Trend and turning-point toolkit: 53 tools for leaving large falls early, one setting each… | exploratory | 1.38 [-0.23, 3.18] gain of the picked form against the same average share held, points a year | In-sample; no tier. The evidence picks a family (trend over a few weeks to half a year) and not a tool. Choic… | chosen with hindsight |
 | `europe_smallcap_filter` | A real European small-company fund behind three market filters, one read from 2022: did t… | pre-registered test | -1.20 [-6.70, 4.40] points a year, present filter less the same average share held, after 25 bp, 2022-01 to 2026-11 | Primary (present filter) AGAINST: it insured next to nothing, or cost more than twice the bearable price. Sec… | a simpler rule does as well |
 | `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long… | pre-registered test | 0.81 [-0.61, 2.01] Sharpe ratio of the trend book on the locked years, after costs and funding | Neutral book: against. Trend book: not shown on two years, but it held nine tenths of its development figure;… | passed |
+| `ma_coin_trend_step` | The coin trend rule split by the size of the price step | exploratory | 0.35 [-0.34, 1.04] Sharpe ratio of the large-step half less that of the other half, after costs (value plus and minus 1.96 errors) | Bar fixed before the look missed. Closed; no tier. | the sample cannot decide |
 
 Considered and never tested: Hold managed-futures ETFs (DBMF, KMLM, CTA) as a sleeve (`idea_t02`: reserve); Breadth of the Nasdaq-100 members as a dial for index exposure (`idea_hb_breadth_dial`: reject as a rule).
 

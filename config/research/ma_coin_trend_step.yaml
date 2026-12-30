@@ -1,0 +1,26 @@
+# masters-r06: the coin trend rule split by the size of the price step. One look, plan on the round page
+# docs/research/center/departments/masters/rounds/masters-r06.md ("Plan of the one look"), written before any figure of a half.
+# The rule itself is read from config/research/neutral.yaml and scripts/research/neutral/, never changed here.
+panel: nl_results/coin_neutral/panel
+parts: [h00, h06, h12, h18]
+raw: ext/crypto_archive/raw/data/futures/um
+out: nl_results/center/ma_coin_trend_step
+last_row: "2024-12-30"            # the row of the 31st holds funding of 2025
+judged: ["2021-03-01", "2024-12-29"]
+known_ratio: 0.92                 # check A
+known_within: 0.01
+gap_most: 1.0e-9                  # check B
+step:
+  first_file_month: "2020-01"
+  last_file_month: "2024-12"
+  days: 7                         # D-7 to D-1, full UTC days
+  share_on_grid: 0.99
+  least_prices: 48
+  keep_days: 30                   # last known step, at most this old
+  multiples: [1, 2, 5]
+measure: {returns: 30, least: 25}
+most_missing: 0.02                # coin-days without a measure; above: stop
+error: {draws: 10000, block: 20, seed: 20261230}
+bar: {least: 0.43, errors: 1.645}
+link: {days: 112, twice_above: 0.5}
+stay_after: [30, 365]

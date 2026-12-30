@@ -12329,3 +12329,42 @@ entries:
     code: scripts/research/center/events_flow/r06_friday.py
     result: docs/research/center/departments/events_flow/rounds/events_flow-r06.md
     config: config/research/ef_expiry_friday.yaml
+- id: ma_coin_trend_step
+  title: The coin trend rule split by the size of the price step
+  family: trend
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals, dead coins included
+  horizon: days to weeks
+  period: 2021-03-01 to 2024-12-29
+  tested_on: '2026-12-30'
+  idea: >-
+    Does the known trend rule on 60 coin perpetuals earn its money in the coins whose price step is large against a usual day's swing? Each day the coins are split at the middle; the rule itself is unchanged.
+  idea_source: Kurth, Eisler, Rej, Bouchaud 2026, arXiv 2607.01550, who find it for futures; carried over to coins by the department masters
+  reason: Where the price step is large the order book is deep, so followers of a trend can still trade and keep the move going. Measured for futures only.
+  data: ext/crypto_archive (Binance USD-margined perpetuals, hourly bars, funding; price steps from the raw price text)
+  data_read:
+  - ext/crypto_archive perpetuals | 2021-03-01 to 2024-12-29 | development, known for the whole rule, not for the split
+  locked_read: none; 2025 and 2026 unopened by this split
+  benchmark: the same rule in the other half of the coins
+  headline:
+    value: 0.35
+    lo: -0.34
+    hi: 1.04
+    metric: Sharpe ratio of the large-step half less that of the other half, after costs (value plus and minus 1.96 errors)
+  plain: Following trends in coins paid a little better where prices move in larger steps, but the difference is within the range of chance. The rule stays as it is.
+  result: >-
+    Ratio 1.04 against 0.69 after costs, lead 0.35 with an error of 0.35; needed were 0.58. More traded coins 0.19, less traded 0.55. The large half brought 8.3 of the 12.4% a year of the whole book, whose largest loss was 15%. Lead by year 0.18, 0.62, 0.00, 0.66. Rank link of the step with the past 112 days -0.36.
+  verdict: Bar fixed before the look missed. Closed; no tier.
+  failure_class: low_power
+  trials: 1
+  reopen_if: A source that measures it on coins with years after 2024, or some twelve further years of the running coin trend book.
+  notes: >-
+    Recomputed with own code to the same figures. A true lead of 0.55 would have passed in 47 of 100 cases, so this is no proof against the condition. Without June 2024 the lead is 0.23 (described after the look). By the futures' yardstick nearly all coins have small steps.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r06.md
+  - docs/research/center/departments/masters/notes/masters-r06_look.md
+  - docs/research/center/departments/masters/notes/masters-r06_check.md
+  links:
+    code: scripts/research/center/masters/r06_step_split.py
+    result: docs/research/center/departments/masters/rounds/masters-r06.md

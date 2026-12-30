@@ -2,11 +2,10 @@
 
 ## Resume here
 
-Round `masters-r06`, 30 December 2026, stage `scouting`: what was found out since July 2026. **Handed in, nothing runs.** Page `rounds/masters-r06.md`, table `notes/masters-r06_table.md`, scouts `notes/masters-r06_coins.md`, `_markets.md`, counts `_count.txt`; code `scripts/research/center/masters/r06_*.py`; four rows in `trials.csv`; cards `ma_coin_trend_step`, `ma_futures_trend_step`, `ma_famous_new_buys`.
-Advice: no test. Next: the head's answer; set the three cards to his decision. If he wants the one look on coins: plan on the round page first (exact price steps from the raw files, because the saved table is too coarse for Bitcoin; drop line 0.43; within the more and the less traded half).
-**Lesson: titles by date find what a search by subject misses, and RePEc shows the lists of closed houses; but a new paper is often an old idea: search the desk by its content, not its name.**
-Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/masters-r06 (`bin/ax.sh` is the only way to arXiv, 16 s queue; `closed_sites.txt` joins the closed sites of all departments).
-Rounds 1 to 5 are closed.
+Round `masters-r06`, 30 December 2026: **handed in, nothing runs.** The one look at `ma_coin_trend_step` missed its bar (lead 0.35, needed 0.58), recomputed with own code to the same figures. Page `rounds/masters-r06.md`; notes `masters-r06_look.md`, `_check.md`, `_table.md`, `_count.txt`; draft entry `entries/ma_coin_trend_step.yaml`; card set to `tested`; code `scripts/research/center/masters/r06_step_split.py`, `recheck_ma_coin_trend_step.py`; daily series only in the store, `nl_results/center/ma_coin_trend_step/`.
+Next: the head's review and entry into the knowledge base. No other split on these years.
+**Lessons:** measure the error on the very book before promising chances (0.35 instead of 0.26 made 47 in 100 out of 68). Look at the file after writing a plan, before starting a member.
+Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 ## Log
 
@@ -14,6 +13,8 @@ Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, lead: look taken once, bar missed, checker agrees; entry, page and card written; report to the head.
+- 30 Dec 2026, lead: gate 1 answered, plan of the one look written (second attempt), quant goes on.
 - 30 Dec 2026, lead: finds joined, three counted, cards and page written, advice none; report to the head.
 - 30 Dec 2026, lead: both scouts in, nothing with a gain after costs.
 - 30 Dec 2026, lead: `masters-r06` opened, listings of arXiv July to December fetched, scouts started.
