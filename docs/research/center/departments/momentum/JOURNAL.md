@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**30 December 2026: round `momentum-r04` open, stage `scouting` (leveraged funds on single shares).** Page `rounds/momentum-r04.md`. Two scouts write `notes/momentum-r04_literature.md` and `notes/momentum-r04_sizes.md`; the lead counts with `scripts/research/center/momentum/r04_*.py`, output `notes/momentum-r04_count.md`. Design days end 31 December 2024: nothing later is read, no return after a signal.
+**Next step:** list of funds, sizes, count to 2024, then the cards.
+
+**Before that (round r03, closed by the head on 29 December):**
+
 **29 December 2026, evening: round `momentum-r03` finished and handed in for `result_review`. Nothing runs, nothing is committed by the department.**
 
 - **Panel** `ext/sharadar/panel/` (1998 to 2021, meta 38930961ddc7): built, repaired, rebuilt by a second person row by row, released by the head. Read it with `scripts/research/sharadar/panel.py` `load`. Missed on record: daily correlation with RSP 0.994 instead of 0.995, the fund's closing price. Leave out `unit` lines; a share that leaves the exchange is sold at its first price over the counter.

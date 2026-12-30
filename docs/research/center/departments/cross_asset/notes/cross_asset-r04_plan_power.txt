@@ -1,6 +1,6 @@
 2015 2018 {'PFF': '2.2% a year, largest loss -10%', 'mix 60/40': '5.2% a year, largest loss -11%', 'SPY': '7.1% a year, largest loss -19%'}
 2019 2021 {'PFF': '10.2% a year, largest loss -34%', 'mix 60/40': '17.9% a year, largest loss -19%', 'SPY': '25.9% a year, largest loss -34%'}
-measured, last price   full: 2.5 changes a year; lead after 0.4% +2.31, after 0.7% +1.57 points a year | passes the line of 2015 to 2018 100% | then seen in 2019 to 2021 100%
-measured, last price   half: 2.3 changes a year; lead after 0.4% +0.17, after 0.7% -0.52 points a year | passes the line of 2015 to 2018 0% | then seen in 2019 to 2021 0%
-busiest lines          full: 2.0 changes a year; lead after 0.4% +0.89, after 0.7% +0.30 points a year | passes the line of 2015 to 2018 92% | then seen in 2019 to 2021 58%
-busiest lines          half: 1.8 changes a year; lead after 0.4% -0.05, after 0.7% -0.61 points a year | passes the line of 2015 to 2018 5% | then seen in 2019 to 2021 0%
+measured, last price   full: 2.5 changes a year; lead after 0.4% +2.18, after 0.75% +1.32 points a year | passes the line of 2015 to 2018 100% | then seen in 2019 to 2021 100%
+measured, last price   half: 2.3 changes a year; lead after 0.4% +0.13, after 0.75% -0.70 points a year | passes the line of 2015 to 2018 3% | then seen in 2019 to 2021 0%
+busiest lines          full: 1.9 changes a year; lead after 0.4% +0.85, after 0.75% +0.17 points a year | passes the line of 2015 to 2018 73% | then seen in 2019 to 2021 57%
+busiest lines          half: 1.8 changes a year; lead after 0.4% -0.05, after 0.75% -0.70 points a year | passes the line of 2015 to 2018 2% | then seen in 2019 to 2021 0%

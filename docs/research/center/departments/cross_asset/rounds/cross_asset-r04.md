@@ -94,42 +94,67 @@ No return of a rule was computed in any of them.
 2. **Cost** ([`cost`](../notes/cross_asset-r04_cost2.txt)). A change costs one spread: 0.34% in the middle (Abdi and Ranaldo), 0.46% (Roll, too high, it counts quick true moves), 0.11% (Corwin and Schultz, too low). Lines of 100,000 to 300,000 dollars a day 0.48 to 0.73%, larger ones 0.26 to 0.34%. **Under 0.5%, but not for the small half.** Days without trade 0.05%, under 20,000 dollars 0.7%: a stake of 1,000 to 5,000 dollars is small.
 3. **Recount** by `rc-checker` with own code ([`note`](../notes/cross_asset-r04_checker.md)): list, gap and pull reproduced. The pull stays without wrong prints, without the ten wildest issuers and in lines over 300,000 dollars a day (there weaker). **He found a fault:** the repaired table had lost the file's dividends of 218 short or small lines, by a filter that looks at the whole life. Mended, all figures here are new; the pull is the same.
 
-## Plan of the screen
+## Plan of the screen, second version (after the skeptic)
 
-Written before any figure of the rule. Code by `rc-quant`, settings in `config/research/ca_pref_sisters.yaml`.
+Written before any figure of the rule. Code by `rc-quant`, settings in `config/research/ca_pref_sisters.yaml`. **All looks are rows of `trials.csv`.**
 
-**List.** Definitions 1 to 5 of [`spec`](../notes/cross_asset-r04_spec.md), dividend table R as mended. Issuer usable with two lines on the list. All known at the close of the signal day.
+**List.** Definitions 1 to 5 of [`spec`](../notes/cross_asset-r04_spec.md), dividend table R as mended. **Drawn up once a month,** at the last close but one of the month, in force from the first session of the next, for book and yardstick alike. To come on a line needs 100,000 dollars a day, to stay 50,000. Inside the month a line leaves only when it ends, misses its dividend (100 days) or changes it. An issuer needs two lines; left with one, the book keeps that one to the next list.
 
-**Cheapness.** For two sisters i and j: difference of their values (total return) less its mean over the last 126 shared sessions, 60 at least. Pairwise, so that a sister who comes or goes moves nothing.
+**Cheapness.** For two sisters: difference of their values (total return) less its mean over the last 126 shared sessions, 60 at least; sessions before the line came on the list count. A line's cheapness is the mean of its gaps to all sisters on the list.
 
-**(a) Headline: always the cheapest.** For each issuer one line. Begin with the cheapest. Change to line b when the held one stands more than 2% above b **on two sessions running, both lines traded on both**. Signal to the close of t-1, filled at the close of t. A held line that leaves the list is changed on the next close. One equal, fully paid stake an issuer.
-*Yardstick:* all lines of the same issuers on the list, equal parts set at each month's start and held, same costs. **Claim: the lead, book less yardstick, mean over the issuers.**
+**(a) Headline: always the cheapest.** One line an issuer. Begin with the cheapest. Change to the line with the largest gap when the held one stands more than 2% above it on two sessions running. Signal to the close of t-1, filled at the close of t. A line that must leave is changed on the next close into the cheapest.
+*Stakes* are equal and fully paid, set at the month's first session and left alone until the next, in book and yardstick. Money of an ended line waits without interest for the next list. *Yardstick:* all lines of the same issuers on the same list, equal parts. Every trade in both, forced ones too, pays the same costs.
+**Claim: the lead, book less yardstick, mean over the issuers.** What it cannot say: the store knows no call date, no kind of coupon, no rank; a gap that changed for good looks like one that returns.
 
-**(b) Stretched.** Buy a line that stands 2.5% under the mean of its sisters by the same measure, two sessions running; stake a twentieth, at most twenty, one an issuer; out at a third of the gap, after 40 sessions or off the list. PFF sold short for the same sum, fee 1% a year, no interest on its money. The rest in T-bills. Yardstick: T-bills.
-**(c)** as b, only if dollars of the last five sessions are 1.5 times the line's middle and under that in the sisters, and no close of the last 21 sessions stood above 25 dollars plus one dividend. Describes only.
+**(b) Stretched.** Buy a line that stands 2.5% under the mean of its sisters, two sessions running; stake a twentieth, at most twenty, one an issuer; out at a third of the gap, after 40 sessions or off the list. PFF sold short for the same sum, fee 1% a year (assumed), no interest on its money, the rest in T-bills. Yardstick: T-bills.
+**(c)** as b, only if the dollars of the last five sessions are 1.5 times the line's middle and under that in the sisters, and no close of the last 21 sessions stood above 25 dollars plus one dividend. b and c describe, they decide nothing.
 
-**Costs.** Half a spread a side: 0.17% above 300,000 dollars a day, 0.25% under it. Twice that beside it. **Hard fill:** the worse of the close of t and the middle of the next day's range, no spread on top.
+**Costs.** Half a spread a side: 0.17% for lines above 300,000 dollars a day, 0.25% under it: 0.40% a change on the likely mix. **Hard fill:** the worse of the close of t and the middle of the next day's range (a dividend of that day put back), **and half a spread on top:** 0.75% a change.
 
-**Endings.** A line that ends after a last price of 24 to 26 dollars is paid at that price; under 15 dollars 30% is taken off, else the last price; the same in book and yardstick.
+**Endings.** After a last price of 24 to 26 dollars the line is paid at that price; under 15 dollars 30% is taken off; else the last price. The same in both.
 
-**What drops it, on 2015 to 2018, by (a) alone:**
-1. lead under 0.5 points a year at the headline cost, or not above zero at the hard fill;
+**What drops it, on 2015 to 2018, by (a) alone. Any one is enough:**
+1. the lead is under 0.5 points a year at the headline cost, **or not above zero at the hard fill**;
 2. not above zero without the three issuers that gave most;
 3. not above zero when signal and fill both take the middle of the day's range;
-4. not above zero with lines whose dividends are all on file;
-5. not above the 95th of 100 books that change on the same days as often, to a sister drawn by lot.
+4. not above zero when only lines are listed, from the start, whose dividends are all on file (no found ones, no filled holes).
 
-**Then, on the head's order only, one run on 2019 to 2021:** lead above zero one-sided at 5% (months drawn in blocks), also without February to May 2020 above zero, and above zero at the hard fill. Second set of data beside it: the small bonds, same rule.
+**Then, on the head's order only, one run on 2019 to 2021.** Shown if the lead is above zero one-sided at 5% (months drawn in blocks of three, 10,000 times). Dropped if it is not above zero at the hard fill, or not above zero without February to May 2020. Beside it the small bonds, same rule.
 
-**Shown beside, deciding nothing:** by year; by reason of the change; lines within 60 sessions of their end; price above and under 25; size of line; coupon; share of changes on thin days; (b) and (c); return and largest loss of the whole book, PFF, 60/40 of SPY and IEF, SPY.
+**Shown beside, deciding nothing:** by year; November 2016; forced and free changes; changes older than 126 sessions; lines within 90 sessions of their end; above and under 25 dollars; size; coupon; thin days; 100 books that change on days moved by 21 to 126 sessions to a line drawn by lot, the held one included; return and largest loss of the whole book, PFF, 60/40 of SPY and IEF, SPY.
 
-**Chances of (a),** made-up markets with the measured shape ([`output`](../notes/cross_asset-r04_plan_power.txt)); the hard fill stands in as 0.7% a change, the gates 2 to 5 are not in it:
+**Recomputed** by `rc-checker` from this text before anything is judged.
 
-| The pull is | Changes a year | Lead at 0.4%; 0.7%, points a year | Passes 2015 to 2018 | Then seen in 2019 to 2021 |
-|---|---|---|---|---|
-| as measured on all lines | 2.5 | +2.3; +1.6 | 100 in 100 | 100 |
-| as in the busiest lines | 2.0 | +0.9; +0.3 | 92 | 58 |
-| half of the first | 2.3 | +0.2; -0.5 | 0 | 0 |
-| half of the second | 1.8 | -0.1; -0.6 | 5 | 0 |
+**Word of the head, 30 December 2026, before any return was computed:** plan taken as it stands, the stricter hard fill included. Run once on 2015 to 2018.
 
-**What (a) is worth to the owner, in one line:** at the likely lead of half a point to a point and a half a year, 50 to 150 dollars on 10,000, on top of a book of preferreds that made 2.2% a year in 2015 to 2018 and 10.2% in 2019 to 2021, while a plain mix of 60% SPY and 40% IEF made 5.2 and 17.9%: **a better way to hold preferreds, not a reason to hold them.**
+### What the skeptic changed
+
+[`Attack`](../notes/cross_asset-r04_skeptic_plan.md), verdict "run after changes". He listed 484 changes for 2015 to 2018 without looking at what followed.
+
+| Fault | Now |
+|---|---|
+| **The hard fill was milder than the headline:** 0.33% a change against 0.40 (own count 0.35, [`output`](../notes/cross_asset-r04_monthly.txt)) | half a spread on top: 0.75%. Stricter than the head's wording |
+| **Issuers flicker on and off the list:** middle stretch 20 sessions, worth 0.1 to 0.5 points a year | list once a month, lower floor to stay: middle stretch 17 months; 59 to 71 issuers in 2015 to 2018, 77 to 93 in 2019 to 2021 |
+| The comparison with books drawn by lot was partly the rule itself, and dropped nothing | struck as a drop line, shown in a better form |
+| Equal stakes each day add about 0.1 points for nothing | stakes set monthly |
+| Lasting reasons cannot be seen in the store | said under the claim |
+| Worth to the owner reckoned on a sum that cannot hold it | below |
+| Seven sentences could be read in two ways | settled above |
+
+**His answers to the head's four questions.** *Wrong prints:* no; with the middle of the range the gap still stands over 1.5% on both sessions in 81 of 100 changes. The second session does the work, "both lines traded" none, so it is gone from the rule. But the gap is young: the rule buys what fell in the last week.
+*Lasting reasons:* bought is the lower coupon in 49, the higher in 46 of 100; what lies behind it, call date and kind of coupon, cannot be seen. *Calls:* no fall shows before a line's end; 43 held lines ended on the list, 40 near 25, none under 15; so the lead is not paid by calls. *Thin days:* the thinner line traded under 20,000 dollars on 1.2 of 100 fill days, under 50,000 on 3.7: a stake of 1,000 is no problem, 5,000 rarely one.
+
+### The chances of (a)
+
+Made-up markets with the measured shape after the dividends were mended ([`output`](../notes/cross_asset-r04_plan_power.txt)). Drop lines 2 to 4 and forced trades are not in it, so the true figures are lower.
+
+| The pull is | Lead at 0.40%; 0.75%, points a year | Passes drop line 1 | Then seen in 2019 to 2021 |
+|---|---|---|---|
+| as measured on all lines | +2.2; +1.3 | 100 in 100 | 100 |
+| as in the busiest lines | +0.9; +0.2 | 73 | 57 |
+| half of the first | +0.1; -0.7 | 3 | 0 |
+| half of the second | -0.1; -0.7 | 2 | 0 |
+
+By judgement: 45 in 100 that it passes 2015 to 2018, 30 that 2019 to 2021 then show it, 3 to 5 for Passed.
+
+**What (a) is worth to the owner, in one line:** with 60 stakes of 1,000 dollars a lead of half a point to a point and a half is 300 to 900 dollars a year on 60,000, before some 250 orders; **on 10,000 dollars it is not for him, the orders eat it.** It sits on a book of preferreds that made 2.2% a year in 2015 to 2018 and 10.2% in 2019 to 2021 (PFF), while a plain mix of 60% SPY and 40% IEF made 5.2 and 17.9%: a better way to hold preferreds, not a reason to hold them.

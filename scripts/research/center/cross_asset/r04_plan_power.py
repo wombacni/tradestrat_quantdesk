@@ -8,7 +8,6 @@ through, and how often three more years then show it. Also a yardstick: PFF, SPY
 from __future__ import annotations
 
 import os
-import sys
 from math import sqrt
 from pathlib import Path
 
@@ -19,7 +18,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from r04_chances import market
 
-SHAPES = {"measured, last price": {"noise": .073, "pull": {2: .152, 10: .865, 80: 3.65, 160: .36}, "stay": 1.1 ** 2 / 252},
+SHAPES = {"measured, last price": {"noise": .0625, "pull": {2: .3025, 10: .449, 80: 5.15}, "stay": 0.0},
           "busiest lines": {"noise": .0, "pull": {2: .026, 40: 2.31, 80: .81}, "stay": 3.1 ** 2 / 252}}
 
 
@@ -70,14 +69,14 @@ def main() -> None:
                 g, k, n = lead(market(shape, issuers, 7.2, rng, half), 2.0)
                 e = rng.normal(0, shared / sqrt(252), len(g))
                 one = {}
-                for cost in (.4, .7):
+                for cost in (.4, .75):
                     y = g + e - cost * k
                     a, b = y[:1008], y[1008:1764]
                     one[cost] = (a.mean() * 252, b.mean() * 252, b.mean() / (b.std() / sqrt(len(b))))
-                res.append((n, *one[.4], *one[.7]))
+                res.append((n, *one[.4], *one[.75]))
             z = np.array(res)
             gate = (z[:, 1] > .5) & (z[:, 4] > 0)
-            print(f"{name:22s} {'half' if half else 'full'}: {z[:, 0].mean():.1f} changes a year; lead after 0.4% {z[:, 1].mean():+.2f}, after 0.7% {z[:, 4].mean():+.2f} points a year | passes the line of 2015 to 2018 {gate.mean():.0%} | then seen in 2019 to 2021 {(gate & (z[:, 3] > 1.645)).mean():.0%}")
+            print(f"{name:22s} {'half' if half else 'full'}: {z[:, 0].mean():.1f} changes a year; lead after 0.4% {z[:, 1].mean():+.2f}, after 0.75% {z[:, 4].mean():+.2f} points a year | passes the line of 2015 to 2018 {gate.mean():.0%} | then seen in 2019 to 2021 {(gate & (z[:, 3] > 1.645)).mean():.0%}")
 
 
 if __name__ == "__main__":
