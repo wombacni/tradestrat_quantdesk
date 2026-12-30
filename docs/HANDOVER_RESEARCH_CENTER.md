@@ -1,88 +1,132 @@
-# Handover to the next research center session (29 December 2026, evening)
+# Handover to the next research center session (30 December 2026)
 
-For a new head of research (`/research-center`) without memory of the old session. Older rounds, the owner's words that bind the center and the state of the desk: [`HANDOVER.md`](HANDOVER.md).
+For a new head of research (`/research-center`) without memory of the old session. **The old session has ended its work; everything is yours, the coin depot included.** Older rounds and the state of the desk: [`HANDOVER.md`](HANDOVER.md).
 
-## Who does what (owner, 29 December, evening)
+## 0. FIRST: the permission check, while the owner still sits at the laptop
 
-**The old session finishes what runs; the new session only starts new teams.** So two sessions work for a while, and that is wanted: the rule "another session runs the center, stop" does not apply here.
+His word, 30 December: the head checks first whether it has every permission it needs in VS Code, so that **no pop-up and no approval comes while he is away.** Do each line once, really and in small, not by reading settings. Nothing of the research starts before it is through.
 
-| Old session | New session |
+| Try | How |
 |---|---|
-| section 2, the coin depot until its first purchase | the talk about the teams (section 4), all new rounds, `momentum` included |
+| Write in the repository, worktree, commit, push of a branch | new worktree, a commit on a test branch, push, delete that branch |
+| Read and write the store, the private clone, the scratch folder | list `$QUANTDESK_STORE/ext/sharadar`, write and delete a file in `ext/`, `git -C $QUANTDESK_STORE/private_site pull` |
+| Python, tests, heavy computation | `research_center.py check`, one test file, `research_center.py run -- <short command>` |
+| GitHub | `gh auth status`, `gh run list` and `gh workflow run coin-rank.yml` in the private repository, reading a pull request and its checks |
+| Load data | `curl` of one small file from `data.binance.vision` and from Amazon's open bucket; a web search and a page read, by the head and by an agent |
+| Agents | one `rc-scout` and one `rc-quant` that each write a file and run a command: **subagents can be asked separately** |
+| Go on alone | a background command that ends after a minute and wakes the session (`research_center.py wait 1`) |
+| Stay awake | `caffeinate -ims` in the background; `pmset -g assertions` shows it. Settings of the Mac he makes himself: no sleep on mains power, no automatic restart for updates |
+| macOS | a prompt for the Documents folder, removable disks or the network can come once per app: let it come now |
+| Remote control | he opens this session on his phone and sends one message |
+| The usage reading | is there a tool for it here? If not, section 4 says how to go on |
 
-- Section 2 is described so that the new session could take over if the owner says that the old one is gone.
-- Work in a worktree and on a branch of your own. Files both append to (`state.yaml`, `trials.csv`, `registry.csv`, `frozen.csv`, `knowledge_base.yaml`, `CHANGELOG.md`, `HANDOVER.md`): whoever merges second takes `main` in first, keeps both sides' lines and runs `knowledge_base.py render`.
-- The laptop is shared: four heavy computations over both sessions, always through `research_center.py run --`; end only processes you started.
+**Then tell him in one list what asked for approval, and the exact entry that he can allow. He gives it, the head does not:** it changes no permission mode, no settings file of permissions and no safety check itself, and it does not get a refused action done another way. What stays refused is left out for the week, and work is planned without it.
+If an approval comes up later all the same: put that step aside, go on with other work, and name it to him in one line.
 
-## Set up, five minutes
+## 1. The owner's order for the week (30 December 2026)
 
-1. Read `CLAUDE.md`, this page, the handbook [`research/center/README.md`](research/center/README.md), then section 4 below.
-2. Work in a worktree of your own, on a new branch from `origin/main`. The old one (`.claude/worktrees/vigilant-lichterman-aab310`, branch of the same name) is pushed and holds nothing that is not on `main` once the pull request with this page is merged; if it is not merged yet, start from `origin/claude/vigilant-lichterman-aab310`.
-3. `MAIN=/Users/wombacni/Documents/tradestrat_quantdesk`, `PY=$MAIN/.venv/bin/python`, `QUANTDESK_STORE=$MAIN/data/store` (exported in every call). Then `$PY scripts/research_center.py check`, `signal go`, `status`.
-4. The agents of the old session cannot be reached from yours.
+He is on holiday **until 6 January 2027**, reachable by phone in urgent cases. The laptop stays on; he works by remote control from the phone, and with VS Code and Claude Code.
 
-## 1. Done: the rerun of the best three, and what it leaves
+| He wants | In practice |
+|---|---|
+| **New profitable strategies that nobody here has tested.** First those with a high return that beat holding the market; also risk-neutral or nearly neutral ones that hedge themselves and still have an edge | the focus of every round |
+| **"Versuche hier wirklich komplexe, logische Zusammenhänge zu nutzen um eine Edge im Markt zu finden."** The simple rules are mostly covered; wholly new ones may have to be set up | links between markets, conditions that act together, chains of cause and effect; each with a payer and a reason, not a search over many settings |
+| An old strategy is tested again or changed only for a sound reason, written down, **and only if a better result is really expected** | the reason goes on the card before any work |
+| No time on ideas whose prospects are poor | count first; the line of chances in `CYCLES.md` |
+| **Fully autonomous, no questions if it can be avoided** | decide, document, go on. What still needs his yes: section 2 |
+| Free data: **"Wenn du an die Daten rankommst, darfst du sie runterladen und benutzen."** Private project; he can delete data later himself; the head sees to use and supply | section 3 |
+| 30 GB stay free on the laptop | `research_center.py disk <gb>` before each download (92 GB free on 30 December) |
+| The existing tools check, validate and transform the data; the existing checks and rules for strategies hold | handbook, `PROTOCOL.md`, data sheet before the first use |
+| Weekly limit in view; near its end the teams save, and go on by themselves when it is back | section 4 |
+| Results documented with care: GitHub, knowledge base, website | every round, also the noes |
+| **The site not after every round:** wait for two or three finished teams, then one pull request for all | commit and push the branch after each round, merge in bundles |
+| New ways of showing data where needed: build the UI elements, keep to the design of the site, easy to use and to read | `docs/DASHBOARD.md`, `site/assets/charts*.js`; check on a phone's width and in both themes |
 
-`momentum-r03` is closed (29 December, evening). With every S&P 500 member priced the best three of the past half year made 3.1 instead of 13.0% a year from June 2001 to 2014 and only the index's money to 2021, with a largest loss of 75% ([result](research/next-level/results/best_stock_d1/RESULT.md)). It is no longer Passed. **Whether its depot runs on is the owner's decision; he has been asked.**
+## 2. What stays with him, also this week
 
-**The best next job for the new session:** the old store is close to a list of survivors, and other records stand on it.
-1. An inventory by reading only: every record on S&P 500 or Nasdaq-100 members with years before 2016, its first year, its share of missing members, whether it buys or sells the extremes of a ranking. `multi_premium` first: it is Passed and holds up to a fifth `mom_div`. List to start from: entry `best_stock_d1` in the knowledge base.
-2. Then frozen reruns on `ext/sharadar/panel` (loader `scripts/research/sharadar/panel.py`, model `best_stock_d1`) for those that led or narrowly trailed their benchmark: the owner's standing rule.
-3. No other form of the best three. Programs print no picks by name.
+Paid data, new accounts, accepted contracts, anything with real money, **and every start, stop or change of a depot or paper book.** Write the proposal down and go on with other work; he decides when he is back or by phone. Ask at once only if something is broken that costs data or shows him wrong figures.
 
-`momentum` is free for the new session from now on.
+The reads of locked years are the head's: frozen plan, one read, report after.
 
-## 2. With the old session: the coin depot waits for Binance
+**The teams.** He wanted to talk about setting them up a little differently (29 December). With "no questions" of 30 December the old head reads it so: the new head may recut charters and departments himself, small steps, reason in `CYCLES.md`, and tells him afterwards. Facts and a proposal: section 6.
 
-"Coins ranked a week ahead" ([`COIN_RANK_DEPOT.md`](COIN_RANK_DEPOT.md)) was set back to start on **29 December 2026** on the owner's wish; code, settings and the private state are changed and merged. It has not bought yet: at 18:07 UTC Binance's archive still lacked 45 contracts of 28 December, UNI and TRUMP among them, which the rule ranks. **The lock is right and is not worked around.**
+## 3. Data
 
-- To try again, as often as one likes: `gh workflow run coin-rank.yml -R wombacni/quantdesk-private`. A log line "coins are still missing" means wait; `depot: running` means it has bought. Its own starts (12:11, 14:41, 19:11 UTC) are skipped or late at GitHub: on 29 December the first two did not come.
-- After about 31 December, 12:00 UTC, it goes on without the missing files by its own rule. The purchase counts for 29 December, 01:00 UTC, either way.
-- When it has bought: `book.json` must pass, the page `#/paper/extra/coin_rank` shows the positions with the next site build; tell the owner. A rehearsal a day earlier gave 33 positions.
-- **1 January:** the fit for 2027 starts by itself on the laptop (LaunchAgent `quantdesk.coin-rank-january`, log `~/Library/Logs/quantdesk.coin-rank-january.log`) and hands over `coin_rank/models/2027/`. Then enter its row in `scripts/research/center/models/trials.csv`.
-- The rule needs 25 coins; 31 to 32 qualified in late December. Expected: about 6.5% a year, not the 21.9% of the test.
+- Freely reachable data are loaded and used without asking, a data request and a data sheet as before. Terms are read and noted as they stand; a clause against programs or commercial use is written on the sheet and is no longer a question to him (reading of his words by the old head).
+- **Not covered by it:** getting round a refusal, a captcha, a login, a paywall or a robots.txt ban. One refusal ends the site. No account is opened, no key asked for.
+- Nothing licensed or bought goes into this public repository or on the site; statistics may. Yahoo, Bitget, Kraken, Deribit stay in use. The public price series stay (open point 19 in [`WORKPLAN.md`](WORKPLAN.md)).
+- **Sharadar** ("Prices", full history; he goes on paying): [`sharadar.md`](research/next-level/data/sharadar.md). Programs print statistics only: no table, no history of a security, no picks by name in the chat. Update: `sharadar.yml` in the private repository, key there as `SHARADAR_KEY`.
 
-## 3. State of the center
+**Ground that is new and not yet walked** (old head's list, nothing computed, each needs its count):
+1. `ext/sharadar/panel`: 1998 to 2021, all US common shares with the vanished ones. 23 years and thousands of names are the best ground here for **market-neutral** books and for effects that act only together. The cost of borrowing shares is unknown: say what is assumed. Years from 2022 are closed without a frozen plan.
+2. `actions`: takeovers with what was paid, 579 spin-offs, changes of exchange, delistings with the reason. Trap: terms stand there only for deals that closed.
+3. `funds`: 16 million days of funds, ended ones included (leveraged pairs, sector and country funds, closed-end funds without their asset value).
+4. Links between these and what the store already has: futures positions since 1986, insider filings, coin funding and holdings, volatility indices.
+Closed, do not walk again: few names picked by past strength alone, calendar rules, chart patterns, following past winners, filters on the index, copying literature lists (92 ideas walked), more coins for the confirmed ranking.
 
-- All rounds are closed, all departments rest. Review of cycle 3: [`CYCLES.md`](research/center/CYCLES.md): the desk is short of years, not of ideas.
-- **Before a round starts, fill the line of the table in `CYCLES.md` for its ground:** swing, years, the smallest lead that shows in 80 of 100 cases. Below 50 chances in 100 at the source's size the ground waits.
-- **What the bought data still allow** (head's judgement, no order): momentum forms on large and middle-sized companies over 1999 to 2021. Accounts and market values are not in the plan he pays for. Years from 2022 stay closed without a frozen plan and the head's written order.
-- One confirmed result (the coin ranking), five strategies Passed (`config/passed.yaml`).
+## 4. Limits, saving, going on alone
 
-## 4. The owner wants to look at the teams (his word, 29 December, evening)
+- State on 30 December, 13:00: weekly 48%, **resets on 4 January 2027, 04:00 German time**; 5-hour window 2%.
+- Reading: tool `get_usage` of the desktop app. **In VS Code or the terminal it may be missing.** Then let every team save at each stage as if the limit came next, commit and push after each stage, and take any limit message as SAVE.
+- Save at 90% of the week at the latest: `signal save`, leads write "Resume here", commit, push. Then `python scripts/research_center.py wait --until 2027-01-04T03:05:00+00:00` in the background: it wakes the session after the reset; then `signal go` and resume every open round. It works only while the session and the laptop run.
+- Without the desktop app nothing keeps the laptop awake during pauses: start `caffeinate -ims` in the background at the beginning and leave it running.
+- After a restart of the laptop somebody has to log in (disk encryption). Commit and push often: what is on GitHub is safe.
 
-**"Ich werde aber mit dem anderen Research center auch prüfen wollen, ob wir leicht andere Teams aufstellen sollten."** This is a talk with him, not an order to rebuild: bring facts and one proposal, change charters, roles or `state.yaml` only after his yes. The inventory of section 1 can begin beside it.
+## 5. The coin depot, yours now
 
-**What the six departments brought in 20 closed rounds:**
+"Coins ranked a week ahead" ([`COIN_RANK_DEPOT.md`](COIN_RANK_DEPOT.md)) starts on 29 December 2026 and has not bought: Binance's archive lacks 45 contracts of 28 December (UNI and TRUMP among them). **The lock is right and is not worked around.** After **31 December, 12:00 UTC**, the next run goes on without them by its own rule; the purchase counts for 29 December, 01:00 UTC.
+
+- **GitHub skips and delays the starts of the private jobs.** On 30 December none of the four morning starts of "Coin demand" had come by noon. So once a day, about 15:00 UTC, look and start what is missing; more often does no harm: `gh workflow run coin-rank.yml -R wombacni/quantdesk-private` and `gh workflow run coin-demand.yml -R wombacni/quantdesk-private`.
+- `depot: running` in the log: it has bought. Then look at `#/paper/extra/coin_rank` and tell him in one line.
+- The rule needs 25 coins; 31 to 32 in late December. Expected about 6.5% a year.
+
+### The training of 1 January 2027
+
+The coin ranking gets new models once a year. **It runs by itself on the laptop; the head watches it and frees the way.** Details: [`HOSTING.md`](HOSTING.md), "What starts it".
+
+| | |
+|---|---|
+| When | from 1 January, about noon UTC, once December is complete in Binance's archive; tried every three hours at 20 past |
+| Needs | laptop on, logged in, **mains power**, network; about two hours, chip and memory: **start no heavy computation beside it** |
+| Program | `january.py --code 9be970b6` in its own checkout `~/Library/Application Support/quantdesk/coin-rank-yearly`; nobody changes anything there |
+| Done when | log `~/Library/Logs/quantdesk.coin-rank-january.log` says "handed over: coin_rank/models/2027" and `states.npz` and `sum.txt` lie in that folder of the private repository |
+| Then | start "Coin ranking" by hand; `book.json` shows `awaits_models: false` and days of 2027; enter the row that was handed over with the models in `scripts/research/center/models/trials.csv`; one line to the owner |
+| Until then | the depot stands at 31 December and says so on its page. **It never goes on with the old models; that is right.** Missed days are made up |
+
+- **Look on 1 January in the evening, then daily.** From 6 January the job turns red if the models are missing.
+- **STOP:** read `stop.json` and `log.txt` in `nl_results/center/ml_coin_week_rank_v2/models/2027/` of the store, find the cause, then `january.py --code <commit> --again "<reason>"`. No check is loosened and no setting changed to get past it.
+- **A risk to watch:** the 45 files of 28 December that Binance's archive lacks belong to the data of this fit too. How the program takes such a hole in December was not looked at by the old head. If it waits or stops for them, that is the first place to look.
+- The first look at the new days is judged from 8 January 2027 on, the first report is due after 2027 (`ml_coin_week_rank_forward`).
+
+## 6. State of the center, and the teams
+
+All rounds are closed, nothing is half done, no lock is open. One confirmed result (the coin ranking), five strategies Passed (`config/passed.yaml`). Reviews: [`CYCLES.md`](research/center/CYCLES.md).
 
 | Department | Rounds closed | Outcome |
 |---|---|---|
-| `models` | 4 | two promising (the one confirmed rule and its depot), two clean noes |
+| `models` | 4 | two promising (the confirmed rule and its depot), two clean noes |
 | `crypto` | 5 | three clean noes, two not decidable |
-| `cross_asset` | 3 | one clean no, two not decidable; found new data (Hyperliquid accounts, share contracts) |
-| `masters` | 3 | two clean noes, one not decidable (the literature list, now walked) |
-| `momentum` | 3 | two not decidable for lack of years, one clean no on the bought data (the best three) |
+| `cross_asset` | 3 | one clean no, two not decidable; found new data |
+| `masters` | 3 | two clean noes, one not decidable |
+| `momentum` | 3 | two not decidable, one clean no: the best three lost the word Passed on full data |
 | `events_flow` | 2 | one clean no, one not decidable |
 
-**What the old head saw (judgement, to be questioned):**
-- The departments are cut by subject, but rounds ended for the same three reasons everywhere: too few years, costs, no source that states a size. A team per subject does not help against that.
-- The counts, the cost measurements and the recomputations were the most useful work, and they came late in some rounds. Skeptic and checker found faults that would have cost a wrong result (the wrong claim "never ranked", the floor of 25 coins, the false days of the old best three).
-- `crypto` and `cross_asset` asked the same Hyperliquid data; `masters` has no source left; `events_flow` lacks data. Four of six departments rest.
-- Reading robots.txt and terms went wrong in several rounds when it was a side task.
+- Rounds ended for the same three reasons everywhere: too few years, costs, no source with a size. The early count, the measured cost and the second person's recomputation were the most useful work.
+- **Proposal of the old head:** fewer teams, by the kind of work. (1) *Neutral books on US shares since 1998.* (2) *Linked markets:* conditions that act together over shares, funds, futures, volatility and coins. (3) *Data and costs:* a standing team that does sources, terms, the line of chances and the cost of trading BEFORE a round starts. Skeptic and checker stay independent of all. Against it: the present cut brought the one confirmed rule, and new teams create no new years.
+- Two teams at a time, as before.
 
-**A proposal to start the talk, not decided:** fewer and by the kind of work. (1) *US shares since 1998*: momentum and what is left of `masters` and `events_flow`, on the bought data. (2) *Coins*: `crypto` and the coin side of `models` and `cross_asset`, mainly watching the running rules until there are new years. (3) *Data and costs*: a small standing team that does sources, terms, the line "what can this ground show" and the cost of trading BEFORE a research round starts. Skeptic and checker stay independent of all of them.
-Against it: the present cut has produced one confirmed rule, a change costs time, and more teams do not create more years of data.
+**Small side job, by reading only:** the old store before 2016 is close to a list of survivors ([`best_stock_d1`](research/next-level/results/best_stock_d1/RESULT.md)). `multi_premium` is Passed and holds up to a fifth `mom_div`, which stands on it: find out whether the word can stand. Other old records are rerun only by his rule in section 1.
 
-## 5. The owner's words of 29 December that bind
+## 7. Set up
 
-- Free data for non-commercial use may serve this private research; Yahoo, Bitget, Kraken and Deribit stay in use. Any other source whose terms bar programs is a new question.
-- The public price series (`market-cache`, `history/intraday/`) stay as they are; open point 19 in [`WORKPLAN.md`](WORKPLAN.md).
-- **Sharadar** ("Prices", full history, 39 dollars a month): he goes on paying, the files stay. Training on chats is off in his account. Programs print statistics only: no table, no history of a security, no bulk file in a chat, in git or on the site. The key is the secret `SHARADAR_KEY` of the private repository; an update runs with `sharadar.yml` there. Keys are never asked for or taken in the chat.
-- He is told results in German, in plain words, with money and largest loss. He switches the laptop off now and then: `signal save`, let the lead write the journal, commit, push, then tell him.
+1. Read `CLAUDE.md`, this page, the handbook [`research/center/README.md`](research/center/README.md).
+2. Worktree and branch of your own from `origin/main`. `MAIN=/Users/wombacni/Documents/tradestrat_quantdesk`, `PY=$MAIN/.venv/bin/python`, `QUANTDESK_STORE=$MAIN/data/store`, exported in every call.
+3. `caffeinate -ims` in the background, `$PY scripts/research_center.py check`, `signal go`, `status`.
+4. Report to him in German, plain words, money and largest loss: when a bundle goes live, when a result is good, when something needs his yes. Not after every step.
 
-## 6. Small things left
+## 8. Small things left
 
-- Check of the data layer, when he asks: about 120 days in at most 83 companies on which `us_panel` is probably wrong by more than 10%, and Honeywell on 29 June 2026 (`sharadar.md`, `sharadar_sample.md`).
-- The program of the first look at the coin ranking has to be written and committed before 31 December 2027 (`ml_coin_week_rank_forward`).
+- About 120 days in at most 83 companies on which `us_panel` is probably wrong by more than 10%, and Honeywell on 29 June 2026 (`sharadar.md`, `sharadar_sample.md`): settle them when a test needs `us_panel`.
+- The program of the first look at the coin ranking before 31 December 2027 (`ml_coin_week_rank_forward`).
 - After the first real "Reversal" order in the paper account: check its execution and tell him.
-- The worktree `.claude/worktrees/depot-start` is merged and clean; it may be removed. The other worktrees belong to earlier sessions: leave them.
+- The worktrees of earlier sessions are left alone.

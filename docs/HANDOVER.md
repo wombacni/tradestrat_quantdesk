@@ -2,7 +2,7 @@
 
 For a new session without memory of the last three days. Read `CLAUDE.md` first, then this page, then what it points to.
 
-**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (29 December 2026, evening): the coin depot that waits for its first purchase, the talk about the teams, the next steps.
+**A new research center session begins with [`HANDOVER_RESEARCH_CENTER.md`](HANDOVER_RESEARCH_CENTER.md)** (30 December 2026): the owner's order for the week to 6 January, what the head decides alone, data, limits, the coin depot.
 
 ## Two sessions at once: the engine session finished on 28 December (evening)
 
@@ -185,7 +185,7 @@ catalogue lists the stage 2 plan as "drafted, not frozen". The round has been ma
 | Second session, 28 December: `coin_neutral` read once, coins of 2025 and 2026 are spent. **The owner calls the coin trend long and short his "first success, kept under observation"** (0.81 in the read, not proven, Tier C). He can trade perpetuals. Open: at which fee, and whether it shall run as a paper book (needs his explicit yes). Rule unchanged from 22 December 2026 on | [`coin_neutral/RESULT.md`](research/next-level/results/coin_neutral/RESULT.md) | owner |
 | Second session, 28 December: `coin_premia` read once, Coinbase, Upbit and Binance spot of 2025 and 2026 are spent. American demand between coins made 1.07 (p 0.055, not shown), but its score hardly ranks the coins any more (0.070 in 2021, 0.003 in 2026): a weak candidate. Spot against perpetual failed. Fees looked up: 4.5 to 6 bp a side at the common exchanges, 20 to 25 at two simple products (table in the result). Open: which exchange the owner uses, and whether either shall run as a paper book | [`coin_premia/RESULT.md`](research/next-level/results/coin_premia/RESULT.md) | owner |
 | **Our own paper account** runs since 28 December 2026 beside Alpaca, books from 22 December: best three stocks of the past half year, coin trend, the owner's own trades (his yes of 28 December). Both rules are unproven (Tier C); only the months to come count. Outside platforms are not needed: Binance and Bybit refuse GitHub's servers, eToro could not be confirmed as demo money, Interactive Brokers needs a running gateway | [`DESK_ACCOUNT.md`](DESK_ACCOUNT.md) | none |
-| `best_stock`: best three S&P 500 stocks of the past half year: on full data only the index's money from June 2001 to 2021, largest loss 75%; its depot runs on until the owner decides | [`best_stock_d1/RESULT.md`](research/next-level/results/best_stock_d1/RESULT.md) | owner |
+| `best_stock`: best three S&P 500 stocks of the past half year: on full data only the index's money from June 2001 to 2021, largest loss 75%; its depot runs on (owner's word, 30 December 2026) | [`best_stock_d1/RESULT.md`](research/next-level/results/best_stock_d1/RESULT.md) | owner |
 | Selling volatility on coins is closed: nothing left in 2025 and 2026 on real trades (`coin_options`). Prediction markets: Kalshi's agreement forbids collecting data; other sources not looked at | [`coin_options/RESULT.md`](research/next-level/results/coin_options/RESULT.md), [`notes/volatility_scout.md`](research/notes/volatility_scout.md) | none |
 | Older parked points (drawdown rules, two-part book, stop rules of paper books and others) | `WORKPLAN.md`, "Open points" | owner |
 

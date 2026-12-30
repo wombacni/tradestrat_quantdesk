@@ -97,7 +97,7 @@ passed:
 not_passed:
   best_stock:
     missed: [P4]
-    why: "With prices for the companies that vanished, its Sharpe ratio from June 2001 to 2021 was 0.39 against 0.46 for SPY: the same money, 8.8 against 8.7% a year, with a largest loss of 75%. It was Passed on 29 December 2026 on prices that lacked half of the early members. It runs on in our simulated account until the owner decides."
+    why: "With prices for the companies that vanished, its Sharpe ratio from June 2001 to 2021 was 0.39 against 0.46 for SPY: the same money, 8.8 against 8.7% a year, with a largest loss of 75%. It was Passed on 29 December 2026 on prices that lacked half of the early members. It runs on in our simulated account, to be watched (owner, 30 December 2026)."
     source: docs/research/next-level/results/best_stock_d1/RESULT.md
   tech_energy_barbell:
     missed: [P6]
