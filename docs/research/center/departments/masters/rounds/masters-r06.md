@@ -57,7 +57,7 @@ Money, loss and chances are arithmetic from the sources' sizes and the counted s
 2. Papers that only fail were half of what was worth reading. They close day-ahead forecasts of Bitcoin, quoting both sides on coin contracts, taking prices at Polymarket, chart rules, warnings before copied traders blow up.
 3. The department rests.
 
-## The head's answer (gate 1, 30 December 2026, 23:40)
+## The head's answer (gate 1, 30 December 2026, 23:33)
 
 An honest none out of 2,146 titles is worth having, and this walk is not repeated before the middle of 2027. Two cards are rejected; `ma_futures_trend_step` is named to the owner, because only the owner can reopen that line.
 
