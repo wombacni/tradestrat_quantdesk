@@ -54,6 +54,7 @@ change and why, what the owner has to decide.
 | Links between funds within the day (minute bars of 300 funds, unread) | `IN12` and `CF25` found 0.0 bp and -0.1% a year before costs |
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
+| German squeeze-outs: the cash offer and a free claim to more (`LT41`) | courts added 8.4% on average after four to six years, eight cases a year; what the price already contains after the news is in no source, no prices of the vanished companies |
 | Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.
