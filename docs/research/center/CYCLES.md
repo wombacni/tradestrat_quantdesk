@@ -44,6 +44,18 @@ change and why, what the owner has to decide.
 
 *What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. What is left is data nobody has read for this (`events_flow-r05`: token transfers on Ethereum) and days to come.
 
+**The head's own search for the next ground, 30 December 2026, evening** (so that nobody walks it again)
+
+| Looked at | Why not |
+|---|---|
+| Currencies around the daily fixes, euro by the hour | read in `momentum-r06`: 0.61 after costs 2005 to 2024, about 0.2 since 2017 |
+| Links between funds within the day (minute bars of 300 funds, unread) | `IN12` and `CF25` found 0.0 bp and -0.1% a year before costs |
+| Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
+| News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
+| Coins on contracts with a free resting order | **open**: `crypto-r07` |
+
+What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.
+
 ## Cycle 4: opened on 30 December 2026
 
 **What changes at the start, by the new head.** The departments keep their names and files; what they do is cut by ground, as the old head proposed. Everything starts on the bought US prices, because only there are enough years.
