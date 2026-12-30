@@ -291,3 +291,7 @@ rounds:
     but faded each year; the cost on contracts with free resting orders could not be measured, and the unread months
     would decide in one case of four: not traded, 2025 and 2026 unread.'
   closed: '2026-12-30T20:52:31+00:00'
+- id: events_flow-r06
+  department: events_flow
+  stage: scouting
+  started: '2026-12-30T21:46:47+00:00'
