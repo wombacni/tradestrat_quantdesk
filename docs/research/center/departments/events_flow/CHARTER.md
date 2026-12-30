@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 5 (head, 30 December 2026): the department rests.** Deposits of coins at exchanges are frequent enough (6 to 53 large ones a week), but a middle one is 1.3% of the day's trade and could move the price by half a per cent at most, 0.15% if half is sold before us; 0.55% is needed. Users against market value would be seen in one case of three. No return was computed. Nothing more on the chain (deposits, addresses, holders) until a source shows a fall of 1% or more in the week after a deposit, or the user ratio after 2021 among large tokens.
+
 **Round 5 (head, 30 December 2026): the seller announces himself.** Searched first this time: nothing on record for flows to exchanges, wallets or whales; `ca_float_growth` and `cr_dilution` asked for the supply of a coin, not for who sends it where. Who wants to sell a coin on an exchange must first send it there, and on Ethereum every such transfer stands in public, minutes to days before the sale. Amazon's open bucket holds all token transfers by day (about 120 MB a day, no account; read in passing, only the reduced table is kept).
 
 1. **The chain:** a founder, a fund or an early buyer moves a block of tokens to an exchange; then he sells, over hours or days, into a book that is thin for most coins. The price falls while he sells. The other way round: tokens that leave the exchanges are not for sale. What the price has done in the same hours tells whether the sale is over (already fallen) or still to come (not yet).

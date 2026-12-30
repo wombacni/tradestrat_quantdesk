@@ -259,8 +259,13 @@ rounds:
   closed: '2026-12-30T16:43:55+00:00'
 - id: events_flow-r05
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-30T16:45:08+00:00'
+  outcome: not_decidable
+  feedback: 'Large deposits of coins at exchanges are frequent enough, but the fall they could cause is too small
+    to be seen; users against market value has a chance of one in three to be seen: all three ideas rejected, no
+    return computed.'
+  closed: '2026-12-30T20:16:21+00:00'
 - id: momentum-r06
   department: momentum
   stage: closed

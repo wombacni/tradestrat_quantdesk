@@ -2,19 +2,21 @@
 
 ## Resume here
 
-Round `events_flow-r05`, stage `scouting`, opened 30 Dec 2026, 16:50 UTC (deposits of Ethereum tokens to exchanges). Page: `rounds/events_flow-r05.md`. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/events5`.
-- Done: `notes/events_flow-r05_wallets.md`, `_contracts.csv`, `_sizes.md` (no size for tokens found), `_count.txt` (question 1: enough coins, 53, 68, 74, 93 a week).
-- Head approved steps 1 and 2 of `data_requests/ef_eth_flows.yaml` (17:05 UTC); step 3 (165 GB) is his later decision. What step 2 must show stands on the round page, written before any reading.
-- Step 1 done (17:15 UTC): a day costs 9 s and 63 MB (five of eleven columns), 1.6 MB kept; value is undivided. Step 2 runs: `r05_load.py days <drawn_days.txt>`, days in the store `ext/ef_eth_flows/days/`, can be started again, it skips what is there.
-- The line slowed from 9 to 0.5 MB/s at 17:10 UTC. Load restarted 17:28 UTC, every second block first: `r05_load.py days $(cat <scratch>/order.txt)`. Rule on the round page: at 19:30 UTC judge all 24 blocks if there, else the first half (12 blocks, first 48 days of `order.txt`), by the clock. `r05_flows.py` reads `drawn_days.txt`: for the half, write those 48 days there in the order of the calendar.
-- Data sheet begun: `docs/research/next-level/data/ef_eth_flows.md` (add the checks from the output of `r05_flows.py`).
-- Written and tested on made-up transfers: `r05_flows.py` (the four conditions), `r05_collectors.py` (does the wallet list miss exchanges). Run both when all 96 days lie there (97 files with the trial day), print to `notes/events_flow-r05_flows.txt` and `_collectors.txt`; then cards, report.
-- No return after a deposit. Wallet list and addresses only in the store.
+Round `events_flow-r05` is handed in for `ideas_review` (30 Dec 2026, evening). Page: `rounds/events_flow-r05.md`. No return after a deposit or an address count has been computed.
+- Deposits to exchanges: enough coins and cases, but the ceiling of the move is too small (condition 4). Advice: reject `ef_deposit_event`, `ef_deposit_rank`.
+- Addresses against market value: `ef_new_holders`, a source gives a size; advice: a screen on one day a week (209 days, 13 GB), or nothing.
+- Code: `r05_count.py`, `r05_load.py`, `r05_flows.py` (+ test), `r05_ceiling.py`, `r05_collectors.py`, `r05_people.py`, `r05_chances.py`, `r05_book_chances.py`; notes `events_flow-r05_*`; request `ef_eth_flows` (steps 1 and 2 done, 3 not advised); data sheet `ef_eth_flows.md`. Judged days: `EF_DAYS=judged_days.txt`.
+- Side check on all 24 blocks: `notes/events_flow-r05_all_days.txt`; same picture, condition 4a holds there narrowly, 4b fails everywhere. Nothing runs, no member is active.
+- Next: the head's decision on the three cards.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 30 Dec 2026, 19:40 UTC, lead: counts, three cards, page and data sheet written; handed in.
+- 30 Dec 2026, 19:30 UTC, lead: clock: first half of the drawn days judged.
+- 30 Dec 2026, 17:30 UTC, lead: head's second question (addresses), scout called and back.
+- 30 Dec 2026, 17:05 UTC, head: steps 1 and 2 of the request approved; lead: conditions written before any reading, step 1 sound.
 - 30 Dec 2026, 16:50 UTC, lead: round 5 opened, memory searched, scout and data engineer called.
 - 30 Dec 2026, lead: skeptic and checker back, result, entry, cards, trial rows written; round handed in.
 - 30 Dec 2026, quant: run done once, counts found again; lead: skeptic and checker called.

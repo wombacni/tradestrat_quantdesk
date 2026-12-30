@@ -1,0 +1,21 @@
+id: ef_deposit_event
+department: events_flow
+title: Short a coin for a week after one holder has sent a large block of it to an exchange
+thesis: >-
+  On one day a single sender, seen behind the deposit address, brings to an exchange at least a tenth of what the coin's Binance perpetual trades that day, or more than stands on the bid side within 1%. At 01:00 UTC of the next day sell the perpetual short and buy five coins with the nearest past week and trade that had no such
+  deposit; a week, fixed stakes, fully paid. Sold already or not: only cases in which the coin has not fallen more than its likes since the deposit.
+who_pays: Those who buy from the holder without looking at the chain. Market makers and paid services do look.
+source: >-
+  None gives a size for tokens on a later day (scout, 10 sources, events_flow-r05_sizes.md). Benedetti and Rodriguez-Garnica 2025 (manuscript, read in full): deposits against the return of the SAME day. Chi, Chu, Hao 2025: Ether, net inflow before lower returns for 1 to 6 hours, 0.1 to 0.2% of the movement explained. Against: Presto Labs 2025, large deposits
+  of three big coins explain 0.2 to 5% of the falls of the next hours, "not tradable"; Hoang and Baur 2022 (summary): falls come first, deposits follow.
+nearest: [ca_float_growth, cr_dilution, cr_climax_short, coin_neutral]
+new: Who sends how much to an exchange was never read here; the earlier cards asked for the supply of a coin.
+data: >-
+  Counted without a later return on 12 blocks of four days, 2021 to 2024 (notes events_flow-r05_flows.txt, _ceiling.txt). Coins above 10 million dollars a day: 53, 68, 74, 93 a week. Cases a week: 6, 11, 41, 53 by year (the bids are known from 2023 only); by the tenth alone 6, 11, 8, 6. Middle block 1.8 million dollars, 1.3% of the day's trade, 1.6 times the bids within 1%.
+  61% of the money that reaches exchanges is no sale in sight (52 points of it come from other exchanges), with pools and unseen origins 77% cannot be told apart.
+  CEILING of the move by the root rule with constant 1: 0.52% in the middle case, mean 0.96%; 0.15% and 0.28% if half is sold before we come. Needed to be seen in 50 of 100 cases over four years: 0.55%. On all 24 drawn blocks 0.64% in the middle, 0.19% half sold, 0.56% needed. That half is sold before is an assumption: a tenth of the trade would do if at most a third is. By the tenth alone: ceiling 2.2%, half sold 0.63%, needed 0.81%; in 2023 and 2024 1.1%, 0.31%, 0.83%.
+  Chance in 100 with half sold: 6 (tenth alone 30), at half of that size about 2. Money 0.4% a year (7%), largest loss in the middle 18% and in one of ten cases 34%, more when a short doubles (6 of 1,000 coin-weeks). Cost 26 bp a case at 6.6 bp a trade, 18 at 4.5.
+  Lead's advice: reject. Reopen with a source that shows a fall of 1% or more in the week AFTER large deposits of tokens.
+status: rejected
+decision: "Head, 30 Dec 2026: rejected as advised. Recomputed with own code: 94 cases, 27 a week, ceiling 0.52% in the middle, 0.15% with half sold before, 0.55% needed. That half is sold before is an assumption, so this is no proof against the idea. Reopen when a source shows a fall of 1% or more in the week after large deposits of tokens."
+date: 2026-12-30

@@ -1,0 +1,118 @@
+Side check on all 24 blocks (48 judged days), read after the judgement on the first half
+0. Completeness: transfers here over Coin Metrics' count, 27 coins, middle 1.001 | by day, middle over coins: least {'2021-08-23': 1.0, '2021-08-24': 1.0, '2021-08-25': 1.0} | by coin, middle: {'1inch': 1.0, 'uni': 1.0, 'srm': 1.0, 'snx': 1.0, 'snt': 1.0, 'ren': 1.0, 'qnt': 1.0, 'powr': 1.0, 'perp': 1.0, 'omg': 1.0, 'yfi': 1.0, 'mana': 1.0, 'mkr': 1.0, 'link': 1.0, 'ldo': 1.0, 'ftt': 1.0, 'cvc': 1.0, 'comp': 1.0, 'bat': 1.0, 'alpha': 1.0, 'aave': 1.0, 'zrx': 1.0, 'lpt': 1.01, 'uma': 1.02, 'crv': 1.07, 'bal': 1.07, 'sushi': 1.11}
+2021-02-16 593493 rows, 111 coins
+2021-04-22 601472 rows, 117 coins
+2021-05-09 829586 rows, 122 coins
+2021-08-22 517804 rows, 129 coins
+2021-10-19 453740 rows, 138 coins
+2021-11-16 577310 rows, 140 coins
+2022-02-19 285510 rows, 146 coins
+2022-04-18 277112 rows, 149 coins
+2022-05-17 321151 rows, 150 coins
+2022-08-07 324483 rows, 151 coins
+2022-10-06 245337 rows, 152 coins
+2022-11-09 591389 rows, 153 coins
+2023-01-05 275205 rows, 155 coins
+2023-03-07 351037 rows, 156 coins
+2023-06-19 293017 rows, 159 coins
+2023-08-08 275940 rows, 164 coins
+2023-10-23 437266 rows, 169 coins
+2023-12-01 340427 rows, 169 coins
+2024-02-17 442705 rows, 175 coins
+2024-04-21 491539 rows, 183 coins
+2024-05-19 481787 rows, 182 coins
+2024-08-26 472103 rows, 185 coins
+2024-10-15 444383 rows, 189 coins
+2024-11-02 438817 rows, 190 coins
+days judged: 48 | liquid coins on the list, mean by year: {2021: 55.0, 2022: 69.0, 2023: 71.0, 2024: 82.0}
+coins a day with any deposit: {2021: 51.0, 2022: 66.0, 2023: 69.0, 2024: 79.0}
+
+2. The money that reaches exchanges, % of dollars by kind and year (moves inside one exchange left out)
+day       2021  2022  2023  2024   all
+kind                                  
+exchange  51.3  54.7  50.4  49.9  51.5
+hub        6.8   7.9   5.8   6.9   6.9
+two-way    9.8   7.0   6.2   7.5   8.4
+mint       1.0   0.0   0.0   0.0   0.5
+one-way   21.5  25.1  34.4  25.9  24.7
+unseen     9.6   5.3   3.2   9.8   8.0
+the same with every coin counted once (mean over coins of its own shares): {'exchange': 48.1, 'hub': 7.5, 'mint': 0.2, 'one-way': 29.5, 'two-way': 7.1, 'unseen': 7.6}
+one-way money by route, %: {'deposit address': 96.6, 'direct': 3.4}
+days with two more days behind them: one-way money that leaves again to the same sender 2.9%; no sale in sight 59.0%; with hubs, mint and unseen also not told apart 75.6%
+beside it, what Ethereum still sees: all deposits of a coin and day over its trade, middle, by home and year, %:
+day               2021  2022  2023  2024
+home                                    
+A Ethereum        7.80  3.26  2.32  3.24
+B several chains  1.73  0.75  0.83  1.52
+no sale in sight by year, %: {2021: 58.5, 2022: 64.0, 2023: 55.3, 2024: 58.2}
+
+1. Large deposits by one one-way sender, cases a week (days drawn x 7)
+day                           2021  2022  2023  2024
+5% of the trade               14.6  27.4  18.1  11.7
+10% of the trade               5.8   6.4   7.6   4.7
+20% of the trade               1.8   1.8   0.6   1.2
+more than the bids within 1%   0.0   0.0  46.7  32.1
+HEADLINE 10% or bids           5.8   6.4  51.3  36.2
+by route: {'deposit address': 169, 'direct': 2} | coins: 49 | most from one coin: {'1000SHIBUSDT': 15, 'MKRUSDT': 12, 'CHZUSDT': 12, 'LINKUSDT': 11, 'IMXUSDT': 10} | same sender twice or more: 6
+coins a day with three or more one-way senders, by year: {2021: 46.0, 2022: 54.0, 2023: 58.0, 2024: 72.0} | least: 30
+the same over two days together: {2021: 50.0, 2022: 60.0, 2023: 65.0, 2024: 78.0}
+
+3. What the same day and the past explain of the reading (one-way dollars over the 30-day middle trade), ranks across coins
+days: 48 | explained, adjusted, mean and middle: 0.16 0.17 | rank correlation, mean (t over days): {'ret': '0.03 (1.5)', 'abs': '0.01 (0.5)', 'busy': '0.22 (8.2)', 'past': '0.14 (5.5)', 'med': '0.06 (2.9)', 'sd': '-0.22 (-10.1)'}
+
+4. Ceiling of the move: 1.0 x daily swing x root(deposit / trade of the day)
+  large: 171 cases, middle block 1,522,350 dollars, 1.6% of the trade, 1.5 times the bids within 1%, swing 5.1% | ceiling: quarter, middle, upper quarter 0.42% 0.64% 1.08%, mean 1.02% | half sold before: middle 0.19%
+  large, from 2022: 161 cases, middle block 1,348,494 dollars, 1.3% of the trade, 1.5 times the bids within 1%, swing 5.0% | ceiling: quarter, middle, upper quarter 0.40% 0.61% 0.93%, mean 0.89% | half sold before: middle 0.18%
+  large, through deposit addresses: 169 cases, middle block 1,522,350 dollars, 1.6% of the trade, 1.5 times the bids within 1%, swing 5.1% | ceiling: quarter, middle, upper quarter 0.41% 0.64% 1.05%, mean 1.02% | half sold before: middle 0.19%
+  ranked: middle ceiling by fifth of the reading, all one-way deposits of the day as one block: {1: '0.10%', 2: '0.23%', 3: '0.39%', 4: '0.54%', 5: '0.91%'} | middle share of trade: {1: '0.03%', 2: '0.18%', 3: '0.49%', 4: '1.08%', 5: '2.95%'}
+  same day of the large deposits: middle return of the coin -0.23% | seven days before 1.36% | all coins with deposits, same days: -0.26% 2.08%
+
+cases a week n; ceiling middle and mean; the same with half sold before (x 0.29); needed for 50 in 100 over 4 years, and for a Sharpe ratio of 1.0; % a case
+2021-24 10% of trade or bids (headline)  n  24.9 | 0.64 1.02 | 0.19 0.30 | 0.56 0.63 | coins 49, cases 171, days with none 13
+2021-24 10% of trade                     n   6.1 | 2.06 2.28 | 0.60 0.67 | 0.87 1.00 | coins 24, cases 42, days with none 20
+2021-24 20% of trade                     n   1.3 | 2.70 3.57 | 0.79 1.05 | 1.57 1.85 | coins 8, cases 9, days with none 40
+2021-24 5% of trade                      n  17.9 | 1.74 1.85 | 0.51 0.54 | 0.62 0.69 | coins 47, cases 123, days with none 6
+2021-24 2% of trade                      n  54.7 | 1.06 1.29 | 0.31 0.38 | 0.47 0.51 | coins 79, cases 375, days with none 1
+2021-24 1% of trade                      n 117.4 | 0.81 0.98 | 0.24 0.29 | 0.40 0.43 | coins 110, cases 805, days with none 0
+2023-24 10% of trade or bids (headline)  n  43.8 | 0.57 0.74 | 0.17 0.22 | 0.49 0.54 | coins 40, cases 150, days with none 1
+2023-24 10% of trade                     n   6.1 | 1.42 1.57 | 0.42 0.46 | 0.87 1.00 | coins 13, cases 21, days with none 8
+2023-24 20% of trade                     n   0.9 | 2.46 2.51 | 0.72 0.73 | 1.87 2.21 | coins 3, cases 3, days with none 21
+2023-24 5% of trade                      n  14.9 | 1.07 1.33 | 0.31 0.39 | 0.65 0.74 | coins 29, cases 51, days with none 2
+2023-24 2% of trade                      n  50.8 | 0.86 0.96 | 0.25 0.28 | 0.47 0.52 | coins 56, cases 174, days with none 0
+2023-24 1% of trade                      n 117.8 | 0.65 0.74 | 0.19 0.22 | 0.40 0.43 | coins 91, cases 404, days with none 0
+ranked, highest less lowest fifth, mean ceiling of a day's deposits: 1.00, half sold 0.29; needed 0.74 and 0.84 (a week)
+
+coins on the list a day, by year: {2021: 55.0, 2022: 69.0, 2023: 71.0, 2024: 82.0} | with a market value that day: {2021: 47.0, 2022: 64.0, 2023: 65.0, 2024: 75.0} | and 20 or more active senders: {2021: 42.0, 2022: 47.0, 2023: 51.0, 2024: 63.0}
+active senders a coin and day, quarter, middle, upper quarter: {2021: [36.0, 123.0, 301.0], 2022: [17.0, 47.0, 134.0], 2023: [20.0, 61.0, 140.0], 2024: [28.0, 83.0, 215.0]} | new in the block on its last day, middle: {2021: 141.0, 2022: 57.5, 2023: 75.5, 2024: 77.0}
+senders left after exchanges, deposit addresses and hubs are taken out: 57%; middle coin 48%
+against Coin Metrics' active addresses (senders and receivers): 28 coins, rank correlation with the senders here 0.98 | ratio, middle 0.64
+value: rank correlation from one day to the next 0.89, 0.88, over two days 0.86, from block to block 0.76 | explained by price and trade 0.07, with market value, turnover and the past year 0.14 | rank correlations: {'cap': -0.23, 'turn': 0.28, 'year_ago': -0.3, 'past': 0.03, 'sd': 0.14, 'ret': 0.03}
+fresh: rank correlation from one day to the next 0.89, 0.88, over two days 0.86, from block to block 0.76 | explained by price and trade 0.06, with market value, turnover and the past year 0.06 | rank correlations: {'cap': -0.09, 'turn': 0.18, 'year_ago': -0.26, 'past': 0.05, 'sd': 0.12, 'ret': 0.04}
+
+pairs of address and coin
+     block  pairs a day  pairs in the block  not seen in an earlier block
+2021-02-16     94290.00              325579                        325579
+2021-04-22     91989.00              317744                        300856
+2021-05-09    137429.25              468997                        433438
+2021-08-22     76070.00              256559                        235237
+2021-10-19     70753.75              238500                        210710
+2021-11-16     86621.50              295129                        260858
+2022-02-19     46739.25              155240                        134798
+2022-04-18     39910.25              128625                        106243
+2022-05-17     44982.50              147201                        118680
+2022-08-07     40383.00              128645                        104888
+2022-10-06     32859.00              108645                         87371
+2022-11-09     82083.00              276398                        237772
+2023-01-05     40900.75              134631                        104956
+2023-03-07     49922.50              158633                        123123
+2023-06-19     43381.00              141837                        117407
+2023-08-08     39689.00              127956                        100931
+2023-10-23     56720.75              179360                        146213
+2023-12-01     51172.50              164801                        129846
+2024-02-17     68526.75              230475                        195539
+2024-04-21     70226.75              238598                        205752
+2024-05-19     65328.25              216119                        172007
+2024-08-26     51939.75              159480                        127774
+2024-10-15     56860.50              182466                        146899
+2024-11-02     59107.25              189306                        143260
+different pairs on all drawn days: 4270137 | at 12 bytes each, megabytes: 51.2

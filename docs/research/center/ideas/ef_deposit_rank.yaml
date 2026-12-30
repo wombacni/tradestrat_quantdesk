@@ -1,0 +1,16 @@
+id: ef_deposit_rank
+department: events_flow
+title: Rank coins by what outside holders sent to exchanges, short the most, own the least
+thesis: >-
+  Each day, for every coin on Ethereum with a liquid perpetual: tokens sent to exchanges by senders that are no exchange, no pool and take nothing back, over the coin's usual trade, after its past week, trade and swing are taken out. Short the highest fifth, buy the lowest, seven parts, a week each, fully paid.
+who_pays: As in ef_deposit_event; many small sellers instead of one.
+source: The same; no source ranks coins by it.
+nearest: [ef_deposit_event, ca_float_growth, coin_neutral, ml_coin_week_rank_v2]
+new: The reading itself. The day's return, trade, the past week, the swing explain 18% of its ranks, so it is not price in disguise.
+data: >-
+  Coins a day with three or more such senders: 44, 52, 51, 69 in 2021 to 2024, least 30. Deposits of the highest fifth: 2.8% of the day's trade in the middle, the lowest 0.03%. Coins at home on several chains show a third to a fifth of the deposits of the others in 2021 to 2023, half in 2024: Ethereum sees only part of their sellers.
+  Ceiling of the spread, all of it sold and nothing before us: 1.06% a week; half sold before: 0.31%. Needed for 50 in 100 over four years: 0.74%. Chance in 100: 7 with half sold, 4 at half of that size; money 1.2% a year after 6.9% cost, largest loss 29%, one in ten 46%.
+  Lead's advice: reject, reopen as ef_deposit_event. It could serve as one input of a wider ranking, but then it would be a new rule for days to come.
+status: rejected
+decision: "Head, 30 Dec 2026: rejected as advised: ceiling 0.31% a week with half sold before, 0.74% needed. Reopens with ef_deposit_event."
+date: 2026-12-30

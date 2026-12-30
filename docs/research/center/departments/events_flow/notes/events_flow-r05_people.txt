@@ -1,0 +1,22 @@
+coins on the list a day, by year: {2021: 52.0, 2022: 69.0, 2023: 61.0, 2024: 78.0} | with a market value that day: {2021: 45.0, 2022: 63.0, 2023: 55.0, 2024: 70.0} | and 20 or more active senders: {2021: 40.0, 2022: 46.0, 2023: 44.0, 2024: 61.0}
+active senders a coin and day, quarter, middle, upper quarter: {2021: [37.0, 127.0, 304.0], 2022: [15.0, 35.0, 107.0], 2023: [24.0, 76.0, 159.0], 2024: [34.0, 95.0, 233.0]} | new in the block on its last day, middle: {2021: 161.0, 2022: 45.0, 2023: 80.0, 2024: 93.0}
+senders left after exchanges, deposit addresses and hubs are taken out: 56%; middle coin 48%
+against Coin Metrics' active addresses (senders and receivers): 27 coins, rank correlation with the senders here 0.98 | ratio, middle 0.64
+value: rank correlation from one day to the next 0.89, 0.86, over two days 0.86, from block to block 0.74 | explained by price and trade 0.05, with market value, turnover and the past year 0.14 | rank correlations: {'cap': -0.24, 'turn': 0.28, 'year_ago': -0.34, 'past': 0.06, 'sd': 0.14, 'ret': 0.04}
+fresh: rank correlation from one day to the next 0.88, 0.88, over two days 0.85, from block to block 0.71 | explained by price and trade 0.06, with market value, turnover and the past year 0.05 | rank correlations: {'cap': -0.11, 'turn': 0.16, 'year_ago': -0.3, 'past': 0.07, 'sd': 0.12, 'ret': 0.05}
+
+pairs of address and coin
+     block  pairs a day  pairs in the block  not seen in an earlier block
+2021-02-16     94290.00              325579                        325579
+2021-05-09    137429.25              468997                        456863
+2021-10-19     70753.75              238500                        223564
+2022-02-19     46739.25              155240                        142095
+2022-05-17     44982.50              147201                        129260
+2022-10-06     32859.00              108645                         94606
+2023-01-05     40900.75              134631                        117651
+2023-06-19     43381.00              141837                        125724
+2023-10-23     56720.75              179360                        157139
+2024-02-17     68526.75              230475                        206736
+2024-05-19     65328.25              216119                        188790
+2024-10-15     56860.50              182466                        158724
+different pairs on all drawn days: 2326731 | at 12 bytes each, megabytes: 27.9
