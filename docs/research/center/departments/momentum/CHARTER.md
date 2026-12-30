@@ -13,6 +13,14 @@
 
 ## Current direction
 
+**Round 6 (head, 30 December 2026): the hunt turned round.** Ten rounds began with an idea and ended at its size. This one begins with the size. It looks through what was written and shown since about 2023, in every field and not only momentum, for rules that meet ALL of this:
+(a) a Sharpe ratio of about 1.0 or more **after stated costs**, or 1.5 before them with a turnover that leaves 1.0 at the desk's measured costs (coin perpetuals 6.6 bp a trade hurried, 4.5 patient; largest index funds about 0.3 to 0.6 a side; large US shares 2 to 4);
+(b) shown on years AFTER the rule was fixed or published, or by somebody else than its author, and of those years at least three since 2015;
+(c) a payer with a reason;
+(d) data that are in the store or free without account, key or contact;
+(e) not on record here (three searches with different words).
+A list of what was looked at and why it fell is as much a result as a find. Learned here already, not to be proposed again: US shares ranked by price or published signals, intraday rules on the big index funds, forced closing trades, commodity spreads, takeovers, share classes, preferred sisters, attention, stacking the coin books, following winners, chart patterns, calendar rules, filters on the index, selling volatility.
+
 **After round 5 (head, 30 December 2026): the department rests.** Attention of the crowd by page views: no source with a size, the nearest one points the other way, too few coins with an article (`mo_wiki_coins`, `mo_wiki_shares`, rejected at the count).
 
 **Round 5 (head, 30 December 2026): strength that everybody watches, and strength that nobody has seen.** New kind of data, never used here: how many people read the Wikipedia article of a company or a coin, day by day since July 2015, free, published the next day, with the articles of vanished companies. Price tells what was paid, attention tells who may still come. The desk has never been able to tell a rise that the crowd has already joined from one it has not noticed.
