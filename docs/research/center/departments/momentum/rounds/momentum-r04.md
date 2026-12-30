@@ -1,6 +1,6 @@
 # Round momentum-r04
 
-30 December 2026. Stage: `scouting`. Direction of the head: strength that must be bought. Funds that promise L times one share's daily move must trade L x (L - 1) x size x move in that share before the close.
+30 December 2026. Stage: `testing`, plan of the gate attacked and repaired, not run. Direction of the head: strength that must be bought. Funds that promise L times one share's daily move must trade L x (L - 1) x size x move in that share before the close.
 Years, by order of the head: design on days to 31 December 2024; 2025 and 2026 unread (only the number and names of funds are counted).
 
 ## What I change after the last feedback
@@ -34,25 +34,74 @@ sec.gov, direxion.com and alphaarchitect.com refused and were left; GraniteShare
 
 | Card | My order | Chance to see it, design days | My advice | Decision of the head |
 |---|---|---|---|---|
-| `mo_semis_close` | first in time | 97 in 100 at the source's size, 54 at half | run as the gate, open years | |
-| `mo_forced_close` | first in worth | 26 at 4 bp, 64 at 8 | only if the gate opens | |
-| `mo_late_order` | third | under 10 | reject | |
-| `mo_forced_close_payback` | last | under 10 | reject | |
+| `mo_semis_close` | first in time | 97 in 100 at the source's size, 54 at half | run as the gate, open years | approved as the gate |
+| `mo_forced_close` | first in worth | 26 at 4 bp, 64 at 8 | only if the gate opens | approved only behind the gate |
+| `mo_late_order` | third | under 10 | reject | rejected |
+| `mo_forced_close_payback` | last | under 10 | reject | rejected |
 
 **High return? No, by my own expectation.** At 1 bp net the 491 cases of 2024 bring about 490 dollars a year on stakes of 10,000, at 5 bp about 2,450, with up to five stakes in use at once. Only the wider list of 2025 and 2026 could make more of it.
 
-## Draft of the plan (not yet attacked, no figure seen)
+## Plan of the gate `mo_semis_close` (second version, after the skeptic; no figure in the direction of a signal seen)
 
-**Step 1, gate, open years** (`mo_semis_close`, September 2019 to 2021). Days with SMH over 2% from the last close at 15:40. Main figure: members in the direction of the move less 1.2 QQQ, 15:40 to the close, days weighted equally. Beside it: larger half of the orders less smaller half. Goes on only if the main figure is at least 5 bp before costs and over 1.65 errors, and the second is above zero. Else both cards are dropped and no return of 2022 on is computed.
-The line of 5 bp passes a true 7 bp in 84 of 100 cases, a true 4 bp in 31, nothing at all in 1 (first condition alone).
-**Step 2, design days to 2024** (`mo_forced_close`), at most three variants: order known at 15:40 over 5% (headline), over 10%, and the stake in proportion to the order. In at the 15:40 price, out at the official close, 3 bp a round trip and 6.
-- **Yardstick:** Nasdaq-100 members of the day without a fund, or with an order under 1%, with the same move to 15:40 in units of their own usual move, same days. Without this lead it is plain momentum.
-- **Dropped if:** under 3 bp net, or no lead over the yardstick, or gone without COIN, or without the five best days.
-- **Beside it, described only:** rises and falls apart, results days, rebuilt sizes as the labelled upper bound.
-**Step 3:** one read of 2025 and 2026, only by order of the head, behind a frozen plan and after `mo_fund_minutes`.
+Settings: `config/research/mo_semis_close.yaml`. Count, scatter and odds: [`gate_raw`](../notes/momentum-r04_gate_raw.txt), programs `r04_gate_count.py`, `r04_gate_rule.py`. The plan of `mo_forced_close` is not written; it gets its own attack if the gate opens.
+
+**Claim.** On days when semiconductors have moved over 2% by 15:40, the order of SOXL and SOXS pushes their member shares further into the close: more than other shares with the same move, and more when the funds are larger.
+
+| | Fixed |
+|---|---|
+| Days | 2 January 2020 to 2021, no early closes, SOXX over 2% from its last close to 15:40: **148 days** (82 and 66), 37 of them from 20 February to 30 April 2020 |
+| Shares | SOXL's own share lines in the last report **filed** before the day (first one filed 26 December 2019), with minute bars: 33 of 39, 28 a day |
+| Order | (6 x SOXL + 12 x SOXS) x weight x SOXX's move, size and weight from that report; size carried by the fund's price, weights as reported; against the share's median dollars of 15:30 to 16:00 in the 20 days before. Median 22%, mean 26%; 15% in 2020, 33% in 2021. With the closing auction added to the half hour about 9% |
+| Trade | direction of SOXX's move; in at the open of the 15:41 bar, out at the official close (the closing auction of the home exchange) |
+| **Main figure** | members, equal weights, less 1.2 QQQ, in bp before costs; one figure a day, days equal |
+| Size slope | how much more a share moves for a larger known order, after taking out the day, the share, and how thinly the share trades that day times the size of the move. What is left is the funds' size over time. Days weighted by how calm the 20 days before were |
+| Matched difference | members less the three S&P 500 or Nasdaq-100 members of that day outside semiconductors with the nearest move to 15:40 (median gap 0.03 points) |
+
+**Pass, all four:** (1) main figure at least 5 bp and over 1.65 errors, errors by day; (2) size slope over 1.65 errors; (3) matched difference above zero; (4) all three above zero without 20 February to 30 April 2020.
+Anything else keeps the gate closed: `mo_forced_close` falls with it and no return of 2022 on is computed. Closed means "not as large as the source says", not "the mechanism is absent".
+
+**Word of the head, 30 December 2026, before any figure in the direction of a signal:** second version taken; the size slope replaces my "larger ahead of smaller orders". Run once after the skeptic has seen the program.
+
+**What the skeptic changed** ([note](../notes/momentum-r04_skeptic_plan.md); his verdict on the first version: run after changes)
+
+| His point | Done |
+|---|---|
+| 1. The funds' size was in none of the conditions: within a day "larger order" only meant "thinner share" | the halves are out of the rule, the size slope is in. I rebuilt his slope with own code: error 2.0 bp, as he has it |
+| 2. A drift of the whole sector would have opened the gate (34 of 100, with a lag of thin shares 77) | odds below, with three more false causes. His slope let one through in 44 of 100, a lag that grows with the move and with the thinness of the day; so that is taken out as well |
+| 3. The spring of 2020 was checked for the main figure only | all three figures |
+| 4. The settings file lacked two conditions | page and file say the same |
+| 5. The usual half hour leaves out the auction | kept, as in the source (Barbon); both shares stated |
+| 6. A closed gate read as "absent" | said above, card corrected |
+| 7. Sizes carried by price are 0.3 to 1.6 times the true ones | kept, as ordered; it blurs the slope, so the odds below are on the good side |
+| 8. The earlier years decide nothing | stays so: no condition rests on the halves any more, and the funds' size of those years is not in the store |
+
+| Truth (20,000 draws of day signs) | First version | **This rule** opens, of 100 |
+|---|---|---|
+| nothing | 0 | 0 |
+| order pushes 3.5 / 5 / 7 / 10 bp | 18 / 45 / 81 / 99 | 10 / 32 / **75** / 99 |
+| the sector drifts 7 bp, no order | 34 | 5 |
+| the same, thin half 3 bp more | 77 | 6 |
+| drift and lag grow with the move, three such forms | not computed | 3 to 6 |
+| sector 4 bp and order 4 bp | not computed | 48 |
+
+**Described, decides nothing:** each year; rises and falls; larger against smaller orders on the same day; costs of 4 bp and 8 bp for both sides (judgement); without the five best days; the slope without weights and without the last term taken out; sizes with flows (rebuilt) instead of the filed ones; a week as the unit of the error; the members against software shares on the 71 days on which both groups moved over 2% the same way; the same rule from 2016 to August 2019 without the slope.
+
+**Weak points, said beforehand**
+- **I set the 5 bp after seeing the scatter** (error 2.1 bp), before any direction. The slope and its weights were also chosen by scatter and odds; six forms were compared. The hedge of 1.2 has the least scatter of six multiples in this same window.
+- **The funds grew from 2020 to 2021.** Whatever else made semiconductors run harder into the close in 2021, and more so in thin shares, would look like the funds' size. The slope cannot tell these apart.
+- **IN09 speaks against it** and was read on SMH in these years, one of four funds: 4.0 bp over one standard deviation, 2.1 bp over two, so less after larger moves, and a worse later half. These years are open, not unseen.
+- **The earlier years are a weak placebo:** seen in IN09, weights of October 2019 carried back, fund size not in the store.
+- **Trade in sector funds** may push the group without any leveraged fund. Nasdaq-100 members also get the orders of TQQQ and SQQQ, and QQQ holds semiconductors, so the hedge may take part of the push away.
+- **Minute bars are held for companies that joined an index later.** 6 of 39 members have none. For 19 minutes in both directions the lean should be small; it is not measured.
+- **SOXX is not SOXL's index in every month** (from memory). The day is chosen by SOXX, the shares by SOXL's own list.
+- **5 bp is not a trade.** After 4 bp of cost about 1 is left. The gate asks whether the mechanism is there.
+
+**Rows in the log:** one for each figure of the pass rule, one for each described line.
+**Not done yet:** the program of the run is not written. The skeptic has not seen this second version; he should attack it together with that program, before the run.
 
 ## Slips
 
 - My first count file held a median price for each share. Taken out before anything was handed in; the printout had been in my window.
 - The scout saw today's price of one fund (MSTX) on its issuer's page; not used.
 - The gate at 5 bp was set after its scatter was known, before any direction was.
+- My first count for the plan joined the matched shares to the wrong rows (tables in different order). Seen because they took away no scatter; repaired, with a check in the program. No direction had been shown.

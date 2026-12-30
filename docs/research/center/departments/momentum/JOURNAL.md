@@ -2,14 +2,14 @@
 
 ## Resume here
 
-**30 December 2026: round `momentum-r04`, stage `scouting` finished, handed in for `ideas_review`. Nothing runs, nothing is committed by the department.**
+**30 December 2026: round `momentum-r04`, stage `testing`: the gate `mo_semis_close`. Plan attacked, repaired (second version), not run.**
 
-- **Cards:** `mo_semis_close` (gate in open years, run first), `mo_forced_close` (the trade), `mo_late_order` and `mo_forced_close_payback` (advice: reject). Request `mo_fund_minutes` (needs the owner's key; only before a read).
-- **Page** `rounds/momentum-r04.md` with the draft of the plan; count `notes/momentum-r04_count.md`; sources `notes/momentum-r04_literature.md`, `notes/momentum-r04_sizes.md`.
-- **Programs** `scripts/research/center/momentum/r04_*.py`, run in the order funds, sizes, orders, power, known; `theme` and `semis` stand alone. Working files in the session's scratch folder `momentum/`, rebuilt in a few minutes.
+- **Decisions of the head:** gate approved; `mo_forced_close` only behind it, with its own plan and attack; the other two rejected.
+- **Files:** `rounds/momentum-r04.md`, `config/research/mo_semis_close.yaml`, count `notes/momentum-r04_gate_raw.txt`, program `scripts/research/center/momentum/r04_gate_count.py`. Odds of the pass rule `r04_gate_rule.py`. Skeptic's attack on the first version `notes/momentum-r04_skeptic_plan.md`.
+- **No figure in the direction of a signal has been computed.** The case table `gate_cases.pkl` in the scratch folder holds returns: nobody prints a mean from it before the head's word.
 - **Remember:** measured multiples, not today's names; never `net_flow` from the N-PORT file (sign of redemptions); design days end 31 December 2024 and nothing later has been read; sec.gov, direxion.com, alphaarchitect.com, GraniteShares, REX, Tradr are closed.
 
-**Next step:** the head decides on the cards. If the gate is approved: plan of step 1 to `rc-skeptic`, then `rc-quant`.
+**Next step:** the head's word on the plan. Then `rc-quant` writes the run from the page and the settings file and tests it with random day signs; `rc-skeptic` attacks program and second version; then one run, `rc-checker` recomputes.
 
 **Before that (round r03, closed by the head on 29 December):**
 
@@ -26,6 +26,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, lead of r04: gate approved; plan written, attacked, pass rule rebuilt on the funds' size; reported before the run.
 - 2026-12-30, lead of r04: two scouts, list, sizes, count, four cards, one data request, draft plan; handed in.
 - 2026-12-29 evening, lead of r03: result recomputed (agrees) and attacked (stands with limits); result page, entry, drafts, round page written; handed in.
 - 2026-12-29 19:35, lead of r03: path C run once; headline to the head; checker and skeptic started.
