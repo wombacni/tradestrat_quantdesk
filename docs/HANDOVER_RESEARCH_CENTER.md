@@ -57,8 +57,25 @@ Closed, do not walk again: few names picked by past strength alone, calendar rul
 
 - **GitHub skips and delays the starts of the private jobs.** On 30 December none of the four morning starts of "Coin demand" had come by noon. So once a day, about 15:00 UTC, look and start what is missing; more often does no harm: `gh workflow run coin-rank.yml -R wombacni/quantdesk-private` and `gh workflow run coin-demand.yml -R wombacni/quantdesk-private`.
 - `depot: running` in the log: it has bought. Then look at `#/paper/extra/coin_rank` and tell him in one line.
-- **1 January:** the fit for 2027 starts by itself on the laptop (LaunchAgent `quantdesk.coin-rank-january`, every three hours; log `~/Library/Logs/quantdesk.coin-rank-january.log`) and hands over `coin_rank/models/2027/`. Leave it computing time. Then its row in `scripts/research/center/models/trials.csv`.
 - The rule needs 25 coins; 31 to 32 in late December. Expected about 6.5% a year.
+
+### The training of 1 January 2027
+
+The coin ranking gets new models once a year. **It runs by itself on the laptop; the head watches it and frees the way.** Details: [`HOSTING.md`](HOSTING.md), "What starts it".
+
+| | |
+|---|---|
+| When | from 1 January, about noon UTC, once December is complete in Binance's archive; tried every three hours at 20 past |
+| Needs | laptop on, logged in, **mains power**, network; about two hours, chip and memory: **start no heavy computation beside it** |
+| Program | `january.py --code 9be970b6` in its own checkout `~/Library/Application Support/quantdesk/coin-rank-yearly`; nobody changes anything there |
+| Done when | log `~/Library/Logs/quantdesk.coin-rank-january.log` says "handed over: coin_rank/models/2027" and `states.npz` and `sum.txt` lie in that folder of the private repository |
+| Then | start "Coin ranking" by hand; `book.json` shows `awaits_models: false` and days of 2027; enter the row that was handed over with the models in `scripts/research/center/models/trials.csv`; one line to the owner |
+| Until then | the depot stands at 31 December and says so on its page. **It never goes on with the old models; that is right.** Missed days are made up |
+
+- **Look on 1 January in the evening, then daily.** From 6 January the job turns red if the models are missing.
+- **STOP:** read `stop.json` and `log.txt` in `nl_results/center/ml_coin_week_rank_v2/models/2027/` of the store, find the cause, then `january.py --code <commit> --again "<reason>"`. No check is loosened and no setting changed to get past it.
+- **A risk to watch:** the 45 files of 28 December that Binance's archive lacks belong to the data of this fit too. How the program takes such a hole in December was not looked at by the old head. If it waits or stops for them, that is the first place to look.
+- The first look at the new days is judged from 8 January 2027 on, the first report is due after 2027 (`ml_coin_week_rank_forward`).
 
 ## 6. State of the center, and the teams
 
