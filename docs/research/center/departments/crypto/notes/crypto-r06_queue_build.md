@@ -32,7 +32,20 @@ Quant, 30 December 2026. Program `scripts/research/center/crypto/r06_queue.py`, 
 22. **Running away:** side x (middle at the end / middle at the moment - 1), three equal groups.
 23. **2024:** two classes (step at least 1 bp of the last close, or finer); cost = sum over the classes of share of the 2024 trading x (kind + theta x (strict - kind)) of that class. Plain difference first. Same definition of the step on both sides.
 24. **Cover:** share of the 2024 trading; per calibration coin-day h at 00:00, step before 01:00, 30-day turnover (`volu`).
-25. **Bars of the thirds** from `models.csv` (monthly, M1, 24 h), one decimal: 4.1, 3.6, 6.8. Figures are rounded to one decimal before they meet a bar.
+25. **Bars of the thirds** as the plan writes them: 4.1, 3.6, 6.8 (4.34 unrounded x `spread_large` and so on / `spread_estimate` of `models.csv`, monthly, M1, 24 h). Figures are rounded to one decimal before they meet a bar.
 26. **Condition 3:** order in dollars = USD x change of weight / the larger of the weights before and after (a turned position about 2); traded value of the 12 bars from 01:00; cases = orders, each once; no trade at all = not met.
 27. **Condition 4,** strict reading, share of the fully paid book (order weight / 2). *Single:* the largest loss of one order by 02:00: unfilled, what the price ran away; filled, its price against the last close of the hour. *One wait:* the larger of net position x mean coin's move (as step 0) and the sum over the unfilled orders of what each missed. An order that takes is filled at once.
 28. **The book:** `r06_chances.py` with the measured cost, whole way, edge 20.5 and 10.25.
+
+## Built and tried on made-up data only (30 December 2026; no real quote or trade opened)
+
+- 34 tests. Each rule by hand for a purchase and the mirrored sale; a slow twin, millisecond by millisecond, agrees on 15,104 orders of random books (F2, F5, both sizes, both bounds). It is by the same author, so it tests the program, not the readings.
+- The figures: on made-up orders theta 0, 0.5, 1 is found as planted; no difference between hours or sides is not reported, a planted one is; theta below 0 is not cut.
+- The ranking's own orders with the change: kind 4.30, strict 6.30 (F2), as the skeptic's; F5 4.22 and 6.12. 51,827 orders; all orders that do not open beyond their limit equal step 0 exactly.
+- Dress rehearsal of all commands on 126 made-up coin-days that have nothing to do with the real prices.
+- Speed: a made-up day of 10 million quote rows 2.2 to 2.5 s, 1.5 GB; 30 million 6.3 s, 4.2 GB (one process only).
+
+## Seen in the rehearsal, before any quote: condition 4 hangs on a reading
+
+Conditions 3 and 4 need bars only, so they are known: 3 is met (USD 1,000 100.0, USD 5,000 92.7 of 100). **4 fails by reading 27 as written above: 1.62% on 13 May 2022,** a purchase filled at its limit, after which the coin fell by 72% within the hour. An order at the market would have lost the same.
+If "while an order rests" means only orders not (yet) filled, the largest is 0.41% (met). One wait: 1.58 and 1.75% against 5 (met). The program judges by reading 27 and prints both; which one binds is the lead's word before "run".

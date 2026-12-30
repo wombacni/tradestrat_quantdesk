@@ -2,10 +2,12 @@
 
 ## Resume here
 
-**Round `models-r06` (30 December 2026, stage `scouting`): the published signals joined.** Page `rounds/models-r06.md`. **No joined figure exists. None before the head's "go".**
+**Round `models-r06` (30 December 2026, stage `result_review`): the published signals joined.** Page `rounds/models-r06.md`.
 **Done:** sources, code of the portfolios read, counts (`r06_counts.py`), rule of gate 1 on the page, made-up books and chances (`r06_gate1_plan.py`), rehearsal of the fingerprint map (`r06_fingerprint.py`: two vendors, 98.6% found, no wrong share seen beyond the 27 known symbols).
 **Skeptic on the rule:** stands after repairs, all in (`notes/models-r06_skeptic_rule.md`). **Map plan:** `notes/models-r06_map_plan.md`. **Requests:** `ml_osap_costs` (51 MB, for the gate), `ml_osap_firm` (1.93 GB, only after it). **Card:** `ml_signal_crowd`.
-**Nothing runs. Next step:** the head commits the rule, answers `ml_osap_costs` and says "go"; then `rc-quant` writes and runs `scripts/research/center/models/r06_gate1.py` exactly by the page and the skeptic's eleven readings, A, B, C and the long line once, four rows in `trials.csv`; skeptic on the result, `rc-checker` with own code.
+**Gate 1 run once on 30 December, answer CLOSED:** form A 0.73 before costs, 0.62 a day later (1.0 asked), about 0 after costs. Own code of a second person equal; skeptic: stands. Series in the store `nl_results/center/ml_signal_crowd/`.
+**Handed in:** round page, `entries/ml_signal_crowd.yaml`, notes `models-r06_quant.md`, `_checker.md`, `_skeptic_result.md`, `_map_plan.md` (with "For a later round"), sheet `osap_costs.md`.
+**Nothing runs. Next step:** the head's review: entry into the knowledge base, card to `tested`, request `ml_osap_firm` refused or put aside, feedback, close. No further form on these years.
 **No heavy computation from 1 January noon UTC until the January fit is done.**
 
 *What follows is round `models-r05`, closed (`useful_negative`).*
@@ -52,6 +54,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-30, models-r06, quant, checker, skeptic and lead: gate 1 run once, closed; rebuilt with own code, equal; entry, page, map note handed in.
 - 2026-12-30, models-r06, lead and skeptic: rule of gate 1 written, attacked and repaired; map by fingerprint planned and rehearsed; two requests, one card; no joined figure; handed in to the head.
 - 2026-12-30, models-r05, lead and two scouts: names, costs, borrowing and chances of a learned ranking of US shares; three cards, advice to test none; handed in to the head.
 - 2026-12-29, models-r04, lead and checker: step 1 of `ml_coin_week_rank_unranked` run once, STOPPED (-9.0% a year); rebuilt with own code, equal; result page, entry, record draft handed in.

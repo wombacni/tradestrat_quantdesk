@@ -12092,3 +12092,45 @@ entries:
     code: scripts/research/center/momentum/r04_gate_run.py
     result: docs/research/center/departments/momentum/rounds/momentum-r04.md
     config: config/research/mo_semis_close.yaml
+- id: ml_signal_crowd
+  title: Published US stock signals joined into one book, each counted from the year after its paper
+  family: factor_themes
+  group: exploratory
+  status: exploratory
+  asset_class: US stocks (published portfolios without the smallest fifth)
+  horizon: months
+  period: 2005-01-31 to 2021-12-31
+  tested_on: '2026-12-30'
+  idea: >-
+    Hold all published signals at once, long the good and short the bad side of each, equal shares at equal risk set every December from past data only, each signal only from the year after its paper (70 signals in 2005, 174 in 2021). Beside it: shares by a shrunk mean and variance, a form from accounts, price and trading signals only, and the long sides alone against the market.
+  idea_source: Head of research, 30 December 2026; Jensen, Kelly, Malamud, Pedersen; Azevedo, Hoegner, Velikov; Chen, Velikov 2020
+  reason: Single signals earn little after publication, but they hardly move together (mean link 0.04), so the swing should cancel faster than the gain.
+  data: ext/osap portfolios above the smallest fifth of the exchange, weights as published, monthly; first trading day from the daily portfolios; turnover from ext/osap_costs; ext/french for market and T-bills
+  data_read:
+  - ext/osap ports_liqscreen_me_gt_nyse20pct, 212 signals | 1995-01-31 to 2021-12-31 | one screen of three forms and one long line by a rule committed before any joined figure; single and group averages of 2005 to 2021 had been seen before
+  - ext/osap daily_predictorvw and daily_predictor, first trading day of each month | 2005-01-03 to 2021-12-01 | cost of one day's delay
+  locked_read: none; nothing after December 2021 was opened for this
+  benchmark: T-bills for the long and short book; the US market for the long sides
+  plain: About 175 published stock signals held together swung four times less than one alone, but earned no more. After trading, borrowing and lost interest about nothing was left for a private account.
+  result: >-
+    Before costs, 2005 to 2021: 1.7% a year at 2.4% swing, Sharpe ratio 0.73 (a day later 0.62; 95% range with blocks of six months 0.02 to 1.22), 0.79 and 0.66 from 2013. The average single signal has 0.18. Asked were 1.0 and 0.75.
+    After estimated costs 0.00, between -0.22 and 0.14 by how much the positions cancel (asked 0.7). A dollar on each side: 0.6% a year over T-bills, largest loss 28%. 2008 and 2021 give 18 of 30 points; 2017 to 2020 lost.
+    Shrunk mean and variance: 1.36 and 1.02 before costs, 0.68 after a day's delay and trading alone, 0.30 after all costs, 0.06 before costs in 2017 to 2021. Accounts, price and trading signals only: 0.61 and 0.53, after costs -0.03. Long sides less the market: +0.4 points a year before and -0.1 after costs, a day later +0.3 and -0.2.
+  verdict: >-
+    Screened, no tier. Closed at the first gate by a table fixed before the figures. Form A was rebuilt by a second person with own code, equal to the last digit. Joining makes the ride four times calmer and adds no return a dollar. It is an answer about costs and a private account, not a proof that the signals are worthless.
+  failure_class: costs
+  trials: 4
+  no_record: Published portfolios with monthly returns, no daily series and no book of single shares.
+  reopen_if: >-
+    A source of current accounts and prices gives the signals afresh each month, and either the account gets interest on its short money and cheap borrowing, or a joined form holds 1.0 or more before costs, a day later, in years after 2021.
+  notes: >-
+    Costs are an estimate: spreads interpolated by size and year, fee of 1.2% a year assumed, turnover measured by Chen and Velikov to 2017, the share of dollars short left after positions cancel not measured (0.27 to 0.57 estimated). 26 price and volume signals were left out because their portfolios hold funds; with them the result is a little lower.
+    The makers' data carry later corrections. The map from the firm-level file to our own prices by the fingerprint of past returns was rehearsed (98.6% found) and not needed.
+  links:
+    doc: docs/research/center/departments/models/rounds/models-r06.md
+    code: scripts/research/center/models/r06_gate1.py
+  sources:
+  - docs/research/center/departments/models/rounds/models-r06.md
+  - docs/research/center/departments/models/notes/models-r06_quant.md
+  - docs/research/center/departments/models/notes/models-r06_checker.md
+  - docs/research/center/departments/models/notes/models-r06_skeptic_result.md

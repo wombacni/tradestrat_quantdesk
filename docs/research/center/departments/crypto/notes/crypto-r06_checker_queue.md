@@ -23,7 +23,7 @@ with the one change). The quant's files and the skeptic's scratch folder were no
 | 12 | level not shown on arrival: "everything shown when our price is the best again" | quantity of the first quote state with best bid <= ours (largest within 250 ms); trades up to that millisecond do not count |
 | 13 | H2 "without a trade in the file" | the offer at or below our purchase in any quote after arrival fills the rest; counted as "by H2" only if trades had not filled us whole by then |
 | 14 | "shown at the end of the hour" | last quote with time <= end |
-| 15 | F5 "moved only if the best price is another than ours" | looks at 5, 10 ... 55 minutes; moved only if the shown best bid is ABOVE ours (with our order in the book the best bid is ours when the file shows one below) (moved at any difference); the old order rests until the new one arrives |
+| 15 | F5 "moved only if the best price is another than ours" | looks at 5, 10 ... 55 minutes; moved only if the shown best bid is ABOVE ours (with our order in the book the best bid is ours when the file shows one below); the old order rests until the new one arrives (moved at any difference) |
 | 16 | touched / one step beyond | any trade at or below our price / strictly below; no H2; taking orders as in the queue |
 | 17 | "sums over all calibration orders" | every order with a queue cost AND a bar cost, weight 1; left out in one is left out in all |
 | 18 | strict reading of an order whose bar opens beyond | takes at once, no margin needed |
@@ -42,3 +42,11 @@ with the one change). The quant's files and the skeptic's scratch folder were no
 ## Doubts about the plan
 - The bar of the small third: `models.csv` (monthly M1, 24 h) gives spread_estimate 37.70 and small 58.88, so 4.3 x 58.88 / 37.70 = 6.7,
   not 6.8. The stated 4.1 / 3.6 / 6.8 come out with the divisor 37.2 (the column net of Bitcoin).
+
+## State before "run" (30 December 2026)
+No reduced trade or quote file opened. Made-up books worked out by hand: all agree; the window logic equals a millisecond-by-millisecond
+one on 400 random books. The bar part gives step 0 again (F2 3.32 / 5.91, F5 3.15 / 5.68; with the change 4.30 / 6.30, as the plan's skeptic had).
+`run` and `report` went through once on made-up files in the scratch folder (their figures mean nothing and are not kept).
+
+Then: `run` (resumable; coin-day results in `$QUANTDESK_STORE/nl_results/center/crypto/patient_check/`), then `report`.
+Not built, not asked: conditions 3 (order against the hour's trading) and 4 (loss while orders rest) of the gate.

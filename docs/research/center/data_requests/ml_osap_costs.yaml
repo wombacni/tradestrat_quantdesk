@@ -12,6 +12,6 @@ steps: >
 point_in_time: a measured average, used as a cost rate and not as a signal
 dead_names: yes, portfolios over all CRSP shares
 second_source: mean of 15% of a side a month in Chen and Velikov (2020), table 2; Novy-Marx and Velikov, table 3
-status: approved
+status: loaded
 decision: "Head, 30 Dec 2026: approved; open licence, 51 MB, only turnover and number of names are read."
 date: 2026-12-30

@@ -52,3 +52,14 @@ Left: the desk's other price set (another vendor, February 2016 to December 2021
 - 365 lines of Sharadar were claimed twice, mostly old and new symbols of one company in the left set (not looked into). In the file a number is one share, so a double claim there is a fault: step 4 handles it.
 
 **What the rehearsal does not show:** 1999 to 2015, and CRSP itself. CRSP counts the loss on leaving the exchange, we book the last price; that touches the last month only. Shares under a year on file have no first print.
+
+## For a later round
+
+The gate closed on 30 December, so the file was not loaded and no map exists. How to take it up again:
+
+1. **When:** a question needs accounts, market value or another company figure for US shares of 1999 to 2021 **with the vanished ones**, at a month's pace. Not for another way of joining the published signals.
+2. **What to load:** request `ml_osap_firm` holds terms, address and size. The makers let single columns be read: the eight or nine columns of the map and the few that the question needs are enough, not 1.9 GB.
+3. **Order:** steps 1 to 8 above; the bar under "Good enough" comes before any use. `r06_fingerprint.py` has the comparison (`alone`, the loop in `main`); the left side is to be replaced by returns rebuilt from `MomSeasonShort`, the largest day by `MaxRet`.
+4. **What it gives:** the link number of the source to our `sec`, by month; every column of the file on our prices; probably market value through `VolMkt` (unproved).
+5. **What it does not give:** anything fresh. The file comes once a year with ten months' delay and with later corrections in it. A rule built on it needs its own current source before it can run.
+6. The same method finds shares between any two price sets without common names, for example `us_panel` and Sharadar.

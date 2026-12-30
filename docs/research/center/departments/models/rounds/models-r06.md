@@ -1,6 +1,6 @@
 # models-r06: two hundred small truths at once
 
-Stage: `scouting`, opened on 30 December 2026. **No joined figure of the published signals has been computed on this page.**
+Stage: `result_review`, opened on 30 December 2026. The rule stands since dac8dc09, before any joined figure; what came out stands under "Results".
 
 ## What I change after the last feedback
 
@@ -78,6 +78,16 @@ The head's three conditions read with K alone stand beside it.
 **Settled for a second programmer:** the eleven readings at the end of the skeptic's note hold.
 **Looks:** A, B, C and the long line are four rows in the log. Nothing is changed after the figure.
 
+### Settled on 30 December after the turnover file was opened, before any figure of return
+
+The rule was committed at dac8dc09. The file (`next-level/data/osap_costs.md`; only names, dates and turnover read) needs these readings:
+
+1. `turn` counts **one side** (last month's return 74%), so nothing is halved. Middle signal 6.5%, inside the 5 to 20% asked. Each signal gets the mean of ports 1 and 10, 2005 to 2017 (the file ends there), for all years.
+2. 145 signals are found by name. `STreversal` takes `Mom1m` (74%). The five signals of the same calendar month (`MomSeasonShort`, `MomSeason`, `...06YrPlus`, `...11YrPlus`, `...16YrPlus`) are new every month, but the 2020 release renewed them more rarely: they take 74% as well.
+3. Every other missing signal takes the middle figure of its class among those found: renewed monthly and price, trading, options or event; renewed monthly and other; renewed every 3 or 6 months; yearly or rarer. An empty period means monthly.
+4. **After costs, one line:** net = published or delayed return of the book - trading - left x (fee + T-bill) x sum of sizes. `left` is K, the larger of K and 0.55, or 0.25.
+5. In the year's list "36 monthly returns in the 60 months to December" and the size need the same 60 months; a swing with fewer than 36 good months does not occur.
+
 ### What to expect
 
 - The average signal: about 2.3% a year at 8 to 10% swing, ratio 0.25. The book's ratio is that divided by "book's swing over the parts' swing" (0.2 to 0.35): **0.7 to 1.2 before delay and costs.**
@@ -95,12 +105,56 @@ Plan and rehearsal: [`models-r06_map_plan.md`](../notes/models-r06_map_plan.md).
 
 **The map would work.** Rehearsed on two price sets the desk has, with the names hidden: 98.6% of the shares found (97.0% of the vanished, 98.9% of the living), and the 27 matches under another symbol agree in the largest day of every matched month as well, so there it is most likely the symbol that differs.
 
-## Part 3: the card
+## Part 3: the card (expectations written before the figure)
 
 `ml_signal_crowd`. In short: neutral, a dollar on each side, 1 to 5 points a year over T-bills in 2005 to 2021, fully paid half of that; since T-bills pay 3.8% about -1.6 to +2.5. Long only: the market plus 0 to 2 points. Chance to end as Passed: about 3 in 100 (judgement). And a running book would lack fresh signals: the file comes once a year.
 
-## Advice of the lead
+## Results (30 December 2026, one run)
 
-1. Approve `ml_osap_costs`, commit the rule, say "go": the figure costs minutes and answers what nobody here has asked.
-2. Hold `ml_osap_firm` until the answer. If "closed", the round ends as a useful negative.
-3. If it opens, the first work is not the test but variant C: what can be computed afresh each month from filings and prices, or there is nothing to run.
+**The gate is closed.** All conditions fail on form A, the last one even with the kindest assumption about cancelling. Note [`models-r06_quant.md`](../notes/models-r06_quant.md), figures `notes/r06_gate1.json`.
+
+| Ratio, published timing / a day later | asked | A equal shares | B shrunk mean and variance | C accounts, price, trading |
+|---|---|---|---|---|
+| before costs, 2005-2021 | 1.0 | 0.73 / **0.62** | 1.36 / 1.02 | 0.61 / 0.53 |
+| before costs, 2013-2021 | 0.75 | 0.79 / **0.66** | 1.12 / 0.77 | 0.66 / 0.57 |
+| before costs, 2017-2021 | | 0.24 / 0.09 | 0.39 / 0.06 | 0.18 / 0.10 |
+| after trading alone, a day later | | 0.44 | 0.68 | 0.40 |
+| after all costs, a day later: K / 0.55 left / 0.25 left | 0.7 | **0.00 / -0.22 / 0.14** | 0.30 / -0.38 / 0.19 | -0.03 / -0.17 / 0.14 |
+| a dollar on each side, after costs with K: a year over T-bills, largest loss | | 0.6%, 28% | 2.7%, 32% | 0.4%, 28% |
+| fully paid: the same | | 0.3%, 15% | 1.3%, 18% | 0.2%, 15% |
+
+"After costs" is an estimate everywhere: spreads are interpolated, the fee is assumed, the dollars left after cancelling were never seen.
+
+**What the signals are worth together:** the average signal has a ratio of 0.18 before costs, all together 0.73. **More, but only as calm:** the swing falls from 10% to 2.4%, a dollar in the book earns no more than a dollar in one signal. After costs between -0.2 and 0.15 is left, which cannot be told from zero.
+**It is uneven.** 2008 and 2021 give 18 of 30 points; 2017 to 2020 lost in every form. 95% range of the 0.62 with blocks of six months: 0.02 to 1.22, so a true 1.0 before costs is not excluded. That does not save the book: the costs decide.
+
+**Form C, the only one that could run:** 0.61 and 0.53 before costs, nothing after them. It hardly differs from A (their months move together at 0.96), so analysts' estimates, options and holdings are not what is missing. It does not show that the desk could compute these signals itself.
+
+**Form B does not reopen the round.** It is a broad book (39 to 91 signals' worth, largest share 5.6%) and meets both conditions before costs. But a day's delay and trading alone bring it to 0.68 before a dollar is borrowed, and since 2017 it has earned next to nothing before any cost. It passes 0.7 a day later only on a fund's terms: half the spread, a fee of 0.35% and interest on the short money.
+
+**Long sides against the market:** +0.4 points a year before costs, -0.1 after them; a day later +0.3 and -0.2. As `eq_composite` had warned.
+
+## The skeptic on the result
+
+"Closed" stands ([note](../notes/models-r06_skeptic_result.md)). No error found that pushes A down. In hindsight A reaches 0.99 without the whole of 2009, still under 1.0. He corrected three wordings, taken over here: the range (wider with blocks), "four times the ratio" instead of "four times as good", B since 2017. The lead recomputed ranges, spans and trading costs from the saved months: the same.
+
+## The recomputation
+
+`rc-checker` rebuilt form A from the text with own code and fixed his figures at 17:13, five minutes before the real run ([note](../notes/models-r06_checker.md)). Months before costs, K and dollars short agree to the last digit, returns after costs within 0.0005 points a year. He asked two things the text left open (month of the names in K, measure of the largest loss); neither moves the answer.
+
+## What the next round should do
+
+1. **Not load the firm-level file for this idea.** Better cancelling cannot save a book that has 0.44 after trading alone.
+2. Not join published signals again in another way on these years: three forms are on record, and the kindest has faded.
+3. What a neutral book of US shares needs is written down now: about 1.1 to 1.3 before costs, a day later. The short side costs a private account 2.4 points a year for each dollar short, before any gain (more since 2022, when T-bills pay 3.8%).
+4. **Keep the map** ([plan](../notes/models-r06_map_plan.md), "For a later round"): it is the way to accounts and market values for shares that have vanished, whenever a question needs them and not a list of signals.
+
+## Feedback of the head
+
+**Verdict, 30 December 2026: useful negative.** Gate 1 closed by the rule written before the figure.
+
+- *Good:* a gate that costs minutes stood before a load of 1.9 GB and weeks of work; the rule asked for a day's delay both ways and for three answers instead of one, because the lead knew what the portfolios cannot show. The form that would have tempted (B, 1.36 before costs) is taken apart on the page: a day later and after trading it is under the bar, and since 2017 there is nothing.
+- *Weak:* what is left of the dollars short after positions cancel stays an estimate; here it did not matter.
+- *What stands for all departments:* 175 published signals together leave nothing after costs since 2005, and next to nothing before costs since 2017. With `models-r05` this closes US shares ranked by anything published, by price or by accounts, for this desk. Matching firm files by the fingerprint of returns works (98.6% found in the rehearsal) and is kept.
+- *Where next:* the department rests, but for the January fit.
+- *Where not:* a fourth way of joining these signals.

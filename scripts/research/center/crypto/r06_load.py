@@ -45,6 +45,7 @@ TRIAL_N, TRIAL_A_THIRD = 20, 6
 PAUSE_FROM = dt.datetime(2027, 1, 1, 12, tzinfo=dt.UTC)  # the January fit: the head's word after it
 SPARE_GB = 3.0  # above the desk's floor of free disk, for one zip and its table
 CHUNK = 1_000_000
+SHIFTS = (-250, -100, 0, 100, 250)  # ms added to the quotes' times; positive: the quotes come later
 
 COLUMNS = {  # published names, in published order; older files have no header line
     "aggTrades": [
@@ -151,6 +152,14 @@ def reduced_path(root: Path, key: str) -> Path:
 # ---------------------------------------------------------------- reading a zip
 
 
+def header(body: bytes) -> list[str] | None:
+    """The first line of the CSV if it is a header line, else None."""
+    with zipfile.ZipFile(io.BytesIO(body)) as z:
+        with z.open(z.namelist()[0]) as fh:
+            first = fh.readline().decode("ascii").strip().split(",")
+    return None if first[0].isdigit() else first
+
+
 def chunks(body: bytes, kind: str, rows: int = CHUNK):
     """The one CSV of a zip in pieces, under the published names, with or without a header line."""
     names = COLUMNS[kind]
@@ -217,7 +226,7 @@ def write_reduced(kind: str, body: bytes, part: Path, day: str, rows: int = CHUN
     start = int(pd.Timestamp(day, tz="UTC").timestamp() * 1000)
     tcol = "time" if kind == "aggTrades" else "transaction_time"
     s = {"rows_zip": 0, "rows": 0, "out_of_order": 0, "outside_day": 0, "not_positive": 0}
-    s |= {"id_repeats": 0, "id_down": 0, "id_missing": 0}
+    s |= {"id_repeats": 0, "id_down": 0, "id_missing": 0, "header": header(body)}
     if kind == "bookTicker":
         s |= {"crossed": 0, "locked": 0, "event_out_of_order": 0}
     last_t = last_id = last_e = before = None
@@ -374,7 +383,9 @@ def room(root: Path) -> None:
         raise Stop(f"{free:.1f} GB free: the disk rule would be broken")
 
 
-def load(root: Path, draw: pd.DataFrame, step: str, http=None, say=print, after_fit=False) -> dict:
+def load(
+    root: Path, draw: pd.DataFrame, step: str, http=None, say=print, after_fit=False, limit=None
+) -> dict:
     root = Path(ca.check_root(root))
     existing = root if root.exists() else root.parent.parent
     if not rc.disk(10, existing)["ok"]:
@@ -384,14 +395,15 @@ def load(root: Path, draw: pd.DataFrame, step: str, http=None, say=print, after_
         raise Stop("the server refused an earlier run (refused.txt): not tried again")
     if step == "all":
         gate = root / "check.json"
-        if not gate.exists() or not json.loads(gate.read_text())["trial"]["passed_b"]:
-            raise Stop("`all` only after the trial is loaded and `check` passed test (b)")
+        passed = json.loads(gate.read_text()).get("trial", {}) if gate.exists() else {}
+        if not all(passed.get(k) for k in ("passed_b", "passed_c", "passed_d")):
+            raise Stop("`all` only after the trial is loaded and `check` passed tests (b) to (d)")
     http = http or Http(RPS)
     counts = dict.fromkeys(("new", "kept", "missing", "bad_checksum", "failed"), 0)
     with open(root / "lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)  # one loader, one connection
         ledger = ca.Ledger(root)
-        days, bad = step_days(draw, step), 0
+        days, bad = step_days(draw, step).iloc[:limit], 0
         for n, x in enumerate(days.itertuples(), 1):
             for kind in KINDS:
                 key = key_of(x.symbol, kind, str(x.day))
@@ -429,17 +441,70 @@ class Bars:
         self.row = {n: i for i, n in enumerate(meta["names"])}
         self.spans = meta["from"]
         self.grid = pd.date_range(end="2025-01-01", periods=self.hi.shape[1], freq="5min")
+        p = d / "quote.npy"
+        self.quote = np.load(p, mmap_mode="r") if p.exists() else None
+
+    def value(self, symbol: str, day: str):
+        """Traded value of the 288 bars in the store, or None."""
+        at = self._at(symbol, day)
+        return None if at is None or self.quote is None else np.array(self.quote[at])
 
     def day(self, symbol: str, day: str):
         """(high, low) of the 288 bars that end from 00:05 to 24:00, or None."""
+        at = self._at(symbol, day)
+        return None if at is None else (np.array(self.hi[at]), np.array(self.lo[at]))
+
+    def _at(self, symbol: str, day: str):
         a = pd.Timestamp(day)
         for name, first, last in self.spans.get(symbol, [0, []])[1]:
             if pd.Timestamp(first) <= a + pd.Timedelta("1D") and pd.Timestamp(last) >= a:
                 i = self.grid.get_indexer([a + pd.Timedelta("5min")])[0]
                 if i >= 0 and name in self.row:
-                    r = self.row[name]
-                    return np.array(self.hi[r, i : i + 288]), np.array(self.lo[r, i : i + 288])
+                    return self.row[name], slice(i, i + 288)
         return None
+
+
+def in_time_order(quotes: pd.DataFrame) -> pd.DataFrame:
+    """The quotes by transaction time, published order kept within a millisecond; no copy when the
+    file is already in that order (the largest days hold tens of millions of rows)."""
+    if quotes.transaction_time.is_monotonic_increasing:
+        return quotes
+    return quotes.sort_values("transaction_time", kind="stable")
+
+
+def unit_of_quoted(trades: pd.DataFrame, quotes: pd.DataFrame) -> dict:
+    """Unit of the quoted quantity. A case: a sellers' trade at the best bid shown just before, the
+    first quote of its millisecond or later shows a lower bid, and no other sellers' trade lies
+    between those two quotes (both ends included); buyers mirrored. Share of cases whose quantity
+    is the quantity that was shown, and the middle of trade over shown."""
+    q = in_time_order(quotes)
+    tt = q.transaction_time.to_numpy()
+    sold = trades.buyer_is_maker.to_numpy()
+    out = {}
+    for name, mine, px, size, sign in (
+        ("sellers", sold, "bid_price", "bid_qty", 1),
+        ("buyers", ~sold, "ask_price", "ask_qty", -1),
+    ):
+        t = trades.time.to_numpy()[mine]
+        price, qty = trades.price.to_numpy()[mine], trades.quantity.to_numpy()[mine]
+        order = np.argsort(t, kind="stable")
+        t, price, qty = t[order], price[order], qty[order]
+        nxt = np.searchsorted(tt, t, side="left")
+        i = np.flatnonzero((nxt > 0) & (nxt < len(tt)))
+        before, after = nxt[i] - 1, nxt[i]
+        best, shown = q[px].to_numpy(), q[size].to_numpy()
+        alone = (
+            np.searchsorted(t, tt[after], side="right") - np.searchsorted(t, tt[before], "left")
+        ) == 1
+        hit = np.isclose(price[i], best[before], rtol=1e-9, atol=0)
+        gone = sign * (best[after] - best[before]) < 0
+        case = alone & hit & gone
+        ratio = qty[i][case] / shown[before][case]
+        out[f"{name}_cases"] = int(case.sum())
+        equal = np.isclose(ratio, 1, rtol=1e-9, atol=0)
+        out[f"{name}_qty_equal"] = float(equal.mean()) if len(ratio) else float("nan")
+        out[f"{name}_qty_ratio"] = float(np.median(ratio)) if len(ratio) else float("nan")
+    return out
 
 
 def bar_equality(trades: pd.DataFrame, day: str, stored) -> dict:
@@ -460,10 +525,18 @@ def bar_equality(trades: pd.DataFrame, day: str, stored) -> dict:
     }
 
 
+def value_ratio(trades: pd.DataFrame, stored) -> dict:
+    """Price times quantity of the day's trades over the store's traded value: 1 when the quantity
+    is in coins of the contract's name."""
+    total = np.nansum(stored) if stored is not None else 0
+    mine = float((trades.price * trades.quantity).sum())
+    return {"value_ratio": mine / float(total) if total else float("nan")}
+
+
 def at_best(trades: pd.DataFrame, quotes: pd.DataFrame) -> dict:
     """By quantity: sellers' trades at or below the best bid shown just before (strictly earlier
     transaction time), buyers' at or above the best offer."""
-    q = quotes.sort_values("transaction_time", kind="stable")
+    q = in_time_order(quotes)
     at = np.searchsorted(q.transaction_time.to_numpy(), trades.time.to_numpy(), side="left") - 1
     seen = at >= 0
     price, qty = trades.price.to_numpy()[seen], trades.quantity.to_numpy()[seen]
@@ -476,13 +549,64 @@ def at_best(trades: pd.DataFrame, quotes: pd.DataFrame) -> dict:
     return out
 
 
+def clock(trades: pd.DataFrame, quotes: pd.DataFrame) -> dict:
+    """Test (d): the quotes' times shifted by SHIFTS ms (positive: the quotes come later). By
+    quantity, the share of the sellers' trades at the best bid shown just before (exact), and at or
+    below it (beyond); buyers' at the offer. All shifts are counted on the same trades. Also: how
+    often a millisecond with a trade also holds a change of the quotes."""
+    q = in_time_order(quotes)
+    tt, t = q.transaction_time.to_numpy(), trades.time.to_numpy()
+    seen = t - max(SHIFTS) > tt[0]
+    price, qty = trades.price.to_numpy()[seen], trades.quantity.to_numpy()[seen]
+    sold = trades.buyer_is_maker.to_numpy()[seen]
+    bid, ask = q.bid_price.to_numpy(), q.ask_price.to_numpy()
+    out = {}
+    for s in SHIFTS:
+        at = np.searchsorted(tt, t[seen] - s, side="left") - 1
+        for name, side, best, sign in (
+            ("sellers", sold, bid[at], -1),
+            ("buyers", ~sold, ask[at], 1),
+        ):
+            exact = np.isclose(price, best, rtol=1e-9, atol=0)
+            total = qty[side].sum()
+            for how, hit in (("exact", exact), ("beyond", exact | (sign * (price - best) > 0))):
+                v = float(qty[side & hit].sum() / total) if total else float("nan")
+                out[f"{name}_{how}_{s}"] = v
+    both = np.isin(t, tt)
+    out["ms_with_both"] = float(np.isin(np.unique(t), tt).mean())
+    out["qty_in_such_ms"] = float(trades.quantity.to_numpy()[both].sum() / trades.quantity.sum())
+    return out
+
+
+def clock_verdict(x: pd.DataFrame) -> dict:
+    """The middle coin-day of each shift; fail if a shift other than 0 is over 2 points better."""
+    out, passed = {}, len(x) > 0
+    for name in ("sellers", "buyers"):
+        for how in ("exact", "beyond"):
+            v = {s: float(x[f"{name}_{how}_{s}"].median()) if len(x) else np.nan for s in SHIFTS}
+            out[f"{name}_{how}"] = v
+        v = out[f"{name}_exact"]
+        passed &= bool(max(v[s] for s in SHIFTS if s) - v[0] <= 0.02)
+    return out | {"passed": passed}
+
+
 def verdict(rows: list[dict]) -> dict:
-    """The limits of the plan over a set of coin-days."""
+    """The limits of the plan over a set of coin-days. (b) and (d) are taken over the coin-days that
+    pass (a) and (c)."""
     x = pd.DataFrame(rows)
     out_a = [f"{r['day']} {r['symbol']}" for r in rows if not r["bars_equal"] >= 0.99]
     holes = [f"{r['day']} {r['symbol']}" for r in rows if r["hole_s"] > 600]
-    sellers, buyers = float(x.sellers.median()), float(x.buyers.median())
+    kept = x[(x.bars_equal >= 0.99) & (x.hole_s <= 600)]
+    sellers, buyers = float(kept.sellers.median()), float(kept.buyers.median())
+    d = clock_verdict(kept)
     return {
+        "clock_median": d,
+        "passed_d": d["passed"],
+        "median_unit": {
+            c: float(kept[c].median())
+            for c in kept
+            if c.endswith(("_cases", "_qty_equal", "_qty_ratio"))
+        },
         "coin_days": len(rows),
         "median_sellers_at_bid": sellers,
         "median_buyers_at_ask": buyers,
@@ -506,12 +630,18 @@ def check(root: Path, store: Path, draw: pd.DataFrame, say=print) -> dict:
             open_.append(i)
             continue
         t = pd.read_parquet(reduced_path(root, keys["aggTrades"]))
-        q = pd.read_parquet(reduced_path(root, keys["bookTicker"]))
+        q = pd.read_parquet(
+            reduced_path(root, keys["bookTicker"]), columns=["transaction_time", *QUOTE]
+        )
         st, sq = (ledger.seen[keys[k]]["stats"] for k in KINDS)
         stored = bars.day(x.symbol, day)
         r = {"day": day, "symbol": x.symbol, "third": x.third, "trial": i in trial}
         r |= bar_equality(t, day, stored) if stored else {"bars_equal": float("nan")}
-        r |= at_best(t, q)
+        r |= at_best(t, q) | clock(t, q) | value_ratio(t, bars.value(x.symbol, day))
+        r |= unit_of_quoted(t, q)
+        r |= {"update_id_repeats": sq["id_repeats"], "update_id_down": sq["id_down"]}
+        r |= {"trade_id_down": st["id_down"], "outside_day": st["outside_day"] + sq["outside_day"]}
+        r |= {"rows_trades": st["rows_zip"], "rows_quotes": sq["rows_zip"], "changes": sq["rows"]}
         r |= {"hole_s": sq["hole_ms"] / 1000, "crossed": sq["crossed"], "locked": sq["locked"]}
         r |= {"late_trades": st["out_of_order"], "late_quotes": sq["out_of_order"]}
         r |= {"late_events": sq["event_out_of_order"], "id_missing": st["id_missing"]}
@@ -521,7 +651,7 @@ def check(root: Path, store: Path, draw: pd.DataFrame, say=print) -> dict:
     if not rows:
         say("no coin-day with both files")
         return {}
-    say(pd.DataFrame(rows).round(4).to_string(index=False))
+    show(rows, say)
     out = {"not_loaded": len(open_), "rows": rows, "all": verdict(rows)}
     first = [r for r in rows if r["trial"]]
     if first:
@@ -534,6 +664,48 @@ def check(root: Path, store: Path, draw: pd.DataFrame, say=print) -> dict:
     part.write_text(json.dumps(out, indent=1), encoding="utf-8")
     part.replace(root / "check.json")
     return out
+
+
+def show(rows: list[dict], say=print) -> None:
+    x = pd.DataFrame(rows)
+    x["coin_day"] = x.day + " " + x.symbol
+    pd.set_option("display.width", 250)
+    tables = {
+        "(a) to (c)": [
+            "third",
+            "trial",
+            "bars_equal",
+            "bars_only_files",
+            "bars_only_store",
+            "sellers",
+            "buyers",
+            "hole_s",
+        ],
+        "data": ["rows_trades", "rows_quotes", "changes", "value_ratio", "trades_without_quote"],
+        "faults": ["id_missing", "id_repeats", "trade_id_down", "update_id_repeats"],
+        "faults, more": [
+            "update_id_down",
+            "late_trades",
+            "late_quotes",
+            "late_events",
+            "outside_day",
+            "not_positive",
+            "crossed",
+            "locked",
+        ],
+        "one millisecond": ["ms_with_both", "qty_in_such_ms"],
+        "unit of the quoted quantity": [
+            f"{n}_{c}" for n in ("sellers", "buyers") for c in ("cases", "qty_equal", "qty_ratio")
+        ],
+    }
+    for name, cols in tables.items():
+        say(f"\n{name}")
+        say(x[["coin_day", *cols]].round(4).to_string(index=False))
+    for name in ("sellers", "buyers"):
+        for how in ("exact", "beyond"):
+            say(f"\n(d) {name}, {how}: quotes shifted in ms (positive = the quotes come LATER)")
+            cols = {f"{name}_{how}_{s}": f"{s:+d}" for s in SHIFTS}
+            say(x[["coin_day", *cols]].rename(columns=cols).round(4).to_string(index=False))
 
 
 def status(root: Path, draw: pd.DataFrame, say=print) -> None:
@@ -572,6 +744,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("step", choices=["trial", "all", "check", "status"])
     ap.add_argument("--after-fit", action="store_true", help="on the head's word after 1 January")
+    ap.add_argument("--limit", type=int, help="only the first N coin-days of the step")
     a = ap.parse_args(argv)
     store, draw = default_store(), pd.read_csv(DRAW)
     root = store / "ext" / "cr_binance_trades"
@@ -581,7 +754,7 @@ def main(argv=None) -> int:
         elif a.step == "status":
             status(root, draw)
         else:
-            load(root, draw, a.step, after_fit=a.after_fit)
+            load(root, draw, a.step, after_fit=a.after_fit, limit=a.limit)
     except Stop as e:
         print(f"STOP: {e}")
         return 1

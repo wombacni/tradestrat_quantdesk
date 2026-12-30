@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 6 (head, 30 December 2026): the department rests.** 175 published stock signals joined (`ml_signal_crowd`): ratio 0.62 before costs a day later, nothing after costs, next to nothing before costs since 2017. US shares ranked by published signals, one by one or together, are closed. What stays: the January fit, and the fingerprint map (`models-r06_map_plan.md`).
+
 **Round 6 (head, 30 December 2026): two hundred small truths at once.** Of 176 published stock signals about as many beat the market after 2005 as chance would give (`x_published_single_signals`): one by one they are dead. Nobody here has asked what they are worth TOGETHER (`idea_w4_13`, refused on paper). Signals that each earn little and hardly move together can make a calm book, and accounts, results, estimates and payouts know what prices do not: `models-r05` closed ranking by price alone, not this.
 What stood in the way was a map: the firm-level file of Open Source Asset Pricing (209 signals by month and CRSP number, CC BY 4.0, 1.93 GB, never loaded) has no tickers and no prices. Since 29 December the store has prices of all US shares from 1998 with the vanished ones. **The file holds signals that are made of past prices (12-month return and others): they are a fingerprint, and a share can be found by its fingerprint.**
 

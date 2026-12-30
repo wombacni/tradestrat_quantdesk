@@ -210,6 +210,23 @@ The point estimate is judged, the range stands in the same line. If F5 alone met
 
 **Who:** `rc-skeptic` on this plan; `rc-data` loads after his "run"; `rc-quant` builds, tests on made-up quotes first; `rc-checker` recomputes theta and the figure from this section alone.
 
+### Trial, and what was settled before any figure (30 December 2026)
+
+**All four limits hold on all 20 coin-days** ([data sheet](../../../../next-level/data/cr_binance_trades.md)): bars equal the store; 99.9 and 99.8% of sellers' and buyers' trades at or beyond the best price shown just before; longest hole 18 seconds; shift 0 fits best (71 against at most 57%).
+*Looked at by the lead besides, no cost in it:* of the first trades of a sweep 97.5% print exactly at the best price shown just before; at shifts of 1 to 50 milliseconds nothing fits better. The rest of the 29% are large orders that eat several prices. Jumps over 1% between two trades (16 on 4 of 20 coin-days) lie in fast moves; in nearly all of them the quotes had followed a second later.
+
+**Quant and checker wrote their readings before any figure; for the headline they agree.** Left as they are, to be seen in the comparison: H1 also for the kinder bound (checker) or not (quant); F5 moves only when the best price has passed ours (checker) or at any difference (quant).
+**Settled by the lead:** H3 uses the full difference between the hour (the wanted side) and all others, as the words say; dearest = headline plus the larger of the two, never less. The bar of the small third stays 6.8 as written (4.3 unrounded; 6.7 with the rounded one).
+
+**Condition 4 hangs on a reading, and its figures are known, since they need bars only.**
+| "Largest single loss while an order rests", bar 1% of the capital | Largest | |
+|---|---|---|
+| the order until 02:00, filled or not (the quant's reading, written before he looked) | **1.62%** | **not met** |
+| only as long as it is not filled | 0.41% | met |
+
+The first is a purchase of 13 May 2022, filled at its limit, after which the coin fell 72% within the hour; an order at the market would have lost practically the same. **The harsher reading stands in the program, and I do not change it, having seen both.** The head decides which one he meant. The other half (one wait, bar 5%): 1.75%, met.
+Condition 3: 100 of 100 cases at USD 1,000, 92.7 at 5,000, bar 90: met.
+
 ## The gate, before any figure
 
 1. **Cost:** all-in cost of the ranking's own orders by the *queue* reading at most **4.3 bp a trade** (edge at 2024's strength at least twice the cost), in the whole and in two of three thirds, edge taken by third.

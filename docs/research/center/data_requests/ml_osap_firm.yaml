@@ -13,6 +13,6 @@ point_in_time: >
   Signals are dated to the month end at which they could be used by the papers' own rules. Accounts, estimates and industry codes are those of today's files, so later corrections are in it.
 dead_names: yes, all CRSP shares by permanent number, no symbols, no prices, no returns; Price, Size and last month's return are left out
 second_source: ext/sharadar/panel; momentum and nearness to the high computed afresh from our own prices
-status: requested
-decision: "Head, 30 Dec 2026: waits for the answer of gate 1; loaded only if it reads open or hangs on the cancelling."
+status: refused
+decision: "Head, 30 Dec 2026: not needed, gate 1 closed; better cancelling cannot save a book that has 0.44 after trading alone. The way to match it to our prices is written down in models-r06_map_plan.md."
 date: 2026-12-30

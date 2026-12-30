@@ -290,3 +290,77 @@ def test_check_and_the_gate_before_all(tmp_path):
     assert out["trial"]["complete"] and not out["trial"]["passed_b"]
     assert out["trial"]["fall_out"] == [f"{DAY} AAAUSDT"]
     assert json.loads((root / "check.json").read_text())["trial"]["passed_b"] is False
+
+
+def clocked(offset: int):
+    """The bid steps every second; each sale prints `offset` ms after a step at the price that held
+    on the other side of it, as if the quotes' times were off by that much."""
+    at = [T0 + 1000 * k for k in range(1, 40)]
+    bid = [100.0 + k % 2 for k in range(len(at))]
+    q = pd.DataFrame({"transaction_time": at, "bid_price": bid, "ask_price": np.add(bid, 5)})
+    true = bid[:-1] if offset > 0 else bid[1:]
+    when = at[1:]
+    t = pd.DataFrame({"time": np.add(when, offset), "price": true, "quantity": 1.0})
+    t["buyer_is_maker"] = True
+    return t, q
+
+
+@pytest.mark.parametrize("offset, late", [(50, True), (-50, False)])
+def test_clock_shift_and_its_sign(offset, late):
+    t, q = clocked(offset)
+    x = pd.DataFrame([L.clock(t, q)])
+    d = L.clock_verdict(x.assign(**{c: 0.0 for c in x if c.startswith("buyers")}))
+    v = d["sellers_exact"]
+    assert v[0] == 0.0 and not d["passed"]
+    best = [s for s in L.SHIFTS if v[s] == 1.0]
+    assert best and all((s > 0) == late for s in best)  # quotes stamped early need a later time
+
+
+def test_clock_passes_when_nothing_is_off():
+    t, q = clocked(500)
+    t["price"] = q.bid_price[1:].to_numpy()  # what holds 500 ms after the step
+    x = pd.DataFrame([L.clock(t, q)])
+    assert L.clock_verdict(x)["sellers_exact"][0] == 1.0
+    assert x.ms_with_both[0] == 0.0
+
+
+def test_a_millisecond_with_both_is_counted():
+    t, q = clocked(500)
+    t.loc[0, "time"] = q.transaction_time[1]
+    assert L.clock(t, q)["ms_with_both"] == pytest.approx(1 / 38)
+
+
+def test_b_is_taken_over_the_coin_days_that_pass_a_and_c():
+    t, q = clocked(500)
+    good = {"day": DAY, "symbol": "A", "bars_equal": 1.0, "hole_s": 1.0, "sellers": 0.95}
+    good |= {"buyers": 0.95} | L.clock(t, q)
+    bad = good | {"symbol": "B", "bars_equal": 0.5, "sellers": 0.0, "buyers": 0.0}
+    out = L.verdict([good, bad, bad | {"symbol": "C"}])
+    assert out["passed_b"] and out["median_sellers_at_bid"] == 0.95
+    assert out["fall_out"] == [f"{DAY} B", f"{DAY} C"]
+
+
+@pytest.mark.parametrize("factor", [1.0, 1000.0])
+def test_unit_of_the_quoted_quantity(factor):
+    q = pd.DataFrame(
+        {
+            "transaction_time": [T0, T0 + 100, T0 + 200, T0 + 300],
+            "bid_price": [100.0, 99.0, 99.0, 98.0],
+            "bid_qty": [5.0, 7.0, 6.0, 1.0],
+            "ask_price": [101.0, 101.0, 101.0, 101.0],
+            "ask_qty": [1.0, 1.0, 1.0, 1.0],
+        }
+    )
+    t = pd.DataFrame(
+        {
+            "time": [T0 + 100, T0 + 250, T0 + 280],
+            "price": [100.0, 99.0, 99.0],
+            "quantity": np.multiply([5.0, 2.0, 4.0], factor),
+            "buyer_is_maker": True,
+        }
+    )
+    out = L.unit_of_quoted(t, q)
+    # the first trade empties the bid of 100 alone; the two later ones share one window
+    assert out["sellers_cases"] == 1 and out["buyers_cases"] == 0
+    assert out["sellers_qty_ratio"] == factor
+    assert out["sellers_qty_equal"] == (1.0 if factor == 1 else 0.0)
