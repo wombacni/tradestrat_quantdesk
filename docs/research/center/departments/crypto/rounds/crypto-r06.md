@@ -115,6 +115,45 @@ Cost = what is paid beyond the reference, signed by the side, plus the fee.
 
 **If it stops:** screen, draft entry, `cr_patient_day_rank` closed with it, nothing loaded. **If it passes:** back to the head, skeptic on step 1 before anything is loaded.
 
+## Result of step 0 (30 December 2026)
+
+**It passes by its rule: all six forms cost less than 4.8 bp a trade by the kind reading. By the strict reading none does.** 51,827 orders. Program and checker, written apart, agree on the six deciding figures to two decimals.
+Tables [`crypto-r06_step0.txt`](../notes/crypto-r06_step0.txt), readings [`crypto-r06_step0_build.md`](../notes/crypto-r06_step0_build.md), recomputation [`crypto-r06_checker.md`](../notes/crypto-r06_checker.md).
+
+| bp a trade, all in (hurried: 6.6) | F1, 30 min | F2, 1 h | F3, 2 h | F4, 4 h | F5, 1 h renewed | F6, last close |
+|---|---|---|---|---|---|---|
+| **Kind: a touch fills (decides)** | 3.4 | 3.3 | 3.3 | 3.4 | 3.2 | 2.2 |
+| Strict: traded through; checker, quant | 5.9; 6.2 | 5.9; 6.2 | 6.0; 6.3 | 6.0; 6.3 | 5.7; 6.1 | 5.5; 5.1 |
+| Filled, kind; strict | 97%; 94% | 98%; 95% | 98%; 96% | 99%; 97% | 100% | 100%; 98% |
+| Kind in 2022, 2023, **2024** | 2.6, 3.3, **4.3** | 2.9, 3.2, **3.9** | 3.0, 3.2, **3.8** | 2.9, 3.5, **3.6** | 2.9, 3.0, **3.5** | 2.1, 2.0, **2.4** |
+
+The two strict rows differ by one reading: an order that opens beyond its limit pays the open (checker) or the limit (quant). The plan was silent.
+
+**What it means, and it is less than the word "passes":**
+- **The saving is the fee.** With F2, 2.9 of the 3.3 bp saved are the lower fee; the price itself improves by 0.4.
+- **The kind reading contains something that cannot happen.** 21% of the trading in F1 to F5 opens beyond its limit and is filled there for 2 bp. Such an order takes, or is refused. Charged as taking it adds about **1.0 bp** (the quant's arithmetic, no run): F1 to F5 then stand at 4.2 to 4.4, **on the gate of 4.3 before any queue is counted.**
+  In F6 it is 30% (strictly beyond) to 70% (also exactly at the limit), 1.4 to 3.3 bp more.
+- **Kind and strict differ by 2.2% of the orders** (F2): touched, never traded through. Each costs about 115 bp if it was not filled, because the price then ran away. The gate is met only if the truth lies in the lowest 35 to 39% of the way from kind to strict; at the cost and turnover of 2024, the year whose edge is used, in the lowest 22%. For F5 47 and 41%.
+- **Edge over cost in 2024, F2:** 2.3 kind, about 1.8 with the taking orders charged, 1.4 strict.
+
+**By the wish: a split has nothing to win.** Kind, F2: strong wishes 3.3 bp (35% of the trading), weak openings 3.4 (23%), closings 3.3 (42%), small adjustments 3.9 to 4.3 (0.5%); hurried 6.6 for each. The strong ones do not run away more than the weak ones, so "patient for the small, hurried for the strong" only adds fees.
+The best split with hindsight is F6 for all, 2.2 bp: no split. By group only the kind reading was computed.
+
+**Net position after one hour (F2, kind).** On the ten wildest days 0 on five, 2 to 9% of the capital on four, and **36% long on 27 January 2022**: the mean coin fell 4.2% in the hour, all 23 purchases were filled, 12 of 21 sales were not. At most 1.5% of the capital in that hour. It is the largest of all days. On the ten days the uneven part always stood on the wrong side. By the strict reading it was not computed; fewer fills probably make it larger.
+
+**Left out:** 130 orders, 0.2% of the trading, 75 of them in the two holes of 2022. **My count of 46,934 was without 5,023 small adjustments;** all orders are 51,957.
+
+**Checked by the lead:** both programs' readings, the one gap between them, 27 tests run again (green). No skeptic yet, by the head's order.
+
+## What step 0 changes in step 1 (proposal, no trade seen; the gate stays)
+
+**My step 1 was built wrong for the question that is left.** Everything now hangs on orders that are touched and not traded through. At the ranking's five hours the days with true quotes hold about **28** of them: no answer.
+1. **Load only the 126 coin-days with quotes** (trades 0.3 GB, quotes 3.0 GB, instead of 6.6): 21 days, 85 contracts, May 2023 to March 2024.
+2. **Place a purchase and a sale every five minutes** of those days instead of five times: about 70,000 orders, some 1,500 touched only, in overlapping hours. They answer one thing: what share of them does the queue fill, and does it differ when the price then runs away?
+3. **An order that would trade at once** rests at the true best price instead, as the plan of step 1 already says.
+4. That share is put on the ranking's own orders of all days. Forms: F2 (main) and F5.
+5. *Weak:* ten months, one market phase, no 2022, and nobody's own fill. Those ahead who cancel are not seen.
+
 ## The gate, before any figure
 
 1. **Cost:** all-in cost of the ranking's own orders by the *queue* reading at most **4.3 bp a trade** (edge at 2024's strength at least twice the cost), in the whole and in two of three thirds, edge taken by third.
@@ -134,5 +173,7 @@ Missed 1 or 2: closed, no book, 2025 and 2026 stay unread.
 
 ## Lead's advice
 
-**Approve step 0 alone, and load only if it passes.** It is free, light on the machine and uses 46,934 orders. If the head would rather save days before 1 January, trades and quotes can be loaded beside it.
-I would not call this a likely way to a strategy: the known figures put the honest cost between 4.6 and 8.9 bp against a bar of 4.3, and even a pass is confirmed by 23 months only half the time.
+*Before step 0:* approve step 0 alone, load only if it passes. **Word of the head, 30 December 2026:** so ordered.
+
+**After step 0:** the rule says pass, my judgement says barely alive. Odds that the gate is met: 1 in 15 (before: 1 in 12). A pass would still be confirmed by 23 new months only half the time.
+Two honest ways: (a) the small step 1 above, after the skeptic, for a number every coin rule here can use; (b) close both cards now on the arithmetic. **I would take (a),** because it is half the data and ends the question for all coin rules, not because I expect the book.
