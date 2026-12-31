@@ -135,3 +135,62 @@ Binding for the plan (one page, before the skeptic):
 5. Account in money, ten places, fully paid, with the market in it: a year, largest loss, SPY beside it. Cost twice beside it.
 6. Special dividends marked and out; yield cut from the quarter before; ex-day before the pay day; closing prices official.
 7. Words fixed for pass, miss and between, with the smallest effect the sample could see. 2022 to 2026 stay closed whatever comes out; a pass leads to a frozen plan for them, as with every rule from now on (`momentum-r10` has shown why).
+
+## Plan of the look (31 December 2026, no signed move seen; attacked, then released by the head's commit)
+
+Settings `config/research/ca_pay_day.yaml`, program `pay_day.py`, tests `test_pay_day.py`. The head's seven points hold; this says them exactly.
+
+1. **Case.** A cash dividend of a common US share, one line a company (`primary`), paid from 1 October 2019 to 31 December 2021. Pay day = `payable_date` of `ext/alpaca_daily`; on a day without trade the next session. The ex-day lies before it, and `ext/sharadar` knows a dividend of the share within three days of that ex-day.
+   Known when the order is sent: mean dollars of the 20 sessions to two before the pay day at least USD 5 million, price two sessions before at least USD 5. No trade on the day of purchase: no case.
+2. **High yield.** Dividend over the price two sessions before the pay day, at or above the 80% point of all regular dividends whose ex-day lay in the quarter before (same filter, price before the ex-day). Above 10% it falls out. At most ten a day, highest yield first: these are the rule's cases.
+3. **Orders.** Bought in the closing auction of the session before, sold in the closing auction of the pay day. Return = the table's close to close with dividends and splits. A share that ends on that day is booked by its reason (`sharadar_reason_v1`).
+   *Cost of the round trip:* larger of 7 bp and 1 + 50 x root(USD 2,500 in per cent of the usual day). Twice beside it.
+4. **Like shares.** Same filter, last regular ex-day at most 100 days ago with a known pay day, yield above the same cut, no pay day within three sessions, no ex-day on the day. Mean of all of them, at least ten. Lead = return less that mean.
+5. **Windows beside.** The same share ten sessions earlier and later, less the like shares of those days. A window falls out if the share pays within three sessions of it or goes ex within one, because ten sessions before the pay day often is the ex-day. Each window is held against the pay day of the same cases, before cost.
+6. **Error.** Cases equal: whole days as units, about the mean. Days equal: mean of the days' means.
+7. **It goes on only if all six hold:** (1) lead after cost with t of at least 1.645, both ways; (2) at least 10 bp after cost, cases equal; (3) the lead on the pay day beats each window beside by at least half of itself; (4) above zero in 2021, both ways; (5) ten best days at most half of the gain; (6) rule 1 without 15 February to 30 April 2020.
+8. **Shown, decides nothing:** the three sessions after the pay day, spring 2020 alone, each year, all cases and not only ten a day, month's edge, 14th to 16th and other days, the S&P 1500 cases at the official prints of `ext/alpaca_auctions`, the account of ten places at once and twice the cost beside SPY held.
+9. **Words** (split after the skeptic). *Pass:* all six; a frozen plan for 2022 to 2026 comes next, on the head's order. If nothing is left on the days off the month's edge and the 15th, the pass is called an effect of these days. *Miss:* mean after cost at or below zero. *Not told apart from nothing:* above zero, t under 1.645 in one of the two ways. *Between:* t reached, another rule missed. The last three are dropped, each with the largest gain that is not excluded.
+10. **Lock.** No price after 31 December 2021 is kept; of January 2022 only the dates of dividends that went ex in 2021. One run, on the released commit.
+
+**What falls out.** Before: 589 dividends since 2019 unknown to the second vendor, 78 with another amount there. Of 11,396 rows with a pay day in the years: 248 are special dividends and never a case, 4 more fall for a special on the same day, 5 for the ex-day, 3,654 for price, dollars, second line or no trade, 1 for a yield above 10%, 1 for the next ex-day on the pay day, **0 for a missing price or an ending**; 5,960 are the other four fifths.
+**Left: 1,506, of them 1,273 of the rule on 397 days** (53 in 2019, 536, 684); 774 have a window earlier, 1,231 later; 144 like shares in the middle.
+
+**What the six rules can see** (real cases, signs scrambled by day, 500 worlds a line; no mean of the data shown):
+
+| True gain before cost | 0 | 10 | 17.5 | 25 | 35 | 50 bp |
+|---|---|---|---|---|---|---|
+| all six pass, of 100 | 0 | 0 | 0 | 2 | 37 | 92 |
+| rule 1; rule 5 alone | 0; 0 | 5; 0 | 20; 0 | 49; 2 | 87; 43 | 100; 99 |
+| all but rule 5 pass, and the gain is no more bunched than an even one | 0 | 1 | 10 | 27 | 31 | 0 |
+
+Error of the mean 7.5 bp (days equal 9.6): seen 80 times in 100 from about 19 (24) bp after cost.
+
+**One choice for the head, before the release: rule 5.** It measures the size of the gain, not its unevenness: a steady 35 bp puts half of itself into the ten luckiest of 397 days. As it stands a true 25 bp passes 2 times in 100.
+My proposal, in the skeptic's words: with rule 5 alone missed, the look still counts as passed if the part of the ten best days is not above the 95% point of 500 worlds in which the measured mean came evenly on every case. A true 25 bp then passes 29 times in 100, 35 bp 68, no gain at all 0, a gain that just pays the cost about 1.
+In the program: `even_gain_exception` in the settings. **It stands at `false`, the head's own words.** He sets it to `true` in the commit or leaves it; afterwards it does not move.
+
+## The skeptic on the plan
+
+[His note](../notes/cross_asset-r08_skeptic_plan.md): "freeze after four small mends". No look-ahead, no wrong session found. All four are taken:
+1. *Rule 5 alone was an open door* ("the head decides" after the figure). Closed, see above.
+2. *"A lead was seen" came out in 20 of 100 worlds without any gain.* Now "not told apart from nothing".
+3. *Stock dividends stand in the feed as cash* (TR, CBSH, GLPI; eight cases). Amounts are now held against the second vendor, later splits undone: over 3% off falls out. For this the dates and factors of splits after 2021 are read, no price.
+4. *The tests missed 13 of his 19 planted faults.* Eleven tests added, 27 in all. The cases are now stored after everything that can fail.
+
+**To be said beside the result**
+- *Fill:* 779 cases had both official closing prints, no gap over 0.5 bp to our table; USD 2,500 is at most 1.8% of such an auction. The other 501, the thinner names, are unchecked.
+- *Before April 2020* the feed knows 12 to 40% of the pay days, and half of those cases are property trusts. "2019 alone" says nothing.
+- *Month's edge:* 32% of the pay days lie there and none of their windows beside, so rule 3 cannot take such a drift out (about 1 bp by his estimate). Read the line "other days".
+- *Known beforehand:* the feed has no day of announcement; a payment put off after the ex-day would not be seen, most likely in spring 2020.
+- *Renamed companies:* 83% of their dividends are lost, because the feed uses the symbol of the day. 2022 to 2026 would need symbols by date.
+
+**Slips, both without a figure seen.** The skeptic's scripts kept the case table with signed moves in scratch for some minutes; deleted, nothing printed. I ran the whole output once on the real cases with scrambled signs and a planted 40 bp to see that nothing breaks; deleted.
+
+## Word of the head, freeze and run (31 December 2026, 20:50, no signed move seen by anybody)
+
+**Released for one run on the commit that holds this sentence.**
+
+- **`even_gain_exception` is `true`.** Rule 5 was mine and measured the wrong thing; `crypto-r09` had shown it the same evening (ten best days carry half of any steady gain of 10 to 20 bp). The exception comes before any figure, passes no gain at all in 0 of 100, and a pass leads only to a frozen plan for 2022 to 2026, not to a depot. All other rules stay.
+- **Even so the look sees only a good part of the size:** a true 25 bp before cost passes 29 times in 100, 35 bp 68. A miss closes this form; it does not say that nothing happens on the day. The largest gain not excluded stands beside it.
+- The line "other days" (off the month's edge and the 15th) has to stand in the first paragraph of the result, whatever it says.

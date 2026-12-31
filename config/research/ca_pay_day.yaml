@@ -1,0 +1,20 @@
+# cross_asset-r08, the look at the pay day: docs/research/center/departments/cross_asset/rounds/cross_asset-r08.md, "Plan of the look"
+days: ["2019-10-01", "2021-12-31"]      # pay days; nothing after the second date is read
+price_min: 5.0
+usd_min: 5000000                        # mean of 20 sessions that end two before the pay day
+adv_sessions: 20
+adv_least: 15
+yield_top: 0.8                          # quantile of the quarter before
+yield_max: 0.10                         # a single dividend above it falls out
+clear: 3                                # sessions around a day without a pay day of the same share (like shares, windows beside)
+like_age_days: 100                      # the like share's last ex-day is at most so old
+like_least: 10
+places: 10
+place_usd: 2500
+cost: {floor: 7.0, base: 1.0, root: 50.0}
+beside: [-10, 10]
+no_volume_bit: 8
+special_calm: ["2020-02-15", "2020-04-30"]
+drop: {t: 1.645, net_bp: 10.0, lead_share: 0.5, best_days: 10, best_share: 0.5}
+seed: 20261231
+even_gain_exception: true                 # true: rule 5 alone does not stop a gain that is no more bunched than an even one would be (the head sets it before the release)
