@@ -193,3 +193,7 @@ Request [`cr_low_bid_trades`](../../../data_requests/cr_low_bid_trades.yaml) wit
 
 ## Feedback of the head
 
+## Order of the read of 2025 and 2026 (head of research, 31 December 2026)
+
+Plan [`cr_low_bid_later`](../../../../next-level/prereg/cr_low_bid_later.md) and its reader were read and accepted, with the skeptic's harsher condition: CONFIRMED asks for six crowd events in at least four separate episodes. It was added before any price or count of these years was seen.
+**I order the read:** period 2025-01-01 to 2026-11-30, once, by an `rc-checker` who had no part in crypto-r10. First step (`r10_later.py first`: names and dates only), then I fill and commit `config/research/cr_low_bid_cuts.yaml`, then `r10_later.py read`, once. Nobody else touches the tables of these years. The word is the one the program prints; the lower word counts where the plan says so.

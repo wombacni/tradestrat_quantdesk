@@ -1,0 +1,22 @@
+# cr_low_bid_later: the read of 2025 and 2026. Plan: docs/research/next-level/prereg/cr_low_bid_later.md. The rule itself is cr_low_bid.yaml, unchanged.
+periods:
+  proof: ["2023-01-01", "2025-01-01"]     # must give the look of crypto-r10 again
+  read: ["2025-01-01", "2026-12-01"]      # bids from, sales before
+warm_days: 2                               # bars before the period, for the dollars of the 24 hours before
+universe: {file: ext/crypto_archive/plan/universe.csv, sha256: cc452af7283fe1fff494dfe91b18108a3cb0ab426869f0b05aed5a55ee16999b}
+not_a_coin: {file: config/research/crypto_base.yaml, sha256: b4114e565845fdbd620d0e3f71fcdc8748f75a9dc47eafdf3b6e5ada1bfe49ce}   # identity.not_a_coin
+after_first_step: config/research/cr_low_bid_cuts.yaml     # filled by the head from names and dates alone, committed before the read
+silent_days: 5                             # a longer silence: a new contract
+jump: {fold: 3, pause_bars: 12}            # new unit suspected: first price after an hour or more without a trade
+tens: 0.02                                 # or, without a pause, a step within 2% of a power of ten
+at_least_others: 5
+lines: {event_mean: 0.01, best_events: 5, best_crowd_events: 2, largest_loss: 0.5}
+join_days: 7
+lower_end: {bid: 0.05, next_open: 0.025}
+crowd_events: 6
+crowd_episodes: 4                          # of them apart by more than join_days
+refused_under: 0.05                        # first price of the hour this far under the bid: the exchange may refuse the order
+crash: ["2025-10-10", "2025-10-12"]        # fills from, before
+passed: {sharpe: 0.75, sharpe_twice: 0.5, share_of_earlier: 0.5}
+earlier_sharpe: 2.008                      # whole of 2021 to 2024, middle lot, notes/crypto-r10_plan_numbers.txt
+seed: 20261231

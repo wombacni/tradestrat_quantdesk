@@ -1,0 +1,4 @@
+# Filled by the head of research after the first step of cr_low_bid_later (names and dates only) and before the read.
+checked: null            # date and by whom; the read refuses while this is empty
+units: []                # new units: {symbol: XUSDT, back: "2025-01-01 00:00"}: from this bar on it is another contract
+not_coins: []            # names that slipped through the exclusion list, judged by the name alone

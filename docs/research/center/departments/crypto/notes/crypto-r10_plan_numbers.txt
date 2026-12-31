@@ -1,9 +1,13 @@
-half 1: Sharpe ratio above bills, middle of the lots (one in twenty below): bid 2.12 (1.72); bid, cost twice 1.95 (1.49); next open 2.12 (1.73); next open, cost twice 1.98 (1.53); others 1.54 (1.28); Bitcoin held -0.03
+half 1: Sharpe ratio above bills, middle of the lots (one in twenty below): bid 2.12 (1.72); bid, cost twice 1.95 (1.49); next open 2.12 (1.73); next open, cost twice 1.98 (1.53); others 1.57 (1.30); Bitcoin held -0.03
    mean account against Bitcoin held: beta -0.03, left 31.1% a year; difference of the sums 33.4%
-   mean account against the others: beta 1.21, left 13.2% a year; difference of the sums 16.4%
+   mean account against the others: beta 1.23, left 12.7% a year; difference of the sums 16.2%
 half 2: Sharpe ratio above bills, middle of the lots (one in twenty below): bid 1.91 (1.73); bid, cost twice 1.80 (1.59); next open 1.43 (1.24); next open, cost twice 1.23 (1.02); others 1.18 (1.09); Bitcoin held 1.91
    mean account against Bitcoin held: beta -0.00, left 30.2% a year; difference of the sums -63.4%
    mean account against the others: beta 1.34, left 14.0% a year; difference of the sums 18.1%
+
+2021 to 2024 as one, Sharpe ratio above bills, middle of the lots (one in twenty below): bid 2.008 (1.80); bid, cost twice 1.869 (1.62); next open 1.770 (1.56); next open, cost twice 1.598 (1.36); others 1.369 (1.23); Bitcoin held 0.733
+   middle lot, left over beyond others: 13.2% a year
+   middle lot, left over beyond Bitcoin held: 31.5% a year
 
 resting bid: 2021 to 2024 together 3.78% an event, 6.04% a fill, 8408 dollars a year; crowd events 23 in 4 years; in 23 months one lot meets about 38 events, 11 with a crowd hour
                                                       100% left 50% left 25% left 0% left

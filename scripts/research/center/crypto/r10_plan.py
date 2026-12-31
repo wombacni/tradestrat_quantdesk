@@ -26,7 +26,7 @@ def table(h: int) -> tuple[pd.DataFrame, list]:
     f = after.others(w, pd.read_parquet(r.OUT / f"look{h}.parquet"), may, hours, start)
     price = np.array([after.first_open(w["bars"](i)[0], b + 1, stop) for i, b in zip(f.coin, f.bar)])
     f["next_net"] = (1 + f.gross) * f.bid / price - 1 - f.cost
-    f["other_net"] = np.where(f.others >= 5, f.other_close, 0) - f.cost
+    f["other_net"] = np.where(f.others >= 5, f.other_close - f.cost, 0)          # fewer than five others: the stake lies idle
     day, days = (f.sale.to_numpy() - start) // 288, (stop - start) // 288
     bills = r.bill_rate(h) / 100 / 365
     b = w["bars"](w["btc"])[0]["close"][start - 1 : stop : 288].astype(float)
@@ -40,7 +40,22 @@ def table(h: int) -> tuple[pd.DataFrame, list]:
     for k, z in (("Bitcoin held", btc - bills), ("the others", out["others"].mean(0))):
         beta = np.cov(y, z)[0, 1] / z.var(ddof=1)
         print(f"   mean account against {k}: beta {beta:.2f}, left {365 * (y.mean() - beta * z.mean()):.1%} a year; difference of the sums {365 * (y - z).mean():.1%}")
+    SERIES[h] = out | {"Bitcoin held": btc - bills}
     return f.assign(half=h), picks
+
+
+def whole() -> None:
+    """2021 to 2024 as one account: lot k of the first half followed by lot k of the second. P2 to P4 of A17."""
+    s = {k: np.concatenate([SERIES[1][k], SERIES[2][k]], axis=-1) for k in SERIES[1]}
+    print("\n2021 to 2024 as one, Sharpe ratio above bills, middle of the lots (one in twenty below): " + "; ".join(f"{k} {np.median(sharpe(v)):.3f}" + ("" if v.ndim == 1 else f" ({np.quantile(sharpe(v), .05):.2f})") for k, v in s.items()))
+    y = s["bid"]
+    for k in ("others", "Bitcoin held"):
+        z = s[k]
+        left = [365 * (a.mean() - np.cov(a, b)[0, 1] / b.var(ddof=1) * b.mean()) for a, b in zip(y, z if z.ndim == 2 else [z] * len(y))]
+        print(f"   middle lot, left over beyond {k}: {np.median(left):.1%} a year")
+
+
+SERIES: dict = {}
 
 
 def event_sums(f: pd.DataFrame, picks: list, col: str) -> pd.DataFrame:
@@ -81,6 +96,7 @@ def chances(e: pd.DataFrame, years: float, k: float, col: str, bills: float = 0.
 
 def main() -> None:
     t = {h: table(h) for h in (1, 2)}
+    whole()
     for col, name in (("net", "resting bid"), ("next_net", "next open")):
         e = pd.concat([event_sums(*t[h], col) for h in (1, 2)], ignore_index=True)
         print(f"\n{name}: 2021 to 2024 together {e.a.sum() / e.q.sum():.2%} an event, {e.usd.sum() / e.n.sum() / STAKE:.2%} a fill, {e.usd.sum() / 4:.0f} dollars a year; crowd events {int(e.crowd.sum())} in 4 years; in 23 months one lot meets about {e.q.sum() / 4 * LATER:.0f} events, {e.crowd.sum() / 4 * LATER:.0f} with a crowd hour")
