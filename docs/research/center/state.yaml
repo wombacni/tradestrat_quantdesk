@@ -360,8 +360,12 @@ rounds:
   closed: '2026-12-31T14:50:06+00:00'
 - id: events_flow-r07
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-31T14:36:49+00:00'
+  outcome: useful_negative
+  feedback: 'A limit order in the US closing auction does not catch the push of index funds: 99 of 100 fills on
+    1.57 million share-days come from the fall before 16:00; closed at the count, no return computed.'
+  closed: '2026-12-31T14:52:10+00:00'
 - id: momentum-r08
   department: momentum
   stage: scouting

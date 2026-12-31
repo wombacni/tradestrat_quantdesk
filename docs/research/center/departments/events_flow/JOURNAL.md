@@ -2,16 +2,20 @@
 
 ## Resume here
 
-Round `events_flow-r06` (30 Dec 2026, 22:09 UTC): the Friday screen is run and missed. Page: `rounds/events_flow-r06.md`.
-- 2021 to 2023: look C failed, look D passed (27.3 bp, one day carries 37% of it). 2024, read once for D: 9.7 bp against 11 asked, missed. The calendar form is closed; the source's own condition is unanswered (no data by strike).
-- Files: `r06_friday.py` (+ test), `r06_check_friday.py`, `config/research/ef_expiry_friday.yaml`, notes `events_flow-r06_friday*.txt`, `_build.md`, `_checker.md`, entry `entries/ef_expiry_friday.yaml`, rows in `trials.csv`.
-- The checker found 2024 again (9.66 bp). Nothing runs, no member is active.
-- Next: handed in for `result_review`; the head enters `ef_expiry_friday` and sets the card `ef_expiry_turn`.
+Round `events_flow-r07` (31 Dec 2026), stage `scouting` finished, handed in at gate 1. Page: `rounds/events_flow-r07.md`. Nothing runs, no member is active.
+- The ordered idea (limit in the closing auction, `ef_close_limit`) meets two of its three stops: 99 of 100 fills come from the fall before 16:00. Advice: reject. `ef_close_late_fall`: reject.
+- Advice for one first look: `ef_close_leavers` (shares index funds must sell that evening). Draft plan on the page; the skeptic has not seen it.
+- Files: `r07_build.py`, `r07_frame.py`, `r07_count.py`, `r07_bill.py`, `r07_leavers.py` (run in this order), notes `events_flow-r07_*.txt` and `_sources.md`, tables in the store `nl_results/center/ef_r07/`, three rows in `trials.csv`.
+- **No return after a closing auction has been computed for any case.** Keep it so until the head passes gate 1.
+- Next, if card 1 is approved: request for dated lists of S&P 400 and 600 changes, repair the plan, `rc-skeptic` on it, then `rc-quant`. All light, may run after 1 January 12:00 UTC.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead: count, bill, chances, three cards, draft plan and page written; handed in at gate 1.
+- 31 Dec 2026, scout: sources back; the tail figure checked by the lead in the paper.
+- 31 Dec 2026, 14:45 UTC, lead: round 7 opened, memory searched, assumptions fixed, scout called.
 - 30 Dec 2026, 22:09 UTC, lead: verdict on 2021 to 2023 written, 2024 read once for look D, missed; page and draft entry written.
 - 30 Dec 2026, 22:06 UTC, lead: second plan (every Friday), readings settled, quant and checker called.
 - 30 Dec 2026, 22:02 UTC, lead: gate 1 passed (looks A and B), nine readings settled, load refused at the first call, samples kept, handed in as blocked.

@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 7 (head, 31 December 2026): the department rests.** A limit order in the closing auction catches the fall before 16:00 and not the push of those who must trade (99 of 100 fills, `ef_close_limit`). Shares leaving an index that evening are pushed 38 bp on average, but that is 1 to 3% a year (`ef_close_leavers`). Nothing more on the closing auction without imbalance messages.
+
 **Round 7 (head, 31 December 2026): be the buyer in the closing auction when others must trade there.** The owner asked for new topics (Telegram, 15:35). Searched first: `N09`, `limit on close`, `LOC`, `MOC`, `closing auction`, `closing cross`, `Bogousslavsky`, `resting`. On record: `P07` and `P08` (pressure.md: bought the next morning or 3 days, and form B, auction price to the next open, called "cannot be filled": 6 bp before costs, 0.8 more than the same gap without a large auction), `ef_gap_auction` (the opening auction, lost), `ef_resting_bid` (bids within the day, rejected), `mo_forced_close` (with the pressure). **Nobody asked for the order that can be filled:** a limit order on the close.
 
 1. **The chain.** Index funds, leveraged funds and everybody who is paid at the official close must trade in the auction whatever it costs. Their order pushes the auction price off the price before it. A buy order for the auction with a limit well under the last price is filled only when that happens, and at the auction price, not at the limit: no spread is paid. Out in the next opening auction. The push should be given back by the morning: 85% by 9:45 in Bogousslavsky and Muravyev (2010 to 2018; mean push 8 bp, 2.7 in large and 20.6 in small shares).

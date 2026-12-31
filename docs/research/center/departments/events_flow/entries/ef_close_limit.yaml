@@ -1,0 +1,44 @@
+id: ef_close_limit
+title: 'Count: does a limit order in the closing auction catch the push of those who must trade there?'
+family: sessions
+group: followups
+status: exploratory
+asset_class: US stocks (S&P 1500 and Nasdaq-100 members)
+horizon: one night
+period: 2017-02-01 to 2021-12-31
+tested_on: '2026-12-31'
+idea: >-
+  Index funds must trade in the closing auction at any price. A buy order for that auction with a limit well under the price of 15:45 is filled only when the price is low; sold in the next opening auction.
+idea_source: head of research, 31 December 2026; Bogousslavsky and Muravyev 2023 (draft of 2021, in part)
+reason: Whoever is measured by the official close pays for trading at it, and by the source 85% of the push is gone by 9:45 next day.
+data: ext/alpaca_auctions (official auctions), ext/alpaca_minutes, ext/databento crosses (second source)
+data_read:
+- fills and the way to the auction price | 2017-02-01 to 2021-12-31 | count, no return after the auction
+- 'left unread for this question: the night after the auction; 2022 on | - | not opened'
+locked_read: none
+benchmark: the fall between 15:45 and 16:00, which fills the same order without any push in the auction
+headline:
+  value: 0.5
+  lo: null
+  hi: null
+  metric: per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310)
+plain: >-
+  We wanted to be the buyer when index funds press a share in the closing auction. Counted on 1.57 million share-days, 99 of 100 such orders would have caught an ordinary fall just before the close instead, so nothing was tested.
+result: >-
+  Limit 0.5%: 108,266 fills, 989 pushed on 504 days. 1%: 21,310, 113 on 70. 2%: 3,133, 24 on 14. With the late Nasdaq order (15:58) 4 to 8 in 100 are pushes. A push of 1% or more happens on 1 of 10,000 share-days. By the source's slopes all fills would give back 6 to 18 bp (arithmetic) against a cost of 7 to 9.
+verdict: The order cannot tell a push from a fall before the close. Closed before any return; the source's finding itself is untouched.
+failure_class: untradable_fill
+trials: 3
+reopen_if: Imbalance messages of the auction (side and size, from 15:50) become available, or a source with a gain a case above 40 bp after costs for a group known by 15:50.
+notes: >-
+  Shares that leave an index that evening are pushed 38 bp on average (254 clean cases, middle case zero), but at the seller's own figure (Dimensional, 63 bp back by the open) an account of 25,000 dollars earns 2.6% a year, 1.1% at half; rejected as card ef_close_leavers.
+  Not recomputed by a second person. Nearest: P07 and P08 of the strategy search, ef_gap_auction, ef_resting_bid.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r07.md
+- docs/research/center/departments/events_flow/notes/events_flow-r07_count.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r07_leavers.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r07_bill.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r07_sources.md
+links:
+  code: scripts/research/center/events_flow/r07_count.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r07.md

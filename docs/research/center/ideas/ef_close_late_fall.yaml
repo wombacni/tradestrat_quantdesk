@@ -1,0 +1,18 @@
+id: ef_close_late_fall
+department: events_flow
+title: Shares that fall in the last quarter of an hour, bought by a limit order in the closing auction, sold at the next opening
+thesis: What the limit order of ef_close_limit really buys, a fall between 15:45 and 16:00. Part of it may be hurried selling that comes back overnight.
+who_pays: Hurried sellers at the end of the day; most of the move is information, though.
+source: >
+  Bogousslavsky and Muravyev, draft June 2021 (part read): 19% of the last five minutes' move is back by 9:45, 2010 to 2018, before costs. Against: Vidovich and Zerjal 2026 (part read), 2023 to 2026, whole S&P 500: the day's winners, not its losers,
+  gain from 15:30 to the next opening.
+nearest: [IN04, IN06, ef_close_limit]
+new: Single shares, the last fifteen minutes, both prices from auctions. IN04 (index funds after a late fall) earned what all nights earn; IN06 (ten weakest of 50 shares at 15:30) lost 2 bp against its group by 10:00.
+data: >-
+  21,310 cases at 1% on 1,023 days, 38% of them from 20 February to 30 April 2020, up to 1,046 on one day; 45% of the fall is the whole market's. The source's slopes give back 6, 10 and 18 bp at limits of 0.5, 1 and 2% (arithmetic),
+  against a cost of 7 to 9. An account of 25,000 dollars would keep about 0.3% a year at 1%.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised, about 10 bp by the source against 7 to 9 of cost.
+kb:
+date: 2026-12-31

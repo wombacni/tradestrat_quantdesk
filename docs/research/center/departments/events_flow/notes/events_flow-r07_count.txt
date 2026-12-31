@@ -1,0 +1,130 @@
+events_flow-r07, count of 31 December 2026. 1580088 share-days, 1228 days, 1811 names, 2017-02-01 to 2021-12-31. No return after the auction.
+way = drift + push; pushed = at least half of the way came in the auction. bp. top10 = share of the ten fullest days, %. crash = 20 Feb to 30 Apr 2020.
+
+0. SOUNDNESS OF THE PRINT, %. Rows: all share-days; auction 0.5% or more off the last trade; 1%; 2%
+  all                    n  1580088 in its own bar 100.00  daily close  99.89  second vendor  99.97 (has 92)  cross 100.00 (n 102035)  fresh  99.78  rival print  0.00  all sound  99.65
+  push at least 0.5%     n     3271 in its own bar  99.94  daily close  98.29  second vendor  99.82 (has 87)  cross 100.00 (n 83)  fresh  96.24  rival print  0.09  all sound  94.50
+  push at least 1.0%     n      477 in its own bar  99.79  daily close  96.23  second vendor  99.53 (has 89)  cross 100.00 (n 26)  fresh  97.27  rival print  0.21  all sound  93.29
+  push at least 2.0%     n       79 in its own bar  98.73  daily close  91.14  second vendor  97.26 (has 92)  cross 100.00 (n 7)  fresh  96.20  rival print  1.27  all sound  86.08
+  by exchange, all sound, push at least 1%: {'NYSE': {'size': 262, 'mean': 0.962}, 'Nasdaq': {'size': 200, 'mean': 0.92}, 'other': {'size': 15, 'mean': 0.6}}
+  by year: {2017: {'size': 17, 'mean': 0.941}, 2018: {'size': 38, 'mean': 0.921}, 2019: {'size': 14, 'mean': 0.857}, 2020: {'size': 377, 'mean': 0.936}, 2021: {'size': 31, 'mean': 0.935}}
+  kept 1574622 
+
+1. PURCHASES, limit under the last trade before 15:45, all sizes
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+0.0025 1574622  308662     1960.2  1228    5788         1105         1.9        3.9           4.6        7.6           7.3  -52.0  -52.0  -1.0       0.0           -29.0
+0.0050 1574622  108266      687.6  1226     989          504         0.9       10.1           9.7       15.1          16.2  -84.0  -83.0  -1.0       0.0           -54.0
+0.0100 1574622   21310      135.3  1023     113           70         0.5       36.0          39.8       38.2          39.8 -154.0 -153.0  -1.0       0.0          -130.0
+0.0150 1574622    6870       43.6   537      43           24         0.6       59.7          67.4       63.0          48.8 -226.0 -225.0  -1.0       0.0          -199.0
+0.0200 1574622    3133       19.9   263      24           14         0.8       77.3          83.3       80.1          41.7 -293.0 -292.0  -1.0       0.0          -250.0
+0.0300 1574622    1018        6.5    99      11            6         1.1       87.1         100.0       88.7          36.4 -405.0 -401.0  -4.0       0.0          -348.0 
+
+   the same without the soundness rules
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+0.0025 1580088  310281     1963.7  1228    6009         1114         1.9        3.9           4.6        7.7           7.3  -52.0  -52.0  -1.0       0.0           -30.0
+0.0050 1580088  109113      690.6  1226    1058          531         1.0       10.1           9.4       15.2          15.7  -84.0  -83.0  -1.0       0.0           -54.0
+0.0100 1580088   21595      136.7  1024     125           80         0.6       36.0          37.6       38.4          39.2 -154.0 -153.0  -1.0       0.0          -128.0
+0.0150 1580088    6988       44.2   542      48           28         0.7       59.9          62.5       63.3          50.0 -226.0 -225.0  -1.0       0.0          -193.0
+0.0200 1580088    3198       20.2   267      25           15         0.8       77.4          80.0       80.2          40.0 -293.0 -291.0  -2.0       0.0          -247.0
+0.0300 1580088    1035        6.6    99      11            6         1.1       87.2         100.0       88.8          36.4 -405.0 -401.0  -4.0       0.0          -348.0 
+
+   SHORT SALES, limit over it
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed   way  drift  push  push_med  push_of_pushed
+0.0025 1574622  255845     1624.8  1227    4552         1005         1.8        4.7          10.1        9.5          19.9  54.0   53.0   1.0       0.0            37.0
+0.0050 1574622   83798      532.2  1226     978          373         1.2       12.8          27.1       22.8          45.6  93.0   91.0   2.0       0.0            69.0
+0.0100 1574622   19562      124.2  1025     223           84         1.1       41.6          50.7       59.7          70.4 181.0  176.0   5.0       0.0           133.0
+0.0150 1574622    8720       55.4   592      95           41         1.1       63.1          63.2       80.3          74.7 257.0  250.0   7.0       0.0           191.0
+0.0200 1574622    4838       30.7   326      48           25         1.0       76.0          68.8       88.1          75.0 325.0  317.0   8.0       0.0           260.0
+0.0300 1574622    1965       12.5   135      12            9         0.6       86.2         100.0       92.4          66.7 449.0  440.0   8.0       0.0           549.0 
+
+   limit in daily swings of the share (60 days before)
+   0.25 {'orders': 1574622, 'filled': 106148, 'per_10000': 674.1, 'days': 1220, 'pushed': 1162, 'pushed_days': 627, 'pushed_pct': 1.1, 'top10_pct': np.float64(9.9), 'top10_pushed': np.float64(7.7), 'crash_pct': np.float64(8.7), 'crash_pushed': np.float64(4.5), 'way': np.float64(-71.0), 'drift': np.float64(-70.0), 'push': np.float64(-1.0), 'push_med': np.float64(0.0), 'push_of_pushed': np.float64(-36.0)}
+   0.5 {'orders': 1574622, 'filled': 17578, 'per_10000': 111.6, 'days': 944, 'pushed': 191, 'pushed_days': 149, 'pushed_pct': 1.1, 'top10_pct': np.float64(38.6), 'top10_pushed': np.float64(18.8), 'crash_pct': np.float64(24.8), 'crash_pushed': np.float64(6.8), 'way': np.float64(-128.0), 'drift': np.float64(-127.0), 'push': np.float64(-1.0), 'push_med': np.float64(0.0), 'push_of_pushed': np.float64(-62.0)}
+   1.0 {'orders': 1574622, 'filled': 1876, 'per_10000': 11.9, 'days': 251, 'pushed': 35, 'pushed_days': 27, 'pushed_pct': 1.9, 'top10_pct': np.float64(74.3), 'top10_pushed': np.float64(51.4), 'crash_pct': np.float64(43.6), 'crash_pushed': np.float64(11.4), 'way': np.float64(-226.0), 'drift': np.float64(-222.0), 'push': np.float64(-4.0), 'push_med': np.float64(0.0), 'push_of_pushed': np.float64(-144.0)}
+   at the limit to the hundredth of a per cent, not counted as filled: {0.0025: 13413, 0.005: 4165, 0.01: 542, 0.015: 151, 0.02: 34, 0.03: 16} 
+
+2. BY SIZE OF SHARE (purchases)
+S&P 400
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+ 0.005  463558   31441      678.3  1154     192          142         0.6       10.4          21.4       16.2          28.1  -83.0  -82.0  -1.0       0.0           -59.0
+ 0.010  463558    5808      125.3   543      27           21         0.5       39.8          59.3       40.8          63.0 -153.0 -152.0  -1.0       0.0          -147.0
+ 0.020  463558     829       17.9    93       4            4         0.5       81.1         100.0       85.5          25.0 -293.0 -289.0  -4.0       0.0          -382.0
+S&P 500, Nasdaq-100
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+ 0.005  615147   28734      467.1  1035      97           70         0.3       15.9          27.8       22.1          29.9  -86.0  -86.0  -0.0       0.0           -75.0
+ 0.010  615147    6025       97.9   360      30           21         0.5       53.6          63.3       54.8          36.7 -160.0 -160.0   0.0       0.0          -135.0
+ 0.020  615147    1106       18.0    63       7            5         0.6       91.8         100.0       91.6          14.3 -291.0 -291.0   0.0       0.0          -235.0
+S&P 600
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+ 0.005  495917   48091      969.7  1221     700          429         1.5        7.3           9.3       10.3          11.0  -84.0  -83.0  -1.0       0.0           -49.0
+ 0.010  495917    9477      191.1   944      56           44         0.6       24.0          39.3       26.0          30.4 -150.0 -149.0  -1.0       0.0          -120.0
+ 0.020  495917    1198       24.2   211      13            8         1.1       64.3         100.0       65.9          61.5 -296.0 -294.0  -2.0       0.0          -218.0
+
+3. BY YEAR (purchases): filled / pushed / pushed days
+0.005 {2017: (6323, 219, 133), 2018: (17940, 224, 115), 2019: (11370, 54, 43), 2020: (42784, 323, 122), 2021: (29849, 169, 91)}
+0.01 {2017: (545, 6, 6), 2018: (2902, 32, 21), 2019: (800, 7, 7), 2020: (12718, 61, 29), 2021: (4345, 7, 7)}
+0.02 {2017: (38, 0, 0), 2018: (99, 10, 6), 2019: (40, 2, 2), 2020: (2769, 12, 6), 2021: (187, 0, 0)}
+
+   BY EXCHANGE
+0.005 {'NYSE': (62439, 483, 310), 'Nasdaq': (45656, 494, 316), 'other': (171, 12, 12)}
+0.01 {'NYSE': (12147, 70, 49), 'Nasdaq': (9121, 43, 32), 'other': (42, 0, 0)}
+0.02 {'NYSE': (1810, 15, 10), 'Nasdaq': (1319, 9, 5), 'other': (4, 0, 0)}
+
+4. RESULTS THAT EVENING OR NEXT MORNING, other 8-K that evening: share of the filled, of the pushed, of all orders, %
+0.005 results [np.float64(2.67), np.float64(12.34), np.float64(1.56)] other 8-K [np.float64(3.36), np.float64(3.94), np.float64(2.89)]
+0.01 results [np.float64(2.75), np.float64(24.78), np.float64(1.56)] other 8-K [np.float64(3.82), np.float64(4.42), np.float64(2.89)]
+0.02 results [np.float64(1.63), np.float64(33.33), np.float64(1.56)] other 8-K [np.float64(4.5), np.float64(0.0), np.float64(2.89)]
+
+5. KNOWN FORCED DAYS: filled and pushed per 10,000 orders; days; share of all pushed cases, %
+  other days               days  1107 [(638.9, 5.8, 442, 82.8), (125.3, 0.6, 53, 71.7), (18.5, 0.1, 10, 66.7)]
+  month end                days    58 [(1273.4, 10.8, 27, 8.1), (190.8, 2.3, 9, 15.0), (6.5, 0.5, 2, 16.7)]
+  third Friday             days    59 [(951.4, 11.6, 33, 8.9), (231.9, 2.0, 8, 13.3), (53.1, 0.5, 2, 16.7)]
+  quarter's third Friday   days    20 [(1776.8, 20.6, 15, 5.4), (606.8, 5.8, 8, 13.3), (152.9, 1.6, 2, 16.7)]
+  Russell day              days     5 [(1539.8, 7.8, 3, 0.5), (553.6, 0.0, 0, 0.0), (94.6, 0.0, 0, 0.0)]
+  MSCI month end           days    19 [(1495.4, 11.0, 9, 2.7), (278.7, 0.8, 2, 1.8), (11.0, 0.4, 1, 4.2)]
+  any forced               days   121 [(1132.5, 11.0, 62, 17.2), (226.7, 2.1, 17, 28.3), (32.9, 0.5, 4, 33.3)]
+
+6. TOGETHER OR ALONE: middle push of all shares that day, bp, where the pushed cases stand
+  the days:  {0.01: -1.1, 0.05: 0.0, 0.25: 0.0, 0.5: 0.0, 0.75: 0.0, 0.95: 0.0, 0.99: 1.3}
+0.005 pushed cases on days with a middle push under -5 bp: 0.0% (such days 0); alone or in pairs 396 of 504 days, 512 of 989 cases; names 453, ten names hold 16%
+0.01 pushed cases on days with a middle push under -5 bp: 0.0% (such days 0); alone or in pairs 59 of 70 days, 65 of 113 cases; names 87, ten names hold 27%
+0.02 pushed cases on days with a middle push under -5 bp: 0.0% (such days 0); alone or in pairs 10 of 14 days, 10 of 24 cases; names 24, ten names hold 42%
+
+7. THE PUSH ALONE (auction against the last trade), whatever came before: share-days per 10,000, days
+0.0025 down 53.8 on 1135 days, up 71.1 on 1127, down against the last minute's mean 78.1; by size {'S&P 400': np.float64(36.4), 'S&P 500, Nasdaq-100': np.float64(11.3), 'S&P 600': np.float64(122.7)}
+0.005 down 7.5 on 492 days, up 12.1 on 486, down against the last minute's mean 11.9; by size {'S&P 400': np.float64(5.4), 'S&P 500, Nasdaq-100': np.float64(2.6), 'S&P 600': np.float64(15.5)}
+0.01 down 1.0 on 67 days, up 1.9 on 77, down against the last minute's mean 1.7; by size {'S&P 400': np.float64(0.9), 'S&P 500, Nasdaq-100': np.float64(0.7), 'S&P 600': np.float64(1.3)}
+0.02 down 0.2 on 16 days, up 0.2 on 23, down against the last minute's mean 0.3; by size {'S&P 400': np.float64(0.1), 'S&P 500, Nasdaq-100': np.float64(0.2), 'S&P 600': np.float64(0.3)}
+
+8. NASDAQ LINE: order by 15:58, limit under the last trade before 15:57
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+0.0025  585036   33634      574.9  1225    2616          856         7.8       10.1           7.5       17.6          14.6  -42.0  -35.0  -1.0       0.0           -31.0
+0.0050  585036    6385      109.1   907     377          221         5.9       30.2          22.8       41.7          34.0  -77.0  -63.0  -2.0       0.0           -61.0
+0.0100  585036     956       16.3   197      42           29         4.4       64.0          54.8       75.3          42.9 -146.0  -98.0  -2.0       0.0          -145.0
+0.0200  585036     104        1.8    26       8            6         7.7       83.7         100.0       86.5          50.0 -285.0  -91.0 -14.0       0.0          -306.0
+   the same shares from 15:45
+ limit  orders  filled  per_10000  days  pushed  pushed_days  pushed_pct  top10_pct  top10_pushed  crash_pct  crash_pushed    way  drift  push  push_med  push_of_pushed
+0.0025  585036  123619     2113.0  1228    3112          950         2.5        3.6           5.1        7.1           7.1  -53.0  -53.0  -1.0       0.0           -28.0
+0.0050  585036   45656      780.4  1211     494          316         1.1        8.9          11.5       13.5          16.2  -84.0  -84.0  -1.0       0.0           -47.0
+0.0100  585036    9121      155.9   868      43           32         0.5       31.5          48.8       33.5          44.2 -153.0 -153.0  -0.0       0.0          -108.0
+0.0200  585036    1319       22.5   174       9            5         0.7       74.4         100.0       75.8          66.7 -292.0 -291.0  -1.0       0.0          -164.0
+
+9. SIZE OF THE CLOSING AUCTION in thousand dollars: 5th, 25th, 50th percentile; pushed cases at 1% beside it; size against the usual one of 20 days, median
+  S&P 400                [850.0, 1659.0, 2747.0] [1207.0, 3689.0, 5993.0] 1.01 1.54
+  S&P 500, Nasdaq-100    [4110.0, 8819.0, 16293.0] [11498.0, 16641.0, 44689.0] 1.01 2.26
+  S&P 600                [302.0, 623.0, 1075.0] [200.0, 500.0, 991.0] 1.01 1.48
+
+10. SEEN BEFORE BY P07 B (about): pushed cases in the lowest tenth of push/swing of their size group with an auction twice the usual size
+0.005 lowest tenth 99% (looked at as the plain gap), with the large auction 25%
+0.01 lowest tenth 100% (looked at as the plain gap), with the large auction 42%
+0.02 lowest tenth 100% (looked at as the plain gap), with the large auction 50%
+
+11. ORDERS THAT AN ACCOUNT CAN BIND: the N shares of the day with the largest swing (known the evening before); filled a year, pushed a year, days with a fill a year
+  largest swing, 25 orders a day: [(0.005, 893.9, np.float64(15.6), 217.9), (0.01, 236.4, np.float64(1.8), 104.0), (0.02, 33.9, np.float64(0.0), 18.5)]
+  largest swing, 50 orders a day: [(0.005, 1694.4, np.float64(28.3), 238.9), (0.01, 417.4, np.float64(2.7), 131.7), (0.02, 59.3, np.float64(0.0), 26.1)]
+  largest swing, 100 orders a day: [(0.005, 3140.1, np.float64(47.0), 246.5), (0.01, 726.0, np.float64(4.1), 159.4), (0.02, 94.8, np.float64(0.6), 31.4)]
+  largest swing, all orders a day: [(0.005, 22217.5, np.float64(203.0), 251.6), (0.01, 4373.1, np.float64(23.2), 209.9), (0.02, 642.9, np.float64(4.9), 54.0)]
+  largest fall by 15:45, 25 orders a day: [(0.005, 797.7, np.float64(7.4), 209.9), (0.01, 203.6, np.float64(1.0), 93.2), (0.02, 34.5, np.float64(0.0), 19.9)]
+  largest fall by 15:45, 50 orders a day: [(0.005, 1404.3, np.float64(13.5), 224.1), (0.01, 329.6, np.float64(1.6), 112.0), (0.02, 51.3, np.float64(0.0), 22.8)]
+  largest fall by 15:45, 100 orders a day: [(0.005, 2445.5, np.float64(24.2), 236.4), (0.01, 541.8, np.float64(2.7), 127.8), (0.02, 81.3, np.float64(0.2), 24.8)]
+  largest fall by 15:45, all orders a day: [(0.005, 22205.6, np.float64(202.7), 251.4), (0.01, 4370.6, np.float64(23.2), 209.5), (0.02, 642.3, np.float64(4.9), 53.8)]
