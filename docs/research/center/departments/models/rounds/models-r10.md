@@ -84,3 +84,14 @@ None yet.
 - **Both additions are confirmed.** The 5% test stands on the lead, not on the plain gain, so that no long-only book passes because shares rose. Looks whose open years are the source's own are marked, and "too narrow" needs two unmarked passes.
 - **The words stand:** 0 to 1 no sign, 2 to 3 open, 4 or more too narrow. After 0 or 1 I change nothing back in the handbook by that alone: a tenth of good ones cannot be told from none.
 - This file and the urn go into one commit that is not amended. The lot follows from its number.
+
+## Programs before the first look (31 December 2026, 21:40 UTC)
+
+Five programs, one common part: `scripts/research/center/models/r10_{common,shares,share_cases,coins,minutes,published,formulas}.py` with tests on made-up data (`test_r10_*.py`); shares, coins and minutes built by two quants, read by the lead. Counts of the dry runs: [`models-r10_counts.txt`](../notes/models-r10_counts.txt). No file is missing, so no reserve comes in. Every small reading stands at the head of its program. Those that matter:
+
+- **`ca_home_market_closed`** counts its months from January 2017, not 2016: the threshold needs 250 sessions, and section 3 starts a series with the first month in which the rule could trade. The sheet's "2016 to 2021" named the data.
+- **`ma_cheap_winners_fund`**: SPY is bought at each January fill and held for the year, as the book is; a daily constant dollar gave a false lead of 2 points on made-up data. Earnings a share are missing for 36 to 44% of the listed companies; rule and comparison both leave them out.
+- **`ma_formulas_worldquant`**: the correlation of something that stands still in a full window is set to 0; else two of the hundred formulas would never speak.
+- **`ca_short_ban`**: days with a distribution above 2% are left out, which the older program let pass.
+- **`ca_korea_arrival`**: funding ends with the position; the older program went on charging three days after a stop.
+- **`ef_deposit_rank`**: the labels of the exchange wallets were written from August 2022 on, so the earlier blocks know a little too much. Said beside the result.
