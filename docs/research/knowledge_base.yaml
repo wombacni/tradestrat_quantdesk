@@ -13306,3 +13306,54 @@ entries:
   links:
     code: scripts/research/center/events_flow/r09_learn.py
     result: docs/research/center/departments/events_flow/rounds/events_flow-r09.md
+
+- id: ca_merit_map
+  title: Map - on which ground do simple rules that ranked well in one year rank well in later years
+  family: factor_themes
+  group: followups
+  status: exploratory
+  asset_class: shares by country, US industries, country markets, currencies, goods futures; US funds and coins beside
+  horizon: rules held a month, merit by year, compared over one to fifteen years
+  period: 1991-01-01 to 2021-12-31
+  tested_on: '2027-01-01'
+  idea: >-
+    Before anybody digs for a rule on a ground, measure whether a good past means anything there: 23 published price rules in six families, the same on nine grounds, their order in one year against their order in later ones. A map, no strategy.
+  idea_source: Forum of 31 December 2026, method 3; nearest published work Gupta and Kelly 2019, Ilmanen and others 2021, Jacobs and Mueller 2020 (abstracts and search summaries)
+  reason: Where the order of rules does not last, neither a search nor learning from the past can help.
+  data: ext/jkp (published factors by country), ext/french, ext/fx_rates, ext/bis_policy_rates, ext/futures_proxies, ext/sharadar (funds; turnover of rules on shares), saved cells of crypto_map
+  data_read:
+  - 23 price rules on five share grounds, industries, countries, currencies, goods futures | 1991-01 to 2021-12 | the one look; US shares and industries from 1931
+  - 13 published themes in 15 countries | 1991-01 to 2021-12 | beside, before cost
+  - 23 price rules on US funds with the closed ones | 2006-01 to 2021-12 | beside
+  - saved cells of crypto_map by year | 2021 to 2024 | beside, no new return
+  locked_read: none
+  benchmark: the same tables with the sign of each year drawn by lot, and with the years in random order
+  headline:
+    value: 0.3
+    metric: rank link between the order of nine grounds in 1991-2005 and in 2006-2021 (0.5 needed)
+  plain: >-
+    We asked where trading rules that did well in one year also do well later. The order of rules carries over only a little anywhere, and the markets could not be told apart. So the map names no market to dig in.
+  result: >-
+    Dead by both rules fixed beforehand: grounds differ 26 in 100 (at most 10), halves 0.30 (0.5 needed). Links over one to five years (0 none, 1 same order): US industries 0.14, Europe 0.13, Asia 0.07, Canada and Australia 0.07, all beyond chance at 1 in 100; US shares 0.07 (2.2 in 100), currencies 0.05, countries 0.04, Japan and goods 0.01.
+    US shares since 2006 alone 0.11, error 0.09, 1.8 in 100: not shown. In true yearly Sharpe ratios a lasting link of 0.05 is a spread of 0.25 between rules, 0.12 one of 0.4. Mostly a level; only Europe shows a part that fades, within about a year.
+    The third with the best five years earned 0.21 to 0.37 a year on four grounds after the plan's cost; with two more points for the short side 0.13, 0.01 and 0.06 on the three share grounds, no better than the rules that trade least.
+  verdict: >-
+    No order of grounds, no direction. We could not tell the grounds apart; that is not proof that they are alike (true differences as large as those seen are found in 36 of 100 made-up worlds). Nowhere is it shown that following the best past can be collected. US shares since 2006 cannot be decided with sixteen years.
+  failure_class: low_power
+  trials: 1
+  reopen_if: >-
+    A list with many more unlike rules than six families on the same grounds. Not with another measure or other years on this list.
+  notes: >-
+    The rules are published winners: the link stays after the authors' years on four grounds, but the height of merit is flattered (US shares 0.78 a year inside, 0.35 after). Share returns are published ones without a day of lag. Costs outside the US and turnover there are assumptions.
+    Blind recomputation: Europe agrees; goods futures lost 2.3% of daily returns by a fault of the program (link 0.02 instead of 0.01), countries 0.4%, not repaired; the verdict does not hang on goods. Coins (0.61 over 2021 to 2024, before cost) cannot be compared: four years, other rules, other unit.
+  sources:
+  - docs/research/center/departments/cross_asset/rounds/cross_asset-r09.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_result.json
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_us_since_2006.json
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_worlds.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_worlds_16_years.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_checker.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_skeptic.md
+  links:
+    code: scripts/research/center/cross_asset/r09_map.py
+    result: docs/research/center/departments/cross_asset/rounds/cross_asset-r09.md

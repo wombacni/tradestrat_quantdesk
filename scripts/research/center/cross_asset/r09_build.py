@@ -4,6 +4,10 @@
 Two sources: published long-short returns of shares by country (``ext/jkp``), and the desk's own build of the same rules on
 daily returns of industries, countries, currencies, goods futures and funds. Own build: a rule looks at prices to the last
 but one session of a month, buys the best third and sells the worst third at the close of the last session and holds a month.
+
+KNOWN FAULT, not mended (found by the checker after the one look, 1 January 2027): days dropped by ``goods`` (weekends, fewer
+than five markets) and like days of ``countries`` and ``currencies`` lose their returns instead of handing them to the next
+session (2.3, 0.4 and under 0.1% of member-days). Repair before any further use, with a test that a member's growth is kept.
 """
 
 from __future__ import annotations

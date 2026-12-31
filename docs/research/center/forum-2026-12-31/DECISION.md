@@ -25,3 +25,12 @@ Sealed envelopes (two waves are two cases); the breeder; the underwriting cycle 
 - **The count ranks ideas, it no longer kills them,** when the data lie here, no closed year is touched and the look costs less than an evening. It still decides about closed years.
 - **Where the cost has been measured, the upper end of the measurement takes the place of double cost in our own drop rules.** Double cost is still shown. The conditions of "Passed" (A17) are the owner's and stay.
 - **Unread years stay sacred,** and so do blind recomputation, the vanished companies and the comparison that hurts. They earned their keep, last on this very day (+12%, then -18% a year).
+
+## What became of it (1 January 2027)
+| | Outcome |
+|---|---|
+| 1 low bids | made 32 and 35% a year on 2021 to 2024, lost 5% a year in the one read of 2025 and 2026: closed (`cr_low_bid_later`) |
+| 2 our own door | one pass of twelve, as luck alone would give: no sign that it is too narrow (`ml_door_lot`) |
+| 3 people as the teacher | state of the holders read at 0.23 where 0.5 was asked: dead, no price asked (`ef_people_teacher`) |
+| 4 where merit lasts | the grounds cannot be told apart; point 4 of "What the six agreed on" is **not** confirmed by files from 1991 to 2021 (`ca_merit_map`) |
+| 5 a lot of small equal stakes | open: a proposal for the owner |

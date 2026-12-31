@@ -2,10 +2,10 @@
 
 ## Resume here
 
-**`cross_asset-r09`, stage `testing`, page, program and tests ready (1 January 2027), no merit seen. Waits for the head's commit; nothing runs, nobody was started.**
-Page `rounds/cross_asset-r09.md`, settings `config/research/ca_merit_map.yaml`, code `r09_{measure,build,map,worlds,turnover}.py` and `test_r09_merit.py`, card `ideas/ca_merit_map.yaml`, notes `cross_asset-r09_{turnover.csv,worlds.txt}`, three rows in `trials.csv`.
-**Next, only after the commit:** `r09_map.py run <scratch>/ca9/run` once (half a minute; writes `notes/cross_asset-r09_result.json`), a row in `trials.csv`, then `rc-checker` on one ground of own build with own code and `rc-skeptic` on the result, then "Results" on the page and `entries/ca_merit_map.yaml`.
-No heavy work after 11:30 UTC on 1 January.
+**`cross_asset-r09`, stage `testing`, result handed in (1 January 2027). Waits for the head; nothing runs.**
+`ca_merit_map`, one look on commit 02adc95b: **MAP DEAD** (grounds differ 26 in 100, halves 0.30), no direction. Skeptic "stands with these limits"; checker: Europe agrees, goods futures show a fault of the program (returns of dropped weekend rows are lost), verdict unchanged.
+Page from "Results" on; draft entry `entries/ca_merit_map.yaml`; tables of merit in the store, `nl_results/ca_merit_map/run`; code `r09_*.py`, `check_r09.py`, `skeptic_r09.py`.
+**For the head:** entry into the knowledge base, card to `tested` with `kb: ca_merit_map`, stage, close. To decide: is the build to be repaired (`r09_build.goods`, `countries`: carry the returns of dropped rows on)? The look was not repeated. Never run `r09_map.py run` again without his word.
 
 Before that (round 8):
 

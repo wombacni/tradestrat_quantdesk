@@ -1,6 +1,6 @@
 # cross_asset-r09: where does merit last?
 
-Opened 1 January 2027. Lead: `rc-lead`. Stage: `testing`. **Everything down to "Results" was written before any merit was seen.** A map that tells the other departments where to dig, no strategy.
+Opened 1 January 2027. Lead: `rc-lead`. Stage: `result_review`, map DEAD. **Everything down to "Results" was written before any merit was seen.** A map that tells the other departments where to dig, no strategy.
 No rule from it becomes a card by its own height. US shares, funds, futures from 2022 and coins from 2025 stay closed; the program loads nothing after 2021.
 
 ## What I change after the last feedback
@@ -112,4 +112,82 @@ For shares the trading of each rule was counted on 3,158 US shares a month, July
 
 ## Results
 
-(after the look)
+Run once on commit `02adc95b`, 1 January 2027. [All figures](../notes/cross_asset-r09_result.json), [US shares since 2006](../notes/cross_asset-r09_us_since_2006.json).
+
+**The map is dead by both rules fixed beforehand, so it gives no direction.** The grounds differ by no more than chance explains (26 in 100, at most 10 allowed), and the order of the first half does not foretell the second (rank link 0.30, 0.5 needed).
+**What that does not say:** where grounds differ only in merit that moves, a map like this one lives in 9 to 32 of 100 cases, and if the links seen here were exactly true it would live in 36 of 100 (skeptic). "Dead" means that we could not tell the grounds apart, not that they are alike and not that nothing lasts.
+
+**How to read a link** (made-up worlds): if merit is a level that stays, a link of 0.05 means true yearly Sharpe ratios spread by about 0.25 between the rules, 0.12 by 0.4, 0.24 by 0.6, 0.40 by 0.9. If merit halves in two years, 0.05 means 0.4, 0.10 means 0.6, 0.16 means 0.9.
+So 0.12 is not nothing. Nor is it a gift: the order of one year explains between one and two hundredths of the order of a later one.
+
+### Ground by ground, 1991 to 2021
+
+| Ground | Does a good past mean anything? Link, error; chance if nothing lasts | True spread if a level | Level or moving? | Best third by the past, next year, after the plan's cost (Sharpe ratio, error); against all rules |
+|---|---|---|---|---|
+| US shares | not shown: 0.07 (0.05); 2.2 in 100 | 0.3 | cannot be said | 0.37 (0.13); +0.44: above zero |
+| Japan | no sign: 0.01 (0.04); 39 | under 0.1 | nothing to split | -0.23 (0.11); +0.03: no |
+| Europe | **yes: 0.13 (0.04); under 0.1** | 0.4 | mostly a level (0.09 after 6 to 15 years), with something extra that is gone in about a year | 0.21 (0.09); +0.39: above zero |
+| Canada, Australia | **yes: 0.07 (0.04); 0.4** | 0.3 | a level, no sign of fading | 0.27 (0.13); +0.41: above zero, barely |
+| Asia | **yes: 0.07 (0.03); under 0.1** | 0.3 | a level, no sign of fading | -0.06 (0.06); +0.47: no, the cost eats it |
+| US industries | **yes: 0.14 (0.06); under 0.1** | 0.4 | a level, no sign of fading | 0.27 (0.10); +0.33: above zero |
+| Countries | not shown: 0.04 (0.04); 11 | 0.2 | cannot be said | -0.14 (0.17); +0.18: no |
+| Currencies | not shown: 0.05 (0.04); 5 | 0.25 | cannot be said | 0.15 (0.11); +0.11: no |
+| Goods futures | no sign: 0.01 (0.04); 34 (repaired: 0.02) | under 0.15 | nothing to split | -0.03 (0.09); +0.12: no |
+| *beside:* US funds, from 2006 | yes: 0.15 (0.08); 0.5 | 0.45 | cannot be said, too few years | 0.08 (0.27); +0.33: no |
+
+**"Above zero" is not "can be collected".** The plan's rule for "yes" is met on four grounds, but it does not hold as a statement about money (skeptic):
+- **My plan left a bill out.** It charged one point a year for the short side. The handbook (section 4, point 6) also asks for the interest a small account does not get on short sales, about two points. With them US shares are at 0.13, Europe 0.01, Canada and Australia 0.06, none two errors above zero. At double cost industries fall to 0.12.
+- **The past was not needed.** On the three share grounds the eight rules that trade least earned as much without any look at the past (0.36, 0.22, 0.38).
+- What the best third holds is mostly strength and calm, and 77 to 83 of 100 rules stay from year to year.
+- The error stated comes from years alone. With the families drawn too it is 0.20 to 0.27, and no ground is two errors above zero.
+- **So: nowhere is it shown that following the best past can be collected.**
+
+**The trap.** With the family's mean of the year taken off, 0.08 (0.03) is left in Europe and 0.10 (0.05) on US shares; 0.07 (0.06) on industries, 0.03 (0.02) in Asia, 0.01 in Canada and Australia, where only families differ. After cost the links are higher (US 0.15, Asia 0.20) because the bill is the same every year. That is the trap itself, not skill.
+Without last month's losers, a rule that nearly always loses there, industries fall from 0.14 to 0.08 and Asia from 0.07 to 0.04 (skeptic).
+
+**Longer files:** US shares 1931 to 2021 0.07 (0.04), industries 0.17 (0.08), both beyond chance. The next year is linked at 0.19 and 0.25, the years 6 to 15 at 0.06 and 0.18: a small part is gone after one year, the rest is a level. For US shares these years include those in which the rules were found.
+**Themes with accounts,** before cost: links 0.05 (Japan) to 0.12 (Europe), the same picture.
+**Coins,** saved cells 2021 to 2024, before cost: 0.61 at one, two and three years. **Not to be set beside the others:** other rules, another unit, and with four years no chance under 12 in 100 is possible; it came out at 12.
+
+### US shares since 2006 alone (asked by the head before the look)
+
+| | 23 price rules | 13 themes with accounts, before cost |
+|---|---|---|
+| Does a good past mean anything? | not shown: 0.11 (error 0.09), 1.8 in 100, bar 1 in 100. Leaving out one year moves it between 0.8 and 8.6 | not shown: 0.09 (0.08), 4.6 in 100 |
+| True spread if a level | 0.4 | 0.35 |
+| Level or moving? | cannot be said (near 0.09, far 0.12) | cannot be said (0.13, 0.10) |
+| Best third by the past, next year | 0.38 (error 0.22) after the plan's cost: 1.7 errors, before the interest on the short side. Not shown | 0.56 (0.14) before cost; all themes 0.36 |
+
+**Sixteen years cannot decide it:** a lasting spread of 0.4 would be seen in 49 of 100 cases, one that halves in two years in 11 ([worlds](../notes/cross_asset-r09_worlds_16_years.txt)). The owner's doubt is neither confirmed nor refuted. It is also the second half of the map's own figure, no second witness.
+
+## The skeptic
+
+[Note](../notes/cross_asset-r09_skeptic.md), about 325 figures cut after the look, none may become a rule. **"Stands with these limits."**
+- *Does the list of published winners alone make the map?* **Not the link:** it stays after the years the authors used (Europe 0.11, industries 0.12, Canada and Australia 0.07, Asia 0.06; US shares 0.05, chance 11 in 100). **The height of merit, yes in part:** US shares 0.78 a year inside the authors' years, 0.35 after; industries 0.61 and 0.09.
+- The link measures how far rules lie apart, not whether merit lasts. Where nearly all rules earned, as on US shares, it is low for that reason: with the families' signs drawn by lot it is 0.19 there instead of 0.07.
+- The order of the grounds hangs on the measure. Nobody may say "merit lasts longest on X".
+
+## The recomputation
+
+[Note](../notes/cross_asset-r09_checker.md), own code, two grounds drawn by lot, before the lead's figures were opened.
+- **Europe agrees:** link 0.126 against 0.127, after cost 0.189 against 0.190, all cells of merit at 1.000.
+- **Goods futures do not agree cell by cell (0.90): a fault of mine.** `r09_build.goods` drops weekend rows and days with fewer than five markets, and the returns of those days are lost instead of being carried to the next session: 5,041 market-days, 2.3%. Repaired, the link is 0.02 instead of 0.01, still nothing.
+  Counted afterwards, no merit computed: countries lose 774 of 181,610 member-days in the same way (0.4%, one country 5.6%), currencies 3. Countries were not repaired.
+- With the checker's goods in place of mine the halves' link is 0.22 instead of 0.30 and the grounds lie no further apart: still dead. The program was not mended or run again; the one look stands as it was made.
+- No look ahead in signals or merit.
+
+## What the next round should do
+
+- **No direction comes from this map,** by its own rule, and I name none in its place.
+- What a department may take from it: a good record of earlier years is weak evidence on every ground asked. Where it does carry over, it is mostly a level (a known premium, or a rule that always loses), not something a faster learner would catch: in 1991 to 2021 only Europe showed fading.
+- Not again: the same map with other measures or rules on these years. It would need grounds with many more unlike rules (six families were too few), not more years.
+- If the build is used again: repair the lost returns first, with a test that a member's growth over all rows is kept.
+
+## Feedback of the head
+
+**Verdict (1 January 2027): no map, closed.** Opened by me: chance of the spread 0.26 (0.10 allowed), halves 0.30 (0.5 needed). The forum's claim "merit lasts in coins and hardly in US shares" is not carried by long files either way, and the forum's decision is corrected there.
+**Good:** made-up worlds changed the plan before the look, not after; the sentence on what "dead" does not say stood on the page beforehand; the lead found the missing interest on short sales in their own plan and let it take the money away again. **Weak:** 325 cuts by the skeptic after a dead map were more than the question needed.
+**On the fault:** `r09_build.py` is not mended now; the head of the file says what is wrong. Repair it with the test you name before anybody builds on it. The look is not repeated.
+**What I take from it for all departments:** a good record of earlier years is weak evidence everywhere we asked. That fits what the low bids taught on the same night. So the weight moves from finding a better past to buying cheap evidence from days to come.
+
+

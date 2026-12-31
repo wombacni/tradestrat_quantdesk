@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 86 | 4 |
+| Pre-registered follow-up tests | 87 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **329** | **5** |
+| **All entries** | **330** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -434,7 +434,7 @@ Counts:
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 4 | 3 |  | 1 |  | 8 |
 | Carry |  |  | 4 |  | 3 |  | 7 |
-| Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
+| Stock selection on fundamentals and published signals |  | 7 | 8 | 1 | 21 |  | 37 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
 | Machine learning |  | 9 | 4 |  | 2 |  | 15 |
@@ -762,6 +762,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `ef_results_fall_short` | Short sale of stocks down a tenth on bad results, with a waiting order | exploratory | 31.10 [-3.60, 65.80] return a signal after 7 bp of cost, a signal not filled counts as zero, bp | Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against… | needed a price nobody could trade at |
 | `ef_deal_pins` | Takeover targets recognised from price and volume alone, held to the payment | exploratory | 0.42 [-0.03, 0.87] form A, gain a month over T-bills after costs on the whole account, % | Not dropped, not shown: all five conditions fixed before the run were met, the Sharpe ratio of 0.75 asked for… | the sample cannot decide |
 | `ml_signal_crowd` | Published US stock signals joined into one book, each counted from the year after its pap… | exploratory | Before costs, 2005 to 2021: 1.7% a year at 2.4% swing, Sharpe ratio 0.73 (a day later 0.62; 95% range with blocks of six months 0.02 to 1.22), 0.79 a… | Screened, no tier. Closed at the first gate by a table fixed before the figures. Form A was rebuilt by a seco… | costs take it |
+| `ca_merit_map` | Map - on which ground do simple rules that ranked well in one year rank well in later yea… | exploratory | 0.30 rank link between the order of nine grounds in 1991-2005 and in 2006-2021 (0.5 needed) | No order of grounds, no direction. We could not tell the grounds apart; that is not proof that they are alike… | the sample cannot decide |
 
 Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: needs data); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 

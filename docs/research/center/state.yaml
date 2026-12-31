@@ -469,8 +469,12 @@ rounds:
   closed: '2026-12-31T23:01:41+00:00'
 - id: cross_asset-r09
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-31T23:01:15+00:00'
+  outcome: not_decidable
+  feedback: '23 published rules on nine grounds, 1991 to 2021: the order of one year carries over a little (0.01
+    to 0.14), the grounds cannot be told apart, US shares since 2006 too short; no direction.'
+  closed: '2026-12-31T23:36:09+00:00'
 - id: masters-r10
   department: masters
   stage: scouting
