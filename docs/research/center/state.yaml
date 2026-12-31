@@ -471,3 +471,7 @@ rounds:
   department: cross_asset
   stage: scouting
   started: '2026-12-31T23:01:15+00:00'
+- id: masters-r10
+  department: masters
+  stage: scouting
+  started: '2026-12-31T23:11:52+00:00'
