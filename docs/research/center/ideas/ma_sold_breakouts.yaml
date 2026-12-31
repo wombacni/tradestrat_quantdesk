@@ -9,8 +9,9 @@ new: The opposite direction and the auction. All nine rows of rising triangles, 
 data: >-
   Saved, 2017 to 2021: -54 bp in ten sessions against like shares (t -2.7), -30 in five (t -2.3), every year below zero for ten sessions, about 650 cases a year; the entry charged 21 bp. Bill in the auctions: 7 for the share, 8 interest a small account does not get,
   about 3 loan (assumed), 1 for the fund: 35 bp left at full size, 8 at half. Half the account on each side: about 4% a year above bills at full size, 1% at half. Chance in 100 in 2022 to 2026: 86 and 39. No unread years before 2017 without a rebuild on Sharadar.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: -1.6 points a year. Before that:
   Head, 31 Dec 2026: rejected as advised; 1% a year at half its size, seen in 39 of 100 cases.
-kb:
+kb: ml_door_lot
 date: 2026-12-31

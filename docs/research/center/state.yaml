@@ -449,5 +449,9 @@ rounds:
   started: '2026-12-31T20:32:19+00:00'
 - id: models-r10
   department: models
-  stage: scouting
+  stage: closed
   started: '2026-12-31T20:32:19+00:00'
+  outcome: useful_negative
+  feedback: 'Twelve rejected ideas drawn by lot, one look each: one pass, mostly before 2010; no sign that the desk
+    turns good ideas away, and no strategy.'
+  closed: '2026-12-31T22:12:35+00:00'

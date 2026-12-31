@@ -16,8 +16,9 @@ data: >-
   Spread against the market 10% a year, error 5.3 points with 5.5 years, 3.9 with 2022 to 2026 added; 80 of 100 samples show 13 and 10 points.
   Chance: 17 of 100 at the source's size (3.7 points after the step), 10 at half; 24 and 12 with the later years. On the published baskets since 1927 it is 97 and 56 against the equal mix, but only 45 and 19 for 2000 to 2021.
   Money: I expect the index (about 10% a year) plus 0 to 1.5 points before costs of 0.6 (1.2 at double cost); largest loss 50 to 65% beside 50 to 55% for the index. Dropped if the baskets show nothing over the equal mix from most first years since 1990; all first years 1927 to 2017 planned.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: +6.3 points a year over SPY, t 2.14, the one pass; 9.3 to 2009, 3.6 since. Before that:
   Head, 29 December 2026: my own preference, and it falls: 24 chances in 100 at full size with every year there is, an expected lead of 0 to 1.5 points before costs, and short_term_mix has nearly walked it (last month's strong industries: 7.9 and 10.7% a year against 11.1 and 15.6% of SPY).
-kb:
+kb: ml_door_lot
 date: 2026-12-29

@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
 | Pre-registered follow-up tests | 83 | 4 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **325** | **5** |
+| **All entries** | **326** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -435,7 +435,7 @@ Counts:
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
 | Machine learning |  | 9 | 3 |  | 2 |  | 14 |
-| Method: the bar, power, evidence strength |  | 2 | 11 |  |  |  | 13 |
+| Method: the bar, power, evidence strength |  | 2 | 12 |  |  |  | 14 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -815,4 +815,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `reruns_wave2` | Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticke… | pre-registered test | Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 poi… | No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_annou… | not a failure (measurement or open) |
 | `ml_setting_persistence` | Does choosing a rule's look-back from past data beat holding all look-backs at once | pre-registered test | -0.05 [-0.11, 0.01] Sharpe ratio, yearly choice minus average of all settings, net, mean over groups held alone | Take the average, inside a group of markets: a gain of 0.05 Sharpe or more from choosing is ruled out on aver… | a simpler rule does as well |
 | `cr_forced_map` | Measurement: can the prices at which borrowed coin positions are closed by force be estim… | exploratory | -0.04 open interest gone in the hour, % of open contracts, thick bands less equal hours (t -1.4; needed +0.08 and t 3) | The map is a drawing of past prices. Stopped before any look at returns; both claims, a move going on through… | a simpler rule does as well |
+| `ml_door_lot` | Twelve rejected ideas drawn by lot, one look each | exploratory | One pass of twelve, not marked as found on the same years; a second fell when its hedge had to pay for its trades. Leads a year after costs: the stro… | Exploratory, no tier. One pass means "no sign that the door is too narrow" by the words fixed before the draw… | not a failure (measurement or open) |
 <!-- /KB -->

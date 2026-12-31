@@ -71,12 +71,6 @@ One sheet a card, five lines, all twelve in one file `notes/models-r10_sheets.md
 
 Each look runs once. A fault of the program found afterwards may be mended, is said openly and counted as a further look; a poor result is no fault. One row a look in `trials.csv`.
 
-## Results
-
-None yet.
-
-## Feedback of the head
-
 
 ## Word of the head on the urn (31 December 2026, before the draw)
 
@@ -95,3 +89,59 @@ Five programs, one common part: `scripts/research/center/models/r10_{common,shar
 - **`ca_short_ban`**: days with a distribution above 2% are left out, which the older program let pass.
 - **`ca_korea_arrival`**: funding ends with the position; the older program went on charging three days after a stop.
 - **`ef_deposit_rank`**: the labels of the exchange wallets were written from August 2022 on, so the earlier blocks know a little too much. Said beside the result.
+
+**Fixed while the runs are under way, no result read:** the two cards the checker recomputes beside the passes are `numpy.random.default_rng(20261231).permutation(n)[:2]` of the n cards without a pass, in the order of the draw. For `ca_home_market_closed` t is also given with the twelve empty months of 2016 as zeros (order of the head; decides nothing).
+
+## Results (31 December 2026; twelve looks, once each, none repeated)
+
+**Two passes of twelve, both unmarked. Weighted mean of the ratios -0.17 (error 0.14 by the fixed formula), plain mean -0.05 (error from the scatter 0.41). The word fixed beforehand: "Open, leaning to yes".**
+**The word hangs on one reading.** In `ca_home_market_closed` the fund is held against SPY and the SPY side pays no trading cost. My sheet names a cost for the fund only and card 3 calls the same leg a yardstick; the skeptic reads rules R2 and R6 the other way. With 1.3 bp a side t is 1.40: then it is **one pass, and the word is "No sign that the door is too narrow"**. The head decides; nothing was changed.
+
+| Card | | Lead a year after cost | t (needs) | Second line | Largest fall, points of the fixed stake | |
+|---|---|---|---|---|---|---|
+| `ml_us_thin_shares` | | +2.3 points over IWM at its exposure | 1.05 (1.66) | above | 44 | no |
+| `ef_deposit_rank` | | +7.6 on the account; 1.2% a block of days | 1.65 (1.71) | above | 6 | no |
+| `ca_korea_arrival` | marked | +5.8 | 1.66 (1.68) | above | 7 | no |
+| `ma_formulas_worldquant` | | -15.6 (+1.6 before trading cost) | -7.03 (1.67) | below | 73 | no |
+| **`mo_industry_companies`** | | **+6.3 over SPY at its exposure** | **2.14 (1.65)** | above | 60 | **pass** |
+| `ca_short_ban` | | -71.5, all places used every day | -4.32 (1.67) | below | 358 | no |
+| `ma_offering_short` | marked | +0.5 | 0.60 (1.65) | above | 19 | no |
+| `mo_gap_dial` | | +2.9 over the same share of winners | 1.61 (1.66) | above | 23 | no |
+| `ma_cheap_winners_fund` | marked | -6.7 against SPY at its exposure | -0.87 (1.89) | above | 58 | no |
+| `ma_sold_breakouts` | | -1.6 | -3.13 (1.65) | below | 10 | no |
+| `ma_calm_profit_loan` | marked | +0.7 | 0.64 (1.66) | above | 97 | no |
+| **`ca_home_market_closed`** | | **+0.7** | **1.79 (1.67)** | above | 2 | **pass** |
+
+Figures: [`models-r10_looks.jsonl`](../notes/models-r10_looks.jsonl). The falls there are shares of the money at the top, gains included; the table gives them in points of the stake, which is what a holder feels (`r10_relation.py`). `ef_deposit_rank` stands in the file with 63% a year: that is the mean block times 52 weeks, not an account.
+
+**The two passes.**
+- **`mo_industry_companies`:** 15.3% a year on a fixed stake against 9.7% for SPY, slope 0.92. Holds without 1999, without 2009 and without 2020 (t 1.90, 2.02, 1.73), not without all three (1.25). 9.3 points in 1999 to 2009, 3.6 in 2010 to 2021 (t 1.13), 2.6 from 2011 (0.79). The desk had already seen a neighbour on these years (`mo_narrow_or_wide`, ranking without the last month), so the mark is right by its letter and kind in substance.
+- **`ca_home_market_closed`:** 0.7 points a year on the account, 316 cases, 11.6 bp a case against -1.8 on ordinary days. With the twelve empty months of 2016 as zeros t is 1.79 as well, the verdict does not turn on them. At 5 to 8 bp a side t 0.73, at double cost 1.14. 41 cases are days on which the US market was shut too. Too small to hold in any case.
+
+**Near misses.** Three cards miss by 0.02 to 0.06. The line was fixed, so they are no passes, and they are no firmer than that: the deposits have t 0.89 if the fifth is rounded to the nearest instead of down, the dial takes 81% of its lead from 2021, Korea has 1.16 without 2021.
+
+**Relation of the looks, measured** ([table](../notes/models-r10_relation.txt)): 25 pairs with three common years, mean 0.04, largest 0.30; the two passes 0.07. The assumed 0.1 was not too low.
+
+## The recomputation
+
+Two checkers, blind, own code; both passes and the two cards of the lot (`ef_deposit_rank`, `ma_cheap_winners_fund`). **All four verdicts the same.** Industry 6.9 against 6.3 points (SPY held for the month instead of by the day: mine is the harder yardstick), t 2.35 against 2.14. Home market 0.80 against 0.73 (three days with more signals than places, another draw), t 1.92 against 1.79. Cheap winners the same to the second figure. Deposits: with the same rounding the same series. Notes: [`shares`](../notes/models-r10_check_shares.md), [`events`](../notes/models-r10_check_events.md).
+One fault found and left as it is, without effect on a verdict: `share_figures` lets one kind of wrong share count through (139 rows, none among the 50 bought in any year).
+
+## The skeptic
+
+[Note](../notes/models-r10_skeptic_lot.md): **stands with these limits.** His first point is the SPY side above. The weighted mean says nothing. Taken together: luck alone gives none or one in 86 of 100 lots and two or more in 14; this lot does not show that the door is too narrow and cannot show that it is not, because a tenth of good ideas in the urn would look the same.
+
+## What the next round should do
+
+1. **Rule on the SPY side**, and with it on the word. I would take the stricter reading: a hedge that is part of a book has to be paid for, and the sheet should have said so.
+2. **The twelve reserves are the honest next step only if the word stays "open"**; they are drawn, the programs' common part is there, and a second lot would cost another evening. With one pass I would leave it.
+3. **`mo_industry_companies`** is worth a plan of its own only if somebody can say why it should work after 2010; its later years earned 3.6 points with t 1.1.
+4. For the next set of sheets: say for every hedge leg whether it pays, how a fifth is rounded, how a lot is drawn, and in what a fall is measured.
+
+## Feedback of the head
+
+**Ruling on the SPY side (31 December 2026, after the results were seen): it pays.** Rules R2 and R6 of the sheets take the trading cost off every leg that is traded, 1.3 bp a side for an index fund; card 3 exempts its market leg by name, card 12 does not. The program left the cost out, and I missed it when I read the program before the runs. By R12 that is a fault, mended openly and counted as a further look; the checker had already computed it: lead 0.57 points a year, t 1.40. So it is **one pass of twelve, and the word is "No sign that the door is too narrow"**. The ruling came late, and it goes against the pass, not for it.
+
+**What follows for the door:** nothing is changed back in the handbook by this alone, as said before the draw: a tenth of good ideas in the urn would look the same. The twelve reserves stay in the drawer. Rule 7 (the count ranks, it does not kill) stands on its own reason.
+**`mo_industry_companies`:** passed as computed, recomputed blind, and it is no strategy for today: 9.3 points a year over the index to 2009, 3.6 since, 2.6 from 2011. Five years from 2022 could not tell 3 points a year from none, so no closed year is spent on it. It comes back only with a reason why it should work after 2010.
+**Good:** sheets before programs, programs before returns, two cards beside the passes by lot, and a lead who asks for the ruling that costs them the better headline. **Weak:** cost of the hedge, rounding of a fifth and the measure of a fall were left open in the sheets; from now on every sheet says for each leg whether it pays.

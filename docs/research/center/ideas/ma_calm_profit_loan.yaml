@@ -17,9 +17,10 @@ data: >-
   book of 1976 to 2021 (13.0% against 12.4%, alpha 1.8, t 3.7) a loan at one point over T-bills gives about 17% a year, of which 2.4 points are more than the index held with the same market exposure; the
   largest loss grows from 38% to roughly 55%. Half off for publication: 1 point to expect, 2 visible. Since 2013 no sign: Berkshire level with the S&P 500 to 2025, calm funds 5.2% against 13.8% a year in the
   last five years (search excerpt). In the paper the unborrowed long book led the market by 0.9 points before costs and trailed in four of seven periods.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: +0.7 points a year, t 0.64. Before that:
   About one point a year beyond the same market exposure, two needed to see it; the rest of the 17% is borrowed market with a loss of about 55%. An allocation choice, not a new
   strategy.
-kb:
+kb: ml_door_lot
 date: 2026-12-28

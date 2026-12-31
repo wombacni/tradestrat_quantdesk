@@ -13,9 +13,10 @@ data: >-
   2013 to 2021 only. Smallest slope for one standard deviation of the signal: 0.27% a month in the paper's years against about 0.4 in the paper; 0.70 in 2013 to 2021, so the only fresh
   years cannot decide. As a dial the gain over the same average share is at most about 1.4 points a year, in the years it was found on (scout's arithmetic). With VIX beside it, 1990 to 2012,
   nothing significant is left for the winners (p 0.35). Outside the US only winners less losers are published; the store has no prior returns there.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: +2.9 points a year, t 1.61 of 1.66 needed, most of it 2021. Before that:
   The only years the paper did not use (2013 to 2021) need a slope nearly twice the published one, and beside the VIX nothing is left. A dial on known returns would be the sixth
   drawdown rule of its kind. Reopen when prior returns of winners and losers outside the US are at hand.
-kb:
+kb: ml_door_lot
 date: 2026-12-28
