@@ -1,0 +1,192 @@
+masters-r07, counts of 31 December 2026, second version after the checker's finds (calendar and lag). No return of any rule: the mean of each year (or of the whole span) is taken out before a swing is measured.
+'A year above bills' and 'largest loss' are arithmetic from the source's assumed size.
+
+=== r07_count.py
+markets with three years in 2010 to 2021, twins out: 154 | cheap and moving: 112
+source's 101 names found here: 77 of 83 names matched by hand
+not usable: BONO, BUTTER, CH10, CHEESE, CLP, COAL, COAL-GEORDIE, CZK, DJSTX-SMALL, ETHANOL, EU-DJ-TECH, EU-HEALTH, EU-MEDIA, EU-MID, EU-REALESTATE, EU-TRAVEL, EU-UTILS, EURIBOR-ICE, EUROSTX-SMALL, FANG, FED, FTSE250, HIGHYIELD, IRS, MILK, MILKDRY, MILKWET, OATIES, OMX, RICE, SGX, SMI-MID, STEEL, SUGAR16, WHEAT_ICE, WHEY | in the source but not usable here: BOVESPA, COCOA, COCOA_LDN, IBEX, OJ, ROBUSTA
+middle step of the source's own markets here: 0.0157 of a day's swing
+large          False  True 
+source cls                 
+False  Bond        0      2
+       Equity      2      4
+       FX          7      4
+       Metals      1      0
+       Sector     11      8
+       Vol         0      2
+True   Ags         5     10
+       Bond        2     16
+       Equity     13      4
+       FX          5      4
+       Metals      6      0
+       OilGas      5      1
+new and large:                   cls  years  half_spread  still   step
+CAD5             Bond   11.9        0.026  0.055  0.048
+EU-BANKS       Sector   12.1        0.012  0.023  0.041
+EU-DIV30       Equity   11.3        0.032  0.020  0.023
+EU-DJ-OIL      Sector    4.6        0.055  0.049  0.023
+EU-DJ-TELECOM  Sector    7.6        0.058  0.018  0.029
+EU-DJ-UTIL     Sector    6.2        0.054  0.013  0.022
+EU-OIL         Sector    3.8        0.044  0.019  0.022
+EURCHF             FX   12.3        0.018  0.027  0.016
+EURO600        Equity   12.1        0.015  0.024  0.027
+INR                FX    6.3        0.030  0.015  0.020
+JP-REALESTATE  Sector    3.4        0.042  0.012  0.021
+MUMMY          Equity    3.5        0.027  0.036  0.053
+NIKKEI400      Equity    6.4        0.026  0.014  0.028
+RUR                FX   12.2        0.000  0.024  0.024
+SOFR             Bond   12.0        0.053  0.051  0.089
+US-PROPERTY    Sector    5.3        0.043  0.012  0.023
+US-STAPLES     Sector   10.4        0.035  0.022  0.021
+V2X               Vol    9.1        0.035  0.057  0.067
+VIX               Vol   12.1        0.031  0.036  0.063
+ZAR                FX   12.2        0.016  0.017  0.028
+new and small: BITCOIN, CNH, DX, EU-AUTO, EU-BASIC, EU-TECH, GBPEUR, MSCIEAFA, NOK, PLN, R1000, SEK, US-DISCRETE, US-ENERGY, US-FINANCE, US-HEALTH, US-INDUSTRY, US-MATERIAL, US-TECH, US-UTILS, YENEUR
+
+years in which the grid of prices changes (read off the prices, not off a rule book):
+   AUD source {2021: (0.0001, 5e-05)}
+   BOBL source {2010: (0.005, 0.01)}
+   BRE source {2012: (0.0001, 5e-05)}
+   CAD source {2016: (0.0001, 5e-05)}
+   EU-BANKS new {2021: (0.1, 0.05)}
+   EUR source {2016: (0.0001, 5e-05)}
+   EUROSTX source {2021: (1.0, 0.5)}
+   FTSECHINAA source {2015: (5.0, 2.5), 2020: (2.5, 1.0)}
+   JPY source {2015: (1e-06, 5e-07)}
+   MSCISING source {2016: (0.1, 0.05)}
+   MXP source {2014: (2.5e-05, 1e-05)}
+   NZD source {2021: (0.0001, 5e-05)}
+   PALLAD source {2019: (0.05, 0.1), 2021: (0.1, 0.5)}
+   RUR new {2014: (1e-05, 4.9999999999999996e-06)}
+   TOPIX source {2021: (0.5, 0.25)}
+   US2 source {2019: (0.0078125, 0.00390625)}
+   US20 source {2009: (0.015625, 0.03125)}
+   US5 source {2012: (0.015625, 0.0078125)}
+own movement over 2010 to 2021, deviation of the log, middle market: step/price 0.19, step/swing 0.33
+rows a year: 261
+
+rebuild on the source's markets: large 35, small 36, link of the halves 0.42
+gap of the halves in log step/swing 1.22; a market earns 6.79 a year (large) and 0.38 (small) in units of its own swing; slope 5.23 per log unit
+
+chance in 100 (one-sided, 5 in 100) at the source's size, at half, at 0.4 (its own size inside the classes, read off its Fig. 21), at a fifth
+                                                                        size  error   full  half  forty  fifth
+rebuild: large less small                                               6.40   2.00   94.0  48.0   36.0   16.0
+new markets, large: earns more than nothing                             6.79   2.44   87.0  40.0   30.0   14.0
+the same without rates                                                  6.79   2.66   82.0  36.0   27.0   13.0
+the same without the four that repeat a source market                   6.79   2.71   81.0  35.0   26.0   13.0
+new markets: large less small                                           6.40   2.52   82.0  35.0   27.0   13.0
+own step/price over time, all markets                                  30.71  35.45   22.0  11.0   10.0    7.0
+the same, each day's mean out                                          27.47  26.44   27.0  13.0   11.0    8.0
+own step/price, new markets only                                        7.88  15.85   13.0   8.0    7.0    6.0
+own step/swing over time (asked by the source by calm and wild days)   49.79  32.23   46.0  19.0   15.0    9.0
+inside the classes, market against market, all                        164.32  31.47  100.0  83.0   67.0   27.0
+inside the classes, new markets only                                   42.52  18.19   76.0  32.0   24.0   12.0
+closed years 2022 to March 2024, new markets (counted by days only): 2.2 years, error of a ratio 0.67, chance at 1.05 47%, at half 19%
+after the source's curves, July 2024 to September 2025, 40 markets of the second file: 1.2 years, error of a ratio 0.91, chance at 1.05 31%, at half 14%
+
+changes of the step by the exchange: 20 in 18 markets
+slope on these alone: size 9.57, error 8.38, chance 31%, at half 14%
+
+=== r07_count2.py
+source's size carried over: 6.79 a year per market in its own swings; middle step 0.0157
+
+cheap and moving, as counted: 20 markets, {'Equity': 12, 'FX': 4, 'Bond': 2, 'Vol': 2}; cost of trading a year 0.27 (middle 0.26) beside a gain of 6.79, before the change of contract; days without a move, middle 2%
+   CAD5, EU-BANKS, EU-DIV30, EU-DJ-OIL, EU-DJ-TELECOM, EU-DJ-UTIL, EU-OIL, EURCHF, EURO600, INR, JP-REALESTATE, MUMMY, NIKKEI400, RUR, SOFR, US-PROPERTY, US-STAPLES, V2X, VIX, ZAR
+   same stake each                error 2.44  chance  87%  half  40%  after costs  85%  half  36%
+   same stake each class          error 2.60  chance  83%  half  37%  after costs  80%  half  32%
+   smallest error in hindsight    error 1.38  chance  86%  half  39%  after costs  84%  half  36%
+
+the same without the four that repeat a source market: 16 markets, {'Equity': 10, 'FX': 4, 'Vol': 2}; cost of trading a year 0.27 (middle 0.26) beside a gain of 6.79, before the change of contract; days without a move, middle 2%
+   EU-BANKS, EU-DIV30, EU-DJ-OIL, EU-DJ-TELECOM, EU-DJ-UTIL, EU-OIL, EURCHF, INR, JP-REALESTATE, MUMMY, RUR, US-PROPERTY, US-STAPLES, V2X, VIX, ZAR
+   same stake each                error 2.71  chance  81%  half  35%  after costs  78%  half  31%
+   same stake each class          error 2.97  chance  74%  half  31%  after costs  70%  half  27%
+   smallest error in hindsight    error 1.40  chance  83%  half  37%  after costs  81%  half  33%
+
+half spread up to a tenth of a day's swing: 29 markets, {'Equity': 16, 'FX': 4, 'Bond': 3, 'Ags': 3, 'Vol': 2, 'OilGas': 1}; cost of trading a year 0.39 (middle 0.37) beside a gain of 6.79, before the change of contract; days without a move, middle 2%
+   CAD5, CHEESE, ETHANOL, EU-BANKS, EU-DIV30, EU-DJ-OIL, EU-DJ-TELECOM, EU-DJ-UTIL, EU-OIL, EU-REALESTATE, EU-TRAVEL, EU-UTILS, EURCHF, EURIBOR-ICE, EURO600, INR, JP-REALESTATE, MUMMY, NIKKEI400, OATIES, RICE, RUR, SGX, SOFR, US-PROPERTY, US-STAPLES, V2X, VIX, ZAR
+   same stake each                error 1.95  chance  97%  half  54%  after costs  95%  half  45%
+   same stake each class          error 2.06  chance  95%  half  50%  after costs  93%  half  42%
+   smallest error in hindsight    error 1.22  chance  97%  half  55%  after costs  95%  half  46%
+
+everything with a price: 45 markets, {'Equity': 21, 'Ags': 9, 'Bond': 5, 'FX': 4, 'OilGas': 3, 'Vol': 2, 'Metals': 1}; cost of trading a year 2.52 (middle 0.48) beside a gain of 6.79, before the change of contract; days without a move, middle 3%
+   CAD5, CH10, CHEESE, COAL, COAL-GEORDIE, DJSTX-SMALL, ETHANOL, EU-BANKS, EU-DIV30, EU-DJ-OIL, EU-DJ-TELECOM, EU-DJ-UTIL, EU-MEDIA, EU-MID, EU-OIL, EU-REALESTATE, EU-TRAVEL, EU-UTILS, EURCHF, EURIBOR-ICE, EURO600, EUROSTX-SMALL, FED, INR, JP-REALESTATE, MILK, MILKDRY, MILKWET, MUMMY, NIKKEI400, OATIES, RICE, RUR, SGX, SMI-MID, SOFR, STEEL, SUGAR16, US-PROPERTY, US-STAPLES, V2X, VIX, WHEAT_ICE, WHEY, ZAR
+   same stake each                error 1.75  chance  99%  half  62%  after costs  68%  half   7%
+   same stake each class          error 2.07  chance  95%  half  50%  after costs  42%  half   3%
+   smallest error in hindsight    error 1.11  chance 100%  half  68%  after costs  81%  half  11%
+
+=== r07_small_account.py
+              cls       full     small               which  swing  half_bp
+CORN          Ags    27300.0    2700.0  micro, Feb 2025, s  0.211      2.9
+SOYOIL        Ags    34000.0    3400.0  micro, Feb 2025, s  0.194      2.7
+WHEAT         Ags    38500.0    3800.0  micro, Feb 2025, s  0.228      2.1
+SOYMEAL       Ags    39800.0    4000.0  micro, Feb 2025, s  0.211      1.4
+SOYBEAN       Ags    63500.0    6300.0  micro, Feb 2025, s  0.162      1.3
+MILLWHEAT     Ags    15700.0   15700.0                      0.165      4.3
+SUGAR11       Ags    20800.0   20800.0                      0.265      2.7
+LEANHOG       Ags    34600.0   34600.0                      0.219      2.0
+REDWHEAT      Ags    40100.0   40100.0                      0.267      2.0
+LIVECOW       Ags    57900.0   57900.0                      0.136      1.7
+US10U        Bond   146100.0   14600.0  micro, Mar 2024, s  0.055      0.6
+US30         Bond   196200.0   19600.0  micro, Mar 2024, s  0.127      0.8
+BUND         Bond   194800.0   48700.0   mini, Sep 2025, s  0.050      0.3
+KR3          Bond    91700.0   91700.0                      0.012      0.5
+KR10         Bond   104700.0  104700.0                      0.041      0.5
+CAD10        Bond   112500.0  112500.0                      0.053      0.4
+US5          Bond   120900.0  120900.0                      0.028      0.3
+SHATZ        Bond   127400.0  127400.0                      0.006      0.2
+BTP3         Bond   128400.0  128400.0                      0.024      0.5
+US10         Bond   130300.0  130300.0                      0.047      0.6
+JGB          Bond  1317400.0  131700.0   mini, in the file  0.018      0.3
+BOBL         Bond   151500.0  151500.0                      0.024      0.4
+US20         Bond   160000.0  160000.0                      0.093      1.0
+GILT         Bond   169000.0  169000.0                      0.060      0.4
+OAT          Bond   185500.0  185500.0                      0.043      0.4
+US2          Bond   218100.0  218100.0                      0.008      0.2
+NIKKEI     Equity    25000.0    2500.0  micro, May 2023, s  0.188      1.2
+TOPIX      Equity    17300.0   17300.0                      0.182      1.2
+MSCISING   Equity    25100.0   25100.0                      0.140      1.1
+EUROSTX    Equity    48700.0   48700.0                      0.169      1.1
+AUD            FX    72700.0    7300.0  micro, in the file  0.103      0.5
+CAD            FX    79100.0    7900.0  micro, in the file  0.077      0.4
+MXP            FX    24100.0   24100.0                      0.118      1.1
+NZD            FX    68300.0   68300.0                      0.111      0.4
+GASOIL     OilGas    67700.0   67700.0                      0.252      1.9
+
+=== without bonds (headline): 19 markets; parts of contracts allowed: swing 5.8%, ratio 0.90 before and 0.84 after costs
+fully paid                10,000  best  4 markets,  1.0 held a day, in the market  33% | ratio  0.37 of 0.84 ( 44%), half size  0.13 of 0.39 | swing  6.4% | a year above bills  2.4%, half  0.8% | largest loss -15%, 1 in 10 -23%
+fully paid                25,000  best  6 markets,  2.8 held a day, in the market  55% | ratio  0.52 of 0.84 ( 62%), half size  0.19 of 0.39 | swing  5.9% | a year above bills  3.1%, half  1.1% | largest loss -12%, 1 in 10 -19%
+fully paid                50,000  best  7 markets,  5.1 held a day, in the market  67% | ratio  0.60 of 0.84 ( 71%), half size  0.23 of 0.39 | swing  6.2% | a year above bills  3.7%, half  1.4% | largest loss -12%, 1 in 10 -18%
+fully paid               100,000  best  7 markets,  6.0 held a day, in the market  71% | ratio  0.61 of 0.84 ( 72%), half size  0.24 of 0.39 | swing  6.4% | a year above bills  3.9%, half  1.5% | largest loss -12%, 1 in 10 -19%
+fully paid               200,000  best 18 markets,  8.3 held a day, in the market  53% | ratio  0.67 of 0.84 ( 80%), half size  0.28 of 0.39 | swing  4.7% | a year above bills  3.2%, half  1.3% | largest loss -9%, 1 in 10 -14%
+fully paid             1,000,000  best 19 markets, 14.7 held a day, in the market  72% | ratio  0.79 of 0.84 ( 94%), half size  0.34 of 0.39 | swing  5.6% | a year above bills  4.4%, half  1.9% | largest loss -10%, 1 in 10 -15%
+on margin, swing 10%      10,000  best  5 markets,  1.9 held a day, in the market  87% | ratio  0.50 of 0.84 ( 59%), half size  0.20 of 0.39 | swing 10.9% | a year above bills  5.4%, half  2.2% | largest loss -22%, 1 in 10 -32%
+on margin, swing 10%      25,000  best  7 markets,  4.5 held a day, in the market 104% | ratio  0.59 of 0.84 ( 69%), half size  0.24 of 0.39 | swing 10.4% | a year above bills  6.1%, half  2.5% | largest loss -20%, 1 in 10 -29%
+on margin, swing 10%      50,000  best  7 markets,  5.7 held a day, in the market 105% | ratio  0.60 of 0.84 ( 71%), half size  0.25 of 0.39 | swing 10.1% | a year above bills  6.1%, half  2.5% | largest loss -19%, 1 in 10 -28%
+on margin, swing 10%     100,000  best 13 markets,  8.2 held a day, in the market 101% | ratio  0.63 of 0.84 ( 74%), half size  0.27 of 0.39 | swing  9.9% | a year above bills  6.2%, half  2.6% | largest loss -18%, 1 in 10 -27%
+on margin, swing 10%     200,000  best 17 markets, 10.6 held a day, in the market 111% | ratio  0.69 of 0.84 ( 81%), half size  0.30 of 0.39 | swing  9.9% | a year above bills  6.8%, half  3.0% | largest loss -18%, 1 in 10 -26%
+on margin, swing 10%   1,000,000  best 19 markets, 16.2 held a day, in the market 124% | ratio  0.77 of 0.84 ( 91%), half size  0.34 of 0.39 | swing 10.1% | a year above bills  7.7%, half  3.4% | largest loss -17%, 1 in 10 -25%
+
+=== with bonds: 35 markets; parts of contracts allowed: swing 1.3%, ratio 1.05 before and 0.98 after costs
+fully paid                10,000  best  4 markets,  1.0 held a day, in the market  33% | ratio  0.37 of 0.98 ( 38%), half size  0.13 of 0.46 | swing  6.4% | a year above bills  2.4%, half  0.8% | largest loss -15%, 1 in 10 -23%
+fully paid                25,000  best  5 markets,  2.7 held a day, in the market  57% | ratio  0.51 of 0.98 ( 52%), half size  0.19 of 0.46 | swing  5.8% | a year above bills  2.9%, half  1.1% | largest loss -12%, 1 in 10 -18%
+fully paid                50,000  best  5 markets,  4.0 held a day, in the market  66% | ratio  0.55 of 0.98 ( 56%), half size  0.21 of 0.46 | swing  5.9% | a year above bills  3.3%, half  1.3% | largest loss -12%, 1 in 10 -18%
+fully paid               100,000  best  5 markets,  4.4 held a day, in the market  70% | ratio  0.56 of 0.98 ( 57%), half size  0.22 of 0.46 | swing  6.2% | a year above bills  3.5%, half  1.4% | largest loss -12%, 1 in 10 -19%
+fully paid               200,000  best  9 markets,  5.6 held a day, in the market  60% | ratio  0.66 of 0.98 ( 67%), half size  0.26 of 0.46 | swing  1.5% | a year above bills  1.0%, half  0.4% | largest loss -3%, 1 in 10 -5%
+fully paid             1,000,000  best 21 markets, 11.2 held a day, in the market  62% | ratio  0.81 of 0.98 ( 82%), half size  0.32 of 0.46 | swing  1.0% | a year above bills  0.8%, half  0.3% | largest loss -2%, 1 in 10 -3%
+on margin, swing 10%      10,000  best  5 markets,  1.9 held a day, in the market  87% | ratio  0.50 of 0.98 ( 51%), half size  0.20 of 0.46 | swing 10.9% | a year above bills  5.4%, half  2.2% | largest loss -22%, 1 in 10 -32%
+on margin, swing 10%      25,000  best 12 markets,  4.8 held a day, in the market 527% | ratio  0.64 of 0.98 ( 65%), half size  0.25 of 0.46 | swing  9.9% | a year above bills  6.3%, half  2.5% | largest loss -18%, 1 in 10 -27%
+on margin, swing 10%      50,000  best 14 markets,  7.8 held a day, in the market 695% | ratio  0.75 of 0.98 ( 77%), half size  0.31 of 0.46 | swing 10.1% | a year above bills  7.6%, half  3.1% | largest loss -17%, 1 in 10 -25%
+on margin, swing 10%     100,000  best 19 markets, 11.5 held a day, in the market 695% | ratio  0.84 of 0.98 ( 86%), half size  0.35 of 0.46 | swing 10.1% | a year above bills  8.5%, half  3.6% | largest loss -17%, 1 in 10 -24%
+on margin, swing 10%     200,000  best 20 markets, 15.0 held a day, in the market 711% | ratio  0.87 of 0.98 ( 89%), half size  0.37 of 0.46 | swing 10.1% | a year above bills  8.8%, half  3.7% | largest loss -16%, 1 in 10 -24%
+on margin, swing 10%   1,000,000  best 33 markets, 26.2 held a day, in the market 588% | ratio  0.94 of 0.98 ( 96%), half size  0.42 of 0.46 | swing 10.0% | a year above bills  9.5%, half  4.2% | largest loss -16%, 1 in 10 -23%
+
+=== r07_pilot_count.py
+columns: ['ticker', 'date', 'open', 'high', 'low', 'close', 'volume', 'closeadj', 'closeunadj', 'lastupdated']
+companies with prices before and in the trial: 5180
+share of closes on five cents in the trial, spread: (array([  72,   86,  704, 2272,  500,  227,  152,  107,  103,   97,  113,
+        747]), array([0.  , 0.1 , 0.15, 0.2 , 0.25, 0.3 , 0.4 , 0.6 , 0.8 , 0.9 , 0.95,
+       0.98, 1.01]))
+read as coarse step: 855 | comparable with one cent: 2320 | dollars a day, middle: 2.6 1.9 million; price 18.5 20.3
+above 0 million a day: 854 and 2305; error of the gap 0.99 a year in a company's own swings; step over a day's swing 0.164 and 0.042 (futures: large 0.023, small 0.008); log ratio 1.61
+above 1 million a day: 576 and 1357; error of the gap 1.01 a year in a company's own swings; step over a day's swing 0.129 and 0.028 (futures: large 0.023, small 0.008); log ratio 1.61
+above 5 million a day: 289 and 782; error of the gap 1.24 a year in a company's own swings; step over a day's swing 0.103 and 0.021 (futures: large 0.023, small 0.008); log ratio 1.61

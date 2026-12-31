@@ -4293,6 +4293,9 @@ entries:
   notes: One optional measurement of risk properties (the fund next to the Nasdaq-100 momentum book, fixed weights, no tier)
     is drafted and needs the owner's approval. Sale of futures to retail clients in Germany is restricted since 2023; one
     broker route was confirmed on its page.
+    On 31 December 2026 the owner reopened one condition, trend only where the price step is large (Kurth and others 2026);
+    round masters-r07 stopped it at the count without a return. New markets would show half the size in 31 to 35 of 100 cases;
+    a small account would keep 3 to 4% a year above T-bills at the full size, 1 to 1.5% at half. Closed again.
   links:
     result: docs/research/lines/futures_trend_carry/EVIDENCE.md
     prereg: docs/research/lines/futures_trend_carry/PROPOSAL.md

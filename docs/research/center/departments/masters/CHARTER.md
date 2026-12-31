@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 7 (head, 31 December 2026): the department rests, the futures line is closed again.** The condition of the price step was followed up on the owner's word and stopped at the count: on markets the source did not use, half its size would be seen in 31 to 35 of 100 cases, and most of those markets are share indices, where the source itself saw nothing. A small account would keep 3 to 4% a year above T-bills at the full size, 1 to 1.5% at half (`ma_futures_trend_step`).
+
 **Round 7 (head, 31 December 2026): trend on futures where the price step is large. Ordered by the owner** (Telegram, 31 December, 15:28: he finds it interesting and wants to follow it up). This reopens the closed line "futures trend and carry" for this one condition and for nothing else: no carry, no other trend rule.
 
 Searched first: `price step`, `tick`, `futures trend`, `Kurth`, `large step`, `micro`. On record: `line_futures_trend_carry` (closed: a true ratio of 0.2 to 0.3 cannot be seen), `x_futures_trend_check` (0.41, long or cash), `x_futures_eight_signals`, `ma_coin_trend_step` (the same condition on coins: within chance), and the card `ma_futures_trend_step` with its counts (`r06_tick_futures.py`).

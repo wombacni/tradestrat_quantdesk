@@ -351,8 +351,13 @@ rounds:
   closed: '2026-12-31T02:40:08+00:00'
 - id: masters-r07
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-31T14:29:22+00:00'
+  outcome: not_decidable
+  feedback: 'Trend on futures with a large price step, on the owner''s word: on markets the source did not use,
+    half its size would be seen in 31 to 35 of 100 cases, and a small account would earn 3 to 4% a year above T-bills
+    at the full size, 1 to 1.5% at half; stopped at the count, no return computed.'
+  closed: '2026-12-31T14:50:06+00:00'
 - id: events_flow-r07
   department: events_flow
   stage: scouting
