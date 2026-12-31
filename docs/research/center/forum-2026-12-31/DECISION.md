@@ -3,7 +3,7 @@
 **In one sentence.** Round after round we asked which thing goes up; the six say: be the one who stands there when others must sell, let more unproven rules in with small equal stakes, and measure a ground before digging in it.
 
 ## What the six agreed on, coming from different sides
-1. **Low bids in coins** is the first choice of five (the sixth had not answered when this was written). Trader and insurer came to it alone. By the trader's second count it is the crash that fills them, not a gap between two markets.
+1. **Low bids in coins** is the first choice of all six (the psychologist's answer came last). Trader and insurer came to it alone. The psychologist's count of people says why it might pay: in hours that fall by more than 15% holders leave 26 times as often as usual and only 15 arrive for each 100 who leave (GMX, 41 coin-hours on 14 days); the leaver has no choice. And that bid and exit have to be set beforehand, because a person would cancel both in that minute. By the trader's second count it is the crash that fills them, not a gap between two markets.
 2. **How good a rule looked says nothing about how good it will be** once it looked good (insurer, engineer, critic, each with own counts). So: no more sizing or ranking by the backtest.
 3. **The gain lies in letting more in, not in moving money after winners** (learner and critic, made-up data: 1.3 points a year for our chain, 4.5 to 6.1 for equal small stakes behind a softer door on rich ground; about nothing on poor ground).
 4. **Merit lasts in coins and hardly in US shares** (learner, saved tables, unchecked). The owner's doubt about shares has a figure.
