@@ -379,3 +379,7 @@ rounds:
   department: masters
   stage: testing
   started: '2026-12-31T14:53:16+00:00'
+- id: models-r09
+  department: models
+  stage: scouting
+  started: '2026-12-31T15:51:57+00:00'
