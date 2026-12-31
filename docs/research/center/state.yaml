@@ -407,5 +407,5 @@ rounds:
   started: '2026-12-31T16:23:20+00:00'
 - id: momentum-r10
   department: momentum
-  stage: scouting
+  stage: testing
   started: '2026-12-31T18:25:58+00:00'

@@ -1,0 +1,16 @@
+# Settings of `mo_results_auction_short_later` (momentum-r10). Plan, which binds: docs/research/next-level/prereg/mo_results_auction_short_later.md.
+# Rule, places and cost are those of round 8 and are imported from its program; nothing here was tuned.
+id: mo_results_auction_short_later
+windows: {old: [2017-02-01, 2021-12-31], later: [2022-01-03, 2026-12-11]}
+known_by: {results_filed: "09:20", results_announced: "09:27", price: "09:27"}
+match: {close_within: 0.02}          # a line of another source counts only if its raw close of the day before is ours within this
+opening: [exchange, bought, first_bar]      # in this order; `exchange` = official auction (2017 to 2021 all, from 2022 the Nasdaq-100)
+deduct_bp:                           # taken off every case by the price used; fixed on 2017 to 2021 before the read
+  exchange: 0
+  bought: {NYSE: 20, Nasdaq: 11}
+  first_bar: {NYSE: 19, Nasdaq: 13}
+unknown_exchange: NYSE
+places: 10
+start_dollars: 25000
+cases_later: [2981, 859, "187b6e18ebefc197"]     # number, days, sum over date and label; counted before the freeze, checked before the read loads a price
+earlier_ratio: 0.97                              # 2017 to 2021, official auctions, mended, above T-bills

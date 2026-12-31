@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**31 December 2026, evening: round `momentum-r10` finished as ordered (plan and program, NOT the read) and handed in for the freeze. Nothing runs, nothing committed by the department since 945651ba.**
+- **No return of 2022 or later was computed by anybody of rounds 8 and 10;** 2,981 cases on 859 days and their sources were counted. This holds on: whoever worked on rounds 8 or 10 does not run `--read`.
+- Plan `next-level/prereg/mo_results_auction_short_later.md` (valid, not frozen), settings `config/research/mo_results_auction_short_later.yaml`, page `rounds/momentum-r10.md` (three points for the head at its end).
+- Programs `scripts/research/center/momentum/r10_build.py`, `r10_lock.py`, `r10_read.py`, `r10_lean.py`, `r10_odds.py`; tests `tests/test_mo_results_auction_short_later.py`. Notes `momentum-r10_rehearsal.txt`, `_counts.txt`, `_skeptic.md`. Tables in the store `nl_results/center/mo_r10/` (`earlier.json` and `frame_later.parquet` are needed by the read's first check or rebuilt by it).
+- Rehearsal meets round 8 to the digit; mended 32.1 / 26.5; with the later years' prices and deduction 26.8 / 20.3.
+- **Next step (head):** decide the three points, commit, freeze, release line, row in `locked_reads.csv`, commit; then an `rc-checker` without part in rounds 8 and 10 runs `r10_read.py --read <commit>` once; a second one recomputes. If settings or programs are changed before that, repeat `--rehearse` and the tests.
+
 **31 December 2026, 17:29 UTC: round `momentum-r09` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since 77d27eb4.**
 - `reruns_wave3` has run ONCE, complete; do not run it again. Result `docs/research/next-level/results/reruns_wave3/RESULT.md` with `result.json`; page `rounds/momentum-r09.md`, sections 8 and 9.
 - Words: weaker for both paper books, stands for the other five; no form stands out (best of ten t 2.79 against 2.8; 1.36 over all days of the month).
@@ -89,6 +96,8 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 evening, lead of r10: skeptic answered (ten points in), lock rebuilt, rehearsal and odds repeated; handed in for the freeze.
+- 2026-12-31 19:05 UTC, lead of r10: plan, lock, program, rehearsal, leans, odds; skeptic started.
 - 2026-12-31 15:55 UTC, lead of r08: released run done once, stopped at bar 1, recomputed blind (agrees), attacked (stands), written up; handed in.
 - 2026-12-31 15:35 UTC, lead of r08: skeptic twice, plan and program mended, run stopped itself at step 0, cause found in the old program; handed back.
 - 2026-12-31 15:20 UTC, lead of r08: cases rebuilt and recounted, judge, bill, chances, two cards, plan of one look; handed in at gate 1.
