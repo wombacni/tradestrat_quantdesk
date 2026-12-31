@@ -1,6 +1,7 @@
 # ruff: noqa: E501, E731
 """momentum-r08: the program of the one look, on made-up data only."""
 
+import os
 import sys
 from pathlib import Path
 
@@ -10,6 +11,13 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/research/center/momentum"))
 look = pytest.importorskip("r08_look")
+
+
+@pytest.fixture(autouse=True)
+def store(monkeypatch):
+    """The programs read the path when they are loaded; no test opens the store. Only for this file."""
+    if "QUANTDESK_STORE" not in os.environ:
+        monkeypatch.setenv("QUANTDESK_STORE", "/nonexistent")
 
 
 def market(seed=1, days=250, shares=120, fall=0.0, all_fall=0.0, light=0.0):
