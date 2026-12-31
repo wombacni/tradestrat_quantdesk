@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 9 (head, 1 January 2027): the department rests.** A learner read the state of the holders at 0.23 where 0.5 was asked, behind a crude formula (`ef_people_teacher`). It wakes with new data on people, not with a better machine.
+
 **Round 9 (head, 31 December 2026, night): teach the machine people, ask the price later.** From the forum, the psychologist's first method; its first half is done (`forum-2026-12-31/4_psychologist.md`, method 1). New ground: here nothing was ever trained on what holders do, only on returns.
 
 1. **The question.** GMX shows person by person, August 2023 to December 2024, how many buyers of a coin are under water. Two halves of the accounts agree on that state at 0.79 even after the returns of 1, 7 and 28 days are taken out. Can a learner read the *rest* from public Binance series alone, on coins it has not seen?

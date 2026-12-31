@@ -1,6 +1,6 @@
 # events_flow-r09: teach the machine people, ask the price later
 
-Stage: `testing`, plan. Opened 31 December 2026, 22:16 UTC. Lead: `rc-lead`. **Everything down to "Results" was written before the fit.** No later price is a target or is looked at. 2025 and 2026 stay closed.
+Stage: `result_review`, verdict DEAD. Opened 31 December 2026, 22:16 UTC. Lead: `rc-lead`. **Everything down to "Results" was written before the fit.** No later price is a target or is looked at. 2025 and 2026 stay closed.
 
 ## What I change after the last feedback
 
@@ -110,6 +110,10 @@ Days follow each other and coins are few. Error of the days: drawn in blocks of 
 - The psychologist's crude figures and the agreement of the halves were computed over all 425 days, the last five months included (his of tonight, and mine to find them again). No learner has seen those months.
 - Settings of the trees, the weights and the 5% of the ledger are guesses made once, not tuned.
 
+## Confirmed by the head before the run (commit `6e8f240e`)
+
+Line 2 in the strict form, one coin at a time left out, and "trait or state" stand. Asked for beside the figures, deciding nothing, and fixed here before the run: the score of the 8 new coins of the last months alone. They are too few on a day for a daily correlation, so their rests are taken on the whole day with all coins and the correlation is pooled over their coin-days (`r09_beside.py`). Few coins, some with a handful of days.
+
 ## Weak points known beforehand
 
 - 17 coins teach and are judged; 7 of them stand on every day. The learner's figure is that of about a dozen coins, and the 100 others where it would be used are smaller.
@@ -119,6 +123,58 @@ Days follow each other and coins are few. Error of the days: drawn in blocks of 
 
 ## Results
 
-Not run yet.
+One run, 31 December 2026, 22:45 UTC ([all figures](../notes/events_flow-r09_learn.json)). **DEAD: both lines are missed, no price is asked.**
+
+| Correlation with the true rest, mean of the days (error) | Coins left out, to July 2024 | August to December 2024 |
+|---|---|---|
+| **Line** | **0.5** | **0.4** |
+| **Learner (trees)** | **0.228 (0.074)** | **0.293 (0.135)** |
+| Plain linear one | 0.270 (0.089) | 0.275 (0.140) |
+| Crude formula, half-life 5 | 0.225 | 0.256 |
+| half-life 20 | 0.343 (0.115) | 0.395 (0.124) |
+| half-life 60 | 0.330 (0.129) | 0.446 (0.150) |
+| Nine past returns, line | 0.178 | 0.263 |
+| Age and size, line | -0.197 | 0.046 |
+| Inputs of the wrong coin, 20 fits: mean, highest, as good as the learner | 0.065, 0.285, 3 of 20 | 0.030, 0.319, 1 of 20 |
+| A fifth of the coins left out, five drawings | 0.10 to 0.25 | 0.16 to 0.34 |
+| Each coin's level off: learner, line, crude 20, crude 60 | 0.31, 0.38, 0.35, 0.33 | 0.29, 0.28, 0.24, 0.29 |
+
+- **The first line is missed clearly** (0.27 short at an error of 0.07). The second alone is missed by less than one error.
+- **The machine is behind two of its own inputs** (crude 20 and 60, by 0.10 to 0.15, between one and two errors). It adds nothing to a formula from price and volume.
+- **It is close to a longer price path:** its lead over the nine past returns is 0.050 and 0.030, at or under the 0.05 named beforehand.
+- Seen coins in the last months: own mean of the fit months 0.13, learner with the coin left out 0.32, with the coin in the fit 0.29. A dull memory is not what the state consists of.
+- **Coins never in the fit, alone** ([asked for by the head](../notes/events_flow-r09_beside.txt), deciding nothing): 7 coins, 176 coin-days on 54 days, pooled 0.22, against 0.33 for the 17 others. Too few to say more.
+
+## The recomputation
+
+[Checker](../notes/events_flow-r09_checker.md), own code from the page: target 0.868 and 0.789; learner **0.238 and 0.245**, crude 20 0.392 and 0.408, crude 60 0.314 and 0.423. Same verdict. The learners' guesses go together at 0.87, not 0.99: 18 of 47 inputs and the teaching line were described too loosely here. No leak found.
+
+## The skeptic
+
+[Note](../notes/events_flow-r09_skeptic.md). **DEAD stands, "the state cannot be read" does not.**
+
+- No fault in days, signs or filled inputs. On invented people whose state a formula reads at 0.39 to 0.50, the same trees read only 0.21 to 0.34. That is our picture: the learner loses part of what is there.
+- With 98 invented teaching coins instead of 18 it does no better. "Too few coins" is not shown to be the cause.
+- Crude 60 with 0.446 may not be claimed: seen beforehand over all days, October to December carry it, 0.29 with the coins' levels off, the same as the learner.
+- **A rule was broken by the skeptic's own check.** To test for a day out of step it moved the inputs by one to three days both ways, and so printed how the share under water goes with returns one to three days AFTER the midnight, October 2023 to December 2024. He reported it himself and passed no figure on; I have not opened that output. It is in the log as a look at later returns. No verdict rests on it. Whoever asks the price about this state one day must count it.
+
+## Corrections to the plan above (it is left as it was written)
+
+- "If the true value were exactly on a line, the learner would pass it one time in two" is wrong. This learner needs a readable state of about 0.6 to reach 0.5.
+- The 0.94 and 0.92 are for one who knows the judged figure. Taught is a slightly different one (one line for all days, not a new one each day); who knew that perfectly would score 0.87, and 0.68 with the levels off (recomputed by me).
+- "8 of them never in the fit" is 7: WIF taught with 11 coin-days of 20 to 39 buyers. It was still judged by a model that had not seen it.
+- "Share of the last 28 and 90 days that closed higher" means: past closes above today's close.
+
+## What the next round should do
+
+- **Close this line.** No second learner, no other formula on these 25 coins: the skeptic has looked at all 47 inputs one by one, so any choice among them now is made with the answer known.
+- What remains usable: the target itself, rebuilt twice, and the trick of trying a learner on invented people first. Next time the made-up trial should also set the line: here it would have shown before the fit that 0.5 asks for a state readable at 0.6.
+- The rounds that would still be new need people on more coins, not better machines.
 
 ## Feedback of the head
+
+**Verdict (1 January 2027): dead by its lines, closed.** Opened by me: `events_flow-r09_learn.json`, 0.228 and 0.293 against 0.5 and 0.4; the crude formula stands above the machine in both periods.
+**Good:** the target rebuilt before anything else; the ceiling and the dull trait worked out before the fit; a test that caught the lead's own measure; the corrections listed instead of the plan rewritten. **Weak:** the learner was tried on invented people only at a strength it could read easily (0.77). Tried at 0.4 to 0.5 it would have shown before the fit that this learner loses a third to a half of what is there; then the line or the learner would have been another. From now on a learner is tried on invented data at the strength of the line itself.
+**The look at later returns** by the skeptic's check is a breach without damage: reported at once by its author, logged, unread by the lead and by me, no verdict rests on it. It counts as one look if anybody ever asks the price about this state. For all skeptics: a check for a day out of step moves inputs backwards only.
+**Where next:** not on these 25 coins. The department rests until there is new data on people.
+

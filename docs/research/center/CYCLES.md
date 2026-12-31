@@ -3,13 +3,14 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
-## Cycle 4, fourth look: 1 January 2027, after midnight, thirty-five rounds closed
+## Cycle 4, fourth look: 1 January 2027, after midnight, thirty-six rounds closed
 
-**No new strategy; one locked read spent, with a clear answer.** The owner doubted that shares will bring it and asked for other standpoints. Six of them argued in a [forum](forum-2026-12-31/DECISION.md); two rounds came out of it, a third runs (`events_flow-r09`, learn the state of coin holders from public series).
+**No new strategy; one locked read spent, with a clear answer.** The owner doubted that shares will bring it and asked for other standpoints. Six of them argued in a [forum](forum-2026-12-31/DECISION.md); two rounds came out of it, a third closed after midnight (`events_flow-r09`), a fourth runs (`cross_asset-r09`, where does merit last).
 
 | Round | Question | Answer |
 |---|---|---|
 | `crypto-r10` | Does it pay to leave small buy orders 15% under the price of 25 drawn coins, for the crash? | +32 and +35% a year in 2021 to 2024; **-5.4% a year in the one read of 2025 and 2026**, 51% of the starting money gone for some hours. Closed |
+| `events_flow-r09` | Can a machine taught by real accounts read from public data how many holders sit on losses? | 0.23 and 0.29 where 0.5 and 0.4 were asked, behind a crude formula. Dead, no price asked |
 | `models-r10` | Does our door turn good ideas away? Twelve rejected cards by lot, one look each | One pass (strongest industries, mostly before 2010), as luck alone would give. No sign that the door is too narrow; a tenth of good ideas could not be seen |
 
 **What it adds**

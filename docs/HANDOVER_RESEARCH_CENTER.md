@@ -102,7 +102,7 @@ The coin ranking gets new models once a year. **It runs by itself on the laptop;
 
 ## 6. State of the center, and the teams
 
-**State on 1 January 2027, 00:30:** thirty-five closed rounds, no new strategy. The low bids in coins (`crypto-r10`) made 32 and 35% a year on 2021 to 2024 and lost 5% a year in the one read of 2025 and 2026: closed. Twelve rejected ideas drawn by lot gave one pass, no sign that the door is too narrow (`models-r10`). Open: `events_flow-r09` (learn the state of coin holders, no price read); planned after it: where does merit last (forum decision, point 4).
+**State on 1 January 2027, 00:30:** thirty-six closed rounds, no new strategy. The low bids in coins (`crypto-r10`) made 32 and 35% a year on 2021 to 2024 and lost 5% a year in the one read of 2025 and 2026: closed. Twelve rejected ideas drawn by lot gave one pass, no sign that the door is too narrow (`models-r10`). A machine taught by real accounts could not read the state of coin holders well enough (`events_flow-r09`). Open: `cross_asset-r09`, where does merit last (forum decision, point 4).
 
 **State on 31 December 2026, 21:30:** thirty-three closed rounds, no new strategy, no round open; reviews in [`CYCLES.md`](research/center/CYCLES.md). The owner wants new ground and no retests (31 December, 19:25). Before writing a direction read the two lists of that evening: `cross_asset-r08_list.md` (events with a known hour) and `masters-r09_list.md` (public registers). The weekly limit stood at 65% at 19:25. No heavy computation from 1 January 11:30 UTC until the January fit is done.
 

@@ -461,8 +461,12 @@ rounds:
   closed: '2026-12-31T22:12:35+00:00'
 - id: events_flow-r09
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-31T22:15:43+00:00'
+  outcome: useful_negative
+  feedback: A learner taught by 150,546 real accounts read the state of coin holders at 0.23 and 0.29 where 0.5
+    and 0.4 were asked, behind a crude formula; dead, no price asked.
+  closed: '2026-12-31T23:01:41+00:00'
 - id: cross_asset-r09
   department: cross_asset
   stage: scouting

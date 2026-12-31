@@ -2,15 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r09` (31 Dec 2026), plan written, nothing fitted. Page `rounds/events_flow-r09.md`, card `ideas/ef_people_teacher.yaml`.
-- Programs in `scripts/research/center/events_flow/`: `r09_state.py` (target), `r09_inputs.py` (47 inputs), `r09_ceiling.py` (target alone), `r09_learn.py` (the one fit), `r09_test.py`. Tables in the store `nl_results/center/ef_r09/` (`state.parquet`, `inputs.parquet`). Notes `events_flow-r09_target.txt`, `_inputs.txt`, `_ceiling.txt`.
-- **Waits for the head's commit.** Then once: `r09_learn.py --run` (3 threads; writes `learn.json`, refuses a second run). Then `rc-checker` with own code from the page, then `rc-skeptic`.
-- Only if the verdict is STATE: draft the page for one look at prices. No return before the head has committed that page.
+Round `events_flow-r09` (31 Dec 2026) is finished and handed in: **DEAD** (0.228 and 0.293; 0.5 and 0.4 asked). No price was asked, no variant is tried. Nothing runs, no member is active.
+- Page `rounds/events_flow-r09.md`, draft entry `entries/ef_people_teacher.yaml`, card `ideas/ef_people_teacher.yaml` (tested), notes `notes/events_flow-r09_*`, programs `scripts/research/center/events_flow/r09_*.py` and `check_r09.py`, tables in the store `nl_results/center/ef_r09/`.
+- The skeptic saw returns one to three days after the midnight by mistake (October 2023 to December 2024); logged in `trials.csv`, figures not passed on. His output lies in the scratch folder `ef9/skeptic`: do not read it.
+- Next: the head's verdict, the entry into the knowledge base.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, 23:10 UTC, lead: checker and skeptic back, results, corrections, entry, card and log written; handed in.
+- 31 Dec 2026, 22:50 UTC, lead: committed by the head (`6e8f240e`), one fit made: DEAD; checker and skeptic called.
 - 31 Dec 2026, 22:35 UTC, lead: round 9 opened, memory searched, target rebuilt (0.87, 0.79), ceiling, page, program and tests written; waits for the commit before the fit.
 - 31 Dec 2026, 20:00 UTC, lead: checker back, his differences explained, later years and funds counted, page, two cards, draft entry written; handed in at gate 1.
 - 31 Dec 2026, 19:45 UTC, lead: count and bill done, gate missed; checker called.

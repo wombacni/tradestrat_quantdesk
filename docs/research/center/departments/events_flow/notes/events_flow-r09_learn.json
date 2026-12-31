@@ -1,0 +1,417 @@
+{
+ "score": {
+  "learner (trees)": {
+   "fit months": {
+    "mean": 0.2284920304775565,
+    "error_days": 0.04231354766109212,
+    "error_coins": 0.06111889922681465,
+    "error": 0.07433677527553262,
+    "lowest_without_one_coin": 0.1813136744520295,
+    "highest_without_one_coin": 0.2489374849162328,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.2931256310256116,
+    "error_days": 0.03256987324109491,
+    "error_coins": 0.13063068660492944,
+    "error": 0.13462976240718946,
+    "lowest_without_one_coin": 0.21437287956893633,
+    "highest_without_one_coin": 0.36261773582005913,
+    "days": 153
+   }
+  },
+  "plain line": {
+   "fit months": {
+    "mean": 0.2702974062239996,
+    "error_days": 0.032296411291224986,
+    "error_coins": 0.08315576420889456,
+    "error": 0.0892072827938237,
+    "lowest_without_one_coin": 0.22467168821068895,
+    "highest_without_one_coin": 0.3144608485087878,
+    "days": 271
+   },
+   "last months": {
+    "mean": 0.27460409384089257,
+    "error_days": 0.06137744429377506,
+    "error_coins": 0.12578144515361875,
+    "error": 0.139957717232628,
+    "lowest_without_one_coin": 0.19336628060315647,
+    "highest_without_one_coin": 0.35304679965306845,
+    "days": 153
+   }
+  },
+  "crude 5": {
+   "fit months": {
+    "mean": 0.22466435679165409,
+    "error_days": 0.029140880836651555,
+    "error_coins": 0.09886567127766699,
+    "error": 0.10307090711311138,
+    "lowest_without_one_coin": 0.17995870216065477,
+    "highest_without_one_coin": 0.278473919283322,
+    "days": 270
+   },
+   "last months": {
+    "mean": 0.25559952247403617,
+    "error_days": 0.06165720343295931,
+    "error_coins": 0.07983289199860545,
+    "error": 0.10087071616695469,
+    "lowest_without_one_coin": 0.21934096365246913,
+    "highest_without_one_coin": 0.30643524727135557,
+    "days": 153
+   }
+  },
+  "crude 20": {
+   "fit months": {
+    "mean": 0.34297369623141044,
+    "error_days": 0.03354796438575853,
+    "error_coins": 0.1099062597134047,
+    "error": 0.11491236590819323,
+    "lowest_without_one_coin": 0.2921707133883949,
+    "highest_without_one_coin": 0.41958736064967234,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.394525515924279,
+    "error_days": 0.0730896598472026,
+    "error_coins": 0.1001123433464428,
+    "error": 0.12395394171584793,
+    "lowest_without_one_coin": 0.3564189093326719,
+    "highest_without_one_coin": 0.4557445183234977,
+    "days": 153
+   }
+  },
+  "crude 60": {
+   "fit months": {
+    "mean": 0.3298018121594631,
+    "error_days": 0.043986565983150774,
+    "error_coins": 0.12150038222646882,
+    "error": 0.12921749443542116,
+    "lowest_without_one_coin": 0.2717302195384741,
+    "highest_without_one_coin": 0.40995377111245596,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.44593760580096553,
+    "error_days": 0.06975735048618512,
+    "error_coins": 0.13234040035129585,
+    "error": 0.14959969756651828,
+    "lowest_without_one_coin": 0.37805965670921843,
+    "highest_without_one_coin": 0.5338144195288785,
+    "days": 153
+   }
+  },
+  "returns of nine spans, line": {
+   "fit months": {
+    "mean": 0.17847185411533606,
+    "error_days": 0.04906670632739015,
+    "error_coins": 0.09556803356737836,
+    "error": 0.10742807226118277,
+    "lowest_without_one_coin": 0.14017303425171018,
+    "highest_without_one_coin": 0.24004141484724528,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.2626670384867462,
+    "error_days": 0.0838974570410973,
+    "error_coins": 0.15606972248217135,
+    "error": 0.17719069268340465,
+    "lowest_without_one_coin": 0.13874380346575493,
+    "highest_without_one_coin": 0.3493938766292192,
+    "days": 153
+   }
+  },
+  "age and size, line": {
+   "fit months": {
+    "mean": -0.19682421264965008,
+    "error_days": 0.08484976822657171,
+    "error_coins": 0.1227774276801391,
+    "error": 0.14924402807434115,
+    "lowest_without_one_coin": -0.23803147896550386,
+    "highest_without_one_coin": -0.11638385163953477,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.04557823267481748,
+    "error_days": 0.06334248115468447,
+    "error_coins": 0.2010654245978184,
+    "error": 0.21080696119325035,
+    "lowest_without_one_coin": -0.10892228906446415,
+    "highest_without_one_coin": 0.12138358817016205,
+    "days": 153
+   }
+  }
+ },
+ "state": {
+  "learner (trees)": {
+   "fit months": {
+    "mean": 0.31226263435932383,
+    "error_days": 0.029471121905764303,
+    "error_coins": 0.093185963635362,
+    "error": 0.0977352078067849,
+    "lowest_without_one_coin": 0.2734341182330982,
+    "highest_without_one_coin": 0.3717163731053064,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.2907061687362039,
+    "error_days": 0.03172939684775304,
+    "error_coins": 0.055330408041347,
+    "error": 0.06378251075603843,
+    "lowest_without_one_coin": 0.26347355423955116,
+    "highest_without_one_coin": 0.3269853093121767,
+    "days": 153
+   }
+  },
+  "plain line": {
+   "fit months": {
+    "mean": 0.379543412645189,
+    "error_days": 0.034424607678550795,
+    "error_coins": 0.0688424511006968,
+    "error": 0.07696971279259114,
+    "lowest_without_one_coin": 0.3278494312635613,
+    "highest_without_one_coin": 0.39785826303614474,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.28369146056526073,
+    "error_days": 0.04408842387327268,
+    "error_coins": 0.04582708985111113,
+    "error": 0.06359175484173378,
+    "lowest_without_one_coin": 0.2571797441386672,
+    "highest_without_one_coin": 0.29723318241947017,
+    "days": 153
+   }
+  },
+  "crude 5": {
+   "fit months": {
+    "mean": 0.3178633893802038,
+    "error_days": 0.04722062671041779,
+    "error_coins": 0.06770687319007362,
+    "error": 0.0825470063909124,
+    "lowest_without_one_coin": 0.27584547903486745,
+    "highest_without_one_coin": 0.354857961199885,
+    "days": 271
+   },
+   "last months": {
+    "mean": 0.19016130740583326,
+    "error_days": 0.042998196966147324,
+    "error_coins": 0.08616762495309195,
+    "error": 0.09630007545374154,
+    "lowest_without_one_coin": 0.15364406061826197,
+    "highest_without_one_coin": 0.26254573106529494,
+    "days": 153
+   }
+  },
+  "crude 20": {
+   "fit months": {
+    "mean": 0.3508759516535786,
+    "error_days": 0.04882739383732296,
+    "error_coins": 0.09863424080088419,
+    "error": 0.11005829295110774,
+    "lowest_without_one_coin": 0.29876923349291595,
+    "highest_without_one_coin": 0.38436957805824806,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.2350236201018863,
+    "error_days": 0.04111686242339701,
+    "error_coins": 0.05403912406313107,
+    "error": 0.06790304341526253,
+    "lowest_without_one_coin": 0.2064771693343231,
+    "highest_without_one_coin": 0.2727159807028936,
+    "days": 153
+   }
+  },
+  "crude 60": {
+   "fit months": {
+    "mean": 0.3254187959355757,
+    "error_days": 0.04821505220222716,
+    "error_coins": 0.0980621544102558,
+    "error": 0.10927432171578252,
+    "lowest_without_one_coin": 0.27368828805952183,
+    "highest_without_one_coin": 0.3747205554411068,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.28884761987325946,
+    "error_days": 0.050259166374501923,
+    "error_coins": 0.05729156925498561,
+    "error": 0.0762122543450768,
+    "lowest_without_one_coin": 0.25922707937015693,
+    "highest_without_one_coin": 0.33033092238938844,
+    "days": 153
+   }
+  },
+  "returns of nine spans, line": {
+   "fit months": {
+    "mean": 0.18904941039997147,
+    "error_days": 0.04471030527551179,
+    "error_coins": 0.08238045425204753,
+    "error": 0.09373126821185743,
+    "lowest_without_one_coin": 0.15171763217827544,
+    "highest_without_one_coin": 0.23664342772823335,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.09208317520985497,
+    "error_days": 0.0334789246067959,
+    "error_coins": 0.0994253164335283,
+    "error": 0.1049105902220303,
+    "lowest_without_one_coin": 0.06105229079972126,
+    "highest_without_one_coin": 0.1778301640891488,
+    "days": 153
+   }
+  },
+  "age and size, line": {
+   "fit months": {
+    "mean": 0.013072654675248345,
+    "error_days": 0.06671306709966517,
+    "error_coins": 0.09730392065802443,
+    "error": 0.11797748216192588,
+    "lowest_without_one_coin": -0.04966505246178974,
+    "highest_without_one_coin": 0.06773749387858115,
+    "days": 272
+   },
+   "last months": {
+    "mean": 0.08327103440108363,
+    "error_days": 0.03955577834122456,
+    "error_coins": 0.06314364963645556,
+    "error": 0.074510268350017,
+    "lowest_without_one_coin": 0.040406555621118584,
+    "highest_without_one_coin": 0.10361953886745909,
+    "days": 153
+   }
+  }
+ },
+ "five coins at a time left out": {
+  "fit months": [
+   0.10310565883793205,
+   0.25182097106176227,
+   0.2427739494556097,
+   0.2509047743812606,
+   0.18966903594100523
+  ],
+  "last months": [
+   0.17163738556630917,
+   0.3036477478403226,
+   0.16435959036532088,
+   0.3386608478886795,
+   0.3119579829442598
+  ]
+ },
+ "last months, seen coins only": {
+  "own mean of the fit months": 0.12782332496858254,
+  "learner, coin left out": 0.3164999754376946,
+  "learner, coin in the fit": 0.2949431808276428,
+  "days": 153
+ },
+ "lead": {
+  "plain line, fit months": {
+   "mean": -0.037391296363018356,
+   "error": 0.04564851204458034
+  },
+  "plain line, last months": {
+   "mean": 0.018521537184719106,
+   "error": 0.052338008732215925
+  },
+  "crude 5, fit months": {
+   "mean": 0.0013406843720372124,
+   "error": 0.061762720907632136
+  },
+  "crude 5, last months": {
+   "mean": 0.037526108551575475,
+   "error": 0.05768012288228463
+  },
+  "crude 20, fit months": {
+   "mean": -0.11448166575385392,
+   "error": 0.07231558436608983
+  },
+  "crude 20, last months": {
+   "mean": -0.10139988489866732,
+   "error": 0.08162941367875419
+  },
+  "crude 60, fit months": {
+   "mean": -0.10130978168190653,
+   "error": 0.062018824887389884
+  },
+  "crude 60, last months": {
+   "mean": -0.15281197477535394,
+   "error": 0.07921192317819403
+  },
+  "returns of nine spans, line, fit months": {
+   "mean": 0.05002017636222052,
+   "error": 0.051688467740443646
+  },
+  "returns of nine spans, line, last months": {
+   "mean": 0.03045859253886541,
+   "error": 0.12425867875592488
+  },
+  "age and size, line, fit months": {
+   "mean": 0.4253162431272067,
+   "error": 0.07123592343219998
+  },
+  "age and size, line, last months": {
+   "mean": 0.2475473983507942,
+   "error": 0.09949064649745913
+  }
+ },
+ "chance": {
+  "fit months": [
+   -0.0638491129148943,
+   -0.0351610714967379,
+   0.2833999641861315,
+   0.13706817003327737,
+   -0.024540217738789564,
+   -0.24867309084219447,
+   -0.027320230067554893,
+   0.034227081913430206,
+   0.2847883540481422,
+   0.15935142636516292,
+   -0.10846303186116764,
+   0.12031150522465002,
+   0.09692837509612443,
+   0.08337650708382288,
+   0.20181766278526064,
+   0.1535033371177342,
+   0.12458187112160857,
+   -0.10343956283566942,
+   -0.00824266022607771,
+   0.24868182454897472
+  ],
+  "last months": [
+   0.003671159867939121,
+   0.03764857769559991,
+   0.1451991902049387,
+   -0.0415702517752581,
+   -0.17047703184940802,
+   -0.06210997938102915,
+   -0.016179674765997368,
+   0.012568851675463547,
+   0.3187963577392496,
+   -0.04933968791366349,
+   -0.04301434121754018,
+   0.00881878675307921,
+   -0.08879252086226555,
+   -0.18294662237572012,
+   0.07614469244943224,
+   0.18703475340789885,
+   0.13905038736664282,
+   0.08971433468488578,
+   0.04925934722575953,
+   0.19229681329509749
+  ]
+ },
+ "verdict": "DEAD: a line is missed, no price is asked",
+ "rows": {
+  "fit months": {
+   "coin_days": 2535,
+   "days": 272,
+   "coins": 17
+  },
+  "last months": {
+   "coin_days": 2151,
+   "days": 153,
+   "coins": 24
+  }
+ }
+}

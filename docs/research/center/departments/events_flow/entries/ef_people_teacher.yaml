@@ -1,0 +1,51 @@
+id: ef_people_teacher
+title: 'Can a machine taught by the people on one exchange read from public Binance series how many of a coin''s buyers are under water?'
+family: machine_learning
+group: followups
+status: exploratory
+asset_class: crypto perpetuals (25 coins traded on GMX)
+horizon: state at each midnight, no holding period
+period: 2023-08-02 to 2024-12-31
+tested_on: '2026-12-31'
+idea: >-
+  Teach a learner the share of buyers under water, counted person by person on GMX, from public Binance series; read that state for all coins; only then ask the price once whether coins with holders under water fall behind.
+idea_source: the psychologist of the forum of 31 December 2026, method 1
+reason: People who hold because selling makes the loss real, and people who come because others have won.
+data: ext/ma_gmx_accounts (1.96 million changes, 150,546 accounts), Binance hourly and five-minute bars, open contracts, account ratios, funding (nl_results/crypto_base/dev)
+data_read:
+- state of the holders, fit on one coin left out | 2023-11-04 to 2024-08-01 | 2,535 coin-days, 17 coins
+- state of the holders, in no fit | 2024-08-02 to 2025-01-01 | 2,151 coin-days, 24 coins, judged once
+- 'returns one to three days after the midnight against the share under water, printed by a check of the skeptic that was not meant to do so | 2023-10 to 2024-12 | not allowed in this round, figures not passed on, used for no verdict'
+- 'left unread: 2025 and 2026 | - | not opened'
+locked_read: none
+benchmark: crude formula, the share of past volume traded above today's price (half-life 20 and 60 days)
+headline:
+  value: 0.228
+  lo: 0.08
+  hi: 0.37
+  metric: rank correlation of the read with the true state after the returns of 1, 7 and 28 days, on coins left out (0.5 asked)
+plain: >-
+  A machine taught by real traders' positions could not read well enough from public prices and volumes how many holders of a coin sit on losses. A simple formula did better. No trade was tested.
+result: >-
+  Two halves of the accounts agree on the state at 0.79. The learner reads it at 0.23 (error 0.07) on coins left out and at 0.29 (0.14) in August to December 2024, where 0.5 and 0.4 were asked. The crude formula reaches 0.33 to 0.34 and 0.40 to 0.45. With inputs of the wrong
+  coin the learner does as well in 3 of 20 and 1 of 20 cases. A second person with own code gets 0.24 and 0.25.
+verdict: Dead by the lines fixed before the fit; the second line alone is missed by less than one error. No price was asked. Not read by this learner; not shown that it cannot be read.
+failure_class: no_better_than_simpler
+trials: 2
+reopen_if: >-
+  A record of positions by person over many more coins turns up, or a reason is found why the state should earn beyond past returns. Not with another learner or formula on the same 25 coins: all inputs have been looked at.
+notes: >-
+  With invented people whose state a formula reads at 0.39 to 0.50, the same learner reads 0.21 to 0.34, with 98 teaching coins as with 18: so the line of 0.5 asked for a readable state of about 0.6, and too few coins is not the shown cause. What can be read looks like the longer
+  price path. A fixed level for each coin, chosen afterwards, would have reached 0.575. The crude formula's 0.45 in the last months is no find: seen beforehand, three months carry it, 0.29 with the coins' levels off.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r09.md
+- docs/research/center/departments/events_flow/notes/events_flow-r09_target.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r09_ceiling.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r09_learn.json
+- docs/research/center/departments/events_flow/notes/events_flow-r09_beside.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r09_checker.md
+- docs/research/center/departments/events_flow/notes/events_flow-r09_skeptic.md
+- docs/research/center/forum-2026-12-31/4_psychologist.md
+links:
+  code: scripts/research/center/events_flow/r09_learn.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r09.md
