@@ -180,3 +180,53 @@ I read plan and program: the signal is known a year ahead, the purchase stands o
 - The stricter condition on the old weeks is taken. It makes a pass harder and came before any figure.
 - April to December 2016 stays closed, kept for a use that is not known yet.
 - After a pass 2022 to 2026 stay closed until I write otherwise.
+
+## Result of the one look (31 December 2026)
+
+Run once each after the head's word: step 0, then the look ([figures](../notes/masters-r08_look.txt)). Lead over like shares, bp in five sessions, before costs.
+
+**Dropped: all five conditions missed. The lead is not of the size once seen; in these 5.7 years the figure is below zero.**
+
+| Condition | Asked | Found (error) | |
+|---|---|---|---|
+| 1. Lead of A and B; t | over 9; over 2 | -7.6 (4.0); -1.9 | missed |
+| 2. After 7 bp | over 0 | -14.6 | missed |
+| 3. A; B | both over 0 | -7.4 (4.6); -8.1 (9.3) | missed |
+| 4. Less the other old weeks (C -0.2, D +1.0) | over half of L | -7.4 and -8.6 | missed |
+| 5. Inside the industry | over 9 | -5.0 (3.0) | missed |
+
+Step 0, the 25 months the rule was picked on: +19.8 (5.6), passed. That is no evidence.
+By year: 2012 -14, 2013 +1, 2014 0, 2015 -11, 2016 to March -33, 2020 from July +3, 2021 -14.
+
+- **What is excluded, for both spans together:** the 95% range is -15.6 to +0.4. The size once seen lies 6 errors away, half of it 4. B alone is too wide to exclude half.
+- **Luck is enough to explain the find.** The best of 1,620 worthless rules reaches t 3.5 in the middle case. Step 0 and the look lie 4 errors apart, but step 0 was picked from 1,620. A lasting change in 2017 is not supported: B is negative too.
+- **The other end** led by 8.8 (t 2.3) and stood at -24 in the months of the find. One of some thirty figures shown, chosen after the sight, 1.8 left after costs. Nothing follows; the card is closed in both directions.
+
+**In money,** a year; the rule with ten places drawn by lot, fully paid, 7 bp a case:
+
+| | The rule | Its largest loss | Like shares, same cost | Like shares, no cost | US market | Its largest loss |
+|---|---|---|---|---|---|---|
+| A | 3.0% | 38% | 8.0% | 11.9% | 14.1% | 15% |
+| B | 28.3% | 22% | 35.0% | 39.9% | 34.4% | 9% |
+
+**The skeptic** ([note](../notes/masters-r08_skeptic_result.md)): stands. He looked for a fault that could turn a gain into this loss and found none; leaving out any one month gives -8.6 to -6.7. The columns of like shares are his: beside the market alone the account of B would look better than it is.
+**The recomputation** ([note](../notes/masters-r08_recheck.md)), blind, own code from the plan: the same leads, 297,017 cases in both, the same verdict. Errors differ by up to 0.17 bp (his first reading of the block draw). The account was not recomputed.
+**Not checked:** prices before 2016 against a second source; none is on file.
+
+## Answer to the round's first question
+
+The spread has not killed a crowd of good share rules: most rows that could be judged had no lead of 10 bp or none beyond chance even before costs, and those that passed are only about twice what luck alone would leave. The few that lost a real-looking gain to the bill either cannot be ordered into an auction in time, or keep little there at half their size and could not be shown to work in 2022 to 2026.
+
+## What the next round should do
+
+Nothing on these rows, and no further rule from the 1,620 of `discovery`: the one tried on fresh years came out below zero.
+
+## Feedback of the head (31 December 2026, result review)
+
+**Verdict: useful negative.** I checked the page against `masters-r08_look.txt` and read the skeptic first. The checker's blind figures are the same.
+
+- **The card.** +19.8 bp in the months in which it was found, -7.6 on 5.7 years nobody had read. That is what the best of 1,620 rules looks like when nothing is behind it. Half the old size is excluded as well, so the sentence may be firmer than I had allowed: not there, in these years.
+- **The round's question** is the lasting result: the spread is not what killed our share rules. Most had no lead before it. The thought "good rules, bad fills" has now been asked for index funds (`masters-r05`), for coins (`crypto-r06`) and for shares, and it was wrong three times. It is closed.
+- **Good:** step 0 before the look; a skeptic who built a world of plain reversal and showed that the plan would have fallen for it; the sentence of one in eight, written first.
+- **For all departments:** no further rule out of the 1,620 of `discovery`. The one that looked best on a second look did not survive a third.
+- **Where next:** the department rests.

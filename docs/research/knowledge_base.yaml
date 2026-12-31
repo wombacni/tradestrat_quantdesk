@@ -12517,3 +12517,49 @@ entries:
   links:
     code: scripts/research/center/momentum/r08_look.py
     result: docs/research/center/departments/momentum/rounds/momentum-r08.md
+- id: ma_week_a_year_ago
+  title: Shares that fell in the same week a year ago, bought and sold at the close, held five sessions
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: US stocks, common shares from 3 million dollars a day, vanished companies included
+  horizon: days
+  period: 2012-01-03 to 2016-03-31 and 2020-07-01 to 2021-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Every session buy at the official close the tenth of shares with the lowest return in the same five sessions of the year before, sell at the official close five sessions later. The ranking is known a year ahead, so both orders can wait for the closing auction.
+  idea_source: The desk's own search (area discovery, feature year_ago_next5, one of 1,620 rules), taken up by masters-r08, which asked what share rules lost to the spread could be filled in an auction
+  reason: >-
+    Found after the figure and weak: the same week a year ago can be the week of the same quarterly report, and profits against the year before tend to turn at the fourth quarter. Only 8 of 100 chosen shares report in both weeks.
+  data: ext/sharadar/panel (US daily prices with vanished companies), endings booked by reason
+  data_read:
+  - ext/sharadar/panel | 2016-12-30 to 2018-12-31 | step 0, the months the rule was picked on
+  - ext/sharadar/panel | 2012-01-03 to 2016-03-31 and 2020-07-01 to 2021-12-31 | the one look, unread for this rule before
+  locked_read: none; 2022 on and 1 April to 29 December 2016 unopened
+  benchmark: like shares of the same day (third by dollars traded times third by swing); the same rule with four other old weeks; the industry
+  headline:
+    value: -7.6
+    lo: -15.6
+    hi: 0.4
+    metric: lead over like shares in five sessions before costs, bp, both spans together
+  plain: Buying last year's losers of the same week looked good in 2017 and 2018, the years it was found in. On fresh years it lagged similar shares even before costs. The gain is not of the size once seen.
+  result: >-
+    -7.6 bp in five sessions over like shares before costs (error 4.0, t -1.9) on 1,435 days; -7.4 (4.6) in 2012 to March 2016, -8.1 (9.3) in July 2020 to 2021; inside the industry -5.0 (3.0); other old weeks -0.2 in the mean. The months it was picked on gave +19.8 (5.6) with the same program.
+    Ten places by lot, fully paid, after 7 bp: 3.0% a year with a largest loss of 38% in the first span, 28.3% and 22% in the second; like shares after the same cost 8.0 and 35.0%, the market 14.1 and 34.4%.
+  verdict: Dropped, all five conditions fixed before the look missed. Not of the size once seen; half of that size is excluded too, for both spans together. Exploratory, no tier; the card is closed for good, in both directions.
+  failure_class: selection
+  trials: 2
+  reopen_if: Not as this rule or its opposite. A signal built on the quarterly reports themselves would be another idea with its own plan.
+  notes: >-
+    Picked from 1,620 rules; the best of so many worthless ones reaches t 3.5 in the middle case. The highest tenth led by 8.8 bp (t 2.3) here and trailed by 24 in the months of the find; chosen after the sight, nothing follows. A true half would have passed the plan in only 16 to 23 of 100 cases.
+    Recomputed blind with own code to the same lead and verdict; the account was not. The trials are step 0 and the look, one form. The round's table of 4,996 saved rows holds 23 open passes of a rule written beforehand; passes are about twice what luck gives, none worth a test.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r08.md
+  - docs/research/center/departments/masters/notes/masters-r08_plan.md
+  - docs/research/center/departments/masters/notes/masters-r08_look.txt
+  - docs/research/center/departments/masters/notes/masters-r08_recheck.md
+  - docs/research/center/departments/masters/notes/masters-r08_skeptic_result.md
+  - docs/research/center/departments/masters/notes/masters-r08_table.txt
+  links:
+    code: scripts/research/center/masters/r08_week.py
+    result: docs/research/center/departments/masters/rounds/masters-r08.md

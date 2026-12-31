@@ -377,8 +377,13 @@ rounds:
   closed: '2026-12-31T15:50:09+00:00'
 - id: masters-r08
   department: masters
-  stage: testing
+  stage: closed
   started: '2026-12-31T14:53:16+00:00'
+  outcome: useful_negative
+  feedback: 'The spread has not killed a crowd of good share rules: 4,996 rows read, most without a lead before
+    costs; the one look, losers of the same week a year ago, gave -7.6 bp on 5.7 unread years against +19 where
+    it was found.'
+  closed: '2026-12-31T16:02:29+00:00'
 - id: models-r09
   department: models
   stage: scouting
