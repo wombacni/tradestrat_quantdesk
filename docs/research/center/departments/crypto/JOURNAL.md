@@ -2,12 +2,11 @@
 
 ## Resume here
 
-**Round `crypto-r09`, stage `testing`, 31 December 2026.** Page `rounds/crypto-r09.md`: head's word at gate 1, plan of the look versions 1 to 3 (the later word counts).
-No price move over a stamp with a large rate has been computed with its sign. The look may read 2021 to 2023 once; 2024 set aside, 2025 and 2026 counted only.
-Done: supplement loaded; skeptic twice (`notes/crypto-r09_skeptic_plan.md`), all mends taken; program `r09_look.py`, tests `test_r09_look.py` (32 green), settings `config/research/cr_funding_minute.yaml`; the change read by a checker (`notes/crypto-r09_diff.md`: freeze). Page: "Version 4".
-**Waits for the head's commit and word.** From then on nothing in page, settings, program or tests may change before the run.
-Next: `r09_look.py run <released commit>`, once. Then blind recomputation by `rc-checker` (also the faults the tests let through, list in the skeptic's second pass), skeptic on the result, rows in `trials.csv`, entries, cards, report.
-Nothing heavy from 1 January 11:30 UTC.
+**Round `crypto-r09`: handed in, 31 December 2026; it waits for the head's result review. Nobody runs, nothing is loaded.** Page `rounds/crypto-r09.md` ("Result of the look").
+The price gives back 86% of a large funding payment (79 to 94); hold through the stamp -3.8 bp a case after costs, buy after the rush -23.1. Both dropped by the plan. Recomputed blind (equal), skeptic: stands with limits ("14% is left" must not be written).
+2021 to 2023 are spent for this question; 2024 unread (seen as scatter without a sign), 2025 and 2026 counted only.
+Files: notes `crypto-r09_*` (look, checker, checker2, checker3, diff, skeptic_plan, skeptic_result, known, spread, depth, bill, count, scatter, quality, literature); code `r09_*.py` with `test_r09_look.py`; settings `config/research/cr_funding_minute.yaml`; cards `cr_funding_minute`, `cr_funding_after_rush` (tested, one entry for both); draft `entries/cr_funding_minute.yaml`; sheet `next-level/data/cr_funding_minutes.md`; store `ext/cr_funding_minutes` (1.4 GB), `nl_results/center/crypto/r09/`; nine rows in `trials.csv`.
+Open for the head: entry into the knowledge base (until then `research_center.py check` names the cards' `kb`), feedback, status of the department.
 
 **Round `crypto-r08`: step 1 done and failed, 31 December 2026; it waits for the head's word on the card. Nobody runs, nothing is loaded.** Page `rounds/crypto-r08.md` ("Result of step 1").
 The map of forced closings is a drawing of past prices: open interest gone 0.04 LESS than in equal hours (t -1.4), hurried sellers fewer. By the plan: stop, no look at returns. Lead's advice: reject `cr_forced_map`, close the round.
@@ -58,6 +57,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead (r09): plan attacked and mended twice, frozen, look run once, recomputed blind, attacked, both forms dropped, entry drafted, round handed in.
 - 31 Dec 2026, lead (r09): files loaded and checked, rate known ahead, cost and bill measured, recomputed, two faults mended, report to the head.
 - 31 Dec 2026, lead (r09): page opened, one scout, stamps counted, scatter without a sign, data request approved, download begun.
 - 31 Dec 2026, lead (r08): step 1 run once, failed; one explaining look; counts without a mean return; card, entry, report to the head.

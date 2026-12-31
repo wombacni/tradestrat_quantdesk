@@ -12895,3 +12895,53 @@ entries:
   - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
   - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
   - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_plan.md
+- id: cr_funding_minute
+  title: 'Coin perpetuals in the minutes in which shorts pay a large funding rate: hold through the payment, or buy after it'
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: crypto, USDT perpetuals on Binance
+  horizon: 6 minutes over the payment; 14 minutes after it
+  period: 2021-01-01 to 2023-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    When the funding rate is expected at -0.3% or lower 15 minutes ahead, buy the perpetual 5 minutes before the payment, receive it, sell 1 minute after (form 1); or buy 1 minute after the payment and sell 15 minutes after (form 2). At most five contracts at a time, a fifth of the account each, fully paid.
+  idea_source: own idea of the head of research; practitioners maza.trade 2026 and P. Guo 2023, both against
+  reason: Shorts who stay pay whoever holds at that second; if the price gives back less than is paid, or the collectors leave in too great a hurry, something is left.
+  data: ext/cr_funding_minutes (minute bars, premium index, best prices of 60 stamps), ext/crypto_archive (paid funding, bars)
+  data_read:
+  - minute bars around 1,641 stamps of 159 contracts | 2021-01-01 to 2023-12-31 | the one look, both forms
+  - funding stamps of all perpetuals | 2020-01 to 2026-11 | counted, no price
+  - 'left unread for this question: 2024, 2025, 2026 | - | 2024 was seen as scatter without a sign'
+  locked_read: none
+  benchmark: the same contracts in the same minutes two hours before and after, and calm stamps
+  headline:
+    value: 86
+    lo: 79
+    hi: 94
+    metric: share of the payment that the price gives back between 5 minutes before and 1 minute after, percent (range 5 to 95%)
+  plain: >-
+    When traders betting against a coin must pay a large fee to holders, the price falls by almost the same amount. Buying just for the payment lost about 40 cents per 1,000 dollars after costs, so we do not trade it.
+  result: >-
+    Form 1: price move -69.1 bp, payment 80.0, cost 14.7, net -3.8 bp a case (-9.9 to 2.3), t -1.0; 2021 -8.5, 2022 0.3, 2023 -5.3; largest loss 19.5%, about -400 dollars a year on 10,000. Form 2: net -23.1 bp (-36.4 to -9.3), t -2.8, below zero in every year, largest loss 77%.
+    With the same minutes two hours before and after taken off, 90% is given back (79 to 101). Seen after the look: each further bp of payment goes with 1.07 bp of fall (0.98 to 1.18).
+    Measured beside it: a rate of -0.3% or lower is known 15 minutes ahead in 95 of 100 cases; a round trip costs about 15 bp, the spread is wide for 15 seconds only.
+  verdict: >-
+    Dropped, both forms. Form 1 missed five of six rules fixed beforehand: the price gives back too much to pay the cost. Form 2 missed all six. The remainder before costs (10.9 bp, error 3.7) is not shown to be an unpaid part of the payment. 2024 stays unread.
+  failure_class: costs
+  trials: 2
+  reopen_if: >-
+    Resting orders in just these minutes are measured on best prices, or a round trip costs clearly under 11 bp; then a plan of its own on unread years. Not by size of the rate, interval or minute on 2021 to 2023: these were looked through afterwards.
+  notes: >-
+    The six rules together were strict: they pass a true gain of 20 bp in 1 to 20 of 100 cases, so the answer is the share given back, not the word dropped. The upper end of the net gain is 2.3 bp at the first price of the minute (line 5) and 5.5 at its mean price.
+    The whole net loss sits in 92 cases of contracts paid every two hours, mostly FTT and SOL in November 2022. Recomputed blind with own code: equal case by case. The mirror (short over the payment) loses 25.6 bp after costs.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r09.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_look.txt
+  - docs/research/center/departments/crypto/notes/crypto-r09_checker3.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_skeptic_result.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_literature.md
+  - docs/research/next-level/data/cr_funding_minutes.md
+  links:
+    code: scripts/research/center/crypto/r09_look.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r09.md

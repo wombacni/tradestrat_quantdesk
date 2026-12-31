@@ -1,0 +1,48 @@
+crypto-r09, the look on 2021-01-01 to 2024-01-01 (before), released commit 00d991b4371dbf609c9a817da1e0f92b81677a89
+input known.parquet sha256 93954462608a1f3174aa3c4750cc98cc70b7665cd9572094320805898856a0a2
+input stamps.parquet sha256 5f16bd9b3f2aaa06f8d8c076c7a06b5acee9af45cbae4536caad390c2751f113
+input controls.csv sha256 6a181d167f3fc562e3babe4d8732057aae31d0a4e1cef0b7d8f3f2e790755547
+input hs.npy sha256 8aabe528eb95725942ecd556d8b17683aa65e590de490d6fb2564e09b1e78cb2
+input coins.csv sha256 b55b8f3a4743a292963decd98aea9292d800eecbf8e7f1afb792a60351cae8b9
+input quote.npy sha256 0a99b499dba83b2bc52d3191cd8b8b2c14710df7650bcd8f7eff447525effa43
+input done.json sha256 c33e568623d17e8cb9b6d6b052748177b0f63df0d2721cbfcbd5dc46ce708a9c
+SHARE OF THE PAYMENT THAT THE PRICE GIVES BACK, plain: 86% (5 to 95%: 79% to 94%), 1641 cases
+SHARE OF THE PAYMENT THAT THE PRICE GIVES BACK, mean move of the windows two hours before and after taken off: 90% (5 to 95%: 79% to 101%), 1546 cases
+
+=== collect, minutes -5 to +1: DROPPED: the price gives back too much to pay the cost (net -3.8 bp, upper end 2.3)
+cases 1641 (no price at the entry 0, no file for the day 0, left later than asked 0)
+bp a case: move -69.1, payment 80.0, cost 14.7, NET -3.8 (5 to 95%: -9.9 to 2.3)
+errors: day 3.7, contract 3.4, both 3.7, largest 3.7; t -1.01
+mean price of the minute: net -1.8, t -0.39; without the 0.53: net -7.4; twice the cost -18.5
+beside, before: n 1546, gain before costs 14.6, there 15.6, lead -1.0 (error 7.9)
+beside, after: n 1546, gain before costs 14.6, there -1.4, lead 16.0 (error 5.7)
+beside, chosen: n 1335, gain before costs 13.0, there 12.4, lead 0.7 (error 8.5)
+calm stamps: n 1490, move 3.9, here before costs 16.1
+net by year: 2021 -8.5, 2022 0.3, 2023 -5.3; without 2021 -3.1
+ten best days inf% of the gain (an even gain: inf%), five best contracts inf% (inf%); largest loss 19.5%
+rules held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 yes
+at the mean price of the minute: twice the cost -16.5, by year 2021 -14.3, 2022 0.0, 2023 -0.1, best days inf%, best contracts inf%, lead over the windows beside -2.8, 16.2, 0.2; rules 2, 3, 4, 5 held: NO, NO, NO, NO
+shown, decides nothing, no error stands beside these groups:
+  by expected: 1% and more: n 569, move -128, payment 136, net -8; 0.5 to 1%: n 469, move -56, payment 67, net -4; 0.3 to 0.5%: n 603, move -23, payment 37, net -0
+  by at the cap: False: n 1260, move -55, payment 65, net -4; True: n 381, move -117, payment 130, net -3
+  by paid every h hours: 2: n 92, move -168, payment 115, net -70; 4: n 315, move -85, payment 89, net -11; 8: n 1234, move -58, payment 75, net 3
+deepest price while held: middle -111, 1 in 100 -598, worst -1583; ten worst cases net: -1493, -829, -788, -661, -621, -585, -419, -392, -384, -382; middle case -1.3, above zero 49% (say nothing about money)
+
+=== after_rush, minutes +1 to +15: DROPPED: too little is left after the rush to pay the cost (net -23.1 bp, upper end -9.3)
+cases 1641 (no price at the entry 0, no file for the day 0, left later than asked 0)
+bp a case: move -8.5, payment 0.0, cost 14.6, NET -23.1 (5 to 95%: -36.4 to -9.3)
+errors: day 8.3, contract 5.6, both 7.0, largest 8.3; t -2.78
+mean price of the minute: net -19.7, t -2.47; without the 0.53: net -26.6; twice the cost -37.7
+beside, before: n 1549, gain before costs -3.8, there 12.2, lead -15.9 (error 10.1)
+beside, after: n 1549, gain before costs -3.8, there -2.9, lead -0.8 (error 9.3)
+beside, chosen: n 1335, gain before costs -16.8, there 4.8, lead -21.6 (error 8.8)
+calm stamps: n 1491, move 9.5, here before costs -2.5
+net by year: 2021 -23.3, 2022 -27.9, 2023 -19.9; without 2021 -23.0
+ten best days inf% of the gain (an even gain: inf%), five best contracts inf% (inf%); largest loss 76.9%
+rules held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 NO
+at the mean price of the minute: twice the cost -34.3, by year 2021 -13.7, 2022 -21.1, 2023 -20.3, best days inf%, best contracts inf%, lead over the windows beside -10.3, 2.7, -16.3; rules 2, 3, 4, 5 held: NO, NO, NO, NO
+shown, decides nothing, no error stands beside these groups:
+  by expected: 1% and more: n 569, move -9, payment 0, net -24; 0.5 to 1%: n 469, move -1, payment 0, net -15; 0.3 to 0.5%: n 603, move -14, payment 0, net -28
+  by at the cap: False: n 1260, move -8, payment 0, net -22; True: n 381, move -10, payment 0, net -26
+  by paid every h hours: 2: n 92, move -88, payment 0, net -105; 4: n 315, move -20, payment 0, net -33; 8: n 1234, move 0, payment 0, net -14
+deepest price while held: middle -100, 1 in 100 -970, worst -2405; ten worst cases net: -2240, -1349, -1216, -1189, -1162, -1043, -1020, -998, -943, -937; middle case -31.1, above zero 40% (say nothing about money)

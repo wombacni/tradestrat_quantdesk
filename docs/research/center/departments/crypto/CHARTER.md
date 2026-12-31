@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 9 (head, 31 December 2026): the department rests.** Around a large funding payment the price gives back 86% of it (79 to 94%), too much to pay 15 bp of cost: -4 bp a case for whoever collects it, -23 for whoever buys after it (`cr_funding_minute`, 1,641 cases, 2021 to 2023). 2024 unread. Reopen only with measured fills of resting orders in these minutes or a round trip under 11 bp.
+
 **Round 9 (head, 31 December 2026): the minute in which funding is paid.** The owner asked for new topics. Searched first: `funding` with minute, settle, payment, moment, stamp, capture, `ex funding`, `funding arbitrage`. On record are funding as a sign over days (`crypto_map` B4, `coin_neutral`), carry over weeks (`coin_premia`, `cr_two_venues`) and the stamps as book-keeping. **Nobody asked what the price does around the payment itself**; one scout's line in `events_flow-r06` (practitioners, no method) is all there is.
 
 1. **The chain.** Every eight hours (four or one in hot coins) whoever holds a perpetual at that second pays or receives the funding. It is like a dividend: with a rate of -0.5% a buyer who holds at the stamp gets 0.5%, so the price should be 0.5% higher just before than just after; with a positive rate the other way round. If everybody reckoned that way there would be nothing. Reasons why it may not be so: private holders with leverage close before they must pay and open again after it, or do not look at all; collectors come for the payment and leave in the next minute, all at once and whatever the price. So two trades are possible: **hold through the stamp** when the price gives back less than is paid; **stand against the rush** when it gives back more or runs ahead before.

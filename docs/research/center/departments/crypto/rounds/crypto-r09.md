@@ -1,6 +1,6 @@
 # crypto-r09
 
-Started 31 December 2026. Lead: `rc-lead`. Stage: scouting, handed in at gate 1. Question of the head: what does the price of a coin perpetual do in the minutes around the funding payment when the rate is large, and is anything left for a private person after real costs in just those minutes?
+Started 31 December 2026. Lead: `rc-lead`. Stage: handed in, 31 December 2026. Question of the head: what does the price of a coin perpetual do in the minutes around the funding payment when the rate is large, and is anything left for a private person after real costs in just those minutes?
 
 ## What I change after the last feedback
 
@@ -197,3 +197,68 @@ The plan further up holds. This says it exactly and makes it stricter where the 
 - **Printed:** checksums of `known.parquet`, `stamps.parquet`, `controls.csv`, `hs.npy`, `coins.csv`, `quote.npy`, `done.json`; "shown, decides nothing" before the groups; middle case and share above zero after the worst cases; rules 2 to 5 at the mean price of the minute; the number of cases beside each share.
 - **Tests:** 32. New: rules 1, 4, 5, 6 failing on purpose, two contracts of their own at 00:00 the whole way, a day without a file, a window with a payment inside, the release. The rest of his list is for the blind recomputation.
 - **The change was read** by a fresh checker ([note](../notes/crypto-r09_diff.md)): "freeze", no fault that moves a figure. After him three lines his planted faults had slipped past got tests of their own, two more checksums are printed, and "HEAD" is no name for the released commit.
+
+## Result of the look (31 December 2026, run once, released commit 00d991b437)
+
+Output [`crypto-r09_look.txt`](../notes/crypto-r09_look.txt). 1,641 cases, 530 days, 159 contracts, 2021 to 2023. Everything above this line stands as it was frozen.
+
+**The price gives back 86% of the payment (5 to 95%: 79 to 94%); with the mean move of the same minutes two hours before and after taken off, 90% (79 to 101%).**
+**Of USD 1,000 a case the shorts paid USD 8.00, the fall took 6.91, the trade cost 1.47: a loss of USD 0.38 (from -0.99 to +0.23).**
+
+| bp a case | Form 1, hold through the stamp | Form 2, buy after the rush |
+|---|---|---|
+| price move; payment; cost | -69.1; +80.0; 14.7 | -8.5; none; 14.6 |
+| **net (5 to 95%); t** | **-3.8 (-9.9 to 2.3); -1.0** | **-23.1 (-36.4 to -9.3); -2.8** |
+| at the mean price of the minute; without the 0.53; twice the cost | -1.8; -7.4; -18.5 | -19.7; -26.6; -37.7 |
+| net 2021; 2022; 2023; without 2021 | -8.5; 0.3; -5.3; -3.1 | -23.3; -27.9; -19.9; -23.0 |
+| same minutes two hours before; after; before, already chosen | +15.6; -1.4; +12.4 | +12.2; -2.9; +4.8 |
+| lead over them | -1.0; +16.0; +0.7 | -15.9; -0.8; -21.6 |
+| largest loss, five places of a fifth | 19.5% | 76.9% |
+| worst case | -14.9% (ANC, 12 May 2022) | -22.4% (ANC, 13 May 2022) |
+| **on USD 10,000 a year** (547 cases of 2,000) | **about -400** | **about -2,500** |
+
+| Rule | Form 1 | Form 2 |
+|---|---|---|
+| 1. net at least 5 bp and t 2, at both prices | missed | missed |
+| 2. not below zero at twice the cost | missed | missed |
+| 3. half the gain better than every window beside | missed | missed |
+| 4. 2022 and 2023 not below zero | missed (2023) | missed |
+| 5. not from ten days or five contracts | missed (no gain to share out) | missed |
+| 6. largest loss at most 50% | met | missed |
+
+**The words bound before the look.** Form 1: *dropped, the price gives back too much to pay the cost.* Form 2: *dropped, too little is left after the rush to pay the cost.* 2024 stays unread.
+
+**The mirror, read off once** (short, no form of this look): over the stamp -10.9 bp before costs, -25.6 after, because the short pays the rate. After the rush +8.5 before, -6.1 after. Neither pays.
+
+## The skeptic on the result
+
+[His note](../notes/crypto-r09_skeptic_result.md): "stands with these limits, both rightly dropped." About 50 further readings on the same years, all made after the figures were known; none may become a rule.
+- **86% is right as a sum and wrong as an explanation.** Case by case each further bp of payment goes with 1.07 bp of fall (0.98 to 1.18), a flat rise of some 16 bp comes on top. In the windows beside the same line is flat. So the remainder looks like a small rise of these coins and *not* like an unpaid part of the payment. "14% is left" must not be written.
+- **The margin of the words is small.** At the mean price of the minute the upper end is 5.5 bp, over the line of 5; the headline price was fixed to decide. The drop does not hang on it.
+- **The whole net loss sits in 92 cases** of contracts paid every two hours (53 of them FTT and SOL, 10 to 17 November 2022). Without them +0.1 bp: still nothing earned, and seen afterwards.
+- **The windows beside are rough:** +15.6 with an error of 7.0, -1.4 with 4.4. They name no drift.
+- **Form 2 is not one squeeze** (every year below zero), but a fall after the rush is not shown: -8.5 before costs, error 8.3.
+- *Not to be concluded:* that eight-hour contracts (+3, error 4.1), patient orders (not tested), or 2024 and later would do better.
+
+## The recomputation
+
+[Checker](../notes/crypto-r09_checker3.md), blind, own code from the page alone: **agrees.** List, moves, payments and costs equal in every case, same rules missed, same words. Largest gap: third window, lead -0.1 instead of 0.7 bp.
+- *My faults, small:* the rate rebuilt 135 minutes ahead knew no rule of 95 minutes in 100 (one case); three cases with a payment in the window "after" stayed in the third window, which the page leaves open; the calm stamps come from the first draw and miss 10 cases (shown only). None moves a rule.
+
+## What the next round should do
+
+1. **Nothing more on collecting single payments at Binance with orders that take the price.** The fall matches the payment; the rest is under the cost.
+2. No search in these years for the better minute, the better contract or the better size: they have been looked through.
+3. Reopen only with an estimate of fills for resting orders in these very minutes, or an account that trades for clearly under 11 bp a round trip, and then with a plan of its own on unread years.
+4. Useful elsewhere: large rates are known 15 minutes ahead to 4 bp; around the stamp the spread is wide for 15 seconds only.
+
+## Feedback of the head (31 December 2026, result review)
+
+**Verdict: useful negative, closed.** I checked the page against `crypto-r09_look.txt`; the blind recomputation is equal case by case.
+
+- **The answer:** the price gives back 86% of the payment (79 to 94), and what is left does not pay 15 bp of cost. By the skeptic's reading the rest is no unpaid part either: a larger payment goes with a fall just as much larger. The market reckons with the payment as with a dividend.
+- **2024 stays unread for it.** No rule asked for it and nothing in the result calls for it.
+- **Why this was worth an evening:** it was a new question with 1,641 cases, it was decided with one look, and it says something about the coins themselves. A payment everybody can see 15 minutes ahead is not a source of money.
+- **Good:** the skeptic counted what a pass and a miss could mean before the look; two faults in our favour were found on made-up prices. **Weak:** my gate asked for the wrong size (5 bp), which cost the team a detour.
+- **To carry on:** a large rate is known 15 minutes ahead to 4 bp, and the spread is wide for 15 seconds only: for the coin depots a reason not to trade in that quarter of a minute, no more.
+- **Where next:** the department rests. No further minute, size, interval or contract on 2021 to 2023.

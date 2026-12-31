@@ -403,8 +403,13 @@ rounds:
   closed: '2026-12-31T17:29:58+00:00'
 - id: crypto-r09
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-31T16:23:20+00:00'
+  outcome: useful_negative
+  feedback: 'Around a large funding payment the price of a coin perpetual gives back 86% of it (79 to 94%): on 1,641
+    cases of 2021 to 2023 the holder loses 0.38 dollars per 1,000 after costs, whoever buys after it 2.31; 2024
+    unread.'
+  closed: '2026-12-31T19:00:29+00:00'
 - id: momentum-r10
   department: momentum
   stage: testing

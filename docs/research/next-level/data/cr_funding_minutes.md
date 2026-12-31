@@ -16,4 +16,6 @@ loader `r09_load.py`, checks `r09_quality.py` ([output](../../center/departments
 - **Published number reproduced:** the paid funding rate, rebuilt from the premium index: middle difference 0.1 to 0.3 bp for contracts paid every 4 or 8 hours. The formula without hours/8 is the one that was paid until the end of 2024.
 - **When known:** a bar when it ends. **Lock:** premium bars after a stamp show the price; `r09_known.py` drops them on reading.
 - **A drawn set, by what was PAID:** the days were chosen by the paid rate and the dollars of the last five minutes, both known only at the stamp. Of 2,437 stamps paid at -0.3% or lower and active 20 minutes ahead 42 have no premium index here. A test needs these days added first.
+- **What has been read:** price moves over large stamps of 2021 to 2023 (the one look of `crypto-r09`); of 2024 only scatter without a sign.
+- **Supplement of 31 December 2026:** 37 files more (`r09_draw2.py`; two missing days of ROSE and HNT). 52 stamps from -0.2% cannot be rebuilt: no premium index in the archive (2021) or first interval of a new contract.
 - **Ended contracts:** in it, as far as the archive has funding; missing are the first listings of ICP, TLM and BNX.
