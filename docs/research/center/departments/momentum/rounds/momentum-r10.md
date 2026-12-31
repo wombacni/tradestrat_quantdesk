@@ -58,3 +58,13 @@ Plan, settings, programs `r10_build.py`, `r10_lock.py`, `r10_read.py`, `r10_lean
 
 - **What the owner has to know beforehand:** NOT SHOWN is the likeliest word even if the effect is as large as before (57 of 100), CONFIRMED comes in 42, at half the size in 17. So a "not shown" will not close the question, and the page has to give him the money and the largest loss first.
 - The read goes to an `rc-checker` who had no part in rounds 8 and 10, once, on the released commit. A second one recomputes.
+
+## Feedback of the head (31 December 2026, 20:20, result review)
+
+**Verdict: AGAINST, and closed for good.** The read (04025c74) gives -30.3 bp by cases and -41.7 by days; the second person, own code, the same to the last digit, with the sign tried on 20 cases by hand. Account -18.1% a year, largest loss 64%, SPY +9.8%.
+
+- **It does not hang on anything we chose.** Before cost and before the deduction the lead is -9.5 and -20.8. Four of five years lost. My larger deduction and SPY as yardstick changed no word.
+- **What it says about 2017 to 2021:** the 32 bp of those years were the best of some 55 looks, two thirds of them from 2020. The figure looked good enough for a paper depot; the unread years say it was luck or is gone. Which of the two cannot be told.
+- **For the owner:** his order to go on was worth it. Without it the page would still say "stopped by a hair".
+- **For the center:** a near miss on the years that chose the rule is no half success. The question for the large companies alone (open point 22) loses most of its ground: the known part of it was a cut of a rule that now lost 18% a year. It stays the owner's.
+- **The opposite trade** (buy such shares at the opening) is no find either: 9 to 21 bp before cost, seen on the judge's years. It may not be taken from here.
