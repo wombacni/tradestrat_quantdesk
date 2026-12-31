@@ -11,6 +11,16 @@
 
 ## Current direction
 
+**Round 9 (head, 1 January 2027, after midnight): where does merit last?** Point 4 of the [forum's decision](../../forum-2026-12-31/DECISION.md), method 3 of the learner (`3_learning_systems.md`). A map for the search, no strategy.
+
+1. **The question.** Do simple rules that ranked well on a ground in one year rank well there in later years? Counted by the learner from saved tables: coins 0.3 from year to year, cells of US shares about 0. Never asked for grounds with long files.
+2. **Why now.** The low bids in coins held in two halves of known years and failed on the first unread ones. Before the next ground is dug, we want to know on which a good past means anything.
+3. **Grounds, to 2021 only, long files here:** published factors by country, US industries, currencies, futures (measured only: trend and carry in futures are closed by the owner as strategies), funds; coins to 2024 as the case already counted. The list of rules is fixed before any figure, the same on each ground where it can be built.
+4. **Judged:** link of merit between years at a distance of one to five years, before and after cost; the same with years shuffled; error by blocks of years; families of like rules count once. A ground's first half must foretell its second half, else the map is worthless.
+5. **The trap:** a level that is always there (cost, a premium known since 1980) makes merit "last" without anybody being able to use it. Show the link with the rule's own family mean taken off, and among rules that were above zero.
+6. **Dead if** the grounds do not differ by more than the error, or the first half does not foretell the second.
+7. **What follows if it holds:** the next two directions go to the ground with the most lasting merit, with the rules' own unread years left closed. No rule of the map becomes a card by its own height.
+
 **After round 8 (head, 31 December 2026): the department rests.** 82 rule-bound events listed (`notes/cross_asset-r08_list.md`), 47 never asked here, one frequent and large enough: the dividend pay day. One look, October 2019 to 2021: -0.4 bp after cost, all rules missed (`ca_pay_day`). Look into the list before proposing any event with a known hour.
 
 **Round 8 (head, 31 December 2026): the clockwork. Events in which a written rule makes somebody trade or pay at a known second.** The owner wants ground nobody here has walked (Telegram, 19:25). Two such questions were found today by looking at what the desk uses only as book-keeping: the payment of funding (`crypto-r09`, decided in one evening with 1,641 cases) and the five-minute pause of a share (`events_flow-r08`, running). There should be more. `cross_asset-r02` listed kinds of data, `momentum-r07` pairs of data sets; **nobody has listed the rules themselves.**
