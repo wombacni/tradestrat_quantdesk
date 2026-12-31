@@ -1,0 +1,50 @@
+id: ca_pay_day
+title: High dividend shares held for the one day on which the dividend is paid out and reinvested
+family: calendar
+group: followups
+status: exploratory
+asset_class: US stocks, common shares from USD 5 million a day
+horizon: one session, closing auction to closing auction
+period: 2019-10-01 to 2021-12-31
+tested_on: '2026-12-31'
+idea: >-
+  Shares whose dividend is in the top fifth by yield are bought in the closing auction before the pay day and sold in the closing auction of the pay day. At most ten a day, a tenth of the account each, fully paid.
+idea_source: Berkman and Koch, "DRIPs and the dividend pay date effect", JFQA 2017 (working paper read in part), US 1996 to 2009, 31 to 58 bp before costs
+reason: Plans that reinvest dividends must buy on the pay day whatever the price.
+data: ext/alpaca_daily (ex-day, pay day, amount), ext/sharadar (prices, amounts as a check), ext/alpaca_auctions (official closing prints, shown only)
+data_read:
+- 1,506 pay days of high-yield US shares and the like shares of those days | 2019-10-01 to 2021-12-31 | the one look
+- pay days of common shares | 2022-01 to 2026-12 | counted by name, no price
+- 'left unread for this question: 2022 to 2026 | - | not opened'
+locked_read: none
+benchmark: high-yield shares of the same day that do not pay within three sessions; the same shares ten sessions earlier and later; SPY beside the account
+headline:
+  value: -0.4
+  lo: -12.8
+  hi: 12.1
+  metric: lead over like shares on the pay day after costs, bp a case (range 5 to 95%, errors by day)
+plain: >-
+  On the day a dividend is paid out, many holders reinvest it automatically. Buying high-dividend shares for just that day gained no more than the trade costs from late 2019 to 2021, so we do not use it.
+result: >-
+  1,273 cases on 397 days. Lead before cost 7.4 bp (error 7.6, t 0.98), days equal 7.6 (9.6); cost 7.8; after cost -0.4 (t -0.05) and -0.3 (t -0.03). Without 15 February to 30 April 2020 -0.4 and -0.2. By year 2019 -19.1 (53 cases), 2020 6.7, 2021 -4.5. Off the month's edge and the 15th 3.9 (11.2).
+  Same shares ten sessions earlier 15.1, later 3.0 before cost. Session after the pay day 15.0 (8.3), the next two -2.2 and -2.0. Account 1.6% a year, largest loss 23.2%, against 25.3% and 33.7% for SPY.
+verdict: >-
+  Dropped: all six rules fixed beforehand were missed. For this group more than 12 bp after cost (15 with days equal) is unlikely, so the published 31 and 58 bp are out, a quarter of the 58 is not. Not shown to be zero. 2022 to 2026 stay unread.
+failure_class: no_gross_edge
+trials: 1
+reopen_if: >-
+  A list of companies whose reinvestment plans buy in the market is found; then a new plan on unread years. Not by day, yield, size or part of the month on 2019 to 2021, and not with the session after the pay day.
+notes: >-
+  Main limit: we do not know which shares have a plan, so the group is thinner than the source's; the 58 bp are excluded only if more than about 34 to 40% of the cases have one. The six rules were strict: a true 25 bp before cost passes in 29 of 100 cases, 35 in 68.
+  Before April 2020 the feed knows 12 to 40% of the pay days. Official closing prints exist for 774 cases, no gap over 0.5 bp; the thinner names are unchecked. High-yield shares trade about 6% more on the pay day than on the days around it; who buys was not measured.
+  Recomputed blind with own code: agrees, 1,270 cases, -0.5 bp. The idea comes from a list of 82 rule-bound events (cross_asset-r08), of which 47 had never been asked here.
+sources:
+- docs/research/center/departments/cross_asset/rounds/cross_asset-r08.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r08_list.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r08_pay_day.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r08_checker.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r08_skeptic_result.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r08_sources.md
+links:
+  code: scripts/research/center/cross_asset/pay_day.py
+  result: docs/research/center/departments/cross_asset/rounds/cross_asset-r08.md

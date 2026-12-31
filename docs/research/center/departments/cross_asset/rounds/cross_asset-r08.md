@@ -194,3 +194,65 @@ In the program: `even_gain_exception` in the settings. **It stands at `false`, t
 - **`even_gain_exception` is `true`.** Rule 5 was mine and measured the wrong thing; `crypto-r09` had shown it the same evening (ten best days carry half of any steady gain of 10 to 20 bp). The exception comes before any figure, passes no gain at all in 0 of 100, and a pass leads only to a frozen plan for 2022 to 2026, not to a depot. All other rules stay.
 - **Even so the look sees only a good part of the size:** a true 25 bp before cost passes 29 times in 100, 35 bp 68. A miss closes this form; it does not say that nothing happens on the day. The largest gain not excluded stands beside it.
 - The line "other days" (off the month's edge and the 15th) has to stand in the first paragraph of the result, whatever it says.
+
+## Result of the look (31 December 2026, run once, released commit 04a568f5)
+
+Output [`cross_asset-r08_pay_day.txt`](../notes/cross_asset-r08_pay_day.txt). 1,273 cases, 397 days, October 2019 to 2021. Everything above this line stands as it was frozen.
+
+**MISS, all six rules. On the pay day high-yield shares gained 7.4 bp more than like shares; the trade costs 7.8. After cost -0.4 bp a case (5 to 95%: -12.8 to 12.1), with days equal -0.3 (to 15).**
+**On the other days, off the month's edge and the 15th, nothing either: +3.9 bp, error 11.2.**
+
+| bp a case, error in brackets | Cases equal | Days equal |
+|---|---|---|
+| lead before cost | 7.4 (7.6), t 0.98 | 7.6 (9.6), t 0.79 |
+| **lead after cost** | **-0.4 (7.6), t -0.05** | **-0.3 (9.6), t -0.03** |
+| after twice the cost | -8.2 | -8.2 |
+| after cost without 15 February to 30 April 2020 | -0.4 (7.1) | -0.2 (9.3) |
+| 2019 (53 cases); 2020; 2021 | -19.1; 6.7; -4.5 | -19.3; 20.6; -16.6 |
+| ten sessions earlier; later, before cost | 15.1; 3.0 | |
+| session 1; 2; 3 after the pay day, before cost | 15.0 (8.3); -2.2; -2.0 | 17.1 (9.6); -15.8; -10.0 |
+
+| Rule | |
+|---|---|
+| 1. t of 1.645 after cost, both ways | missed (-0.05; -0.03) |
+| 2. 10 bp after cost | missed (-0.4) |
+| 3. half better than the windows beside | missed (earlier window 15.1 against 11.3; error of the difference 19.4) |
+| 4. above zero in 2021 | missed |
+| 5. not from ten days, or no more bunched than an even gain | missed: no gain to share out ("inf" and "nan" in the output mean this) |
+| 6. rule 1 without spring 2020 | missed |
+
+**Money on USD 25,000,** ten places of 2,500, fully paid, the market in it: 1.6% a year, about USD 400, largest loss 23.2%; at twice the cost -2.8%. SPY held: 25.3% a year, largest loss 33.7%. The account is no evidence for or against the idea: only about a fifth of its places are filled.
+
+**Not excluded:** up to 12 bp after cost (15 with days equal), about 20 before. Out for this group are the old 58 bp of high yielders, the 31 of all plan shares and half of the 58. A quarter of it is not. A true 25 bp before cost would have passed 29 times in 100, so the miss alone says less than this range.
+
+## The skeptic on the result
+
+[His note](../notes/cross_asset-r08_skeptic_result.md): **"stands with these limits".** 13 further readings, all after the figures; none may become a rule.
+- **Dilution is the main limit.** Nobody here knows which shares have a plan that buys in the market. The old 58 bp are out only if more than about 34 to 40% of our cases have one. The rule could not pick them either, so for the rule nothing changes.
+- **The word "miss" hangs on 0.4 bp;** a hair above zero it would have read "not told apart from nothing". Both mean dropped. Do not write "shown to be zero".
+- **The session after the pay day** (+15 bp, t 1.8) gets one sentence: in 2021 alone it is 1.6, and one such line in fifteen is expected by chance.
+- Noise: 2020 against 2021; the earlier window, of whose 15 bp more than half is one case. Without rule 3 the others still fail.
+- **My own sentence was too strong.** "The buyers still come" was never measured, only that these shares trade about 6% more than on the days around the pay day; against like shares of the same day it is 1.3%.
+- No reason to open 2022 to 2026.
+
+## The recomputation
+
+[Checker](../notes/cross_asset-r08_checker.md), blind, own code from the page: **agrees.** 1,270 cases on the same 397 days; before cost 7.3, after -0.5 and -0.3 bp, same errors, all six rules missed, account 1.6% and 23.2%. Every case of his is among ours, equal to the last digit.
+- *Faults of my program, small:* two dividends of one ex-day are added for the case, but not in the cut and the yield of a like share (3 cases too many); a like share that ends on the day drops out of the mean instead of being booked (17 cases). Together about 0.1 bp.
+- *Open in the plan:* whether a window beside has to pass the price and dollar filter on its own day. If it has to, rule 3 is met; the verdict stays a miss through the other five.
+- *Not recomputed:* the official auction prints, the table of what the rules can see.
+
+## What the next round should do
+
+1. **Close.** No further day, yield, size or month on these years. The session after the pay day is not a second try.
+2. Reopen only with a list of the companies whose plans buy in the market; that is a new question with a new plan, on unread years.
+3. The list of 82 rules stays the desk's map of rule-bound events. What could be taken up is the 24 rows without data, if a readable source for the notices of the coin exchanges is ever found.
+
+## Feedback of the head (31 December 2026, result review)
+
+**Verdict: useful negative, closed.** -0.4 bp a case after cost on 1,273 cases, all six rules missed, the blind recomputation the same. The page agrees with `cross_asset-r08_pay_day.txt`.
+
+- **What is out:** the 58 bp of 1996 to 2009, their half and the 31 for our group of shares. More than 12 bp after cost is excluded. For shares whose plans are known to buy in the market nothing is shown.
+- **The list stays the better half of the round:** 82 rules, 47 unasked, one large and frequent enough, and that one is empty. Known payments and known orders are reckoned with, today three times over: funding, pay day, and the closing auction.
+- **Good:** a gate that was the head's own fault was named before the figure; "miss is not zero" stands on the page. **Weak:** "the buying is still there" was volume and not a buyer.
+- **Where next:** the department rests. No line of the list without a new source of dates.

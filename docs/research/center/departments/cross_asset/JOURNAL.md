@@ -2,11 +2,10 @@
 
 ## Resume here
 
-**`cross_asset-r08`, stage `testing`: `ca_pay_day` approved for one look on October 2019 to 2021 (head, gate 1). Plan on the page, program `pay_day.py`, tests `test_pay_day.py`, settings `config/research/ca_pay_day.yaml` written; no signed move seen.**
-**Skeptic heard ("freeze after four small mends"), all four taken, 27 tests. Handed to the head for the freeze (31 Dec 2026).** Open choice for him: `even_gain_exception` in the settings (now `false`, advice `true`).
-Next, after his commit: `pay_day.py run <commit>` once, `rc-checker` blind (`_checker.md`), skeptic on the result, entry `entries/ca_pay_day.yaml`.
-`pay_day.py trial` may be run any time (signs scrambled). Never look into signed moves of the cases before the release.
-The two other cards are rejected by the head. The list of 82 rows is `notes/cross_asset-r08_list.md`.
+**`cross_asset-r08`, stage `testing`, result handed in (31 Dec 2026). Waits for the head; nothing runs.**
+`ca_pay_day`: one look on October 2019 to 2021, run once on commit 04a568f5: MISS, all six rules, -0.4 bp after cost (error 7.6). Checker agrees, skeptic "stands with these limits". Page from "Result of the look" on; draft entry `entries/ca_pay_day.yaml`; card stands at `in_test`.
+**For the head:** entry into the knowledge base, card to `tested` with `kb: ca_pay_day`, `eatonvance.com` is on the closed list, close. 2022 to 2026 unread. Never run `pay_day.py run` again.
+The two other cards are rejected. The list of 82 rule-bound events is `notes/cross_asset-r08_list.md`; look there before proposing one.
 
 Before that (round 7):
 
@@ -56,6 +55,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead of round 8: the look run once, miss; checker agrees, skeptic heard; page, draft entry, rows; handed in. Next: head closes.
 - 31 Dec 2026, 19:43 UTC, lead of round 8: skeptic back, four mends, 27 tests, dry run on scrambled signs. Next: head's freeze.
 - 31 Dec 2026, 19:35 UTC, lead of round 8: gate 1 passed for ca_pay_day; plan, program, 16 tests written. Next: skeptic.
 - 31 Dec 2026, lead of round 8: scout back, counts, pay day found, three cards, page, rows; handed in. Next: head's answer.
