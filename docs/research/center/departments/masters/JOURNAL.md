@@ -2,9 +2,8 @@
 
 ## Resume here
 
-Round `masters-r08`, 31 December 2026: **handed in at gate 1, nothing runs, waits for the head's answer.** Share rules that died of the spread, and which an auction could fill. 23 rows pass the rule, 14 ideas, none worth a test; one open row (`ma_week_a_year_ago`) is advised for one first look. Page `rounds/masters-r08.md` with the plan; table `notes/masters-r08_table.csv` and `.txt`, counts `notes/masters-r08_count.txt`, check `notes/masters-r08_check.md` (made on the first form of the table); code `scripts/research/center/masters/r08_table.py`, `r08_count.py`; cards `ma_week_a_year_ago`, `ma_sold_breakouts`, `ma_peers_at_close`.
-Next: if the head approves the look, `rc-skeptic` on the plan, then freeze by the head (Sharadar to 2015 is read once a rule), then `rc-quant`. If not: write the draft entry and close. **No return of any signal was computed.** From 1 January 12:00 UTC no heavy computation until the head says so.
-**Lessons:** saved tables mix units (shares of winners beside basis points): read the column's meaning before a program compares it. A checker who searches for overlooked rows finds more than one who confirms the listed ones.
+Round `masters-r08`, 31 December 2026, stage `testing`: one look at `ma_week_a_year_ago`. Plan `notes/masters-r08_plan.md` (third form, skeptic's repairs in, his note `notes/masters-r08_skeptic_plan.md`), settings `config/research/ma_week_a_year_ago.yaml`. Program `scripts/research/center/masters/r08_week.py` with `test_r08_week.py`, readings `notes/masters-r08_build.md`; the skeptic has read both ("The program" in his note). **Handed to the head for the freeze; `step0` and `look` have not run.** Exact next step after his word: `export HEAD_WORD=<SHA-256 of the plan file>`, then `r08_week.py step0`, on a pass `r08_week.py look`. Then step 0, then A and B, once; then `rc-checker` with own code from the plan, `rc-skeptic` on the result. 2022 on closed. No heavy computation after 1 January 11:30 UTC.
+Table of the first part: `notes/masters-r08_table.csv`, second check `notes/masters-r08_check2.md` clean.
 
 *Before that:* Round `masters-r07`, 31 December 2026: **handed in at gate 1, nothing runs, waits for the head's answer.** Trend on futures with a large price step. By the order's rule: stop (best honest count 35 in 100 at half the size on markets the source did not use; whole contracts would pass, 80 in 100 of the ratio at 200,000 dollars). Page `rounds/masters-r07.md` with the plan of one look (section "Plan of the one look", 16 markets, 2010 to 2021); output `notes/masters-r07_count.txt`; recount `notes/masters-r07_check.md`; code `scripts/research/center/masters/r07_*.py`, `recheck_r07_counts.py`; cards `ma_futures_trend_step`, `ma_step_trial_shares`, `ma_futures_own_step`. Source and pictures in the scratch folder `masters/paper/`.
 Next: if the head approves the look, `rc-skeptic` on the plan first, then `rc-quant`. If he stops: write the draft entry and close. **No return of any rule was computed.**
@@ -21,6 +20,8 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead: program built, read by the skeptic, one repair; plan and program handed to the head before the run.
+- 31 Dec 2026, lead: gate 1 answered (one look); plan attacked and repaired, second draw of the table clean, quant starts on the program.
 - 31 Dec 2026, lead: checker found 12 of 60 rows wrong, table repaired; cards, page and plan written; report to the head (gate 1).
 - 31 Dec 2026, lead: `masters-r08` opened, rule of choice written before the rows were collected, table built from saved figures.
 - 31 Dec 2026, lead: checker found two faults, both mended and all counts run again; cards, page and plan written; report to the head (gate 1).

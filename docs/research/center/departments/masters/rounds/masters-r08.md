@@ -139,9 +139,15 @@ Sharadar's years to 2015 are read once a rule and only behind a frozen plan, so 
 **What it can decide:** 18 bp would be seen in all cases, 9 in 70 of 100, 5 in 33. All conditions together are harder; the skeptic should count them.
 **After it:** 2022 to 2026 as the judge, 65 in 100 at half, by the head's written order only.
 
+**This draft is replaced by [the plan](../notes/masters-r08_plan.md)** (31 December 2026, after the skeptic): step 0 on the seen months, one condition stricter, the chances stated lower.
+
+## The skeptic
+
+[Note](../notes/masters-r08_skeptic_plan.md), on the plan. **Freeze after repairs; all five taken over.** The two that change the result: the old weeks as first written let plain long-term reversal pass, because nearer and further weeks cancel; the saved row began on 30 December 2016 and not in April. His count of the chances agrees with mine (97 and 38), and goes lower once the industry takes its usual part: a true half passes in 16 to 23 of 100 cases.
+
 ## The recomputation
 
-[Note](../notes/masters-r08_check.md). A second agent (Sonnet) drew 60 rows and searched the files for rows overlooked, on the first form of the table: 48 of 60 agreed. **What it found and I repaired:** two rows of `IN23` fall under 10 bp once the funds' usual session is taken off; shares of winners had been read as basis points (18 open rows); formats of a second agent, of the Russell list and three tables of cells were not read; published and foreign series stood among the funds; the after-cost column was wrong for trades taken the other way; commission a share was missing. The passes went from 27 to 23. The repaired table was not checked a second time.
+[Note](../notes/masters-r08_check.md). A second agent (Sonnet) drew 60 rows and searched the files for rows overlooked, on the first form of the table: 48 of 60 agreed. **What it found and I repaired:** two rows of `IN23` fall under 10 bp once the funds' usual session is taken off; shares of winners had been read as basis points (18 open rows); formats of a second agent, of the Russell list and three tables of cells were not read; published and foreign series stood among the funds; the after-cost column was wrong for trades taken the other way; commission a share was missing. The passes went from 27 to 23. **Second draw on the repaired table** ([note](../notes/masters-r08_check2.md)): lead, t, cost, net and years agree in 30 of 30 rows, all 23 passes stand, the groups add up. Left as they are: 55 rows without a figure belong abroad, 3 open rows of `mo_semis_close` are checks, 18 of the 72 knowledge-base entries name no cause at all, and `line` there is the number of the entry.
 
 ## Weak points of this round
 
@@ -160,3 +166,17 @@ Sharadar's years to 2015 are read once a rule and only behind a frozen plan, so 
 - Skeptic first, then my freeze, then once. All five conditions of the plan stay, none is softened. If he counts that all together pass a true half in under 40 of 100 cases, say so before the freeze.
 - Of the comparisons, "other old weeks" decides about the reason. Fix beforehand what a tie means: dropped.
 - 2022 to 2026 stay closed, also after a pass, until I say otherwise in writing.
+
+## Word of the head, freeze and run (31 December 2026, 17:00, before any return)
+
+**Frozen and released, once: `step0`, and only after it passed `look`.** A screen without a tier, so the freeze is the commit of this page together with these three files, pushed before the run (SHA-256):
+- plan `145357690702112b5b704234e2d4c9992fe000790a694049df41db0b25bfab85`
+- settings `b7e59502f0caeb9139d33c05ffdec2e02d97e0258c2d4ccf69b288ebf9607f1d`
+- program `6374a014edecf4c984dca1d73a8d9e829fecf453fcbcd17dcc6ff59c17e280b9`
+
+I read plan and program: the signal is known a year ahead, the purchase stands one session after the ranking, nothing after 2021 can be loaded, 53 tests pass here too.
+
+- **The chance is under my line.** At half the size 16 to 23 in 100, 40 was the line at which I wanted to be told. I open it all the same and say why: everything is built, the run costs half a minute, no closed year is touched, and at the size once seen the look decides (72 to 97 in 100). The price is a sentence that has to stand beside any miss: **"not of the size once seen", never "nothing there".** A miss closes the card for good; nobody comes back with the half.
+- The stricter condition on the old weeks is taken. It makes a pass harder and came before any figure.
+- April to December 2016 stays closed, kept for a use that is not known yet.
+- After a pass 2022 to 2026 stay closed until I write otherwise.
