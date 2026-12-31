@@ -396,3 +396,7 @@ rounds:
   department: momentum
   stage: scouting
   started: '2026-12-31T16:03:10+00:00'
+- id: crypto-r09
+  department: crypto
+  stage: scouting
+  started: '2026-12-31T16:23:20+00:00'
