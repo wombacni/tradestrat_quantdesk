@@ -14,8 +14,8 @@ new: >-
 data: >-
   2017 to 2021: 1,713 cases on 741 days, all with both official prints. Judge 2022 to 2026, counted only: 2,999 on 859 days; official auction for 638 of them, stand-in prices for the rest (NYSE 47 to 55 bp off on average in size, no lean seen on other falls).
   Chance in 100 to see 27 bp after cost: days equal 57 open and 54 closed, cases equal 63 and 76. At 15 bp (half of what the first bar showed, less cost) 26 to 37. Money, ten places, 25 bp before cost: 6% a year in the open years, 10% at the later number of cases.
-status: approved
+status: tested
 decision: >-
-  Head, 31 Dec 2026, 16:30: the one look on 2017 to 2021, after the skeptic. The gate could be read two ways (days equal 57 and 54, cases equal 63 and 76, against 60); the look opens no closed year and can only stop. In return every bar has to hold in both ways of counting, here and in any later judge.
-kb:
+  Head, 31 Dec 2026: one look on 2017 to 2021, bar missed (32.4 bp by cases, 26.5 by days, 29 asked both ways). Stopped; 2022 on stays closed for this rule. The gate could be read two ways, so every bar had to hold both ways: that decided it.
+kb: mo_results_auction_short
 date: 2026-12-31

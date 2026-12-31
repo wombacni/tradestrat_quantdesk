@@ -1,0 +1,50 @@
+id: mo_results_auction_short
+title: Shares down on bad results with heavy trading before the open, sold short in the opening auction, bought back at the close
+family: sessions
+group: exploratory
+status: exploratory
+asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+horizon: intraday
+period: 2017-02-01 to 2021-12-31
+tested_on: '2026-12-31'
+idea: >-
+  Results are out after the close or before the open, the share is at least 0.75 of its daily swing down by 9:27 and more than 2% of a usual day's dollars have traded. Sell it short in the official opening auction, buy it back in the official closing auction, fully paid, ten places.
+idea_source: P05 short of the strategy search (27 Dec 2026, pressure.md); charter of momentum, round 8 (31 Dec 2026); card mo_results_auction_short
+reason: Most holders sell only after the bell and over hours, so bad news goes on being sold. In the auction no spread is paid and the short-sale rule does not yet bind on the day.
+data: ext/alpaca_auctions (official auctions), ext/alpaca_minutes (before the bell), ext/us_panel, earnings calendar and 8-K of ext/sec_fundamentals; ext/sharadar openings as a stand-in
+data_read:
+- official auctions, members of the day | 2017-02-01 to 2021-12-31 | one look, on years that chose the signal, not blind
+- the same signal | 2022-01-03 to 2026-12-11 | counted only, 2999 cases on 859 days
+locked_read: none; no return after 2021 was read
+benchmark: like shares (same day, list, third of swing) over the same auctions; equally deep falls on results with light trading; the same cases sold at 9:31; SPY
+headline:
+  metric: lead over like shares after 7 bp of cost, every day counted once, bp
+  value: 26.5
+  lo: -2.5
+  hi: 55.5
+plain: Shares that fell on bad results went on falling to the close, but selling them short in the opening auction caught too little of it to be sure. Most of the gain came from 2020; 2019 lost a fifth.
+result: >-
+  1,701 cases on 737 days. Lead after cost 32.4 bp a case (error 13.5, t 2.4), 26.5 a day (error 14.8, t 1.8). Against equally deep falls with light trading +33.5 and +28.2 (errors 26 and 31). The official opening lay 9 bp under the first minute bar and 23 to 26 under the price at 9:31.
+  Account of 25,000 dollars, ten places, fully paid: 11.9% a year, largest loss 28.6%; at twice the cost 9.1% and 30.9%; years 24, 8, -20, 43, 13%; 62% of the profit from 2020. SPY made 18.2% a year. Without 2020 the lead is 15.5 a case and 0.8 a day.
+verdict: >-
+  Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from 2022 on without its official auctions. The bar of 29 bp had to hold both by cases and by days; it held by cases only. It stops this order and does not show that nothing is there. Exploratory, no tier.
+failure_class: low_power
+trials: 47
+reopen_if: >-
+  Official NYSE auctions from 2022 on are in the store and the head opens a new idea with its own plan; the largest list may then be its only universe, marked as chosen from 16 rows. Not other settings, hours, lists or exits on 2017 to 2021.
+notes: >-
+  Best of about 55 looks and cut by results after the first figure; the 45 bp from the first bar were known beforehand. A first run stopped itself at a check against the old record; cause: the old search (pressure/lib.py) dropped shares whose close of the same day was under 5 dollars,
+  which made the old figure about 5 bp too low. Whether the shares could be borrowed is unknown. The S&P 500 and Nasdaq-100 row (50 a case, 62 a day) was one of 16 cuts seen afterwards. The trials are all rows of the log for this idea, counts and checks included.
+  Recomputed blind with own code: 32.1 and 26.2, the same bars and words. Closest entries: ef_results_fall_short, ef_gap_auction, search_intraday.
+sources:
+- docs/research/center/departments/momentum/rounds/momentum-r08.md
+- docs/research/center/departments/momentum/notes/momentum-r08_look.txt
+- docs/research/center/departments/momentum/notes/momentum-r08_look_skeptic.md
+- docs/research/center/departments/momentum/notes/momentum-r08_look_checker.md
+- docs/research/center/departments/momentum/notes/momentum-r08_skeptic_plan.md
+- docs/research/center/departments/momentum/notes/momentum-r08_count.txt
+- docs/research/center/departments/momentum/notes/momentum-r08_sources.md
+- scripts/research/center/momentum/trials.csv
+links:
+  code: scripts/research/center/momentum/r08_look.py
+  result: docs/research/center/departments/momentum/rounds/momentum-r08.md

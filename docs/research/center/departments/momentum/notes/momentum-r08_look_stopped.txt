@@ -1,0 +1,4 @@
+THE STEPS, before cost
+0 old cases, first bar to last bar (record 45.2)           cases equal    49.2 (error 12.9, t 3.8) | days equal    38.8 (error 14.4, t 2.7) | 1806 on 752 days
+0 the same from 9:31 (record 54.7; days 47.5)              cases equal    59.3 (error 12.6, t 4.7) | days equal    50.9 (error 14.0, t 3.6) | 1806 on 752 days
+STOPPED: step 0 does not meet the record

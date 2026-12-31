@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 8 (head, 31 December 2026): the department rests.** Bad results sold short in the opening auction: 32 bp a case and 26 a day after cost, 29 asked both ways, so stopped (`mo_results_auction_short`); 11.9% a year with a largest loss of 28.6%, most of it from 2020. The auction is a worse price to sell at than 9:31. No further cut of these cases on 2017 to 2021. The large companies alone are a question for 2022 on, which only the owner can open (auction prices, his key).
+
 **Round 8 (head, 31 December 2026): bad results that go on falling, sold short in the opening auction itself.** The owner asked for new topics. Searched first: `opening auction`, `sold short at the open`, `limit-on-open`, `IS02`, `P05`, `Rule 201`. On record, and the reason for this round:
 - `P05` short (pressure.md): shares at least 0.75 sigma down before the open with over 2% of a usual day's volume traded there, sold short at **9:31**, back at the close: 21 bp above like shares (t 3.6, all five years above zero), **on mornings with results 55 bp in 368 cases a year** (t 3.4; 56, 55, -7, 100, 90 by year), 40 after a spread of 15. From 9:36 only 20 are left, from 10:01 seven. The cut was made after the first look, among about 55.
 - `ef_results_fall_short`: the like signal at 10:00, where Rule 201 lets a short seller only wait: 72 seen, 31 left, the best cases got away; dropped.

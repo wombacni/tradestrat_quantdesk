@@ -139,8 +139,9 @@ def main():
 
     # ---- step 0: the old figures
     ev = (old.g <= -.75) & (old.share > .02) & old.res
-    s0 = lead(old, ev, ~ev, "o0", "last")
-    s31 = lead(old, ev, ~ev, "f31", "last")
+    eleven = ev & (old.d_close < 5)                  # left out by the old program through a look at the day's close; out in step 0 only (head)
+    s0 = lead(old, ev & ~eleven, ~ev, "o0", "last")
+    s31 = lead(old, ev & ~eleven, ~ev, "f31", "last")
     say("THE STEPS, before cost")
     say(show("0 old cases, first bar to last bar (record 45.2)", two(s0.lead, s0.date)), "step 0")
     say(show("0 the same from 9:31 (record 54.7; days 47.5)", two(s31.lead, s31.date)), "step 0 from 9:31")
@@ -148,7 +149,7 @@ def main():
         res.write_text(json.dumps({"stopped": "step 0 does not meet the record", "o0": s0.lead.mean(), "f31": s31.lead.mean()}))
         NOTE.write_text("\n".join(lines) + "\nSTOPPED: step 0 does not meet the record\n")
         sys.exit("step 0 does not meet the record: the program is wrong, the look stops")
-    for n, a, b in (("1 official close", "o0", "exit"), ("2 official opening", "o_px", "exit")):
+    for n, a, b in (("0b the 11 cases put back", "o0", "last"), ("1 official close", "o0", "exit"), ("2 official opening", "o_px", "exit")):
         q = lead(old, ev, ~ev, a, b)
         say(show(n, two(q.lead, q.date)), "step " + n)
     g = groups(z)

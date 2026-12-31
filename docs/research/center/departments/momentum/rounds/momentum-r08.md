@@ -1,6 +1,6 @@
 # momentum-r08: bad results sold short in the opening auction itself
 
-Stage: `testing` since 31 December 2026, 15:15 UTC (scouting opened 14:55 UTC). Lead: `rc-lead`. **Up to gate 1 no return from the auction on is computed for any case.** 2022 and later: closed for returns.
+Stage: `testing` finished, handed in for `result_review` on 31 December 2026, 15:55 UTC. **The look is spent; the order is stopped.**
 
 ## What I change after the last feedback
 
@@ -225,3 +225,84 @@ The rebuild was 4.0 and 4.6 bp away from the record; 3 were allowed. The program
 1. bars 1 and 2 hold both ways; and
 2. the official auctions from 2022 on are in the store for the NYSE cases too (the owner's key, after his return), so that no stand-in is needed.
 Without both, 2022 to 2026 stay closed for this rule. If both are there I decide anew, with the odds he counted (15 bp: 19, 29: 57, 38: 81 in 100) before me.
+
+## Result of the one look (31 December 2026, 2017 to 2021)
+
+**Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from 2022 on without its official auctions.**
+
+After cost the order made 32 bp a case and 26 a day more than like shares, errors 14 and 15, on the years the rule was chosen on. The bar of 29 had to hold both ways and was missed by days. The 95% ranges run from 6 to 59 and from -3 to 56, so this stops the order; it does not show that nothing is there. [Full output](../notes/momentum-r08_look.txt).
+
+| Bar, both ways | Cases equal (error) | Days equal (error) | |
+|---|---|---|---|
+| 1 Lead after cost, at least 29 | 32.4 (13.5), t 2.4 | **26.5** (14.8), t 1.8 | **missed** |
+| 2 Over equally deep falls with light trading, above zero | 33.5 (26.3), t 1.3 | 28.2 (30.5), t 0.9 | met, under 1.645 errors |
+| 3 Lean of the stand-ins on the NYSE plus 1.645 errors, at most 10 | 7.2 (2.9): 12.0 | 6.5 (3.3): 11.9 | **missed** |
+
+**From 45 to x, before cost**
+
+| Step | Cases equal | Days equal |
+|---|---|---|
+| Record, rebuilt without the 11 cases (45.2 on record) | 44.3 | 35.7 |
+| The 11 cases put back | 49.2 | 38.8 |
+| Official closing auction | 48.2 | 37.4 |
+| **Official opening auction** | **37.7** | **27.7** |
+| Cases known by 9:27, none under Rule 201 | 39.8 | 33.7 |
+| Like shares of the plan | 39.6 | 33.7 |
+
+**The opening auction was the worst of the three prices to sell at.** It stood 9 bp under the first bar (middle case zero; 28 in the 215 late NYSE openings, where the first bar is another moment) and 23 to 26 bp under 9:31. That does not make 9:31 a door: with a half spread of 7.5 bp it leaves 19 more than the auction, with 26.7 the same, and 476 of the 1,701 cases were down 10% or more, where a sale at the bid is barred.
+
+**In money**, 25,000 dollars, ten places, fully paid, 14% of the money at work on average, no hedge:
+
+| | A year | Largest loss | Worst day | 2017 to 2021, % |
+|---|---|---|---|---|
+| After cost | 11.9% (error 5 points) | -28.6% | -3.5% | 24.0, 8.1, -19.8, 42.9, 13.2 |
+| At twice the cost | 9.1% | -30.9% | -3.6% | 21.0, 5.4, -22.3, 40.2, 10.6 |
+| SPY, held | 18.2% | -34% | -11.2% | |
+
+2020 made 62% of the profit. The loss began at the end of October 2018 and was made good two years later. Fees for borrowing are not in it, nor the cases that nobody lends. Worst case: 25% of a place.
+
+**Seen, not chosen.** Lead after cost, all 16 cuts. Each was seen after the fact; none is a rule.
+
+| Cut | Cases equal | Days equal | | Cut | Cases equal | Days equal |
+|---|---|---|---|---|---|---|
+| 2019 | -46 | -79 | | 2020 | 125 | 146 |
+| 2018 | 12 | -8 | | 2017 | 66 | 49 |
+| without 2020 | 16 | 1 | | 2021 | 46 | 57 |
+| S&P 600 | -7 | -27 | | S&P 500, Nasdaq-100 | 50 | 62 |
+| S&P 400 | 23 | -3 | | stand-in for easy borrowing | 48 | 50 |
+| the rest of it | -28 | -33 | | opened at 9:32 or later | 53 | 67 |
+| Nasdaq | 22 | 22 | | NYSE | 40 | 31 |
+| down less than 10% | 19 | 14 | | down 10% or more | 68 | 29 |
+
+- **The largest list looks best** (t 4.3 and 5.2, above zero every year). Its shares swing less, which makes half of that t. With the lists shuffled a lead as large comes 5 times in 100, and this is one of 16 rows. The old record had the same order of lists, so it is the known effect again and no second witness.
+- Without the ten best days 21.6 and 9.4. The mirror (good results, bought): -3.8 and -10.0. All shares with results, sold, before cost: 6.1 and 5.7.
+
+### The skeptic on the result
+
+[Note](../notes/momentum-r08_look_skeptic.md): **the stop stands, no fault made it, none he found flatters the rest.** Taken over: no "too small", no "no edge", no "passed by cases"; no "heavy trading adds nothing" (it is not shown either way); no "sell at 9:31 instead", no "buy the opening". He had called the loss bar of the first form one that cannot fail; at twice the cost it would have failed.
+
+### The recomputation
+
+`rc-checker` ([note](../notes/momentum-r08_look_checker.md)), own code from the plan, blind: 32.1 and 26.2 on bar 1, 34.0 and 28.7 on bar 2, 11.2 and 11.3 on bar 3; the same bars, the same words; account 11.8% a year, largest loss -28.6%. With our readings every case agrees to the last digit. Faults, none worth 1 bp, **not mended** because the look is spent:
+- Results are matched by today's ticker, so renamed companies lose them and a reused ticker takes another's. One case and one control lost, about 0.3 bp. To be mended before any later use of these programs.
+- Amended filings count as results when they stand in the calendar: 7 controls, no case.
+- The reader of the bought openings loads prices to 2026 and drops them afterwards. Nothing was computed from them; it should cut while reading.
+- Open in the plan: whether thirds of swing are ranked inside the list (ours) or over all.
+
+## What the next round should do
+
+1. **Nothing more with these cases on 2017 to 2021.** The signal, its exits, the first minutes and the auctions are all seen.
+2. The closed years stay closed: bar 1 is missed, so the head's first condition is not met, whatever auctions are bought or pulled.
+3. If the official NYSE auctions from 2022 on ever come into the store for another reason, the largest list is a **question** for a new idea with its own plan, marked as chosen from 16 rows. By the skeptic's count half its size would be seen there in 74 (cases) and 62 (days) of 100. He used counts only.
+4. Kept for others: the opening auction after bad results is pushed low for a minute; an order that must sell loses there. The line in `pressure/lib.py` that looks at the day's close.
+
+## Feedback of the head (31 December 2026, result review)
+
+**Verdict: stopped by the bar, not decidable beyond that.** I read the output, the skeptic before the summary, and the blind recomputation (32.1 and 26.2 against 32.4 and 26.5).
+
+- **The stop is narrow and it stands.** 2.5 bp under the bar in one of two ways of counting is a sixth of an error. I had asked for both ways because my gate was open to two readings; a bar that gives way when it is close is none.
+- **What speaks against the rule itself:** 62% of the money comes from 2020, 2019 lost a fifth, two years under water, 11.9% a year with a largest loss of 28.6% while SPY made 18.2%. For the owner that is no better than the index, before borrowing.
+- **What was learned:** the opening auction is the worst of three prices to sell a falling share at (23 to 26 bp under 9:31). My thought that the auction would save the spread was right and did not help: what it saves it loses in the price.
+- **The large companies** (50 by cases, 62 by days, all five years above zero) are one of 16 rows seen afterwards. They are no result. They are a fair question for years nobody has read, if the official NYSE auctions from 2022 on come into the store. That needs the owner; it stands in `WORKPLAN.md` as his decision, with the odds: half the size would be seen in 62 to 74 of 100 cases.
+- **Good:** stopping at step 0 and finding the fault in the old search; the sentence "passing is no new evidence", written before the run.
+- **Where next:** nothing more on 2017 to 2021 with these cases.
