@@ -11,6 +11,24 @@
 
 ## Current direction
 
+**Round 8 (head, 31 December 2026, night): where the forced sellers sit.** A borrowed long is closed by force at a price that is fixed on the day it is opened. Whoever knows at which prices many positions were opened knows, roughly, where they must be sold. The desk has asked for forced closings since the first round and had no data on them; it has five-minute open interest of 677 Binance contracts from September 2020 (`ext/crypto_archive`, metrics), used so far only as a daily figure. Searched on 31 December (liquidation level, map, cluster, heatmap, cascade): never asked here, and no source found with a size. Glassnode describes such bands and measures no return; two papers of 2026 describe cascades, not money.
+
+*The chain:* open interest grows while the price stands at P: new positions at P. Open interest falls: positions go. What is left, with the usual leverage, has its forced closing some per cent away. So at any hour there is an estimated amount of forced selling below the price and of forced buying above it.
+
+*Two claims, opposite in sign, both with a payer (the holder with a loan):*
+- **Fuel:** a move that comes close to a thick band goes on through it, further than an equal move without one.
+- **Burnt:** once the band is crossed and open interest has really dropped, the sellers who had to sell are gone and part of the move comes back, more than after an equal move in which nobody was closed.
+
+*Arithmetic of the head, before any count:* a hurried trade costs 6.6 bp, so 13 in and out. Scatter of a case over some hours about 3%. Five cases a day over three years, worth perhaps 1,500 separate ones: error 8 bp. A gross effect of 30 bp would stand out clearly and leave 17 net; at a tenth of the account a case that is about 30% a year before the bad days. Below 27 bp gross there is nothing to earn. **My odds: 1 in 10.** It is worth a round because it can be decided with what lies in the store, not because it is likely.
+
+1. **First the map, without a return.** Does it see anything? When the price crosses an estimated band, does open interest drop faster, and do hurried sellers appear more, than on an equal move at an equal hour without a band? If not, the map is a drawing: stop, that is the result.
+2. **The map's settings are not searched.** Leverage mix, maintenance margin and decay come from the exchange's rules and one written reason each; two or three neighbours as a check of robustness, all counted.
+3. **Then the two claims,** each against its control (equal move, volatility, hour, size of coin, funding; no band). Look on 2021 and 2022, one confirming look on 2023 and 2024 by my word. 2025 and 2026 stay closed.
+4. **Can he trade it?** The archive's file comes the day after. A rule of hours needs live open interest: say from where, by its terms, and what a delay of 5, 15 and 60 minutes costs. Beside it a slow form from the archive alone (state at 00:00 UTC, traded at 03:00, held a day), so that something tradable is judged in any case.
+5. **What it must not be:** `cr_fall_goes_on`, `cr_climax_short`, `cr_rise_turns` or the closed signals of a few hours under another name. The card says what the band adds to them; the control shows it.
+
+*Stop* at step 1 as said; at step 3 if the gross effect against the control is under 27 bp a case, or half of it hangs on ten days.
+
 **Owner's decision, 30 December 2026 (by Telegram, 22:41): the day-ahead coin ranking is dropped.** 2025 and 2026 are not read for it, and nobody takes it up again without the owner's word, also not when more months or better cost data exist.
 
 **After round 7 (head, 30 December 2026): the department rests.** On the 35 most traded coins the day-ahead ranking earned 35 bp a day before costs in 2022 to 2024, but 49, 41 and 15 by year; it moves apart from the week ranking (0.16). Contracts settled in USDC take no fee for resting orders since December 2025, but what a fill costs there cannot be measured from trades alone (`cr_usdc_day_rank`). At the strength of 2024 the unread months would decide in one case of four, so they stay unread. Orders three hours late cost as much as the trade itself.
