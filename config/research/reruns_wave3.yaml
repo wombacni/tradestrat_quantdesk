@@ -1,0 +1,111 @@
+# Reruns on better data, wave 3 (docs/research/next-level/prereg/reruns_wave3.md). No number here belongs to a
+# trading rule: rules, grids and costs are read from the parents' own files. What stands here: which data are used,
+# how a Nasdaq-100 label becomes a company, which years are judged and how the result is read.
+id: reruns_wave3
+end: "2021-12-31"                 # nothing later is read, by no path
+
+data_versions:                    # the run stops if the store holds others
+  daily: daily@705ab3f5
+  etf_daily: etf_daily@64f37c8a             # SPY, QQQ and the style funds of mom_div
+  rates: rates@31550498                     # T-bill
+  us_stocks_delisted: us_stocks_delisted@720612c3   # old path of ndx_leaders and slope_rank
+panel_meta: 38930961ddc7          # sha256 (12) of ext/sharadar/panel/meta.json, which holds the hashes of the bought files
+pinned_files:                     # read, but in no versioned set: first 16 digits of their SHA-256
+  meta/ndx100_membership.csv: 95c72ff80452d068
+  meta/sp500_membership.csv: 8e189cf5071b7a37
+  meta/universe.csv: 2d036751ff4ad7a4
+
+old_corrections_commit: 4dd87b9   # path A of the two rotation books, as in reruns_wave1
+
+new:
+  suffix: ".sh"                   # a column from the bought prices: the vendor's last symbol, one a permanent number
+  first: "1997-12-31"
+  delisting: {headline: sharadar_reason_v1, beside: sharadar_strict_v1}
+
+ndx100:                           # the desk's own file: label, start (first day in), end (first day out)
+  min_cover: 0.98                 # share of an interval's sessions the found line must price
+  by_hand:                        # label -> the vendor's last symbols, in order of time; [] = not in the bought prices
+    AEOS: [AEO]                   # American Eagle, symbol changed the day before the file begins
+    FOX: [TFCF, FOX]              # 21st Century Fox class B to 19 March 2019, then Fox Corp
+    FOXA: [TFCFA, FOXA]
+    GEN: [GEN]                    # Symantec; Genesis Healthcare used the symbol in 2015 to 2021
+    JAVA: [JAVA1]                 # Sun Microsystems, SUNW to July 2007
+    LILA: []                      # the bought line begins in 2018
+    MNST: [MNST]                  # Hansen Natural, HANS to January 2012
+    MICC: []                      # Millicom, the bought line begins in 2019
+    NLTI: [VMED]                  # misspelt NTLI, renamed Virgin Media
+    QRTEA: [QVCAQ]                # Liberty Interactive, LINTA, QVCA
+    TCOM: [TCOM]                  # Ctrip
+    WTW: [WTW]                    # Willis Towers Watson, not Weight Watchers
+second_classes: [GOOG, FOX, TFCF, LBTYK, DISCK, LMCK, BATRK1, LILAK, NWS, UA]   # the parents' list, as the vendor's last symbols
+
+sectors:                          # the vendor's sector (today's) -> the parent's
+  Technology: Information Technology
+  Consumer Cyclical: Consumer Discretionary
+  Consumer Defensive: Consumer Staples
+  Communication Services: Communication
+  Energy: Energy
+  Financial Services: Financials
+  Healthcare: Health Care
+  Industrials: Industrials
+  Basic Materials: Materials
+  Real Estate: Real Estate
+  Utilities: Utilities
+
+pairs:                            # same company in both sources: equal daily returns, year by year
+  same_day: 0.0015
+  same_share: 0.6
+  same_corr: 0.98
+  also_corr: 0.90                 # beside the share of equal days: two shares that lie still are not one company
+  min_days: 20
+
+# span_word: the years the parent's own programs ran on the old data and no earlier rerun asked (for slope_rank, never
+# rerun, its development years; for the board on S&P 500 members its replication set). This span alone gives the word.
+# It begins on the first day on which old and new path are both invested. span_headline: the published headline years in
+# it, where they are fewer. span_whole: all days every form of that index can be held on the bought prices. The lead over the index is read here.
+reruns:
+  mom_rot_sp500_d2:
+    {parent: mom_rot_sp500, kind: rotation, index: sp500, benchmark: SPY, stopped_store_series: 0.0,
+     span_word: ["2002-02-01", "2016-07-29"], span_headline: ["2005-01-03", "2016-07-29"], span_whole: ["1999-02-02", "2021-12-31"]}
+  mom_rot_ndx100_d2:
+    {parent: mom_rot_ndx100, kind: rotation, index: ndx100, benchmark: QQQ, stopped_store_series: 0.0,
+     span_word: ["2007-04-02", "2016-07-29"], span_headline: ["2010-03-01", "2016-07-29"], span_whole: ["2007-03-02", "2021-12-31"]}
+  mom_div_d2:
+    {parent: mom_div, kind: mom_div, index: sp500, benchmark: SPY, stopped_store_series: -0.30,
+     first_fill_new: "1999-01-01",
+     span_word: ["2005-01-03", "2017-02-01"], span_whole: ["1999-02-02", "2021-12-31"]}
+  ndx_leaders_d2:
+    {parent: ndx_leaders, kind: ndx_leaders, index: ndx100, benchmark: QQQ, stopped_store_series: -0.30,
+     first_fill_old: "2007-03-01", first_fill_new: "2007-03-01",
+     span_word: ["2007-03-02", "2018-02-01"], span_headline: ["2013-02-01", "2018-02-01"], span_whole: ["2007-03-02", "2021-12-31"]}
+  ndx_leaders_sp500_d2:           # the parent's own second set; counted in the line of ndx_leaders, no trial of its own
+    {parent: ndx_leaders, kind: ndx_leaders, index: sp500, benchmark: SPY, stopped_store_series: -0.30,
+     first_fill_old: "2002-02-01", first_fill_new: "2000-02-01",
+     span_word: ["2002-02-04", "2021-12-31"], span_whole: ["2000-02-02", "2021-12-31"]}
+  sector_rel_resid_mom_d2:
+    {parent: sector_rel_resid_mom, kind: sector, candidate: b2, index: sp500, benchmark: SPY, stopped_store_series: 0.0,
+     span_word: ["2001-03-02", "2017-02-01"], span_headline: ["2013-01-04", "2017-02-01"], span_whole: ["1999-02-02", "2021-12-31"]}
+  sector_rel_high_leaders_d2:
+    {parent: sector_rel_high_leaders, kind: sector, candidate: b1, index: sp500, benchmark: SPY, stopped_store_series: 0.0,
+     span_word: ["2001-03-02", "2017-01-03"], span_headline: ["2013-01-04", "2017-01-03"], span_whole: ["1999-02-02", "2021-12-31"]}
+  slope_rank_d2:
+    {parent: slope_rank, kind: slope_rank, index: sp500, benchmark: SPY, stopped_store_series: -0.30,
+     first_fill_old: "2002-01-02", first_fill_new: "1999-01-04",
+     span_word: ["2002-01-03", "2018-12-31"], span_whole: ["1999-02-02", "2021-12-31"]}
+
+compare:                          # the same for all, on old and new prices, 5 bp a side, monthly, timing of the rotation books
+  equal: every member with a price on the signal day, equal weights
+  top_tenth: {signal: mom_12_1, top_n: {sp500: 50, ndx100: 10}}    # 12 months less the last, equal weights
+  span_old: {sp500: "2002-02-01", ndx100: "2007-04-02"}
+  span_common: {sp500: "2000-02-02", ndx100: "2007-03-02"}   # all forms of an index hold shares from here
+
+reading:                          # words: section 5 of the plan
+  points_a_year: 0.01             # as in reruns_wave1 and 2
+  sharpe: 0.05
+  drift_points_a_year: 0.01
+  n_boot: 10000
+  sharpe_boot: 2000
+  seed: 0
+  exposure_gap: 0.2               # old and new path may differ by this much in stocks on the first day of the word
+  drop_seen: 0.04                 # the drop whose chance stands beside "stands"
+  out_t: 2.8                      # a form "stands out" only with this t of its monthly lead (ten forms seen, 5 in 100 in all)

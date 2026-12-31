@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**31 December 2026, 17:05 UTC: round `momentum-r09`, stage `scouting` finished and handed in for gate 1. Nothing runs, nothing committed by the department. No return of a rule on the bought prices computed by anybody.**
+- Page `rounds/momentum-r09.md`; plan (draft, to be frozen) `docs/research/next-level/prereg/reruns_wave3.md`; settings `config/research/reruns_wave3.yaml`; program and tests `scripts/nl/tests_reruns_wave3/`; skeptic `notes/momentum-r09_skeptic_plan.md` (stands, his six points repaired). Counts in the store: `ext/sharadar/results/reruns_wave3/`.
+- Seven parents: the six of the order and `slope_rank`; the board of `ndx_leaders` also on S&P 500 members.
+- **Next step:** the head commits and freezes. Then `run.py --old`, read the drift, explain more than 1 point; the head's line in `prereg/released.csv`; `run.py --new --released <commit>` once (about five minutes, 3 GB; not after 1 January, 12:00 UTC without his word). Then `rc-checker` with own code from the plan, `rc-skeptic` on the result, `results/reruns_wave3/RESULT.md`, entries `<parent>_d2`, arithmetic for `multi_premium`.
+
 **31 December 2026, 15:55 UTC: round `momentum-r08` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since fb762cfe.**
 - **Stopped: bar 1 missed.** Lead after cost 32.4 by cases, 26.5 by days, 29 asked both ways. Bar 2 met but under 1.645 errors, bar 3 missed. Account 11.9% a year, largest loss 28.6%, 62% of the profit from 2020.
 - Page `rounds/momentum-r08.md`, "Result of the one look". Output `notes/momentum-r08_look.txt`; skeptic `_look_skeptic.md`; blind recount `_look_checker.md` (agrees), its code `scripts/research/center/momentum/recheck_momentum_r08.py`. Draft `entries/mo_results_auction_short.yaml`.
