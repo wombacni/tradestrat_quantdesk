@@ -386,8 +386,12 @@ rounds:
   closed: '2026-12-31T16:02:29+00:00'
 - id: models-r09
   department: models
-  stage: scouting
+  stage: closed
   started: '2026-12-31T15:51:57+00:00'
+  outcome: useful_negative
+  feedback: 'Twelve of our own near misses on US shares held together: 2.1 points a year above T-bills at the full
+    saved size, -0.8 at half, seen in 4 of 100 cases; cost and short interest do not halve with the gain.'
+  closed: '2026-12-31T16:21:39+00:00'
 - id: momentum-r09
   department: momentum
   stage: scouting

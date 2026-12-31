@@ -1,0 +1,100 @@
+cases without a price series: {'IS02B': 45, 'NC01B2': 1, 'NC01C': 1}
+
+bill of a case, bp (lead before cost, cost, interest and loan; net at full, half, quarter size; net at half a session held)
+  results      hold  0  lead  39.6  cost  7.2  interest, loan  0.0  net  32.4  12.6   2.7    12.6   as tested at half  12.6   notes/momentum-r08_look.txt; cases equal, official auctions
+  IS02B        hold  0  lead  18.0  cost 10.8  interest, loan -0.0  net   7.2  -1.8  -6.3    -1.8   as tested at half  -1.8   search/intraday_stocks/trials.csv:41
+  NC01B2       hold  3  lead  53.8  cost  7.0  interest, loan  3.2  net  43.6  16.7   3.2     5.6   as tested at half   4.8   search/news_clock/trials.csv:30; path from the close of the day: -47.5 less 6.3
+  NC09C        hold  3  lead  36.0  cost  7.0  interest, loan  3.6  net  25.4   7.4  -1.6     2.5   as tested at half   7.4   search/news_clock/trials.csv:43; path: -54.9 less -18.9
+  NC01C        hold  3  lead  25.1  cost  7.0  interest, loan  0.0  net  18.1   5.5  -0.7     1.8   as tested at half  -4.6   search/news_clock/trials.csv:4; path: 25.5 less 0.4
+  NC08         hold  3  lead  12.7  cost  7.0  interest, loan -0.0  net   5.7  -0.7  -3.8    -0.2   as tested at half -16.5   search/news_clock/trials.csv:38; path: 13.4 less 0.7
+  V_break      hold  5  lead  30.5  cost  7.0  interest, loan  5.5  net  18.0   2.8  -4.8     0.6   as tested at half -11.8   results/chart_patterns/rules.csv:59
+  V_round      hold  5  lead  23.7  cost  7.0  interest, loan  5.5  net  11.2  -0.6  -6.5    -0.1   as tested at half -15.3   results/chart_patterns/rules.csv:69
+  R1_triangle  hold 21  lead  66.4  cost  7.0  interest, loan 23.0  net  36.4   3.2 -13.4     0.2   as tested at half -10.8   results/chart_patterns/rules.csv:16
+  V_air        hold 10  lead  45.8  cost  7.0  interest, loan  0.0  net  38.8  15.9   4.4     1.6   as tested at half   1.6   results/chart_patterns/rules.csv:68
+  B_traded     hold  5  lead  11.0  cost  7.0  interest, loan  2.7  net   1.3  -4.2  -7.0    -0.8   as tested at half -18.2   results/x_rs_short_map/tests.csv:59; half of the difference of two groups
+  A3_sectors   hold 10  lead  20.3  cost  7.0  interest, loan  5.9  net   7.4  -2.7  -7.8    -0.3   as tested at half -16.7   results/x_rs_short_map/tests.csv:33; half of the difference of two groups
+  P04B         hold 20  lead  20.6  cost  7.0  interest, loan 21.8  net  -8.2 -18.5 -23.7    -0.9   as tested at half -20.1   search/pressure/trials.csv:39
+  IN01         hold  1  lead  10.9  cost  4.1  interest, loan  0.0  net   6.8   1.4  -1.3     1.4   as tested at half   1.4   search/intraday/trials.csv:12
+  P10C         hold  0  lead  27.7  cost 10.2  interest, loan  0.0  net  17.5   3.6  -3.3     3.6   as tested at half   3.7   search/pressure/trials.csv:37
+
+form: MAIN; places: 10; cases a year: 277; refused, all places taken, a year: 45247; money over night %: 100; bought less sold %: -22; swing: 13.1; swing, market in: 17.5; a year x1.0: 2.1; a year x0.5: -0.8; a year x0.25: -2.2; chance %: 4; chance at full %: 10; with the market at 6: -2.1; loss middle/worst 20th: -33/-69; loss, market in: -43/-88
+   cases a year by part: {'results': 0.2, 'IS02B': 1.4, 'NC01B2': 2.8, 'NC09C': 1.2, 'NC01C': 11.7, 'NC08': 21.4, 'V_break': 6.4, 'R1_triangle': 7.0, 'V_air': 3.8, 'B_traded': 45.8, 'A3_sectors': 154.6, 'P04B': 20.4}
+
+form: main with more places; places: 20; cases a year: 552; refused, all places taken, a year: 44966; money over night %: 100; bought less sold %: -23; swing: 9.8; swing, market in: 14.4; a year x1.0: 2.1; a year x0.5: -0.8; a year x0.25: -2.2; chance %: 3; chance at full %: 12; with the market at 6: -2.1; loss middle/worst 20th: -26/-49; loss, market in: -37/-68
+   cases a year by part: {'results': 0.9, 'IS02B': 1.4, 'NC01B2': 5.6, 'NC09C': 2.4, 'NC01C': 23.9, 'NC08': 43.4, 'V_break': 12.5, 'R1_triangle': 13.7, 'V_air': 7.8, 'B_traded': 90.6, 'A3_sectors': 307.5, 'P04B': 42.1}
+
+form: main with more places; places: 40; cases a year: 1099; refused, all places taken, a year: 44395; money over night %: 100; bought less sold %: -23; swing: 7.5; swing, market in: 12.2; a year x1.0: 2.0; a year x0.5: -0.8; a year x0.25: -2.2; chance %: 3; chance at full %: 15; with the market at 6: -2.2; loss middle/worst 20th: -21/-42; loss, market in: -32/-63
+   cases a year by part: {'results': 1.9, 'IS02B': 2.2, 'NC01B2': 11.3, 'NC09C': 4.8, 'NC01C': 48.0, 'NC08': 88.0, 'V_break': 24.6, 'R1_triangle': 27.2, 'V_air': 15.2, 'B_traded': 179.3, 'A3_sectors': 607.8, 'P04B': 88.4}
+
+form: kind i: own places for each idea, 4 each; places: 48; cases a year: 2129; refused, all places taken, a year: 43337; money over night %: 65; bought less sold %: -10; swing: 6.0; swing, market in: 6.9; a year x1.0: 8.0; a year x0.5: 1.8; a year x0.25: -1.3; chance %: 16; chance at full %: 91; with the market at 6: 1.2; loss middle/worst 20th: -11/-25; loss, market in: -14/-28
+   cases a year by part: {'results': 310.5, 'IS02B': 375.3, 'NC01B2': 182.2, 'NC09C': 99.8, 'NC01C': 290.7, 'NC08': 226.0, 'V_break': 172.5, 'R1_triangle': 44.4, 'V_air': 82.9, 'B_traded': 200.9, 'A3_sectors': 100.1, 'P04B': 43.9}
+
+form: kind ii: ceiling, best at half size first; places: 10; cases a year: 622; refused, all places taken, a year: 3877; money over night %: 98; bought less sold %: 0; swing: 14.5; swing, market in: 20.7; a year x1.0: 18.0; a year x0.5: 6.1; a year x0.25: 0.2; chance %: 24; with the market at 6: 6.1; loss middle/worst 20th: -27/-59; loss, market in: -44/-87
+   cases a year by part: {'results': 9.7, 'NC01B2': 187.9, 'NC09C': 77.2, 'NC01C': 245.4, 'V_break': 40.5, 'R1_triangle': 11.7, 'V_air': 49.6}
+
+form: kind ii: ceiling, best at half size first; places: 20; cases a year: 1068; refused, all places taken, a year: 3409; money over night %: 96; bought less sold %: 0; swing: 9.6; swing, market in: 17.3; a year x1.0: 14.7; a year x0.5: 4.8; a year x0.25: -0.1; chance %: 30; with the market at 6: 4.8; loss middle/worst 20th: -17/-36; loss, market in: -34/-78
+   cases a year by part: {'results': 41.2, 'NC01B2': 221.9, 'NC09C': 107.3, 'NC01C': 433.4, 'V_break': 109.6, 'R1_triangle': 42.2, 'V_air': 112.8}
+
+form: kind ii: ceiling, best at half size first; places: 40; cases a year: 1710; refused, all places taken, a year: 2712; money over night %: 92; bought less sold %: -13; swing: 7.1; swing, market in: 16.1; a year x1.0: 11.6; a year x0.5: 3.6; a year x0.25: -0.4; chance %: 30; with the market at 6: 2.8; loss middle/worst 20th: -13/-27; loss, market in: -35/-80
+   cases a year by part: {'results': 100.3, 'NC01B2': 238.6, 'NC09C': 129.5, 'NC01C': 638.3, 'V_break': 255.2, 'R1_triangle': 138.9, 'V_air': 208.8}
+
+form: nothing merged, 13; places: 10; cases a year: 284; refused, all places taken, a year: 47475; money over night %: 100; bought less sold %: -25; swing: 13.3; swing, market in: 17.6; a year x1.0: 2.1; a year x0.5: -0.8; a year x0.25: -2.3; chance %: 4; chance at full %: 10; with the market at 6: -2.3; loss middle/worst 20th: -33/-69; loss, market in: -44/-90
+   cases a year by part: {'results': 0.1, 'IS02B': 1.3, 'NC01B2': 2.5, 'NC09C': 1.0, 'NC01C': 10.8, 'NC08': 20.7, 'V_break': 5.1, 'V_round': 17.2, 'R1_triangle': 6.1, 'V_air': 3.3, 'B_traded': 44.6, 'A3_sectors': 150.7, 'P04B': 20.3}
+
+form: all broken levels one idea, 11; places: 10; cases a year: 288; refused, all places taken, a year: 44530; money over night %: 100; bought less sold %: -17; swing: 13.4; swing, market in: 17.5; a year x1.0: 2.0; a year x0.5: -0.8; a year x0.25: -2.2; chance %: 4; chance at full %: 9; with the market at 6: -1.8; loss middle/worst 20th: -32/-63; loss, market in: -44/-99
+   cases a year by part: {'results': 0.3, 'IS02B': 1.4, 'NC01B2': 3.1, 'NC09C': 1.3, 'NC01C': 13.2, 'NC08': 22.1, 'V_break': 8.0, 'V_air': 4.6, 'B_traded': 48.2, 'A3_sectors': 164.3, 'P04B': 21.2}
+
+form: everything left out put back, 15; places: 10; cases a year: 294; refused, all places taken, a year: 48422; money over night %: 100; bought less sold %: -25; swing: 13.6; swing, market in: 17.8; a year x1.0: 2.1; a year x0.5: -0.8; a year x0.25: -2.3; chance %: 4; chance at full %: 10; with the market at 6: -2.3; loss middle/worst 20th: -36/-67; loss, market in: -44/-84
+   cases a year by part: {'IS02B': 1.3, 'NC01B2': 2.4, 'NC09C': 1.0, 'NC01C': 10.0, 'NC08': 21.1, 'V_break': 5.1, 'V_round': 16.3, 'R1_triangle': 5.5, 'V_air': 3.1, 'B_traded': 44.2, 'A3_sectors': 150.6, 'P04B': 21.0, 'IN01': 11.7, 'P10C': 0.4}
+
+form: bill of 3.2 instead of 7 in auctions; places: 10; cases a year: 277; refused, all places taken, a year: 45248; money over night %: 100; bought less sold %: -22; swing: 13.3; swing, market in: 17.5; a year x1.0: 3.1; a year x0.5: 0.3; a year x0.25: -1.2; chance %: 5; chance at full %: 13; with the market at 6: -1.1; loss middle/worst 20th: -32/-70; loss, market in: -41/-80
+   cases a year by part: {'results': 0.2, 'IS02B': 1.4, 'NC01B2': 2.7, 'NC09C': 1.2, 'NC01C': 11.5, 'NC08': 21.5, 'V_break': 6.4, 'R1_triangle': 7.0, 'V_air': 3.9, 'B_traded': 45.8, 'A3_sectors': 154.8, 'P04B': 20.4}
+
+form: the better of auction and tested fill; places: 10; cases a year: 276; refused, all places taken, a year: 45248; money over night %: 100; bought less sold %: -23; swing: 13.0; swing, market in: 17.6; a year x1.0: 2.1; a year x0.5: -0.8; a year x0.25: -2.2; chance %: 4; chance at full %: 10; with the market at 6: -2.1; loss middle/worst 20th: -33/-69; loss, market in: -46/-88
+   cases a year by part: {'results': 0.2, 'IS02B': 1.3, 'NC01B2': 2.7, 'NC09C': 1.2, 'NC01C': 11.7, 'NC08': 21.5, 'V_break': 6.3, 'R1_triangle': 6.9, 'V_air': 3.9, 'B_traded': 45.3, 'A3_sectors': 154.5, 'P04B': 20.7}
+
+form: very first row of each idea (cases of the later row); places: 10; cases a year: 438; refused, all places taken, a year: 45086; money over night %: 100; bought less sold %: -24; swing: 13.7; swing, market in: 17.4; a year x1.0: -1.0; a year x0.5: -2.9; a year x0.25: -3.8; chance %: 2; chance at full %: 4; with the market at 6: -4.3; loss middle/worst 20th: -40/-79; loss, market in: -47/-89
+   cases a year by part: {'results': 0.3, 'IS02B': 1.5, 'NC01B2': 4.6, 'NC09C': 1.8, 'NC01C': 18.9, 'NC08': 32.6, 'V_break': 10.4, 'R1_triangle': 11.9, 'V_air': 6.3, 'B_traded': 72.4, 'A3_sectors': 247.5, 'P04B': 29.8}
+
+form: after: without the two group books, 10; places: 10; cases a year: 277; refused, all places taken, a year: 18031; money over night %: 99; bought less sold %: -57; swing: 13.0; swing, market in: 19.2; a year x1.0: 3.7; a year x0.5: -0.2; a year x0.25: -2.1; chance %: 5; chance at full %: 16; with the market at 6: -3.6; loss middle/worst 20th: -33/-70; loss, market in: -47/-89
+   cases a year by part: {'results': 2.1, 'IS02B': 2.4, 'NC01B2': 12.8, 'NC09C': 5.2, 'NC01C': 50.2, 'NC08': 75.2, 'V_break': 25.3, 'R1_triangle': 27.5, 'V_air': 16.2, 'P04B': 60.4}
+
+form: after: and without P04B, 9; places: 10; cases a year: 403; refused, all places taken, a year: 7779; money over night %: 99; bought less sold %: -18; swing: 13.5; swing, market in: 20.1; a year x1.0: 8.2; a year x0.5: 1.9; a year x0.25: -1.3; chance %: 9; chance at full %: 38; with the market at 6: 0.8; loss middle/worst 20th: -30/-56; loss, market in: -45/-88
+   cases a year by part: {'results': 3.7, 'IS02B': 3.4, 'NC01B2': 26.4, 'NC09C': 7.9, 'NC01C': 92.9, 'NC08': 128.1, 'V_break': 51.2, 'R1_triangle': 53.1, 'V_air': 36.0}
+
+form: after: the 9, own places, 4 each; places: 36; cases a year: 1790; refused, all places taken, a year: 6360; money over night %: 55; bought less sold %: -3; swing: 6.8; swing, market in: 7.6; a year x1.0: 10.5; a year x0.5: 2.9; a year x0.25: -0.9; chance %: 24; chance at full %: 96; with the market at 6: 2.7; loss middle/worst 20th: -12/-25; loss, market in: -14/-28
+   cases a year by part: {'results': 312.0, 'IS02B': 376.9, 'NC01B2': 182.9, 'NC09C': 100.1, 'NC01C': 291.1, 'NC08': 226.1, 'V_break': 173.0, 'R1_triangle': 44.4, 'V_air': 83.1}
+
+leads scaled to the plain mean of the four years without 2020: {'results': 19.0, 'IS02B': 13.0, 'NC01B2': 15.1, 'NC09C': 20.3, 'NC01C': 15.7, 'NC08': 14.6, 'V_break': 25.6, 'V_round': 9.3, 'R1_triangle': 82.5, 'V_air': 48.7, 'B_traded': 4.1, 'A3_sectors': 33.8, 'P04B': 4.7}
+
+form: after: leads without 2020; places: 10; cases a year: 277; refused, all places taken, a year: 45248; money over night %: 100; bought less sold %: -22; swing: 13.1; swing, market in: 17.6; a year x1.0: 3.4; a year x0.5: -0.1; a year x0.25: -1.9; chance %: 5; chance at full %: 14; with the market at 6: -1.4; loss middle/worst 20th: -30/-64; loss, market in: -43/-88
+   cases a year by part: {'results': 0.1, 'IS02B': 1.3, 'NC01B2': 2.7, 'NC09C': 1.2, 'NC01C': 11.4, 'NC08': 21.2, 'V_break': 6.4, 'R1_triangle': 6.9, 'V_air': 3.9, 'B_traded': 45.6, 'A3_sectors': 155.8, 'P04B': 20.1}
+
+form: after: leads without 2020, own places, 4 each; places: 48; cases a year: 2129; refused, all places taken, a year: 43337; money over night %: 65; bought less sold %: -10; swing: 6.0; swing, market in: 7.0; a year x1.0: 3.9; a year x0.5: -0.3; a year x0.25: -2.4; chance %: 4; chance at full %: 41; with the market at 6: -0.9; loss middle/worst 20th: -15/-30; loss, market in: -18/-34
+   cases a year by part: {'results': 310.5, 'IS02B': 375.3, 'NC01B2': 182.2, 'NC09C': 99.8, 'NC01C': 290.7, 'NC08': 226.1, 'V_break': 172.5, 'R1_triangle': 44.4, 'V_air': 82.8, 'B_traded': 200.9, 'A3_sectors': 100.1, 'P04B': 43.9}
+
+paper form, 12 ideas: swing 7.4; a year at full, half, quarter size 12.3 / 3.0 / -1.6; chance at half 23
+
+paper form, 15 ideas: swing 6.4; a year at full, half, quarter size 11.6 / 2.7 / -1.8; chance at half 24
+
+The gate: main form, ten places, half size: at least 5.0 a year and 60 in 100. Here -0.8 a year and 4 in 100: MISSED
+
+                                                form  places  cases a year  money over night %  bought less sold %  swing  swing, market in  a year x1.0  a year x0.5  a year x0.25  chance %  chance at full %  with the market at 6 loss middle/worst 20th loss, market in
+                                                MAIN      10           277                 100                 -22   13.1              17.5          2.1         -0.8          -2.2         4              10.0                  -2.1                -33/-69         -43/-88
+                               main with more places      20           552                 100                 -23    9.8              14.4          2.1         -0.8          -2.2         3              12.0                  -2.1                -26/-49         -37/-68
+                               main with more places      40          1099                 100                 -23    7.5              12.2          2.0         -0.8          -2.2         3              15.0                  -2.2                -21/-42         -32/-63
+            kind i: own places for each idea, 4 each      48          2129                  65                 -10    6.0               6.9          8.0          1.8          -1.3        16              91.0                   1.2                -11/-25         -14/-28
+           kind ii: ceiling, best at half size first      10           622                  98                   0   14.5              20.7         18.0          6.1           0.2        24               NaN                   6.1                -27/-59         -44/-87
+           kind ii: ceiling, best at half size first      20          1068                  96                   0    9.6              17.3         14.7          4.8          -0.1        30               NaN                   4.8                -17/-36         -34/-78
+           kind ii: ceiling, best at half size first      40          1710                  92                 -13    7.1              16.1         11.6          3.6          -0.4        30               NaN                   2.8                -13/-27         -35/-80
+                                  nothing merged, 13      10           284                 100                 -25   13.3              17.6          2.1         -0.8          -2.3         4              10.0                  -2.3                -33/-69         -44/-90
+                      all broken levels one idea, 11      10           288                 100                 -17   13.4              17.5          2.0         -0.8          -2.2         4               9.0                  -1.8                -32/-63         -44/-99
+                    everything left out put back, 15      10           294                 100                 -25   13.6              17.8          2.1         -0.8          -2.3         4              10.0                  -2.3                -36/-67         -44/-84
+                bill of 3.2 instead of 7 in auctions      10           277                 100                 -22   13.3              17.5          3.1          0.3          -1.2         5              13.0                  -1.1                -32/-70         -41/-80
+               the better of auction and tested fill      10           276                 100                 -23   13.0              17.6          2.1         -0.8          -2.2         4              10.0                  -2.1                -33/-69         -46/-88
+very first row of each idea (cases of the later row)      10           438                 100                 -24   13.7              17.4         -1.0         -2.9          -3.8         2               4.0                  -4.3                -40/-79         -47/-89
+              after: without the two group books, 10      10           277                  99                 -57   13.0              19.2          3.7         -0.2          -2.1         5              16.0                  -3.6                -33/-70         -47/-89
+                          after: and without P04B, 9      10           403                  99                 -18   13.5              20.1          8.2          1.9          -1.3         9              38.0                   0.8                -30/-56         -45/-88
+                    after: the 9, own places, 4 each      36          1790                  55                  -3    6.8               7.6         10.5          2.9          -0.9        24              96.0                   2.7                -12/-25         -14/-28
+                           after: leads without 2020      10           277                 100                 -22   13.1              17.6          3.4         -0.1          -1.9         5              14.0                  -1.4                -30/-64         -43/-88
+       after: leads without 2020, own places, 4 each      48          2129                  65                 -10    6.0               7.0          3.9         -0.3          -2.4         4              41.0                  -0.9                -15/-30         -18/-34

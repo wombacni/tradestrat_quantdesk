@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 9 (head, 31 December 2026): the department rests.** Twelve of our own near misses on US shares held together in one fully paid account: 2 points a year above T-bills at the full saved size, -0.8 at half, seen in 4 of 100 cases (`ml_small_occasions`). Cost and short interest do not halve with the gain. No further pool of rejected rules.
+
 **Round 9 (head, 31 December 2026): one account filled from many small occasions.** Searched first: `near miss`, `weak edges`, `held together`, `sleeves`, `combination`, `independent bets`. On record: books of whole strategies (`portfolio_multi`, `audit_combinations`, `x_rebuilt_books`, `search_portfolio`: nothing beats its best part), 175 published signals (`ml_signal_crowd`: calmer, no better paid), eight signals on futures. **Never asked:** our own rules on single cases in US shares that failed one by one because each was too weak to be shown.
 
 1. **The thought.** `masters-r08` counted today: 22 share rules pass a first line where luck gives 11. So about half of them should hold something, and nobody can say which. Held together the question changes from "which?" to "does the group hold anything?", and that has far more cases. A second gain is the money: one rule has a tenth to a quarter of the account at work (bad results sold short: 14%), so several unrelated ones can share one fully paid account without a loan.
