@@ -2,16 +2,16 @@
 
 ## Resume here
 
-Round `events_flow-r08` (31 Dec 2026), stage `scouting` finished, handed in at gate 1. Page: `rounds/events_flow-r08.md`. Nothing runs, no member is active.
-- Both stops of the gate are met: 101 pauses after falls on 49 days outside spring 2020 (300 on 100 asked), 8 chances in 100 to see 50 bp (60 asked). Advice: reject `ef_halt_reopen` and `ef_halt_small`, no look.
-- Files, run in this order: `r08_nasdaq_halts.py`, `r08_build.py` (also `later`, `funds`; 15 minutes each for shares), `r08_count.py`, `r08_bill.py`, `r08_loose.py`, `r08_later.py`; `r08_find.py` is the finder, `r08_find_test.py` its tests, `check_r08_count.py` the checker's code. Notes `events_flow-r08_*.txt/.md`, tables in the store `nl_results/center/ef_r08/`, five rows in `trials.csv`, draft entry `entries/ef_halt_reopen.yaml`.
-- **No return after a reopening has been computed with its sign.** Keep it so unless the head passes gate 1.
-- Next: the head's verdict; then cards to their new status and the entry into the knowledge base. Add marketwatch.com and investopedia.com to the closed sites (done).
+Round `events_flow-r09` (31 Dec 2026), plan written, nothing fitted. Page `rounds/events_flow-r09.md`, card `ideas/ef_people_teacher.yaml`.
+- Programs in `scripts/research/center/events_flow/`: `r09_state.py` (target), `r09_inputs.py` (47 inputs), `r09_ceiling.py` (target alone), `r09_learn.py` (the one fit), `r09_test.py`. Tables in the store `nl_results/center/ef_r09/` (`state.parquet`, `inputs.parquet`). Notes `events_flow-r09_target.txt`, `_inputs.txt`, `_ceiling.txt`.
+- **Waits for the head's commit.** Then once: `r09_learn.py --run` (3 threads; writes `learn.json`, refuses a second run). Then `rc-checker` with own code from the page, then `rc-skeptic`.
+- Only if the verdict is STATE: draft the page for one look at prices. No return before the head has committed that page.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, 22:35 UTC, lead: round 9 opened, memory searched, target rebuilt (0.87, 0.79), ceiling, page, program and tests written; waits for the commit before the fit.
 - 31 Dec 2026, 20:00 UTC, lead: checker back, his differences explained, later years and funds counted, page, two cards, draft entry written; handed in at gate 1.
 - 31 Dec 2026, 19:45 UTC, lead: count and bill done, gate missed; checker called.
 - 31 Dec 2026, 19:25 UTC, lead: round 8 opened, memory searched, scout back, definition written before the count, finder tested, build runs.

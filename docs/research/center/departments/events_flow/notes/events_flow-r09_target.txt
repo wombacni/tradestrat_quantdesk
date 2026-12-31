@@ -1,0 +1,8 @@
+changes 1,956,120, accounts 150,546, contracts 43, open positions x midnights (buyers) 1,661,317
+median age 25.5 days, share under water 0.340
+coin-days 4,686, days 425, coins 25, coins on the middle day 10, buyers in the middle cell 124 (51 to 954)
+halves, plain ranks 0.868
+halves, rest after returns 0.788
+q5, rest after returns 0.236
+q20, rest after returns 0.362
+q60, rest after returns 0.372
