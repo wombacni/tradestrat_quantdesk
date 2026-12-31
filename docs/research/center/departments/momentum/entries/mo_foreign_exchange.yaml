@@ -1,0 +1,42 @@
+id: mo_foreign_exchange
+title: 'Count: is there a foreign share market whose own files we may use, large and cheap enough to trade?'
+family: momentum
+group: followups
+status: exploratory
+asset_class: foreign shares (Brazil, India, Warsaw, Tel Aviv, Euronext, Nordics, Istanbul, Johannesburg, Bangkok, Jakarta, Santiago, Mexico)
+horizon: not set
+period: 2011, 2016 and 2021 (Warsaw, yearly totals)
+tested_on: '2027-01-01'
+idea: >-
+  Take all shares of one foreign exchange, with those that vanished, and judge some 20 to 30 simple rules together against chance. First step: which exchange's own files may be read by a program and stored, and is the market broad and cheap enough?
+idea_source: forum of 31 December 2026, critic, method 2; head of research, 1 January 2027
+reason: Markets with few trading programs may still pay for simple rules. An assumption, not tested here.
+data: yearly statistics bulletins of the Warsaw Stock Exchange (PDF, turnover and average spread of each share); terms and robots.txt of thirteen exchanges
+data_read:
+- turnover and spread of each Warsaw share by year | 2011, 2016, 2021 | count, no return
+- 'left unread: every price file of every exchange | - | not opened'
+locked_read: none
+benchmark: none, a count (asked were 100 shares over a million dollars a day and a round trip of at most 0.6%)
+headline:
+  value: 37
+  lo: null
+  hi: null
+  metric: Warsaw shares trading over a million dollars a day in 2021 (28 in 2016, 37 in 2011; 100 were asked)
+plain: >-
+  We looked for a foreign share market with free price files we may use. Brazil, India and most others bar programs. Warsaw does not, but only about 40 shares there trade enough. No return was computed.
+result: >-
+  Of thirteen exchanges ten bar or refuse programs (Brazil on the page of the files itself), two have terms that could not be read, one is silent (Warsaw). There 37 shares traded over a million dollars a day in 2021, 56 over half a million, 119 over 100,000; about 50 over a million in 2025 if all grew like the
+  market (estimated). Middle spread 17 bp for the 37 and 56 bp for the 119; with a usual commission of 0.29% a side (search summary) a round trip costs 75 and 114 bp.
+verdict: No market passes. Closed before any price file was opened or any return computed. Says nothing on whether simple rules pay abroad.
+failure_class: not_testable
+trials: 1
+reopen_if: An exchange gives written permission to read its files by program, or prices of a foreign market with its vanished companies are bought.
+notes: >-
+  Korea was not asked. One broker is said to ask no commission in Warsaw up to a monthly limit (search summary); then cost would pass and breadth would not. Vanished shares and marks for splits in Warsaw's day files stay unchecked.
+sources:
+- docs/research/center/departments/momentum/rounds/momentum-r11.md
+- docs/research/center/departments/momentum/notes/momentum-r11_exchanges.md
+- docs/research/center/departments/momentum/notes/momentum-r11_warsaw_breadth.txt
+links:
+  code: scripts/research/center/momentum/r11_breadth.py
+  result: docs/research/center/departments/momentum/rounds/momentum-r11.md

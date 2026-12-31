@@ -1,0 +1,15 @@
+id: mo_foreign_exchange
+department: momentum
+title: All shares of one foreign exchange from its own files, some 20 to 30 simple rules judged together against chance
+thesis: Where few programs trade, simple published rules may still pay. The whole spread of results is set against chance and only the mixture is held.
+who_pays: Local private investors who trade slowly on old news. An assumption, no source.
+source: Forum of 31 December 2026, critic, method 2 (docs/research/center/forum-2026-12-31/6_critic.md); no outside source with a size
+nearest: [x_published_single_signals, mom_div, mo_country_year]
+new: Single shares of one foreign market with the vanished ones, from the exchange's own files; before, only finished factor returns, country funds and today's members were used
+data: >-
+  None. Brazil's yearly files are closed to programs by their own page; India, Tel Aviv, Euronext, Johannesburg, Istanbul, Bangkok, Jakarta and the Nordics bar or refuse us. Warsaw is not
+  barred, but only 37 shares traded over a million dollars a day in 2021 (28 in 2016), 100 were asked.
+status: tested
+decision: "Head, 1 January 2027: closed at the first step. The exchanges with broad markets bar programs, Warsaw has 37 shares over a million dollars a day. No return computed."
+kb: mo_foreign_exchange
+date: 2027-01-01

@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 88 | 4 |
+| Pre-registered follow-up tests | 89 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **331** | **5** |
+| **All entries** | **332** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -417,7 +417,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 23 | 9 | 1 | 10 | 1 | 47 |
+| Momentum (stocks and funds ranked on past return) | 3 | 23 | 10 | 1 | 10 | 1 | 48 |
 | Trend (long or cash on an asset's own trend) | 1 | 7 | 5 | 1 | 2 |  | 16 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -487,6 +487,7 @@ sentences, intervals and sources are in the data file.
 | `ndx_leaders_d2` | Rerun of ndx_leaders on the bought prices with the companies that vanished, Nasdaq-100 an… | pre-registered test | 1.33 [-1.92, 4.62] points a year, 2007-03-02 to 2018-02-01, all companies less the old data | Stands, higher within chance, on the Nasdaq-100; stands and trails SPY on S&P 500 members. That missing compa… | the sample cannot decide |
 | `slope_rank_d2` | Rerun of slope_rank on the bought prices with the companies that vanished | pre-registered test | 0.97 [-0.63, 2.57] points a year, 2002-01-03 to 2018-12-31, all companies less the old data | Stands; that missing companies flattered it is refuted (their own effect +1.3, -0.3 to 2.8). The falsifier me… | a simpler rule does as well |
 | `reruns_wave3` | Reruns on better data, wave 3: seven momentum records on the bought prices with the compa… | pre-registered test | Full data less old, points a year: five names S&P 500 -3.3 and Nasdaq-100 -3.7 (weaker, both within chance), mom_div -0.9, ndx_leaders +1.3 (0.0 on t… | Two of seven records weaker, five stand, none flattered beyond chance; that missing companies flattered them… | the sample cannot decide |
+| `mo_foreign_exchange` | Count: is there a foreign share market whose own files we may use, large and cheap enough… | exploratory | 37.00 Warsaw shares trading over a million dollars a day in 2021 (28 in 2016, 37 in 2011; 100 were asked) | No market passes. Closed before any price file was opened or any return computed. Says nothing on whether sim… | data or market access missing |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
 

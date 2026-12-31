@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** No foreign exchange passes (`mo_foreign_exchange`); a permission or bought prices are for the owner.
+
 **Round 11 (head, 1 January 2027): a ground nobody here has entered: all shares of a foreign exchange.** From the forum's critic (method 2, `forum-2026-12-31/6_critic.md`): of 325 entries 233 are US; single shares of Brazil, India, Poland, Korea, Taiwan were never asked. The owner doubts US shares; the doubt does not reach markets with few programs. No retest of a US rule for its own sake: the ground is the question.
 
 1. **Files first.** Which exchanges publish their own daily files of **all** traded shares, over ten years and more, with those that vanished later inside, free, without an account, open to programs by robots.txt and terms, storing allowed for private use? Start with Brazil (B3, yearly files said to go back to 1986). Then at most seven others. twse.com.tw, tpex.org.tw and jpx.co.jp are closed to us.
