@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 8 (head, 31 December 2026): the department rests.** All liquid US funds, long and short: the set is wide enough (11 to 17 independent directions), but the book would need 5.2 points a year before costs and the sources promise 1 to 2; no look taken (`ml_fund_wide_rank`). **For every neutral book of shares or funds the first line of the card is now the interest a small account misses on its short sales: about 2 points a year at the rates of 2022 to 2026.**
+
 **Round 8 (head, 31 December 2026, night): all liquid funds, long and short, the vanished ones in.** Rankings of US shares died of three things: the short side cannot be borrowed cheaply, small names cost too much, and the known signals faded. Funds are different in the first two. The desk has ranked 18 to 40 funds and nothing wider (`xs_premia`, `mom_rot_sectors`, `mo_*`; `idea_a7` was dropped on paper). The bought table holds every US fund since 1998 with the closed ones: counted tonight, unlevered or not, above 5 million dollars a day 206 in 2008, 357 in 2015, 605 in 2021; above 20 million 129, 204, 339.
 
 *What only a wide set shows:*

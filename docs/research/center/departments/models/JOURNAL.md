@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**Round `models-r08` (31 December 2026, stage `scouting`): all liquid US funds, long and short, the vanished ones in.** Page `rounds/models-r08.md`. Searches done (ground is new). **No return of a signal or rule.**
+**Done:** set, faults, directions, costs, loan fee, swing by lot (`scripts/research/center/models/r08_{base,set,ways,costs,more,lot,form}.py`; outputs `notes/models-r08_tables.txt`; tables in the store `nl_results/center/ml_funds_wide/`); card `ml_fund_wide_rank`; plan, first draft (`notes/models-r08_plan.md`); round page sections 1 to 4.
+**Result:** 40 to 144 funds, 11 to 17 directions; the book swings 5% a year and pays 1.7 points (3.4 in the locked years); it needs 5.2 points before costs where 1 to 2 are to be expected. Advice: reject.
+**Skeptic:** advice stands, plan stands after repairs, all in (second draft). `notes/models-r08_skeptic.md`; his programs `scripts/research/center/models/skeptic/r08_*.py`.
+**Handed in; nothing runs. Next step:** the head decides the card. If he wants the look all the same: a quant builds the second draft of the plan to the letter; first count traded money and shorts again with the mended strength signal and band; then one run on 2008 to 2014.
+**No heavy computation from 1 January noon UTC. `week_rank*`, the depot and the January program are not touched.**
+
+*What follows is round `models-r07`, closed (rejected at the ceiling).*
+
 **Round `models-r07` (30 December 2026, stage `scouting`): two clocks.** Page `rounds/models-r07.md`. Searches done (nothing on record), files read.
 **Done:** `r07_tables.py`, `r07_links.py`, `r07_ceiling.py`, `r07_more.py`, `r07_chances.py` in `scripts/research/center/models/`; outputs in `notes/models-r07_tables.txt`; round page; card `ml_two_clocks`. **Ceiling at 2024's strength 0.9 points a year for the average of nine settings, line of the head 2: stop.** No return of a timed book computed.
 **Skeptic:** the NO stands after repairs, all but one in (`notes/models-r07_skeptic.md`): laxer waits reach 1.7 (three days) and 2.7 (a week) at 2024's strength, but none measured would be seen in 23 months in more than 39 of 100 cases at that strength.
@@ -62,6 +71,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31, models-r08, lead and skeptic: all liquid funds counted, costs and loan fee priced, swing by lot, plan attacked and repaired, card with advice to reject; no return of a signal or rule; handed in.
 - 2026-12-30, models-r07, lead and skeptic: two clocks counted and priced by arithmetic, too small to be seen; card with advice to reject; no return of a timed book; handed in.
 - 2026-12-30, models-r06, quant, checker, skeptic and lead: gate 1 run once, closed; rebuilt with own code, equal; entry, page, map note handed in.
 - 2026-12-30, models-r06, lead and skeptic: rule of gate 1 written, attacked and repaired; map by fingerprint planned and rehearsed; two requests, one card; no joined figure; handed in to the head.

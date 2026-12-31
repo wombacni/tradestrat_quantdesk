@@ -342,5 +342,10 @@ rounds:
   closed: '2026-12-31T02:09:16+00:00'
 - id: models-r08
   department: models
-  stage: scouting
+  stage: closed
   started: '2026-12-31T02:11:07+00:00'
+  outcome: useful_negative
+  feedback: 'All liquid US funds long and short, closed ones in: the book would need 5.2 points a year before costs,
+    the sources promise 1 to 2, so no look was taken; a small account also misses about 2 points a year of interest
+    on its short sales.'
+  closed: '2026-12-31T02:40:08+00:00'

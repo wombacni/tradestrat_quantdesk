@@ -1,0 +1,25 @@
+id: ml_fund_wide_rank
+department: models
+title: All liquid US funds that move by themselves, ten bought and ten sold short, by four signals
+thesis: >-
+  Every four weeks, in four staggered parts, the ten best of 40 to 144 funds are bought and the ten worst sold short, half the money each, no net bet on the broad markets, at most two relatives a side.
+  Four signals with equal weight: launched in a hot theme (minus), trading and price just jumped (minus), own strength of the last year without the last month (plus), own move of the last week against its closest relatives (minus).
+who_pays: >-
+  Buyers of new themed funds, who come after the run-up and stay for years; late buyers of what is in the news; hurried traders of one fund, whose push is undone.
+source: >-
+  Ben-David, Franzoni, Kim, Moussawi 2023, Review of Financial Studies 36(3), read in part: specialised funds -3.2% a year risk-adjusted, -5.9% in their first five years, -0.53% a month after a hot run-up against -0.18% without, 2000 to 2019.
+  ETF Loan Market (AFA paper, read in part): loan fee of US share funds 2006 to 2021 middle 3.5% a year, mean 4.7%, a tenth under 0.8%, falling with size. Johansson, Sabbatucci, Tamoni 2025 (search summary only): 0.56 to 0.70% a year for the short legs of factors built from funds.
+  Against: xs_premia, value, momentum and yield on 40 funds: -1.1% a year before costs in 2009 to 2018.
+nearest: [xs_premia, mom_rot_sectors, idea_a7, search_etf_allocation, idea_x4_04]
+new: every US fund with the closed ones instead of 18 to 40 chosen ones; launch and attention as signals; a fund against its closest relatives.
+data: >-
+  ext/sharadar funds, days to 31 December 2021 only. Funds in the set, middle of the year: 61 in 2008, 83 in 2010, 42 in 2012, 47 in 2014, 64 in 2016, 59 in 2018, 144 in 2021; 23 to 77 of them may be sold short; 11 to 17 independent directions.
+  Fully paid book of ten a side, dealt by lot: swing 5% a year (4.6 to 4.9 in four parts). Bill 1.7 points a year in 2008 to 2014, 1.8 in 2015 to 2021, 3.4 in 2022 to 2026 (2.0 of it interest a small account does not get on short sales); loan fee and trading are assumed rules between sources, doubled they make 3.3, 3.2 and 4.8.
+  A ratio of 0.75 after costs is 3.5% a year above T-bills with a largest loss of 8 to 14%, and asks for 5.2 points before costs. Seen in 63 of 100 cases on 2008 to 2014, 63 on 2015 to 2021, 51 on 2022 to 2026; at half of it 26, 26 and 21.
+  Expected from the sources 1 to 2 points before costs (judgement), so about nothing after; then the look passes in 1 to 3 of 100 cases. Young funds that can be sold short: 18 to 20 a year in 2008 to 2010, 1 to 3 from 2012 to 2020.
+  Five of the seven confirming years lie inside the launch paper's sample. Advice of the lead: reject. Plan: departments/models/notes/models-r08_plan.md.
+status: rejected
+decision: >-
+  Head, 31 December 2026: no look. The book needs 5.2 points a year before costs, the sources promise 1 to 2, and the look would pass in 1 to 3 of 100 cases. Reopen with a source that shows 5 points a year or more after 2012 among funds that can be borrowed.
+kb:
+date: 2026-12-31

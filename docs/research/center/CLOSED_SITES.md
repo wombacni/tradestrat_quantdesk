@@ -13,7 +13,9 @@ One list for all departments, joined on 30 December 2026 by `masters-r06` from t
 - direxion.com graniteshares REX Tradr artemis.bm sbai.org twse.com.tw tpex.org.tw
 - universities: acfr.aut.ac.nz academicweb.nd.edu repositorio.ucp.pt run.unl.pt novaresearch.unl.pt research.tilburguniversity.edu mpra.ub.uni-muenchen.de ageconsearch.umn.edu arefiles.ucdavis.edu ink.library.smu.edu.sg research-information.bris.ac.uk centaur.reading.ac.uk digitalcommons.fairfield.edu pureadmin.qub.ac.uk openaccess.city.ac.uk research-api.cbs.dk livrepository.liverpool.ac.uk ucd.ie ifo.de research.aalto.fi aaltodoc.aalto.fi fbe.unimelb.edu.au drops.dagstuhl.de repository.upenn.edu deepblue.lib.umich.edu dash.harvard.edu tuprints utupub.fi tdr.lib.ntu.edu.tw jyx.jyu.fi link.springer.com fraser.stlouisfed.org
 - bankofcanada.ca bundesbank.de
+- financialplanningassociation.org (robots.txt bars programs of AI firms, read 31 December 2026)
 
 **`binance.com` does not mean the archive:** `data.binance.vision` is open under its own terms ([data sheet](../next-level/data/crypto_archive.md)).
 
 **Slips against this list, found by the head on 30 December 2026.** `binance.com` was closed on 29 December (`cross_asset-r03`: the terms page answers with a bot check). `crypto-r06` and `crypto-r07` read fee pages there on 30 December, because robots.txt allows them and nobody had told them of the closing. The fee figures of the two rounds rest on these pages; no verdict does. From now on fees of Binance are quoted from search summaries or from the contract's own trades. The head fetched one paper at `bankofcanada.ca` the same evening, when the site still answered; it was never read and is deleted.
+- gwern.net: not for copies of journal articles (a copy was read there by `models-r08` on 31 December 2026, against the rule on copies put up by others)
