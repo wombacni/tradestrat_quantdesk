@@ -77,3 +77,20 @@ Word: **"alive" flatters. Say "open: the deciding line is not measured".**
 6. Traders 3.7 bp better than the oracle eat the headroom (pool traded 380 times a year).
 
 Odds of 4 or more in 2024: **50 in 100** (J).
+
+## Exact fees and plan (third task; `recheck_r10_bill.py exact`)
+
+**6.3 stands** (C: 6.4; sizes and fees equal). Calm funding 4.0.
+
+**The rest is the pot, not a double count** (C). Take off `totalPositionFeeUsdForPool` (it holds borrowing) and swap fees: **0.00 dollars on each of the 164 days outside 2 November 2023 to 21 August 2024**. Between, a steady number of coins a day in steps (Bitcoin about 0.47, Ether about 7), no link to borrowing, trading or swap fees (-0.04, -0.20, -0.24). Deposit fees are not in it. It is 13.7 million, not 11.5: **without the pot 3.4, not 3.8; calm 1.0.** It stopped on 21 August 2024: 6.3 describes the past.
+
+### Plan, worst first (J unless marked)
+
+1. **The main form was picked after its gain was seen** (`r10_store.txt`). C, 14 months, Bitcoin / Ether pool: the holder gains 1.8 / 1.6% a year from traders unhedged, 6.2 / 7.7 beyond the hedge. About 3 points. *Point 5:* "Both forms are computed. The lower one decides."
+2. **"x 0.5" is an assumption.** 5 points of coins move the result by about 3 points a year. *Point 2:* "coins in the pool by the chain's amounts at the last change before midnight, times price, over pool value of the day before; if they cannot be had, no look."
+3. **The answer is mostly known.** From sums in the store I expect about 8 (main) and 5 (variant). New: coin share, swap losses. *Point 8:* "A pass confirms the bill for the same months; it is no second proof."
+4. **The pot.** *Point 6:* "Reported beside it: the result less the pot's pay-out, and 22 August to December 2024 alone."
+5. **Timing.** *Point 2:* "Share price: last value at or before 0:00 UTC; whether a row's stamp is the start or the end of its day is shown first. The old short runs to 1:00, funding of 0:00 falls on it."
+6. **Open choices.** *Point 6:* "Yearly figure = sum of daily results on the money at the start of each month / 14 x 12; bills: 3-month; calmest third = 5 months; the two pools are set back to half each on the first; a missing price takes the day before." *Point 3:* "margin measured at midnight."
+
+**Odds of 4 or more:** main form 75, lower form 55. A calm year without the pot: 5 to 10.

@@ -477,8 +477,12 @@ rounds:
   closed: '2026-12-31T23:36:09+00:00'
 - id: masters-r10
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-31T23:11:52+00:00'
+  outcome: useful_negative
+  feedback: 'Owning GMX''s pool, hedged: 6.3 points a year above bills in 2024 after a charge for total loss, by
+    a bill; 3.3 without a pay-out that has ended, about 1 in a calm year; closed without a curve.'
+  closed: '2026-12-31T23:48:42+00:00'
 - id: momentum-r11
   department: momentum
   stage: scouting

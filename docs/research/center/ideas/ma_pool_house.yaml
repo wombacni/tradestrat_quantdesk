@@ -7,7 +7,7 @@ source: Documentation of GMX and Jupiter (read in full); Chitra and others 2025,
 nearest: [ma_gmx_follow, ma_gmx_against, coin_premia, x_coin_venues]
 new: The holder of the pool was never asked about here; earlier work followed single traders or earned funding alone.
 data: "GMX version 2 traders' changes to December 2024 in the store; price and content of the pools are not. Unread: every pool's return, 2025 and 2026 closed."
-status: proposed
-decision:
-kb:
+status: tested
+decision: "Head, 1 January 2027: closed at the bill. 6.3 points a year above bills in 2024 after a charge for total loss, 3.3 without a pay-out that has ended, about 1 in a calm year. No look at prices."
+kb: ma_pool_house
 date: 2027-01-01

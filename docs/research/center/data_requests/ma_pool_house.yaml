@@ -11,12 +11,18 @@ asked: >
   search summaries. No price of a pool share. Every query ends before 1 January 2025. First one query of field names and first date: whether the rows go back to 2023 is NOT checked.
   B: the text of the reports dated 2024 (about 25 to 30 weeks, from about June): move of JLP, move of its basket, weights, fees, traders' gain. This holds returns of a pool share, so it is part of the look and
   is read only after its plan is approved.
+loaded: >
+  Part A, 1 January 2027: CollectedFeesInfo, PositionFeesInfoWithPeriod and SwapFeesInfoWithPeriod by day, 1 October 2023 to 31 December 2024, 11,903 rows, about 4 MB sent, into ext/ma_pool_house.
+  The rows go back to July 2023. The pay-out rate of the impact pot is served only as it stands today; the pay-out itself is inside feeUsdForPool (GMX's published program, gmx-subgraph, entities/fees.ts).
+part_c_asked: >
+  REFUSED by the head, 1 January 2027 (no outcome of the look would change what follows); it was asked with the plan of the one look: entity Price, type gm, the snapshots at midnight for the shares of the Bitcoin and Ether pools, 1 October 2023 to 31 December 2024, 2 x 458 rows, under 1 MB.
+  Only first and last day were asked, no price. These are prices of a pool share and make the look.
 size_gb: 0.01
 needed_for: [ma_pool_house]
 point_in_time: "A: time of the block; the index is rebuilt now and then. B: published two to five days after the week's end; not changed later as far as seen"
 dead_names: "A: all markets ever opened, to be checked. B: one pool that lives today. The rate of total loss is counted apart"
 second_source: "A: traded size in ext/ma_gmx_accounts x fee. B: basket moves from Binance prices in the store"
-status: approved
+status: loaded
 decision: >-
   Head, 1 January 2027: part A approved, part B refused (no lagged hedge can be built from weekly sums without the traders' net position, and it holds returns).
   A: room is there (82 GB free), the source and its terms are those of ma_gmx_accounts, no key, no account; the traded size in the store times the fee is the second source; it decides whether a curve is asked at all.

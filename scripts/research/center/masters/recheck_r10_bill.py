@@ -444,5 +444,118 @@ def jlp():
     print("pool traded a year", round(turn), "times; headroom in bp", round(13.8 / turn * 100, 1))
 
 
+BIG = {
+    "BTC": "0x47c031236e19d024b42f8ae6780e44a573170703",
+    "ETH": "0x70d95587d40a2caf56bd97485ab3eec10bee6336",
+}
+
+
+def quarter(second):
+    return pd.PeriodIndex(pd.to_datetime(second, unit="s"), freq="Q")
+
+
+def exact():
+    """Third task: fees by day and market from ext/ma_pool_house, the pot, the plan. Sums only."""
+    house = STORE / "ma_pool_house"
+    c = pd.read_parquet(house / "CollectedFeesInfo.parquet")
+    c["m"] = c.address.str.lower()
+    position = pd.read_parquet(house / "PositionFeesInfoWithPeriod.parquet").set_index("second")
+    swap = pd.read_parquet(house / "SwapFeesInfoWithPeriod.parquet").set_index("second")
+    c["size"] = (c.feeUsdForPool / c.feeUsdPerPoolValue).where(c.feeUsdPerPoolValue > 0)
+    size = c.pivot(index="second", columns="m", values="size").sort_index().ffill()
+
+    # the pot: what is left when BOTH booked parts are taken off (borrowing sits in the first)
+    everything = c.groupby("second").feeUsdForPool.sum()
+    pot = everything - position.totalPositionFeeUsdForPool - swap.totalFeeUsdForPool
+    on = pot[pot.abs() > 1]
+    outside = pot[(pot.index < on.index[0]) | (pot.index > on.index[-1])]
+    span = pd.to_datetime([on.index[0], on.index[-1]], unit="s").strftime("%Y-%m-%d")
+    print(
+        "pot paid from",
+        list(span),
+        "days without",
+        len(outside),
+        "largest rest, dollars",
+        outside.abs().max(),
+    )
+    middle = pot[(pot.index >= 1704067200) & (pot.index < 1723680000)]
+    for name, other in (
+        ("borrowing", position.totalBorrowingFeeUsd),
+        ("trading fees", position.totalPositionFeeUsd),
+        ("swap fees", swap.totalFeeUsdForPool),
+    ):
+        pair = pd.concat([middle, other], axis=1, join="inner")
+        print(
+            "  day against",
+            name,
+            round(pair.corr().iloc[0, 1], 2),
+            "changes",
+            round(pair.diff().corr().iloc[0, 1], 2),
+        )
+
+    q = quarter(size.index)
+    mean = size.sum(axis=1).groupby(q).mean() / 1e6
+    fees = everything.groupby(q).sum() / 1e6
+    paid = pot.groupby(q).sum() / 1e6
+    gain = pd.Series([0.71, -4.05, -4.70, -2.03, -7.14], mean.index)
+    impact = pd.Series([1.07, 6.90, 2.87, 2.22, 7.43], mean.index)
+    funding = pd.Series([3.31, 5.63, 2.44, 1.04, 3.36], mean.index)
+    print(pd.DataFrame({"size": mean, "fees": fees, "pot": paid}).round(2).T.to_string())
+
+    def bill(fees, funding):
+        pool = (fees - gain - impact) / mean * 100 * 2 / 3
+        return round((pool + funding / 3 - 0.125 - 1.3 - 0.75)[1:].sum(), 2)
+
+    print("2024:", bill(fees, funding), "without the pot", bill(fees - paid, funding))
+    print("calm:", bill(fees, 1.32), "without the pot", bill(fees - paid, 1.32))
+
+    d = trades()
+    low, high = (int(pd.Timestamp(t).timestamp()) for t in ("2023-11-01", "2025-01-01"))
+    years = (high - low) / 86400 / 365
+    for name, market in BIG.items():
+        b = five_minutes(name + "USDT")
+        hours = np.arange(b.index[0] // 3600, high // 3600)
+        price = b.close.groupby(b.index // 3600).last().reindex(hours).ffill()
+        g = d[d.market.str.lower() == market]
+        hour = g.timestamp // 3600
+        unit = 10.0 ** np.round(
+            np.median(np.log10(g.executionPrice / price.reindex(hour).to_numpy()))
+        )
+        coins, got = g.coins * unit / 1e30 * ALL, g.executionPrice / unit
+        paid_in = (coins * got).groupby(hour).sum().reindex(hours, fill_value=0)
+        held = coins.groupby(hour).sum().reindex(hours, fill_value=0).cumsum()
+        won = (held * price).diff().fillna(0) - paid_in
+        midnight = held.shift(1).where(hours % 24 == 0).ffill()  # known at 0:00, traded at 1:00
+        hedge = midnight.shift(1).fillna(0)
+        hedged = won - hedge * price.diff().fillna(0)
+        pool = pd.Series(size[market].reindex(hours // 24 * 86400).to_numpy(), hours).ffill()
+        fee = c[c.m == market].set_index("second").feeUsdPerPoolValue
+        r = b.reindex(g.timestamp // MIN5 * MIN5)
+        second = g.timestamp.to_numpy() % MIN5
+        ref = np.where(second < 10, r.open, np.where(second >= 290, r.close, np.nan))
+        use = ~np.isnan(ref) & (g.timestamp >= low).to_numpy()
+        rate = (coins * (got - ref))[use].sum() / (coins.abs() * got)[use].sum()
+        traded = (coins.abs() * got).groupby(hour).sum().reindex(hours, fill_value=0)
+        in_plan = hours * 3600 >= low
+        share = (held * price / pool)[in_plan]
+        daily = share[hours[in_plan] % 24 == 0].diff()
+        row = {
+            "fees": fee[(fee.index >= low) & (fee.index < high)].sum(),
+            "traders": -(won / pool)[in_plan].sum(),
+            "traders beyond the daily hedge": -(hedged / pool)[in_plan].sum(),
+            "impact": -(traded * rate / pool)[in_plan].sum(),
+        }
+        print(
+            name,
+            "pool, % a year over 14 months:",
+            {k: round(v / years * 100, 1) for k, v in row.items()},
+        )
+        print(
+            f"   traders' net, share of the pool: mean {share.mean():.3f}, 5 to 95: "
+            f"{share.quantile(0.05):.3f} to {share.quantile(0.95):.3f}, daily change {daily.std():.3f},"  # noqa: E501
+            f" hedge trades {daily.abs().sum() / years:.0f} pools a year"
+        )
+
+
 if __name__ == "__main__":
-    jlp() if sys.argv[1:] == ["jlp"] else main()
+    {"jlp": jlp, "exact": exact}.get(" ".join(sys.argv[1:]), main)()

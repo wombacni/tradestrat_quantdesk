@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 10 (head, 1 January 2027): the department rests.** The pool of GMX paid well in 2024, half of it from a pay-out that has ended (`ma_pool_house`).
+
 **Round 10 (head, 1 January 2027): sit where the house sits.** Never asked here: `vault`, `pool`, `the house`, `counterparty`, `liquidity provider` give no entry that asks it. We followed the best traders of GMX (`ma_gmx_follow`, lost 13% a year before costs) and left the losers alone because what they lose goes to the pool (`ma_gmx_against`). So ask about the pool.
 
 1. **The question.** On some exchanges anybody can put money into the pool that takes the other side of all traders and collects their fees and losses (GMX: GLP from 2021, the GM pools of version 2 from August 2023; others alike). What did a small holder earn after the coins' own rise and fall was taken out by a short in perpetuals, and after every cost?
