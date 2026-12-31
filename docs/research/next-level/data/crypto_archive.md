@@ -52,7 +52,7 @@ Read on the bucket listing and on
 | klines 1s to 1mo (spot), 1m to 1mo | from 2017-08 | from 2020-01 | monthly and daily | open, high, low, close, volume, quote volume, **number of trades, taker buy base and quote volume** |
 | aggTrades, trades | yes | yes | monthly and daily | price, quantity, time, **buyer is maker** (the side) |
 | fundingRate | | from 2020-01 | monthly | time, interval, rate (schema not sampled) |
-| metrics, 5-minute | | from 2020-09 in this list | daily only | open interest (and value), top-trader and all-account long/short ratios, taker buy/sell volume ratio |
+| metrics, 5-minute (each row is the state at the END of its five minutes) | | **Bitcoin from 2020-09, every other coin from 2021-12-01 or later** (counted 31 Dec 2026) | daily only | open interest (and value), top-trader and all-account long/short ratios, taker buy/sell volume ratio |
 | bookDepth | | from 2023-01-01 | daily only | every 30 s: depth and notional within 1, 2, 3, 4, 5% on each side (the files of 2023 and 2024 have no 0.2% band) |
 | mark, index, premium index klines; bookTicker | | yes | not planned | bookTicker range not checked |
 | liquidation snapshots | | no such folder under `data/futures/um/` | | |

@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 8 (head, 31 December 2026): the department rests.** Prices of forced closing cannot be read from summed open interest: the map only shows where the price has been (`cr_forced_map`). Both claims on returns are unread. Reopen only with positions by account and their true closing prices. Open interest of all coins but Bitcoin begins on 1 December 2021.
+
 **Round 8 (head, 31 December 2026, night): where the forced sellers sit.** A borrowed long is closed by force at a price that is fixed on the day it is opened. Whoever knows at which prices many positions were opened knows, roughly, where they must be sold. The desk has asked for forced closings since the first round and had no data on them; it has five-minute open interest of 677 Binance contracts from September 2020 (`ext/crypto_archive`, metrics), used so far only as a daily figure. Searched on 31 December (liquidation level, map, cluster, heatmap, cascade): never asked here, and no source found with a size. Glassnode describes such bands and measures no return; two papers of 2026 describe cascades, not money.
 
 *The chain:* open interest grows while the price stands at P: new positions at P. Open interest falls: positions go. What is left, with the usual leverage, has its forced closing some per cent away. So at any hour there is an estimated amount of forced selling below the price and of forced buying above it.

@@ -334,5 +334,9 @@ rounds:
   closed: '2026-12-31T01:25:43+00:00'
 - id: crypto-r08
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2026-12-31T01:28:48+00:00'
+  outcome: useful_negative
+  feedback: 'Prices at which coins must be sold by force cannot be read from summed open interest: on 429,066 falling
+    hours the map only showed where the price had been; stopped before any look at returns.'
+  closed: '2026-12-31T02:09:16+00:00'

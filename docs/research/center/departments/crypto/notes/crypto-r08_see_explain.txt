@@ -1,0 +1,16 @@
+
+== FALLS, neighbour renew against maps without open interest renewed as fast
+cases 430,319 on 389 days, 159 coins; thick 43,037, with controls 40,367 on 388 days; load thick 8.74% against 6.85%
+  open interest gone, %: 0.414 against 0.431, more by -0.083 after what is unlike (-19% of it), t -2.8; halves -0.133, -0.031
+  surplus of hurried orders, % of volume: 6.844 against 7.892, more by -0.490 after what is unlike (-6% of it), t -5.7; halves -0.360, -0.624
+  how alike (difference in deviations): move +0.14, close_move +0.04, past24 +0.00, past168 +0.06, usual +0.03, break24 +0.08, break168 +0.07, oi24 +0.15, oi168 -0.01, rate +0.03, funding -0.03, even +0.06, volume +0.13
+  equation, gone: 0.0075 for each 1% of load, t 0.4; halves -0.0209 (t -0.7), 0.0630 (t 2.5)
+  equation, sold: -0.2445 for each 1% of load, t -7.3; halves -0.2006 (t -4.5), -0.2225 (t -5.0)
+
+== rises, neighbour renew against maps without open interest renewed as fast
+cases 409,588 on 389 days, 159 coins; thick 40,963, with controls 37,721 on 389 days; load thick 8.90% against 7.26%
+  open interest gone, %: -1.183 against -0.708, more by -0.406 after what is unlike (-57% of it), t -8.5; halves -0.299, -0.509
+  surplus of hurried orders, % of volume: 2.392 against 2.637, more by -0.013 after what is unlike (-1% of it), t -0.2; halves 0.069, -0.093
+  how alike (difference in deviations): move +0.13, close_move +0.00, past24 -0.01, past168 -0.07, usual -0.00, break24 +0.09, break168 +0.07, oi24 +0.11, oi168 -0.01, rate +0.02, funding +0.04, even +0.07, volume +0.12
+  equation, gone: -0.1374 for each 1% of load, t -2.9; halves -0.0768 (t -1.6), -0.3250 (t -5.6)
+  equation, sold: -0.0491 for each 1% of load, t -1.4; halves -0.0361 (t -0.8), 0.0066 (t 0.1)

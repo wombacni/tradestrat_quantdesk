@@ -1,0 +1,30 @@
+BTCUSDT/BTC/0 mean load 0.0051 0.0053 correlation 0.9980 largest gap 0.0137
+ETHUSDT/ETH/0 mean load 0.0064 0.0065 correlation 0.9965 largest gap 0.0157
+SOLUSDT/SOL/0 mean load 0.0089 0.0088 correlation 0.9987 largest gap 0.0130
+DOGEUSDT/DOGE/0 mean load 0.0038 0.0038 correlation 0.9960 largest gap 0.0116
+GALAUSDT/GALA/0 mean load 0.0140 0.0138 correlation 0.9990 largest gap 0.0085
+
+The program:
+"""Load of the main map from a plain list of positions, own code, on the real tables: first 12 days, six coins."""
+import numpy as np, pandas as pd, os
+S=os.environ['QUANTDESK_STORE']; W=S+'/nl_results/crypto_base/dev/um_5/'
+import json
+names=json.load(open(W+'done.json'))['names']; g=pd.date_range('2020-01-01 00:05','2025-01-01',freq='5min')
+a=g.get_loc(pd.Timestamp('2021-12-01 00:05')); n=288*12
+got=np.load(S+'/nl_results/center/crypto/r08/map_main_2022.npz')['down']
+for s in ('BTCUSDT/BTC/0','ETHUSDT/ETH/0','SOLUSDT/SOL/0','DOGEUSDT/DOGE/0','GALAUSDT/GALA/0'):
+    c=names.index(s); lo,hi,cl=(np.load(W+f'{k}.npy',mmap_mode='r')[c,a:a+n].astype(float) for k in('low','high','close')); oi=np.load(W+'oi.npy',mmap_mode='r')[c,a+1:a+1+n].astype(float)
+    m=.005 if s[:3] in('BTC','ETH') else .01
+    price=np.empty(0); q=np.empty(0); unk=held=None; out=[]
+    for i in range(n):
+        if i%12==0: out.append(np.nan if held is None else q[price>=np.nanmin(lo[i:i+12])].sum()/held)
+        if not oi[i]>0 or not cl[i]>0: continue
+        if held is None: held=unk=oi[i]; continue
+        k=price<lo[i]; price,q=price[k],q[k]; left=q.sum()+unk
+        if oi[i]<left: q=q*oi[i]/left; unk*=oi[i]/left
+        else:
+            p=(lo[i]+hi[i]+cl[i])/3
+            price=np.r_[price,[p*(1-1/L)/(1-m) for L in(5,10,20,50)]]; q=np.r_[q,[(oi[i]-left)/4]*4]
+        held=oi[i]
+    o=np.array(out[1:]); x=got[1:len(out),c]
+    print(s,'mean load %.4f %.4f'%(np.nanmean(o),np.nanmean(x)),'correlation %.4f'%np.corrcoef(o,x)[0,1],'largest gap %.4f'%np.abs(o-x).max())

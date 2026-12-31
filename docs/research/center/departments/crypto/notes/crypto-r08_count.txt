@@ -1,0 +1,20 @@
+  main row 30000/114048, 7 s, books off by 2.7e-15
+  main row 60000/114048, 15 s, books off by 4.0e-15
+  main row 90000/114048, 21 s, books off by 3.1e-15
+mean load crossed a coin and day, all eligible hours: 23% of open interest
+
+fuel: 17,311 cases, 159 coins, 385 days with one; in 2022 16,274; a day with cases: middle 35, largest 137; tenth of the days with most hold 26%
+  held 4 h: scatter of a case 158 bp; error 1.3 bp by day (1.4 if cases were separate: worth 18,502 of them)
+    1 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 100, 100] ; net of the fees above zero: [100, 100, 38]
+    3 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 100, 100] ; net of the fees above zero: [100, 100, 75]
+  held 24 h: scatter of a case 411 bp; error 3.0 bp by day (3.6 if cases were separate: worth 24,573 of them)
+    1 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 100, 100] ; net of the fees above zero: [100, 73, 15]
+    3 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 100, 100] ; net of the fees above zero: [100, 99, 27]
+
+burnt: 1,669 cases, 157 coins, 288 days with one; in 2022 1,610; a day with cases: middle 3, largest 35; tenth of the days with most hold 36%
+  held 4 h: scatter of a case 229 bp; error 6.4 bp by day (6.5 if cases were separate: worth 1,728 of them)
+    1 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 93, 76] ; net of the fees above zero: [84, 28, 9]
+    3 year(s): seen of 100 at 30, 20, 15 bp gross: [100, 100, 99] ; net of the fees above zero: [100, 58, 12]
+  held 24 h: scatter of a case 613 bp; error 23.0 bp by day (17.4 if cases were separate: worth 949 of them)
+    1 year(s): seen of 100 at 30, 20, 15 bp gross: [37, 22, 16] ; net of the fees above zero: [18, 9, 6]
+    3 year(s): seen of 100 at 30, 20, 15 bp gross: [73, 45, 30] ; net of the fees above zero: [35, 13, 7]

@@ -1,0 +1,72 @@
+load of all cases, %:             load       even     volume
+count  429066.00  429066.00  429066.00
+mean        2.43       2.49       2.57
+std         6.31       6.35       6.59
+min         0.00       0.00       0.00
+50%         0.43       0.46       0.41
+90%         6.37       6.53       6.98
+99%        31.85      32.04      33.17
+max       100.00     100.00     100.00
+rank correlation of the load with {'load': 1.0, 'move': 0.53, 'close_move': 0.37, 'past24': 0.13, 'past168': 0.01, 'usual': 0.26, 'break24': 0.62, 'break168': 0.4, 'oi24': 0.07, 'oi168': 0.04, 'rate': 0.23, 'funding': 0.01, 'even': 0.92, 'volume': 0.93, 'gone': 0.08, 'sold': 0.16}
+
+== FALLS, bands of longs
+cases 429,066 on 389 days, 159 coins; thick 42,912, with controls 40,156 on 388 days; load thick 7.71% against 5.14%
+  open interest gone, %: 0.459 against 0.412, more by -0.044 after what is unlike (-11% of it), t -1.4; halves -0.096, 0.009
+  surplus of hurried orders, % of volume: 7.176 against 8.142, more by -0.351 after what is unlike (-4% of it), t -3.5; halves -0.328, -0.374
+  how alike (difference in deviations): move +0.14, close_move +0.04, past24 +0.02, past168 +0.09, usual +0.03, break24 +0.07, break168 +0.07, oi24 +0.13, oi168 -0.02, rate +0.03, funding -0.03, even +0.07, volume +0.17
+  equation, gone: -0.0132 for each 1% of load, t -0.8; halves -0.0426 (t -2.0), 0.0409 (t 2.0)
+  equation, sold: -0.1571 for each 1% of load, t -5.9; halves -0.1475 (t -4.2), -0.0801 (t -2.3)
+
+== FALLS, bands of longs, neighbour lev
+cases 429,316 on 389 days, 159 coins; thick 42,937, with controls 40,141 on 389 days; load thick 12.61% against 8.57%
+  open interest gone, %: 0.689 against 0.382, more by 0.208 after what is unlike (54% of it), t 6.4; halves 0.111, 0.308
+  surplus of hurried orders, % of volume: 7.766 against 8.200, more by -0.085 after what is unlike (-1% of it), t -0.8; halves -0.232, 0.067
+  equation, gone: 0.0394 for each 1% of load, t 3.8; halves 0.0119 (t 0.9), 0.0871 (t 6.9)
+  equation, sold: -0.0263 for each 1% of load, t -1.6; halves -0.0418 (t -1.9), 0.0490 (t 2.4)
+
+== FALLS, bands of longs, neighbour renew
+cases 430,007 on 389 days, 159 coins; thick 43,006, with controls 30,462 on 388 days; load thick 11.94% against 6.59%
+  open interest gone, %: 0.569 against 0.255, more by 0.323 after what is unlike (127% of it), t 9.3; halves 0.316, 0.331
+  surplus of hurried orders, % of volume: 9.252 against 8.521, more by 0.169 after what is unlike (2% of it), t 1.1; halves -0.228, 0.574
+  equation, gone: 0.0290 for each 1% of load, t 3.4; halves 0.0080 (t 0.7), 0.0623 (t 5.8)
+  equation, sold: 0.0606 for each 1% of load, t 2.6; halves 0.0528 (t 1.9), 0.0931 (t 2.7)
+
+== FALLS, bands of longs, neighbour margin
+cases 428,735 on 389 days, 159 coins; thick 42,879, with controls 40,079 on 389 days; load thick 8.09% against 5.33%
+  open interest gone, %: 0.486 against 0.392, more by 0.020 after what is unlike (5% of it), t 0.5; halves -0.043, 0.084
+  surplus of hurried orders, % of volume: 7.202 against 7.895, more by -0.236 after what is unlike (-3% of it), t -2.2; halves -0.343, -0.126
+  equation, gone: 0.0126 for each 1% of load, t 0.8; halves -0.0262 (t -1.3), 0.0737 (t 4.0)
+  equation, sold: -0.1008 for each 1% of load, t -4.2; halves -0.1142 (t -3.6), -0.0165 (t -0.5)
+
+FALLS, bands of longs: conditions 1 to 4: False, False, False, False
+
+== rises, bands of shorts
+cases 408,351 on 389 days, 159 coins; thick 40,840, with controls 37,652 on 389 days; load thick 6.75% against 4.65%
+  open interest gone, %: -1.191 against -0.777, more by -0.347 after what is unlike (-45% of it), t -7.0; halves -0.247, -0.444
+  surplus of hurried orders, % of volume: 2.469 against 2.714, more by -0.001 after what is unlike (-0% of it), t -0.0; halves 0.052, -0.052
+  how alike (difference in deviations): move +0.12, close_move +0.00, past24 -0.00, past168 -0.09, usual +0.00, break24 +0.06, break168 +0.06, oi24 +0.12, oi168 -0.02, rate +0.01, funding +0.04, even +0.06, volume +0.14
+  equation, gone: -0.0556 for each 1% of load, t -1.6; halves -0.0260 (t -0.8), -0.1656 (t -4.3)
+  equation, sold: -0.0479 for each 1% of load, t -2.4; halves -0.0334 (t -1.3), -0.0286 (t -0.8)
+
+== rises, bands of shorts, neighbour lev
+cases 408,551 on 389 days, 159 coins; thick 40,712, with controls 37,570 on 388 days; load thick 10.67% against 7.26%
+  open interest gone, %: -1.007 against -0.967, more by 0.060 after what is unlike (6% of it), t 1.3; halves 0.095, 0.027
+  surplus of hurried orders, % of volume: 2.506 against 2.681, more by -0.060 after what is unlike (-2% of it), t -0.7; halves 0.015, -0.132
+  equation, gone: 0.0504 for each 1% of load, t 2.8; halves 0.0483 (t 2.6), 0.0225 (t 1.0)
+  equation, sold: -0.0258 for each 1% of load, t -1.7; halves -0.0111 (t -0.6), -0.0248 (t -1.1)
+
+== rises, bands of shorts, neighbour renew
+cases 409,251 on 389 days, 159 coins; thick 40,930, with controls 25,289 on 389 days; load thick 11.64% against 6.69%
+  open interest gone, %: -1.001 against -0.800, more by -0.036 after what is unlike (-5% of it), t -0.6; halves -0.099, 0.026
+  surplus of hurried orders, % of volume: 3.330 against 2.874, more by 0.288 after what is unlike (10% of it), t 2.4; halves 0.161, 0.415
+  equation, gone: -0.0187 for each 1% of load, t -1.1; halves -0.0295 (t -1.6), -0.0208 (t -0.9)
+  equation, sold: 0.0564 for each 1% of load, t 2.7; halves 0.0460 (t 1.6), 0.0982 (t 3.6)
+
+== rises, bands of shorts, neighbour margin
+cases 408,043 on 389 days, 159 coins; thick 40,809, with controls 37,695 on 389 days; load thick 6.80% against 4.55%
+  open interest gone, %: -1.108 against -0.822, more by -0.187 after what is unlike (-23% of it), t -4.2; halves -0.131, -0.242
+  surplus of hurried orders, % of volume: 2.336 against 2.420, more by 0.062 after what is unlike (3% of it), t 0.8; halves 0.030, 0.093
+  equation, gone: -0.0189 for each 1% of load, t -0.6; halves -0.0112 (t -0.4), -0.0803 (t -2.4)
+  equation, sold: -0.0208 for each 1% of load, t -1.1; halves -0.0162 (t -0.7), 0.0092 (t 0.3)
+
+rises, bands of shorts: conditions 1 to 4: False, False, False, False
