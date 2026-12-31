@@ -1,0 +1,299 @@
+models-r08, 31 December 2026: outputs of the counting programs. Statistics only; no return of a signal or rule.
+
+### r08_base.py
+lines 4257 {('ETF', False): 2695, ('ETF', True): 1149, ('ETMF', False): 3, ('ETMF', True): 15, ('ETN', False): 92, ('ETN', True): 303} permaticker twice 0 ticker twice 0
+days 6341949 1997-12-31 2021-12-31 lines with days 4257
+first day differs from list 0 last day differs 0
+sessions 6041 lines with a hole 0 days missing inside 0
+      lines      first       last  novol  nonpos
+y                                               
+1997     21 1997-12-31 1997-12-31  0.000       0
+1998     31 1998-01-02 1998-12-31  0.009       0
+1999     34 1999-01-04 1999-12-31  0.004       0
+2000     95 2000-01-03 2000-12-29  0.039       0
+2001    119 2001-01-02 2001-12-31  0.027       0
+2002    134 2002-01-02 2002-12-31  0.023       0
+2003    142 2003-01-02 2003-12-31  0.026       0
+2004    174 2004-01-02 2004-12-31  0.006       0
+2005    226 2005-01-03 2005-12-30  0.004       0
+2006    386 2006-01-03 2006-12-29  0.019       0
+2007    667 2007-01-03 2007-12-31  0.050       0
+2008    892 2008-01-02 2008-12-31  0.060       0
+2009    970 2009-01-02 2009-12-31  0.048       0
+2010   1141 2010-01-04 2010-12-31  0.051       0
+2011   1393 2011-01-03 2011-12-30  0.074       0
+2012   1543 2012-01-03 2012-12-31  0.125       0
+2013   1599 2013-01-02 2013-12-31  0.099       0
+2014   1735 2014-01-02 2014-12-31  0.091       0
+2015   1935 2015-01-02 2015-12-31  0.084       0
+2016   2086 2016-01-04 2016-12-30  0.102       0
+2017   2248 2017-01-03 2017-12-29  0.089       0
+2018   2391 2018-01-02 2018-12-31  0.081       0
+2019   2519 2019-01-02 2019-12-31  0.065       0
+2020   2693 2020-01-02 2020-12-31  0.035       0
+2021   2895 2021-01-04 2021-12-31  0.018       0
+
+### r08_set.py names
+lines ever above the floor 1010 {'1 note or other form': 54, '2 levered or inverse': 131, '3 options, volatility, arbitrage': 12, '4 hedged twin': 15, 'in': 798}
+kept names whose price looks levered or inverse: 25
+  of them bond and currency funds, which stretch a shorter one 22 | others, read by eye, none levered 3
+
+### r08_set.py faults
+        days  jump_and_back  over_20  same_price
+year                                            
+1998     561              0        0      0.0160
+1999    1300              0        0      0.0246
+2000    3352              0        1      0.0131
+2001    4792              2        1      0.0131
+2002    7192              0        0      0.0107
+2003    9621              0        0      0.0108
+2004   14032              0        0      0.0115
+2005   18194              0        0      0.0134
+2006   22825              0        0      0.0106
+2007   31698              0        0      0.0091
+2008   41697             35        1      0.0059
+2009   43322             12        1      0.0137
+2010   45915              0        0      0.0191
+2011   52943              2        0      0.0134
+2012   48797              0        0      0.0207
+2013   60115              0        0      0.0216
+2014   64111              5        4      0.0227
+2015   72022              3        3      0.0192
+2016   74864              1        0      0.0216
+2017   78440              0        0      0.0302
+2018   90379              2        0      0.0252
+2019  100440              0        1      0.0283
+2020  116792             66       14      0.0239
+2021  128218              3        3      0.0314
+day returns that look like a missed split 5 | days on which close/closeunadj steps 755
+jump-and-back days: dates 41 | on the five fullest dates {Timestamp('2020-03-12 00:00:00'): 40, Timestamp('2020-03-13 00:00:00'): 13, Timestamp('2008-11-20 00:00:00'): 9, Timestamp('2008-11-13 00:00:00'): 7, Timestamp('2020-03-16 00:00:00'): 5} | dates with one fund only 23
+jump-and-back days with a second source 115 of them the other source has none 5
+days off by more than 5 points: lines 16
+against etf_daily: funds 615 of 798 days 1066634
+      over01  over1  over5
+year                      
+1998   0.000  0.000      0
+1999   2.632  0.000      0
+2000   2.414  0.224      0
+2001   0.300  0.055      0
+2002   0.483  0.062      2
+2003   0.682  0.129      0
+2004   0.371  0.008      0
+2005   0.636  0.024      0
+2006   3.138  0.071      0
+2007   3.919  0.291      0
+2008   4.523  0.776      7
+2009   0.234  0.020      0
+2010   0.084  0.005      0
+2011   0.451  0.060      1
+2012   0.075  0.002      0
+2013   0.161  0.009      0
+2014   0.353  0.166     16
+2015   0.079  0.012      0
+2016   0.087  0.001      0
+2017   0.042  0.001      0
+2018   0.031  0.003      1
+2019   0.077  0.018      1
+2020   0.147  0.014      2
+2021   0.062  0.004      0
+first day against the other source, launched after 2002: 516 within a week 503 here later by a month 5 earlier by a month 2
+
+### r08_set.py years
+kind  1 note or other form  2 levered or inverse  3 options, volatility, arbitrage  4 hedged twin   in
+year                                                                                                  
+1998                     0                     0                                 0              0    3
+1999                     0                     0                                 0              0    8
+2000                     0                     0                                 0              0   19
+2001                     0                     0                                 0              0   24
+2002                     0                     0                                 0              0   37
+2003                     0                     0                                 0              0   46
+2004                     0                     0                                 0              0   64
+2005                     0                     0                                 0              0   78
+2006                     0                     7                                 0              0  104
+2007                     2                    17                                 0              0  150
+2008                     7                    35                                 0              0  174
+2009                     8                    52                                 0              0  177
+2010                    13                    57                                 0              0  197
+2011                    11                    69                                 1              0  201
+2012                    12                    58                                 3              1  209
+2013                    15                    51                                 3              2  238
+2014                    14                    59                                 3              6  290
+2015                    15                    61                                 3              9  287
+2016                    10                    59                                 3              9  332
+2017                    14                    51                                 3              8  318
+2018                    13                    61                                 4              8  438
+2019                    10                    57                                 5              6  379
+2020                     5                    62                                 6              5  465
+2021                     8                    65                                 8              5  517
+      over5  over20  under1y  under3y
+year                                 
+1998      3       3        1        3
+1999      8       6        2        8
+2000     19       9       10       17
+2001     24       9        4       18
+2002     37      14        4       27
+2003     46      19        2       13
+2004     64      29        1       10
+2005     78      40        0        8
+2006    104      50        9       22
+2007    150      85       11       45
+2008    174      98        3       52
+2009    177      97        2       43
+2010    197     107        7       30
+2011    201     110        2       20
+2012    209     111        2       20
+2013    238     120        0       22
+2014    290     150        1       15
+2015    287     156        1       14
+2016    332     172        0       10
+2017    318     162        0        9
+2018    438     241        4       15
+2019    379     201        0        8
+2020    465     256        1       23
+2021    517     291        9       27
+ended to 2021, by year, ever above the floor: {2006: 1, 2011: 4, 2013: 4, 2014: 1, 2015: 1, 2016: 2, 2017: 1, 2018: 1, 2019: 4, 2020: 9, 2021: 3} | all kept names that ended: 911
+
+### r08_ways.py
+floor    5                                                             20                                                        
+      above groups no_twins own_mid own_move raw_ways  ways weeks26 above groups no_twins own_mid own_move raw_ways  ways weeks26
+year                                                                                                                             
+2006    104     32       87   0.100       60      3.2  15.8     104    50     20       46   0.104       35      3.3  12.3      50
+2007    150     39      125   0.101       96      2.7  15.6     148    85     31       74   0.108       57      2.7  14.9      85
+2008    174     46      118   0.141       98      2.8  12.6     173    98     30       69   0.164       58      2.7  10.8      98
+2009    177     51      126   0.168      111      3.0  15.5     176    97     31       71   0.177       64      2.9  12.5      97
+2010    197     63      148   0.118      118      3.1  22.8     194   107     44       85   0.120       68      2.8  18.8     107
+2011    201     55      137   0.094      101      2.8  22.3     201   110     38       82   0.093       58      2.6  20.0     110
+2012    209     54      149   0.092       97      3.1  22.4     209   111     39       84   0.092       57      2.9  18.6     111
+2013    238     57      181   0.083      110      3.8  20.7     238   120     32       97   0.094       51      3.9  16.9     120
+2014    290     62      226   0.094      134      4.4  20.2     290   150     32      117   0.099       63      4.4  16.1     150
+2015    287     54      216   0.102      121      4.0  18.3     287   156     35      113   0.112       63      3.9  16.8     156
+2016    332     55      237   0.097      138      4.1  17.7     332   172     34      116   0.106       67      3.9  15.9     172
+2017    318     59      231   0.094      116      4.8  18.8     318   162     39      121   0.098       64      4.6  16.9     162
+2018    438     62      293   0.089      143      4.1  17.3     437   241     43      162   0.100       73      4.3  17.6     241
+2019    379     58      252   0.091      126      4.1  19.2     379   201     37      139   0.093       66      3.9  16.3     201
+2020    465     64      248   0.110      187      2.4  12.4     464   256     42      143   0.113      102      2.5  11.2     256
+2021    517     74      318   0.123      245      2.7  12.2     516   291     44      173   0.121      131      2.7  10.7     291
+
+### r08_costs.py
+against quotes: fund-years 136 | middle: estimate 0.6 quote 0.84 | rank link 0.43 | quarters of estimate less quote [-0.98, -0.7, -0.35, 0.08, 0.49] | half a cent over price 0.69
+fund-years 1262 funds 235 estimate is zero 78
+             count  mean   std   min   25%   50%   75%   90%   max
+tier   year                                                       
+1-5    2016   24.0  1.76  1.28  0.00  0.86  1.17  2.63  3.42  4.98
+       2017   30.0  1.48  0.78  0.42  0.86  1.26  2.05  2.61  3.17
+       2018   20.0  1.58  1.29  0.00  0.59  1.12  2.62  3.55  3.94
+       2019   19.0  1.33  0.64  0.39  0.89  1.14  1.76  2.13  2.50
+       2020   18.0  2.77  2.22  0.00  1.23  1.79  4.21  6.11  6.66
+       2021   11.0  1.74  0.71  0.63  1.17  2.00  2.10  2.57  2.68
+5-20   2016   43.0  1.15  0.70  0.09  0.72  1.06  1.49  1.92  4.06
+       2017   44.0  0.73  0.39  0.00  0.44  0.70  0.99  1.30  1.84
+       2018   42.0  0.90  0.44  0.21  0.52  0.78  1.19  1.34  2.18
+       2019   43.0  0.72  0.38  0.14  0.45  0.65  1.00  1.25  1.77
+       2020   48.0  1.97  1.46  0.00  1.15  1.88  2.28  3.34  7.97
+       2021   47.0  1.13  0.88  0.00  0.61  0.82  1.31  2.83  3.69
+20-100 2016   59.0  0.76  0.56  0.18  0.36  0.71  0.91  1.37  3.24
+       2017   67.0  0.57  0.53  0.00  0.30  0.47  0.64  1.05  3.46
+       2018   68.0  0.68  0.42  0.13  0.42  0.55  0.82  1.16  2.55
+       2019   68.0  0.54  0.33  0.00  0.35  0.49  0.63  0.96  1.70
+       2020   53.0  1.13  1.00  0.00  0.44  0.84  1.59  2.59  3.81
+       2021   59.0  0.64  0.46  0.00  0.38  0.48  0.85  1.28  2.27
+100+   2016   65.0  0.72  0.58  0.09  0.36  0.50  0.81  1.46  3.12
+       2017   61.0  0.51  0.54  0.00  0.24  0.39  0.62  1.03  2.91
+       2018   77.0  0.63  0.46  0.00  0.40  0.57  0.70  0.95  2.80
+       2019   83.0  0.48  0.55  0.00  0.21  0.30  0.51  1.03  3.14
+       2020  103.0  0.80  0.76  0.00  0.27  0.66  1.08  1.57  4.32
+       2021  110.0  0.49  0.34  0.00  0.27  0.43  0.65  0.99  1.99
+log half = -0.27 -0.09 log(usd/20m) +0.42 log(tick) | R2 0.31
+  about 5 m a day: n 98 quarters of half spread [0.7, 1.1, 1.8, 2.7] tick 1.4
+  about 10 m a day: n 136 quarters of half spread [0.5, 0.8, 1.3, 2.0] tick 1.2
+  about 20 m a day: n 139 quarters of half spread [0.4, 0.7, 1.2, 1.9] tick 1.3
+  about 50 m a day: n 161 quarters of half spread [0.3, 0.5, 0.9, 1.3] tick 0.9
+  about 100 m a day: n 209 quarters of half spread [0.3, 0.5, 0.8, 1.3] tick 0.8
+  about 1000 m a day: n 69 quarters of half spread [0.2, 0.4, 0.7, 1.2] tick 0.6
+half a cent against price, by tier {'1-5': 1.83, '5-20': 1.28, '20-100': 0.95, '100+': 0.64}
+
+### r08_more.py ends
+kept names that ended 911 | ended, by year {2002: 3, 2003: 6, 2006: 3, 2008: 47, 2009: 48, 2010: 34, 2011: 21, 2012: 70, 2013: 46, 2014: 67, 2015: 53, 2016: 79, 2017: 83, 2018: 54, 2019: 88, 2020: 147, 2021: 62}
+last day: moves beyond 5% 27 beyond 20% 0 | no trade on the last day 53 | quarters of the last day's size of move % [0.06, 0.39, 1.19, 3.8]
+largest move in the last five days beyond 10%: 11 of 911
+ever above the floor and ended: 31 | days between the last day above it and the end, quarters [0, 261, 1734, 2842, 4496] | ended within 60 days of it 2
+a delisting on record: 911 | days after the last price, quarters [0, 0, 0, 0, 0]
+funds ever in the set with a change of symbol on record to 2021: 65 of 798
+
+### r08_more.py young
+      buy  short  y3  y5  y5_short  groups  short_groups
+day                                                     
+2007   51     34  22  27        17      27            23
+2008   61     43  24  29        18      30            24
+2009   83     50  23  43        19      35            23
+2010   83     50  17  46        20      43            31
+2011   65     31  12  30         8      33            20
+2012   42     26   3  11         3      24            16
+2013   40     23   2   7         1      24            15
+2014   47     26   2   9         1      28            17
+2015   62     33   2   8         2      31            19
+2016   64     36   1   5         2      34            23
+2017   54     32   3   5         1      33            19
+2018   59     32   1   9         2      33            23
+2019   58     34   1   7         1      33            22
+2020  100     53   5  11         1      40            26
+2021  144     77  11  16         5      50            33
+different funds that are in the set before their fifth year: 191 | by first year in it {2007: 27, 2008: 28, 2009: 25, 2010: 18, 2011: 12, 2012: 1, 2013: 2, 2014: 8, 2015: 8, 2016: 2, 2017: 5, 2018: 10, 2019: 2, 2020: 13, 2021: 30}
+
+### r08_more.py chances
+chance in 100 (one-sided 5%) by true ratio after costs and years; and chance that the measured ratio is 0.75 or more
+  0.000 {'2008-2014': (5, 2), '2015-2021': (5, 2), '2008-2021': (5, 0), '2022-2026': (5, 5)}
+  0.375 {'2008-2014': (26, 16), '2015-2021': (26, 16), '2008-2021': (40, 8), '2022-2026': (21, 20)}
+  0.500 {'2008-2014': (37, 25), '2015-2021': (37, 25), '2008-2021': (59, 17), '2022-2026': (30, 29)}
+  0.750 {'2008-2014': (63, 50), '2015-2021': (63, 50), '2008-2021': (88, 50), '2022-2026': (51, 50)}
+  1.000 {'2008-2014': (84, 75), '2015-2021': (84, 75), '2008-2021': (98, 83), '2022-2026': (72, 71)}
+
+### r08_lot.py 30
+== floor 5 m a day, own swing from 5% | funds {2007: 96, 2008: 99, 2009: 104, 2010: 112, 2011: 121, 2012: 95, 2013: 104, 2014: 114, 2015: 127, 2016: 124, 2017: 119, 2018: 127, 2019: 133, 2020: 178, 2021: 228}
+   ways {2007: 16, 2008: 13, 2009: 15, 2010: 18, 2011: 23, 2012: 23, 2013: 23, 2014: 22, 2015: 19, 2016: 17, 2017: 18, 2018: 18, 2019: 18, 2020: 12, 2021: 12} | fee of the set, middle year % 2.53
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '4.16 (3.68-5.04)', '2015-2021': '4.06 (3.40-4.54)'} | traded 8.3, spread 0.60, fee 1.19, both 1.79 | pays, in swings 0.44 | long half alone against SPY 8.7
+   15 a side, half-life 13 weeks: swing % {'2008-2014': '3.39 (3.02-3.94)', '2015-2021': '3.31 (2.88-3.84)'} | traded 7.2, spread 0.52, fee 1.21, both 1.73 | pays, in swings 0.52 | long half alone against SPY 7.9
+   15 a side, half-life  4 weeks: swing % {'2008-2014': '3.35 (2.77-4.00)', '2015-2021': '3.38 (3.07-3.77)'} | traded 12.7, spread 0.91, fee 1.21, both 2.12 | pays, in swings 0.63 | long half alone against SPY 7.9
+   15 a side, half-life 52 weeks: swing % {'2008-2014': '3.38 (2.83-3.75)', '2015-2021': '3.29 (2.90-3.75)'} | traded 3.7, spread 0.27, fee 1.19, both 1.47 | pays, in swings 0.44 | long half alone against SPY 8.0
+== floor 5 m a day, own swing from 10% | funds {2007: 51, 2008: 61, 2009: 83, 2010: 83, 2011: 65, 2012: 42, 2013: 40, 2014: 47, 2015: 62, 2016: 64, 2017: 54, 2018: 59, 2019: 58, 2020: 100, 2021: 144}
+   ways {2007: 13, 2008: 11, 2009: 13, 2010: 16, 2011: 15, 2012: 13, 2013: 14, 2014: 16, 2015: 15, 2016: 14, 2017: 16, 2018: 17, 2019: 16, 2020: 12, 2021: 12} | fee of the set, middle year % 2.48
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '4.90 (4.43-5.44)', '2015-2021': '4.94 (4.56-5.49)'} | traded 6.5, spread 0.48, fee 1.20, both 1.68 | pays, in swings 0.34 | long half alone against SPY 10.3
+== floor 5 m a day, own swing from 15% | funds {2007: 23, 2008: 30, 2009: 58, 2010: 58, 2011: 33, 2012: 21, 2013: 18, 2014: 24, 2015: 31, 2016: 28, 2017: 22, 2018: 22, 2019: 24, 2020: 54, 2021: 87}
+   ways {2007: 7, 2008: 7, 2009: 10, 2010: 12, 2011: 10, 2012: 8, 2013: 8, 2014: 10, 2015: 10, 2016: 7, 2017: 8, 2018: 9, 2019: 10, 2020: 10, 2021: 11} | fee of the set, middle year % 2.5
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '5.10 (4.47-6.09)', '2015-2021': '5.59 (5.05-6.23)'} | traded 4.1, spread 0.32, fee 1.21, both 1.52 | pays, in swings 0.29 | long half alone against SPY 13.4
+== floor 20 m a day, own swing from 5% | funds {2007: 57, 2008: 60, 2009: 62, 2010: 68, 2011: 63, 2012: 57, 2013: 57, 2014: 56, 2015: 63, 2016: 64, 2017: 64, 2018: 67, 2019: 67, 2020: 93, 2021: 120}
+   ways {2007: 15, 2008: 12, 2009: 12, 2010: 15, 2011: 20, 2012: 19, 2013: 19, 2014: 18, 2015: 16, 2016: 16, 2017: 16, 2018: 18, 2019: 16, 2020: 10, 2021: 11} | fee of the set, middle year % 1.54
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '4.13 (3.56-4.52)', '2015-2021': '4.06 (3.32-5.07)'} | traded 6.3, spread 0.37, fee 0.74, both 1.12 | pays, in swings 0.27 | long half alone against SPY 8.4
+== floor 20 m a day, own swing from 10% | funds {2007: 34, 2008: 43, 2009: 50, 2010: 50, 2011: 30, 2012: 26, 2013: 23, 2014: 26, 2015: 33, 2016: 36, 2017: 31, 2018: 32, 2019: 33, 2020: 52, 2021: 76}
+   ways {2007: 13, 2008: 9, 2009: 11, 2010: 13, 2011: 13, 2012: 10, 2013: 10, 2014: 11, 2015: 13, 2016: 13, 2017: 13, 2018: 14, 2019: 14, 2020: 11, 2021: 11} | fee of the set, middle year % 1.53
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '4.60 (4.05-5.43)', '2015-2021': '5.08 (4.52-5.51)'} | traded 4.2, spread 0.26, fee 0.75, both 1.01 | pays, in swings 0.21 | long half alone against SPY 10.5
+== floor 20 m a day, own swing from 15% | funds {2007: 16, 2008: 22, 2009: 36, 2010: 37, 2011: 13, 2012: 10, 2013: 11, 2014: 12, 2015: 17, 2016: 17, 2017: 13, 2018: 13, 2019: 14, 2020: 29, 2021: 43}
+   ways {2007: 6, 2008: 6, 2009: 9, 2010: 11, 2011: 7, 2012: 5, 2013: 5, 2014: 6, 2015: 8, 2016: 7, 2017: 6, 2018: 7, 2019: 8, 2020: 8, 2021: 9} | fee of the set, middle year % 1.52
+   10 a side, half-life 13 weeks: swing % {'2008-2014': '3.85 (3.34-4.71)', '2015-2021': '3.60 (3.08-4.23)'} | traded 2.2, spread 0.15, fee 0.73, both 0.88 | pays, in swings 0.24 | long half alone against SPY 13.7
+
+### r08_form.py 40
+T-bill % {'2008-2014': 0.27, '2015-2021': 0.81, '2022-2026': 3.98} | missed on the short half {'2008-2014': 0.14, '2015-2021': 0.41, '2022-2026': 1.99}
+-- shorts from 5 m, half-life 4 weeks
+   2008-2014: swing 4.78, traded 10.8, spread 0.89, fee 1.23, interest 0.14, all 2.25 (twice spread and fee 4.36); before costs 5.8 a year = ratio 1.22 for 0.75 after; long half on all the money against the set's average: swing 6.5, spread 0.89
+   2015-2021: swing 5.00, traded 11.8, spread 0.75, fee 1.17, interest 0.41, all 2.32 (twice spread and fee 4.24); before costs 6.1 a year = ratio 1.21 for 0.75 after; long half on all the money against the set's average: swing 6.8, spread 0.75
+-- shorts from 5 m, half-life 13 weeks
+   2008-2014: swing 4.87, traded 6.3, spread 0.52, fee 1.22, interest 0.14, all 1.88 (twice spread and fee 3.61); before costs 5.5 a year = ratio 1.14 for 0.75 after; long half on all the money against the set's average: swing 6.6, spread 0.52
+   2015-2021: swing 4.95, traded 6.7, spread 0.43, fee 1.18, interest 0.41, all 2.01 (twice spread and fee 3.62); before costs 5.7 a year = ratio 1.16 for 0.75 after; long half on all the money against the set's average: swing 6.7, spread 0.43
+-- shorts from 5 m, half-life 52 weeks
+   2008-2014: swing 4.87, traded 3.4, spread 0.29, fee 1.20, interest 0.14, all 1.62 (twice spread and fee 3.11); before costs 5.3 a year = ratio 1.08 for 0.75 after; long half on all the money against the set's average: swing 6.6, spread 0.29
+   2015-2021: swing 5.11, traded 3.5, spread 0.23, fee 1.16, interest 0.41, all 1.80 (twice spread and fee 3.19); before costs 5.6 a year = ratio 1.10 for 0.75 after; long half on all the money against the set's average: swing 6.8, spread 0.23
+-- shorts from 20 m, half-life 4 weeks
+   2008-2014: swing 4.86, traded 8.8, spread 0.68, fee 0.78, interest 0.14, all 1.60 (twice spread and fee 3.07); before costs 5.2 a year = ratio 1.08 for 0.75 after; long half on all the money against the set's average: swing 6.5, spread 0.68
+   2015-2021: swing 5.05, traded 9.9, spread 0.58, fee 0.72, interest 0.41, all 1.71 (twice spread and fee 3.01); before costs 5.5 a year = ratio 1.09 for 0.75 after; long half on all the money against the set's average: swing 6.8, spread 0.58
+-- shorts from 20 m, half-life 13 weeks
+   2008-2014: swing 4.96, traded 5.1, spread 0.41, fee 0.78, interest 0.14, all 1.32 (twice spread and fee 2.51); before costs 5.0 a year = ratio 1.02 for 0.75 after; long half on all the money against the set's average: swing 6.6, spread 0.41
+   2015-2021: swing 5.00, traded 5.6, spread 0.33, fee 0.72, interest 0.41, all 1.46 (twice spread and fee 2.52); before costs 5.2 a year = ratio 1.04 for 0.75 after; long half on all the money against the set's average: swing 6.7, spread 0.33
+-- shorts from 20 m, half-life 52 weeks
+   2008-2014: swing 4.91, traded 2.8, spread 0.23, fee 0.77, interest 0.14, all 1.13 (twice spread and fee 2.13); before costs 4.8 a year = ratio 0.98 for 0.75 after; long half on all the money against the set's average: swing 6.6, spread 0.23
+   2015-2021: swing 5.15, traded 2.9, spread 0.18, fee 0.71, interest 0.41, all 1.30 (twice spread and fee 2.19); before costs 5.2 a year = ratio 1.00 for 0.75 after; long half on all the money against the set's average: swing 6.8, spread 0.18
+largest loss at ratio 0.75, swing 4.8%, 7 years: middle 8%, one in twenty 14%
+largest loss at ratio 0.75, swing 4.8%, 14 years: middle 10%, one in twenty 17%
+largest loss at ratio 0.375, swing 4.8%, 7 years: middle 10%, one in twenty 19%
+largest loss at ratio 0.375, swing 4.8%, 14 years: middle 13%, one in twenty 25%
+largest loss at ratio 0, swing 4.8%, 7 years: middle 14%, one in twenty 27%
+largest loss at ratio 0, swing 4.8%, 14 years: middle 20%, one in twenty 40%

@@ -3,6 +3,29 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4, second look: 31 December 2026, twenty-two rounds closed
+
+**No new strategy, no locked year spent.** Three more rounds closed in the night: `cross_asset-r07` (rules that only lacked cases), `crypto-r08` (prices of forced closing), `models-r08` (all liquid US funds).
+
+**What the twenty-two died of**
+
+| Cause | Rounds |
+|---|---|
+| The gain is there or likely, but too small once costs, loan or the simple alternative are taken off (10) | `models-r05`, `models-r06`, `models-r07`, `models-r08`, `masters-r05`, `momentum-r06`, `momentum-r07`, `cross_asset-r05`, `cross_asset-r06`, `events_flow-r06` |
+| Not decidable with the days we may read (4) | `momentum-r05`, `events_flow-r05`, `crypto-r07`, `cross_asset-r07` |
+| The signal did not measure what its name said (4) | `events_flow-r03`, `masters-r04`, `momentum-r04`, `crypto-r08` |
+| Real fills or patient orders not good enough (2) | `cross_asset-r04`, `crypto-r06` |
+| Nothing found in new papers (1); a repeat (1) | `masters-r06`; `events_flow-r04` |
+
+**What follows**
+
+1. **Three bills come before every idea,** in this order: what a trade costs, what the short side costs (loan fee, and about 2 points a year of interest a small account does not get on short sales of shares and funds), what the simple alternative earns. Half of the rounds could have ended there within an hour, three of them this night by my own fault: I started them before I had written the bill.
+2. **Waiting is no way to decide.** To be seen at half its size within three years a rule needs 2.2 times its yearly swing as gain (`cross_asset-r07`).
+3. **A new measure is tested against the plain thing it may be copying** before any return: the map of forced closings was a map of past prices (rank correlation 0.92).
+4. **Neutral books of shares and funds are out of reach for a small account at today's rates** unless they earn 5 points before costs. Coin perpetuals do not pay this bill; that is where the one confirmed find lies.
+
+**When the next round starts.** With one line that names a payer, a size after the three bills, and data that lie open or in the store. Looked at in the night and dropped: work of a coin's developers on its public code (two studies: weak or no link with returns), besides the lines added to the table below.
+
 ## Cycle 4, review: 30 December 2026, eight rounds closed
 
 **No new strategy, no locked year spent.** Three screens ran, five rounds ended at the count. Two rounds are open (`crypto-r06`, `models-r06`).
@@ -59,9 +82,14 @@ change and why, what the owner has to decide.
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
 | German squeeze-outs: the cash offer and a free claim to more (`LT41`) | courts added 8.4% on average after four to six years, eight cases a year; what the price already contains after the news is in no source, no prices of the vanished companies |
+| Shares after a split, by the 13,500 splits of the bought table | done as `ev09`, and the studies find no drift from 2000 on |
 | Themed funds after their launch, fund launches as a sign of a peak, hedging of structured notes | 3 to 5% a year before a loan fee nobody can state (`masters-r03`); no measured size for the notes |
 | Users against market value of a coin, again (31 December) | the published paper now finds an effect, but no source shows it after 2021; see the card `ef_new_holders` |
 | Protocol income against market value; options on coins; open data sets of 2026 | the income data are closed to programs (`defillama.com`); selling volatility on coins was eaten by costs (`x_coin_variance`); the open sets are order books of one exchange and of betting markets |
+| Orders resting in the book of a coin (31 December, morning) | asked before: cell `B6` of the coin map, 2023 and 2024: 0 to 1 bp in 1 to 24 hours, round trip 14 |
+| Bursts at the quarter hour; coins that follow other coins | `J21`: 0.5 bp a trade before the fee; the second is a paper on data to about 2021 whose effect lasts ten minutes (abstract and search summaries only) |
+| What only a small account can do: one share before a reverse split that is rounded up, tenders with priority for small holders | a few dollars a case (my estimate, no source with a size), the terms stand only in company filings we do not read by program, and brokers' lobby asks for cash instead of rounding (SIFMA, December 2025, search summary) |
+| Leveraged funds on single shares in Korea: three quarters of the push is given back by the next close (Zhao, August 2026, search summary) | two shares since May 2026; for US shares the same author finds no payback (`mo_forced_close_payback`) |
 | Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.

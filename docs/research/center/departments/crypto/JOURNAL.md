@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**Round `crypto-r08`: step 1 done and failed, 31 December 2026; it waits for the head's word on the card. Nobody runs, nothing is loaded.** Page `rounds/crypto-r08.md` ("Result of step 1").
+The map of forced closings is a drawing of past prices: open interest gone 0.04 LESS than in equal hours (t -1.4), hurried sellers fewer. By the plan: stop, no look at returns. Lead's advice: reject `cr_forced_map`, close the round.
+Files: notes `crypto-r08_quality.txt`, `_see.txt`, `_see_explain.txt`, `_count.txt`; code `r08_quality.py`, `r08_map.py`, `r08_see.py`, `r08_count.py`, `test_r08_map.py`; settings `config/research/cr_forced_map.yaml`; card `ideas/cr_forced_map.yaml`; draft entry `entries/cr_forced_map.yaml`; ten rows in `trials.csv`; tables in the store `nl_results/center/crypto/r08/` (1 GB, may be deleted, 5 minutes to rebuild).
+Open for the head: card, entry, feedback; a line in the data sheet `crypto_archive.md`: **open interest of every coin but Bitcoin begins on 1 December 2021**, and its stamp is the end of the five minutes. Returns stay unread for this question in all years.
+
 **Round `crypto-r07`: handed in, 30 December 2026; it waits for the head's result review. Nobody runs.** Page `rounds/crypto-r07.md`.
 The look passed its rules (35.0 bp a day, 49, 41, 15 by year; judged 24.0 against 12.2). The measurement of the fill STOPPED at its test: best prices cannot be rebuilt from trades (half the spread 0.70 bp too wide, limit 0.3; quant and checker equal). The 913 files are not loaded, the gate has no figure. Skeptic: stands as a description, expect about 15 bp in 2025 and 2026, seen in 33 of 100, at that strength a trade may cost 3.0 bp; three hours late 2024 earns nothing. Lead's advice: no plan, no read.
 Files: notes `crypto-r07_*` (counts, edge, checker, skeptic, fill_build, fill_test, fill_checker, draw, sizes, usdc_contracts); code `r07_edge.py`, `r07_check.py`, `r07_load.py`, `r07_fill.py` with test, `r07_check_fill.py`, `r07_sizes.py`, `skeptic/r07_*.py`; `config/research/cr_usdc_fill.yaml`; sheet `cr_usdc_trades.md`; card, request, draft entry `entries/cr_usdc_day_rank.yaml`; `trials.csv`.
@@ -46,6 +51,8 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead (r08): step 1 run once, failed; one explaining look; counts without a mean return; card, entry, report to the head.
+- 31 Dec 2026, lead (r08): memory searched, quality of open interest measured, map built and tested, plan of step 1 written.
 - 30 Dec 2026, lead (r07): gate 1: plan of the measurement written, 20 test days loaded, test failed on the spread, stopped; skeptic's attack taken; round handed in.
 - 30 Dec 2026, lead (r07): look run once, recomputed, request for trades of USDC contracts written, card and entry drafted, report to the head.
 - 30 Dec 2026, lead (r07): charter and round 6 read, fee pages read, counts made, plan of the look written before any return.

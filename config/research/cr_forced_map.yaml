@@ -1,0 +1,35 @@
+# cr_forced_map (crypto-r08): estimated prices of forced closings on Binance perpetuals. Reasons for every value:
+# docs/research/center/departments/crypto/rounds/crypto-r08.md, "The map, in formulas". Not searched.
+start: "2021-12-01"            # first day with open interest of more than one coin
+bin: 0.0025                    # step of the log price
+maps:
+  main:   {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.0, source: oi}
+  lev:    {leverage: [10, 25],        margin: 0.01, renew_a_day: 0.0, source: oi}      # neighbour a
+  renew:  {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.5, source: oi}      # neighbour b
+  margin: {leverage: [5, 10, 20, 50], margin: 0.025, renew_a_day: 0.0, source: oi}     # neighbour c
+  even:   {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.0, source: even}    # without open interest
+  volume: {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.0, source: volume}  # without open interest
+  # the same two for the neighbours that move the closing prices, so that each is judged against its own rivals
+  even_lev:      {leverage: [10, 25],        margin: 0.01,  renew_a_day: 0.0, source: even}
+  volume_lev:    {leverage: [10, 25],        margin: 0.01,  renew_a_day: 0.0, source: volume}
+  even_margin:   {leverage: [5, 10, 20, 50], margin: 0.025, renew_a_day: 0.0, source: even}
+  volume_margin: {leverage: [5, 10, 20, 50], margin: 0.025, renew_a_day: 0.0, source: volume}
+  # added AFTER the figures of step 1, only to explain neighbour b; decides nothing
+  even_renew:    {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.5, source: even}
+  volume_renew:  {leverage: [5, 10, 20, 50], margin: 0.01, renew_a_day: 0.5, source: volume}
+margin_large: 0.005            # Bitcoin and Ether, where margin is 0.01
+large: [BTC, ETH]
+restart_step: 1.0              # a rise of the log of open interest in five minutes beyond it: new unit, start again
+restart_hours: 24              # a hole in open interest beyond it: start again
+rate_days: 30                  # renewal rate of the two maps without open interest: mean of the days before
+see:                           # step 1, fixed before its first figure
+  least_move: 1.0              # usual hours from the start of the hour to its low
+  most_unknown: 0.25
+  hole: {bars: 11, still: 6}   # an hour with fewer bars, or more steps without a change of open interest, is a hole
+  after_hole: 24               # hours
+  clip: 20.0                   # percent, change of open interest in the hour
+  thick: 0.10
+  thin: 0.50
+  controls: 3
+  nearest: 0.6                 # largest distance (root mean square of normal scores)
+  first_half_to: "2022-06-30"

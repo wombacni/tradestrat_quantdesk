@@ -4615,7 +4615,8 @@ entries:
   notes: 'Not blind: 28-day trend was screened on these years before the freeze (note S4), and the first run was known before the
     second. The first run had read five token swaps (DREP, BTCST, SUN, COCOS, QUICK) as price moves up to 1,000-fold; four finds came
     and three went with the correction, the pass did not change. Found by an independent recomputation, not by the noise check, whose
-    made-up markets have no change of units. Register: 332 rows of tests, 33 books. Closest entries: crypto_trend,
+    made-up markets have no change of units. Register: 332 rows of tests, 33 books. Open interest and account ratios of all coins but Bitcoin begin on 1 December 2021 (counted 31 December 2026), so tests that need them rest on three years, not four.
+    Closest entries: crypto_trend,
     crypto_trend_slow, x_rs_short_map, pairs_range, line_crypto.'
   config: config/research/crypto_map.yaml
   links:
@@ -4680,7 +4681,8 @@ entries:
   notes: 'The run stopped at its last steps (missing column when nothing is confirmed) and was finished from the 453 stored fits by a
     script outside the hashed code; the six files already written came out byte for byte the same. All 35 tests recomputed with own
     code. No look-ahead: later data replaced by noise changed no input. The run''s importance table is wrong for the two networks.
-    Register: 292 rows. Closest entries: crypto_map, crypto_engine, x_rs_short_models, line_crypto.'
+    Register: 292 rows. Open interest and account ratios of all coins but Bitcoin begin on 1 December 2021 (counted 31 December 2026), so tests that need them rest on three years, not four.
+    Closest entries: crypto_map, crypto_engine, x_rs_short_models, line_crypto.'
   config: config/research/crypto_models.yaml
   links:
     prereg: docs/research/next-level/prereg/crypto_models.md
@@ -10916,7 +10918,8 @@ entries:
   reopen_if: 'Trend: months after December 2026 on paper, or an exchange fee of about 5 bp a side confirmed for the owner. Neutral: not on this data.'
   notes: 'Development recomputed by a second agent (1.73, 0.91, 1.72). It found that positioning data covered 2% of coin-days in 2021, and a
     jump rule that would have hidden real moves; both were settled before the freeze. All probes of the neutral book on 2021 to 2024 had been good:
-    they test the code and the settings, not whether the effect lasts. Closest entries: crypto_map, crypto_models, crypto_trend_slow.'
+    they test the code and the settings, not whether the effect lasts. Open interest and account ratios of all coins but Bitcoin begin on 1 December 2021 (counted 31 December 2026), so tests that need them rest on three years, not four.
+    Closest entries: crypto_map, crypto_models, crypto_trend_slow.'
   config: config/research/neutral.yaml
   links:
     prereg: docs/research/next-level/prereg/coin_neutral.md
@@ -12370,3 +12373,50 @@ entries:
   links:
     code: scripts/research/center/masters/r06_step_split.py
     result: docs/research/center/departments/masters/rounds/masters-r06.md
+- id: cr_forced_map
+  title: 'Measurement: can the prices at which borrowed coin positions are closed by force be estimated from open interest?'
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: crypto, USDT perpetuals on Binance, dead coins included
+  horizon: one hour
+  period: 2021-12-01 to 2022-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Book every rise of open interest at the price of its five minutes, spread it over leverage of 5, 10, 20 and 50, and so estimate where positions must be closed. If the map is right, open interest falls faster and hurried sellers appear when the price crosses a thick band.
+  idea_source: head of research, 31 December 2026; vendors' liquidation maps; Cheng and others 2021 (abstract)
+  reason: A borrowed position is sold at a price fixed on the day it is opened, whatever the market is then.
+  data: ext/crypto_archive (five-minute open interest and bars of perpetuals)
+  data_read:
+  - crypto_base/dev, open interest, taker trades and prices within the hour | 2021-12-01 to 2022-12-31 | step 1, no return after the hour
+  - crypto_base/dev, returns of 4 and 24 hours after the cases | 2021-12-01 to 2022-12-31 | scatter only, mean taken off and not printed
+  - ext/crypto_archive metrics, all files | 2020-09-01 to 2024-12-31 | quality of open interest
+  - 'left unread for this question: returns of any year; 2025 and 2026 | - | not opened'
+  locked_read: none
+  benchmark: equal hours of coins without a thick band; the same map drawn without open interest
+  headline:
+    value: -0.04
+    lo: null
+    hi: null
+    metric: open interest gone in the hour, % of open contracts, thick bands less equal hours (t -1.4; needed +0.08 and t 3)
+  plain: >-
+    Maps that claim to show where borrowed coin positions will be sold by force are popular. Ours, built from public position totals, only showed where the price had been before, so we did not trade on it.
+  result: >-
+    429,066 falling hours, 159 coins, 389 days. Thick bands lose 0.46% of open interest against 0.41 in equal hours, 0.04 less after what is unlike (t -1.4); hurried sellers 0.35 points of volume fewer (t -3.5). Of 100 contracts called forced -1.3 went (error 1.7) beyond what past prices explain.
+    Two of three neighbour settings showed more going, without more hurried sellers; one of them is explained by recent prices alone. Rises the same. Rank correlation with a map without open interest 0.92.
+  verdict: The map is a drawing of past prices. Stopped before any look at returns; both claims, a move going on through a band and turning after it, are unread.
+  failure_class: no_better_than_simpler
+  trials: 10
+  reopen_if: Positions account by account with their true closing prices, over a year or more. Not for other leverage, margin or decay on totals.
+  notes: >-
+    Says nothing against forced closings themselves. Open interest of all coins but Bitcoin begins on 1 December 2021. Rows of the metrics files are the state at the end of their five minutes. The method was mended twice on made-up outcomes before a real one was read. Not recomputed by a second agent.
+    Nearest: crypto_map B3L (a hurried fall with a drop of open interest does not turn).
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r08.md
+  - docs/research/center/departments/crypto/notes/crypto-r08_see.txt
+  - docs/research/center/departments/crypto/notes/crypto-r08_see_explain.txt
+  - docs/research/center/departments/crypto/notes/crypto-r08_count.txt
+  - docs/research/center/departments/crypto/notes/crypto-r08_quality.txt
+  links:
+    code: scripts/research/center/crypto/r08_see.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r08.md
