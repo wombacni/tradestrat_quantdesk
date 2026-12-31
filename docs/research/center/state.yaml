@@ -368,9 +368,9 @@ rounds:
   closed: '2026-12-31T14:52:10+00:00'
 - id: momentum-r08
   department: momentum
-  stage: scouting
+  stage: testing
   started: '2026-12-31T14:51:31+00:00'
 - id: masters-r08
   department: masters
-  stage: scouting
+  stage: testing
   started: '2026-12-31T14:53:16+00:00'

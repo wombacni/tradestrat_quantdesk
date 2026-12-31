@@ -2,6 +2,16 @@
 
 ## Resume here
 
+**31 December 2026: round `momentum-r08`, stage `scouting` finished and handed in for `ideas_review` (gate 1). Nothing runs, nothing committed by the department.**
+- **Gate missed by its letter:** chance to see 27 bp after cost with every day counted once 57 (open) and 54 (closed) against 60; by cases 63 and 76. The head chooses the reading.
+- Page `rounds/momentum-r08.md` (count, judge, bill, chances, plan of ONE look with bars and words). Notes `notes/momentum-r08_sources.md`, `_count.txt`, `_bill.txt`, `_checker.md`. Cards `mo_results_auction_short`, `mo_results_auction_long`.
+- Programs `scripts/research/center/momentum/r08_build.py`, `r08_cases.py`, `r08_prices.py`, `r08_bill.py`, in this order (about two minutes); tables in the store `nl_results/center/mo_r08/` (never in git).
+- In the record already: the open of the first bar, 45 bp before cost (`search/pressure/trials.csv`, column excess_open). No signed return of a case computed; 2022 on only counted.
+- For the head: add `listingcenter.nasdaq.com` (403) to `CLOSED_SITES.md`. Wish, not asked for: official auctions from 2022 on (owner and his key).
+- **Next step:** the head decides: close, or open the one look. Then: `rc-skeptic` on the plan first, run by `rc-quant`, recount by `rc-checker`.
+
+**Round r07, closed by the head on 31 December:**
+
 **31 December 2026: round `momentum-r07`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
 - **No pair passes, no card.** 111 pairs in `notes/momentum-r07_pairs.md` (47 asked, 10 closed, 7 money, 12 few cases, 16 no size, 19 no reason). Page `rounds/momentum-r07.md`.
 - Three pairs with a size: insiders after a fall, reversal in fear, against hurried speculators in futures. Counts `notes/momentum-r07_count.txt`, money `notes/momentum-r07_money.txt`, programs `scripts/research/center/momentum/r07_count.py`, `r07_money.py`.
@@ -54,6 +64,8 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 15:20 UTC, lead of r08: cases rebuilt and recounted, judge, bill, chances, two cards, plan of one look; handed in at gate 1.
+- 2026-12-31 14:55 UTC, lead of r08: round opened, record read, scout briefed.
 - 2026-12-31, lead of r07: 111 pairs written, two counted, three put in money, none passes; handed in.
 - 2026-12-31 00:30, lead of r07: round opened, record read, table of pairs begun.
 - 2026-12-30, lead of r06: 100 rows joined, three near misses checked, none stands, no card; handed in.

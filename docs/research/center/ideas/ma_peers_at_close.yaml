@@ -1,0 +1,16 @@
+id: ma_peers_at_close
+department: masters
+title: Small companies of an industry in which another reported well that morning, bought in the closing auction, held three sessions
+thesis: A company opens at least one usual day's range higher on results and holds it to 10:00; the smaller companies of its industry without news of their own follow over three sessions. Bought in that day's closing auction, sold in the one three sessions later.
+who_pays: Holders who read the news of one company only.
+source: The desk's own screen NC08 (area news_clock); Foster 1981 and Hou 2007 from memory.
+nearest: [ev13, N04, P09, SW06]
+new: The fill only. The screen bought at 10:01 and 15:31 and paid 23 and 14 bp; the gain of the first day is 0.7 bp, so waiting for the auction costs nothing.
+data: >-
+  Saved, 2017 to 2021, S&P 400 and 600: 13.4 bp over like shares in three sessions before costs (t 2.3), 12.7 of it after the first close, 3,134 cases on 128 days a year; by year 38, 10, 16, 5, -6. After 7 bp of cost 6 bp, about 3% a year at full size,
+  nothing at half. Chance in 100 to see it in 2022 to 2026: 75 at full size, 31 at half; 3,600 to 4,050 results a year there, minute prices in the store.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; the gain was gone by 2021 and nothing is left at half its size.
+kb:
+date: 2026-12-31
