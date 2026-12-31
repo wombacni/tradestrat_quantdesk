@@ -155,7 +155,7 @@ class Runner:
 
     def __init__(self, rid: str, team: str):
         self.rid, self.one, self.team = rid, RERUNS[rid], team
-        self._orders: dict[int, dict] = {}
+        self._orders: list[tuple[object, dict]] = []             # the panel itself is kept, so no other can take its place
 
     def info(self, path: str, table: str, **more) -> engine.RunInfo:
         hypothesis = f"{self.one['parent']}_d2"
@@ -163,9 +163,11 @@ class Runner:
                               params={"rerun": self.rid, "path": path, "delisting": table, **more})
 
     def orders(self, panel, side: str) -> dict:
-        if id(panel) not in self._orders:
-            self._orders[id(panel)] = orders(self.rid, panel, side)
-        return self._orders[id(panel)]
+        for known, made in self._orders:
+            if known is panel:
+                return made
+        self._orders.append((panel, orders(self.rid, panel, side)))
+        return self._orders[-1][1]
 
     def run(self, panel, side: str, path: str, table: str, delisting: dict):
         """The parent's headline: the mean of its cells, or the yearly choices joined."""

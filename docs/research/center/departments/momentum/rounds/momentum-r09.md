@@ -187,3 +187,5 @@ Page: [`reruns_wave3`](../../../../next-level/results/reruns_wave3/RESULT.md). W
 - **For the desk:** the words "stands" and "weaker" say less than the table. In the S&P 500 the broad forms of strength add nothing to holding all members in equal parts.
 - **Day of the month:** no test and no change of the paper book from here. It goes to the owner as information.
 - **Where next:** the five other records on the old prices only if the owner's rule asks for it: none of them beat or narrowly trailed its benchmark by more than chance, so I do not start them. The department rests.
+
+**After the round (head, 31 December 2026, 20:45).** The desk's test against caches keyed by `id()` found one in `books.py` (`Runner.orders`). In the run it could do no harm: a `Runner` serves one record, and both its panels are held by name until it is done, so neither could take the other's place. No figure is touched. The cache now keeps the panel itself; the released commit 61688a71 stays the one that made the figures.
