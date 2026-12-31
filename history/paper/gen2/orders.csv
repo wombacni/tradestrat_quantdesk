@@ -25,3 +25,14 @@ date,symbol,side,qty,filled_qty,status,time_in_force,client_order_id
 2026-12-23,WDAY,buy,22,22,filled,day,qd-2026-12-23-n-WDAY
 2026-12-23,XLE,buy,90,90,filled,day,qd-2026-12-23-n-XLE
 2026-12-23,XLV,buy,31,31,filled,day,qd-2026-12-23-n-XLV
+2026-12-31,ADP,sell,11,11,filled,day,qd-2026-12-31-n-ADP
+2026-12-31,OKTA,sell,11,11,filled,day,qd-2026-12-31-n-OKTA
+2026-12-31,VEEV,sell,24,24,filled,day,qd-2026-12-31-n-VEEV
+2026-12-31,WDAY,sell,22,22,filled,day,qd-2026-12-31-n-WDAY
+2026-12-31,ACN,buy,4,4,filled,day,qd-2026-12-31-n-ACN
+2026-12-31,GILD,buy,22,22,filled,day,qd-2026-12-31-n-GILD
+2026-12-31,MRNA,buy,2,2,filled,day,qd-2026-12-31-n-MRNA
+2026-12-31,P,buy,18,18,filled,day,qd-2026-12-31-n-P
+2026-12-31,PLTR,buy,16,16,filled,day,qd-2026-12-31-n-PLTR
+2026-12-31,PTC,buy,2,2,filled,day,qd-2026-12-31-n-PTC
+2026-12-31,SN,buy,22,22,filled,day,qd-2026-12-31-n-SN

@@ -1,0 +1,799 @@
+{
+ "version": 1,
+ "generation": 2,
+ "date": "2026-12-31",
+ "decision_time": "2026-12-31T15:38:20.166040813-05:00",
+ "window": {
+  "missed": false,
+  "reason": null
+ },
+ "symbols": {
+  "ACN": {
+   "tape": {
+    "high": 234.3498,
+    "low": 230.12,
+    "last": 234.04,
+    "ibs": 0.9267577663246497,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": -4.7001,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 234.04,
+    "size": 716488.0,
+    "time": "2026-12-31T21:00:03.113898569Z",
+    "exchange": "N",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "ADP": {
+   "tape": {
+    "high": 321.49,
+    "low": 317.455,
+    "last": 318.7,
+    "ibs": 0.30855018587360517,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 0.6275,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 317.76,
+    "size": 1268514.0,
+    "time": "2026-12-31T21:00:00.531790932Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "GILD": {
+   "tape": {
+    "high": 164.94,
+    "low": 163.11,
+    "last": 163.745,
+    "ibs": 0.34699453551912374,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": -1.5268,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 163.84,
+    "size": 1651860.0,
+    "time": "2026-12-31T21:00:00.930550805Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "MRNA": {
+   "tape": {
+    "high": 262.6881,
+    "low": 248.22,
+    "last": 254.99,
+    "ibs": 0.4679259888997173,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": -4.9022,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 255.01,
+    "size": 933742.0,
+    "time": "2026-12-31T21:00:00.267523463Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "OKTA": {
+   "tape": {
+    "high": 257.8452,
+    "low": 244.16,
+    "last": 249.39,
+    "ibs": 0.3821646742466312,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 0.802,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 248.97,
+    "size": 356446.0,
+    "time": "2026-12-31T21:00:00.076284278Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "P": {
+   "tape": {
+    "high": 139.845,
+    "low": 135.0101,
+    "last": 136.42,
+    "ibs": 0.29160892676166866,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 7.3303,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 136.02,
+    "size": 579905.0,
+    "time": "2026-12-31T21:02:37.987153357Z",
+    "exchange": "N",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "PLTR": {
+   "tape": {
+    "high": 215.2,
+    "low": 207.15,
+    "last": 211.2001,
+    "ibs": 0.5031180124223597,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": -1.4252,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 210.54,
+    "size": 2192253.0,
+    "time": "2026-12-31T21:00:00.590078226Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "PTC": {
+   "tape": {
+    "high": 197.19,
+    "low": 196.965,
+    "last": 197.12,
+    "ibs": 0.6888888888889113,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": -2.5365,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 197.14,
+    "size": 175125.0,
+    "time": "2026-12-31T21:00:00.379251856Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "SN": {
+   "tape": {
+    "high": 243.5,
+    "low": 237.41,
+    "last": 239.92,
+    "ibs": 0.4121510673234794,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 7.9193,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 239.71,
+    "size": 218457.0,
+    "time": "2026-12-31T21:00:02.746930995Z",
+    "exchange": "N",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "VEEV": {
+   "tape": {
+    "high": 277.77,
+    "low": 274.64,
+    "last": 277.52,
+    "ibs": 0.9201277955271564,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 1.081,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 277.59,
+    "size": 203915.0,
+    "time": "2026-12-31T21:03:56.072706299Z",
+    "exchange": "N",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  },
+  "WDAY": {
+   "tape": {
+    "high": 168.52,
+    "low": 165.225,
+    "last": 167.81,
+    "ibs": 0.7845220030348999,
+    "feed_vs_tape_high_bp": null,
+    "feed_vs_tape_low_bp": null,
+    "feed_vs_tape_last_bp": 0.0,
+    "at": "2026-12-31T15:38:20.166040813-05:00",
+    "source": "alpaca 1-minute bars, sip",
+    "reason": "no_feed_value"
+   },
+   "auction": {
+    "price": 167.44,
+    "size": 286253.0,
+    "time": "2026-12-31T21:00:00.158812311Z",
+    "exchange": "Q",
+    "source": "alpaca closing auction, sip"
+   },
+   "next_open": {
+    "price": null,
+    "date": null,
+    "source": "alpaca daily bar, sip",
+    "reason": "next_session_not_closed"
+   }
+  }
+ },
+ "orders": [
+  {
+   "client_order_id": "qd-2026-12-31-n-ACN",
+   "symbol": "ACN",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.244145Z",
+   "accepted_at": "2026-12-31T20:38:25.245990+00:00",
+   "final_at": "2026-12-31T20:38:26.693504Z",
+   "ordered_qty": 4.0,
+   "filled_qty": 4.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 2.9909,
+   "fill_vs_auction_bp": 2.9909,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 120.1746,
+   "fill_share_of_auction": 5.582787150657094e-06,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-ADP",
+   "symbol": "ADP",
+   "side": "sell",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.189388Z",
+   "accepted_at": "2026-12-31T20:38:25.189379+00:00",
+   "final_at": "2026-12-31T20:38:27.127991Z",
+   "ordered_qty": 11.0,
+   "filled_qty": 11.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 3.1377,
+   "fill_vs_auction_bp": -26.435,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 311.6923,
+   "fill_share_of_auction": 8.67156373520513e-06,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-GILD",
+   "symbol": "GILD",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.260237Z",
+   "accepted_at": "2026-12-31T20:38:25.260375+00:00",
+   "final_at": "2026-12-31T20:38:25.650128Z",
+   "ordered_qty": 22.0,
+   "filled_qty": 22.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 2.1375,
+   "fill_vs_auction_bp": -3.6621,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": -279.2533,
+   "fill_share_of_auction": 1.3318319954475561e-05,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-MRNA",
+   "symbol": "MRNA",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.273286Z",
+   "accepted_at": "2026-12-31T20:38:25.275195+00:00",
+   "final_at": "2026-12-31T20:38:26.68176Z",
+   "ordered_qty": 2.0,
+   "filled_qty": 2.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 8.0395,
+   "fill_vs_auction_bp": 7.2546,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 77.1995,
+   "fill_share_of_auction": 2.1419192881973823e-06,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-OKTA",
+   "symbol": "OKTA",
+   "side": "sell",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.200444Z",
+   "accepted_at": "2026-12-31T20:38:25.202087+00:00",
+   "final_at": "2026-12-31T20:38:25.682547Z",
+   "ordered_qty": 11.0,
+   "filled_qty": 11.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 6.0147,
+   "fill_vs_auction_bp": -10.8447,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 1.6046,
+   "fill_share_of_auction": 3.086021445043569e-05,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-P",
+   "symbol": "P",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.286773Z",
+   "accepted_at": "2026-12-31T20:38:25.288415+00:00",
+   "final_at": "2026-12-31T20:38:27.491006Z",
+   "ordered_qty": 18.0,
+   "filled_qty": 18.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 12.4615,
+   "fill_vs_auction_bp": 41.9056,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": -265.4741,
+   "fill_share_of_auction": 3.1039566825600744e-05,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-PLTR",
+   "symbol": "PLTR",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.302719Z",
+   "accepted_at": "2026-12-31T20:38:25.304496+00:00",
+   "final_at": "2026-12-31T20:38:28.183632Z",
+   "ordered_qty": 16.0,
+   "filled_qty": 16.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 7.571,
+   "fill_vs_auction_bp": 38.9475,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 9.9455,
+   "fill_share_of_auction": 7.29842769059958e-06,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-PTC",
+   "symbol": "PTC",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.318072Z",
+   "accepted_at": "2026-12-31T20:38:25.318838+00:00",
+   "final_at": "2026-12-31T20:38:26.671848Z",
+   "ordered_qty": 2.0,
+   "filled_qty": 2.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 0.5073,
+   "fill_vs_auction_bp": -0.5073,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 0.5073,
+   "fill_share_of_auction": 1.1420413990007137e-05,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-SN",
+   "symbol": "SN",
+   "side": "buy",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.329737Z",
+   "accepted_at": "2026-12-31T20:38:25.331375+00:00",
+   "final_at": "2026-12-31T20:38:26.343147Z",
+   "ordered_qty": 22.0,
+   "filled_qty": 22.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 4.1681,
+   "fill_vs_auction_bp": 12.9323,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": 232.7763,
+   "fill_share_of_auction": 0.00010070631749039856,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-VEEV",
+   "symbol": "VEEV",
+   "side": "sell",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.214189Z",
+   "accepted_at": "2026-12-31T20:38:25.217930+00:00",
+   "final_at": "2026-12-31T20:38:26.660778Z",
+   "ordered_qty": 24.0,
+   "filled_qty": 24.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": -0.3603,
+   "fill_vs_auction_bp": 2.1615,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": -277.5566,
+   "fill_share_of_auction": 0.00011769609886472304,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-WDAY",
+   "symbol": "WDAY",
+   "side": "sell",
+   "status": "filled",
+   "submitted_at": "2026-12-31T20:38:25.230284Z",
+   "accepted_at": "2026-12-31T20:38:25.232827+00:00",
+   "final_at": "2026-12-31T20:38:26.058252Z",
+   "ordered_qty": 22.0,
+   "filled_qty": 22.0,
+   "expired_qty": 0.0,
+   "reject_reason": null,
+   "fill_vs_tape_last_bp": 4.7673,
+   "fill_vs_auction_bp": -17.3196,
+   "next_open_vs_fill_bp": null,
+   "mid_to_fill_bp": -76.5973,
+   "fill_share_of_auction": 7.685508972831726e-05,
+   "gap_reasons": {
+    "next_open_vs_fill_bp": "next_session_not_closed"
+   }
+  }
+ ],
+ "dividends": [],
+ "fees": [
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "ACN",
+   "side": "buy",
+   "qty": 4.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.4682200000000001
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "ADP",
+   "side": "sell",
+   "qty": 10.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.593
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "ADP",
+   "side": "sell",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.1593
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "GILD",
+   "side": "buy",
+   "qty": 20.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.6378
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "GILD",
+   "side": "buy",
+   "qty": 2.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.16378
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "MRNA",
+   "side": "buy",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.1275975
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "MRNA",
+   "side": "buy",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.1275975
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "OKTA",
+   "side": "sell",
+   "qty": 10.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.2462
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "OKTA",
+   "side": "sell",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.12462000000000001
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "P",
+   "side": "buy",
+   "qty": 17.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.1610150000000001
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "P",
+   "side": "buy",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.06829500000000001
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "PLTR",
+   "side": "buy",
+   "qty": 15.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.5852
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "PLTR",
+   "side": "buy",
+   "qty": 1.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.10568000000000002
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "PTC",
+   "side": "buy",
+   "qty": 2.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.19713
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "SN",
+   "side": "buy",
+   "qty": 20.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 2.4002000000000003
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "SN",
+   "side": "buy",
+   "qty": 2.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.24002000000000004
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "VEEV",
+   "side": "sell",
+   "qty": 22.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 3.0528299999999997
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "VEEV",
+   "side": "sell",
+   "qty": 2.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.27753
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "WDAY",
+   "side": "sell",
+   "qty": 20.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 1.6773
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "WDAY",
+   "side": "sell",
+   "qty": 2.0,
+   "kind": "exec",
+   "fee_bp": 5.0,
+   "fee_usd": 0.16773
+  }
+ ],
+ "backtest_trades": [
+  {
+   "book": "mom_rot_ndx100",
+   "symbol": "ADP",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.017287823880465236,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.016287823880465235
+  },
+  {
+   "book": "mom_rot_ndx100",
+   "symbol": "WDAY",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.012946154568299617,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.011946154568299616
+  },
+  {
+   "book": "mom_rot_sp500",
+   "symbol": "OKTA",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.10188096739710994,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.10088096739710994
+  },
+  {
+   "book": "mom_rot_sp500",
+   "symbol": "VEEV",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.016738727961746136,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.015738727961746135
+  },
+  {
+   "book": "portfolio_core",
+   "symbol": "ADP",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.017287823880465236,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.016287823880465235
+  },
+  {
+   "book": "portfolio_core",
+   "symbol": "OKTA",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.10188096739710994,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.10088096739710994
+  },
+  {
+   "book": "portfolio_core",
+   "symbol": "VEEV",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.016738727961746136,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.015738727961746135
+  },
+  {
+   "book": "portfolio_core",
+   "symbol": "WDAY",
+   "entry_date": "2026-12-22",
+   "exit_date": "2026-12-31",
+   "gross_ret": 0.012946154568299617,
+   "cost_bps_per_side": 5.0,
+   "net_ret": 0.011946154568299616
+  }
+ ]
+}
