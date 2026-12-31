@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 80 | 4 |
+| Pre-registered follow-up tests | 81 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **322** | **5** |
+| **All entries** | **323** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -54,10 +54,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 128 |
+| Why it did not pass (main reason) | Tests, of 129 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 31 |
-| no edge before costs (`no_gross_edge`) | 21 |
+| no edge before costs (`no_gross_edge`) | 22 |
 | the return is the benchmark's (`benchmark_beta`) | 18 |
 | the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -422,7 +422,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 4 | 7 |  | 5 |  | 16 |
+| Sessions: overnight, last half hour, intraday momentum |  | 5 | 7 |  | 5 |  | 17 |
 | Calendar and flow effects |  | 5 | 10 |  | 13 |  | 28 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -608,6 +608,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `ma_band_true_cost` | What the desk's cost assumption did to rules on the four largest index funds, and the noi… | exploratory | 0.35 [-0.92, 1.35] Sharpe ratio of the band before costs since May 2024 (95% interval) | No verdict changes. A break at publication is suggested, not shown (a true ratio of 1.2 gives so poor a stret… | faded after the first sample |
 | `ef_close_limit` | Count: does a limit order in the closing auction catch the push of those who must trade t… | exploratory | 0.50 per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310) | The order cannot tell a push from a fall before the close. Closed before any return; the source's finding its… | needed a price nobody could trade at |
 | `mo_results_auction_short` | Shares down on bad results with heavy trading before the open, sold short in the opening… | exploratory | 26.50 [-2.50, 55.50] lead over like shares after 7 bp of cost, every day counted once, bp | Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from… | the sample cannot decide |
+| `mo_results_auction_short_later` | Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had… | pre-registered test | -30.30 [-53.70, -6.90] lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval) | AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money.… | no edge before costs |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 

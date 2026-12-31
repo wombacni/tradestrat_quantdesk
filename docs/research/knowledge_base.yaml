@@ -12500,8 +12500,9 @@ entries:
   failure_class: low_power
   trials: 47
   reopen_if: >-
-    Official NYSE auctions from 2022 on are in the store and the head opens a new idea with its own plan; the largest list may then be its only universe, marked as chosen from 16 rows. Not other settings, hours, lists or exits on 2017 to 2021.
+    Nothing: the years 2022 to 2026 have judged the rule (mo_results_auction_short_later). Not other settings, hours, lists or exits on 2017 to 2026.
   notes: >-
+    Refuted by the later years: read once on 2022 to 2026 the same rule lost 18.1% a year with a largest loss of 64%, -30 bp a case (mo_results_auction_short_later).
     Best of about 55 looks and cut by results after the first figure; the 45 bp from the first bar were known beforehand. A first run stopped itself at a check against the old record; cause: the old search (pressure/lib.py) dropped shares whose close of the same day was under 5 dollars,
     which made the old figure about 5 bp too low. Whether the shares could be borrowed is unknown. The S&P 500 and Nasdaq-100 row (50 a case, 62 a day) was one of 16 cuts seen afterwards. The trials are all rows of the log for this idea, counts and checks included.
     Recomputed blind with own code: 32.1 and 26.2, the same bars and words. Closest entries: ef_results_fall_short, ef_gap_auction, search_intraday.
@@ -12945,3 +12946,53 @@ entries:
   links:
     code: scripts/research/center/crypto/r09_look.py
     result: docs/research/center/departments/crypto/rounds/crypto-r09.md
+- id: mo_results_auction_short_later
+  title: Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had read
+  family: sessions
+  group: followups
+  status: preregistered
+  asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+  horizon: intraday
+  period: 2017-02-01 to 2021-12-31 (chose the rule); 2022-01-03 to 2026-12-11 (the read)
+  tested_on: '2026-12-31'
+  idea: >-
+    The rule of mo_results_auction_short unchanged: shares at least 0.75 of their daily swing down by 9:27 on results, with over 2% of a usual day's dollars traded before the bell, sold short in the opening auction, bought back in the closing auction, fully paid, ten places.
+  idea_source: mo_results_auction_short (round momentum-r08); the owner's order of 31 December 2026 to test it further
+  reason: Most holders sell only after the bell and over hours, so bad news goes on being sold. The years 2017 to 2021 chose the rule and could not judge it.
+  data: ext/alpaca_minutes, ext/us_panel, ext/sharadar (opening prices, a stand-in), ext/databento (auctions of the Nasdaq-100), ext/sec_fundamentals (results)
+  data_read:
+  - the rule on members of the day | 2017-02-01 to 2021-12-31 | rehearsal on known years, official auctions
+  - the rule on members of the day | 2022-01-03 to 2026-12-11 | the one locked read, 31 December 2026
+  locked_read: 2022-01-03 to 2026-12-11, once, 31 December 2026 (locked_reads.csv)
+  benchmark: like shares (same day, list, third of swing) over the same auctions for the lead; SPY for the account
+  headline:
+    metric: lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval)
+    value: -30.3
+    lo: -53.7
+    hi: -6.9
+  plain: Selling shares short at the opening after bad results lost 18% a year from 2022 to 2026, while the S&P 500 fund gained 10%. The gain of 2017 to 2021 did not carry over.
+  result: >-
+    Read: 2,981 cases on 859 days, lead -30.3 bp a case (error 11.9) and -41.7 a day (error 14.6); before cost and deduction -9.5 and -20.8. Account of 25,000 dollars, fully paid, -18.1% a year, largest loss 64.1%, at twice the cost -21.4% and 70.7%; years -15, -24, -10, 2, -37%. SPY +9.8% a year, largest loss 24.5%.
+    2017 to 2021, official auctions: 32.1 and 26.5 bp, 11.8% a year, largest loss 28.6%.
+  verdict: >-
+    AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money. Nothing was left before costs either, so neither the cost nor the deduction for the stand-in prices decides it. Luck in the years that chose the rule or an effect that has gone: that cannot be told.
+  failure_class: no_gross_edge
+  trials: 48
+  config: config/research/mo_results_auction_short_later.yaml
+  reopen_if: >-
+    Nothing on these shares and hours. The opposite trade (buying them at the opening) was seen on the years that judged the rule and is no find; it would need years to come and a reason of its own.
+  notes: >-
+    Recomputed with own code, the same to the last digit. From 2022 on official auctions are stored for the Nasdaq-100 only (638 cases); for the rest a bought opening stands in, 20 bp taken off New York and 11 off Nasdaq cases as measured on 2017 to 2021. The chance to confirm an effect as large as before was 42 in 100, to call it against at no effect 59.
+    Borrowing is not charged and not known. Large companies alone were not computed. The trials are the 47 rows of mo_results_auction_short and this read. Closest entries: mo_results_auction_short, ef_results_fall_short, ef_gap_auction.
+  sources:
+  - docs/research/next-level/results/mo_results_auction_short_later/RESULT.md
+  - docs/research/next-level/results/mo_results_auction_short_later/result.json
+  - docs/research/next-level/prereg/mo_results_auction_short_later.md
+  - docs/research/center/departments/momentum/rounds/momentum-r10.md
+  - docs/research/center/departments/momentum/notes/momentum-r10_read.txt
+  - docs/research/center/departments/momentum/notes/momentum-r10_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r10_skeptic.md
+  links:
+    code: scripts/research/center/momentum/r10_read.py
+    prereg: docs/research/next-level/prereg/mo_results_auction_short_later.md
+    result: docs/research/next-level/results/mo_results_auction_short_later/RESULT.md

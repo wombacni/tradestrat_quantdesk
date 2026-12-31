@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py mo_results_auction_short_later",
+ "data_source": "ext/alpaca_minutes, ext/us_panel, ext/sharadar (opening prices, a stand-in), ext/databento (auctions of the Nasdaq-100), ext/sec_fundamentals (results)",
+ "run_date": "2026-12-31",
+ "universe": "US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included",
+ "candidate": "mo_results_auction_short_later",
+ "known_biases": [
+  "The years to 2021 chose the rule, the best of about 55 looks; 2020 alone made most of their gain.",
+  "From 2022 on the opening price is a stand-in for four cases in five, with 20 bp (New York) or 11 bp (Nasdaq) taken off. Without that the later years lose as well.",
+  "No fee for borrowing the shares is charged. The account holds nothing over night and is credited no interest."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/mo_results_auction_short_later.md",
+ "result": "docs/research/next-level/results/mo_results_auction_short_later/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

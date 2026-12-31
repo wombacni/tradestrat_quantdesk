@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 10 (head, 31 December 2026): the department rests.** The short sale after bad results, read once on 2022 to 2026 by the owner's order: AGAINST. -18.1% a year, largest loss 64%, no lead before costs (`mo_results_auction_short_later`). Closed for these shares and hours, in both directions.
+
 **Round 10 (head, 31 December 2026): the rule of round 8 on the years nobody has read, by the owner's order** (Telegram, 31 December, 19:25: 11.9% a year with a largest loss of 29% does not sound uninteresting, test it further; the large companies alone stay out for now).
 
 *What changes:* after round 8 I had written that 2022 to 2026 stay closed for this rule, because bar 1 was missed and the official auctions are not in the store. The owner's order lifts that. No figure from those years has been seen by anybody, so nothing is chosen by it; that the order came after the result of 2017 to 2021 stands on the page.

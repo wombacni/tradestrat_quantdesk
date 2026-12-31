@@ -169,6 +169,18 @@ export const NOTES = {
     why: "With the first perpetual, people who think a coin too dear can bet against it for the first time.",
     risks: "Two bets in three won, but a few coins nearly doubled, and those losses ate the gains.",
   },
+  mo_results_auction_short_later: {
+    summary: "Sells shares short at the opening on the morning after bad results, when they have already fallen on heavy trading before the bell, and buys them back at the close.",
+    steps: [
+      "At 9:27 New York time it looks for shares with results since the last close that stand at least 0.75 of their usual daily move lower.",
+      "More than 2% of a usual day's trading must have been done before the bell.",
+      "The share is sold short in the opening auction and bought back in the closing auction of the same day.",
+      "Up to ten places, a tenth of the account each, fully paid; on fuller days the places are smaller.",
+      "Full result: docs/research/next-level/results/mo_results_auction_short_later/RESULT.md.",
+    ],
+    why: "Many holders sell only after the bell and over hours, so bad news might go on being sold through the day.",
+    risks: "It worked from 2017 to 2021 and lost 64% of its top from 2022 on. A share that jumps has no upper limit, and whether it can be borrowed is not known beforehand.",
+  },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
     steps: [

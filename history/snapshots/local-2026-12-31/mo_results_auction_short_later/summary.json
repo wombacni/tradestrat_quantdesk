@@ -1,0 +1,67 @@
+{
+ "id": "mo_results_auction_short_later",
+ "name": "Bad results sold short at the opening",
+ "verdict": "inconclusive",
+ "verdict_text": "Selling shares short at the opening after bad results lost 18% a year from 2022 to 2026, while the S&P 500 fund gained 10%. The gain of 2017 to 2021 did not carry over. The 95% range is above zero, but the deflated Sharpe is below 0.95, and the later years do not confirm it.",
+ "metric": "sharpe",
+ "point": 0.9681980249157905,
+ "lo": 0.0028404483817397646,
+ "hi": 1.9630497271523837,
+ "double_cost": 0.7417722453648895,
+ "deflated_sharpe": 0.4542996813820505,
+ "n_trials": 48,
+ "period": [
+  "2017-02-01",
+  "2021-12-31"
+ ],
+ "source": "ext/alpaca_minutes, ext/us_panel, ext/sharadar (opening prices, a stand-in), ext/databento (auctions of the Nasdaq-100), ext/sec_fundamentals (results)",
+ "run_date": "2026-12-31",
+ "universe": "US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included",
+ "benchmark": "SPY",
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "The years to 2021 chose the rule, the best of about 55 looks; 2020 alone made most of their gain.",
+  "From 2022 on the opening price is a stand-in for four cases in five, with 20 bp (New York) or 11 bp (Nasdaq) taken off. Without that the later years lose as well.",
+  "No fee for borrowing the shares is charged. The account holds nothing over night and is credited no interest."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 0.9681980249157905,
+ "total_sharpe": 1.0676106557127079,
+ "alpha_ann": 0.11757453015374808,
+ "alpha_t": 2.252492930237864,
+ "beta": -0.061187473193355116,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "sessions",
+ "result_doc": "docs/research/next-level/results/mo_results_auction_short_later/RESULT.md",
+ "holdout": {
+  "period": [
+   "2022-01-03",
+   "2026-12-11"
+  ],
+  "point": -1.390346153001185,
+  "lo": -2.26436210532019,
+  "hi": -0.5759600533265712,
+  "double_cost": -1.6410796620386572,
+  "excess_sharpe": -1.390346153001185,
+  "total_sharpe": -1.141649393445042,
+  "alpha_ann": -0.21502132951556516,
+  "alpha_t": -2.8858002116138493,
+  "beta": -0.17472286865792755,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-31",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it lost 18% a year from 2022 to 2026 with a largest loss of 64%, and nothing was left before costs either."
+ }
+}

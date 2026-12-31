@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**31 December 2026, 20:10: `momentum-r10` read (by others), AGAINST, closed. The last papers are written and handed in; nothing runs, nothing committed by the department.**
+- Result page and `result.json`: `next-level/results/mo_results_auction_short_later/`. Draft `entries/mo_results_auction_short_later.yaml`; wording for the older entry `entries/mo_results_auction_short_change.yaml.txt`.
+- Record written: `history/snapshots/local-2026-12-31/mo_results_auction_short_later/`, a row in `history/lab_log.csv`, lines in `config/research_records.yaml`, `config/audit_verdicts.yaml`, `site/assets/strategy-notes.js`; daily series only in the private clone, `records/local-2026-12-31/mo_results_auction_short_later/`. Made by `scripts/research/center/momentum/r10_record.py`.
+- **Next step (head):** entry into `knowledge_base.yaml`, `render`, tests (green in a copy with the draft in place), private clone first, then commit here.
+
 **31 December 2026, evening: round `momentum-r10` finished as ordered (plan and program, NOT the read) and handed in for the freeze. Nothing runs, nothing committed by the department since 945651ba.**
 - **No return of 2022 or later was computed by anybody of rounds 8 and 10;** 2,981 cases on 859 days and their sources were counted. This holds on: whoever worked on rounds 8 or 10 does not run `--read`.
 - Plan `next-level/prereg/mo_results_auction_short_later.md` (valid, not frozen), settings `config/research/mo_results_auction_short_later.yaml`, page `rounds/momentum-r10.md` (three points for the head at its end).
@@ -96,6 +101,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 20:10, lead of r10: result page, entry, record and drafts written after the read (AGAINST); handed in.
 - 2026-12-31 evening, lead of r10: skeptic answered (ten points in), lock rebuilt, rehearsal and odds repeated; handed in for the freeze.
 - 2026-12-31 19:05 UTC, lead of r10: plan, lock, program, rehearsal, leans, odds; skeptic started.
 - 2026-12-31 15:55 UTC, lead of r08: released run done once, stopped at bar 1, recomputed blind (agrees), attacked (stands), written up; handed in.

@@ -103,6 +103,17 @@ records:
       - "One coin in ten nearly doubled within the week and took the whole stake. Largest loss 59% in 2025 and 2026, fully paid."
       - "The years to 2024 chose the idea; one week of November 2024 carried three quarters of their gain."
       - "The stakes are fixed and not adjusted to gains and losses: about 9,000 dollars would have had to be paid in on top of 25,000 to keep five places full."
+  mo_results_auction_short_later:
+    name: "Bad results sold short at the opening"
+    files: [center/mo_r10/record.parquet]
+    split: ["2017-02-01", "2021-12-31", "2022-01-03", "2026-12-11"]
+    check: [0.97, -1.39]
+    benchmark: SPY
+    run: local-2026-12-31
+    caveats:
+      - "The years to 2021 chose the rule, the best of about 55 looks; 2020 alone made most of their gain."
+      - "From 2022 on the opening price is a stand-in for four cases in five, with 20 bp (New York) or 11 bp (Nasdaq) taken off. Without that the later years lose as well."
+      - "No fee for borrowing the shares is charged. The account holds nothing over night and is credited no interest."
   ef_gap_auction:
     name: "Orders in the opening auction against an overnight move"
     files: [center/ef_gap_auction/daily_plan.csv]

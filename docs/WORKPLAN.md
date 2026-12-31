@@ -172,7 +172,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 19 | Open, left as it is by the owner's decision of 29 December 2026; to be taken up with the next clean-up or check of the data layer |
 | 20 | Open, found on 30 December 2026: for the owner after his return |
 | 21 | Open, found on 30 December 2026: for the owner after his return |
-| 22 | Put aside by the owner on 31 December 2026 (he expects a smaller effect among large companies). The rule for all shares is tested on 2022 to 2026 on his order: `momentum-r10` |
+| 22 | Put aside by the owner on 31 December 2026 (he expects a smaller effect among large companies). The rule for all shares was then read on 2022 to 2026 on his order and lost 18% a year (`mo_results_auction_short_later`); the head advises to leave this one |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
