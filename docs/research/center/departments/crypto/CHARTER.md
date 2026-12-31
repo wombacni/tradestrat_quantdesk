@@ -11,6 +11,18 @@
 
 ## Current direction
 
+**Round 10 (head, 31 December 2026, night): the low bid. Be the one who stands there.** From the forum ([`DECISION.md`](../../forum-2026-12-31/DECISION.md), contributions 1 and 2, second round r2_1 and r2_2). Trader and insurer came to it alone and agreed on one design. Nearest on record, and different: `co39` and `cr_fall_goes_on` (acted after the fall, held for days), `cr_forced_map` (where forced sales sit), `ef_resting_bid` (shares), `ef_close_limit`.
+
+1. **The design, fixed by the two:** each full hour a bid 15% under the close of the five-minute bar that ended five minutes before the hour, untouched for 60 minutes; 25 bids of 1,000 dollars on perpetuals with at least 5 million dollars in the 24 hours before, drawn by lot, never more bids than money. Sold four hours after the end of the bar that filled it.
+2. **A fill counts only if** a low at least 0.5% under the bid comes, the bar traded 100 times the stake, no standstill. Price paid: the bid. Cost 0.15% in and out, 1% more in hours with over 50 fills.
+3. **One figure:** the mean per event (fills within 24 hours are one event), after cost. 2021 and 2022 first, then 2023 and 2024 unchanged. Dead if the mean is under 1% in either half, if nothing is left without the five best events, or if Bitcoin bought at the same minute did as well.
+4. **Two splits, named now, decide nothing by themselves:** out of step with the coin's spot price or not (trader); more than 50 coins falling in that hour or fewer than 4 (insurer: of lone falls 13 in 100 contracts ended within a month, of crowd falls 0.3). Known at the end of the fill bar only.
+5. **Then the truth of the fill,** if and only if 3 is passed: single trades of 20 crowd hours and 20 lone hours from the open archive. Did trades go through the bid, for how long, how many dollars, when did the exchange stand still? Dead if under half of the five-minute fills are real.
+6. **Money:** 25,000 dollars lying ready the whole time; a year, largest loss, the worst event, a coin that goes to zero, half the account filled at once. Beside it what the same money earns in bills.
+7. **Years:** 2021 to 2024; 2025 and 2026 (with 10 October 2025) closed and the judge, on the head's written order behind a frozen plan.
+
+*By the new rule 7 of the handbook the look is allowed without a gate of power; the design stands before it, the skeptic comes first, the program runs once.*
+
 **After round 9 (head, 31 December 2026): the department rests.** Around a large funding payment the price gives back 86% of it (79 to 94%), too much to pay 15 bp of cost: -4 bp a case for whoever collects it, -23 for whoever buys after it (`cr_funding_minute`, 1,641 cases, 2021 to 2023). 2024 unread. Reopen only with measured fills of resting orders in these minutes or a round trip under 11 bp.
 
 **Round 9 (head, 31 December 2026): the minute in which funding is paid.** The owner asked for new topics. Searched first: `funding` with minute, settle, payment, moment, stamp, capture, `ex funding`, `funding arbitrage`. On record are funding as a sign over days (`crypto_map` B4, `coin_neutral`), carry over weeks (`coin_premia`, `cr_two_venues`) and the stamps as book-keeping. **Nobody asked what the price does around the payment itself**; one scout's line in `events_flow-r06` (practitioners, no method) is all there is.

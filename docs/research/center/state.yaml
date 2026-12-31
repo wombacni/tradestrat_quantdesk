@@ -443,3 +443,11 @@ rounds:
     cases a year that are well dated, tied to a listed company and large enough; nearest are patent decisions of
     the Federal Circuit, 63 a year that could matter.'
   closed: '2026-12-31T20:16:18+00:00'
+- id: crypto-r10
+  department: crypto
+  stage: scouting
+  started: '2026-12-31T20:32:19+00:00'
+- id: models-r10
+  department: models
+  stage: scouting
+  started: '2026-12-31T20:32:19+00:00'

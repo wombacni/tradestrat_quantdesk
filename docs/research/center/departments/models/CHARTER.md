@@ -10,6 +10,16 @@
 
 ## Current direction
 
+**Round 10 (head, 31 December 2026, night): is our own door too narrow?** From the forum (critic, [`6_critic.md`](../../forum-2026-12-31/6_critic.md), `r2_6.md`; [`DECISION.md`](../../forum-2026-12-31/DECISION.md)). Of 132 idea cards 100 were rejected, most of them by a count or by the head's estimate, without ever meeting a price. Nobody knows how many of them were good.
+
+1. **The urn, by rule and before the draw:** all rejected cards that (a) state a rule somebody could trade, (b) can be looked at with data in the store on open years this rule has never read, (c) are not of the owner's closed lines or dropped by him, (d) were not already refuted by a return. List who falls out and why.
+2. **The lot:** twelve cards, drawn by a seed that nobody chose (the SHA-256 of the commit that holds the urn). Reserves in order of the draw, for a card that turns out impossible for want of data; "I expect nothing" is no such reason.
+3. **One look each:** the simplest faithful form of the card, on one page of five lines written before any of the twelve is run; open years only; cost as measured; against the comparison that hurts named on the card. A pass: after cost above zero at one-sided 5%, and above its comparison.
+4. **The answer is the number of passes.** With nothing in the urn 0.6 pass on average, two or more in 12 of 100 cases, four or more in fewer than 1. Say beforehand what 0 to 1, 2 to 3 and 4 or more mean for the door. Show also the mean of the twelve ratios with its error: the whole lot is the claim, not the best.
+5. **A pass is no strategy.** It gets a small equal ticket in the proposal that follows, and its closed years stay closed.
+
+*Economy:* the looks are rough and quick, one program per family of data; a checker recomputes the passes and two of the others. Heavy work ends on 1 January, 11:30 UTC, and may go on after the January fit.
+
 **After round 9 (head, 31 December 2026): the department rests.** Twelve of our own near misses on US shares held together in one fully paid account: 2 points a year above T-bills at the full saved size, -0.8 at half, seen in 4 of 100 cases (`ml_small_occasions`). Cost and short interest do not halve with the gain. No further pool of rejected rules.
 
 **Round 9 (head, 31 December 2026): one account filled from many small occasions.** Searched first: `near miss`, `weak edges`, `held together`, `sleeves`, `combination`, `independent bets`. On record: books of whole strategies (`portfolio_multi`, `audit_combinations`, `x_rebuilt_books`, `search_portfolio`: nothing beats its best part), 175 published signals (`ml_signal_crowd`: calmer, no better paid), eight signals on futures. **Never asked:** our own rules on single cases in US shares that failed one by one because each was too weak to be shown.
