@@ -1,0 +1,16 @@
+id: ef_halt_small
+department: events_flow
+title: The same after pauses of all US shares, small ones included
+thesis: In small shares pauses are frequent enough to be judged; if any of them is pressure it should show there.
+who_pays: Small buyers who chase a share and are stopped out; but the figures at hand say the fall goes on, so the buyer would pay.
+source: >
+  Vortex Capital Group, 2 October 2026 (a firm that sells trading accounts, read through a page summary, no code): 10,475 pauses after falls 2024 to 2026, middle price 5.18 dollars; reopening 2.86% under the last trade, 0.68% lower again after 15 minutes, spread
+  there and back 1.93% in the middle. Operators' report for 2021: about 15 pauses a day in shares of the second group over 3 dollars.
+nearest: [ef_halt_reopen, IS12]
+new: The universe; nothing else.
+data: Not in the store; minute bars of some 4,000 further names, vanished ones included, would be needed. Enough cases to decide, but the sign found so far is against the buyer, and the seller's side needs a loan and pays the spread on the way out.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; the only figures say the fall goes on, the spread there and back is 1.9%, and the bars of some 4,000 names are missing.
+kb:
+date: 2026-12-31

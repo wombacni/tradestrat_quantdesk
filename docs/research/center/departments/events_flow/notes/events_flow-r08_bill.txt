@@ -1,0 +1,34 @@
+prices of the way out found: 1.0 of the pauses, 1.0 of the comparison
+
+1. SCATTER to the closing auction (random sign a day), error of the mean by day, chance in 100 to see 25 / 50 / 100 / 200 bp after costs (one-sided 5%)
+  all, first of the day              n   221 days   73  swing of a case  1586 bp, middle size  703; error by case   217, by day   140; chance by case [6, 8, 12, 23] by day [7, 10, 18, 41]
+  outside Feb-Apr 2020, first        n    57 days   49  swing of a case  1618 bp, middle size  635; error by case   239, by day   198; chance by case [6, 8, 11, 21] by day [6, 8, 13, 26]
+    of these no filing known         n    51 days   43  swing of a case  1641 bp, middle size  635; error by case   258, by day   211; chance by case [6, 7, 10, 19] by day [6, 8, 12, 24]
+    of these filing known            n     6 days    6  swing of a case  1413 bp, middle size  721; error by case   577, by day   577; chance by case [5, 6, 7, 10] by day [5, 6, 7, 10]
+  outside, S&P 500 and Nasdaq-100    n    26 days   23  swing of a case   886 bp, middle size  436; error by case   211, by day   177; chance by case [6, 8, 12, 24] by day [7, 9, 14, 30]
+  outside, S&P 400 and 600           n    31 days   29  swing of a case  2039 bp, middle size  877; error by case   388, by day   373; chance by case [6, 6, 8, 13] by day [6, 7, 8, 13]
+  outside, every pause               n   101 days   49  swing of a case  2008 bp, middle size 1055; error by case   291, by day   163; chance by case [6, 7, 10, 17] by day [7, 9, 15, 34]
+  comparison outside                 n  3009 days  890  swing   646 bp; error by case    19, by day    15
+  comparison spring 2020             n  3530 days   57  swing   939 bp; error by case   108, by day    53
+
+2. COST there and back, bp, model of ef_gap_auction (floor 7), and the order against the reopening
+  usual trade a day, million dollars, 10/50/90%: [17.0, 141.0, 1642.0] ; dollars in the reopening bar, thousand, 5/25/50%: [1256.0, 6256.0, 14269.0]
+  2500: once 7.2, twice 14.4; order as part of the reopening bar, middle 0.02%, 95th 0.2%
+  5000: once 7.7, twice 15.3; order as part of the reopening bar, middle 0.04%, 95th 0.4%
+
+3. MONEY on 25,000 dollars, fully paid, out the same evening
+  5 places of 5000, with spring 2020 :   25.6 trades a year; % of the account a year at 25 / 50 / 100 / 200 bp a case after costs: [1.28, 2.56, 5.12, 10.24]
+  5 places of 5000, without          :    9.0 trades a year; % of the account a year at 25 / 50 / 100 / 200 bp a case after costs: [0.45, 0.9, 1.8, 3.6]
+  10 places of 2500, with spring 2020 :   35.0 trades a year; % of the account a year at 25 / 50 / 100 / 200 bp a case after costs: [0.88, 1.75, 3.5, 7.0]
+  10 places of 2500, without          :    9.0 trades a year; % of the account a year at 25 / 50 / 100 / 200 bp a case after costs: [0.22, 0.45, 0.9, 1.8]
+
+4. LARGEST LOSS to expect if nothing is earned but the swing is as seen: 2,000 paths with new random signs a day, % of the account, middle and 95th of the paths
+  5 places of 5000: 31.2%, 63.6%; largest single day (either way) 15.6%
+  10 places of 2500: 25.5%, 55.5%; largest single day (either way) 18.0%
+
+5. COULD ANY SAMPLE DECIDE IT? arithmetic from the error by day outside spring 2020 (first of the share that day)
+  2016 to 2021 as counted                          49 days, error  198 bp, chance for 25 / 50 / 100 / 200 bp [6, 8, 13, 26]
+  with 2022 to 2026 (114 days more, any price)    163 days, error  109 bp, chance for 25 / 50 / 100 / 200 bp [8, 12, 23, 58]
+  days needed for 60 chances in 100 at 50 bp: 2,781; there are about 8 a year
+  days needed for 60 chances in 100 at 100 bp: 695; there are about 8 a year
+  days needed for 60 chances in 100 at 200 bp: 174; there are about 8 a year

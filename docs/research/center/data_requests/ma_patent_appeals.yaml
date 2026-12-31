@@ -1,0 +1,14 @@
+id: ma_patent_appeals
+department: masters
+source: United States Court of Appeals for the Federal Circuit
+url: https://www.cafc.uscourts.gov/home/case-information/opinions-orders/
+terms: >-
+  robots.txt read 31 Dec 2026, "Disallow:" empty. No account, no key. The list page states no rule on programs; a separate terms page was not found. Decisions of the court are works of the government, free of copyright.
+size_gb: 1.5     # upper bound: list 3 MB; about 5,500 files of patent decisions 2010 to 2021 at 0.2 MB (guess), one every 5 seconds
+needed_for: [ma_patent_appeals]
+point_in_time: release day in the list, no hour; the page says 8:30 to 11:00 with posting soon after. Corrections stand as own rows ("ERRATA"). Whether old release days were ever changed is not settled.
+dead_names: yes, parties stand as they were named that day; the tie to the share of that year must be made by hand or from the Sharadar list with vanished companies
+second_source: the government printer (govinfo.gov) carries decisions of the court with their dates; whether these files are open without a key was not checked
+status: refused
+decision: "Head, 31 Dec 2026: refused with the card; point 4 fails, the history is too short for the few cases that matter."
+date: 2026-12-31

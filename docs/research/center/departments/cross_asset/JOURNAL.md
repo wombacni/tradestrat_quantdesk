@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**`cross_asset-r08`, stage `testing`, result handed in (31 Dec 2026). Waits for the head; nothing runs.**
+`ca_pay_day`: one look on October 2019 to 2021, run once on commit 04a568f5: MISS, all six rules, -0.4 bp after cost (error 7.6). Checker agrees, skeptic "stands with these limits". Page from "Result of the look" on; draft entry `entries/ca_pay_day.yaml`; card stands at `in_test`.
+**For the head:** entry into the knowledge base, card to `tested` with `kb: ca_pay_day`, `eatonvance.com` is on the closed list, close. 2022 to 2026 unread. Never run `pay_day.py run` again.
+The two other cards are rejected. The list of 82 rule-bound events is `notes/cross_asset-r08_list.md`; look there before proposing one.
+
+Before that (round 7):
+
 **`cross_asset-r07`, stage `scouting`, handed in (31 Dec 2026). Waits for the head; nothing runs, nobody was started.**
 Page `rounds/cross_asset-r07.md`, card `ideas/ca_korea_arrival.yaml` (figures added, status untouched), notes `cross_asset-r07_{counts,chances,sources}.txt`, code `r07_{sources,count,scatter,chances}.py`, three rows in `trials.csv`, `www.upbit.com` added to `CLOSED_SITES.md`.
 Nothing reaches the bar: the Korean rule 33 of 100 at half size after three years (60 needed), nearest miss `cr_delisting_short` 52 (closed by `crypto-r01`). No plan proposed, no return of 2025 or 2026 read.
@@ -48,6 +55,11 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead of round 8: the look run once, miss; checker agrees, skeptic heard; page, draft entry, rows; handed in. Next: head closes.
+- 31 Dec 2026, 19:43 UTC, lead of round 8: skeptic back, four mends, 27 tests, dry run on scrambled signs. Next: head's freeze.
+- 31 Dec 2026, 19:35 UTC, lead of round 8: gate 1 passed for ca_pay_day; plan, program, 16 tests written. Next: skeptic.
+- 31 Dec 2026, lead of round 8: scout back, counts, pay day found, three cards, page, rows; handed in. Next: head's answer.
+- 31 Dec 2026, 19:15 UTC, lead of round 8: handbook, charter, cycles, r09 read; memory searched with some 90 words; page and list opened. Next: scout, counts.
 - 31 Dec 2026, lead of round 7: counts, scatter, sources, three other lines, table of chances, page, card, rows; handed in. Next: head's answer.
 - 31 Dec 2026, 01:16 UTC, lead of round 7: handbook, charter, r01, plans read; memory searched; page opened. Next: counts, sources.
 - 31 Dec 2026, lead of round 6: memory, sources, coverage, links, cost rule, arithmetic; stop line on money crossed; page, card, rows; handed in. Next: head's answer.

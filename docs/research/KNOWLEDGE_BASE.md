@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 81 | 4 |
+| Pre-registered follow-up tests | 83 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **323** | **5** |
+| **All entries** | **325** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -422,8 +422,8 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 5 | 7 |  | 5 |  | 17 |
-| Calendar and flow effects |  | 5 | 10 |  | 13 |  | 28 |
+| Sessions: overnight, last half hour, intraday momentum |  | 5 | 8 |  | 5 |  | 18 |
+| Calendar and flow effects |  | 5 | 11 |  | 13 |  | 29 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
@@ -609,6 +609,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `ef_close_limit` | Count: does a limit order in the closing auction catch the push of those who must trade t… | exploratory | 0.50 per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310) | The order cannot tell a push from a fall before the close. Closed before any return; the source's finding its… | needed a price nobody could trade at |
 | `mo_results_auction_short` | Shares down on bad results with heavy trading before the open, sold short in the opening… | exploratory | 26.50 [-2.50, 55.50] lead over like shares after 7 bp of cost, every day counted once, bp | Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from… | the sample cannot decide |
 | `mo_results_auction_short_later` | Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had… | pre-registered test | -30.30 [-53.70, -6.90] lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval) | AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money.… | no edge before costs |
+| `ef_halt_reopen` | Count: how often does the exchange pause a falling share for five minutes, and could a ru… | exploratory | 49.00 days with a pause after a fall, 2016 to 2021 without February to April 2020 (101 pauses; 300 on 100 days were asked for) | Not decidable in large and middle-sized shares, now or with the later years. Closed before any return. | the sample cannot decide |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 
@@ -631,6 +632,7 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `ef_expiry_friday` | Bitcoin after the weekly option expiry, every Friday from 08:05 to 09:30 UTC | exploratory | 9.66 [-7.80, 27.20] look D in 2024, mean a Friday before costs, bp (range 95%); 11 were asked | Not met: the calendar form is closed. What was measured in 2024 is no larger than the cost, and a few single… | costs take it |
 | `ma_week_a_year_ago` | Shares that fell in the same week a year ago, bought and sold at the close, held five ses… | exploratory | -7.60 [-15.60, 0.40] lead over like shares in five sessions before costs, bp, both spans together | Dropped, all five conditions fixed before the look missed. Not of the size once seen; half of that size is ex… | chosen with hindsight |
 | `cr_funding_minute` | Coin perpetuals in the minutes in which shorts pay a large funding rate: hold through the… | exploratory | 86.00 [79.00, 94.00] share of the payment that the price gives back between 5 minutes before and 1 minute after, percent (range 5 to 95%) | Dropped, both forms. Form 1 missed five of six rules fixed beforehand: the price gives back too much to pay t… | costs take it |
+| `ca_pay_day` | High dividend shares held for the one day on which the dividend is paid out and reinvested | exploratory | -0.40 [-12.80, 12.10] lead over like shares on the pay day after costs, bp a case (range 5 to 95%, errors by day) | Dropped: all six rules fixed beforehand were missed. For this group more than 12 bp after cost (15 with days… | no edge before costs |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 

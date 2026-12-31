@@ -22,7 +22,9 @@ change and why, what the owner has to decide.
 4. **Look into `reopen_if` before looking for something new:** the bought prices had met the condition of several entries; `momentum-r09` came from there.
 5. **A good question has many cases, a large amount a case against its cost, and a holding time of minutes or days.** The payment of funding (`crypto-r09`) is the first of this kind since the week ranking; found by asking what in the data we hold is only used as book-keeping.
 
-**Closed after this look was written:** `momentum-r09`, seven momentum records on the prices with every vanished company. Both paper books beat their fund with losses of about 60%, within chance; the five names of the S&P 500 made 19.1% a year on the month's last day and 13.4% over all days.
+**Thirty-three rounds closed by 21:30 on 31 December; no round open.** `events_flow-r08`: large shares are paused by the exchange after a fall on eight days a year, too few to judge. `masters-r09`: 66 public registers walked, none passes. With `cross_asset-r08` (82 rule-bound events) both halves are listed now: what everybody knows beforehand and what an office publishes without warning.
+
+**Closed after this look was written, all on 31 December:** `crypto-r09`, the funding payment: the price gives back 86% of it, nothing left after cost. `momentum-r10`, the short sale after bad results on 2022 to 2026 by the owner's order: AGAINST, -18.1% a year, largest loss 64%. `cross_asset-r08`, 82 rule-bound events listed, the one that passed (dividend pay day) is empty after cost. `momentum-r09`, seven momentum records on the prices with every vanished company. Both paper books beat their fund with losses of about 60%, within chance; the five names of the S&P 500 made 19.1% a year on the month's last day and 13.4% over all days.
 
 **Looked at by the head on the same day and not started**
 
@@ -30,6 +32,7 @@ change and why, what the owner has to decide.
 |---|---|
 | Shares before their dividend day (buyers who want the dividend push the price, it falls back after) | the month of the dividend gave -3 bp here (`ev11`); the days before the ex-day were never asked apart, but by the head's judgement half of the published size does not pay two auctions; one study finds 1.8% in the 45 days before in Germany (search summary), where prices of vanished companies are missing (`DE05`) |
 | Research spending against market value (`US12`) | leans on technology; inside the sector 1 to 2 points, no accounts before 2009 |
+| Tokens traded only on chain (Uniswap and the like; every trade is public) | a study of 4,990 pairs tried 15 strategies: most fail at fees and slippage, the middle token lost 18.5%, the best-ranked group too (Gatto and others, news summary only); a round trip costs 0.6 to 2% there by the head's estimate |
 | Cash profit among calm small companies (`US23`) | the best row of that search, but it belongs to the line of small-company quality, which the owner closed |
 
 ## Cycle 4, second look: 31 December 2026, twenty-two rounds closed

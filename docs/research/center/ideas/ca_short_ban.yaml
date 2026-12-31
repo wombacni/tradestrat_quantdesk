@@ -1,0 +1,19 @@
+id: ca_short_ban
+department: cross_asset
+title: Bought when a share has fallen 10% and short sellers may no longer hit the bid
+thesis: >-
+  From the second a share is 10% under yesterday's close, short sales at the bid are banned for that day and the next (Rule 201). Bought two minutes later, sold in the closing auction. Judged against shares that stopped at 9 to 10%.
+who_pays: Short sellers who must wait for a buyer at a higher price; the price is said to be freed of their push.
+source: >-
+  Barardehi, Bird, Karolyi, Ruchti, OFR working paper 23-08 (read in part), March 2011 to March 2013: 35 bp a day higher while the ban is on, 66 a case, short volume 8% lower, nothing given back at its end. Before costs. Older studies find little; no figure after 2015.
+nearest: [ef_results_fall_short, mo_results_auction_short, ef_gap_auction]
+new: The ban itself as the event, with the shares just above the line beside it. Never asked here.
+data: >-
+  Counted: 1,784 to 4,485 triggers in a normal year, 12,203 in 2021, 20,311 in 2020 (half of them on ten days). S&P 1500 by the minute 2017 to 2021: 16,142 triggers and 4,962 near misses. Error from entry to the close 14 bp without spring 2020, 39 with it.
+  Cost about 20 bp in the session (assumed; spreads right after a fall of 10% are wider). Chance after cost 28 in 100 at 35 bp, 3 at half. Money at five places: 25% a year at the full size, -4% at half; largest loss above half the account in the middle case.
+  Against it in our own store: ef_results_fall_short, shares down a tenth on results went on falling by 72 bp from 10:01 to the close although the ban was on.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; the cost takes more than half of the published size, half of it would be seen in 3 of 100 cases.
+kb:
+date: 2026-12-31

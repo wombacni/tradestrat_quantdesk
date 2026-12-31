@@ -1,0 +1,26 @@
+shares from USD 5 and USD 5 million a day
+      trigger  days  ten busiest days  near miss  adv_mn
+day                                                     
+2011     3663   208              1941       1626    22.6
+2012     1784   245               280        587    20.6
+2013     1791   249               315        612    16.9
+2014     3166   249               629       1163    19.8
+2015     4485   252              1260       1560    20.2
+2016     4237   251              1071       1637    20.3
+2017     2579   251               357        825    17.8
+2018     4329   251               596       1578    19.9
+2019     3246   251               443       1153    19.1
+2020    20311   253             10948       5528    30.7
+2021    12203   252              2878       4374    29.3
+
+== trigger, with minute bars, 2017 to 2021: 16142 cases, 1809 shares; by year {2017: 962, 2018: 1551, 2019: 1323, 2020: 10353, 2021: 1953}; adv median 39m
+minute of the day (first 5, to 10:00, to 12:00, to 15:30, later): [4134 3697 3960 3681  670]
+   half n 15428, days 1150, sd 0.0377, error of mean 18.6 bp, 1st pct -0.109 | without 2020-02-20 to 2020-04-30: n 7660, days 1101, sd 0.0344, error of mean 12.8 bp, 1st pct -0.102
+   toclose n 16142, days 1154, sd 0.0644, error of mean 39.2 bp, 1st pct -0.207 | without 2020-02-20 to 2020-04-30: n 8038, days 1105, sd 0.0519, error of mean 14.0 bp, 1st pct -0.136
+   tonext n 16131, days 1150, sd 0.1026, error of mean 82.8 bp, 1st pct -0.251 | without 2020-02-20 to 2020-04-30: n 8027, days 1101, sd 0.0724, error of mean 31.2 bp, 1st pct -0.177
+
+== near miss (9 to 10%), with minute bars, 2017 to 2021: 4962 cases, 1519 shares; by year {2017: 316, 2018: 551, 2019: 460, 2020: 2712, 2021: 923}; adv median 37m
+minute of the day (first 5, to 10:00, to 12:00, to 15:30, later): [ 517  635 1195 1992  623]
+   half n 4318, days 885, sd 0.0267, error of mean 18.8 bp, 1st pct -0.069 | without 2020-02-20 to 2020-04-30: n 2878, days 836, sd 0.0216, error of mean 9.5 bp, 1st pct -0.064
+   toclose n 4962, days 913, sd 0.0435, error of mean 29.5 bp, 1st pct -0.105 | without 2020-02-20 to 2020-04-30: n 3309, days 863, sd 0.0333, error of mean 15.5 bp, 1st pct -0.101
+   tonext n 4962, days 913, sd 0.0782, error of mean 62.1 bp, 1st pct -0.249 | without 2020-02-20 to 2020-04-30: n 3309, days 863, sd 0.0593, error of mean 30.5 bp, 1st pct -0.152

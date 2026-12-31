@@ -10,6 +10,8 @@ with `quantdesk.alpaca_daily.read_bars(label, adjusted=True)`, never the files u
 above all dead stocks carried on without volume (the line "sessions present" below counts those bars as present),
 splits counted twice and spin-offs the vendor ignores.
 
+**Fault found 31 December 2026 (`events_flow-r08`):** the raw daily close is wrong on 8 share-days with a pause of trading late in the session, by up to 24%, 12 and 16 March 2020 among them. The official closing auction and the last minute bar agree with each other there: take the auction where it is stored. Which tests used these days was not looked at.
+
 ## Sources and terms
 Alpaca market-data API, consolidated tape (SIP). Terms as read on 24 Dec 2026 (`docs/DATA.md`, "Alpaca minute bars"):
 personal, non-commercial use; no redistribution; keep it on the owner's machine, publish statistics only; the service

@@ -2,17 +2,19 @@
 
 ## Resume here
 
-Round `events_flow-r07` (31 Dec 2026), stage `scouting` finished, handed in at gate 1. Page: `rounds/events_flow-r07.md`. Nothing runs, no member is active.
-- The ordered idea (limit in the closing auction, `ef_close_limit`) meets two of its three stops: 99 of 100 fills come from the fall before 16:00. Advice: reject. `ef_close_late_fall`: reject.
-- Advice for one first look: `ef_close_leavers` (shares index funds must sell that evening). Draft plan on the page; the skeptic has not seen it.
-- Files: `r07_build.py`, `r07_frame.py`, `r07_count.py`, `r07_bill.py`, `r07_leavers.py` (run in this order), notes `events_flow-r07_*.txt` and `_sources.md`, tables in the store `nl_results/center/ef_r07/`, three rows in `trials.csv`.
-- **No return after a closing auction has been computed for any case.** Keep it so until the head passes gate 1.
-- Next, if card 1 is approved: request for dated lists of S&P 400 and 600 changes, repair the plan, `rc-skeptic` on it, then `rc-quant`. All light, may run after 1 January 12:00 UTC.
+Round `events_flow-r08` (31 Dec 2026), stage `scouting` finished, handed in at gate 1. Page: `rounds/events_flow-r08.md`. Nothing runs, no member is active.
+- Both stops of the gate are met: 101 pauses after falls on 49 days outside spring 2020 (300 on 100 asked), 8 chances in 100 to see 50 bp (60 asked). Advice: reject `ef_halt_reopen` and `ef_halt_small`, no look.
+- Files, run in this order: `r08_nasdaq_halts.py`, `r08_build.py` (also `later`, `funds`; 15 minutes each for shares), `r08_count.py`, `r08_bill.py`, `r08_loose.py`, `r08_later.py`; `r08_find.py` is the finder, `r08_find_test.py` its tests, `check_r08_count.py` the checker's code. Notes `events_flow-r08_*.txt/.md`, tables in the store `nl_results/center/ef_r08/`, five rows in `trials.csv`, draft entry `entries/ef_halt_reopen.yaml`.
+- **No return after a reopening has been computed with its sign.** Keep it so unless the head passes gate 1.
+- Next: the head's verdict; then cards to their new status and the entry into the knowledge base. Add marketwatch.com and investopedia.com to the closed sites (done).
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, 20:00 UTC, lead: checker back, his differences explained, later years and funds counted, page, two cards, draft entry written; handed in at gate 1.
+- 31 Dec 2026, 19:45 UTC, lead: count and bill done, gate missed; checker called.
+- 31 Dec 2026, 19:25 UTC, lead: round 8 opened, memory searched, scout back, definition written before the count, finder tested, build runs.
 - 31 Dec 2026, lead: count, bill, chances, three cards, draft plan and page written; handed in at gate 1.
 - 31 Dec 2026, scout: sources back; the tail figure checked by the lead in the paper.
 - 31 Dec 2026, 14:45 UTC, lead: round 7 opened, memory searched, assumptions fixed, scout called.

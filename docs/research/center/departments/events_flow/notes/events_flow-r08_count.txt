@@ -1,0 +1,138 @@
+1. PAUSES FOUND, 2016 to 2021, single shares, reopening before 15:50
+all, both sides, any price                      985 on  174 days | without Feb-Apr 2020   294 on  143 days,  137 names
+price from 5 dollars, both sides                801 on  154 days | without Feb-Apr 2020   254 on  125 days,  121 names
+  after a rise                                  494 on  122 days | without Feb-Apr 2020   153 on   99 days,  102 names
+  AFTER A FALL                                  307 on   73 days | without Feb-Apr 2020   101 on   49 days,   41 names
+  after a fall, first of the share that day     221 on   73 days | without Feb-Apr 2020    57 on   49 days,   41 names
+    S&P 500, Nasdaq-100                         121 on   41 days | without Feb-Apr 2020    33 on   23 days,   23 names
+    S&P 400                                     112 on   28 days | without Feb-Apr 2020    21 on   11 days,   10 names
+    S&P 600                                      74 on   31 days | without Feb-Apr 2020    47 on   19 days,    8 names
+
+by year, falls from 5 dollars: pauses / days, inside and outside Feb-Apr 2020
+              n  days  names
+y    sp                     
+2016 False   18     8     10
+2017 False    3     3      3
+2018 False    6     5      3
+2019 False    5     4      4
+2020 False   18    14     13
+     True   206    24    103
+2021 False   51    15      9
+
+by year and list, outside spring 2020
+grp    1  2   3
+date           
+2016   5  8   5
+2017   2  0   1
+2018   3  3   0
+2019   2  2   1
+2020  11  5   2
+2021  10  3  38
+
+time of day, outside / inside spring 2020
+date       False  True 
+a                      
+9:30-9:44     16     74
+9:45-9:59      9     43
+10            17     52
+11-12         41     11
+13-14         12     23
+15             6      3
+
+outside spring 2020: fullest days [10, 10, 7, 7, 6, 4, 3, 3, 3, 2] share of the ten fullest 0.54 days with one 32
+
+2. HOW SURE: holes by number of empty minutes, same conditions (lively, move of 70% of the band); a pause cannot leave 1 to 3
+  falls outside spring 2020    {1: 45, 2: 12, 3: 3, 4: 82, 5: 13, 6: 3, 7: 2, 9: 1}
+  falls, spring 2020           {1: 144, 2: 25, 3: 8, 4: 144, 5: 38, 6: 7, 7: 3, 8: 2, 9: 6, 10: 4, 13: 1, 26: 1}
+  rises outside spring 2020    {1: 41, 2: 8, 3: 2, 4: 113, 5: 29, 6: 3, 7: 2, 8: 1, 9: 4, 10: 1}
+  falls outside, S&P 500, Nasdaq-100    {1: 2, 2: 2, 4: 24, 5: 6, 6: 2, 7: 1}
+  falls outside, S&P 400                {1: 16, 2: 3, 3: 1, 4: 18, 5: 3}
+  falls outside, S&P 600                {1: 27, 2: 7, 3: 2, 4: 40, 5: 4, 6: 1, 7: 1, 9: 1}
+  size of the move in bands, falls outside spring 2020, by empty minutes:
+k             1  2  3   4  5  6
+r                              
+(0.69, 0.8]  24  3  0   0  1  0
+(0.8, 0.9]    9  4  0   7  0  0
+(0.9, 1.0]    3  2  1   7  2  1
+(1.0, 1.2]    8  2  0  23  4  1
+(1.2, 1.6]    1  1  2   8  2  1
+(1.6, 2.0]    0  0  0  22  2  2
+(2.0, 2.4]    0  0  0  12  2  0
+(2.4, 9.0]    0  0  0   3  0  1
+  holes of 4 to 29 minutes in lively shares, any move, by size of the move in bands:
+sp           False  True 
+r                        
+(-1.0, 0.1]  17508    721
+(0.1, 0.2]    1000    228
+(0.2, 0.3]     166     95
+(0.3, 0.5]      80     95
+(0.5, 0.7]      14     58
+(0.7, 0.9]      32    164
+(0.9, 1.2]     103    376
+(1.2, 2.0]      82     95
+(2.0, 9.0]      77     56
+  volume of the reopening bar over the middle minute of the day: pauses outside spring, quantiles 5/25/50/75: [1.2, 2.7, 5.9, 12.9]
+  the same after holes of 1 to 3 minutes: [0.1, 0.3, 0.9, 3.6]
+
+3. KNOWN DAYS
+  Nasdaq reopening auctions of members of the day: 509 ; hole found at the same minute 487 ; market-wide 467
+  single shares: 42 ; called a pause by the rule 33 ; hole of 30 minutes and more 3
+  not found: 9 ; no hole in the bars 3 ; hole of 30 minutes and more 3 ; hole but too small a move or too quiet 3
+  the other way: pauses of the rule in names of that feed 36 ; in the feed at the same minute 36
+  GameStop 28 Jan 2021, minutes before the holes: ['9:31', '9:39', '10:03', '10:17', '10:40', '10:45', '10:54', '11:02', '11:08', '11:13', '11:19', '11:24', '11:30', '11:36', '11:46', '12:01', '12:11', '12:38'] (* not called a pause)
+
+4. REOPENING PRICE: first price of the reopening bar against Nasdaq's own auction price, bp
+  n 487 equal within 0.1 bp 483 largest 64.69 ; auction's share of its bar, middle 0.23
+  step from the last trade to the reopening (known at the reopening), falls, bp, quantiles 5/25/50/75/95: outside [-672.0, -207.0, -9.0, 132.0, 478.0] inside [-537.0, -97.0, 0.0, 57.0, 526.0]
+
+5. NEWS (filings with their time; from December 2016 on), falls from 5 dollars, first of the day
+                                  n  days
+part        kind                         
+outside     8-K later that day    6     5
+            nothing              35    32
+            other 8-K known       2     2
+            results known         4     4
+spring 2020 8-K later that day   16    10
+            nothing             123    19
+            other 8-K known      15     9
+            results known        10     5
+  other shares paused after a fall the same day (0, 1-4, 5-19, 20+): part       outside  spring 2020
+same_day                       
+(0, 1]          38            4
+(1, 5]           9           24
+(5, 20]          0           82
+(20, 999]        0           54
+
+6. COMPARISON GROUP: the same move, first of the share that day, from 5 dollars, lively, no hole of four minutes within 25 minutes after
+falls
+paused             False  True 
+sp    r                        
+False (0.69, 0.8]   1439     13
+      (0.8, 0.9]     699     10
+      (0.9, 1.0]     346      6
+      (1.0, 1.2]     338     17
+      (1.2, 1.6]     138      5
+      (1.6, 9.0]      48      9
+True  (0.69, 0.8]   1710     89
+      (0.8, 0.9]     812     59
+      (0.9, 1.0]     474     50
+      (1.0, 1.2]     347     47
+      (1.2, 1.6]     146     28
+      (1.6, 9.0]      41      9
+   not paused, days: {'outside': (3009, 890), 'spring 2020': (3530, 57)}
+rises
+paused             False  True 
+sp    r                        
+False (0.69, 0.8]   1641     23
+      (0.8, 0.9]     814     12
+      (0.9, 1.0]     454      5
+      (1.0, 1.2]     396     34
+      (1.2, 1.6]     198     29
+      (1.6, 9.0]      80     16
+True  (0.69, 0.8]   1887     74
+      (0.8, 0.9]     863     75
+      (0.9, 1.0]     490     51
+      (1.0, 1.2]     417     55
+      (1.2, 1.6]     152     23
+      (1.6, 9.0]      48      7
+   not paused, days: {'outside': (3585, 994), 'spring 2020': (3857, 59)}

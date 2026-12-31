@@ -1,0 +1,15 @@
+id: ma_software_holes
+department: masters
+title: Sell the maker of a program short when a grave hole is entered in the public list
+thesis: A hole in a product costs the maker trust and money; the entry names a product in technical words and not the company.
+who_pays: Holders who do not read the list. The hand sample says they need not, the maker tells them first.
+source: Telang and Wattal 2007, about -0.6% on the day, 146 cases (excerpt); later studies find nothing (excerpts). None of the days after.
+nearest: [ca_fall_without_news]
+new: Never asked here.
+data: >-
+  Official CVE list, open, time stamp kept, tens of thousands of entries a year. Of 49 drawn 26 name a maker with 5 million dollars a day; in 19 of these the maker had told the public at least a day before the entry, in 5 the same day, 2 unclear. None of the 26 of weight.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; in 19 of 26 cases the maker had told the public before the register did.
+kb:
+date: 2026-12-31

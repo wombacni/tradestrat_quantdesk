@@ -1,0 +1,44 @@
+
+== top fifth: 1499 cases, days 387, by year {2019: 29, 2020: 630, 2021: 840}, yield 0.0152, adv 27m
+  volume over peers, median, days -3 to 4, all (1499): [np.float64(0.944), np.float64(0.966), np.float64(0.949), np.float64(1.013), np.float64(0.993), np.float64(0.953), np.float64(0.953), np.float64(0.953)]
+  volume over peers, median, days -3 to 4, to 50m a day (972): [np.float64(0.934), np.float64(0.943), np.float64(0.931), np.float64(1.002), np.float64(0.975), np.float64(0.957), np.float64(0.952), np.float64(0.954)]
+  volume over peers, median, days -3 to 4, above (527): [np.float64(0.96), np.float64(0.999), np.float64(0.972), np.float64(1.023), np.float64(1.022), np.float64(0.942), np.float64(0.953), np.float64(0.951)]
+  volume over peers, median, days -3 to 4, from 2020-07 (1224): [np.float64(0.95), np.float64(0.968), np.float64(0.953), np.float64(1.022), np.float64(0.993), np.float64(0.952), np.float64(0.953), np.float64(0.954)]
+  cost for USD 2,000: median 7.0, mean 7.5 bp
+  scatter against peers, all: n 1499, sd 0.0219, error cases equal 7.7, days equal 11.7 bp
+     size 58 before cost, 50 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 29 before cost, 21 after: seen before cost in 98, after cost in 87 (days equal 58) of 100
+     size 31 before cost, 23 after: seen before cost in 99, after cost in 92 (days equal 64) of 100
+     size 15.5 before cost, 8 after: seen before cost in 64, after cost in 27 (days equal 17) of 100
+  scatter against peers, from 2020-07: n 1224, sd 0.0157, error cases equal 5.8, days equal 7.3 bp
+     size 58 before cost, 50 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 29 before cost, 21 after: seen before cost in 100, after cost in 98 (days equal 90) of 100
+     size 31 before cost, 23 after: seen before cost in 100, after cost in 99 (days equal 94) of 100
+     size 15.5 before cost, 8 after: seen before cost in 85, after cost in 40 (days equal 29) of 100
+
+== other four fifths: 6008 cases, days 512, by year {2019: 115, 2020: 2511, 2021: 3382}, yield 0.0045, adv 50m
+  volume over peers, median, days -3 to 4, all (6008): [np.float64(0.984), np.float64(0.979), np.float64(0.971), np.float64(0.985), np.float64(0.977), np.float64(0.976), np.float64(0.966), np.float64(0.958)]
+  volume over peers, median, days -3 to 4, to 50m a day (3010): [np.float64(0.982), np.float64(0.97), np.float64(0.971), np.float64(0.98), np.float64(0.976), np.float64(0.969), np.float64(0.97), np.float64(0.955)]
+  volume over peers, median, days -3 to 4, above (2998): [np.float64(0.985), np.float64(0.985), np.float64(0.972), np.float64(0.99), np.float64(0.978), np.float64(0.985), np.float64(0.963), np.float64(0.961)]
+  volume over peers, median, days -3 to 4, from 2020-07 (4915): [np.float64(0.984), np.float64(0.98), np.float64(0.973), np.float64(0.983), np.float64(0.975), np.float64(0.976), np.float64(0.963), np.float64(0.957)]
+  cost for USD 2,000: median 7.0, mean 7.3 bp
+  scatter against peers, all: n 6008, sd 0.0188, error cases equal 2.6, days equal 4.1 bp
+     size 58 before cost, 51 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 29 before cost, 22 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 31 before cost, 24 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 15.5 before cost, 8 after: seen before cost in 100, after cost in 93 (days equal 63) of 100
+  scatter against peers, from 2020-07: n 4915, sd 0.0166, error cases equal 2.6, days equal 3.7 bp
+     size 58 before cost, 51 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 29 before cost, 22 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 31 before cost, 24 after: seen before cost in 100, after cost in 100 (days equal 100) of 100
+     size 15.5 before cost, 8 after: seen before cost in 100, after cost in 93 (days equal 72) of 100
+
+account, 5 places: 1035 cases, 460 a year, 172 days a year, mean cost 7.6
+   net 50 bp a case: 46.0% a year; largest loss middle 20%, one in ten 35% (market kept in, signs scrambled)
+   net 21 bp a case: 19.3% a year; largest loss middle 23%, one in ten 42% (market kept in, signs scrambled)
+   net 0 bp a case: 0.0% a year; largest loss middle 32%, one in ten 56% (market kept in, signs scrambled)
+
+account, 10 places: 1274 cases, 566 a year, 172 days a year, mean cost 7.5
+   net 50 bp a case: 28.3% a year; largest loss middle 13%, one in ten 24% (market kept in, signs scrambled)
+   net 21 bp a case: 11.9% a year; largest loss middle 15%, one in ten 28% (market kept in, signs scrambled)
+   net 0 bp a case: 0.0% a year; largest loss middle 21%, one in ten 36% (market kept in, signs scrambled)

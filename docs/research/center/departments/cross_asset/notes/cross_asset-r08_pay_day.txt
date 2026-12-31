@@ -1,0 +1,65 @@
+cross_asset-r08, the pay day, 2019-10-01 to 2021-12-31, released commit 04a568f59e43c02c54feb66afea728dab7eb9856
+
+MISS (rules 1, 2, 3, 4, 5, 6): no gain after cost is seen on the pay day; up to 12 bp a case after cost is not excluded.
+
+MISSED 1 lead after cost, t at least 1.645, both ways
+MISSED 2 at least 10 bp after cost, cases equal
+MISSED 3 half of the lead better than ten sessions earlier and later
+MISSED 4 above zero in 2021, both ways
+MISSED 5 ten best days at most half of the gain
+MISSED 6 rule 1 without 15 February to 30 April 2020
+
+range 5 to 95%, cases equal, after cost: -12.8 to 12.1 bp; smallest effect seen 80 times in 100: 24 bp after cost
+  lead before cost: n 1273; cases equal 7.4 bp (error 7.6, t 0.98); days equal 7.6 (9.6, 0.79)
+  lead after cost: n 1273; cases equal -0.4 bp (error 7.6, t -0.05); days equal -0.3 (9.6, -0.03)
+  after twice the cost: n 1273; cases equal -8.2 bp (error 7.6, t -1.08); days equal -8.2 (9.6, -0.85)
+  after cost without spring 2020: n 1149; cases equal -0.4 bp (error 7.1, t -0.05); days equal -0.2 (9.3, -0.02)
+  spring 2020 alone: n 124; cases equal -0.6 bp (error 41.6, t -0.01); days equal -1.4 (49.2, -0.03)
+  after cost 2019: n 53; cases equal -19.1 bp (error 11.8, t -1.62); days equal -19.3 (14.5, -1.33)
+  after cost 2020: n 536; cases equal 6.7 bp (error 16.3, t 0.41); days equal 20.6 (20.0, 1.03)
+  after cost 2021: n 684; cases equal -4.5 bp (error 5.9, t -0.75); days equal -16.6 (6.9, -2.39)
+
+ten sessions earlier, 774 cases, before cost: 15.1 bp against 11.3 on their pay day (error of the difference 19.4)
+ten sessions later, 1231 cases, before cost: 3.0 bp against 8.8 on their pay day (error of the difference 12.8)
+ten best days: inf of the gain; an even gain of this size up to nan (95 in 100 worlds)
+  session 1 after the pay day: n 1267; cases equal 15.0 bp (error 8.3, t 1.81); days equal 17.1 (9.6, 1.79)
+  session 2 after the pay day: n 1257; cases equal -2.2 bp (error 8.1, t -0.27); days equal -15.8 (8.5, -1.87)
+  session 3 after the pay day: n 1253; cases equal -2.0 bp (error 8.2, t -0.24); days equal -10.0 (8.8, -1.13)
+
+shown, decides nothing
+  all cases, not only ten a day, after cost: n 1506; cases equal -0.6 bp (error 7.7, t -0.08); days equal -1.0 (9.5, -0.11)
+  middle case -1.2 bp, above zero 49 of 100, worst -0.187, best 0.310
+  first and last two sessions of a month: n 407; cases equal -10.7 bp (error 10.8, t -0.99); days equal -13.5 (10.4, -1.30)
+  14th to 16th: n 257; cases equal 5.8 bp (error 20.1, t 0.29); days equal -9.0 (15.0, -0.60)
+  other days: n 609; cases equal 3.9 bp (error 11.2, t 0.34); days equal 5.8 (13.9, 0.42)
+  cases with both official auction prints: 774 (set aside for a gap over 5%: 0); lead before cost by the table 0.4, by the auctions 0.5 bp; gap a case, middle of the size 0.1 bp
+
+account of ten places, fully paid, the market in it, idle money without interest, 1273 cases on 397 of 569 sessions
+  cost once: 1.6% a year, largest loss 23.2%; 10,000 become 10,359
+  cost twice: -2.8% a year, largest loss 23.8%; 10,000 become 9,380
+  SPY held: 25.3% a year, largest loss 33.7%; 10,000 become 16,609
+
+what fell out
+      589  dividends unknown to the second vendor near that ex-day (fall out)
+       78  dividends with another amount there, over 3% (fall out)
+    19209  rows of the feed
+       58  same row twice
+    11396  pay days in the years
+      248  of these special dividends
+        4  falls out: special dividend on the same day
+        5  falls out: ex-day not before the pay day
+     3654  falls out: price, dollars, second line of a company or no trade on the day of the purchase
+        1  falls out: yield above ten per cent
+        0  falls out: no cut from the quarter before
+     5960  other four fifths
+        1  falls out: next ex-day on the pay day
+        0  falls out: fewer than ten like shares
+        0  ended on the pay day, booked by its reason
+        0  falls out: no price on the pay day
+     1506  cases, all
+     1273  cases of the rule (at most ten a day)
+
+input sharadar/panel/days/2019.parquet sha256 ea941935a05b70b0702dc555c09ad6832ed72ace4a2d09e05f2893d347cbcc5f
+input sharadar/panel/days/2020.parquet sha256 bc9c4137894d5bda21a010391eed8749c8007141a0bc055ab18f01e6ce0c0af3
+input sharadar/panel/days/2021.parquet sha256 84e56e4ea0d8da590c9857c7af0f8971f59824eacb8f207b4acb1ce7f02a2fa6
+input sharadar/panel/lines.parquet sha256 a75ad65c761994a8fe0c4de771fd51a2e8376c937fb187e389b5d2e997ed5302
