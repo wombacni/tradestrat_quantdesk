@@ -59,6 +59,7 @@ change and why, what the owner has to decide.
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
 | German squeeze-outs: the cash offer and a free claim to more (`LT41`) | courts added 8.4% on average after four to six years, eight cases a year; what the price already contains after the news is in no source, no prices of the vanished companies |
+| Shares after a split, by the 13,500 splits of the bought table | done as `ev09`, and the studies find no drift from 2000 on |
 | Themed funds after their launch, fund launches as a sign of a peak, hedging of structured notes | 3 to 5% a year before a loan fee nobody can state (`masters-r03`); no measured size for the notes |
 | Users against market value of a coin, again (31 December) | the published paper now finds an effect, but no source shows it after 2021; see the card `ef_new_holders` |
 | Protocol income against market value; options on coins; open data sets of 2026 | the income data are closed to programs (`defillama.com`); selling volatility on coins was eaten by costs (`x_coin_variance`); the open sets are order books of one exchange and of betting markets |

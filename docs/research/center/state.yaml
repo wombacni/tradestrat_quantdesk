@@ -340,3 +340,7 @@ rounds:
   feedback: 'Prices at which coins must be sold by force cannot be read from summed open interest: on 429,066 falling
     hours the map only showed where the price had been; stopped before any look at returns.'
   closed: '2026-12-31T02:09:16+00:00'
+- id: models-r08
+  department: models
+  stage: scouting
+  started: '2026-12-31T02:11:07+00:00'

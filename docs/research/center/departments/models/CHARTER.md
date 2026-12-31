@@ -10,6 +10,22 @@
 
 ## Current direction
 
+**Round 8 (head, 31 December 2026, night): all liquid funds, long and short, the vanished ones in.** Rankings of US shares died of three things: the short side cannot be borrowed cheaply, small names cost too much, and the known signals faded. Funds are different in the first two. The desk has ranked 18 to 40 funds and nothing wider (`xs_premia`, `mom_rot_sectors`, `mo_*`; `idea_a7` was dropped on paper). The bought table holds every US fund since 1998 with the closed ones: counted tonight, unlevered or not, above 5 million dollars a day 206 in 2008, 357 in 2015, 605 in 2021; above 20 million 129, 204, 339.
+
+*What only a wide set shows:*
+- **Hype.** Specialised funds are launched when their theme is dear. Ben-David, Franzoni, Kim, Moussawi: about -3% a year risk-adjusted for all of them, -5% for the young ones, to 2019. Too little for a short alone (`masters-r03`), but it is slow, costs nearly no trading, and nobody here has joined it with anything.
+- **A fund against its nearest relatives.** What is left of a fund's return after the funds most like it is the theme's own move. Whether it goes on (months) or turns (days) is a question a set of 18 cannot ask.
+
+*Arithmetic of the head:* perhaps 12 independent directions, swing of a neutral book 7% a year. A true ratio of 0.75 is 5% a year and would be seen in 83 of 100 cases on 2010 to 2021, about 50 of 100 on 2022 to 2026. So it can be decided. **Against it, and heavy:** `xs_premia` on 40 funds had a negative mean; learned models on 18 funds added nothing; no source with a size after costs was found for a wide set. **My odds: 1 in 12.**
+
+1. **First the set, by day and without a look at returns:** which funds, which are levered, inverse, notes or currency-hedged twins (out by a written rule on the names, not by hand), how alike they are (number of independent directions), what trading costs (quoted spreads where the store has them; else a stated rule by price and volume), what a loan costs (a source, or a stated rate and twice of it, dearer for young funds). A closed fund is paid out at its last price: check it.
+2. **Few signals, each with a sentence why, fixed before any figure:** at most six, among them age with hype (young, specialised, run up before the launch), own strength of the last year without the last month, own move of the last week, and none that needs data outside the store. Equal weights first. A learned mix is a second form and has to beat the equal one.
+3. **One book:** weekly or slower, long and short the same money, no net market, fully paid, one stake a fund, relatives capped so that one theme is not held five times. Costs at once and twice, loan fee on the short side. Beside it the long half alone against the index, because he looks for return first.
+4. **Years:** develop on 2008 to 2014, one confirming look on 2015 to 2021 by my word; 2022 on stays closed.
+5. **Not this:** a strength ranking of sectors under a new name; links from one fund to another within days (`IN12`, `CF25`: nothing); levered funds; closed-end funds (closed by the owner).
+
+*Stop* at step 1 if fewer than 8 independent directions remain or if cost and loan together take more than 3% a year; at the development look if the ratio after costs is under 0.75, or if one theme carries half of it.
+
 **After round 7 (head, 30 December 2026): the department rests until the January fit.** The day ranking as a timer for the trades of the week ranking (`ml_two_clocks`): 0.9 points a year at the strength of 2024, rejected at the ceiling. The two rankings share most of what they know.
 
 **Round 7 (head, 30 December 2026): two clocks.** The desk has two learned rankings of the same coins. The one for a week ahead is confirmed, thinly, and trades little. The one for a day ahead ranks more sharply (20 to 38 bp a day between the best and the worst fifth) and dies of its own trading (`cr_patient_day_rank`). **A book that has to trade anyway can choose the hour: the fast ranking then costs nothing.** A coin the week ranking wants to buy and the day ranking expects to fall is bought a day later; one it wants to sell and the day ranking expects to rise is kept a day longer. Searched first: nothing on record about two horizons, timing of trades or an aim between a slow and a fast signal.
