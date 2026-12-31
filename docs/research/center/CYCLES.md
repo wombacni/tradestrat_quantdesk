@@ -32,7 +32,7 @@ change and why, what the owner has to decide.
 - Two such lines are open now: the day-ahead ranking of coins if patient orders are cheap enough, and the published stock signals taken together instead of one by one.
 - `momentum`, `masters`, `events_flow` and `cross_asset` rest until such a line exists for them.
 
-**Added the same evening, nine more rounds closed** (seventeen in all, one of them withdrawn):
+**Added the same evening, eleven more rounds closed** (nineteen in all, one of them withdrawn):
 
 | Round | Question | Answer |
 |---|---|---|
@@ -45,6 +45,8 @@ change and why, what the owner has to decide.
 | `crypto-r07` | The daily ranking on large coins, where a resting order is free? | 35 bp a day to 2024, but 49, 41, 15 by year; cost not measurable, years after stay unread |
 | `events_flow-r06` | Does Bitcoin turn round after options end? | Fridays 2021 to 2023 yes, a third of it one day; 2024 less than the cost; strong days not testable |
 | `masters-r06` | What was found out since July 2026? | 2,146 titles, no rule after costs; coin trend by size of the price step: 1.04 against 0.69, within chance |
+| `cross_asset-r06` | Long bonds at the end of the month, abroad and at honest costs? | Stopped by arithmetic: half a point a year beside the index |
+| `momentum-r07` | Two sets of data that have never met? | 111 pairs: 57 asked before or closed, 16 without a size, three with one and too little money |
 
 *What it adds:* the literature is walked and gives nothing; costs are now measured where they decide; two learned rankings of the same inputs are one. The token transfers on Ethereum were the last unread data on the list. What is left are costs that fall and days to come.
 
@@ -57,6 +59,9 @@ change and why, what the owner has to decide.
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
 | German squeeze-outs: the cash offer and a free claim to more (`LT41`) | courts added 8.4% on average after four to six years, eight cases a year; what the price already contains after the news is in no source, no prices of the vanished companies |
+| Themed funds after their launch, fund launches as a sign of a peak, hedging of structured notes | 3 to 5% a year before a loan fee nobody can state (`masters-r03`); no measured size for the notes |
+| Users against market value of a coin, again (31 December) | the published paper now finds an effect, but no source shows it after 2021; see the card `ef_new_holders` |
+| Protocol income against market value; options on coins; open data sets of 2026 | the income data are closed to programs (`defillama.com`); selling volatility on coins was eaten by costs (`x_coin_variance`); the open sets are order books of one exchange and of betting markets |
 | Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.

@@ -308,3 +308,31 @@ rounds:
   feedback: '2,146 finance papers since July 2026 hold no rule with a gain after costs that fits; coin trend split
     by the size of the price step: 1.04 against 0.69, a lead within chance, the rule stays as it is.'
   closed: '2026-12-30T22:58:45+00:00'
+- id: cross_asset-r06
+  department: cross_asset
+  stage: closed
+  started: '2026-12-30T23:03:53+00:00'
+  outcome: useful_negative
+  feedback: 'Long bonds in the last sessions of the month: at the size that lasted after 2019 a ratio of 0.44 alone
+    and half a point a year beside the index; stopped by arithmetic, no market abroad read.'
+  closed: '2026-12-30T23:12:01+00:00'
+- id: momentum-r07
+  department: momentum
+  stage: closed
+  started: '2026-12-30T23:13:13+00:00'
+  outcome: useful_negative
+  feedback: '111 pairs of data sets walked: 57 asked before or closed, 16 without any size, three with a size that
+    ends at 1 to 4% a year; no pair passes.'
+  closed: '2026-12-30T23:26:11+00:00'
+- id: cross_asset-r07
+  department: cross_asset
+  stage: closed
+  started: '2026-12-31T01:14:59+00:00'
+  outcome: not_decidable
+  feedback: 'Rules that only lacked cases: frozen now, three years of days to come would show the Korean listing
+    short at half its size in 33 of 100 cases, the nearest other line in 52; 60 were asked, so no plan was written.'
+  closed: '2026-12-31T01:25:43+00:00'
+- id: crypto-r08
+  department: crypto
+  stage: scouting
+  started: '2026-12-31T01:28:48+00:00'

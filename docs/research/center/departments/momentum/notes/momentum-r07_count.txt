@@ -1,0 +1,40 @@
+world 2005-06-01 (4280, 10018) last day 2021-12-31
+
+A. three insiders in 30 days after a fall of 20%: 1618 cases, 1091 companies
+   by year {2006: 39, 2007: 159, 2008: 309, 2009: 86, 2010: 30, 2011: 117, 2012: 34, 2013: 22, 2014: 62, 2015: 131, 2016: 91, 2017: 66, 2018: 94, 2019: 86, 2020: 246, 2021: 46}
+   by trading a day {'3-10m': 579, '10-50m': 688, 'over 50m': 351}
+   held at the same time: middle day 12, one day in ten over 58, most 219; days with none 5%
+   money in use with a fixed stake of 1/N, further cases left out: {10: '77%', 20: '60%', 40: '42%', 60: '33%'}
+   all, clusters by month: 1590 cases in 149; swing of a case 29%, error of the average 1.08% | seen at 2.94% less 0.2 cost 81, at half 32; 80 of 100 from 2.7%
+   all, clusters by quarter: 1590 cases in 61; swing of a case 29%, error of the average 1.22% | seen at 2.94% less 0.2 cost 73, at half 27; 80 of 100 from 3.0%
+   2006 to 2015, unread for this, clusters by month: 989 cases in 90; swing of a case 28%, error of the average 1.49% | seen at 2.94% less 0.2 cost 58, at half 21; 80 of 100 from 3.7%
+   2006 to 2015, unread for this, clusters by quarter: 989 cases in 38; swing of a case 28%, error of the average 1.77% | seen at 2.94% less 0.2 cost 46, at half 18; 80 of 100 from 4.4%
+   without 2008, 2009, 2020, clusters by month: 949 cases in 118; swing of a case 21%, error of the average 0.93% | seen at 2.94% less 0.2 cost 91, at half 39; 80 of 100 from 2.3%
+   without 2008, 2009, 2020, clusters by quarter: 949 cases in 49; swing of a case 21%, error of the average 1.04% | seen at 2.94% less 0.2 cost 84, at half 33; 80 of 100 from 2.6%
+world 1998-06-01 (6040, 12420) last day 2021-12-31
+
+B. VIX at 25 or more: 1196 days, 34 spells more than a month apart; by year {1999: 96, 2000: 78, 2001: 111, 2002: 138, 2003: 63, 2007: 28, 2008: 129, 2009: 168, 2010: 65, 2011: 96, 2012: 3, 2014: 2, 2015: 14, 2016: 12, 2018: 16, 2019: 1, 2020: 155, 2021: 21}
+   average VIX of a stake 32.9; 1999 to 2009 33.1, 2010 to 2021 32.6
+   1480 days with a stake, 64 a year, on average 81% of the money in use on them; 18 years
+   both sides, fully paid (half long, half short), 1999 to 2009: 90 days a year, 82% in use; swing 1.16% a day, 11.0% a year; error of a year's gain 3.5%
+   both sides, fully paid (half long, half short), 2010 to 2021: 41 days a year, 78% in use; swing 1.12% a day, 7.2% a year; error of a year's gain 2.4%
+   both sides, fully paid (half long, half short), all: 64 days a year, 81% in use; swing 1.15% a day, 9.2% a year; error of a year's gain 2.1%
+   all members weighted as in the source, both sides, fully paid, 1999 to 2009: 90 days a year, 82% in use; swing 0.84% a day, 8.0% a year; error of a year's gain 2.5%
+   all members weighted as in the source, both sides, fully paid, 2010 to 2021: 41 days a year, 78% in use; swing 0.73% a day, 4.7% a year; error of a year's gain 1.5%
+   all members weighted as in the source, both sides, fully paid, all: 64 days a year, 81% in use; swing 0.81% a day, 6.5% a year; error of a year's gain 1.4%
+   losers alone beside all members, 1999 to 2009: 90 days a year, 82% in use; swing 1.73% a day, 16.4% a year; error of a year's gain 5.1%
+   losers alone beside all members, 2010 to 2021: 41 days a year, 78% in use; swing 1.42% a day, 9.1% a year; error of a year's gain 3.0%
+   losers alone beside all members, all: 64 days a year, 81% in use; swing 1.63% a day, 13.1% a year; error of a year's gain 2.9%
+
+B. VIX at 30 or more: 570 days, 24 spells more than a month apart; by year {1999: 10, 2000: 5, 2001: 46, 2002: 84, 2003: 39, 2007: 3, 2008: 79, 2009: 111, 2010: 23, 2011: 75, 2015: 4, 2018: 5, 2020: 80, 2021: 6}
+   average VIX of a stake 39.4; 1999 to 2009 40.0, 2010 to 2021 38.1
+   721 days with a stake, 31 a year, on average 79% of the money in use on them; 15 years
+   both sides, fully paid (half long, half short), 1999 to 2009: 42 days a year, 81% in use; swing 1.34% a day, 8.7% a year; error of a year's gain 2.9%
+   both sides, fully paid (half long, half short), 2010 to 2021: 21 days a year, 75% in use; swing 1.38% a day, 6.4% a year; error of a year's gain 2.2%
+   both sides, fully paid (half long, half short), all: 31 days a year, 79% in use; swing 1.35% a day, 7.6% a year; error of a year's gain 1.8%
+   all members weighted as in the source, both sides, fully paid, 1999 to 2009: 42 days a year, 81% in use; swing 0.94% a day, 6.1% a year; error of a year's gain 2.0%
+   all members weighted as in the source, both sides, fully paid, 2010 to 2021: 21 days a year, 75% in use; swing 0.90% a day, 4.2% a year; error of a year's gain 1.4%
+   all members weighted as in the source, both sides, fully paid, all: 31 days a year, 79% in use; swing 0.93% a day, 5.2% a year; error of a year's gain 1.2%
+   losers alone beside all members, 1999 to 2009: 42 days a year, 81% in use; swing 1.88% a day, 12.2% a year; error of a year's gain 4.3%
+   losers alone beside all members, 2010 to 2021: 21 days a year, 75% in use; swing 1.78% a day, 8.2% a year; error of a year's gain 2.8%
+   losers alone beside all members, all: 31 days a year, 79% in use; swing 1.84% a day, 10.3% a year; error of a year's gain 2.5%

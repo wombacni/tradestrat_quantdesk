@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**31 December 2026: round `momentum-r07`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
+- **No pair passes, no card.** 111 pairs in `notes/momentum-r07_pairs.md` (47 asked, 10 closed, 7 money, 12 few cases, 16 no size, 19 no reason). Page `rounds/momentum-r07.md`.
+- Three pairs with a size: insiders after a fall, reversal in fear, against hurried speculators in futures. Counts `notes/momentum-r07_count.txt`, money `notes/momentum-r07_money.txt`, programs `scripts/research/center/momentum/r07_count.py`, `r07_money.py`.
+- No return of a rule seen (signs drawn at random before the first figure), no download into the store, no scout.
+- PDFs read with a small PDFKit program in the scratch folder; the store has no PDF reader.
+- **Next step:** the head decides: close, or order the one look at insiders after a fall (then plan on the round page first, comparison with shares that fell as far, skeptic before the run).
+
+**Round r06, closed by the head on 30 December:**
+
 **30 December 2026: round `momentum-r06`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
 - **100 rows, 84 candidates, none stands, no card.** Table `notes/momentum-r06_table.md`; scouts' tables `notes/momentum-r06_coins.md`, `_markets.md`, `_replications.md`; page `rounds/momentum-r06.md`; arithmetic `notes/momentum-r06_chances.txt` from `scripts/research/center/momentum/r06_chances.py`.
 - Nearest: the euro's hours (0.61 after costs 2005 to 2024 by another hand, about 0.2 since 2017), short gas around the storage report (no later years, no payer; UNG minute bars could decide it), Hyperliquid's vault (no rule).
@@ -45,6 +54,8 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31, lead of r07: 111 pairs written, two counted, three put in money, none passes; handed in.
+- 2026-12-31 00:30, lead of r07: round opened, record read, table of pairs begun.
 - 2026-12-30, lead of r06: 100 rows joined, three near misses checked, none stands, no card; handed in.
 - 2026-12-30, lead of r06: round opened, record read, common brief written, three scouts started.
 - 2026-12-30, lead of r05: source blocked by the contact condition; literature, breadth and chances done, two cards; handed in.

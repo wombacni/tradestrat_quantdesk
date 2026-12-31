@@ -1,0 +1,21 @@
+id: ca_bonds_month_end
+department: cross_asset
+title: Long government bonds of Germany, Italy, France, Spain and Korea over the last sessions of the month
+thesis: >-
+  Hold long government bonds for the last 2 to 5 sessions of each month, (a) with T-bills on all other days or (b) with the stock index on all other days, one account, fully paid. The rule of tsy_eom unchanged, on bond markets nobody here has read for it.
+who_pays: >-
+  Funds that follow a bond index and insurers measured against one must buy length at the last price of the month, whatever it costs. Doubt: Canada's index is changed daily and Canada was the parent's strongest market abroad (t 4.9), so part of what is seen abroad may only be the pull of US bonds.
+source: >-
+  Hartley, Schwarz 2019, https://www.kristaschwarz.com/EOM.pdf (read in part); Soebhag, Verwijmeren, Martinetti 2026 (search summary only); Butler, Butler, Zawadzki 2026, https://arxiv.org/abs/2611.15657 (read in part; its day-of-month book makes 0.75 before and -0.50 after costs). No size by country after 2015 found.
+nearest: [tsy_eom, search_events, stockbond_flow, ca_bond_sales, idea_t10]
+new: Other markets and the protocol's own cost of one price step a side (the parent charged the Swiss future 25 steps, 17.4 against 1.0 hundredths of a percent). The rule, its years and its idea are not new.
+data: >-
+  ext/futures_proxies to December 2021. Fit by a rule written before any return - Germany (169 months), Italy (130), France (100). Too short - Korea 81, Germany 30 years 61, Spain 58. All six are worth 1.3 separate markets and move with US bonds (0.58). 2022 to March 2024 locked, not needed.
+  Chance to see a t of 2 - 69 in 100 at the parent's size, 23 at half, 32 at the size after 2019, and 32 with no buyer at home at all.
+chances: >-
+  At the size after 2019 - (a) ratio 0.44, 2.2% a year above T-bills, largest loss in ten years 11% (19% in one of ten); (b) about 0.5 points a year ahead of the index, largest loss about that of the index. The charter asks for 0.7 or 2 points. At the size of 2002 to 2018 (b) would lead by 2.6, over all 24 years by 1.9.
+  The lead's advice - reject. Odds that the true size from now on meets either line - 15 in 100.
+status: rejected
+decision: "Head, 31 Dec 2026: stopped by arithmetic before any return. At the size that lasted after 2019 the neutral form has a ratio of 0.44 (0.7 needed) and the form with the index leads by half a point a year (2 needed). The unread markets are worth 1.3 separate ones and cannot lift that."
+kb:
+date: 2026-12-31
