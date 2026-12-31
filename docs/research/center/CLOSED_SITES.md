@@ -21,3 +21,4 @@ One list for all departments, joined on 30 December 2026 by `masters-r06` from t
 - bmlltech.com (refused a program, 31 December 2026, `events_flow-r07`)
 - gwern.net: not for copies of journal articles (a copy was read there by `models-r08` on 31 December 2026, against the rule on copies put up by others)
 - listingcenter.nasdaq.com (403 to a program, 31 December 2026, `momentum-r08`)
+- quant.stackexchange.com (robots.txt bars all programs, read 31 December 2026, `crypto-r09`)

@@ -19,6 +19,6 @@ dead_names: yes, the stamps come from all perpetuals of the archive, ended ones 
 second_source: five-minute bars of the same contracts in the store (high, low, volume); the paid rate in the store against the rate rebuilt from the premium index
 could_change: >-
   Whether the coming rate is known 5 and 15 minutes ahead (without it no rule), what a trade costs in just these minutes (gate), and later, by the head's word, the look itself.
-status: approved
+status: loaded
 decision: "Head, 31 Dec 2026, 17:55: approved. Room: 90 GB free, 80 left. Terms: known source, automated download allowed. Trust: checksums, five-minute bars and the paid rate as second source, ended contracts in. Use: without it neither the knowledge of the rate beforehand nor the cost in these minutes can be measured. Done or stopped by 1 January, 11:30 UTC; stop at the first 403, 418, 429 or 451."
 date: 2026-12-31

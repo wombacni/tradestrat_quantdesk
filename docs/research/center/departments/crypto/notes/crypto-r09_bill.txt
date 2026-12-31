@@ -1,0 +1,25 @@
+bp; every move times one random sign a day, no mean computed, payment left out; at most five contracts a stamp
+
+2021-2023: 1640 cases, 529 days, 159 contracts, 1215 moments; expected -154, paid -80 (middle -65)
+  form 1, -5 to +1   n  1638 sd   155 | 1 in 100   -368, worst   -863 | error   6.7 | seen net 5, 10, 20 bp:  18  44  91 | seen in 80 of 100: 17 bp
+  form 2, +1 to +15  n  1638 sd   304 | 1 in 100   -771, worst  -4050 | error   8.4 | seen net 5, 10, 20 bp:  15  33  77 | seen in 80 of 100: 21 bp
+
+2024: 688 cases, 205 days, 112 contracts, 496 moments; expected -100, paid -78 (middle -56)
+  form 1, -5 to +1   n   687 sd   126 | 1 in 100   -331, worst   -470 | error   7.5 | seen net 5, 10, 20 bp:  16  37  84 | seen in 80 of 100: 19 bp
+  form 2, +1 to +15  n   687 sd   197 | 1 in 100   -544, worst   -993 | error   7.2 | seen net 5, 10, 20 bp:  17  40  87 | seen in 80 of 100: 18 bp
+
+2021-2024: 2328 cases, 734 days, 208 contracts, 1711 moments; expected -138, paid -79 (middle -61)
+  form 1, -5 to +1   n  2325 sd   147 | 1 in 100   -351, worst   -863 | error   5.2 | seen net 5, 10, 20 bp:  25  61  99 | seen in 80 of 100: 13 bp
+  form 2, +1 to +15  n  2325 sd   276 | 1 in 100   -692, worst  -4050 | error   6.3 | seen net 5, 10, 20 bp:  20  48  94 | seen in 80 of 100: 16 bp
+
+USD 2,000 as a share of the dollars traded in the five minutes used by the filter: middle 0.19%, 90% 0.90%; of the second minute after the stamp 0.37%, 1.76%
+
+money on USD 10,000, five places of 2,000, cases a year as in 2024 and in 2026 (paid at -0.3% or lower, at most five a stamp, tradability unknown)
+  form 1, -5 to +1   net  0 bp:      0 USD a year (0%), largest loss middle 12%, 1 in 10 23% | count of 2026:      0 (0%), 39%, 74%
+  form 1, -5 to +1   net  5 bp:    688 USD a year (7%), largest loss middle 10%, 1 in 10 19% | count of 2026:   7552 (76%), 20%, 36%
+  form 1, -5 to +1   net 10 bp:   1376 USD a year (14%), largest loss middle 8%, 1 in 10 15% | count of 2026:  15105 (151%), 13%, 22%
+  form 1, -5 to +1   net 20 bp:   2752 USD a year (28%), largest loss middle 6%, 1 in 10 10% | count of 2026:  30210 (302%), 7%, 11%
+  form 2, +1 to +15  net  0 bp:      0 USD a year (0%), largest loss middle 14%, 1 in 10 28% | count of 2026:      0 (0%), 44%, 87%
+  form 2, +1 to +15  net  5 bp:    688 USD a year (7%), largest loss middle 11%, 1 in 10 23% | count of 2026:   7552 (76%), 25%, 45%
+  form 2, +1 to +15  net 10 bp:   1376 USD a year (14%), largest loss middle 10%, 1 in 10 19% | count of 2026:  15105 (151%), 16%, 29%
+  form 2, +1 to +15  net 20 bp:   2752 USD a year (28%), largest loss middle 8%, 1 in 10 15% | count of 2026:  30210 (302%), 9%, 16%

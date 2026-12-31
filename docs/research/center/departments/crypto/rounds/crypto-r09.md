@@ -1,0 +1,130 @@
+# crypto-r09
+
+Started 31 December 2026. Lead: `rc-lead`. Stage: scouting, handed in at gate 1. Question of the head: what does the price of a coin perpetual do in the minutes around the funding payment when the rate is large, and is anything left for a private person after real costs in just those minutes?
+
+## What I change after the last feedback
+
+- **First day of each series from the files, not from the sheet** (the head's own lesson of round 8). The count reads the raw funding files of every contract.
+- **Everything that decides is recomputed.** Round 8 handed in without a second program; here the counts go to a checker before the report.
+- **No sign before the word.** Prices around large rates are read only as dollars traded and as scatter without a sign. The premium index also shows the price: its bars after a stamp are not opened.
+
+## Sources read
+
+[Scout's note](../notes/crypto-r09_literature.md). Rules of Binance come from search summaries (its own site is shut to programs).
+
+## Count: definitions (written before counting)
+
+- **Stamp:** a row of the raw `fundingRate` files of the archive, all USDT perpetuals, ended ones included. A copy under `...SETTLED` with the same hour as the plain symbol counts once. Time = `calc_time` rounded to the hour; the distance to the full hour is shown.
+- **Size:** |rate| at least 0.1, 0.2, 0.3, 0.5, 1%. By sign, year, interval. Separate days and contracts; share of the ten contracts and ten days with most; how often the same contract was above the line at its stamp before.
+- **Can be traded:** at least USD 1 million in the 24 hours before and at least USD 100,000 in the five minutes before the stamp (so that USD 1,000 is at most 1%). Known before the order, except the last five minutes, shown apart.
+- **2025 and 2026:** funding rows only, no bar opened.
+
+## Scatter without a sign: definitions (written before the run)
+
+Five-minute bars of the store, tradable stamps of 2021 to 2024. Windows: 5 minutes before to 5 after the stamp; from 5 minutes after for 10, 30, 60 minutes; from 30 to 5 minutes before.
+Each move is turned to the receiving side and then **multiplied by one random sign for the whole day** (number 20261231). Printed: scatter, the 1 in 100 and the worst case of the scrambled moves, and the error of a mean with whole days as units. The mean is never computed, and the payment is not added, because the scatter with it would betray how much of it the price gives back. The same for the calm stamps of the same coins and hours.
+Chances: one-sided 5%, gain after costs of 5, 10, 20 bp a case, error as found. Money: fixed stakes, fully paid, USD 10,000.
+Second run, thought of after the first had shown one moment with 104 contracts at once: at most five contracts a stamp, those with the largest rates (nobody holds a hundred). Written down as a further look; no mean was seen in either.
+
+**Exact words for whoever recomputes:** the five minutes before a stamp are the store's bar that ends at it, the 24 hours before are the 288 bars that end with it; a move is close of the last bar over open of the first, less one, and needs trades in both. Windows by bars counted from the stamp: -5 to +5 = the bar before and the bar after; +5 to +15 = the 2nd and 3rd bar after; +5 to +35 = 2nd to 7th; +5 to +65 = 2nd to 13th; -30 to -5 = the 6th to the 2nd before. Error of a mean = root of the sum of squared day sums, over the number of cases.
+**Calm stamp:** same contract, same hour of the day, |rate| at most 0.02%, 3 to 30 days earlier, the nearest; if none, 3 to 30 days later.
+
+## What is set aside
+
+**2024 is set aside; the first look may use 2021 to 2023 only.** Why 2024: nearest to today, has the four-hour stamps that rule now, and by itself passes the count of the gate (from -0.3%: 710 stamps, 218 days, 118 contracts).
+*Order of things, said openly:* the head asked for this line before any scatter was looked at. His word reached me after both scatter runs, which show 2024 beside the other years, with scrambled signs and without a mean. The choice rests on the count, but it was not blind to the scatter.
+
+**Recheck of the counts** ([checker](../notes/crypto-r09_checker.md)): own code, every figure of 2021 to 2024 equal, errors within 0.05 bp. Two rows of 2026 differ (CATUSDT has two rows in one hour). Found by him: the archive has no funding for the first listings of ICP, TLM and BNX (1,015 days), so "ended ones included" is not quite complete.
+
+## Two measurements still without a price move: definitions (written before the data were read)
+
+**How well is the rate known?** Rebuilt from the premium index by the minute: mean of open, high, low, close of each minute, weights 1, 2, ... n over the interval so far, plus the clamped interest. Taken 60, 15, 5, 1 and 0 minutes before the stamp, compared with the paid rate, once times hours/8 and once not (which one was used in which year is open in the sources; the version that fits the paid rate at 0 minutes counts, by interval and year).
+Shown for stamps with a rebuilt rate of -0.3% or lower 5 minutes ahead: how many are paid at least -0.2%, how far paid and expected lie apart, how many large ones are missed. *No premium bar that ends after the stamp is read.*
+
+**What does a trade cost in these minutes?** 60 drawn stamps from 0.3% (59 of them negative). Half spread as a share of the middle price, weighted by time, and dollars standing at the best price, in the minutes: -60 to -30 (reference), -6 to -5, -1 to 0, first 15 seconds, 15 to 60 seconds, 1 to 2, 5 to 6, 10 to 15, 30 to 60 after.
+*To other years and coins:* the hourly table of the store has a half spread for every coin and hour. On the 60 stamps the reference is compared with that table; the factor of each minute against the reference is then put on the table's value of every tradable stamp. It assumes that the spread widens by the same factor in 2021 and today; that is not shown.
+Cost of a round trip = 2 x 5 bp fee and the two half spreads at the minutes of the two orders; a move of the price between decision and fill is not in it.
+
+## The bill by the minute: definitions (written before the run)
+
+- **Cases:** expected rate 15 minutes ahead (rebuilt as above) at -0.3% or lower; at least USD 1 million in the 24 hours and USD 100,000 in the five minutes that end 15 minutes ahead. All of it is known when the order is sent. At most five contracts a stamp, the lowest expected rates first.
+- **Form 1, collect:** bought at the first price from 5 minutes before the stamp, sold at the first price from 1 minute after it. **Form 2, after the rush:** bought at the first price from 1 minute after, sold at the first from 15 minutes after. Both are long: the subject is large NEGATIVE rates.
+- Scatter as before: one random sign a day, no mean, payment left out. Chances one-sided at 5% for 5, 10, 20 bp after costs, on 2021 to 2023 and on 2024.
+- **Money:** USD 10,000, five places of USD 2,000, fully paid. Largest loss: days drawn again 2,000 times from the scrambled moves of 2021 to 2024, a year of 365 days, with the net gain put on every case; middle and 1 in 10. *Scrambling makes falls and rises alike; a real squeeze that breaks is a fall, so the true loss is larger.*
+
+## Plan of the first look (written before the cost and the scatter by the minute were known; runs only on the head's word)
+
+- **Years 2021 to 2023.** 2024 stays unread for one confirming look with the same words. 2025 and 2026 closed.
+- **Cases, orders, stakes:** exactly as in "The bill by the minute". Signal 15 minutes ahead, order 5 minutes before (form 1) or 1 minute after (form 2). Two forms, no third.
+- **Result of a case:** price move of the long, form 1 plus the rate really paid, less two fees of 5 bp and the two half spreads measured for these minutes and carried to the coin and hour. At once and with the whole cost twice.
+- **Comparisons that hurt:** (a) same coin, same hour, a stamp with a rate of at most 0.02%, 3 to 30 days away: the same minutes, price move alone; (b) the same coin and day, the same minutes two hours before the stamp, when nobody is paid (not for contracts paid every hour or two). (b) asks whether one only earns from being long in a squeezed coin.
+- **Dropped if any of these holds,** each form by itself:
+  1. mean gain after costs under 5 bp a case, or t by day under 2;
+  2. below zero at double costs;
+  3. the price move with the payment does not beat (b) by at least half of the gain before costs;
+  4. 2022 or 2023 alone below zero;
+  5. the ten best days or the five best contracts carry more than half of the gain;
+  6. largest loss over 50% with five places of a fifth of the account.
+- **Shown, decides nothing:** by size of the expected rate (0.3 to 0.5, 0.5 to 1, above 1%), at the cap or not, interval, dollars traded; share of the payment the price gives back.
+- **The mirror** (sell short before the stamp, buy back after: pays the rate, earns the fall) can be read off form 1 with the sign turned. It is *not* a form of this look. If it looks good, it is a new, counted variant with a plan of its own.
+- *Who:* `rc-skeptic` on this plan, `rc-quant` builds, `rc-checker` recomputes.
+
+*Added after the first run of the spread, because the best price holds only about USD 300:* what an order of USD 2,000 pays beyond the best price. Source: `bookDepth` of the store (each minute, dollars within 1% of the price, 2023 and 2024, the coins drawn for tier C), at the tradable stamps from -0.3%; mean of both sides, so that nothing about a direction is seen. Taken as evenly spread over the 1%, an order of size S pays on average S / (dollars per bp) / 2 more. Near the price the book is often thinner than that, so this is a lower figure.
+
+**Exact words for the recheck of these two:** a premium or price bar belongs to the minute it starts in; the premium known a minutes ahead uses the bars that end at or before then. At least 95 of 100 minutes of the interval must exist; weights count the bars that are there. "First price from minute m" = open of the minute bar that starts then, with a trade in it. The five minutes of the dollar filter are the bars starting 20 to 16 minutes before the stamp. The 24 hours are those of the count (USD 1 million up to the stamp; the only item not fully known 15 minutes ahead). Cases: 2021 to 31 December 2024, 20:00.
+
+## Answers for gate 1 (31 December 2026)
+
+**1. Mechanics.** The rate is a weighted mean of the premium over the interval, later minutes heavier, less a dead zone of 0.05%, and cut at a cap. Whoever holds when the system takes the position pays or receives; up to 15 seconds late (an older wording says one minute). So form 1 sells a full minute after. Cap by coin over time: open.
+From 2 May 2025 a contract at its cap is switched to hourly payment. All rules of Binance are from search summaries.
+
+**2. Count** ([table](../notes/crypto-r09_count.txt)): **the subject is large negative rates: shorts pay, holders collect.** Large positive ones belong to spring 2021 (from 0.3%: 46 tradable days in four years).
+
+| Tradable stamps, 2021 to 2024 | from -0.2% | -0.3% | -0.5% | -1% |
+|---|---|---|---|---|
+| stamps; days; contracts | 3,752; 935; 256 | 2,531; 762; 239 | 1,558; 545; 202 | 525; 226; 91 |
+
+Clustered: half of them follow a stamp of the same size in the same contract; ten contracts hold a quarter. Dollars traded double in the five minutes after (from -0.3%: 1.9 to 3.9 million in the middle). **Counted only: 5,681 stamps in 2025 and 7,373 in eleven months of 2026,** against 768 in 2024.
+
+**3. The coming rate is known** ([table](../notes/crypto-r09_known.txt)). Expected at -0.3% or lower 15 minutes ahead: 95 of 100 are paid at that line, all but 3 in 1,000 at -0.2%. Middle error 3.9 bp, 5 minutes ahead 1.3. In 19 of 100 cases the cap cuts the payment well below what is expected (1.38% expected, 0.79% paid on average), so the expected figure must not be booked as income.
+
+**4. Cost in these minutes** ([spread](../notes/crypto-r09_spread.txt), [depth](../notes/crypto-r09_depth.txt)). Half spread 1.9 bp, in the first 15 seconds 2.8, after a minute 2.0. A minute after the stamp the book is 11% thinner. Round trip: 10 fees, 4 to 5 spread, 0.6 for USD 2,000: **about 15 bp.**
+*Carried how:* the store's hourly table times the factor of the minute times 0.53, because the table was twice too wide on the 60 stamps. The 0.53 was missing in my definition. It comes from May 2023 to March 2024 and is put on 2021 too, which is not shown; **without it about 19 bp.** The thinner side of the best price holds only about USD 300, so an order of 2,000 eats several levels.
+
+**5. Bill** ([table](../notes/crypto-r09_bill.txt)): 2,328 cases, 734 days, 208 contracts.
+
+| After costs, chance in 100 | 5 bp | 10 bp | 20 bp | Seen in 80 of 100 |
+|---|---|---|---|---|
+| Form 1, 2021 to 2023; 2024; all | 18; 16; 25 | 44; 37; 61 | 91; 84; 99 | 17; 19; 13 bp |
+| Form 2, the same | 15; 17; 20 | 33; 40; 48 | 77; 87; 94 | 21; 18; 16 bp |
+
+**The gate: count met (500 stamps, 200 days, 20 coins), power MISSED: 25 instead of 80 of 100 at 5 bp.**
+What the sample can decide is a larger question. The payment is 0.8% on average. For 10 bp after costs the price may give back at most about 55 of 80 bp, two thirds. Whether it gives back all of it or two thirds is 25 bp apart, about four errors on the design years.
+*The scatter is a little too wide:* it holds the unseen mean move, and leaves the payment out.
+
+**6. Money** on USD 10,000, five places of 2,000. At 10 bp about 1,400 a year at the count of 2024, 15,000 at that of 2026 *if the edge were there and the coins as tradable*. Largest loss in a year, form 1: 8% in the middle case, 15% in one of ten; at the count of 2026 13 and 22%. With no edge at all 12 and 23, then 39 and 74.
+These losses treat falls and rises alike. The worst cases after scrambling the signs were 8.6% (form 1) and 40% (form 2); whether they were falls or rises was not looked at.
+**Awake:** 1.4 moments a day in 2024, about ten in 2026, at fixed hours around the clock. Only a program can do that.
+
+**Recheck of 3 to 5** ([checker](../notes/crypto-r09_checker2.md)): own code, equal. He found two faults, mended: the list of cases used dollars that exist only for rates really paid from 0.1% (one case missing); the largest loss hung on one draw of signs and on the wrong number of cases.
+**One fault stands:** the files were drawn by the rate *paid*. 42 of 2,437 stamps from -0.3% have no premium index here. Those the archive has must be loaded before a look (about 60 coin-days, a few MB, the head's word needed); 20 of the 42 lie in 2021, where files are missing.
+
+**What changed after figures were seen:** only the calculation of the largest loss and the two mended faults. The plan of the look and its limits stand as written before cost and scatter were known. To be added to it, now with those figures known: the cost is 15 bp and the result is shown at 19 too; the 42 missing stamps are loaded first.
+
+## Ideas and decisions
+
+| Card | What | Lead's advice |
+|---|---|---|
+| [`cr_funding_minute`](../../../ideas/cr_funding_minute.yaml) | hold through the stamp, -5 to +1 minutes | **one look, although the power gate is missed:** the data lie here, the question of two thirds can be decided. My odds that it earns 10 bp: 1 in 12, because the two sources that looked saw the price give back all |
+| [`cr_funding_after_rush`](../../../ideas/cr_funding_after_rush.yaml) | buy after the rush, +1 to +15 minutes | in the same run as the second form, not alone: 1 in 15, and nobody has measured it |
+
+## Word of the head, gate 1 (31 December 2026, 19:35, before any signed move)
+
+**The one look on 2021 to 2023 is open for both forms, after the skeptic.**
+
+- **The gate is missed and I do not call it met.** I had asked for 80 chances in 100 at 5 bp; there are 25. 5 bp a case was the wrong measure for a payment of 80 bp: what decides is how much of it the price gives back, and all against two thirds lie four errors apart. The owner asked on the same evening that this question be followed up. No closed year is touched.
+- **So the words are bound to what the look can see.** A miss means "the price gives back too much to pay the cost", with the share given back and its range; it does not mean "exactly zero is left". A pass means: 2024 next, same words, on my order.
+- **The six drop rules stay as written.** Cost 15 bp in the headline, 19 beside it, twice beside it. The 42 missing stamps are loaded first (about 60 coin-days, approved here).
+- **For the skeptic:** is the payment booked at the price of the stamp and only if the position stood long enough before it; does comparison (b) take out the drift of a squeezed coin; what do ten contracts of one squeeze do to the error; can "first price from minute m" be bought at all for USD 2,000 when 300 stand at the best price; what does the cap do to the case list.
+- **The mirror** (short before, out after) may be read off and is not a find. Nobody proposes it on these years.
+- The set-aside of 2024 was not blind to its scatter; it is blind to its moves. That is enough, and it stands on the page.

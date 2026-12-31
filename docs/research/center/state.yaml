@@ -403,7 +403,7 @@ rounds:
   closed: '2026-12-31T17:29:58+00:00'
 - id: crypto-r09
   department: crypto
-  stage: scouting
+  stage: testing
   started: '2026-12-31T16:23:20+00:00'
 - id: momentum-r10
   department: momentum
