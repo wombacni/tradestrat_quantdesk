@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**Round `models-r10` (31 December 2026, stage `scouting`): twelve rejected cards by lot, one look each.** Page `rounds/models-r10.md`; order: charter, "Round 10". **No return computed.**
+**Done:** urn (60 in, 40 out: `notes/models-r10_urn.csv` counts, `notes/models-r10_urn.md` explains), draw program `scripts/research/center/models/r10_draw.py` (rehearsed with a made-up commit id), scale and words (`r10_scale.py`, `notes/models-r10_scale.txt`, round page section 3), form of a sheet (section 4).
+**Nothing runs. Next steps:** (1) the head commits the urn; (2) run `r10_draw.py` once, put the output into `notes/models-r10_draw.txt`; (3) write the twelve sheets into `notes/models-r10_sheets.md` (years of the source, cost from the desk's measurements, comparison), a reserve only for want of data; hand in; (4) after the head's commit one program per family of data, one look each, a row each in `trials.csv`; (5) `rc-checker` on every pass and two others, one `rc-skeptic` on the whole lot; (6) word by section 3.
+**Heavy work ends 1 January 2027, 11:30 UTC,** and goes on only at the head's word. `week_rank*`, the depots and the January program are not touched. crypto-r10 works beside us: one heavy process.
+
+*What follows is round `models-r09`, closed.*
+
 **Round `models-r09` (31 December 2026, stage `scouting`): one account filled from many small occasions.** Page `rounds/models-r09.md` (rule written first, then the sums). **Gate missed by far:** ten places, half the saved size: -0.8 points a year above T-bills, 4 chances in 100; asked were 5 and 60. No return of a part or the group was computed; 2022 on was not opened.
 **Done:** case lists of 15 parts found again with the old signal programs (`scripts/research/center/models/r09_cases_{maps,minutes,panel}.py`), overlap (`r09_links.py`), account (`r09_money.py`); lists in the store `nl_results/center/ml_small_occasions/`; outputs `notes/models-r09_money.txt`, `notes/models-r09_links.txt`; recomputed by `rc-checker` with own code (`notes/models-r09_check.md`, `check/r09_check.py`): agrees. Card `ml_small_occasions`.
 **Handed in at gate 1; nothing runs. Next step:** the head closes the round. No plan was written, as the order asks when the gate is missed.

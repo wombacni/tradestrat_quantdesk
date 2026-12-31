@@ -1,0 +1,21 @@
+60 cards; open years: least, quarter, middle, three quarters, most: [  0.5   5.   12.   23.  149. ]
+a good card of 0.7 is seen in 70 of 100 cases on average
+a good card of 1.0 is seen in 84 of 100 cases on average
+world | mean passes | 0 1 2 3 4+ | 0-1 2-3 4+ | weighted mean, scatter | plain, scatter
+nothing, true ratio 0, relation 0.0             0.6 |   54   34   10    2    0 |   88   12    0 | -0.00 0.08 | 0.13
+nothing, true ratio 0, relation 0.1             0.6 |   58   28   10    3    1 |   87   12    1 |  0.00 0.12 | 0.17
+nothing, true ratio 0, relation 0.3             0.6 |   66   20    8    3    3 |   86   11    3 |  0.00 0.17 | 0.23
+nothing, all lose 0.3 (their costs)             0.1 |   92    7    0    0    0 |  100    0    0 | -0.30 0.12 | 0.17
+nothing, 3 in 10 best of 5 on these years       1.2 |   36   31   18    9    6 |   67   27    6 |  0.09 0.12 | 0.18
+10 of 100 good at 0.7, the rest 0.0             1.4 |   24   36   25   11    5 |   60   35    5 |  0.07 0.13 | 0.18
+20 of 100 good at 0.7, the rest 0.0             2.2 |    9   25   29   21   16 |   34   50   16 |  0.14 0.14 | 0.18
+30 of 100 good at 0.7, the rest 0.0             2.9 |    4   14   24   26   33 |   17   50   33 |  0.21 0.15 | 0.19
+10 of 100 good at 1.0, the rest 0.0             1.5 |   19   34   27   13    6 |   54   40    6 |  0.10 0.14 | 0.19
+20 of 100 good at 1.0, the rest 0.0             2.5 |    6   19   28   24   22 |   25   53   22 |  0.20 0.16 | 0.20
+30 of 100 good at 1.0, the rest 0.0             3.4 |    2    8   19   26   46 |   10   44   46 |  0.30 0.18 | 0.21
+10 of 100 good at 0.7, the rest -0.3            0.9 |   37   41   18    4    1 |   77   22    1 | -0.20 0.14 | 0.19
+20 of 100 good at 0.7, the rest -0.3            1.7 |   14   31   31   17    7 |   45   47    7 | -0.10 0.16 | 0.20
+30 of 100 good at 0.7, the rest -0.3            2.6 |    5   18   28   26   24 |   22   54   24 |  0.00 0.18 | 0.21
+10 of 100 good at 1.0, the rest -0.3            1.1 |   30   41   22    6    1 |   71   28    1 | -0.17 0.16 | 0.20
+20 of 100 good at 1.0, the rest -0.3            2.1 |    9   26   32   22   12 |   34   54   12 | -0.04 0.19 | 0.22
+30 of 100 good at 1.0, the rest -0.3            3.1 |    2   11   23   28   36 |   13   51   36 |  0.09 0.21 | 0.23
