@@ -76,10 +76,10 @@ Closed, do not walk again: few names picked by past strength alone, calendar rul
 
 ## 5. The coin depot, yours now
 
-"Coins ranked a week ahead" ([`COIN_RANK_DEPOT.md`](COIN_RANK_DEPOT.md)) starts on 29 December 2026 and has not bought: Binance's archive lacks 45 contracts of 28 December (UNI and TRUMP among them). **The lock is right and is not worked around.** After **31 December, 12:00 UTC**, the next run goes on without them by its own rule; the purchase counts for 29 December, 01:00 UTC.
+"Coins ranked a week ahead" ([`COIN_RANK_DEPOT.md`](COIN_RANK_DEPOT.md)) **runs since 30 December 2026, 19:27 UTC**: Binance delivered the 45 missing contracts of 28 December late, nothing was left out, and the depot took the days 28 and 29 December in one run (35 positions, 9,927.84 dollars at the end of 29 December). When files are missing it waits by its own rule. **That lock is right and is not worked around.**
 
 - **GitHub skips and delays the starts of the private jobs.** On 30 December none of the four morning starts of "Coin demand" had come by noon. So once a day, about 15:00 UTC, look and start what is missing; more often does no harm: `gh workflow run coin-rank.yml -R wombacni/quantdesk-private` and `gh workflow run coin-demand.yml -R wombacni/quantdesk-private`.
-- `depot: running` in the log: it has bought. Then look at `#/paper/extra/coin_rank` and tell him in one line.
+- The owner was told by Telegram on 31 December, 9:20.
 - The rule needs 25 coins; 31 to 32 in late December. Expected about 6.5% a year.
 
 ### The training of 1 January 2027
@@ -97,7 +97,7 @@ The coin ranking gets new models once a year. **It runs by itself on the laptop;
 
 - **Look on 1 January in the evening, then daily.** From 6 January the job turns red if the models are missing.
 - **STOP:** read `stop.json` and `log.txt` in `nl_results/center/ml_coin_week_rank_v2/models/2027/` of the store, find the cause, then `january.py --code <commit> --again "<reason>"`. No check is loosened and no setting changed to get past it.
-- **A risk to watch:** the 45 files of 28 December that Binance's archive lacks belong to the data of this fit too. How the program takes such a hole in December was not looked at by the old head. If it waits or stops for them, that is the first place to look.
+- **A risk to watch:** Binance has delivered some contracts late (28 December: up to two days; on 31 December, 9:30 German time, UNI and TRUMP of 30 December were not there either, Bitcoin was). The fit needs a complete December, so it may start a day or two after 1 January. How the program takes a hole that stays was not looked at. If it waits or stops, that is the first place to look.
 - The first look at the new days is judged from 8 January 2027 on, the first report is due after 2027 (`ml_coin_week_rank_forward`).
 
 ## 6. State of the center, and the teams

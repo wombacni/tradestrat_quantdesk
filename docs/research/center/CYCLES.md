@@ -86,6 +86,10 @@ change and why, what the owner has to decide.
 | Themed funds after their launch, fund launches as a sign of a peak, hedging of structured notes | 3 to 5% a year before a loan fee nobody can state (`masters-r03`); no measured size for the notes |
 | Users against market value of a coin, again (31 December) | the published paper now finds an effect, but no source shows it after 2021; see the card `ef_new_holders` |
 | Protocol income against market value; options on coins; open data sets of 2026 | the income data are closed to programs (`defillama.com`); selling volatility on coins was eaten by costs (`x_coin_variance`); the open sets are order books of one exchange and of betting markets |
+| Orders resting in the book of a coin (31 December, morning) | asked before: cell `B6` of the coin map, 2023 and 2024: 0 to 1 bp in 1 to 24 hours, round trip 14 |
+| Bursts at the quarter hour; coins that follow other coins | `J21`: 0.5 bp a trade before the fee; the second is a paper on data to about 2021 whose effect lasts ten minutes (abstract and search summaries only) |
+| What only a small account can do: one share before a reverse split that is rounded up, tenders with priority for small holders | a few dollars a case (my estimate, no source with a size), the terms stand only in company filings we do not read by program, and brokers' lobby asks for cash instead of rounding (SIFMA, December 2025, search summary) |
+| Leveraged funds on single shares in Korea: three quarters of the push is given back by the next close (Zhao, August 2026, search summary) | two shares since May 2026; for US shares the same author finds no payback (`mo_forced_close_payback`) |
 | Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.
