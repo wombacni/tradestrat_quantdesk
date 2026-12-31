@@ -445,8 +445,12 @@ rounds:
   closed: '2026-12-31T20:16:18+00:00'
 - id: crypto-r10
   department: crypto
-  stage: testing
+  stage: closed
   started: '2026-12-31T20:32:19+00:00'
+  outcome: useful_negative
+  feedback: 'Resting bids 15% under the price of 25 drawn coins: 32 and 35% a year in 2021 to 2024, -5.4% a year
+    in the one read of 2025 and 2026, largest loss 51%; AGAINST, closed.'
+  closed: '2026-12-31T23:00:13+00:00'
 - id: models-r10
   department: models
   stage: closed

@@ -3,6 +3,22 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4, fourth look: 1 January 2027, after midnight, thirty-five rounds closed
+
+**No new strategy; one locked read spent, with a clear answer.** The owner doubted that shares will bring it and asked for other standpoints. Six of them argued in a [forum](forum-2026-12-31/DECISION.md); two rounds came out of it, a third runs (`events_flow-r09`, learn the state of coin holders from public series).
+
+| Round | Question | Answer |
+|---|---|---|
+| `crypto-r10` | Does it pay to leave small buy orders 15% under the price of 25 drawn coins, for the crash? | +32 and +35% a year in 2021 to 2024; **-5.4% a year in the one read of 2025 and 2026**, 51% of the starting money gone for some hours. Closed |
+| `models-r10` | Does our door turn good ideas away? Twelve rejected cards by lot, one look each | One pass (strongest industries, mostly before 2010), as luck alone would give. No sign that the door is too narrow; a tenth of good ideas could not be seen |
+
+**What it adds**
+1. **Known years are used up for coins.** The best-looking and best-checked rule since the week ranking died on the first unread months. Two halves, a skeptic, a recomputation and single trades take away errors; none is evidence for the future. Checks that cannot fail come after the unread years, not before.
+2. **The first odds were right.** Authors and lead said 1 in 5 to 1 in 7 before the first figure; after two good halves everybody believed more. Keep the first odds on the page and quote them beside every good figure.
+3. **A rule's list of names is part of the rule.** 382 contracts became 663, falls of single young coins filled the orders, and those had never paid.
+4. **Names and dates first.** The step that prints only names found three contracts on shares under old coin names before any result.
+5. **Unread months of coins are now scarce:** January 2025 to November 2026 has been read by six rules. What passes from here on has to be watched forward.
+
 ## Cycle 4, third look: 31 December 2026, evening, twenty-seven rounds closed
 
 **No new strategy, no locked year spent.** The owner asked in the afternoon for more topics; five rounds closed the same day, two run (`crypto-r09`, `momentum-r09`).
