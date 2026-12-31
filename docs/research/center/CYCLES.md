@@ -3,6 +3,29 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4, second look: 31 December 2026, twenty-two rounds closed
+
+**No new strategy, no locked year spent.** Three more rounds closed in the night: `cross_asset-r07` (rules that only lacked cases), `crypto-r08` (prices of forced closing), `models-r08` (all liquid US funds).
+
+**What the twenty-two died of**
+
+| Cause | Rounds |
+|---|---|
+| The gain is there or likely, but too small once costs, loan or the simple alternative are taken off (10) | `models-r05`, `models-r06`, `models-r07`, `models-r08`, `masters-r05`, `momentum-r06`, `momentum-r07`, `cross_asset-r05`, `cross_asset-r06`, `events_flow-r06` |
+| Not decidable with the days we may read (4) | `momentum-r05`, `events_flow-r05`, `crypto-r07`, `cross_asset-r07` |
+| The signal did not measure what its name said (4) | `events_flow-r03`, `masters-r04`, `momentum-r04`, `crypto-r08` |
+| Real fills or patient orders not good enough (2) | `cross_asset-r04`, `crypto-r06` |
+| Nothing found in new papers (1); a repeat (1) | `masters-r06`; `events_flow-r04` |
+
+**What follows**
+
+1. **Three bills come before every idea,** in this order: what a trade costs, what the short side costs (loan fee, and about 2 points a year of interest a small account does not get on short sales of shares and funds), what the simple alternative earns. Half of the rounds could have ended there within an hour, three of them this night by my own fault: I started them before I had written the bill.
+2. **Waiting is no way to decide.** To be seen at half its size within three years a rule needs 2.2 times its yearly swing as gain (`cross_asset-r07`).
+3. **A new measure is tested against the plain thing it may be copying** before any return: the map of forced closings was a map of past prices (rank correlation 0.92).
+4. **Neutral books of shares and funds are out of reach for a small account at today's rates** unless they earn 5 points before costs. Coin perpetuals do not pay this bill; that is where the one confirmed find lies.
+
+**When the next round starts.** With one line that names a payer, a size after the three bills, and data that lie open or in the store. Looked at in the night and dropped: work of a coin's developers on its public code (two studies: weak or no link with returns), besides the lines added to the table below.
+
 ## Cycle 4, review: 30 December 2026, eight rounds closed
 
 **No new strategy, no locked year spent.** Three screens ran, five rounds ended at the count. Two rounds are open (`crypto-r06`, `models-r06`).
