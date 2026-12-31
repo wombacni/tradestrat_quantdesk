@@ -103,7 +103,9 @@ def half(h: int) -> None:
         top, bot = np.bincount(ev, count * wgt * net, n), np.bincount(ev, count * wgt, n)
         q = r.per_event(net, ev, picks, n)[1]
         m = np.divide(top, bot, out=np.zeros(n), where=bot > 0)
-        print(f"   losers all served, winners {s:4.0%}: {(m * q).sum() / q.sum():6.2%} an event, {top.sum() / bot.sum():6.2%} a fill, {STAKE * top.sum() / yrs:6.0f} dollars a year")
+        rng = np.random.default_rng(r.CFG["seed"])
+        thin = r.figure(*r.per_event(net, ev, [p[rng.random(len(p)) < wgt[p]] for p in picks], n))
+        print(f"   losers all served, winners {s:4.0%}: {(m * q).sum() / q.sum():6.2%} an event with shares as weights, {thin:6.2%} with fills lost by chance (the right one, added after the skeptic's note), {top.sum() / bot.sum():6.2%} a fill, {STAKE * top.sum() / yrs:6.0f} dollars a year")
     f, paths = r.results(g, w)
     grid = np.zeros(stop - start)
     for i, p in enumerate(paths):

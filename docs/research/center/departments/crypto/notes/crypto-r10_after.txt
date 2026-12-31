@@ -37,15 +37,15 @@
    dollars a year with the same places 8279; the bid is -0.02% a fill under the next open
    without the five best events 2.37% an event
 4. fills that lost 22% of a lot's; only these served: -9.58% (-12.2% to -7.0%) an event, -9.89% (-15.2% to -5.7%) a fill, dollars a year -3333
-   losers all served, winners  90%:  4.18% an event,  4.93% a fill,   6919 dollars a year
-   losers all served, winners  70%:  3.66% an event,  3.98% a fill,   4641 dollars a year
-   losers all served, winners  50%:  2.97% an event,  2.54% a fill,   2363 dollars a year
-   losers all served, winners  40%:  2.53% an event,  1.51% a fill,   1224 dollars a year
-   losers all served, winners  30%:  1.97% an event,  0.12% a fill,     84 dollars a year
-   losers all served, winners  25%:  1.63% an event, -0.77% a fill,   -485 dollars a year
-   losers all served, winners  20%:  1.24% an event, -1.84% a fill,  -1055 dollars a year
-   losers all served, winners  15%:  0.76% an event, -3.16% a fill,  -1624 dollars a year
-   losers all served, winners  10%:  0.15% an event, -4.82% a fill,  -2194 dollars a year
+   losers all served, winners  90%:  4.18% an event with shares as weights,  4.01% with fills lost by chance (the right one, added after the skeptic's note),  4.93% a fill,   6919 dollars a year
+   losers all served, winners  70%:  3.66% an event with shares as weights,  3.28% with fills lost by chance (the right one, added after the skeptic's note),  3.98% a fill,   4641 dollars a year
+   losers all served, winners  50%:  2.97% an event with shares as weights,  2.20% with fills lost by chance (the right one, added after the skeptic's note),  2.54% a fill,   2363 dollars a year
+   losers all served, winners  40%:  2.53% an event with shares as weights,  1.46% with fills lost by chance (the right one, added after the skeptic's note),  1.51% a fill,   1224 dollars a year
+   losers all served, winners  30%:  1.97% an event with shares as weights,  0.51% with fills lost by chance (the right one, added after the skeptic's note),  0.12% a fill,     84 dollars a year
+   losers all served, winners  25%:  1.63% an event with shares as weights, -0.10% with fills lost by chance (the right one, added after the skeptic's note), -0.77% a fill,   -485 dollars a year
+   losers all served, winners  20%:  1.24% an event with shares as weights, -0.85% with fills lost by chance (the right one, added after the skeptic's note), -1.84% a fill,  -1055 dollars a year
+   losers all served, winners  15%:  0.76% an event with shares as weights, -1.85% with fills lost by chance (the right one, added after the skeptic's note), -3.16% a fill,  -1624 dollars a year
+   losers all served, winners  10%:  0.15% an event with shares as weights, -3.18% with fills lost by chance (the right one, added after the skeptic's note), -4.82% a fill,  -2194 dollars a year
 5. mean account of the lots: deepest at 2021-05-19 13:05, -26.6% from the peak of 39589, -42.1% of the 25000 dollars; places held 25.0, their mean -36.3%
    most of it: 1000SHIBUSDT -53% (in 25% of the lots, filled 11:25), SXPUSDT -51% (in 24% of the lots, filled 11:30), RUNEUSDT -48% (in 24% of the lots, filled 11:30), KSMUSDT -47% (in 24% of the lots, filled 11:30), RVNUSDT -55% (in 21% of the lots, filled 11:30), ONEUSDT -50% (in 23% of the lots, filled 11:30), SCUSDT -54% (in 21% of the lots, filled 11:30), DENTUSDT -52% (in 22% of the lots, filled 11:30), FTMUSDT -49% (in 23% of the lots, filled 11:30), HOTUSDT -49% (in 23% of the lots, filled 11:30), OGNUSDT -52% (in 21% of the lots, filled 11:30), AXSUSDT -50% (in 22% of the lots, filled 11:30)
 
@@ -88,14 +88,14 @@
    dollars a year with the same places 6733; the bid is 1.68% a fill under the next open
    without the five best events 0.35% an event
 4. fills that lost 12% of a lot's; only these served: -8.85% (-10.8% to -7.2%) an event, -6.41% (-9.6% to -4.9%) a fill, dollars a year -955
-   losers all served, winners  90%:  3.12% an event,  6.76% a fill,   7786 dollars a year
-   losers all served, winners  70%:  2.73% an event,  6.29% a fill,   5844 dollars a year
-   losers all served, winners  50%:  2.23% an event,  5.52% a fill,   3901 dollars a year
-   losers all served, winners  40%:  1.91% an event,  4.92% a fill,   2930 dollars a year
-   losers all served, winners  30%:  1.52% an event,  4.05% a fill,   1958 dollars a year
-   losers all served, winners  25%:  1.28% an event,  3.44% a fill,   1473 dollars a year
-   losers all served, winners  20%:  1.01% an event,  2.65% a fill,    987 dollars a year
-   losers all served, winners  15%:  0.68% an event,  1.59% a fill,    501 dollars a year
-   losers all served, winners  10%:  0.25% an event,  0.06% a fill,     16 dollars a year
+   losers all served, winners  90%:  3.12% an event with shares as weights,  2.98% with fills lost by chance (the right one, added after the skeptic's note),  6.76% a fill,   7786 dollars a year
+   losers all served, winners  70%:  2.73% an event with shares as weights,  2.36% with fills lost by chance (the right one, added after the skeptic's note),  6.29% a fill,   5844 dollars a year
+   losers all served, winners  50%:  2.23% an event with shares as weights,  1.54% with fills lost by chance (the right one, added after the skeptic's note),  5.52% a fill,   3901 dollars a year
+   losers all served, winners  40%:  1.91% an event with shares as weights,  1.00% with fills lost by chance (the right one, added after the skeptic's note),  4.92% a fill,   2930 dollars a year
+   losers all served, winners  30%:  1.52% an event with shares as weights,  0.33% with fills lost by chance (the right one, added after the skeptic's note),  4.05% a fill,   1958 dollars a year
+   losers all served, winners  25%:  1.28% an event with shares as weights, -0.08% with fills lost by chance (the right one, added after the skeptic's note),  3.44% a fill,   1473 dollars a year
+   losers all served, winners  20%:  1.01% an event with shares as weights, -0.60% with fills lost by chance (the right one, added after the skeptic's note),  2.65% a fill,    987 dollars a year
+   losers all served, winners  15%:  0.68% an event with shares as weights, -1.28% with fills lost by chance (the right one, added after the skeptic's note),  1.59% a fill,    501 dollars a year
+   losers all served, winners  10%:  0.25% an event with shares as weights, -2.34% with fills lost by chance (the right one, added after the skeptic's note),  0.06% a fill,     16 dollars a year
 5. mean account of the lots: deepest at 2023-08-17 21:40, -4.0% from the peak of 26452, -4.3% of the 25000 dollars; places held 19.3, their mean -4.1%
    most of it: BLURUSDT -20% (in 13% of the lots, filled 21:40), LEVERUSDT -16% (in 15% of the lots, filled 21:40), XRPUSDT -12% (in 14% of the lots, filled 21:40), GMXUSDT -12% (in 14% of the lots, filled 21:40), EDUUSDT -12% (in 14% of the lots, filled 21:40), YGGUSDT -14% (in 12% of the lots, filled 21:40), CFXUSDT -12% (in 14% of the lots, filled 21:40), PHBUSDT -11% (in 15% of the lots, filled 21:40), HOOKUSDT -11% (in 13% of the lots, filled 21:40), ARPAUSDT -10% (in 14% of the lots, filled 21:40), FLMUSDT -11% (in 13% of the lots, filled 21:40), XEMUSDT -11% (in 13% of the lots, filled 21:40)
