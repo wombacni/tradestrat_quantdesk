@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**31 December 2026, 16:15 UTC: the one look stopped itself at step 0; handed back to the head. Nothing runs, nothing committed by the department.**
+- Rebuilt known figures 49.2 and 59.3 bp against 45.2 and 54.7 on record, 3 bp allowed. **No figure of the auction was computed.** `look_result.json` in the store stands as the mark; do not remove it without the head's written word.
+- Cause: the old `pressure/lib.py` drops shares whose close of the SAME day is under 5 dollars (11 of 1,806 cases, look-ahead). Without them our function gives 44.3 and 54.6. Page, last section; counts by `scripts/research/center/momentum/r08_step0.py`.
+- Plan in force: "second form" and "After the skeptic read the program" on the round page. Skeptic: `notes/momentum-r08_skeptic_plan.md`, both parts. Tests: `tests/test_mo_results_auction_short.py`.
+- **Next step:** the head releases the run (then: step 0 without the 11 cases, remove the mark, run once, recount by `rc-checker`, skeptic on the result, entry) or closes.
+
 **31 December 2026: round `momentum-r08`, stage `scouting` finished and handed in for `ideas_review` (gate 1). Nothing runs, nothing committed by the department.**
 - **Gate missed by its letter:** chance to see 27 bp after cost with every day counted once 57 (open) and 54 (closed) against 60; by cases 63 and 76. The head chooses the reading.
 - Page `rounds/momentum-r08.md` (count, judge, bill, chances, plan of ONE look with bars and words). Notes `notes/momentum-r08_sources.md`, `_count.txt`, `_bill.txt`, `_checker.md`. Cards `mo_results_auction_short`, `mo_results_auction_long`.
@@ -64,6 +70,7 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 16:15 UTC, lead of r08: skeptic twice, plan and program mended, run stopped itself at step 0, cause found in the old program; handed back.
 - 2026-12-31 15:20 UTC, lead of r08: cases rebuilt and recounted, judge, bill, chances, two cards, plan of one look; handed in at gate 1.
 - 2026-12-31 14:55 UTC, lead of r08: round opened, record read, scout briefed.
 - 2026-12-31, lead of r07: 111 pairs written, two counted, three put in money, none passes; handed in.

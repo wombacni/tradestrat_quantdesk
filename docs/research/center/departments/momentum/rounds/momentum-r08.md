@@ -1,6 +1,6 @@
 # momentum-r08: bad results sold short in the opening auction itself
 
-Stage: `scouting` finished, handed in for `ideas_review` on 31 December 2026 (opened 14:55 UTC). Lead: `rc-lead`. **Up to gate 1 no return from the auction on is computed for any case.** 2022 and later: closed for returns.
+Stage: `testing` since 31 December 2026, 15:15 UTC (scouting opened 14:55 UTC). Lead: `rc-lead`. **Up to gate 1 no return from the auction on is computed for any case.** 2022 and later: closed for returns.
 
 ## What I change after the last feedback
 
@@ -95,24 +95,24 @@ Harder than the gate: half of what the opening really showed is 15 after cost, a
 1. [`mo_results_auction_short`](../../../ideas/mo_results_auction_short.yaml): the order. **Advice: by the letter of the gate it stops. If the head reads the gate by cases, the one look below, and only as the way to the judge.**
 2. [`mo_results_auction_long`](../../../ideas/mo_results_auction_long.yaml): the mirror. **Advice: no.** The same rise with heavy trading, bought at 9:31, had 8 bp before cost (t 0.5).
 
-## Plan of ONE look, 2017 to 2021 (only if the head opens it; not run, not yet attacked by the skeptic)
+## Plan of ONE look, 2017 to 2021 (first form; replaced by the second at the end of this page)
 
 **What it can do.** Much of the answer is known: 45 bp from the first bar. New are the official auction, its distance from the stand-ins, and the two comparisons. It can stop the idea or leave it standing. It can never confirm it.
 
 - **Case:** the count's form at 9:27, down, with results, no Rule 201 from the day before. No new threshold.
 - **Order:** sold at the official opening auction, however late; bought back in the official closing auction. Cost: the larger of 7 bp and 1 + 50 x root(place in percent of a usual day), place 2,500 dollars; twice beside it.
-- **Measure:** gain a case less like shares over the same auctions (same day, list, third of volatility; eligible, no signal either way, no results that morning; at least five, else the whole list). Two means: cases equal, days equal; errors by day.
+- **Measure:** gain a case less like shares over the same auctions (same day, list, third of volatility; eligible, no signal either way, no results that morning; at least five, else the whole list). Two means: cases equal, days equal; errors by day. **Every bar on the lead and on the comparisons holds only if it holds both ways** (head, gate 1); so does every bar of a later judge.
 - **Inside it, the comparisons that hurt:** all shares of the lists with results that morning, sold in the same auction; the same cases sold at 9:31 with half the spread paid.
 - **Shown, chosen from never:** years, lists, exchanges, openings from 9:32, without 2020, stand-in for easy borrowing, stand-in prices less official ones, account of ten places with largest loss, SPY, the mirror.
 
 | Condition, all needed | Bar | Why this one |
 |---|---|---|
-| Lead after cost, by cases and by days | each at least 29 bp | smallest effect that the closed years show 60 times in 100, days equal |
-| Without the ten best days | above zero | faults of `ef_results_fall_short` |
-| Over all shares with results that morning, before cost | at least 22 bp more | half of the 45; else the fall and the volume add too little |
-| Against the same shares at 9:31, both after cost | not over 10 bp worse | else the auction is the wrong door |
+| Lead after cost | at least 29 bp, cases equal **and** days equal | smallest effect that the closed years show 60 times in 100, days equal |
+| Without the ten best days | above zero, both ways | faults of `ef_results_fall_short` |
+| Over all shares with results that morning, before cost | at least 22 bp more, both ways | half of the 45; else the fall and the volume add too little |
+| Against the same shares at 9:31, both after cost | not over 10 bp worse, both ways | else the auction is the wrong door |
 | Account, ten places, after cost | at least 5% a year, largest loss under 30% | below that not worth a place |
-| Stand-in prices less official, NYSE cases | within 10 bp on average | else the NYSE has no judge |
+| Stand-in prices less official, NYSE cases | within 10 bp on average, both ways | else the NYSE has no judge |
 
 **Words, fixed now.** All met: "Not stopped. The size was chosen on these same years; only 2022 to 2026 can judge it." Lead missed: "Stopped: what is left in the auction is too small for the judge." A comparison missed: "Stopped: the simpler sale does as well." Only the last one missed: "Not stopped, but without the official auctions from 2022 on there is no judge." In no case: "works", "confirmed", a cut by list, year or exchange as a rule of its own.
 
@@ -136,3 +136,92 @@ Harder than the gate: half of what the opening really showed is 15 after cost, a
 - **Why open it.** It costs no closed year, and it can only stop. The first bar's 45 bp leave 38 after cost against a bar of 29, so there is something to lose.
 - **What it is not:** the way to 2022 to 2026 is not promised. That is a second decision, with a frozen plan and an `rc-checker` who had no part.
 - **For the skeptic:** is the bar of 29 fair for a rule chosen on these years, or does it only look strict? Can a private account sell these shares short at 9:28? Do the comparison shares stand on the same news? What does the form do on days with more cases than places?
+
+## The plan in force: second form, after the skeptic, before any figure (31 December 2026, 15:25 UTC)
+
+[The attack](../notes/momentum-r08_skeptic_plan.md): "may run after these repairs". All six are taken over. Where this form and the first differ, this one counts.
+
+**Passing is likely beforehand and is no new evidence.** 45 bp from the first bar are known as a mean over cases; 1,581 of the 1,713 cases are the old ones. The skeptic puts the chance of passing the first bar at about 59 in 100 whatever the truth is. The result is therefore written as "45 became x, because of ...", step by step. **The look can stop the idea, never support it.**
+
+**Selection, all known by 9:27.**
+- Eligible: member of the day (S&P 500 with Nasdaq-100, 400, 600; larger list wins), last close from 5 dollars, usual day (median of 20) from 5 million dollars, swing of 60 days known, panel's `suspect` of the day before clear. Out on the ex-day of a split, spin-off, special dividend or a dividend over 0.1% of the price, from the list of actions, not from the day's close. The condition "has a bar in the session" falls.
+- Case: last price before 9:27 at least 0.75 swings under the last close; over 2% of a usual day's dollars traded; results filed or announced by then; no fall of 10% on the day before (Rule 201).
+- Control: the same with 2% **or less** traded.
+
+**Trade.** Sold at the official opening (largest `O` print, else `Q`), however late; bought back at the official close (largest `6`, else `M`). No opening print: no trade, counted. No closing print: the next official print, counted. No filter on any outcome.
+**Cost:** the larger of 7 bp and 1 + 50 x root(place in percent of a usual day), place 2,500 dollars; twice beside it.
+**Like shares:** eligible, no signal either way (price and volume together), no results that morning, same day, list and third of swing (ranked over eligible shares), each over its own two auctions; those without both prints drop out.
+**Two ways of counting:** *cases equal*, error by day; *days equal*, each day's mean once. **Every bar holds only if it holds both ways** (head), here and in any judge.
+
+| Bar | Must hold, both ways | What a pass is worth |
+|---|---|---|
+| 1 Lead after cost | at least 29 bp | little: mostly known. 29 is the smallest effect the closed years show 60 times in 100, days equal, at once; both ways it is 57 |
+| 2 Heavy trading adds something | lead of the cases over the control above zero, control weighted to the cases' mix of list and depth (0.75 to 1.5, 1.5 to 3, over 3 swings, the last split at 10% down), in each way of counting with that way's own weights | new. "Volume adds" may be said only above 1.645 errors |
+| 3 Can the NYSE be judged? | lean of the stand-ins (bought opening, raw daily close) in the direction that flatters a short sale, **plus 1.645 errors**, at most 10 bp on NYSE cases | new. Decides nothing about the idea, only about a judge |
+
+**Shown, no condition:** the ten best days left out (the same ten both ways, by the day's lead after cost), account, twice the cost, years, lists, exchanges, openings from 9:32, falls above and below 10%, without 2020, stand-in for easy borrowing, all shares with results sold, the mirror. The first form had the ten days, the account and 9:31 as conditions: the first two follow from bar 1 (skeptic), and 9:31 turns on a cost nobody has (15 bp there and back on record, a median half spread of 27 on results mornings in our quotes); both costs are shown, falls beyond 10% apart, where Rule 201 bars a sale at the bid.
+
+**Account:** 25,000 dollars, fully paid, a place = the account divided by the larger of ten and the day's number of cases, so nothing is chosen on full days. Return a year, largest loss, worst day, worst case, each year.
+
+**The steps from 45 to x, one change at a time:** (0) old cases, first bar to last bar, must give 45.2 and from 9:31 54.7 within 3 bp, else the program is wrong and the look stops (first written as 1 bp; changed before any figure, because the rebuild holds 13 cases more than the record, which alone move the mean by about 1 bp at random); (1) official close; (2) official opening; (3) cases known by 9:27; (4) the like shares of this plan.
+
+**Words, fixed now.**
+
+| What happens | What is said |
+|---|---|
+| Bar 1 missed, either way | "Stopped: the bar was missed", with figure and error, both ways |
+| Bar 2 missed, either way | "Stopped: the same fall without heavy trading does as well; the signal is not what earns it" |
+| Both missed | both sentences |
+| Bars 1 and 2 met | "Not stopped. Passing was likely beforehand and is no new evidence. The size was chosen on these same years" |
+| Bar 2 not above 1.645 errors, either way | beside the above: "It is not shown that heavy trading adds anything" |
+| Bar 3 missed | beside the above: "The NYSE cannot be judged from 2022 on without its official auctions" |
+| Bar 3 met | beside the above: "No large lean of the stand-ins was seen in 2017 to 2021" |
+
+Never: "works", "confirmed", a cut by list, year, depth or exchange as a rule of its own.
+
+**What a judge would be worth, said before the run (skeptic):** seen both ways, 2022 to 2026 would find a true 15 bp after cost in 19 of 100 cases, 29 in 57, 38 in 81. The head has not promised it.
+
+**Not answered by anything here:** whether the shares could be borrowed. The doubt is largest beyond 10%, where the old effect was (80 bp against 8).
+
+**After the skeptic read the program** (still before any figure; [note](../notes/momentum-r08_skeptic_plan.md), "The program"). Selection and main bar were right, five faults mended:
+1. The control counted by days was not weighted to the cases' depth, which would have given us about 11 bp for nothing. Now each way has its own weights, tested.
+2. The deepest cell is split at 10% down; the old pattern alone would have given about 13 bp for nothing. The error of bar 2 grows to about 20.
+3. One company matched to another (`WTW`) would have decided bar 3. The bought opening counts only where the bought close of the day before is within 2% of ours.
+4. The sentence on heavy trading is now printed by the program.
+5. A start mark is written before the first figure, so a crash also spends the look. The department does not commit; the fingerprints of the programs stand in the result file and in the journal instead.
+
+The upper end of bar 3 is to be taken off every NYSE case of a later judge. Bar 2 at zero passes by luck about four times in ten.
+
+## The run of 31 December 2026: stopped at step 0, no figure of the auction seen
+
+| Known figures, before cost | Record of 27 December | Rebuilt, 1,806 cases | The same without 11 cases |
+|---|---|---|---|
+| From the first bar, cases equal | 45.2 | **49.2** | 44.3 |
+| From 9:31, cases equal | 54.7 | **59.3** | 54.6 |
+| From 9:31, days equal | 47.5 | 50.9 | 47.5 |
+
+The rebuild was 4.0 and 4.6 bp away from the record; 3 were allowed. The program stopped by its own rule. The start mark stands, nothing after step 0 was computed, the tolerance was not touched.
+
+**The cause is a fault of the old program, not of ours.**
+- The old programs, run again unchanged in the scratch folder, print the old row to the last digit and pick **the same 1,806 cases** as ours, one by one.
+- Their statistics then drop 11 of them without a word. `pressure/lib.py` ranks shares by swing only if the close **of the same day** is at least 5 dollars; a share that falls under 5 during the day gets no like shares and falls out.
+- That is knowledge of the evening. It took out large falls, so the record was too **low** for a short sale, by about 5 bp. Without the 11 our function meets the record on both figures, with 1,795 cases on 751 days, 368 a year, as recorded.
+- The same line works in every rule of the area `pressure` that uses its thirds, long and short, near 5 dollars. No verdict there was looked at again.
+
+**New to us through step 0:** days equal, the old cases made 38.8 from the first bar (skeptic's guess: 38). After about 7 of cost that is 31 to 32 against the bar of 29; cases equal about 42. The first bar is as open by days as he said.
+
+**What the lead asks.** The rule said "the program is wrong, the look stops". The first half has turned out false, the second is still what was agreed. So the head decides:
+1. *Release the run*, with one change: step 0 is measured with the 11 cases left out (it then stands at 44.3 and 54.6, met). Bars, words, selection and everything else stay as they are; all 1,701 cases of the plan stay in, the ones that end under 5 dollars too. **My advice.**
+2. *Close here:* the look was spent at step 0.
+
+## Word of the head after step 0 (31 December 2026, 16:45, no figure of the auction seen by anybody)
+
+**The run is released, once.** I read line 95 of `scripts/research/search/pressure/lib.py`: `w["price"] >= 5` is the close of the same day. The step was there to show that our program is right; it is right, the record is not. Nothing of the answer was seen, so nothing is being chosen.
+- The only change: step 0 is measured without the 11 cases. Bars, words and selection stay, and the 1,701 cases stay whole, those that end under 5 dollars too. If step 0 misses again, the round ends.
+- The second form of the plan is taken as it stands, with the ten best days, the account and 9:31 shown instead of asked. That is the skeptic's advice, came before any figure and makes bar 2 harder.
+- Plan, programs and test are committed before the run.
+
+**When the closed years would come into question, fixed now.** The skeptic asks whether I would open five years for a chance of 57 in 100. Not as things stand:
+1. bars 1 and 2 hold both ways; and
+2. the official auctions from 2022 on are in the store for the NYSE cases too (the owner's key, after his return), so that no stand-in is needed.
+Without both, 2022 to 2026 stay closed for this rule. If both are there I decide anew, with the odds he counted (15 bp: 19, 29: 57, 38: 81 in 100) before me.

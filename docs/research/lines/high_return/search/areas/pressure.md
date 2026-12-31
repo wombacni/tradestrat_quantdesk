@@ -1,5 +1,7 @@
 # Area `pressure`: who is pressing (trade size, auctions, hours outside the session)
 
+> **Fault found on 31 December 2026 (`momentum-r08`):** the thirds of swing in `scripts/research/search/pressure/lib.py` (line 95) are ranked only over shares whose close of the **same day** is at least 5 dollars. Cases that fall under 5 dollars during the day drop out without a word: knowledge of the evening. It makes short sales look worse and purchases better than they were (`P05` short on results: 11 of 1,806 cases, about 5 bp). No purchase of this area was taken up, so no verdict rests on it; none was computed again.
+
 State: 27 Dec 2026, one agent. 12 ideas, 56 rows in `scripts/research/search/pressure/trials.csv`. **No candidate.** Everything is **screened,
 in-sample**, February 2017 to December 2021 (P12: 2006 to 2021); nothing from 2022 on was loaded. The plan, fixed before any return, is at the end.
 
