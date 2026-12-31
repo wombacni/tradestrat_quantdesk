@@ -388,3 +388,7 @@ rounds:
   department: models
   stage: scouting
   started: '2026-12-31T15:51:57+00:00'
+- id: momentum-r09
+  department: momentum
+  stage: scouting
+  started: '2026-12-31T16:03:10+00:00'
