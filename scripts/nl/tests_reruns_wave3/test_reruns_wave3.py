@@ -257,7 +257,8 @@ def test_two_shares_that_lie_still_are_not_one_company():
 
 def test_the_bought_prices_stay_closed_without_the_heads_word(monkeypatch):
     monkeypatch.setattr(data, "require_versions", dict)
-    with pytest.raises((prereg.PreregError, SystemExit)):
+    monkeypatch.setattr(run.reader, "code_state", lambda code: {"commit": "0" * 40, "uncommitted": []})
+    with pytest.raises((prereg.PreregError, SystemExit)):          # frozen or not: no run without a released commit
         run.main(["--new"])
     with pytest.raises(SystemExit, match="REFUSED"):
         run.released(None)
