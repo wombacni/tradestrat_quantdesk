@@ -23,7 +23,7 @@ headline:
   hi: null
   metric: per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310)
 plain: >-
-  We wanted to be the buyer when index funds press a share in the closing auction. Counted on 1.57 million share-days, 99 of 100 such orders would have caught an ordinary fall just before the close instead, so nothing was tested.
+  We wanted to buy when index funds press a share down in the closing auction. In 99 of 100 cases such an order catches an ordinary fall just before the close instead, so nothing was tested.
 result: >-
   Limit 0.5%: 108,266 fills, 989 pushed on 504 days. 1%: 21,310, 113 on 70. 2%: 3,133, 24 on 14. With the late Nasdaq order (15:58) 4 to 8 in 100 are pushes. A push of 1% or more happens on 1 of 10,000 share-days. By the source's slopes all fills would give back 6 to 18 bp (arithmetic) against a cost of 7 to 9.
 verdict: The order cannot tell a push from a fall before the close. Closed before any return; the source's finding itself is untouched.

@@ -9,13 +9,16 @@ import numpy as np
 import pandas as pd
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/research/center/momentum"))
+HOME = str(Path(__file__).resolve().parents[1] / "scripts/research/center/momentum")
+sys.path.insert(0, HOME)
 look = pytest.importorskip("r08_look")
+sys.path.remove(HOME)                      # other departments have programs of the same name
 
 
 @pytest.fixture(autouse=True)
 def store(monkeypatch):
     """The programs read the path when they are loaded; no test opens the store. Only for this file."""
+    monkeypatch.syspath_prepend(HOME)
     if "QUANTDESK_STORE" not in os.environ:
         monkeypatch.setenv("QUANTDESK_STORE", "/nonexistent")
 
