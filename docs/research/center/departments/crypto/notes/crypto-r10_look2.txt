@@ -1,0 +1,199 @@
+crypto-r10, half 2: 2023-01-01 00:00 to 2025-01-01 00:00
+released commit ad835cc5c4f42a9729f02c82345df8615a5ad006
+input nl_results/crypto_base/dev/um_5/open.npy sha256 c26cb2770a214f0c4f0b9e8080bc127fea6458dd9b66974024bf5b84df44eeef
+input nl_results/crypto_base/dev/um_5/high.npy sha256 175856564e5496e9632d80670aabe6fcba594719a510f2badf7037e751a67d10
+input nl_results/crypto_base/dev/um_5/low.npy sha256 9f5734913ed30aeca85c67507c0d90289fd499b2789f413af5f96ec2c54f4521
+input nl_results/crypto_base/dev/um_5/close.npy sha256 2fd4234660879c79d741d179afe7c290c6c70b38e685dff8c73b8c7dbc6f8de1
+input nl_results/crypto_base/dev/um_5/quote.npy sha256 0a99b499dba83b2bc52d3191cd8b8b2c14710df7650bcd8f7eff447525effa43
+input nl_results/crypto_base/dev/um_5/still.npy sha256 304888712ef967ee209d649757b55ba837e11c30551f882e9ead736b41ddef03
+input nl_results/crypto_base/dev/spot_5/low.npy sha256 11769edcb4b8861a77573b9ecd98ac420da2ab99ec8bf68c0b8dc02e1ead5e7d
+input nl_results/crypto_base/dev/spot_5/close.npy sha256 2cc187288875a89611d30dd179447da44c638634096d3423da5b89840241bdd8
+input nl_results/crypto_base/dev/um_5/done.json sha256 c33e568623d17e8cb9b6d6b052748177b0f63df0d2721cbfcbd5dc46ce708a9c
+input nl_results/crypto_base/dev/spot_5/done.json sha256 5d4d9281e8ff353954ef7e99992c4f249e505dc3387867fa593c93632eef6671
+input nl_results/crypto_base/dev/um_60/funding.npy sha256 7cc45b75769fb9b8fca37299285ae3be2bc0108779a4182f502e21470f7c57e3
+input nl_results/crypto_base/dev/coins.csv sha256 b55b8f3a4743a292963decd98aea9292d800eecbf8e7f1afb792a60351cae8b9
+input nl_results/center/crypto/r10/extra.json sha256 5f1a3556ed9ec4732911da7a3becc8c610279d588db7c466cad613d4886e479d
+input nl_results/center/crypto/r10/extra_0_close.npy sha256 a8dc2871e4fc281fdd78c43de533b42cb3c52232d34a6d3f6f85347957bfb2ee
+input nl_results/center/crypto/r10/extra_0_high.npy sha256 6d7578b2353abb0428f8e3a8fe32ce1cc5fff37c3d2cc6e336dcb48eb8b60421
+input nl_results/center/crypto/r10/extra_0_low.npy sha256 1da00d67a7491f8947e83982f292cd8c97f9c7efc9a53c357deb4c192fc67e99
+input nl_results/center/crypto/r10/extra_0_open.npy sha256 28fe0d3b952c6bb5f6676e625768341f2b35a984002f613327ef45e64d40bd28
+input nl_results/center/crypto/r10/extra_0_quote.npy sha256 733bf3e6c3d4010458f9034b8ba87cfe4cacefeac1e15946b0861b313f410a90
+input nl_results/center/crypto/r10/extra_10_close.npy sha256 0eefa659c33073cb84cf07152d36f768d82d28e1f3b4960973fbee65a7c3482a
+input nl_results/center/crypto/r10/extra_10_high.npy sha256 9e840996727daa83b7fc0b50f9fbd3ec15ca99ec0a7a6723b834ba1942155bae
+input nl_results/center/crypto/r10/extra_10_low.npy sha256 1462d9c9eef6c3f8422dc5e41af4c253204bf7c574b94b4be5ec9d1f7bf3a34a
+input nl_results/center/crypto/r10/extra_10_open.npy sha256 17560e50709d8c78c7825f7ff2584b513cbfffe2a9de0f20e3713264544fe3e2
+input nl_results/center/crypto/r10/extra_10_quote.npy sha256 5a0047d2568ff79d6dcc8881cd5387916e5546674ac4c5752af758396da20653
+input nl_results/center/crypto/r10/extra_11_close.npy sha256 f47b966b0ce55d5670a8b58c772de54f71b1af0e2388f49df4fe7ed89c632211
+input nl_results/center/crypto/r10/extra_11_high.npy sha256 0143343928c0a10a98d279eacce3e1c93f0b19a21801a0fc8f4dc453a72d6907
+input nl_results/center/crypto/r10/extra_11_low.npy sha256 c038b5ddcc5a8efd9961c9a521ff25c0d3caef55a49573ab7ecb5cd0dd4f6e0a
+input nl_results/center/crypto/r10/extra_11_open.npy sha256 d7c7c272e256e58d6850c92fe2cf4522d5498527e0cc0901b6dfa681240a7416
+input nl_results/center/crypto/r10/extra_11_quote.npy sha256 0688b9243a25c7c34ed86d96bbe08faba62ab8f7f7971eb5020a5b3055320960
+input nl_results/center/crypto/r10/extra_12_close.npy sha256 5f6d5af73dc35a2e016af8dc7dc8903afbff3462a0653001d81afc607c4ebc76
+input nl_results/center/crypto/r10/extra_12_high.npy sha256 40098b822308dfe4d6f73c74cafacc38726b73128b644ddabc624583ddc97e9b
+input nl_results/center/crypto/r10/extra_12_low.npy sha256 9cac8c7fb086d34a860c5f2eec129884395c8a870e7d5e81368548f1536a43bb
+input nl_results/center/crypto/r10/extra_12_open.npy sha256 44bc116ce6494b77be53f7f8143922cd481010cc9183fdc40d5b0683cb8e6de7
+input nl_results/center/crypto/r10/extra_12_quote.npy sha256 0d0a7a1082a012b3d3e1cc287c6cd885cf3dd49a2838a33f3337433cbd3c86ba
+input nl_results/center/crypto/r10/extra_13_close.npy sha256 db9bfa8b4297b8d5733bc64d86c5ebc70658a0e828528b4dae3b760c3b991f59
+input nl_results/center/crypto/r10/extra_13_high.npy sha256 95027107b520a270bb354ffd36d6b5637cf9812405b595a000d27962b37fd457
+input nl_results/center/crypto/r10/extra_13_low.npy sha256 83ced4829b7a5c233089cf6b8d81dc5b44c7dcdd6ef91e14fc9d12d319b5a63b
+input nl_results/center/crypto/r10/extra_13_open.npy sha256 038a06190955de98296b566f9c85994aee9ca7015979bf2416a2a844ea16c25e
+input nl_results/center/crypto/r10/extra_13_quote.npy sha256 b87bb6b8353762e5f52513ba8c36e5210989c301df903e317aa90d124dcaf626
+input nl_results/center/crypto/r10/extra_14_close.npy sha256 06460b3c9073070033f7ba185f6391cb2e35460b2e0b77c6e979811d595634ae
+input nl_results/center/crypto/r10/extra_14_high.npy sha256 17e56b1106c57465b946c2941eda7a9427172b162e055476b62760124dc16166
+input nl_results/center/crypto/r10/extra_14_low.npy sha256 04ddb0de9fe8b62d8b548fee28fbc4d32ffcd54cca5cfec78b27de8561b7a74c
+input nl_results/center/crypto/r10/extra_14_open.npy sha256 7342888d138a25207bb9438ed306b4cbd4d6c740829a89b19fe8d04e0d7df25b
+input nl_results/center/crypto/r10/extra_14_quote.npy sha256 b0e86df2feb91f5e1687fa0e50a1d29d0ac2380d8b7265f88928b55d4f694a71
+input nl_results/center/crypto/r10/extra_15_close.npy sha256 423478aabdb05f18170fa21c9dfcdf53b9200439f40b63bafa3a431069ace568
+input nl_results/center/crypto/r10/extra_15_high.npy sha256 b38d57fc4c85ccf14ccc2e92a24075d2426a370692c28acc8611130e04a137c8
+input nl_results/center/crypto/r10/extra_15_low.npy sha256 1beaa1b47f82157e1758d2f3f04dade963705fb69dafcf715883772718fedc9e
+input nl_results/center/crypto/r10/extra_15_open.npy sha256 b2cfe5e15a021597115116a5f536a654247bfa3febae994ffd811f7a62ad32e9
+input nl_results/center/crypto/r10/extra_15_quote.npy sha256 6c8d471b7e7ac596d800560aa1fc03a8dfb9c21d56bd5696954b6ef434199bd6
+input nl_results/center/crypto/r10/extra_16_close.npy sha256 454640b676417738d7b373554ff6bed4dca3aeb6099c38e7dc893a31fe3ff922
+input nl_results/center/crypto/r10/extra_16_high.npy sha256 fda2423ca37c261407cdea7b8356f0e8232b43560e9081867f69fbd208b20716
+input nl_results/center/crypto/r10/extra_16_low.npy sha256 72d7f452699a00a078e719989eee5e63ff5b03ae3dd4e2c8936d28b5dc41b6ea
+input nl_results/center/crypto/r10/extra_16_open.npy sha256 58538db52d8c6497c24fe3b95a7efb95becfadf7111354267a02971b82734916
+input nl_results/center/crypto/r10/extra_16_quote.npy sha256 782e9acbd8d67706cf9fe85137bfa58638c170198e6f2d72967b9aaa878b82e2
+input nl_results/center/crypto/r10/extra_17_close.npy sha256 50ee1ff2cf128f2830b2f267224e74db26c0a0f0baebf5e9d985b088dc6eb320
+input nl_results/center/crypto/r10/extra_17_high.npy sha256 add27948021cfab7e8d74180f85d47b194ef7027ede9ab51748a2b0a6b1afc6d
+input nl_results/center/crypto/r10/extra_17_low.npy sha256 1760431f21826a24fa64b40cd1f1c8f85904dedc69e275f2fe5d7f66ed88a3c1
+input nl_results/center/crypto/r10/extra_17_open.npy sha256 510c05339cb512bb8aeb94e4ef71fb4ee97b18df9a47a9ae7bfe899712f4a08e
+input nl_results/center/crypto/r10/extra_17_quote.npy sha256 d4beb4313df95809fc731cd0e655cec89eb38e4e184a26e12eeae6f925c95892
+input nl_results/center/crypto/r10/extra_18_close.npy sha256 182bebc3c0121d4d06c9f38c6992ca7b0edd6d8347159a9a2c15a96e4c4421d7
+input nl_results/center/crypto/r10/extra_18_high.npy sha256 93ea88728051d04ed026376651873e0bf2c5a7806a0ee5979a18c251c9ba6e24
+input nl_results/center/crypto/r10/extra_18_low.npy sha256 df5c919ac031704b4a7c67d00722ebd88cf921063009e57f92e5075bc665129f
+input nl_results/center/crypto/r10/extra_18_open.npy sha256 eb3f52017cbd8f3c86badb22ab7c4747c859da732ea090ebdf36ec3171c54d3a
+input nl_results/center/crypto/r10/extra_18_quote.npy sha256 0e9625ab32296369cd2ba7ffc811ab89ca757d7fb8944c15cfd4cde45e82b749
+input nl_results/center/crypto/r10/extra_19_close.npy sha256 fad39c0d8c29d64a195d43e3ef81d27437e59f6dc9e3449ddb3eae2e0339086e
+input nl_results/center/crypto/r10/extra_19_high.npy sha256 a5f21b6595d4be18bb2d553490f7bb4378a1ae21ac556443472ac3315114f2d5
+input nl_results/center/crypto/r10/extra_19_low.npy sha256 cc4516f9ae10f92200904d982c1195d4e1598c0ddfa1793864c7e28f4e60e542
+input nl_results/center/crypto/r10/extra_19_open.npy sha256 f033f69eb87e4928340abd4e8cb5448a05aadca991ed25d34027b354dc0c50e6
+input nl_results/center/crypto/r10/extra_19_quote.npy sha256 bcec0ef24345cbb47bf0bec7a934e3ce552d431155cf6afff4c088137ffc506e
+input nl_results/center/crypto/r10/extra_1_close.npy sha256 954b36172915b4463aa0b396da7c2af9cc2b6f0d9f8f0afae4b68189ef02d0c4
+input nl_results/center/crypto/r10/extra_1_high.npy sha256 9496434d3b136ef4913fbc5a72be224e21a96f271a098302c0e7ec8a4dc6013b
+input nl_results/center/crypto/r10/extra_1_low.npy sha256 df6daece0277ee4c891022171d181cb690f6abdea006d14919ae45d2c23cb1d6
+input nl_results/center/crypto/r10/extra_1_open.npy sha256 6814d131592cce21f018368ff2d962c9fcbe237d6b66b6bc05d49e492f9753e6
+input nl_results/center/crypto/r10/extra_1_quote.npy sha256 2c659652a506b381331d7281b1f71fca6e34c6c8fdf576a29d794e0b28f756d0
+input nl_results/center/crypto/r10/extra_20_close.npy sha256 32cd04d21c01f0e8db10cbb991d785d16c0de44d501965a52e3194cbf45c7b65
+input nl_results/center/crypto/r10/extra_20_high.npy sha256 2266db76689a62fb20262c09554ad0bd3b0533dcd4c6c3a54fcc4c567b0205cc
+input nl_results/center/crypto/r10/extra_20_low.npy sha256 a19a448622a39d120f0252f4550fb8d6118b0aaf9edb94343da26c271b4d76a0
+input nl_results/center/crypto/r10/extra_20_open.npy sha256 ba0deb78d812c8db044c18a2aaaab0a547e97ba56e2cab1f4ee99d244bf3a356
+input nl_results/center/crypto/r10/extra_20_quote.npy sha256 0bb80446b4ee7f9571cb60f13b6b5ef48d3b2f5d726dbf20f517d6e5a865c5f7
+input nl_results/center/crypto/r10/extra_21_close.npy sha256 a1d754183ee130d2e61c277d819d2cdff48f71962ff44cad9c2daa67730c344d
+input nl_results/center/crypto/r10/extra_21_high.npy sha256 2e74a79e1747d434ebcb899102da460f6ea420c9c02e3fa605e01bfdc9af4406
+input nl_results/center/crypto/r10/extra_21_low.npy sha256 4b7b63ac1678d74df9ab79c73ac36f50be919db88a438329da00f9a4911253cf
+input nl_results/center/crypto/r10/extra_21_open.npy sha256 305d0787b742d5b06314843e73bcccadf5f3bfb255070a1d678d6662beb746eb
+input nl_results/center/crypto/r10/extra_21_quote.npy sha256 fcbce2140dc963592df73376053ac18c8ac3fbdbc0148b67557e3408809ea369
+input nl_results/center/crypto/r10/extra_22_close.npy sha256 b7192863182630aff1c49b8afcda791d0734904c0ea75dda927a68ab0d818099
+input nl_results/center/crypto/r10/extra_22_high.npy sha256 7f236a026b962e8160356c32aace57bf5a5514c362cf368ea2e1926dd106a4c8
+input nl_results/center/crypto/r10/extra_22_low.npy sha256 07b853beba9a4d774eb0193a8ed8bec72638b52b01ac4563fb77cb6c7aa26130
+input nl_results/center/crypto/r10/extra_22_open.npy sha256 be40b6eb74516e8c36b89cb8431bb82438a76c0d39a49eb12a9621f62c5f0ad7
+input nl_results/center/crypto/r10/extra_22_quote.npy sha256 c39f4ae515ba01d9eb9162978d4935db4fa56d89feae8acf1a5b058df2fa3e9b
+input nl_results/center/crypto/r10/extra_23_close.npy sha256 013009a63db75d72536b6bc4ee1fb145780ffd1fb31b9bc31a30eeeb1b4697e2
+input nl_results/center/crypto/r10/extra_23_high.npy sha256 eb6d734d761734a1e0d9265847fd608fd0dd6a25fd1942ed8450524d2b660b35
+input nl_results/center/crypto/r10/extra_23_low.npy sha256 198245bc637b1c808c07d74cf104eb9a7002bf0bb24537897fdc63b54d6449ec
+input nl_results/center/crypto/r10/extra_23_open.npy sha256 a2b66e6e1098cdae622d4a7d78abe864fcf1c5a1cdec702ad0d0c098c47975cf
+input nl_results/center/crypto/r10/extra_23_quote.npy sha256 132494a3d772dd90e7008fd963ab964cb26fc456a777ea618173745f160af861
+input nl_results/center/crypto/r10/extra_24_close.npy sha256 da82584017c5eb5161ae110498dbf985db817f6155a865d520838c7d90eef157
+input nl_results/center/crypto/r10/extra_24_high.npy sha256 2d40ec455a20f6fd5c436f91a7f7fea74933797e05ce0fddcf5cb4c043314f8d
+input nl_results/center/crypto/r10/extra_24_low.npy sha256 526e0219aa1dc94b942ac218a5f94422ead37247da326a713de920bbbf4c432d
+input nl_results/center/crypto/r10/extra_24_open.npy sha256 a3c5067b62b72c70eda43b8eacfe051fa5d3e869bc1540477033fb934bbec97a
+input nl_results/center/crypto/r10/extra_24_quote.npy sha256 54b781c1dd8e962e28401fb42a6d88e67064fef30d88e2fb5420d6247754e81f
+input nl_results/center/crypto/r10/extra_25_close.npy sha256 a132ce996b2715d46b7a30ccd2e2ba34aeb275c5b00c3e4273a822b156a7e63c
+input nl_results/center/crypto/r10/extra_25_high.npy sha256 069e3ed9d58cd2e6728388de51ebf5905ba44816b7922a04c456b97c94c54f96
+input nl_results/center/crypto/r10/extra_25_low.npy sha256 394d24943fd5ab423e7e7961325dce2db8ff032327c92c18216daaededa608a6
+input nl_results/center/crypto/r10/extra_25_open.npy sha256 c718ad759aacc8c5ade523b676127d10506e0b2121b58825c76dcf794dbaf855
+input nl_results/center/crypto/r10/extra_25_quote.npy sha256 ba0f3bd52a0762600f8a816128edeb96946778ad2c373e29343e4a21f98e9972
+input nl_results/center/crypto/r10/extra_26_close.npy sha256 75cb33cb8cfca5da6bfe76e19391a7a3747610befcd147f506fd7f5c098e0e80
+input nl_results/center/crypto/r10/extra_26_high.npy sha256 b6b3429d2f2025e2f7b899f50dc16b58567b75d3aae17d9b8a660ddb8da9cd1a
+input nl_results/center/crypto/r10/extra_26_low.npy sha256 a1a809b42cce38c38e90b18c6d2521264080689a84aec3f18d9f10b5189bce53
+input nl_results/center/crypto/r10/extra_26_open.npy sha256 900c02f1d968ca602af1d5a4e151fcfe1c2ffdaa38bf773b4965d7be7d8e98f9
+input nl_results/center/crypto/r10/extra_26_quote.npy sha256 b4186028117d20d64b5093e65a22b67b988f307af1321c6441e67fd69c572c7a
+input nl_results/center/crypto/r10/extra_27_close.npy sha256 aeb047e08f4f849ae754d9ae425224a15168c2afb57bf991585d711aab5521de
+input nl_results/center/crypto/r10/extra_27_high.npy sha256 072add6c054cb0edfbe63a7ac17b09f1d9cb72762d31d6a63f397d2b766757ee
+input nl_results/center/crypto/r10/extra_27_low.npy sha256 19d4cbdc0f46d8463c863abd51c999c09f7108447fa89278d219fcd4e3b7261a
+input nl_results/center/crypto/r10/extra_27_open.npy sha256 e4bbdb7e1a212d2060ef16157659184b1245f229b0c47a0a5ddab55411e4443b
+input nl_results/center/crypto/r10/extra_27_quote.npy sha256 962b94749f31021996950cc2d2903695bb72ae797dc607f7a42f9870c4aac9b6
+input nl_results/center/crypto/r10/extra_28_close.npy sha256 c4f11e50ffcb24dc676f058d3db03b44c40e7c70d8e2dd1cee003a5359d3e407
+input nl_results/center/crypto/r10/extra_28_high.npy sha256 16c7019c60047acf9f8b5d527a42824d30eb02f5a2e470f65c57458625d89c24
+input nl_results/center/crypto/r10/extra_28_low.npy sha256 40c5fe0862d145d994b32d034c55da07a115740bfe19ddd8f31bef1b1de4d0af
+input nl_results/center/crypto/r10/extra_28_open.npy sha256 ad84a5ffd88661d35f4db485d2af2b195ada2e2b14bef67c11587aecf0008d09
+input nl_results/center/crypto/r10/extra_28_quote.npy sha256 213fc0b4339de20836762ae8a4b63c08447955f983e8b142bf6532a7f05ff200
+input nl_results/center/crypto/r10/extra_2_close.npy sha256 5a336aedbb374bfadefa426b758701b77aada83029f0ffda144c60d60f2bacd5
+input nl_results/center/crypto/r10/extra_2_high.npy sha256 db880b34fb0f22e38bb2ccce74e655f1adb15bd83843a7684f616e0bd41b6164
+input nl_results/center/crypto/r10/extra_2_low.npy sha256 ff45238d0a42f7105980a6c89d3c4ecaf30e17955aa8c39bfc700fdc04477b57
+input nl_results/center/crypto/r10/extra_2_open.npy sha256 c5d3ac680e038053c5941b69139f4f775b3ef240687ef1485b9bb3e3fd3283e7
+input nl_results/center/crypto/r10/extra_2_quote.npy sha256 6517af82cdc74fce9a5c82043f83e023920863f043009721c08f2615194800b3
+input nl_results/center/crypto/r10/extra_3_close.npy sha256 7850da37a48b63d4cdebe81b80f80c587a3180dfc44aee91ef51a4c6f94432b2
+input nl_results/center/crypto/r10/extra_3_high.npy sha256 e65d3441161258eb906be874f4fb182af7fcfb6b10cf2a8e69dc22b783ab7064
+input nl_results/center/crypto/r10/extra_3_low.npy sha256 50b9cc89863cf9a3f671ea97d6e30d5de35e65f7fc1eb37a05225c7003239ecb
+input nl_results/center/crypto/r10/extra_3_open.npy sha256 7f6c5ec1a97f852b6a540ae39f573c5decd18381519a7172fef5bb1bf0552b43
+input nl_results/center/crypto/r10/extra_3_quote.npy sha256 638288f07f515a8a762257e0d46ebf5f9d3ac0f9bc6699830c256f2790c7bce3
+input nl_results/center/crypto/r10/extra_4_close.npy sha256 dc9fd555af7ec1d41b8faedbb4a64d03f9025dcde66215acb267ebc8dc972569
+input nl_results/center/crypto/r10/extra_4_high.npy sha256 293d97691cee2828d07da11eff5be6ce57de80bb2eca85af411b1b59dd5b2538
+input nl_results/center/crypto/r10/extra_4_low.npy sha256 80d42fc66e15a74f658908a72e31bda140442cbfaffe6be5e4c399d400577f9b
+input nl_results/center/crypto/r10/extra_4_open.npy sha256 5be0d45fc303e60d91e8255a972a60c8d74a400c6952c8e5a5636a882b1d9c14
+input nl_results/center/crypto/r10/extra_4_quote.npy sha256 28916ac921ba0add290b018bfabad622775f353c3d2f46aa3963db030ad0b774
+input nl_results/center/crypto/r10/extra_5_close.npy sha256 21dc473ad488eccaa5a0d8655af4b3e6b274ab75eff6d873f5348112bfce0945
+input nl_results/center/crypto/r10/extra_5_high.npy sha256 756a27cc75a518f5ae39181e67785fe1a777a31d8b7bee1f70b1027caa40543a
+input nl_results/center/crypto/r10/extra_5_low.npy sha256 9208293c3bce1cfdae14516bfb288d88576dd80de809276a18919929f8ebef97
+input nl_results/center/crypto/r10/extra_5_open.npy sha256 d4c95896e7b6da0577889805458048be293d0f9adea283738584a5fbb800ca3a
+input nl_results/center/crypto/r10/extra_5_quote.npy sha256 a548a01315a0d6d67be86034b820983deba0232698bb82d8e522f6a2ab2e37e2
+input nl_results/center/crypto/r10/extra_6_close.npy sha256 1356cf64246a0fb256109b65d9d38584926bc5e908b5040861fe995169284605
+input nl_results/center/crypto/r10/extra_6_high.npy sha256 cb49e07e81eb0ccb5338b8f1a38be9520bf7cdb5cb03cf4d6c53ef929eac794c
+input nl_results/center/crypto/r10/extra_6_low.npy sha256 082ac7ee6bcd2f4df795141898fb56cc46ea93bf852494125bf170c028385f56
+input nl_results/center/crypto/r10/extra_6_open.npy sha256 82ecb395a5faa0ca8f49cebc2d6c3e4364611f99828dc78edf043e6ccd82f15a
+input nl_results/center/crypto/r10/extra_6_quote.npy sha256 5049df1d9cfd874534f2bf0e8f860e0dc43c1260303238c0a2ff194b593b3967
+input nl_results/center/crypto/r10/extra_7_close.npy sha256 c8e6aa2fdaefe640caf89a44690f7fb6a766bc50d5c3ff3bd40bc29d64ffcb41
+input nl_results/center/crypto/r10/extra_7_high.npy sha256 14aa29d1a67d7c3ed580b9ee0f24c602c7f33b9cd44799013a64ed8850fe65fe
+input nl_results/center/crypto/r10/extra_7_low.npy sha256 284912f1dfa1884afc4a72be0b32389fec1cc29ddd66c8c8e687bd191a34f042
+input nl_results/center/crypto/r10/extra_7_open.npy sha256 67f28dc9f369eb3fa7589c3137e7f1ff566ffe00ce632f4a1c6f2ac0a28e17ca
+input nl_results/center/crypto/r10/extra_7_quote.npy sha256 687fb431cb675e34a94ed34222ec0a3d7225b0096badd6656428a91eb67e46aa
+input nl_results/center/crypto/r10/extra_8_close.npy sha256 c28a85df65c8024ba082239f76d0978da25d24c97f47632b5f9f8c9ca5dc6cf0
+input nl_results/center/crypto/r10/extra_8_high.npy sha256 79f4a2b4c365489f1c980bd721b74de9b475fc3db333ce30d15bc68e45095eab
+input nl_results/center/crypto/r10/extra_8_low.npy sha256 5e445823cdcf3eb4c41057f0ebf91d99799d90456533406a7f91b25e205fa2aa
+input nl_results/center/crypto/r10/extra_8_open.npy sha256 616694cfd89ed2bf4934abb8c766c166853621c3f14582bb8305f1f826547cbc
+input nl_results/center/crypto/r10/extra_8_quote.npy sha256 6be49624539ef8ce2dbe3ef6b1ba37f31b73fe31e0698a991917c9dffcca164f
+input nl_results/center/crypto/r10/extra_9_close.npy sha256 003909dea9829127fce67d071f2cc41a08de044ca396a10c9b58562712b621f2
+input nl_results/center/crypto/r10/extra_9_high.npy sha256 091d22c5156ab1962671fd39e9f13bb2709c6f277d7840b37bfcf969374f3f86
+input nl_results/center/crypto/r10/extra_9_low.npy sha256 f1e44ecc3d828fb79ab4a7ecbfb254846cc1cee93a14540d1b7dff93d74ca2c6
+input nl_results/center/crypto/r10/extra_9_open.npy sha256 1d146cddc1b442d44d656ea8b0b99a0431d33b7eb17b4cc45a2223e8dfd557b2
+input nl_results/center/crypto/r10/extra_9_quote.npy sha256 3e3602a62049f11b5b5b289a4ddbbd0bfbeb9825e34e59a85f48d9f69c0adb7c
+contracts 394, hours 17539, contract-hours that may be drawn 3676406, in an hour on average 210 (least 0, most 334)
+fills in the whole market 2456, contracts 340, hours 239, events 118; by year {2023: 710, 2024: 1746}; largest hour 266 at 2024-12-09 21:00
+no fill: {'touch': 181}
+events with 1 to 3 fills 81, over 50 12; longest 3.0 days, from 2024-03-16 14:00
+by lot (2000 draws): fills in the half 253 (238 to 268); events met 38; events that count as much as 66 equal ones; met in 9 of 10 draws 13
+events met by year of their start: 2023 20, 2024 18
+sale later than asked 0, by more than an hour 0; contract without a later trade 0
+dollars traded in the five minutes of the sale, all: middle 183996, lowest tenth 39840, under 100000: 31%, under a tenth of that: 0.4%
+dollars traded in the five minutes of the sale, hours with over 50 fills: middle 153025, lowest tenth 37080, under 100000: 35%, under a tenth of that: 0.5%
+contracts at their bid by the end of the fill bar: {'1 to 3': 238, '4 to 50': 158, 'over 50': 2060}; out of step with spot by 3%: 457, in step 1720, no spot price 279
+
+=== PASSED this half: the range lies above zero; still no proof, the fill is untested
+MEAN PER EVENT, after cost: 3.25% (5 to 95%: 1.74% to 4.66%); without the five best events 2.09%; Bitcoin at the same minutes 0.43%
+MEAN PER FILL of one lot, after cost (this is what the money follows): 6.93%
+by year, per event: 2023 3.19%, 2024 3.37%
+lines held: 1 yes, 2 yes, 3 yes
+
+shown, decides nothing:
+  cost twice: 2.79% (1.35% to 4.15%; 38 events met, 2456 fills); without the extra 1% in crowded hours: 3.56% (1.99% to 5.02%; 38 events met, 2456 fills)
+  Bitcoin bought at the low of the same five minutes: 1.26% (0.74% to 1.80%; 38 events met, 2456 fills)
+  before cost, the two parts do not add up to the figure: bid to the close of the fill bar 1.62% (0.87% to 2.34%; 38 events met, 2456 fills); from that close to the sale 2.08% (0.60% to 3.48%; 38 events met, 2456 fills)
+  ended contracts at their last price instead of zero: 3.25% (1.74% to 4.66%; 38 events met, 2456 fills); with the funding paid and received: 3.42% (1.93% to 4.81%; 38 events met, 2456 fills)
+  every event of the whole market with equal weight, all fills: 2.63% (middle event 2.53%, above zero 64%); mean of all fills 7.40%
+  2023: 3.19% (1.55% to 4.73%; 20 events met, 710 fills)
+  2024: 3.37% (0.57% to 5.76%; 18 events met, 1746 fills)
+  out of step with spot: 6.55% (4.57% to 8.22%; 16 events met, 457 fills); Bitcoin 0.78% (0.07% to 1.52%; 16 events met, 457 fills)
+  in step with spot: 4.03% (2.36% to 5.48%; 30 events met, 1720 fills); Bitcoin 0.52% (0.11% to 0.95%; 30 events met, 1720 fills)
+  no spot price: 4.03% (1.71% to 5.86%; 16 events met, 279 fills); Bitcoin 0.84% (0.27% to 1.42%; 16 events met, 279 fills)
+  fewer than 4 contracts at their bid: -0.31% (-1.85% to 1.28%; 24 events met, 238 fills); Bitcoin 0.13% (0.01% to 0.25%; 24 events met, 238 fills)
+  4 to 50: 6.58% (4.10% to 9.12%; 7 events met, 158 fills); Bitcoin -0.55% (-1.26% to 0.03%; 7 events met, 158 fills)
+  more than 50: 7.63% (5.99% to 9.14%; 12 events met, 2060 fills); Bitcoin 1.23% (0.26% to 2.28%; 12 events met, 2060 fills)
+
+MONEY, 25000 dollars lying ready, 25 stakes of 1000: a year 8758 dollars = 35.0% (nine of ten draws 30.9 to 39.9%), fills 126 and events 19 a year; 2023 17.6%, 2024 52.5%
+the same money in three-month bills: 5.0% a year; not added above
+largest loss 5.5% (one draw in twenty over 7.1%, worst 8.7%); worst event -1.3% of the account (one in twenty -2.5%); most places taken at once 24 (in 100% of the draws at least half)
+a single fill: worst -61%, one in 100 -18%, deepest close while held -61%; middle fill 7.87%
+hours with 25 and more fills in the market 15, mean of the worst of them -1.6% (2024-04-12 17:00, 26 fills): with half the account in it -0.8% of the account, with all 25 places -1.6%; another 40% down: -20% and -40%; one coin to zero: -4%
+  five best events: 2024-03-03 16.1% (met in 84%); 2024-12-09 12.5% (met in 100%); 2024-03-04 10.2% (met in 100%); 2024-02-28 10.1% (met in 100%); 2023-12-11 8.6% (met in 100%)
+  five worst events: 2024-10-15 -17.7% (met in 54%); 2024-01-07 -16.2% (met in 39%); 2024-09-16 -13.6% (met in 36%); 2024-10-23 -11.8% (met in 40%); 2023-09-01 -7.1% (met in 62%)
