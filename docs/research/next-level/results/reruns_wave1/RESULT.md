@@ -5,6 +5,8 @@ Numbers: `result.json` in this folder.
 
 ## Answer
 
+> **Note of 31 December 2026.** This holds for the window to December 2026. Cut at 2021 the same paths show `mom_div` 1.2 points a year lower (-2.0 to -0.4). The years before 2016 were asked by [`reruns_wave3`](../reruns_wave3/RESULT.md).
+
 **The missing companies did not flatter these four records in the years tested.** Three are **unchanged**
 (`mom_rot_ndx100`, `mom_rot_sp500`, `mom_div`). The fourth, `ndx_leaders`, is **better** with the main table of
 delisting payments (what a holder gets when a stock stops trading), but only **unchanged** with the two other tables.

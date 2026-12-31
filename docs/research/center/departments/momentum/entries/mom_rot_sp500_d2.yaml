@@ -1,0 +1,43 @@
+- id: mom_rot_sp500_d2
+  title: Rerun of mom_rot_sp500 on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_rot_sp500 unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2002-02-01 to 2016-07-29
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'February 2002 to July 2016, a year after costs: 16.1% on the full data against 19.6% on the old and 6.7% for SPY; -3.3 points (-11.7 to 4.8), Sharpe 0.61 against 0.70; in the headline years from 2005 -2.5 (-10.7 to 5.6). 1999 to 2021: 19.1% against 7.9%, 10,000 became 541,000 against 57,000, largest loss 58%,
+    t of the lead 2.79 against a bar of 2.8. Bought on all 20 days of the month in equal parts: 13.4%, 177,000, t 1.36.'
+  headline:
+    metric: points a year, 2002-02-01 to 2016-07-29, all companies less the old data
+    value: -3.35
+    lo: -11.74
+    hi: 4.81
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: 'Weaker: lower on the full data, within chance. The missing companies take nearly all of it (-3.2). Best of ten forms, and none stands out. No tier change, paper book untouched.'
+  plain: With the vanished companies the five strongest S&P 500 stocks made 19.1% a year from 1999 to 2021, the index 7.9%. That needs buying on the last day of the month; spread over all days it was 13.4%.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'The word weaker comes in 43 of 100 cases with nothing lost; a drop of 4 points would have been seen in 76. The month''s last day is the best of 20 (others 4.0 to 16.7% a year); the settings were picked on it. 69% of the lead dates from 1999 to 2004; without the ten best of 409 names 12.6%. t by simple monthly returns
+    3.10, at 10 bp a side 2.58. Alpha 12.7% (t 3.2), from 2005 6.0% (t 1.9). Recomputed blind: 16.06%, d -3.35. One counted trial (A16). Parent: mom_rot_sp500.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

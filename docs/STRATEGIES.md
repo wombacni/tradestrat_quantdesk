@@ -26,7 +26,9 @@ Further rules have been tested: the batch of 23 and 24 Dec, pairs in ranges, cha
 passed. They are not described here: read `docs/research/next-level/results/<id>/` and the knowledge base. The momentum
 and sector-relative records below were run again with the companies that disappeared
 (`docs/research/next-level/results/reruns_wave1`, `reruns_wave2`): the momentum records were not flattered from
-2016 to 2018 on, the sector rules earn somewhat less.
+2016 to 2018 on, the sector rules earn somewhat less. On 31 Dec 2026 seven of them ran on the bought prices with
+every company from 1999 and 2007 to 2021 (`reruns_wave3`): both five-name books earned 3 to 4 points a year less to 2016,
+within chance, and still more than their funds; cut at 2021 `mom_div` and `sector_rel_high_leaders` lose about 1.5 points.
 
 ## Corrected results, 22 Dec 2026
 
@@ -1237,6 +1239,8 @@ above. Needed from the shared modules: nothing (the composite rank is computed i
 ---
 
 ## 3f. Momentum rotation: the best-running stocks and ETFs (`quantdesk/strategies/momentum_rotation.py`, research only)
+
+> **Note of 31 Dec 2026, with every company that vanished** (`docs/research/next-level/results/reruns_wave3`). Five names of the S&P 500, February 1999 to 2021: 19.1% a year bought on the month's last day, but **13.4% spread over all days of the month**, largest loss 58 to 61%; SPY 7.9%, 55%. Five names of the Nasdaq-100, March 2007 to 2021: 24.0%, 60%; QQQ 17.2%, 53%, level per unit of risk. Against the old data 3 to 4 points a year less before the summer of 2016, within chance.
 
 > **Note of 22 Dec 2026.** This section describes the first version of the rule and keeps its first results as history. Corrected headlines (information ratio against the benchmark): `mom_rot_ndx100` 0.42 [-0.08, 0.93], `mom_rot_sp500` 0.25 [-0.16, 0.68], both advice improve; `mom_rot_sectors` -0.04, hold; `dual_momentum_etf` -0.29, improve. The trend-filter and volatility-target figures below are first results at same-close timing. This family is the desk's current focus (`docs/research/department-review-2026-12/DECISION.md`, section 9): return-seeking, beta about 1.3, alpha over QQQ plus the momentum factor unproven, stock data without delisted companies. Corrected figures: the table at the top of this file. Advice per strategy: `docs/research/next-level/audit/AUDIT.md`. Entry with what would reopen it: `docs/research/knowledge_base.yaml`.
 

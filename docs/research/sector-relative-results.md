@@ -99,6 +99,7 @@ al.) cited in the plan. Using the 21-day horizon of Hameed & Mian did not rescue
 
 - Label robustness (R2-chosen ETF labels, same frozen design, Sharpe): B2 0.90 vs 0.91, B1 0.98 vs 0.99, A1
   0.13 vs -0.09, A3 0.09 vs -0.00, A2 -0.52 vs -0.27. Nothing turns positive enough to change a verdict.
+- **Full data, 31 Dec 2026 (`reruns_wave3`), March 2001 to January 2017:** residual momentum 8.1% a year and near the high 6.5%, SPY 5.9%; from 2017 to 2021 the second lost 1.4 points a year against the old data.
 - 2001-2009 (survivorship-biased, no delisted stocks) is reported but flagged: frozen-design Sharpe B2 0.12,
   B1 0.04 for 2005-2009; the reversal books are near zero. 2010-2021 Sharpe: B2 0.86, B1 0.96, A1 0.00, A3 0.10,
   A2 -0.20.

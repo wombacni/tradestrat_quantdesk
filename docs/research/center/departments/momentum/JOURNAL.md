@@ -2,10 +2,12 @@
 
 ## Resume here
 
-**31 December 2026, 17:08 UTC: round `momentum-r09`, stage `testing`. Plan `reruns_wave3` frozen by the head (code 6e2c9e7a). `run.py --old` has run once; nothing bought was read; nothing runs.**
-- Drift between record and old path: at most 0.04 points a year, all causes on the page `rounds/momentum-r09.md`, section 8. `old.json` and daily paths in the store `ext/sharadar/results/reruns_wave3/`; 36 rows in `registry.csv`, not yet committed.
-- Plan `docs/research/next-level/prereg/reruns_wave3.md`, settings `config/research/reruns_wave3.yaml`, program `scripts/nl/tests_reruns_wave3/`, skeptic `notes/momentum-r09_skeptic_plan.md`.
-- **Next step:** the head commits the register rows and puts `reruns_wave3,61688a710a282cf32ea9180705ff11a3ca54291b` into `prereg/released.csv`. Then `run.py --new --released 61688a71`, ONCE (about five minutes, 3 GB; all heavy work over by 1 January, 11:30 UTC). No file of `CODE` (all of `quantdesk/` too) may change before. Then `rc-checker` with own code, `rc-skeptic` on the result, `results/reruns_wave3/RESULT.md`, entries `<parent>_d2`, arithmetic for `multi_premium`.
+**31 December 2026, 17:29 UTC: round `momentum-r09` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since 77d27eb4.**
+- `reruns_wave3` has run ONCE, complete; do not run it again. Result `docs/research/next-level/results/reruns_wave3/RESULT.md` with `result.json`; page `rounds/momentum-r09.md`, sections 8 and 9.
+- Words: weaker for both paper books, stands for the other five; no form stands out (best of ten t 2.79 against 2.8; 1.36 over all days of the month).
+- Checker (blind, agrees) `notes/momentum-r09_recheck.md`, code `scripts/research/center/momentum/recheck_reruns_wave3.py`. Skeptic `notes/momentum-r09_skeptic_result.md` (stands with limits, his points are in the text).
+- Drafts `entries/*_d2.yaml` (seven) and `entries/reruns_wave3.yaml`. Daily paths, holdings and looks only in the store, `ext/sharadar/results/reruns_wave3/`.
+- **Next step:** the head reviews, enters, renders, commits (also the new rows of `registry.csv`) and changes the sentences listed in section 9 of the page.
 
 **31 December 2026, 15:55 UTC: round `momentum-r08` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since fb762cfe.**
 - **Stopped: bar 1 missed.** Lead after cost 32.4 by cases, 26.5 by days, 29 asked both ways. Bar 2 met but under 1.645 errors, bar 3 missed. Account 11.9% a year, largest loss 28.6%, 62% of the profit from 2020.

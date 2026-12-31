@@ -1,0 +1,43 @@
+- id: mom_rot_ndx100_d2
+  title: Rerun of mom_rot_ndx100 on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_rot_ndx100 unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, S&P 500 members, endings), meta/ndx100_membership.csv for the Nasdaq-100, funds and T-bill of the store; old path as the parent
+  period: 2007-03-02 to 2021-12-31; judged on 2007-04-02 to 2016-07-29
+  data_read:
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'April 2007 to July 2016, a year after costs: 14.7% on the full data against 19.1% on the old and 12.0% for QQQ; -3.7 points (-11.1 to 3.6), Sharpe 0.59 against 0.72 (QQQ 0.60), largest loss 60% against 52%; in the headline years from March 2010 -0.6 (-7.5 to 6.6). March 2007 to 2021: 24.0% against 17.2%, 243,000
+    against 105,000, Sharpe 0.81 against 0.80, t of the lead 1.42.'
+  headline:
+    metric: points a year, 2007-04-02 to 2016-07-29, all companies less the old data
+    value: -3.67
+    lo: -11.12
+    hi: 3.63
+  benchmark: QQQ; equal weights of all members; the same rule on the old data
+  verdict: Weaker, within chance; on the full data the lead over QQQ per unit of risk is gone in the years judged. No tier change, paper book untouched.
+  plain: With the vanished companies the five strongest Nasdaq-100 stocks made 24.0% a year from 2007 to 2021, the index fund 17.2%, with a fall of 60% on the way. Per unit of risk the two were level.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'The rerun tests the frozen six-month rule of the paper book; the published 0.42 came from a three-month signal in 11 of 12 test years. Weaker comes in 40 of 100 cases with nothing lost; a drop of 4 points would have been seen in 79. The loss lies in 2007 to 2010. Two Nasdaq-100 labels have no price (Millicom, Liberty
+    Latin America). The day of the month does not matter here (23.7% over all days). Recomputed blind: 14.67%, d -3.67. One counted trial (A16). Parent: mom_rot_ndx100.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

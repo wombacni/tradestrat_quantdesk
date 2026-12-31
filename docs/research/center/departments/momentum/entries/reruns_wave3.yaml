@@ -1,0 +1,40 @@
+- id: reruns_wave3
+  title: 'Reruns on better data, wave 3: seven momentum records on the bought prices with the companies that vanished'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Run seven frozen momentum and sector-relative rules again with a price for every index member, S&P 500 from 1999 and Nasdaq-100 from 2007, and ask what is left of "strong shares beat the index".
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), meta/ndx100_membership.csv, funds and T-bill of the store; old paths as the parents
+  period: 1999-02-02 to 2021-12-31 (Nasdaq-100 from 2007-03-02); each record judged on the years no earlier rerun asked
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind
+  result: 'Full data less old, points a year: five names S&P 500 -3.3 and Nasdaq-100 -3.7 (weaker, both within chance), mom_div -0.9, ndx_leaders +1.3 (0.0 on the S&P 500), sector_rel_resid_mom -0.9, sector_rel_high_leaders +0.9, slope_rank +1.0 (all stand). Plain books: equal weights -1.1 and -1.9 (flattered), top tenth
+    by 12 months -1.1 and -1.1 (weaker). Of ten forms none stands out; best the five names of the S&P 500 (19.1% against 7.9%, t 2.79, bar 2.8; 13.4%, t 1.36 over all days of the month). All S&P 500 members equally made 10.5%: the broad strength books added nothing to it.'
+  benchmark: each parent on the old data; SPY, QQQ, equal weights of all members, top tenth by the past 12 months less the last
+  verdict: Two of seven records weaker, five stand, none flattered beyond chance; that missing companies flattered them is refuted for two only. No form stands out clearly. No tier change.
+  plain: With the vanished companies most of our momentum results hold up, some a little lower. On the S&P 500, broad momentum did no better than holding all members in equal parts.
+  no_record: Reruns of existing strategies on better data, summed up.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 0
+  reopen_if: A second source for the vanished companies, or months to come. Not another form of these rules on the same years.
+  notes: 'Summary; the trials are counted in the parents'' lines (one each). Waves 1 and 2 hold only for their windows to 2026: cut at 2021 they show the same losses for mom_div (-1.2) and sector_rel_high_leaders (-1.4). multi_premium: about 8% mom_div in 2009 to 2018, -0.05 points a year by arithmetic. Same old prices,
+    not asked: tech_momentum, ath_trend, trend_factor, turnover_continuation, same_month_stocks. Entries mom_rot_sp500_d2, mom_rot_ndx100_d2, mom_div_d2, ndx_leaders_d2, sector_rel_resid_mom_d2, sector_rel_high_leaders_d2, slope_rank_d2. 134 register rows.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_plan.md

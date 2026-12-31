@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 9 (head, 31 December 2026): the department rests.** Seven momentum records on the full data to 2021 (`reruns_wave3`): both paper books beat their fund with largest losses of about 60%, 3 to 4 points a year weaker than on the old data, within chance; no form stands out. The five names of the S&P 500 owe a third of their return to buying on the month's last day (19.1 against 13.4% a year). In the S&P 500 broad strength adds nothing to equal weights.
+
 **Round 9 (head, 31 December 2026): the momentum records on the bought prices, by the owner's standing rule** (24 December: a record that beat or narrowly trailed its benchmark is run again when the data gain companies that vanished; no further order needed; `WORKPLAN.md`). Searched first: `_d2`, `wave 3`, `standing rule`, `mom_rot`. On record: wave 1 and 2 reran these rules only from 2016 or 2017 on (unchanged to slightly lower). Since 29 December prices from 1998 with the vanished companies are here, and the first rule put on them, `best_stock_d1`, fell from 13.0 to 3.1% a year in 2001 to 2014. The others have not been asked. `cross_asset-r05` had named `mom_div_d2`.
 
 1. **Which.** Candidates by the owner's list: `mom_rot_sp500`, `mom_rot_ndx100`, `mom_div`, `ndx_leaders`, `sector_rel_resid_mom`, `sector_rel_high_leaders`; look also whether `slope_rank` belongs to them (narrowly behind). For each: did the record claim anything for years before 2016, and what did it show there? A rule without years to add is left out with its reason.

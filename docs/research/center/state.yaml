@@ -394,8 +394,13 @@ rounds:
   closed: '2026-12-31T16:21:39+00:00'
 - id: momentum-r09
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2026-12-31T16:03:10+00:00'
+  outcome: not_decidable
+  feedback: 'Seven momentum records on the prices with every vanished company, 1999 and 2007 to 2021: both paper
+    books beat their fund (S&P 500 13.4% a year over all days of the month against 7.9, Nasdaq-100 24.0 against
+    17.2) with losses of 60%, 3 to 4 points weaker than on the old data, all within chance; no form stands out.'
+  closed: '2026-12-31T17:29:58+00:00'
 - id: crypto-r09
   department: crypto
   stage: scouting

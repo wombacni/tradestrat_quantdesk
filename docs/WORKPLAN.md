@@ -238,6 +238,13 @@ One trial added by hand to each parent's line count (the register rows carry can
 - Both earnings books still trail equal weight and SPY; both sector rules still trail SPY.
 - No tier or paper change. Details: `docs/research/next-level/results/reruns_wave2/RESULT.md`.
 
+### Reruns, wave 3 (31 Dec 2026, research center `momentum-r09`)
+
+- Seven momentum records on the bought prices with every company, S&P 500 from 1999, Nasdaq-100 from 2007, to 2021.
+- `mom_rot_sp500` and `mom_rot_ndx100`: weaker by 3 to 4 points a year to the summer of 2016, within chance. The others stand; cut at 2021 `mom_div` and `sector_rel_high_leaders` lose about 1.5 points.
+- No form stands out. The five names of the S&P 500 made 19.1% a year on the month's last day and 13.4% over all days (SPY 7.9%).
+- On the same old prices and not asked: `tech_momentum`, `ath_trend`, `trend_factor`, `turnover_continuation`, `same_month_stocks`. No tier or paper change. Details: `docs/research/next-level/results/reruns_wave3/RESULT.md`.
+
 ### Third relative-strength map on small and mid caps (24 Dec 2026)
 
 - All five written-down tests are open; the onset claim is not shown (+3.4 points in 6 months, all of it from 2020).

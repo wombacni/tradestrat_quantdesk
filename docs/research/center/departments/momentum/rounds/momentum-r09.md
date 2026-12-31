@@ -148,3 +148,42 @@ What the old prices show on the word spans, known kind of figure, for the later 
 | `slope_rank` | 8.7%; 6.7% | 41,487; 30,176 | 0.56; 0.37 | -21%; -55% |
 
 No change of code or plan is needed. **Commit to release: `61688a710a282cf32ea9180705ff11a3ca54291b`.**
+
+## 9. Result (`--new`, run once on 31 December 2026, 254 s, register rows now 134)
+
+Page: [`reruns_wave3`](../../../../next-level/results/reruns_wave3/RESULT.md). Words by the frozen plan: **weaker** `mom_rot_sp500`, `mom_rot_ndx100`; **stands** `mom_div`, `ndx_leaders` (higher; also on the S&P 500), both sector rules, `slope_rank`. Plain books: equal weights flattered, top tenth weaker, in both indices. **No form stands out;** best of ten the five names of the S&P 500, t 2.79 against 2.8. No gate was moved.
+
+- **Recomputation, blind** ([note](../notes/momentum-r09_recheck.md)): agrees for both paper books, `mom_div` and the plain books. He names one gap in the plan: "t of the monthly lead" was not defined; the program's form (log, 12 lags) gives 2.79, simple returns 3.10. The page says so.
+- **Skeptic** ([note](../notes/momentum-r09_skeptic_result.md)): stands with limits. His six changes are in the text. His first I repeated with own lines: the five names of the S&P 500 make 19.1% bought on the month's last day and 13.4% (t 1.36) over all 20 days.
+- **My slips.** The plan left the t undefined and "still ahead in both" open to two readings (no word changes). I had not asked what the day of the month does, though the record's own note says that it flatters.
+
+**Sentences elsewhere that must name the new figures** (the head's files, not edited by me):
+
+| Where | Now | Should say |
+|---|---|---|
+| `docs/STRATEGIES.md`, "Since 23 Dec 2026" | "the momentum records were not flattered from 2016 to 2018 on, the sector rules earn somewhat less" | add: with every company from 1999 and 2007 on (`reruns_wave3`) both five-name books are 3 to 4 points a year lower to 2016, within chance; the others hold; cut at 2021 `mom_div` and `sector_rel_high_leaders` do lose 1.4 to 1.5 points |
+| the same, section 3f, note of 22 Dec | "stock data without delisted companies" | add the full-data figures of both books, and 13.4% beside 19.1% |
+| `docs/research/sector-relative-results.md`, line 102 | 2001 to 2009 "survivorship-biased" | add: on full data 2001 to 2016 8.1 and 6.5% a year against 5.9% for SPY |
+| `results/reruns_wave1/RESULT.md` and `reruns_wave2/RESULT.md`, answer | "falsified for all four"; "open" | a dated note: holds for the window to 2026; cut at 2021 `mom_div` -1.2 and `sector_rel_high_leaders` -1.4 |
+| `docs/WORKPLAN.md`, standing rule | waves 1 and 2 | add wave 3 |
+| `config/passed.yaml`, `multi_premium`, weak point | "built to 2016 on a list that lacks vanished companies" | "to 2021"; rerun on full data: about -0.05 points a year for the book (arithmetic) |
+| `knowledge_base.yaml`, notes of the seven parents | missing companies "flatter" or "untested" | a pointer to `<parent>_d2` |
+| `docs/research/KNOWLEDGE_BASE.md`, table of data, "survivors only" | nothing left but future months | the bought prices, read now for these rules |
+
+**Entries:** drafts `entries/<parent>_d2.yaml` (seven) and `entries/reruns_wave3.yaml`; `knowledge_base.py`'s own check finds no problem with them added. All carry `no_record`, as reruns of existing records do. The parents' records are not written anew: unlike `best_stock`, none of them carries the word Passed.
+
+## What the next round should do
+
+1. Nothing more on these rules and years. The five names are judged by the months to come.
+2. If a next wave is wanted: `ath_trend`, `trend_factor`, `tech_momentum`, `turnover_continuation`, `same_month_stocks` stand on the same old prices. The loader and the counts are ready.
+3. The day of the month deserves one line on the page of the paper book, no test.
+
+## Feedback of the head (31 December 2026, result review)
+
+**Verdict: accepted as it stands.** I read the skeptic first, then the blind recount (d alike to 0.01), then the page.
+
+- **The best piece of work of this cycle.** A cash month that would have made a word was found before the freeze; the old paths met the records to 0.04 points before a bought price was opened; and the skeptic asked the one question nobody had asked of our own paper book: what if it buys on another day? 541,000 became 177,000.
+- **What the owner is told:** both paper books beat their fund on the full data, with largest losses of about 60%; the S&P 500 book by 13.4 against 7.9% a year in the sober form, not 19.1; the Nasdaq-100 book without an advantage per unit of risk; none of it beyond chance; from 2012 on the S&P 500 book lay behind SPY for its risk.
+- **For the desk:** the words "stands" and "weaker" say less than the table. In the S&P 500 the broad forms of strength add nothing to holding all members in equal parts.
+- **Day of the month:** no test and no change of the paper book from here. It goes to the owner as information.
+- **Where next:** the five other records on the old prices only if the owner's rule asks for it: none of them beat or narrowly trailed its benchmark by more than chance, so I do not start them. The department rests.
