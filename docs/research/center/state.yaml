@@ -326,5 +326,9 @@ rounds:
   closed: '2026-12-30T23:26:11+00:00'
 - id: cross_asset-r07
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-31T01:14:59+00:00'
+  outcome: not_decidable
+  feedback: 'Rules that only lacked cases: frozen now, three years of days to come would show the Korean listing
+    short at half its size in 33 of 100 cases, the nearest other line in 52; 60 were asked, so no plan was written.'
+  closed: '2026-12-31T01:25:43+00:00'

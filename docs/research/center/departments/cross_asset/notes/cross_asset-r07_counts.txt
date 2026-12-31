@@ -1,0 +1,48 @@
+Upbit, no market named and not confirmed as won, left out: ['ACU', 'AEON', 'BANK', 'COOKIE', 'DBR', 'DNA', 'FDUSD', 'GEN', 'OUSD', 'RPL', 'SUSHI', 'SXT', 'TRB', 'ZEST']
+Upbit, old coins with a later notice, left out: ['ATOM', 'ETH', 'ZRX']
+Upbit, first won bar less notice, days: {0.0: 135, 1.0: 8, 2.0: 1, 386.0: 1, 475.0: 1, 496.0: 1, 535.0: 1, 1400.0: 1}
+
+arrivals, perpetual at least 30 days old
+ venue  bithumb  upbit
+year                 
+2020         3      0
+2021         9     11
+2022         0      3
+2023         0      7
+2024        23     21
+2025        43     40
+2026        39     45
+
+ separate cases (one coin within 7 days once) 
+       cases  days  weeks
+year                    
+2020      3     3      3
+2021     20    14     12
+2022      3     3      3
+2023      7     6      6
+2024     44    34     21
+2025     75    62     41
+2026     75    56     37
+2026: to 15 June 23 after 52
+
+ first won market anywhere 
+       cases  days  weeks
+year                    
+2020      3     3      3
+2021     19    14     12
+2022      3     3      3
+2023      6     5      5
+2024     40    32     21
+2025     63    54     38
+2026     63    49     34
+2026: to 15 June 18 after 45
+2025 open at once: mean 0.62 most 4 days above 5: 0
+2026 open at once: mean 0.62 most 4 days above 5: 0
+last day of the list 2026-12-28
+cases to 24 Dec 2024: 74 | with an entry: 62 | none: {'no lower close': 12}
+entries by year {2021: 20, 2022: 2, 2023: 5, 2024: 35} distinct days 50
+all      n  62 | stop 10.27% | free 23.36% | fund 0.26% | late 1.77%
+2024     n  35 | stop 11.11% | free 10.95% | fund 0.24% | late 1.65%
+Upbit    n  35 | stop 6.75% | free 6.29% | fund 0.26% | late 1.93%
+Bithumb  n  27 | stop 13.68% | free 34.16% | fund 0.21% | late 1.61%
+pairs on one day 15 link of their outcomes 0.29

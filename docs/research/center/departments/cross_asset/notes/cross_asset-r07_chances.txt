@@ -1,0 +1,40 @@
+ratio of gain to swing a year a rule needs AT ITS PUBLISHED SIZE for 60 in 100 at half of it
+  after 1 years: one plan 3.8, two plans frozen together 4.4
+  after 2 years: one plan 2.7, two plans frozen together 3.1
+  after 3 years: one plan 2.2, two plans frozen together 2.6
+
+Korean rule: entries 84% of the cases, cases of one day count 87%
+ pace of 2025 and 2026: 75 cases, 63 entries, worth 55
+   scatter 10.2% level 0.05: after 1, 2, 3 years {2.8: [65, 89, 97], 1.4: [27, 42, 55], 0.4: [9, 11, 13]}
+   scatter 10.2% level 0.025: after 1, 2, 3 years {2.8: [53, 82, 94], 1.4: [17, 30, 42], 0.4: [5, 6, 7]}
+   scatter 15.0% level 0.05: after 1, 2, 3 years {2.8: [40, 62, 78], 1.4: [17, 25, 33], 0.4: [7, 9, 10]}
+   scatter 15.0% level 0.025: after 1, 2, 3 years {2.8: [28, 50, 67], 1.4: [10, 16, 22], 0.4: [4, 5, 5]}
+   scatter 17.0% level 0.05: after 1, 2, 3 years {2.8: [34, 53, 68], 1.4: [15, 22, 28], 0.4: [7, 8, 9]}
+   scatter 17.0% level 0.025: after 1, 2, 3 years {2.8: [23, 41, 56], 1.4: [9, 14, 18], 0.4: [4, 4, 5]}
+ pace of since 15 June 2026: 97 cases, 81 entries, worth 71
+   scatter 10.2% level 0.05: after 1, 2, 3 years {2.8: [75, 95, 99], 1.4: [31, 50, 64], 0.4: [9, 12, 14]}
+   scatter 10.2% level 0.025: after 1, 2, 3 years {2.8: [64, 91, 98], 1.4: [21, 37, 52], 0.4: [5, 7, 8]}
+   scatter 15.0% level 0.05: after 1, 2, 3 years {2.8: [47, 72, 86], 1.4: [20, 30, 39], 0.4: [8, 9, 10]}
+   scatter 15.0% level 0.025: after 1, 2, 3 years {2.8: [35, 61, 78], 1.4: [12, 20, 28], 0.4: [4, 5, 6]}
+   scatter 17.0% level 0.05: after 1, 2, 3 years {2.8: [40, 63, 78], 1.4: [17, 25, 33], 0.4: [7, 9, 10]}
+   scatter 17.0% level 0.025: after 1, 2, 3 years {2.8: [28, 50, 67], 1.4: [10, 16, 22], 0.4: [4, 5, 5]}
+ three years with Bithumb's own cases of 2025-26 {10.2: [99, 64], 15.0: [86, 39], 17.0: [78, 33]}
+ three years with all cases of 2025-26 {10.2: [100, 74], 15.0: [93, 46], 17.0: [86, 39]}
+ cases needed for 60 in 100 at 1.4%: {10.2: 191, 15.0: 414, 17.0: 531}
+ source's scatter without stop 14.2%; if 6.4% to 2024, after it 17.3%
+
+Korean rule, money a year and largest loss in three years, 20% of the account a coin, simulated from the source's wins and losses
+  2.8% a trade: 35% a year, scatter 16.0%, largest loss middle -16%, one in ten -28%
+  1.4% a trade: 18% a year, scatter 16.2%, largest loss middle -24%, one in ten -44%
+  0.4% a trade: 5% a year, scatter 16.4%, largest loss middle -34%, one in ten -65%
+  0.0% a trade: 0% a year, scatter 16.4%, largest loss middle -39%, one in ten -74%
+
+the jump: gross give-back 2.8 + 1.1 funding + 0.3 cost = 4.2; at 10/42 of it 1.0 | net with funding shrunk too 0.44 | funding unchanged -0.4
+
+other lines, chance after 1, 2, 3 years at full and half size
+  cr_fall_goes_on, as on record (75 falls a year)  ratio 0.78 [[19, 29, 38], [10, 14, 17]] money 7.0 / 3.5
+  cr_fall_goes_on, 128 falls a year                ratio 1.02 [[26, 42, 55], [13, 18, 22]] money 11.9 / 6.0
+  dip_overlay less constant leverage               ratio 0.65 [[16, 23, 30], [9, 12, 14]] money 2.6 / 1.3
+  cr_crowd_heads, assumed 15% (no source)          ratio 0.74 [[18, 27, 36], [10, 13, 16]] money 15.0 / 7.5
+  cr_delisting_short, calm scatter, 9 notices a year [[96, 100, 100], [42, 65, 80]] with 19 notices of 2025-26 added: [100, 95] money 18 / 8
+  cr_delisting_short, scatter after deep falls, 9 notices a year [[74, 95, 99], [25, 39, 52]] with 19 notices of 2025-26 added: [100, 71] money 18 / 8

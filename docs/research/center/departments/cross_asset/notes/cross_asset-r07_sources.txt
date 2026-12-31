@@ -1,0 +1,22 @@
+TickListing, listings of 2025 and 2026 by how the time is known
+venue    first_day_utc  time_basis  
+bithumb  2025           detected        138
+                        first_report      9
+         2026           detected        101
+                        first_report      1
+upbit    2025           exchange        120
+                        first_report      2
+         2026           detected        118
+                        exchange         27
+web3coverage (days only)   bithumb  2026-06-16 to 2026-12-24 entries   64, also in TickListing within 3 days   63; minutes apart: middle 195.9, nine tenths below 478.1, more than 60: 62
+                                    in TickListing but not there: 4 coins
+web3coverage (days only)   upbit    2026-06-16 to 2026-12-23 entries   52, also in TickListing within 3 days   52; minutes apart: middle 275.5, nine tenths below 600.1, more than 60: 51
+                                    in TickListing but not there: 44 coins
+cryptomarkets              bithumb  2026-11-27 to 2026-12-24 entries   11, also in TickListing within 3 days   11; minutes apart: middle 0.4, nine tenths below 0.9, more than 60: 0
+                                    in TickListing but not there: 0 coins
+cryptomarkets              upbit    2026-11-27 to 2026-12-23 entries   25, also in TickListing within 3 days   25; minutes apart: middle 0.2, nine tenths below 0.9, more than 60: 0
+                                    in TickListing but not there: 0 coins
+newcoinlistings            bithumb  2026-11-19 to 2026-12-09 entries   10, also in TickListing within 3 days   10; minutes apart: middle 64.0, nine tenths below 197.9, more than 60: 7
+                                    in TickListing but not there: 0 coins
+newcoinlistings            upbit    2025-01-07 to 2026-12-09 entries  206, also in TickListing within 3 days  206; minutes apart: middle 0.0, nine tenths below 0.0, more than 60: 0
+                                    in TickListing but not there: 36 coins

@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 7 (head, 31 December 2026): the department rests.** Waiting for new days proves only very strong rules or rules with very many cases: to be seen at half its size within three years a rule needs a yearly gain of 2.2 times its swing at full size. The Korean rule reaches 33 of 100, and its payer is leaving. Table: `rounds/cross_asset-r07.md`.
+
 **Round 7 (head, 31 December 2026, night): rules that only lacked cases, written down before the new year.** Some lines were closed not because they lost, but because too few unseen cases existed. If such a rule is frozen before 1 January 2027, 00:00 UTC, the whole year counts as unseen. That is the one kind of evidence the desk can still make by itself, and every day of delay costs some of it.
 
 1. **First `ca_korea_arrival`** (short a coin after Korean private buyers have rushed into it), which I rejected with the words "reopen as a frozen rule on days to come: Upbit and Bithumb together bring about 80 cases a year". The money stands on the card: 15% a year at 1.4% a trade, 30% at 2.8%, loss to plan for 25 to 35%. The rule stays as the card has it; no form is chosen by looking at a return.
