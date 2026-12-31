@@ -1,7 +1,7 @@
 # ruff: noqa: E501, B905
 """crypto-r09: load the files of the request cr_funding_minutes, only after its status is `approved`.
 
-    python -I r09_load.py premiumIndexKlines | klines | bookTicker
+    python -I r09_load.py premiumIndexKlines | klines | bookTicker  [files2.csv]
 
 Target <store>/ext/cr_funding_minutes. Checksum for every file; bars stay as published zips, best prices are
 cut to the windows around the drawn stamps and the zip is never written. One refusal ends it for good.
@@ -57,7 +57,7 @@ def main() -> None:
     if yaml.safe_load(REQUEST.read_text())["status"] not in ("approved", "loaded"):
         raise SystemExit("the head has not approved the request: nothing is loaded")
     ROOT.mkdir(parents=True, exist_ok=True)
-    f = pd.read_csv(LISTS / "files.csv", parse_dates=["day"])
+    f = pd.read_csv(LISTS / (sys.argv[2] if len(sys.argv) > 2 else "files.csv"), parse_dates=["day"])
     f = f[f.kind == kind]
     stamps = pd.read_csv(LISTS / "quote_stamps.csv", parse_dates=["stamp"])
     http, counts, n = old.Http(RPS), {}, 0

@@ -2,12 +2,12 @@
 
 ## Resume here
 
-**Round `crypto-r09`: gate 1 handed in, 31 December 2026; it waits for the head's word. Nobody runs, nothing is being loaded.** Page `rounds/crypto-r09.md` ("Answers for gate 1", "Plan of the first look").
-No price move over a stamp with a large rate has been computed with its sign. 2024 is set aside, 2025 and 2026 counted only.
-In short: subject is large negative rates; 2,328 cases on 734 days; rate known 15 minutes ahead (95 of 100); round trip about 15 bp (19 without the carried level); the gate of 80 in 100 at 5 bp is MISSED (25), 13 bp could be seen. Lead's advice: one look with both forms on 2021 to 2023.
-Files: notes `crypto-r09_*` (literature, count, scatter, scatter2, known, spread, depth, bill, quality, checker, checker2); code `r09_*.py`; cards `cr_funding_minute`, `cr_funding_after_rush`; request `cr_funding_minutes` (loaded, status is the head's); sheet `next-level/data/cr_funding_minutes.md`; store `ext/cr_funding_minutes` (1.4 GB), `nl_results/center/crypto/r09/`; seven rows in `trials.csv`.
-**If the head orders the look:** first load the premium index and bars of the 42 stamps the draw missed (fault 2 in `crypto-r09_checker2.md`; needs his word), then `rc-skeptic` on the plan, `rc-quant` builds, one run on 2021 to 2023, `rc-checker` recomputes. Nothing heavy from 1 January 12:00 UTC until his word.
-Open for the head: decision on both cards, index row of the data sheet, status of the request.
+**Round `crypto-r09`, stage `testing`, 31 December 2026.** Page `rounds/crypto-r09.md`: head's word at gate 1, plan of the look versions 1 to 3 (the later word counts).
+No price move over a stamp with a large rate has been computed with its sign. The look may read 2021 to 2023 once; 2024 set aside, 2025 and 2026 counted only.
+Done: supplement loaded; skeptic twice (`notes/crypto-r09_skeptic_plan.md`), all mends taken; program `r09_look.py`, tests `test_r09_look.py` (32 green), settings `config/research/cr_funding_minute.yaml`; the change read by a checker (`notes/crypto-r09_diff.md`: freeze). Page: "Version 4".
+**Waits for the head's commit and word.** From then on nothing in page, settings, program or tests may change before the run.
+Next: `r09_look.py run <released commit>`, once. Then blind recomputation by `rc-checker` (also the faults the tests let through, list in the skeptic's second pass), skeptic on the result, rows in `trials.csv`, entries, cards, report.
+Nothing heavy from 1 January 11:30 UTC.
 
 **Round `crypto-r08`: step 1 done and failed, 31 December 2026; it waits for the head's word on the card. Nobody runs, nothing is loaded.** Page `rounds/crypto-r08.md` ("Result of step 1").
 The map of forced closings is a drawing of past prices: open interest gone 0.04 LESS than in equal hours (t -1.4), hurried sellers fewer. By the plan: stop, no look at returns. Lead's advice: reject `cr_forced_map`, close the round.
