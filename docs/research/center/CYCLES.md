@@ -59,6 +59,8 @@ change and why, what the owner has to decide.
 | Changed wording in annual reports ("Lazy Prices"; a free text collection 1993 to 2020 exists) | three rebuilds found by search: gone after 2015 or absent among large companies (summaries, not read in full) |
 | News, patents, state contracts, weather, trials | walked in `cross_asset-r02`, 28 kinds of free data |
 | German squeeze-outs: the cash offer and a free claim to more (`LT41`) | courts added 8.4% on average after four to six years, eight cases a year; what the price already contains after the news is in no source, no prices of the vanished companies |
+| Users against market value of a coin, again (31 December) | the published paper now finds an effect, but no source shows it after 2021; see the card `ef_new_holders` |
+| Protocol income against market value; options on coins; open data sets of 2026 | the income data are closed to programs (`defillama.com`); selling volatility on coins was eaten by costs (`x_coin_variance`); the open sets are order books of one exchange and of betting markets |
 | Coins on contracts with a free resting order | done the same evening, `crypto-r07`: the day ranking works on 35 large coins to 2024 but fades, its cost there cannot be measured; not decidable |
 
 What is left without new data are costs that fell and days to come. A second team starts only when such a line exists.

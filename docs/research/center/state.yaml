@@ -324,3 +324,7 @@ rounds:
   feedback: '111 pairs of data sets walked: 57 asked before or closed, 16 without any size, three with a size that
     ends at 1 to 4% a year; no pair passes.'
   closed: '2026-12-30T23:26:11+00:00'
+- id: cross_asset-r07
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-31T01:14:59+00:00'
