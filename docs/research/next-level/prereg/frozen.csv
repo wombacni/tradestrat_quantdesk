@@ -78,3 +78,4 @@ ml_coin_week_rank_forward,4767c64fd1a21047397029555dab5aca66cb0f92785a5cdb766c39
 ml_coin_week_rank_unranked,a5021dd66cc60ad9ba32e0931358c7cabe129b13ec8b8fd16c078b047a47e45b,,821a2a261ee2e947fc7e3191c4b4bb5b1524c45c,2026-12-29T14:04:47Z,
 ml_coin_week_rank_forward,60953b939238b940ec7a7ac93da8a71180465792b8fce2c8cff1cab773920c55,,205f7228baa2ad102a51d6aa9b07bf1d8c2df262,2026-12-29T14:24:22Z,"The floor of coins is 25, not 20: the frozen function asks for five coins in each fifth. Before any judged day, no outcome seen."
 best_stock_d1,4d9c89a79cb006018e5f33d970e05efd7e1eafb08adb26c1db7eae0b21c75019,,9134ee08128ad87f1bf935da101cb8bf42ee9723,2026-12-29T17:58:59Z,
+reruns_wave3,81f32e43a08fc5a44ad07cd4be35459539a29103f04edad802873033a52c50a3,,6e2c9e7a786413292d096d72d3730ef96a6c5405,2026-12-31T17:03:33Z,
