@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 83 | 4 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
+| Pre-registered follow-up tests | 86 | 4 |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **325** | **5** |
+| **All entries** | **329** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -54,10 +54,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 129 |
+| Why it did not pass (main reason) | Tests, of 130 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 31 |
-| no edge before costs (`no_gross_edge`) | 22 |
+| no edge before costs (`no_gross_edge`) | 23 |
 | the return is the benchmark's (`benchmark_beta`) | 18 |
 | the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -272,6 +272,9 @@ From the first round of the research center (28 Dec 2026):
 57. **Ask the function, not the sentence.** Four plans said that the coin ranking takes 20 coins; the frozen code takes 25, because it also asks for five in each fifth (`ml_coin_week_rank_unranked`). A floor, a limit or a delay in a plan is tried on the code at its edge before the freeze.
 58. **A signal's record belongs to the coins it was found on.** The same eight signals made about 15% a year where the rule looks and lost 9% where it does not, in the same three years (`ml_coin_week_rank_unranked`).
 59. **A list of companies that live today flatters whoever buys the extremes of a ranking.** Of the S&P 500 members the old store could rank in 2000 to 2014, 99% were still listed at the end of 2021; of the missing ones about one in ten. In the middle of the ranking the missing did nearly as well, among the strongest 3% they earned 4.6 points less in the next half year. The best three fell from 13.0 to 3.1% a year (`best_stock_d1`). A judgement of "1 to 4 points" had stood beside the figure, and it was still quoted. Records on S&P 500 members before 2016 need the full data before anybody rests on them.
+60. **Checks on known years tell whether the past was computed rightly, not whether it goes on.** `cr_low_bid` held in two halves, before a skeptic,
+    in a blind recomputation with 4,181 equal fills and on single trades, and lost money on the first years nobody had read (`cr_low_bid_later`). Such
+    checks take away errors and add no year. The odds given before the first look (1 in 7) were the better guide.
 
 ### Drawdown rules: what the records say
 
@@ -433,9 +436,9 @@ Counts:
 | Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
-| Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
-| Machine learning |  | 9 | 3 |  | 2 |  | 14 |
-| Method: the bar, power, evidence strength |  | 2 | 11 |  |  |  | 13 |
+| Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
+| Machine learning |  | 9 | 4 |  | 2 |  | 15 |
+| Method: the bar, power, evidence strength |  | 2 | 12 |  |  |  | 14 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -776,6 +779,8 @@ Considered and never tested: Merger arbitrage, closed-end fund discounts, SPACs 
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `ma_gmx_follow` | Following each month the 50 accounts with the best record on GMX, a few minutes later at… | pre-registered test | -28.60 [-45.60, -11.50] lead over the book's usual positions in the read, per cent of the account a year after costs (95% interval, whole weeks) | AGAINST by the frozen plan; Tier C. A true lead of zero or more is ruled out. Shown is that following does no… | no edge before costs |
+| `cr_low_bid` | Resting buy orders 15% under the price on 25 coin perpetuals drawn by lot, filled only in… | exploratory | 3.25 [1.74, 4.66] mean net gain per event in 2023 and 2024, percent, on five-minute bars and if the orders were served (range 5 to 95%); 2021 and 2022 4.30 (2.62 to 5.81) | All three lines fixed beforehand held in both halves; the first is carried by 2021. Trades went through the p… | faded after the first sample |
+| `cr_low_bid_later` | Low standing buy orders for a coin crash, on the years 2025 and 2026 that nobody had read | pre-registered test | -1.73 [-8.59, -1.71] mean net gain per event in the read, percent (5 to 95%; rests on two joined units and says little) | AGAINST by the frozen plan, both forms, with and without October 2025; Tier C. The rebound within four hours… | no edge before costs |
 
 Considered and never tested: Commodity producer shares against the commodity (GDX/GLD, XLE/oil) (`idea_x4_19`: reject); Emerging-market sovereign bonds in US dollars (EMB, PCY) (`idea_x4_07`: reserve); Short-duration and low-risk credit, including AAA CLOs (`idea_x4_06`: reject); Currency and commodity value through ETFs (`idea_x4_22`: reject); Catastrophe bond ETF (ticker ILS) (`idea_x4_17`: reserve); Fallen angels (ANGL, FALN) (`idea_x4_05`: reserve); Time gold (GLD) with real yields or the dollar (`idea_t25`: reject); Preferred stock (PFF, PFXF) (`idea_x4_14`: reject); Timing credit spreads or credit factors (`idea_x4_08`: reject); Reversion of ETF premiums and discounts (`idea_x4_20`: reject); Convertibles and convertible arbitrage by ETF (`idea_x4_15`: reject); Tax-exempt municipal spread (`idea_x4_18`: reject); ETF flow pressure and reversal (`idea_w2_13`: reject).
 
@@ -795,6 +800,7 @@ Considered and never tested: Commodity producer shares against the commodity (GD
 | `ml_coin_week_rank_unranked` | The confirmed coin rule's eight signals on Binance perpetuals on the days when the rule l… | pre-registered test | -0.61 [-1.98, 0.81] Sharpe ratio, net, fully paid, 2022 to 2024 | STOPPED by the frozen plan (more than zero was asked, with and without 2022). The loss is within chance (t -1… | no edge before costs |
 | `cr_patient_orders` | Measurement: what a patient order costs on coin perpetuals, and whether the day-ahead ran… | exploratory | 4.51 [4.05, 4.95] cost of a trade in all, bp, one hour at the best price, cautious queue, USD 1,000 (range 5 to 95%); gate 4.3 | Gate not met, narrowly: 4.5 against 4.3, the range holds the gate. No book, cr_patient_day_rank closed with i… | costs take it |
 | `cr_usdc_day_rank` | First look: the day-ahead ranking of coins on the 35 most traded perpetuals, at the cost… | exploratory | 35.00 [21.30, 48.80] best less worst fifth, bp a day before trading costs, funding counted, 2022 to 2024 (95% range) | The look holds as a description of 2022 to 2024, not as a forecast. The skeptic expects about 15 bp in 2025 a… | the sample cannot decide |
+| `ef_people_teacher` | Can a machine taught by the people on one exchange read from public Binance series how ma… | exploratory | 0.23 [0.08, 0.37] rank correlation of the read with the true state after the returns of 1, 7 and 28 days, on coins left out (0.5 asked) | Dead by the lines fixed before the fit; the second line alone is missed by less than one error. No price was… | a simpler rule does as well |
 
 Considered and never tested: Machine-learning composites of published signals (`idea_w4_13`: reject); Learned weights on the dashboard's price and volume metrics (ridge towards equa… (`idea_hr_learned_weights`: tested on 23 Dec 20…).
 
@@ -815,4 +821,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `reruns_wave2` | Reruns on better data, wave 2: two sector rules with the dead names, and the reused-ticke… | pre-registered test | Both sector rules open (-0.6 and -1.0 points a year under the main delisting table, flattered under flat_30). earn_reaction unchanged, fault 0.02 poi… | No tier change. Open point 11 is measured: small for earn_reaction, above the stated 0.5 points for pre_annou… | not a failure (measurement or open) |
 | `ml_setting_persistence` | Does choosing a rule's look-back from past data beat holding all look-backs at once | pre-registered test | -0.05 [-0.11, 0.01] Sharpe ratio, yearly choice minus average of all settings, net, mean over groups held alone | Take the average, inside a group of markets: a gain of 0.05 Sharpe or more from choosing is ruled out on aver… | a simpler rule does as well |
 | `cr_forced_map` | Measurement: can the prices at which borrowed coin positions are closed by force be estim… | exploratory | -0.04 open interest gone in the hour, % of open contracts, thick bands less equal hours (t -1.4; needed +0.08 and t 3) | The map is a drawing of past prices. Stopped before any look at returns; both claims, a move going on through… | a simpler rule does as well |
+| `ml_door_lot` | Twelve rejected ideas drawn by lot, one look each | exploratory | One pass of twelve, not marked as found on the same years; a second fell when its hedge had to pay for its trades. Leads a year after costs: the stro… | Exploratory, no tier. One pass means "no sign that the door is too narrow" by the words fixed before the draw… | not a failure (measurement or open) |
 <!-- /KB -->

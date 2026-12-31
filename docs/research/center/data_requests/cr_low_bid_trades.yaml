@@ -1,0 +1,42 @@
+id: cr_low_bid_trades
+department: crypto
+source: Binance public archive, USD-margined perpetuals, daily files of aggregated trades (aggTrades)
+url: https://data.binance.vision/?prefix=data/futures/um/daily/aggTrades/
+terms: >-
+  Already a source of the desk (docs/research/next-level/data/crypto_archive.md, terms v1.1 of 21 December 2026 and FAQ as read there): CC BY-NC-SA 4.0 with permission for trading one's own funds,
+  automated download allowed, no key, no account, no passing on. Public files only. Stop on 403, 418, 429 or 451.
+size_gb: 2.8
+needed_for: [cr_low_bid]
+steps: >-
+  291 files, 2.76 GB by the public listing (no file opened), named by departments/crypto/notes/crypto-r10_draw.csv; none of 2025 or later. New folder ext/cr_low_bid_trades. Each zip checked against its checksum, cut to two windows
+  (from 10 minutes before the hour of the bid to 5 minutes after it ends; from 1 minute before the sale to 15 after), checked against the five-minute bars, then the zip is deleted by the loader that fetched it: under 1 GB stays. One connection, at most 4 requests a second,
+  under an hour (guess); finished or stopped by 1 January 2027, 11:30 UTC.
+draw: >-
+  scripts/research/center/crypto/r10_draw.py, seed 20261231, blind to every result. Crowd: 20 of the 26 hours with over 50 fills that are not fault hours, ten fills of each by lot (200). Lone: 20 of the hours with fewer than 4 fills, all their fills (22).
+  Extra, always apart: the bids of 19 May 2021 at 12:00, 13:00 and 14:00 (24 fills) and of 22 February 2021 at 14:00 (10), days on which the press or Binance's own notice reports faults.
+served: >-
+  Our order of 1,000 dollars stands from 5 seconds after the full hour to the end of the hour, last in the queue at its price. Only trades BELOW our price while it stands, in which a seller hit a resting buyer (buyer is maker), count: whoever was hit there stood behind us. Trades at our price count nothing.
+  Judged: served in the moment in which such trades add up to 10,000 dollars, ten times the stake (1,000 is what logic needs, the rest is for orders nobody sees). Shown beside: 1,000 and 100,000. A five-minute fill is real when this moment lies in its fill bar or before. If the price is already below our bid when the order arrives, it is counted by the same rule, at the bid, and its number is given.
+  Said with it: seconds from the first trade below to the moment served, how long the price stayed below, dollars traded below, longest pause without any trade of all drawn contracts of that hour together (a standstill is 30 seconds and more), and share served without the hours that hold one.
+sale: >-
+  Four hours after the end of the fill bar plus 5 seconds, by market order. Price = mean, by dollars, of the trades in which a seller hit a resting buyer from that moment on until 10,000 dollars are through, at most 60 seconds; if there is none, the first such trade after. The planned cost (0.15%, 1% more in crowded hours) stays on top, although the spread is then paid twice.
+  The same way, for the form without a resting order: purchase 5 seconds after the end of the fill bar, trades in which a buyer hit a resting seller, 10,000 dollars, at most 60 seconds, against the opening price used so far.
+lines: >-
+  Fixed before any trade is read. DEAD if (a) under half of the five-minute fills are served, in the crowd group or in all drawn fills without the fault hours; or (b) the losing fills are served and the winning ones too seldom: with every loser served, winners must be served in at least 1 of 3.
+  Judged by the lower end (5%, the 20 crowd hours drawn again) of the winners' share; or (c) with the served shares of winners and losers of the crowd group put on all fills of the look, and the mean gap between the sale from trades and the opening price taken off, the mean per event falls under 1% in either half.
+  Where 1 of 3 comes from (notes/crypto-r10_after.txt, point 4; counted on the fills of the look, no trade read): all losers served and winners served in 50, 30, 20, 10 of 100 gives 2.97, 1.97, 1.24, 0.15% an event in 2021 and 2022 and 2.23, 1.52, 1.01, 0.25% in 2023 and 2024;
+  in money the first half reaches zero at 30 of 100 and the yield of bills a little above, the second at 10 and about 23. If ONLY the losing fills are served: -9.6 and -8.9% an event, -3,333 and -955 dollars a year. Fills missing by plain chance change the money, not the mean.
+  The form without a resting order (thought of after the look) has no line here; its purchase price is measured and shown.
+  Lone group and fault hours: shown, not judged, 22 and 34 fills are too few.
+can_decide: >-
+  200 fills in 20 hours of 17 events; if whole hours fail together the error of a share is up to about 10 points. A share near all or near none is clear, one between 40 and 60 of 100 is not. Trades cannot show whether the exchange took a new order at the full hour or a sale; only a pause in all trades hints at it. That stays open.
+point_in_time: trades carry the exchange's time in milliseconds; files are sometimes replaced later, the checksum of the day is kept
+dead_names: yes, the draw comes from all perpetuals of the archive, ended ones included
+second_source: five-minute bars of the same contracts in the store; low and dollars of every bar in the window must agree with the trades to 0.1%, else the fill is named and left out
+could_change: >-
+  Whether the look counts at all. If it dies here nothing more is asked; if it stands, the head may order one frozen plan for 2025 and 2026.
+status: loaded
+decision: >-
+  Head, 31 December 2026: approved as written. Room 87 GB, 81 left; public archive already used by the desk, no key, no account; the bars in the store are the second source; ended contracts are in the draw. The lines (a), (b), (c) are fixed with this commit, before any trade file was opened, and are not changed afterwards.
+  The program that judges is committed with tests on made-up trades before it reads a real file. New folder only; the loader deletes only zips it fetched itself. Stop on any refusal. Finished or stopped by 1 January 2027, 11:30 UTC.
+date: 2026-12-31

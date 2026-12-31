@@ -17,9 +17,10 @@ data: >-
   points a year visible in five years. But table 1 gives 4.4 bp earned for each dollar traded, before costs, 2010 to 2013. Netted that could have been 15% a year on one dollar each of stock held, before costs; if a
   quarter to two fifths is left, it breaks even at 3 to 6 bp a side. The later rebuild breaks even at 0.3 to 2.3 bp a formula, and the ten together lose after 5 bp. In mid and small companies the desk measured spreads of 6 to 11 bp a side (upper quarter).
   Expected after costs: below zero.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: -15.6 points a year, eaten by cost. Before that:
   Enough bets, but about 4.5 bp earned for each dollar traded before costs and falling since; a private buyer pays as much or more. Reopen for a market with lower costs than the
   edge.
-kb:
+kb: ml_door_lot
 date: 2026-12-28

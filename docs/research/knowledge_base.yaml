@@ -13092,3 +13092,217 @@ entries:
   links:
     code: scripts/research/center/events_flow/r08_count.py
     result: docs/research/center/departments/events_flow/rounds/events_flow-r08.md
+
+- id: ml_door_lot
+  title: Twelve rejected ideas drawn by lot, one look each
+  family: method
+  group: exploratory
+  status: exploratory
+  asset_class: US stocks and funds, published portfolios, coins
+  horizon: a day to a year
+  period: 1963-07 to 2021-12 (US), 2021-01 to 2024-12 (coins), different for each card
+  tested_on: '2026-12-31'
+  idea: >-
+    Of 100 idea cards rejected mostly by a count, 60 could still be looked at on open years. Twelve were drawn by lot and each got one look in its simplest faithful form, written down before the first was run. The number of passes says whether the desk turns away good ideas.
+  idea_source: Forum of 31 December 2026, the critic; order of the head
+  reason: Nobody knew how many of the rejected ideas were good. A lot answers that without anybody's taste.
+  data: ext/sharadar, ext/us_panel, ext/alpaca_minutes, ext/french, ext/sec_fundamentals, ext/crypto_archive, ext/ef_eth_flows, ext/ca_listing_dates, ext/etf_daily, ext/index_daily
+  data_read:
+  - ml_us_thin_shares | 2012-01 to 2021-12 | one look
+  - ef_deposit_rank | 24 blocks, 2021-02 to 2024-11 | one look
+  - ca_korea_arrival | 2021-01 to 2024-12 | one look
+  - ma_formulas_worldquant | 2017-01 to 2021-12 | one look
+  - mo_industry_companies | 1999-01 to 2021-12 | one look
+  - ca_short_ban | 2017-01 to 2021-12 | one look
+  - ma_offering_short | 2005-01 to 2021-12 | one look
+  - mo_gap_dial | 2013-01 to 2021-12 | one look
+  - ma_cheap_winners_fund | 2013-01 to 2021-12 | one look
+  - ma_sold_breakouts | 2000-06 to 2016-12 | one look
+  - ma_calm_profit_loan | 1963-07 to 1975-12 | one look
+  - ca_home_market_closed | 2017-01 to 2021-12 | one look
+  locked_read: none; US years from 2022 and coins from 2025 stay closed for all twelve
+  benchmark: T-bills for hedged books, the index at the same exposure for long ones, and for each card the simple rival that hurts
+  plain: Of twelve rejected ideas drawn by lot, one earned more than its yardstick, mostly before 2010. That gives no sign that we turn good ideas away.
+  result: >-
+    One pass of twelve, not marked as found on the same years; a second fell when its hedge had to pay for its trades. Leads a year after costs: the strongest industries through their three most traded companies +6.3 points over SPY at the same exposure (t 2.14; 1999 to 2009 9.3, 2010 to 2021 3.6); country funds on home holidays +0.6 (t 1.40; the first run, with the SPY side free, had 0.7 and 1.79).
+    Just short: coins by deposits to exchanges (t 1.65 of 1.71), Korean arrivals (1.66 of 1.68), the momentum gap as a dial (1.61 of 1.66). Nothing: thin shares, own-share sales sold short, cheap winners, calm and profitable with a loan. Clear losses: the published formulas -15.6, shares under the short-sale ban -71.5, sold breakouts -1.6.
+    Mean of the ratios -0.17 weighted, -0.05 plain (error from the scatter 0.41). With nothing in the urn 0 or 1 pass is expected in 86 of 100 lots.
+  verdict: >-
+    Exploratory, no tier. One pass means "no sign that the door is too narrow" by the words fixed before the draw. The first run showed two; the head ruled after the results that the hedge of the second has to pay, as the rules of the sheets say. No pass is a strategy.
+  failure_class: none
+  trials: 13
+  no_record: Twelve rough looks at different rules, not one strategy; monthly leads of ten of them lie in the store.
+  reopen_if: The next twelve of the same draw, looked at in the same way; a pass gets a plan of its own only with a reason why it should work after 2010.
+  notes: >-
+    Both passes and two others drawn by lot were recomputed blind with own code, same verdicts. A tenth of good ideas in the urn would give the same number of passes as none in most lots.
+  links:
+    doc: docs/research/center/departments/models/rounds/models-r10.md
+    code: scripts/research/center/models/r10_common.py
+  sources:
+  - docs/research/center/departments/models/rounds/models-r10.md
+  - docs/research/center/departments/models/notes/models-r10_urn.md
+  - docs/research/center/departments/models/notes/models-r10_sheets.md
+  - docs/research/center/departments/models/notes/models-r10_check_shares.md
+  - docs/research/center/departments/models/notes/models-r10_check_events.md
+  - docs/research/center/departments/models/notes/models-r10_skeptic_lot.md
+
+- id: cr_low_bid
+  title: 'Resting buy orders 15% under the price on 25 coin perpetuals drawn by lot, filled only in a crash, sold four hours later'
+  family: other_premia
+  group: followups
+  status: exploratory
+  asset_class: crypto, USDT perpetuals on Binance, ended contracts included
+  horizon: four hours after a fill; the order stands an hour
+  period: 2021-01-01 to 2024-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Each full hour 25 fully paid bids of 1,000 dollars stand 15% under the price of five minutes before, on contracts with 5 million dollars a day drawn by lot, untouched for 60 minutes. A fill needs a low 0.5% under the bid and 100,000 dollars in the bar. Sold four hours after the bar.
+  idea_source: forum of the research center, 31 December 2026, small trader and insurer, each alone; no outside source with a size
+  reason: Holders with a loan are closed by force and sell at any price in minutes in which the usual buyers step back.
+  data: ext/crypto_archive (five-minute bars; 29 contracts missing from the desk's table added from the raw files)
+  data_read:
+  - five-minute bars around 1,725 fills in 76 events | 2021-01-01 to 2022-12-31 | first half, run once
+  - single trades of 256 fills in 44 hours | 2021-01 to 2024-12 | drawn by lot, run once
+  - five-minute bars around 2,456 fills in 118 events | 2023-01-01 to 2024-12-31 | second half, run once, unchanged, because the first held
+  - '2025 and 2026 were read once under cr_low_bid_later'
+  locked_read: none
+  benchmark: Bitcoin at the same minutes; after the look also the other coins that could be drawn and were not filled
+  headline:
+    value: 3.25
+    lo: 1.74
+    hi: 4.66
+    metric: mean net gain per event in 2023 and 2024, percent, on five-minute bars and if the orders were served (range 5 to 95%); 2021 and 2022 4.30 (2.62 to 5.81)
+  plain: >-
+    Standing buy orders that only a coin crash fills, sold four hours later, gained in 2021, 2023 and 2024. A few crashes made the money. On 2025 and 2026 the same rule lost, so it is closed.
+  result: >-
+    Mean per event after cost 4.30% (2021 6.04, 2022 -0.22) and 3.25% (2023 3.19, 2024 3.37); without the five best events 3.11 and 2.09%; Bitcoin 0.45 and 0.43%; cost twice 3.90 and 2.79%. 25,000 dollars lying ready: about 8,060 and 8,760 dollars a year (65, -1, 18, 53%), three-month bills 1 and 5%.
+    Largest loss 27.6% from the peak, 42% of the starting money (19 May 2021), and 5.5%. 23 crash events hold 79 and 86% of the fills; without the best three 4,230 and 4,615 dollars a year.
+    Single trades of 20 crowd and 20 lone hours: in all 216 fills that could be judged at least 10,000 dollars were sold below the bid; the sale brought the assumed price (mean gap 0.01%).
+    From the close of the fill bar other coins not filled made 2.2 and 2.0% an event against 3.7 and 2.1% for the filled. Bought at the open of the next bar instead of by a resting order: 3.48 and 1.62% an event, 8,280 and 6,730 dollars a year (thought of afterwards, counted).
+  verdict: >-
+    All three lines fixed beforehand held in both halves; the first is carried by 2021. Trades went through the price of the orders; whether the exchange would have taken orders and sales in the rush, trades cannot show. Not Passed, not proven; the read of 2025 and 2026 (cr_low_bid_later) said AGAINST. It was mostly the whole coin market coming back after a crash, not a reward for the thrown-away coin.
+  failure_class: decay
+  trials: 3
+  config: config/research/cr_low_bid.yaml
+  reopen_if: >-
+    Closed by the read of 2025 and 2026 (cr_low_bid_later). No other depth, time, crowd filter, stop or number of places on 2021 to 2026.
+  notes: >-
+    Lone falls (fewer than four contracts) earned nothing (1.36 and -0.31% an event). LUNA was filled 4.2 times a lot in May 2022, -6.4% of the account on average, worst -17%. Recomputed blind from the raw files: all 4,181 fills equal. The split by spot price in the program's own output is faulty for renamed and restarted coins (no spot price found, or the wrong one). The checker's figures count: out of step with spot 4.22 and 6.56% an event, in step 4.06 and 3.96%; so the split says nothing in 2021 and 2022. No other figure is touched.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r10.md
+  - docs/research/center/departments/crypto/notes/crypto-r10_look1.txt
+  - docs/research/center/departments/crypto/notes/crypto-r10_look2.txt
+  - docs/research/center/departments/crypto/notes/crypto-r10_after.txt
+  - docs/research/center/departments/crypto/notes/crypto-r10_checker.md
+  - docs/research/center/departments/crypto/notes/crypto-r10_trades.txt
+  - docs/research/center/departments/crypto/notes/crypto-r10_checker_trades.md
+  - docs/research/next-level/data/cr_low_bid_trades.md
+  - docs/research/center/departments/crypto/notes/crypto-r10_skeptic_result.md
+  links:
+    code: scripts/research/center/crypto/r10_look.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r10.md
+
+- id: cr_low_bid_later
+  title: 'Low standing buy orders for a coin crash, on the years 2025 and 2026 that nobody had read'
+  family: other_premia
+  group: followups
+  status: preregistered
+  asset_class: crypto, USDT perpetuals on Binance, ended contracts included
+  horizon: four hours after a fill; the order stands an hour
+  period: 2021-01-01 to 2024-12-31 (chose the rule); 2025-01-01 to 2026-11-30 (the read)
+  tested_on: '2026-12-31'
+  idea: >-
+    The rule of cr_low_bid unchanged: each full hour 25 fully paid bids of 1,000 dollars 15% under the price, on contracts drawn by lot, untouched for 60 minutes, sold four hours after a fill. Beside it a second form, bought at the price after the fill instead of by a standing order.
+  idea_source: cr_low_bid (round crypto-r10); order of the head of research, 31 December 2026
+  reason: Holders with a loan are sold by force in a crash while the usual buyers step back; from 2021 to 2024 the coin market often came back within four hours.
+  data: ext/crypto_archive (raw five-minute bars and funding, 663 contracts)
+  data_read:
+  - the rule, both forms | 2023-01-01 to 2024-12-31 | proof of the reader on known years, all 2,456 fills equal
+  - the rule, both forms | 2025-01-01 to 2026-11-30 | the one locked read, 31 December 2026
+  locked_read: 2025-01-01 to 2026-11-30, once, 31 December 2026 (locked_reads.csv)
+  benchmark: the coins that could be drawn in the same hour and were not filled, same minutes and cost; Bitcoin; three-month bills
+  headline:
+    value: -1.73
+    lo: -8.59
+    hi: -1.71
+    metric: mean net gain per event in the read, percent (5 to 95%; rests on two joined units and says little)
+  plain: >-
+    Buying coins that crash within an hour and selling them four hours later lost 5% a year in 2025 and 2026, with a loss of half the money on the way. The gain of 2021 to 2024 did not last.
+  result: >-
+    Read: 5,824 fills in the market, 81 events, three with an hour of over 50 fills. -1.73% an event, -0.46% a fill, -1,346 dollars a year on 25,000 (2025 -3,098, 2026 +522), bills +1,872 in all; largest loss 50.8% of the starting money, 63.1% at the lows. With funding -642 dollars a year. All six lines failed.
+    Without 10 and 11 October 2025: -1.68% an event, -194 dollars in all, largest loss 23.4%; the same word. Coins not filled -0.09% an event, Bitcoin -0.08%. Bought at the next price: -1.54% an event, -1,277 dollars a year, largest loss 44.2%. Sharpe ratio above bills -0.56, 2021 to 2024 2.01.
+  verdict: >-
+    AGAINST by the frozen plan, both forms, with and without October 2025; Tier C. The rebound within four hours that had paid from 2021 to 2024 did not come back. Luck in the years that chose the rule or an effect that has gone: that cannot be told.
+  failure_class: no_gross_edge
+  trials: 2
+  config: config/research/cr_low_bid_later.yaml
+  reopen_if: >-
+    Closed. No other depth, waiting or holding time, crowd filter, stop or number of places on 2021 to 2026. The opposite trade was not computed and may not be read off these years.
+  notes: >-
+    Chance by the plan to end with AGAINST: 0 in 100 at the full size, 4 at half, 64 at none. Three contracts on shares under old coin names were struck before the read by name (CAT, NU, ANT); MDT stayed. With 663 contracts small falls chain into events without a pause, so joined events are two units and the ranges say little; no word hangs on them.
+    Recomputed by a second person with own code from the raw files: all 5,824 fills equal, -1.69% an event with other lots, the same word.
+  sources:
+  - docs/research/next-level/results/cr_low_bid_later/RESULT.md
+  - docs/research/next-level/results/cr_low_bid_later/result.json
+  - docs/research/next-level/results/cr_low_bid_later/read.txt
+  - docs/research/next-level/results/cr_low_bid_later/first_step.txt
+  - docs/research/next-level/prereg/cr_low_bid_later.md
+  - docs/research/center/departments/crypto/rounds/crypto-r10.md
+  - docs/research/center/departments/crypto/notes/crypto-r10_skeptic_later.md
+  - docs/research/center/departments/crypto/notes/crypto-r10_later_proof.txt
+  links:
+    code: scripts/research/center/crypto/r10_later.py
+    prereg: docs/research/next-level/prereg/cr_low_bid_later.md
+    result: docs/research/next-level/results/cr_low_bid_later/RESULT.md
+
+- id: ef_people_teacher
+  title: 'Can a machine taught by the people on one exchange read from public Binance series how many of a coin''s buyers are under water?'
+  family: machine_learning
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals (25 coins traded on GMX)
+  horizon: state at each midnight, no holding period
+  period: 2023-08-02 to 2024-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Teach a learner the share of buyers under water, counted person by person on GMX, from public Binance series; read that state for all coins; only then ask the price once whether coins with holders under water fall behind.
+  idea_source: the psychologist of the forum of 31 December 2026, method 1
+  reason: People who hold because selling makes the loss real, and people who come because others have won.
+  data: ext/ma_gmx_accounts (1.96 million changes, 150,546 accounts), Binance hourly and five-minute bars, open contracts, account ratios, funding (nl_results/crypto_base/dev)
+  data_read:
+  - state of the holders, fit on one coin left out | 2023-11-04 to 2024-08-01 | 2,535 coin-days, 17 coins
+  - state of the holders, in no fit | 2024-08-02 to 2025-01-01 | 2,151 coin-days, 24 coins, judged once
+  - 'returns one to three days after the midnight against the share under water, printed by a check of the skeptic that was not meant to do so | 2023-10 to 2024-12 | not allowed in this round, figures not passed on, used for no verdict'
+  - 'left unread: 2025 and 2026 | - | not opened'
+  locked_read: none
+  benchmark: crude formula, the share of past volume traded above today's price (half-life 20 and 60 days)
+  headline:
+    value: 0.228
+    lo: 0.08
+    hi: 0.37
+    metric: rank correlation of the read with the true state after the returns of 1, 7 and 28 days, on coins left out (0.5 asked)
+  plain: >-
+    A machine taught by real traders' positions could not read well enough from public prices and volumes how many holders of a coin sit on losses. A simple formula did better. No trade was tested.
+  result: >-
+    Two halves of the accounts agree on the state at 0.79. The learner reads it at 0.23 (error 0.07) on coins left out and at 0.29 (0.14) in August to December 2024, where 0.5 and 0.4 were asked. The crude formula reaches 0.33 to 0.34 and 0.40 to 0.45. With inputs of the wrong
+    coin the learner does as well in 3 of 20 and 1 of 20 cases. A second person with own code gets 0.24 and 0.25.
+  verdict: Dead by the lines fixed before the fit; the second line alone is missed by less than one error. No price was asked. Not read by this learner; not shown that it cannot be read.
+  failure_class: no_better_than_simpler
+  trials: 2
+  reopen_if: >-
+    A record of positions by person over many more coins turns up, or a reason is found why the state should earn beyond past returns. Not with another learner or formula on the same 25 coins: all inputs have been looked at.
+  notes: >-
+    With invented people whose state a formula reads at 0.39 to 0.50, the same learner reads 0.21 to 0.34, with 98 teaching coins as with 18: so the line of 0.5 asked for a readable state of about 0.6, and too few coins is not the shown cause. What can be read looks like the longer
+    price path. A fixed level for each coin, chosen afterwards, would have reached 0.575. The crude formula's 0.45 in the last months is no find: seen beforehand, three months carry it, 0.29 with the coins' levels off.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r09.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_target.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_ceiling.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_learn.json
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_beside.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_checker.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r09_skeptic.md
+  - docs/research/center/forum-2026-12-31/4_psychologist.md
+  links:
+    code: scripts/research/center/events_flow/r09_learn.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r09.md

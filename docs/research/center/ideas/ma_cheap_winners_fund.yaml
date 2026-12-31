@@ -20,9 +20,10 @@ data: >-
   After fees the Growth fund led small companies by 1.8 points a year (29 years, t 0.9) and the S&P 500 by 0.1; the Mid Cap 30 led mid caps by 1.4 (22 years, t 0.6) and the S&P 500 by 1.0. Before the fee of
   1.3 points that is about 3 over their size group. Half of it off, because these are two survivors of one house: 1.5 to expect. Visible: 5.4 to 6.4 with the full life of the funds, 13 in the unread
   years 2022 to 2026. Worst calendar year -43.7% (2008). Unread by the desk: S&P 400 and 600 from 2022.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: -6.7 points a year against SPY. Before that:
   Thirty years of real money made what the S&P 500 made (9.4% against 10.1% a year since 1996; 11.3% against 10.9% since 2003). One choice a year cannot be judged on five unread
   years (13 points needed, 1.5 expected). Reopen only as a building block of a rule with many more bets.
-kb:
+kb: ml_door_lot
 date: 2026-12-28

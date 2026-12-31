@@ -181,6 +181,18 @@ export const NOTES = {
     why: "Many holders sell only after the bell and over hours, so bad news might go on being sold through the day.",
     risks: "It worked from 2017 to 2021 and lost 64% of its top from 2022 on. A share that jumps has no upper limit, and whether it can be borrowed is not known beforehand.",
   },
+  cr_low_bid_later: {
+    summary: "Leaves 25 small buy orders 15% under the price of coin contracts, so that only a crash within an hour fills them, and sells four hours later.",
+    steps: [
+      "At each full hour 25 coin contracts are drawn by lot among those with at least 5 million dollars traded in the last 24 hours.",
+      "On each a buy order of 1,000 dollars stands 15% under the price for one hour, fully paid.",
+      "What is filled is sold four hours later, at whatever price there is.",
+      "The money lies ready the whole time; most hours nothing happens.",
+      "Full result: docs/research/next-level/results/cr_low_bid_later/RESULT.md.",
+    ],
+    why: "In a crash, holders with borrowed money are sold out at any price while the usual buyers step back, so the price might fall too far and come back within hours.",
+    risks: "It worked from 2021 to 2024 and lost money in 2025 and 2026. In a crash all 25 orders fill at once: for some hours half of the starting money was gone. A coin that dies is bought again and again.",
+  },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
     steps: [

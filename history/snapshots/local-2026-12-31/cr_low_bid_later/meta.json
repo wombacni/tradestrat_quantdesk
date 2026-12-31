@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py cr_low_bid_later",
+ "data_source": "ext/crypto_archive (raw five-minute bars and funding, 663 contracts)",
+ "run_date": "2026-12-31",
+ "universe": "crypto, USDT perpetuals on Binance, ended contracts included",
+ "candidate": "cr_low_bid_later",
+ "known_biases": [
+  "The curve is one middle account of 2,000 drawn by lot in each of the three spans (2021 and 2022, 2023 and 2024, 2025 and 2026), results booked by day. Within a day such an account was 42% (May 2021) and 51% (October 2025) of the starting money below its peak.",
+  "The years to 2024 chose the rule; a handful of crashes made nearly all of their gain.",
+  "The stakes are fixed and not adjusted to gains and losses. The money lies ready the whole time and is credited no interest."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/cr_low_bid_later.md",
+ "result": "docs/research/next-level/results/cr_low_bid_later/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

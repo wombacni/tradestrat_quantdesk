@@ -12,8 +12,9 @@ data: >-
   Counted: 1,784 to 4,485 triggers in a normal year, 12,203 in 2021, 20,311 in 2020 (half of them on ten days). S&P 1500 by the minute 2017 to 2021: 16,142 triggers and 4,962 near misses. Error from entry to the close 14 bp without spring 2020, 39 with it.
   Cost about 20 bp in the session (assumed; spreads right after a fall of 10% are wider). Chance after cost 28 in 100 at 35 bp, 3 at half. Money at five places: 25% a year at the full size, -4% at half; largest loss above half the account in the middle case.
   Against it in our own store: ef_results_fall_short, shares down a tenth on results went on falling by 72 bp from 10:01 to the close although the ban was on.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: -71.5 points a year. Before that:
   Head, 31 Dec 2026: rejected as advised; the cost takes more than half of the published size, half of it would be seen in 3 of 100 cases.
-kb:
+kb: ml_door_lot
 date: 2026-12-31

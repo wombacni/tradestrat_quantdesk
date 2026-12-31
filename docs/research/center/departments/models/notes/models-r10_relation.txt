@@ -1,0 +1,13 @@
+                        us_thin_s  korea_arr  formulas_  industry_  short_ban  offering_  gap_dial  sold_brea  calm_prof  home_mark
+ml_us_thin_shares            1.00          .      -0.08       0.11      -0.05       0.10     -0.04       0.14          .       0.17
+ca_korea_arrival                .        1.0          .          .          .          .         .          .          .          .
+ma_formulas_worldquant      -0.08          .       1.00       0.30       0.12      -0.20      0.09          .          .       0.28
+mo_industry_companies        0.11          .       0.30       1.00       0.15      -0.10     -0.05      -0.08          .       0.07
+ca_short_ban                -0.05          .       0.12       0.15       1.00       0.18     -0.22          .          .       0.05
+ma_offering_short            0.10          .      -0.20      -0.10       0.18       1.00      0.10      -0.11          .       0.15
+mo_gap_dial                 -0.04          .       0.09      -0.05      -0.22       0.10      1.00      -0.11          .       0.09
+ma_sold_breakouts            0.14          .          .      -0.08          .      -0.11     -0.11       1.00          .          .
+ma_calm_profit_loan             .          .          .          .          .          .         .          .        1.0          .
+ca_home_market_closed        0.17          .       0.28       0.07       0.05       0.15      0.09          .          .       1.00
+pairs with 36 common months: 25, mean 0.041, largest 0.30
+the two passes: 60 common months, correlation 0.07

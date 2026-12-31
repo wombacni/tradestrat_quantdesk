@@ -2,6 +2,17 @@
 
 ## Resume here
 
+**Round `models-r10` (31 December 2026, stage `scouting`): twelve rejected cards by lot, one look each.** Page `rounds/models-r10.md`; order: charter, "Round 10". **No return computed.**
+**Done:** urn committed (2b59d480), drawn once (`notes/models-r10_draw.txt`): ml_us_thin_shares, ef_deposit_rank, ca_korea_arrival, ma_formulas_worldquant, mo_industry_companies, ca_short_ban, ma_offering_short, mo_gap_dial, ma_cheap_winners_fund, ma_sold_breakouts, ma_calm_profit_loan, ca_home_market_closed. Scale and words: round page section 3. **Twelve sheets written:** `notes/models-r10_sheets.md`.
+**Sheets committed** (e005ba2f); no sheet changes any more, a fault found later is mended openly and counted as a further look.
+**Programs built, tests green, counts in `notes/models-r10_counts.txt`:** `scripts/research/center/models/r10_{common,shares,share_cases,coins,minutes,published,formulas}.py`, `test_r10_*.py`. Readings at the head of each program, the important ones on the round page. The text of the 101 formulas lies only in the store (`nl_results/center/ml_door_lot/alpha101.txt`). **No return computed.**
+Committed 05be4d4f. **All twelve looks taken, once each, 31 December 21:39 to 21:48 UTC, no further look:** `notes/models-r10_looks.jsonl`, rows `look` in `trials.csv`. **Two passes, both unmarked** (`mo_industry_companies`, `ca_home_market_closed`): the fixed word is "open, leaning to yes".
+**Checkers (four cards, same verdicts) and skeptic on the lot: done.** Results, both and the advice stand on the round page; draft entry `entries/ml_door_lot.yaml` (one sentence waits for the ruling).
+**Nothing runs. Next step, the head's:** rule whether the SPY side of `ca_home_market_closed` has to pay for its trades (yes: one pass, "no sign"; no: two, "open"). Then feedback, entry, close. If the word stays "open": the reserves from number 13 of `notes/models-r10_draw.txt`, sheets first, commit, then one look each.
+**Heavy work ends 1 January 2027, 11:30 UTC,** and goes on only at the head's word. `week_rank*`, the depots and the January program are not touched. crypto-r10 works beside us: one heavy process.
+
+*What follows is round `models-r09`, closed.*
+
 **Round `models-r09` (31 December 2026, stage `scouting`): one account filled from many small occasions.** Page `rounds/models-r09.md` (rule written first, then the sums). **Gate missed by far:** ten places, half the saved size: -0.8 points a year above T-bills, 4 chances in 100; asked were 5 and 60. No return of a part or the group was computed; 2022 on was not opened.
 **Done:** case lists of 15 parts found again with the old signal programs (`scripts/research/center/models/r09_cases_{maps,minutes,panel}.py`), overlap (`r09_links.py`), account (`r09_money.py`); lists in the store `nl_results/center/ml_small_occasions/`; outputs `notes/models-r09_money.txt`, `notes/models-r09_links.txt`; recomputed by `rc-checker` with own code (`notes/models-r09_check.md`, `check/r09_check.py`): agrees. Card `ml_small_occasions`.
 **Handed in at gate 1; nothing runs. Next step:** the head closes the round. No plan was written, as the order asks when the gate is missed.

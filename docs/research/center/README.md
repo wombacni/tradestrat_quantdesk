@@ -95,6 +95,7 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
    the card needs a reason why it is worth a test all the same. Papers are read in depth only for ideas that pass this.
 6. **Three bills before a team starts** (after twenty-two rounds of cycle 4). The head writes them into the direction: what the trades cost a year; what the short side costs (loan fee, and for shares and funds the interest a small account does not get on
    short sales, about 2 points a year at the rates of 2022 to 2026); what the simple alternative earns. What the source promises must be left over after all three.
+7. **The count ranks, it does not kill** (forum of 31 December 2026). An idea whose data lie here, that touches no closed year and costs less than an evening gets its look even when the chance to see half of its size is small; the words are then bound to what the look can see. For a closed year the count still decides. Where the cost has been measured, the upper end of the measurement replaces double cost in our drop rules; double cost stays beside it, and A17 is not touched. How good a rule looked on the years that chose it is no reason for a larger stake. [`DECISION.md`](forum-2026-12-31/DECISION.md).
 
 ## 5. Two kinds of test
 

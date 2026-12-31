@@ -1,0 +1,13 @@
+# Filled by the head of research after the first step of cr_low_bid_later (names and dates only) and before the read.
+# No price, return or result of 2025 or 2026 was seen. The first step named no jump, so nothing is cut.
+# Struck are contracts on shares that slipped in under old coin names. All names in were compared with a public list of 263
+# Binance contracts on shares, metals and funds (vozeso.com, read 31 December 2026); four are in both:
+#   CATUSDT  Caterpillar since July 2026, never a coin under this name.
+#   NUUSDT   Nu Holdings since 12 November 2026; the coin NuCypher ended in February 2022.
+#   ANTUSDT  Anthropic (ANTHROPICUSDT renamed, November 2026); the coin Aragon ended in 2024.
+#   MDTUSDT  STAYS: the coin Measurable Data until October 2026, Medtronic from 21 October 2026. The program strikes only whole
+#            names; striking would lose 22 months of a real coin for 40 days of a share. The silence between is over five days,
+#            so the two are separate contracts and the change makes no false fall.
+checked: "2026-12-31, head of research"
+units: []
+not_coins: [CATUSDT, NUUSDT, ANTUSDT]

@@ -1,0 +1,449 @@
+models-r10: counts of the dry runs, no return computed. Program and card, then its output.
+
+== r10_shares.py ml_us_thin_shares
+{
+ "shares_in_book_mean_by_year": {
+  "2011": 152.0,
+  "2012": 160.9,
+  "2013": 156.6,
+  "2014": 147.3,
+  "2015": 138.1,
+  "2016": 147.6,
+  "2017": 145.4,
+  "2018": 134.5,
+  "2019": 135.3,
+  "2020": 138.9,
+  "2021": 155.5
+ },
+ "shares_in_list_by_year": {
+  "2011": 921.0,
+  "2012": 981.0,
+  "2013": 910.0,
+  "2014": 832.0,
+  "2015": 805.0,
+  "2016": 905.0,
+  "2017": 847.0,
+  "2018": 751.0,
+  "2019": 824.0,
+  "2020": 946.0
+ },
+ "renewals": 120,
+ "months_with_position": 120,
+ "purchases": 3230,
+ "sales": 3077,
+ "purchases_dropped_no_fill": 12,
+ "missing_share_years_2_3_inputs": 0.1425,
+ "mean_cost_a_side_bp": 36.76,
+ "first_day": "2012-01-03",
+ "last_day": "2021-12-31"
+}
+
+== r10_coins.py ef_deposit_rank
+hours filled from spot in the holes of 2022: 5688
+days with a book by year: {2021: 12, 2022: 12, 2023: 12, 2024: 12}
+blocks: 24
+blocks with a position: 24
+coins ranked a day, least, middle, most: [30, 55.5, 107]
+positions: 1066
+positions a side a day, middle: 11.0
+share of coin-days with a gap in an input: 0.0
+dropped and noted: {'coin-days with three senders': 2763, 'contracts ending inside the week': 2}
+cost a side, bp: 6.6
+first day d: 2021-02-17
+last day d: 2024-11-04
+
+== r10_coins.py ca_korea_arrival
+hours filled from spot in the holes of 2022: 5688
+arrivals by year: {2021: 19, 2022: 3, 2023: 6, 2024: 40}
+arrivals by venue: {'upbit': 39, 'bithumb': 29}
+cases with a place by year: {2021: 19, 2022: 2, 2023: 4, 2024: 31}
+cases by venue: {'upbit': 32, 'bithumb': 24}
+months with a position: 26
+dropped and noted: {'arrivals': 68, 'contracts ending inside the hold': 0, 'no lower close': 12, 'places refused': 0}
+perpetuals in the market leg, least, middle, most: [84, 161.0, 298]
+cases with fewer than five comparisons: 0
+cost a side on the short, bp: 11.3
+first entry: 2021-02-26
+last entry: 2024-12-18
+
+== r10_formulas.py ma_formulas_worldquant
+formulas 100 sha256 of the text 3d2c78bb495daee7
+{'shares': 1361, 'without a vwap file': 21, 'without an industry': 5, 'share of member-days without vwap': 0.011688699755798497, 'endings booked': 250, 'suspect member-days': 4694}
+may be held a day, by year {2017: 921.0, 2018: 923.0, 2019: 893.0, 2020: 870.0, 2021: 928.0}
+held a day, by year {2017: 921.0, 2018: 923.0, 2019: 893.0, 2020: 870.0, 2021: 928.0}
+formulas with values on under 80% of the share-days since 2016: {19: 0.615, 24: 0.683, 32: 0.628, 36: 0.674, 37: 0.681, 39: 0.615, 48: 0.613, 52: 0.628, 61: 0.68, 63: 0.621, 64: 0.744, 71: 0.638, 76: 0.74, 79: 0.712, 93: 0.78, 97: 0.795}
+money the target changes a day (1 = the whole book) 0.875
+days without a position 0 of 1259
+
+== r10_shares.py mo_industry_companies
+{
+ "shares_held_mean_by_year": {
+  "1998": 15.0,
+  "1999": 15.0,
+  "2000": 15.0,
+  "2001": 15.0,
+  "2002": 15.0,
+  "2003": 15.0,
+  "2004": 15.0,
+  "2005": 15.0,
+  "2006": 15.0,
+  "2007": 15.0,
+  "2008": 15.0,
+  "2009": 15.0,
+  "2010": 15.0,
+  "2011": 15.0,
+  "2012": 15.0,
+  "2013": 15.0,
+  "2014": 15.0,
+  "2015": 15.0,
+  "2016": 15.0,
+  "2017": 15.0,
+  "2018": 15.0,
+  "2019": 15.0,
+  "2020": 15.0,
+  "2021": 15.0
+ },
+ "parts_left_idle_in_all": 0,
+ "rival_shares_mean_by_year": {
+  "1998": 144.0,
+  "1999": 144.0,
+  "2000": 144.0,
+  "2001": 144.0,
+  "2002": 144.0,
+  "2003": 144.0,
+  "2004": 144.0,
+  "2005": 144.0,
+  "2006": 144.0,
+  "2007": 144.0,
+  "2008": 144.0,
+  "2009": 144.0,
+  "2010": 144.0,
+  "2011": 144.0,
+  "2012": 144.0,
+  "2013": 144.0,
+  "2014": 144.0,
+  "2015": 144.0,
+  "2016": 144.0,
+  "2017": 144.0,
+  "2018": 144.0,
+  "2019": 144.0,
+  "2020": 144.0,
+  "2021": 144.0
+ },
+ "months_with_position": 276,
+ "renewals": 276,
+ "picks_without_fill": 1,
+ "missing_share_industry_code_by_year": {
+  "1998": 0.0139,
+  "1999": 0.0141,
+  "2000": 0.0142,
+  "2001": 0.0135,
+  "2002": 0.0122,
+  "2003": 0.0109,
+  "2004": 0.0105,
+  "2005": 0.011,
+  "2006": 0.0108,
+  "2007": 0.0108,
+  "2008": 0.0101,
+  "2009": 0.0089,
+  "2010": 0.008,
+  "2011": 0.0073,
+  "2012": 0.0062,
+  "2013": 0.0057,
+  "2014": 0.0049,
+  "2015": 0.0044,
+  "2016": 0.0043,
+  "2017": 0.0046,
+  "2018": 0.0045,
+  "2019": 0.0049,
+  "2020": 0.0049,
+  "2021": 0.0046
+ },
+ "mean_cost_a_side_bp": 8.27,
+ "first_day": "1999-01-04",
+ "last_day": "2021-12-31"
+}
+
+== r10_minutes.py ca_short_ban
+share-days at 8.5% under the close before, from the daily file: 23110
+member share-days: 20153
+member only by company number: 37
+not a member on the day: 2957
+member share-days without minute bars: 184
+one series twice on a day: 35
+series under another symbol than the daily file's: 1627
+signals by year, rule: {2017: 856, 2018: 1229, 2019: 1052, 2020: 8483, 2021: 1139}
+signals by year, comparison: {2017: 1129, 2018: 1689, 2019: 1416, 2020: 10875, 2021: 1721}
+cases with a place by year, rule: {2017: 615, 2018: 781, 2019: 714, 2020: 805, 2021: 657}
+cases with a place by year, comparison: {2017: 742, 2018: 918, 2019: 828, 2020: 936, 2021: 807}
+places refused: {'rule': 9187, 'rival': 12599}
+comparison cases that stopped short of 10%: 912
+months with a position: 60
+days with a case: 1101
+cases on the ten fullest days: 50
+dropped and noted: {'share-days checked': 19703, 'rival: signal too late': 149, 'rule: signal too late': 124, 'daily file disagrees (split)': 133, 'distribution above 2%': 98}
+cost a side, mean, bp: 12.85
+first day: 2017-01-03
+last day: 2021-12-23
+
+== r10_shares.py ma_offering_short
+{
+ "cases_by_year": {
+  "2005": 25,
+  "2006": 31,
+  "2007": 27,
+  "2008": 42,
+  "2009": 39,
+  "2010": 35,
+  "2011": 44,
+  "2012": 20,
+  "2013": 29,
+  "2014": 27,
+  "2015": 48,
+  "2016": 31,
+  "2017": 33,
+  "2018": 48,
+  "2019": 39,
+  "2020": 88,
+  "2021": 96
+ },
+ "placed_by_year": {
+  "2005": 25,
+  "2006": 31,
+  "2007": 27,
+  "2008": 42,
+  "2009": 39,
+  "2010": 35,
+  "2011": 44,
+  "2012": 20,
+  "2013": 29,
+  "2014": 27,
+  "2015": 48,
+  "2016": 31,
+  "2017": 33,
+  "2018": 48,
+  "2019": 39,
+  "2020": 88,
+  "2021": 92
+ },
+ "refused_for_places_by_year": {
+  "2021": 4
+ },
+ "months_with_position": 204,
+ "mean_cost_a_side_bp": 23.4,
+ "first_day": "2005-01-21",
+ "last_day": "2021-12-31",
+ "dropped": {
+  "company_not_in_panel": 8122,
+  "no_listed_line_that_day": 3255,
+  "not_in_class": 13885,
+  "no_fall": 10582,
+  "marked_or_no_price_before": 2,
+  "silenced": 41,
+  "no_fill": 3,
+  "before_the_look": 4,
+  "notices": 36596
+ },
+ "missing_share_notices_company_not_in_panel": 0.2219,
+ "comparison_cases": 3480,
+ "cases_without_comparison": 0,
+ "comparisons_without_fill": 3
+}
+
+== r10_published.py mo_gap_dial
+{'months': 108, 'months in the widest fifth by year': {2013: 0, 2014: 0, 2015: 0, 2016: 0, 2017: 2, 2018: 0, 2019: 0, 2020: 7, 2021: 12}, 'switches': 5, 'first month of the gap': '1927-01', 'months without a gap figure': 0, "mean published past return against the market's 11 months": {'to m-0': 0.692, 'to m-1': 0.7879, 'to m-2': 0.8733, 'to m-3': 0.8036}} winners missing: 0
+
+== r10_shares.py ma_cheap_winners_fund
+{
+ "by_year_of_decision": {
+  "2012": {
+   "companies_listed": 4062,
+   "with_annual_figures": 2799,
+   "with_shares": 3499,
+   "over_175m_with_figures": 1884,
+   "passing": 288,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 14,
+   "missing_share_figures": 0.3629
+  },
+  "2013": {
+   "companies_listed": 4120,
+   "with_annual_figures": 2770,
+   "with_shares": 3532,
+   "over_175m_with_figures": 2025,
+   "passing": 275,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 17,
+   "missing_share_figures": 0.3772
+  },
+  "2014": {
+   "companies_listed": 4290,
+   "with_annual_figures": 2773,
+   "with_shares": 3685,
+   "over_175m_with_figures": 2052,
+   "passing": 245,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 7,
+   "missing_share_figures": 0.3988
+  },
+  "2015": {
+   "companies_listed": 4288,
+   "with_annual_figures": 2774,
+   "with_shares": 3703,
+   "over_175m_with_figures": 1983,
+   "passing": 106,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 4,
+   "missing_share_figures": 0.3995
+  },
+  "2016": {
+   "companies_listed": 4142,
+   "with_annual_figures": 2705,
+   "with_shares": 3585,
+   "over_175m_with_figures": 2009,
+   "passing": 224,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 47,
+   "missing_share_figures": 0.3933
+  },
+  "2017": {
+   "companies_listed": 4109,
+   "with_annual_figures": 2634,
+   "with_shares": 3560,
+   "over_175m_with_figures": 2010,
+   "passing": 174,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 7,
+   "missing_share_figures": 0.4028
+  },
+  "2018": {
+   "companies_listed": 4138,
+   "with_annual_figures": 2589,
+   "with_shares": 3587,
+   "over_175m_with_figures": 1940,
+   "passing": 27,
+   "chosen": 27,
+   "annual_report_over_15_months_old": 9,
+   "missing_share_figures": 0.4166
+  },
+  "2019": {
+   "companies_listed": 4095,
+   "with_annual_figures": 2604,
+   "with_shares": 3568,
+   "over_175m_with_figures": 1993,
+   "passing": 220,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 7,
+   "missing_share_figures": 0.4059
+  },
+  "2020": {
+   "companies_listed": 4287,
+   "with_annual_figures": 2556,
+   "with_shares": 3631,
+   "over_175m_with_figures": 1947,
+   "passing": 269,
+   "chosen": 50,
+   "annual_report_over_15_months_old": 9,
+   "missing_share_figures": 0.4444
+  }
+ },
+ "years_with_position": 9,
+ "months_with_position": 108,
+ "picks_without_fill": 1,
+ "mean_cost_a_side_bp": 14.98,
+ "first_day": "2013-01-02",
+ "last_day": "2021-12-31"
+}
+
+== r10_shares.py ma_sold_breakouts
+{
+ "cases_by_year": {
+  "2000": 341,
+  "2001": 516,
+  "2002": 520,
+  "2003": 590,
+  "2004": 598,
+  "2005": 558,
+  "2006": 682,
+  "2007": 603,
+  "2008": 523,
+  "2009": 726,
+  "2010": 599,
+  "2011": 642,
+  "2012": 762,
+  "2013": 674,
+  "2014": 623,
+  "2015": 657,
+  "2016": 612
+ },
+ "placed_by_year": {
+  "2000": 341,
+  "2001": 512,
+  "2002": 520,
+  "2003": 584,
+  "2004": 592,
+  "2005": 558,
+  "2006": 662,
+  "2007": 599,
+  "2008": 485,
+  "2009": 675,
+  "2010": 585,
+  "2011": 556,
+  "2012": 707,
+  "2013": 642,
+  "2014": 611,
+  "2015": 642,
+  "2016": 586
+ },
+ "refused_for_places_by_year": {
+  "2001": 4,
+  "2003": 6,
+  "2004": 6,
+  "2006": 20,
+  "2007": 4,
+  "2008": 38,
+  "2009": 51,
+  "2010": 14,
+  "2011": 86,
+  "2012": 55,
+  "2013": 32,
+  "2014": 12,
+  "2015": 15,
+  "2016": 26
+ },
+ "months_with_position": 199,
+ "mean_cost_a_side_bp": 13.39,
+ "first_day": "2000-06-02",
+ "last_day": "2016-12-29",
+ "dropped": {
+  "no_fill": 9,
+  "exit_after_the_last_day": 17
+ },
+ "class_size_mean": 859.6,
+ "comparison_cases": 9856,
+ "cases_without_comparison": 0,
+ "comparisons_left_out": 1,
+ "missing_share_bars_of_class_days": 0.0
+}
+
+== r10_published.py ma_calm_profit_loan
+{'months': 150, 'missing': 0, 'first': Period('1963-07', 'M')}
+
+== r10_minutes.py ca_home_market_closed
+split days in the window: 5
+jumps of minute over daily close without a split: 0
+sessions without a 15:40 price: 0
+share of fund-sessions without a 15:40 price: 0.0
+closed-day fund-days by year: {2016: 164, 2017: 186, 2018: 189, 2019: 187, 2020: 170, 2021: 148}
+cases with a place by year: {2016: 10, 2017: 45, 2018: 97, 2019: 44, 2020: 79, 2021: 41}
+cases by side (-1 sold): {1: 160, -1: 156}
+cases by region: {'asia': 191, 'america': 50, 'europe': 75}
+ordinary fund-days: 28106
+ordinary cases by year: {2016: 4, 2017: 916, 2018: 1600, 2019: 1076, 2020: 1482, 2021: 1039}
+months with a position: 52
+dropped and noted, rule: {'fund-days': 1044, "without 250 sessions behind it or without SPY's price": 151, 'no spread estimate of the year: the larger of the other two charged': 8, 'places refused': 6, 'closed spells without a US session': 41}
+dropped and noted, ordinary: {'fund-days': 28106, "without 250 sessions behind it or without SPY's price": 4697, 'no spread estimate of the year: the larger of the other two charged': 220, 'places refused': 2048}
+cost a side, mean, bp: 2.16
+loan a night on the sold, mean, bp: 0.854
+first day: 2016-12-30
+last day: 2021-12-28

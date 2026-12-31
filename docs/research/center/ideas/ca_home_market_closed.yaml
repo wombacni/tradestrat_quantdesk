@@ -15,8 +15,9 @@ data: >-
   a missing index day may also be a hole in the data. Scatter of the day after, against SPY, 107 bp since 2016. With the strongest two fifths about 200 dates: 19 to 28 bp visible. Expected 10 to 20 before about 6 to 8 of cost: power 22 to 84%, at the lower
   end a coin that rarely falls right.
   Money: about 35 dates a year at 5 to 10 bp net, 2 to 4% a year for a fully paid account, largest loss perhaps 10%. Decided or not, it does not beat an index.
-status: rejected
+status: tested
 decision: >-
+  Drawn by lot and looked at once in models-r10, 31 December 2026: +0.6 points a year, t 1.40 with a paid hedge. Before that:
   Head, 29 December 2026: two to four points a year at best before the spread of a country fund is measured; too small for the owner's aim.
-kb:
+kb: ml_door_lot
 date: 2026-12-29

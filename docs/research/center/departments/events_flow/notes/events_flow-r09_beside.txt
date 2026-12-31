@@ -1,0 +1,30 @@
+new coins: 7 coins, 176 coin-days, 54 days, pooled correlation of the rests 0.223
+              days  true  guess
+coin                           
+1000SHIBUSDT     8  0.12   0.01
+POLUSDT          1  0.10   0.10
+SEIUSDT         25  0.10   0.02
+SUIUSDT         54 -0.00   0.14
+TAOUSDT          2  0.07  -0.02
+TIAUSDT         49  0.09   0.14
+WLDUSDT         37 -0.06  -0.06
+coins with days in the fit: 17 coins, 1975 coin-days, 153 days, pooled correlation of the rests 0.329
+              days  true  guess
+coin                           
+1000PEPEUSDT    99  0.03   0.06
+AAVEUSDT       153 -0.15   0.03
+ARBUSDT        153  0.14   0.09
+AVAXUSDT        84  0.04  -0.06
+BNBUSDT        153  0.02  -0.08
+BTCUSDT        153 -0.14  -0.14
+DOGEUSDT       153  0.02   0.04
+ETHUSDT        153 -0.08   0.08
+GMXUSDT        137  0.12  -0.03
+LINKUSDT       153  0.05  -0.03
+LTCUSDT          7  0.10  -0.06
+NEARUSDT        85 -0.00  -0.12
+OPUSDT          18 -0.05  -0.20
+SOLUSDT        153 -0.00  -0.01
+UNIUSDT        153 -0.14  -0.00
+WIFUSDT        100  0.07  -0.06
+XRPUSDT         68  0.12   0.22

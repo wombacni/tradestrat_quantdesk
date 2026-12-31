@@ -1,0 +1,8 @@
+half 1: fills 1725, a lot's 304, dollars 16105
+  price already under the bid on arrival: fills 14, a lot's 1.0, hours 10, their dollars -402, lowest price against the bid -17%; mean per event without them 4.42%
+  more than 5% under: fills 5, a lot's 0.1, hours 3, their dollars -4, lowest price against the bid -17%; mean per event without them 4.30%
+  bid over 1.15 times the price: fills 1, a lot's 0.1, hours 1, their dollars -89, lowest price against the bid -17%; mean per event without them 4.30%
+half 2: fills 2456, a lot's 253, dollars 17527
+  price already under the bid on arrival: fills 1, a lot's 0.1, hours 1, their dollars 3, lowest price against the bid -4%; mean per event without them 3.25%
+  more than 5% under: fills 0, a lot's 0.0, hours 0, their dollars 0, lowest price against the bid 0%; mean per event without them 3.25%
+  bid over 1.15 times the price: fills 0, a lot's 0.0, hours 0, their dollars 0, lowest price against the bid 0%; mean per event without them 3.25%

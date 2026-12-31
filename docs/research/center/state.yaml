@@ -443,3 +443,31 @@ rounds:
     cases a year that are well dated, tied to a listed company and large enough; nearest are patent decisions of
     the Federal Circuit, 63 a year that could matter.'
   closed: '2026-12-31T20:16:18+00:00'
+- id: crypto-r10
+  department: crypto
+  stage: closed
+  started: '2026-12-31T20:32:19+00:00'
+  outcome: useful_negative
+  feedback: 'Resting bids 15% under the price of 25 drawn coins: 32 and 35% a year in 2021 to 2024, -5.4% a year
+    in the one read of 2025 and 2026, largest loss 51%; AGAINST, closed.'
+  closed: '2026-12-31T23:00:13+00:00'
+- id: models-r10
+  department: models
+  stage: closed
+  started: '2026-12-31T20:32:19+00:00'
+  outcome: useful_negative
+  feedback: 'Twelve rejected ideas drawn by lot, one look each: one pass, mostly before 2010; no sign that the desk
+    turns good ideas away, and no strategy.'
+  closed: '2026-12-31T22:12:35+00:00'
+- id: events_flow-r09
+  department: events_flow
+  stage: closed
+  started: '2026-12-31T22:15:43+00:00'
+  outcome: useful_negative
+  feedback: A learner taught by 150,546 real accounts read the state of coin holders at 0.23 and 0.29 where 0.5
+    and 0.4 were asked, behind a crude formula; dead, no price asked.
+  closed: '2026-12-31T23:01:41+00:00'
+- id: cross_asset-r09
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-31T23:01:15+00:00'

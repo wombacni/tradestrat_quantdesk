@@ -1,0 +1,17 @@
+id: ef_people_teacher
+department: events_flow
+title: Learn from the people on one exchange how many buyers of a coin are under water, read it elsewhere, then ask the price once
+thesis: >-
+  A learner is taught the share of buyers under water, person by person on GMX, from public Binance series. If it can read that state on coins it has not seen, coins whose holders are under water longer than the price path explains are sold and the
+  opposite bought. First step without any later price.
+who_pays: Those who hold because selling makes the loss real, and those who come because others have won. Against it, the count shows nobody rushing out when "even again".
+source: >-
+  The psychologist of the forum of 31 December 2026, method 1. Chen and others 2022 (abstract only) for coins that look attractive to gamblers; no source for the learned state itself.
+nearest: [coin_neutral, crypto_models, ml_coin_week_rank, ma_gmx_follow]
+new: The target is what holders do, not a later return; a short rich record calibrates a long poor one.
+data: >-
+  ext/ma_gmx_accounts August 2023 to December 2024 (25 coins, 425 days, 17 coins in the fit months), Binance bars, open interest, account ratios, funding. Two halves of the accounts agree on the target at 0.79, a perfect learner could reach 0.94.
+status: tested
+decision: Head, 31 December 2026 (charter, round 9). Two lines fixed before the fit, 0.5 on coins left out and 0.4 in August to December 2024; one missed is dead and no price is asked.
+kb: ef_people_teacher
+date: 2026-12-31

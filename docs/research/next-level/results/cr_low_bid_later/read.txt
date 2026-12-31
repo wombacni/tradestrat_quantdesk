@@ -1,0 +1,49 @@
+cr_low_bid_later, read: plan sha256 2280dee07861f34e62ae324aadb6868db112530007ec7dab1c36ca14adbc28eb, commit ea5de991de4e579ec98da1357f47aa54a745e73c, ordered 2026-12-31T22:04:46Z, reader: rc-checker without a part in crypto-r10; order: docs/research/center/departments/crypto/rounds/crypto-r10.md, head of research, 2026-12-31T22:04:46Z
+config/research/cr_low_bid_cuts.yaml sha256 b7aa073e301f71f8318a211d9d72d96ea502f1d813109e387880e971dd2468f2: checked 2026-12-31, head of research, units [], struck ['CATUSDT', 'NUUSDT', 'ANTUSDT']
+table open.npy sha256 e35ebe939ab0548f6b8186384f753466d210729ffe83cfa3a33a9981c246298c
+table high.npy sha256 779c519d30121d87cb4d2c4d570305100fdf6bc043b7b45107994e60548d4c47
+table low.npy sha256 ada727cb88d92e8fb71e7e120805549e9010e9ed524495f6e004fd8aada9c3e0
+table close.npy sha256 50f279f85a2b5c23a1e5b2eab144dfddbc5fe3e2a59800a5f62e3e9889c86254
+table quote.npy sha256 e1e89a2bd5cb471799559c54507d6b941335830853e6598771453cbf086fd6f1
+bills: meta/rates.csv sha256 672f3f6fbfafd621b08a61aeb2cc81cb15c618a5612745fcc35ed909452629bf
+=== AGAINST (the same without 10 and 11 October 2025 and without orders the exchange may have refused)
+too few crashes to judge: 3 crowd events in 1 separate episodes, 6 in 4 asked
+second look, bought at the next bar: AGAINST, lowest AGAINST; what follows: closed; nothing else is tried on these years
+
+bid, all: AGAINST; fills 5824, events 81 (one lot meets 43), crowd events 3 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.73% (range -8.59% to -1.71%, events joined within seven days: 2); 2 without the five best -2.53%; 3 the others -0.09%, their dollars -1450; Bitcoin -0.08%; per fill -0.46%
+  4 dollars -2576 (range -5123 to -28) against bills 1872; 5 without the two best crowd events -5290; 6 largest loss 50.8% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 NO
+
+bid, without 10 and 11 October 2025: AGAINST; fills 5293, events 82 (one lot meets 44), crowd events 2 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.68% (range -8.59% to -1.65%, events joined within seven days: 2); 2 without the five best -2.45%; 3 the others -0.05%, their dollars 156; Bitcoin -0.08%; per fill -0.04%
+  4 dollars -194 (range -359 to -28) against bills 1872; 5 without the two best crowd events -2908; 6 largest loss 23.4% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 yes
+
+bid, without orders whose price stood over 5% under the bid: AGAINST; fills 5797, events 81 (one lot meets 43), crowd events 3 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.66% (range -8.59% to -1.63%, events joined within seven days: 2); 2 without the five best -2.46%; 3 the others -0.09%, their dollars -1454; Bitcoin -0.08%; per fill -0.37%
+  4 dollars -2055 (range -4081 to -28) against bills 1872; 5 without the two best crowd events -4781; 6 largest loss 50.5% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 NO
+
+next open, all: AGAINST; fills 5824, events 81 (one lot meets 43), crowd events 3 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.54% (range -9.15% to -1.51%, events joined within seven days: 2); 2 without the five best -2.32%; 3 the others -0.09%, their dollars -1450; Bitcoin -0.08%; per fill -0.43%
+  4 dollars -2444 (range -4859 to -30) against bills 1872; 5 without the two best crowd events -3069; 6 largest loss 44.2% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 yes
+
+next open, without 10 and 11 October 2025: AGAINST; fills 5293, events 82 (one lot meets 44), crowd events 2 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.57% (range -9.15% to -1.54%, events joined within seven days: 2); 2 without the five best -2.33%; 3 the others -0.05%, their dollars 156; Bitcoin -0.08%; per fill -0.58%
+  4 dollars -3124 (range -6218 to -30) against bills 1872; 5 without the two best crowd events -3748; 6 largest loss 26.9% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 yes
+
+next open, without orders whose price stood over 5% under the bid: AGAINST; fills 5797, events 81 (one lot meets 43), crowd events 3 in 1 episodes; no yardstick for 0% of a lot's fills
+  1 mean per event -1.53% (range -9.15% to -1.50%, events joined within seven days: 2); 2 without the five best -2.30%; 3 the others -0.09%, their dollars -1454; Bitcoin -0.08%; per fill -0.42%
+  4 dollars -2356 (range -4683 to -30) against bills 1872; 5 without the two best crowd events -2994; 6 largest loss 44.2% of the starting money; lines held: 1 NO, 2 NO, 3 NO, 4 NO, 5 NO, 6 yes
+
+MONEY, resting bid: -1346 dollars a year = -5.4% of 25000; three-month bills 3.9%
+  nine of ten lots -5227 to 2490; 2025: -1.78% an event, -1.53% a fill, -3098 dollars; 2026: -1.18% an event, 0.14% a fill, 522 dollars
+  cost twice -1.91% an event, -0.72% a fill; WITH FUNDING paid and received -1.47% an event, -0.22% a fill, -642 dollars a year; funding alone 704; fills in a month without a funding file 0
+  bought at the next bar -1277 dollars a year, cost twice -1.72% an event, -0.69% a fill; with funding -1.28% an event, -0.20% a fill, -582; 0.12% dearer, as in the single trades -1.66% an event, -0.55% a fill
+  only fills that have a yardstick: rule -1.73% an event, -0.46% a fill, next bar -1.54% an event, -0.43% a fill, the others -0.09% an event, -0.26% a fill
+  before cost: bid to the close of the fill bar -0.24% an event, 0.15% a fill; from there to the sale -1.36% an event, -0.18% a fill
+LARGEST LOSS, bid, per cent of the starting money: at closes 50.8% (one lot in twenty 62.4%, worst 79.6%); at the lows of the bars 63.1% (worst 90.3%); from the peak at closes 47.8%
+LARGEST LOSS, next open, per cent of the starting money: at closes 44.2% (one lot in twenty 56.7%, worst 76.2%); at the lows of the bars 58.1% (worst 84.0%); from the peak at closes 42.4%
+  a single contract: worst ZKJUSDT -473 dollars on average, filled 1.4 times a lot; ended contracts 25 fills; sold later than asked 0, by more than an hour 0; most places at once 25
+  price under the bid on arrival 60 fills, over 5% 27 (-526 dollars)
+CROWD EVENTS (first bid, fills in the market, a lot's, mean a fill, dollars): 2025-02-02 18:00 365 22.2 4.2% 923; 2025-09-07 18:00 1595 106.0 -3.1% -3252; 2026-07-15 15:00 553 73.8 2.4% 1792
+  dollars a year without the best, two, three: -2282, -2764, -1065
+PASSED, conditions of A17: P2 Sharpe ratio above bills -0.56, earlier 2.008: NOT met; P3 at least 0.75, at double cost -0.73 at least 0.5: NOT met; P4 left over against the others 0.8% a year, against Bitcoin held -9.5%; Sharpe ratios -1.36 and -0.42: NOT met; P1, P5 (no other exchange read) and P6 are judged by people
