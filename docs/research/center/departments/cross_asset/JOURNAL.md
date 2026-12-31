@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**`cross_asset-r09`, stage `testing`, page, program and tests ready (1 January 2027), no merit seen. Waits for the head's commit; nothing runs, nobody was started.**
+Page `rounds/cross_asset-r09.md`, settings `config/research/ca_merit_map.yaml`, code `r09_{measure,build,map,worlds,turnover}.py` and `test_r09_merit.py`, card `ideas/ca_merit_map.yaml`, notes `cross_asset-r09_{turnover.csv,worlds.txt}`, three rows in `trials.csv`.
+**Next, only after the commit:** `r09_map.py run <scratch>/ca9/run` once (half a minute; writes `notes/cross_asset-r09_result.json`), a row in `trials.csv`, then `rc-checker` on one ground of own build with own code and `rc-skeptic` on the result, then "Results" on the page and `entries/ca_merit_map.yaml`.
+No heavy work after 11:30 UTC on 1 January.
+
+Before that (round 8):
+
 **`cross_asset-r08`, stage `testing`, result handed in (31 Dec 2026). Waits for the head; nothing runs.**
 `ca_pay_day`: one look on October 2019 to 2021, run once on commit 04a568f5: MISS, all six rules, -0.4 bp after cost (error 7.6). Checker agrees, skeptic "stands with these limits". Page from "Result of the look" on; draft entry `entries/ca_pay_day.yaml`; card stands at `in_test`.
 **For the head:** entry into the knowledge base, card to `tested` with `kb: ca_pay_day`, `eatonvance.com` is on the closed list, close. 2022 to 2026 unread. Never run `pay_day.py run` again.

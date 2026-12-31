@@ -1,0 +1,47 @@
+FOLLOWING THE PAST
+none    size 0.00 places 1 cost 0.00: next year +0.00 (scatter 0.10, error stated 0.09), lead over all rules +0.01 (0.08, 0.07); called collectable 3 in 100
+none    size 0.00 places 1 cost 0.20: next year -0.20 (scatter 0.10, error stated 0.09), lead over all rules +0.01 (0.08, 0.07); called collectable 0 in 100
+level   size 0.40 places 1 cost 0.00: next year +0.23 (scatter 0.20, error stated 0.09), lead over all rules +0.25 (0.14, 0.07); called collectable 53 in 100
+level   size 0.40 places 1 cost 0.20: next year +0.03 (scatter 0.20, error stated 0.09), lead over all rules +0.25 (0.14, 0.07); called collectable 20 in 100
+level   size 0.60 places 1 cost 0.20: next year +0.23 (scatter 0.28, error stated 0.09), lead over all rules +0.46 (0.19, 0.07); called collectable 58 in 100
+moving  size 0.40 places 1 cost 0.00: next year +0.11 (scatter 0.12, error stated 0.10), lead over all rules +0.11 (0.09, 0.08); called collectable 14 in 100
+moving  size 0.60 places 1 cost 0.20: next year +0.01 (scatter 0.15, error stated 0.11), lead over all rules +0.21 (0.10, 0.09); called collectable 8 in 100
+none    size 0.00 places 4 cost 0.00: next year -0.00 (scatter 0.07, error stated 0.06), lead over all rules +0.00 (0.04, 0.04); called collectable 2 in 100
+none    size 0.00 places 4 cost 0.20: next year -0.20 (scatter 0.07, error stated 0.06), lead over all rules +0.00 (0.04, 0.04); called collectable 0 in 100
+level   size 0.40 places 4 cost 0.00: next year +0.28 (scatter 0.19, error stated 0.07), lead over all rules +0.28 (0.12, 0.05); called collectable 76 in 100
+level   size 0.40 places 4 cost 0.20: next year +0.08 (scatter 0.19, error stated 0.07), lead over all rules +0.28 (0.12, 0.05); called collectable 38 in 100
+level   size 0.60 places 4 cost 0.20: next year +0.30 (scatter 0.28, error stated 0.07), lead over all rules +0.49 (0.18, 0.05); called collectable 72 in 100
+moving  size 0.40 places 4 cost 0.00: next year +0.13 (scatter 0.11, error stated 0.08), lead over all rules +0.13 (0.07, 0.06); called collectable 33 in 100
+moving  size 0.60 places 4 cost 0.20: next year +0.04 (scatter 0.14, error stated 0.10), lead over all rules +0.24 (0.09, 0.07); called collectable 14 in 100
+THE MAP, nine grounds
+level, all 0.4: grounds differ at 5 in 100: 0, with halves of 0.5: 0; at 10 in 100: 3, with halves of 0.5: 2; at 20 in 100: 15, with halves of 0.5: 11; at 30 in 100: 29, with halves of 0.5: 18; halves' rank link +0.38, at least 0.5: 42
+level, five 0.6 and four 0.0: grounds differ at 5 in 100: 98, with halves of 0.5: 98; at 10 in 100: 99, with halves of 0.5: 99; at 20 in 100: 100, with halves of 0.5: 100; at 30 in 100: 100, with halves of 0.5: 100; halves' rank link +0.84, at least 0.5: 100
+level, five 0.6 and four 0.25: grounds differ at 5 in 100: 67, with halves of 0.5: 66; at 10 in 100: 88, with halves of 0.5: 86; at 20 in 100: 97, with halves of 0.5: 95; at 30 in 100: 99, with halves of 0.5: 96; halves' rank link +0.78, at least 0.5: 97
+level, two 0.9, seven 0.25: grounds differ at 5 in 100: 99, with halves of 0.5: 72; at 10 in 100: 100, with halves of 0.5: 72; at 20 in 100: 100, with halves of 0.5: 72; at 30 in 100: 100, with halves of 0.5: 72; halves' rank link +0.59, at least 0.5: 72
+moving, all 0.4: grounds differ at 5 in 100: 0, with halves of 0.5: 0; at 10 in 100: 0, with halves of 0.5: 0; at 20 in 100: 1, with halves of 0.5: 0; at 30 in 100: 4, with halves of 0.5: 1; halves' rank link -0.01, at least 0.5: 10
+moving, five 0.6 and four 0.0: grounds differ at 5 in 100: 13, with halves of 0.5: 12; at 10 in 100: 38, with halves of 0.5: 32; at 20 in 100: 68, with halves of 0.5: 50; at 30 in 100: 83, with halves of 0.5: 60; halves' rank link +0.55, at least 0.5: 66
+moving, five 0.6 and four 0.25: grounds differ at 5 in 100: 3, with halves of 0.5: 3; at 10 in 100: 11, with halves of 0.5: 9; at 20 in 100: 33, with halves of 0.5: 20; at 30 in 100: 54, with halves of 0.5: 27; halves' rank link +0.36, at least 0.5: 35
+moving, two 0.9, seven 0.25: grounds differ at 5 in 100: 37, with halves of 0.5: 20; at 10 in 100: 61, with halves of 0.5: 32; at 20 in 100: 81, with halves of 0.5: 40; at 30 in 100: 91, with halves of 0.5: 41; halves' rank link +0.45, at least 0.5: 43
+nothing lasts anywhere: grounds differ at 5 in 100: 0, with halves of 0.5: 0; at 10 in 100: 0, with halves of 0.5: 0; at 20 in 100: 1, with halves of 0.5: 0; at 30 in 100: 1, with halves of 0.5: 1; halves' rank link +0.00, at least 0.5: 13
+ONE GROUND
+none    size 0.00 places 1 years 31: link +0.00 (scatter 0.03, error by years 0.02, by years and families 0.04); 'something lasts' at 1 in 100: 0, at 5: 5; near less far +0.00 (scatter 0.05); 'it fades' at 5 in 100: 5
+level   size 0.25 places 1 years 31: link +0.05 (scatter 0.04, error by years 0.03, by years and families 0.05); 'something lasts' at 1 in 100: 28, at 5: 53; near less far +0.00 (scatter 0.05); 'it fades' at 5 in 100: 8
+level   size 0.40 places 1 years 31: link +0.12 (scatter 0.06, error by years 0.03, by years and families 0.06); 'something lasts' at 1 in 100: 78, at 5: 92; near less far +0.00 (scatter 0.04); 'it fades' at 5 in 100: 8
+level   size 0.60 places 1 years 31: link +0.24 (scatter 0.09, error by years 0.03, by years and families 0.08); 'something lasts' at 1 in 100: 98, at 5: 100; near less far +0.00 (scatter 0.04); 'it fades' at 5 in 100: 8
+level   size 0.90 places 1 years 31: link +0.40 (scatter 0.11, error by years 0.03, by years and families 0.10); 'something lasts' at 1 in 100: 100, at 5: 100; near less far +0.00 (scatter 0.03); 'it fades' at 5 in 100: 6
+moving  size 0.25 places 1 years 31: link +0.02 (scatter 0.03, error by years 0.03, by years and families 0.04); 'something lasts' at 1 in 100: 8, at 5: 21; near less far +0.03 (scatter 0.05); 'it fades' at 5 in 100: 22
+moving  size 0.40 places 1 years 31: link +0.05 (scatter 0.03, error by years 0.03, by years and families 0.05); 'something lasts' at 1 in 100: 30, at 5: 50; near less far +0.07 (scatter 0.06); 'it fades' at 5 in 100: 40
+moving  size 0.60 places 1 years 31: link +0.10 (scatter 0.04, error by years 0.03, by years and families 0.05); 'something lasts' at 1 in 100: 62, at 5: 89; near less far +0.13 (scatter 0.06); 'it fades' at 5 in 100: 80
+moving  size 0.90 places 1 years 31: link +0.16 (scatter 0.05, error by years 0.04, by years and families 0.06); 'something lasts' at 1 in 100: 97, at 5: 100; near less far +0.22 (scatter 0.07); 'it fades' at 5 in 100: 100
+none    size 0.00 places 4 years 31: link +0.00 (scatter 0.02, error by years 0.02, by years and families 0.02); 'something lasts' at 1 in 100: 2, at 5: 5; near less far -0.00 (scatter 0.03); 'it fades' at 5 in 100: 5
+level   size 0.25 places 4 years 31: link +0.05 (scatter 0.03, error by years 0.02, by years and families 0.03); 'something lasts' at 1 in 100: 56, at 5: 72; near less far +0.00 (scatter 0.03); 'it fades' at 5 in 100: 5
+level   size 0.40 places 4 years 31: link +0.12 (scatter 0.06, error by years 0.02, by years and families 0.05); 'something lasts' at 1 in 100: 92, at 5: 97; near less far +0.00 (scatter 0.02); 'it fades' at 5 in 100: 4
+level   size 0.60 places 4 years 31: link +0.24 (scatter 0.09, error by years 0.02, by years and families 0.07); 'something lasts' at 1 in 100: 100, at 5: 100; near less far +0.00 (scatter 0.02); 'it fades' at 5 in 100: 4
+level   size 0.90 places 4 years 31: link +0.40 (scatter 0.12, error by years 0.02, by years and families 0.09); 'something lasts' at 1 in 100: 100, at 5: 100; near less far +0.00 (scatter 0.02); 'it fades' at 5 in 100: 5
+moving  size 0.25 places 4 years 31: link +0.02 (scatter 0.02, error by years 0.02, by years and families 0.03); 'something lasts' at 1 in 100: 12, at 5: 33; near less far +0.03 (scatter 0.03); 'it fades' at 5 in 100: 29
+moving  size 0.40 places 4 years 31: link +0.05 (scatter 0.03, error by years 0.02, by years and families 0.03); 'something lasts' at 1 in 100: 50, at 5: 73; near less far +0.07 (scatter 0.04); 'it fades' at 5 in 100: 68
+moving  size 0.60 places 4 years 31: link +0.09 (scatter 0.04, error by years 0.03, by years and families 0.04); 'something lasts' at 1 in 100: 86, at 5: 98; near less far +0.14 (scatter 0.05); 'it fades' at 5 in 100: 98
+moving  size 0.90 places 4 years 31: link +0.16 (scatter 0.05, error by years 0.03, by years and families 0.05); 'something lasts' at 1 in 100: 98, at 5: 100; near less far +0.23 (scatter 0.06); 'it fades' at 5 in 100: 100
+none    size 0.00 places 1 years 91: link +0.00 (scatter 0.01, error by years 0.01, by years and families 0.02); 'something lasts' at 1 in 100: 0, at 5: 5; near less far -0.00 (scatter 0.03); 'it fades' at 5 in 100: 4
+level   size 0.40 places 1 years 91: link +0.12 (scatter 0.05, error by years 0.02, by years and families 0.05); 'something lasts' at 1 in 100: 95, at 5: 99; near less far -0.00 (scatter 0.03); 'it fades' at 5 in 100: 5
+moving  size 0.40 places 1 years 91: link +0.05 (scatter 0.02, error by years 0.02, by years and families 0.03); 'something lasts' at 1 in 100: 70, at 5: 89; near less far +0.07 (scatter 0.03); 'it fades' at 5 in 100: 86
