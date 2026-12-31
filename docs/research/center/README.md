@@ -93,6 +93,8 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 4. Rejected ideas keep their card with the reason, so that nobody proposes them again.
 5. **Count first** (after cycle 1). Every card carries the number of separate cases by year, counted in the store without a return, and the chance in 100 to see the effect at the source's size and at half of it. Under 50 in 100 at full size
    the card needs a reason why it is worth a test all the same. Papers are read in depth only for ideas that pass this.
+6. **Three bills before a team starts** (after twenty-two rounds of cycle 4). The head writes them into the direction: what the trades cost a year; what the short side costs (loan fee, and for shares and funds the interest a small account does not get on
+   short sales, about 2 points a year at the rates of 2022 to 2026); what the simple alternative earns. What the source promises must be left over after all three.
 
 ## 5. Two kinds of test
 
