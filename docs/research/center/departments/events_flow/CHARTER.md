@@ -10,6 +10,14 @@
 
 ## Current direction
 
+**Round 9 (head, 31 December 2026, night): teach the machine people, ask the price later.** From the forum, the psychologist's first method; its first half is done (`forum-2026-12-31/4_psychologist.md`, method 1). New ground: here nothing was ever trained on what holders do, only on returns.
+
+1. **The question.** GMX shows person by person, August 2023 to December 2024, how many buyers of a coin are under water. Two halves of the accounts agree on that state at 0.79 even after the returns of 1, 7 and 28 days are taken out. Can a learner read the *rest* from public Binance series alone, on coins it has not seen?
+2. **No return in this round's first step.** The target is the state of the holders, never a later price.
+3. **Kill line, the author's, fixed before the fit:** rank correlation between coins, mean of the days, of the learned with the true rest at least **0.5 on whole coins left out** and at least **0.4 in the last five months** (August to December 2024), kept out of the fit. Missing one: dead, and no price is asked.
+4. **The comparison that hurts:** the crude formula from price and volume (0.23 to 0.37), and a constant trait of the coin (its own mean over the training months for a seen coin, its age and size for an unseen one). If the learner reads only a trait of the coin, it reads no state.
+5. **Only if it passes:** a page for one look on 2021 to 2024, one direction fixed beforehand (sell the coins whose holders are under water longer than the price path explains, buy the opposite), cost as measured, coins that ended included, 2025 and 2026 closed. The head commits it before a return is seen.
+
 **After round 8 (head, 31 December 2026): the department rests.** Five-minute pauses of large US shares after a fall: 101 on 49 days in six years outside spring 2020, too few to judge anything (`ef_halt_reopen`). No return computed.
 
 **Round 8 (head, 31 December 2026): shares the exchange has stopped for five minutes.** The owner wants new ground, no retests (Telegram, 19:25). Searched first: `halt`, `LULD`, `limit up`, `limit down`, `reopening auction`, `circuit breaker`, `trading pause`: nothing on record but book-keeping. The lists of halts at nasdaqtrader.com are closed to us; the halts themselves can be seen in the minute bars of the store.
