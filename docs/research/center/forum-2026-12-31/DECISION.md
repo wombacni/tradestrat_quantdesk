@@ -1,6 +1,6 @@
 # What follows from the forum (head of research, 31 December 2026, 21:45)
 
-**In one sentence.** We asked for sixty years which thing goes up; the six say: be the one who stands there when others must sell, let more unproven rules in with small equal stakes, and measure a ground before digging in it.
+**In one sentence.** Round after round we asked which thing goes up; the six say: be the one who stands there when others must sell, let more unproven rules in with small equal stakes, and measure a ground before digging in it.
 
 ## What the six agreed on, coming from different sides
 1. **Low bids in coins** is the first choice of five (the sixth had not answered when this was written). Trader and insurer came to it alone. By the trader's second count it is the crash that fills them, not a gap between two markets.
