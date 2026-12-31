@@ -1,6 +1,6 @@
 # crypto-r10
 
-Started 31 December 2026. Lead: `rc-lead`. Stage: plan of the one look, before any result. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
+Started 31 December 2026. Lead: `rc-lead`. Stage: both halves run and recomputed, single trades requested; the plan below is as frozen in ad835cc5. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
 
 ## What I change after the last feedback
 
@@ -80,4 +80,91 @@ Both authors guessed a swing of 8% an event. The events then weigh as much as 55
 
 ## Results
 
-Not run. (This page is part of the released commit and stays as it is until the last half has run; what comes out goes to `notes/crypto-r10_look1.txt` first.)
+Run once each on 31 December 2026 from commit ad835cc5: [`look1`](../notes/crypto-r10_look1.txt), [`look2`](../notes/crypto-r10_look2.txt). Everything taken apart later: [`after`](../notes/crypto-r10_after.txt). In brackets 5 to 95%.
+
+**On five-minute bars, if the orders were served, the bid made 4.3% an event in 2021 and 2022 and 3.3% in 2023 and 2024, after cost. All three lines held in both halves. The first half is carried by 2021. By the frozen words: worth the single trades, not Passed, not proven.**
+
+| | 2021 and 2022 | 2023 and 2024 | Line |
+|---|---|---|---|
+| **Mean per event, after cost** | **4.30%** (2.62 to 5.81) | **3.25%** (1.74 to 4.66) | 1% |
+| Without the five best events | 3.11% | 2.09% | over 0 |
+| Bitcoin at the same minutes | 0.45% | 0.43% | less than the figure |
+| By year | 2021 6.04%, **2022 -0.22%** (-3.2 to 2.9) | 2023 3.19%, 2024 3.37% | |
+| Mean per fill of a lot (the money) | 5.30% | 6.93% | |
+| Cost twice | 3.90% | 2.79% | |
+| 25,000 dollars lying ready, a year | 8,058 dollars (2021 65%, 2022 -1%) | 8,758 dollars (18%, 53%) | |
+| Bills, the same money | 1.0% a year | 5.0% | |
+| Largest loss at five-minute closes, from the peak | 27.6% | 5.5% | |
+| **The same in per cent of the 25,000** (checker) | **43%** | 7% | |
+
+### The head's five questions, answered after the look (shown beside, no line changes)
+
+**1. A handful of crashes is the money.** 11 and 12 events with an hour of over 50 fills hold 79 and 86% of a lot's fills and 76 and 96% of the dollars.
+
+| Event | A lot's fills | Mean a fill | Dollars | | Event | A lot's fills | Mean a fill | Dollars |
+|---|---|---|---|---|---|---|---|---|
+| 15 Feb 2021 | 16 | 10.3% | 1,641 | | 10 Jun 2023 | 22 | 0.9% | 200 |
+| 22 Feb 2021 | 35 | 11.3% | 3,943 | | 17 Aug 2023 | 20 | 7.6% | 1,499 |
+| 16 Apr 2021 | 25 | 8.3% | 2,067 | | 9 Nov 2023 | 18 | 6.1% | 1,079 |
+| 23 Apr 2021 | 12 | 6.6% | 807 | | 11 Dec 2023 | 11 | 8.6% | 956 |
+| 19 May 2021 | 29 | 4.3% | 1,255 | | 3 Jan 2024 | 24 | 8.0% | 1,907 |
+| 21 May 2021 | 12 | -0.3% | -31 | | 28 Feb 2024 | 12 | 10.1% | 1,249 |
+| 7 Sep 2021 | 25 | 0.7% | 173 | | 4 Mar 2024 | 24 | 10.2% | 2,411 |
+| 27 Oct 2021 | 12 | 7.4% | 876 | | 12 Apr 2024 | 40 | 8.2% | 3,264 |
+| 4 Dec 2021 | 24 | 6.5% | 1,543 | | 7 Jun 2024 | 15 | 7.0% | 1,042 |
+| 9 May 2022 | 30 | **-5.2%** | -1,552 | | 18 Jun 2024 | 6 | 8.6% | 501 |
+| 8 Nov 2022 | 22 | 6.8% | 1,459 | | 5 Aug 2024 | 7 | 1.3% | 83 |
+| | | | | | 9 Dec 2024 | 21 | 12.5% | 2,617 |
+
+Dollars a year without the best, two, three: 6,085, 5,051, 4,230; and 7,127, 5,819, 4,615. Only crowd events drawn again: 4,464 to 11,664 and 6,093 to 11,443 dollars a year. Two of 23 lost, one of them much.
+
+**2. It is mostly the market coming back.** Beside each fill stand all contracts that could be drawn in that hour and were not at their bid, bought at the close of the same bar and sold at the same time, before cost.
+
+| From the close of the fill bar | 2021 and 2022 | 2023 and 2024 |
+|---|---|---|
+| Filled: per event; per fill | 3.73%; 5.83% | 2.08%; 6.32% |
+| Not filled | 2.22%; 3.55% | 2.00%; 4.35% |
+| Difference | 1.50% (0.3 to 2.6); 2.28% (1.1 to 3.3) | **0.08%** (-0.9 to 1.1); 1.98% (1.0 to 2.9) |
+
+The filled coins had fallen nearly twice as far; measured by the fall they did not come back more (skeptic: -0.2 and -1.4 points). So the claim is not "the buyer of the thrown-away coin is paid", but "after a crash within an hour the whole coin market came back within four hours, most in what fell most". Bitcoin came back least.
+
+**3. The resting order is hardly needed.** Same lots, same sale, but bought at the open of the *next* bar, all costs charged:
+
+| | 2021 and 2022 | 2023 and 2024 |
+|---|---|---|
+| Per event | 3.48% (1.9 to 4.9) | 1.62% (0.2 to 3.0) |
+| Per fill; dollars a year | 5.44%; 8,279 | 5.33%; 6,733 |
+| 1 to 3 contracts at their bid: per event; per fill | 0.96%; -2.17% | -0.88%; -1.07% |
+| 4 to 50 | 5.88%; 6.50% | 1.60%; 0.33% |
+| Over 50 | 6.65%; 6.98% | 5.40%; 6.56% |
+| By year, per event | 4.87%, -0.13% | 1.63%, 1.67% |
+| Without the five best events | 2.37% | 0.35% |
+
+The bid lies 0.0 and 1.7% a fill under the next open. **So the money does not hang on the truth of the fill, but on buying within minutes and on the rush at the sale and purchase.** This form was thought of after the figures and is counted; it is no second rule and has no lines. Its weak point is another one: buying by market order in the crash, where 1.15% cost is a guess.
+
+*Why `co39` and `crypto_map` B3L saw no rebound* (read, not computed): `co39` traded Bitcoin and Ether after a day 1.5 times as wild as usual and held 48 hours; here too Bitcoin made only 0.45%. B3L compared two kinds of falls, with and without forced closings, after an hour four times as wild as usual: "0.1 bp" is the difference between them and says nothing about a rebound of both. Depth (15% within an hour), small coins and four hours are what is different. That deep falls go on over days (`cr_fall_goes_on`) does not contradict four hours.
+
+**4. Lone falls earn nothing:** 1.36 and -0.31% an event. No filter is made of it; a resting bid cannot know the crowd.
+
+**5. The largest loss** is 19 May 2021, 13:05: all 25 places filled, mostly at 11:30 (SHIB, SXP, RUNE, KSM, RVN, ONE, SC, DENT, FTM, HOT, whichever the lot held), on average 36% under their bids. The account stood 42% of its starting money below its peak. Sold at the set time the hour of 11:00 lost 5.4%. **LUNA** was bought again and again in May 2022, 4.2 times a lot: -6.4% of the account on average, worst lot -17%; the plan's "-4% for a coin to zero" was too kind.
+
+## The skeptic
+
+[Note](../notes/crypto-r10_skeptic_result.md): **stands with limits.** He could not break the sign: 30 fills traced by hand, sale prices, survivors, events joined within seven days (3.5 and 4.0%) or by month (3.4 and 4.3%, lower ends 0.9 and 2.4). What he took away: the explanation (point 2), the picture of the loss (42%, not 28%), the number of cases (7 and 7 events make 80% of the dollars). Binance's own notice names faults on 22 February 2021, 14:20 to 15:30, minutes after most fills of the best event; without those bids and those of 19 May 2021, 12:00 to 15:00: 4.14% an event, 6,370 dollars a year.
+
+## The recomputation
+
+[Note](../notes/crypto-r10_checker.md), own code from the raw files, blind: **agrees.** All 4,181 fills equal one by one; 4.26 and 3.29% an event, 5.30 and 6.95% a fill, 8,056 and 8,770 dollars. *One fault found in my program, in a side figure:* renamed and restarted coins found no spot price or the wrong one. Right for 2021 and 2022: out of step with spot 4.22%, in step 4.06% (printed: 5.12 and 4.26%); 2023 and 2024 hardly move (6.56 and 3.96%). So **the trader's split says nothing in the first half.** The program stays as frozen; the checker's figures count. 2023 and 2024 swap places when the event over new year is kept whole (3.50 and 3.06%).
+
+## What is next: the single trades
+
+Request [`cr_low_bid_trades`](../../../data_requests/cr_low_bid_trades.yaml), written before any trade is read; draw [`crypto-r10_draw.csv`](../notes/crypto-r10_draw.csv). By point 3 it must answer for the purchase just after the fall as well: what 1,000 dollars pay in those seconds.
+
+## What the next round should do
+
+1. The single trades, on the head's word.
+2. If they stand, one frozen plan for 2025 and 2026, which hold the crash of 10 October 2025, on the head's order only. It must name beforehand: the money and not only the event, the other coins as yardstick, the loss in per cent of the starting money.
+3. Not: other depths, times, a crowd filter, a stop. These years have been looked through.
+
+## Feedback of the head
+
