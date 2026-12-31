@@ -1,0 +1,548 @@
+{
+ "version": 1,
+ "generation": 2,
+ "date": "2026-12-31",
+ "decision_time": "2026-12-31T15:38:20.166040813-05:00",
+ "mode": "rule",
+ "in_window": true,
+ "quotes": {
+  "ACN": {
+   "bid": 218.53,
+   "ask": 244.13,
+   "half_spread_bp": 553.3221,
+   "quote_time": "2026-12-31T20:38:22.208569691Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "ADP": {
+   "bid": 318.55,
+   "ask": 339.15,
+   "half_spread_bp": 313.2127,
+   "quote_time": "2026-12-31T20:38:19.61431063Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "GILD": {
+   "bid": 163.72,
+   "ask": 173.25,
+   "half_spread_bp": 282.8145,
+   "quote_time": "2026-12-31T20:38:16.087901851Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "MRNA": {
+   "bid": 242.2,
+   "ask": 264.28,
+   "half_spread_bp": 435.9501,
+   "quote_time": "2026-12-31T20:38:20.610328046Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "OKTA": {
+   "bid": 249.0,
+   "ask": 249.56,
+   "half_spread_bp": 11.2323,
+   "quote_time": "2026-12-31T20:38:22.373814928Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "P": {
+   "bid": 136.44,
+   "ask": 144.19,
+   "half_spread_bp": 276.1643,
+   "quote_time": "2026-12-31T20:38:14.941407308Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "PLTR": {
+   "bid": 202.3,
+   "ask": 220.0,
+   "half_spread_bp": 419.1333,
+   "quote_time": "2026-12-31T20:38:21.394127485Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "PTC": {
+   "bid": 197.11,
+   "ask": 197.13,
+   "half_spread_bp": 0.5073,
+   "quote_time": "2026-12-31T20:37:47.502895833Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "SN": {
+   "bid": 228.66,
+   "ask": 240.46,
+   "half_spread_bp": 251.5348,
+   "quote_time": "2026-12-31T20:38:22.550563224Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "VEEV": {
+   "bid": 262.2,
+   "ask": 277.87,
+   "half_spread_bp": 290.1476,
+   "quote_time": "2026-12-31T20:37:55.450864303Z",
+   "source": "alpaca snapshot, iex"
+  },
+  "WDAY": {
+   "bid": 159.12,
+   "ask": 173.79,
+   "half_spread_bp": 440.6596,
+   "quote_time": "2026-12-31T20:38:05.056816234Z",
+   "source": "alpaca snapshot, iex"
+  }
+ },
+ "targets": [
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "ADP",
+   "target_weight": 0.0,
+   "price": 318.72,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "GILD",
+   "target_weight": 0.2,
+   "price": 163.72,
+   "target_shares": 20.608333337405323,
+   "whole_shares": 20,
+   "whole_weight": 0.19409623934701054,
+   "planned_shares": 20.0,
+   "planned_weight": 0.19409623934701054
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "MRNA",
+   "target_weight": 0.2,
+   "price": 254.865,
+   "target_shares": 13.238366719635883,
+   "whole_shares": 13,
+   "whole_weight": 0.19639885002910026,
+   "planned_shares": 13.0,
+   "planned_weight": 0.19639885002910026
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "PLTR",
+   "target_weight": 0.2,
+   "price": 211.17,
+   "target_shares": 15.977630979779324,
+   "whole_shares": 15,
+   "whole_weight": 0.18776250395297556,
+   "planned_shares": 15.0,
+   "planned_weight": 0.18776250395297556
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "REGN",
+   "target_weight": 0.2,
+   "whole_shares": 3,
+   "whole_weight": 0.18269788671323436,
+   "planned_shares": 3.0,
+   "planned_weight": 0.18269788671323436
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "ROP",
+   "target_weight": 0.2,
+   "whole_shares": 7,
+   "whole_weight": 0.1881371338798853,
+   "planned_shares": 7.0,
+   "planned_weight": 0.1881371338798853
+  },
+  {
+   "unit": "mom_rot_ndx100",
+   "symbol": "WDAY",
+   "target_weight": 0.0,
+   "price": 167.81,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "ACN",
+   "target_weight": 0.2532624602102579,
+   "price": 233.93,
+   "target_shares": 18.565196800087715,
+   "whole_shares": 18,
+   "whole_weight": 0.2455521658549347,
+   "planned_shares": 18.0,
+   "planned_weight": 0.2455521658549347
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "MRNA",
+   "target_weight": 0.13829295097853903,
+   "price": 254.865,
+   "target_shares": 9.304745561422749,
+   "whole_shares": 9,
+   "whole_weight": 0.1337636317501345,
+   "planned_shares": 9.0,
+   "planned_weight": 0.1337636317501345
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "OKTA",
+   "target_weight": 0.0,
+   "price": 249.41,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "P",
+   "target_weight": 0.13992804891368046,
+   "price": 136.52,
+   "target_shares": 17.576125939157887,
+   "whole_shares": 17,
+   "whole_weight": 0.1353413624690118,
+   "planned_shares": 17.0,
+   "planned_weight": 0.1353413624690118
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "PTC",
+   "target_weight": 0.17755287239275264,
+   "price": 197.07,
+   "target_shares": 15.449763749852723,
+   "whole_shares": 15,
+   "whole_weight": 0.17238406547910337,
+   "planned_shares": 15.0,
+   "planned_weight": 0.17238406547910337
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "SN",
+   "target_weight": 0.29096366750477,
+   "price": 240.11,
+   "target_shares": 20.77988650887575,
+   "whole_shares": 20,
+   "whole_weight": 0.2800435578707229,
+   "planned_shares": 20.0,
+   "planned_weight": 0.2800435578707229
+  },
+  {
+   "unit": "mom_rot_sp500",
+   "symbol": "VEEV",
+   "target_weight": 0.0,
+   "price": 277.55,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "mom_rot_sectors",
+   "symbol": "IBB",
+   "target_weight": 0.3333333333333333,
+   "whole_shares": 25,
+   "whole_weight": 0.3247082495928255,
+   "planned_shares": 25.0,
+   "planned_weight": 0.3247082495928255
+  },
+  {
+   "unit": "mom_rot_sectors",
+   "symbol": "XLE",
+   "target_weight": 0.3333333333333333,
+   "whole_shares": 88,
+   "whole_weight": 0.33038076257722837,
+   "planned_shares": 90.0,
+   "planned_weight": 0.3378894162721654
+  },
+  {
+   "unit": "mom_rot_sectors",
+   "symbol": "XLV",
+   "target_weight": 0.3333333333333333,
+   "whole_shares": 31,
+   "whole_weight": 0.3330379564234906,
+   "planned_shares": 31.0,
+   "planned_weight": 0.3330379564234906
+  },
+  {
+   "unit": "dual_momentum_etf",
+   "symbol": "AGG",
+   "target_weight": 1.0,
+   "whole_shares": 175,
+   "whole_weight": 0.9999751061808584,
+   "planned_shares": 174.0,
+   "planned_weight": 0.9942609627169678
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "ADP",
+   "target_weight": 0.0,
+   "price": 318.72,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "GILD",
+   "target_weight": 0.2,
+   "price": 163.72,
+   "target_shares": 2.275896381870202,
+   "whole_shares": 2,
+   "whole_weight": 0.1757549259212332,
+   "planned_shares": 2.0,
+   "planned_weight": 0.1757549259212332
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "MRNA",
+   "target_weight": 0.2,
+   "price": 254.865,
+   "target_shares": 1.4619887220284835,
+   "whole_shares": 1,
+   "whole_weight": 0.13679996089333957,
+   "planned_shares": 1.0,
+   "planned_weight": 0.13679996089333957
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "PLTR",
+   "target_weight": 0.2,
+   "price": 211.17,
+   "target_shares": 1.7645013763308683,
+   "whole_shares": 1,
+   "whole_weight": 0.11334646868674204,
+   "planned_shares": 1.0,
+   "planned_weight": 0.11334646868674204
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "REGN",
+   "target_weight": 0.2,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "ROP",
+   "target_weight": 0.2,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "portfolio_core:mom_rot_ndx100",
+   "symbol": "WDAY",
+   "target_weight": 0.0,
+   "price": 167.81,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "ACN",
+   "target_weight": 0.2532624602102579,
+   "price": 233.93,
+   "target_shares": 1.9993946683384158,
+   "whole_shares": 1,
+   "whole_weight": 0.12666956865536208,
+   "planned_shares": 1.0,
+   "planned_weight": 0.12666956865536208
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "MRNA",
+   "target_weight": 0.13829295097853903,
+   "price": 254.865,
+   "target_shares": 1.0020824915611068,
+   "whole_shares": 1,
+   "whole_weight": 0.138005555573671,
+   "planned_shares": 1.0,
+   "planned_weight": 0.138005555573671
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "OKTA",
+   "target_weight": 0.0,
+   "price": 249.41,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "P",
+   "target_weight": 0.13992804891368046,
+   "price": 136.52,
+   "target_shares": 1.8928758402728474,
+   "whole_shares": 1,
+   "whole_weight": 0.07392352204860443,
+   "planned_shares": 1.0,
+   "planned_weight": 0.07392352204860443
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "PTC",
+   "target_weight": 0.17755287239275264,
+   "price": 197.07,
+   "target_shares": 1.6638754547647845,
+   "whole_shares": 1,
+   "whole_weight": 0.10671043429620915,
+   "planned_shares": 1.0,
+   "planned_weight": 0.10671043429620915
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "SN",
+   "target_weight": 0.29096366750477,
+   "price": 240.11,
+   "target_shares": 2.2379075612237656,
+   "whole_shares": 2,
+   "whole_weight": 0.2600318909916556,
+   "planned_shares": 2.0,
+   "planned_weight": 0.2600318909916556
+  },
+  {
+   "unit": "portfolio_core:mom_rot_sp500",
+   "symbol": "VEEV",
+   "target_weight": 0.0,
+   "price": 277.55,
+   "target_shares": 0.0,
+   "whole_shares": 0,
+   "whole_weight": 0.0,
+   "planned_shares": 0.0,
+   "planned_weight": 0.0
+  }
+ ],
+ "orders": [
+  {
+   "client_order_id": "qd-2026-12-31-n-ADP",
+   "symbol": "ADP",
+   "side": "sell",
+   "qty": 11,
+   "sent_at": "2026-12-31T20:38:25.172898+00:00",
+   "accepted_at": "2026-12-31T20:38:25.189379+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.182978614Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-OKTA",
+   "symbol": "OKTA",
+   "side": "sell",
+   "qty": 11,
+   "sent_at": "2026-12-31T20:38:25.189391+00:00",
+   "accepted_at": "2026-12-31T20:38:25.202087+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.196371994Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-VEEV",
+   "symbol": "VEEV",
+   "side": "sell",
+   "qty": 24,
+   "sent_at": "2026-12-31T20:38:25.202098+00:00",
+   "accepted_at": "2026-12-31T20:38:25.217930+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.210219625Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-WDAY",
+   "symbol": "WDAY",
+   "side": "sell",
+   "qty": 22,
+   "sent_at": "2026-12-31T20:38:25.217940+00:00",
+   "accepted_at": "2026-12-31T20:38:25.232827+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.225210281Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-ACN",
+   "symbol": "ACN",
+   "side": "buy",
+   "qty": 4,
+   "sent_at": "2026-12-31T20:38:25.232838+00:00",
+   "accepted_at": "2026-12-31T20:38:25.245990+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.239343621Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-GILD",
+   "symbol": "GILD",
+   "side": "buy",
+   "qty": 22,
+   "sent_at": "2026-12-31T20:38:25.246020+00:00",
+   "accepted_at": "2026-12-31T20:38:25.260375+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.253361458Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-MRNA",
+   "symbol": "MRNA",
+   "side": "buy",
+   "qty": 2,
+   "sent_at": "2026-12-31T20:38:25.260384+00:00",
+   "accepted_at": "2026-12-31T20:38:25.275195+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.267154879Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-P",
+   "symbol": "P",
+   "side": "buy",
+   "qty": 18,
+   "sent_at": "2026-12-31T20:38:25.275205+00:00",
+   "accepted_at": "2026-12-31T20:38:25.288415+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.281128609Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-PLTR",
+   "symbol": "PLTR",
+   "side": "buy",
+   "qty": 16,
+   "sent_at": "2026-12-31T20:38:25.288424+00:00",
+   "accepted_at": "2026-12-31T20:38:25.304496+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.29696909Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-PTC",
+   "symbol": "PTC",
+   "side": "buy",
+   "qty": 2,
+   "sent_at": "2026-12-31T20:38:25.304511+00:00",
+   "accepted_at": "2026-12-31T20:38:25.318838+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.311843332Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  },
+  {
+   "client_order_id": "qd-2026-12-31-n-SN",
+   "symbol": "SN",
+   "side": "buy",
+   "qty": 22,
+   "sent_at": "2026-12-31T20:38:25.318849+00:00",
+   "accepted_at": "2026-12-31T20:38:25.331375+00:00",
+   "broker_submitted_at": "2026-12-31T20:38:25.324669391Z",
+   "response_status": "pending_new",
+   "reject_reason": null
+  }
+ ]
+}
