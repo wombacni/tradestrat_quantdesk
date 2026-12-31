@@ -1,0 +1,41 @@
+id: ma_pool_house
+title: Holding the pool that takes the other side of all traders on a coin exchange, short the coins in it (bill only)
+family: carry
+group: followups
+status: exploratory
+asset_class: coins, pools of perpetual exchanges
+horizon: months
+period: 2023-10-01 to 2024-12-31
+tested_on: '2027-01-01'
+idea: Put two thirds of the money into the pool of GMX version 2, short its coins on Binance with the rest as margin, collect the fees and the traders' losses.
+idea_source: The head's direction for masters-r10, after ma_gmx_follow and ma_gmx_against
+reason: Private traders with borrowed money pay to open, hold and be closed by force.
+data: ext/ma_gmx_accounts (all position changes), ext/crypto_archive (Binance prices and funding); size of the pool and borrowing fees from search summaries
+data_read:
+- ext/ma_gmx_accounts and ext/crypto_archive | 2023-08-01 to 2024-12-31 | bill by quarter, no curve
+locked_read: none; 2025 and 2026 unopened
+benchmark: T-bills plus 4 points a year, after costs and 3 points a year for total loss; the plain funding trade
+headline:
+  value: 3.1
+  lo: -1.0
+  hi: 10.5
+  metric: points a year above T-bills in 2024 after costs and 3 points for total loss, bad, middle and good reading of the bill (no interval)
+plain: Owning the pool that takes the other side of coin traders would have beaten T-bills by about 6 points in 2024 on a rough bill, about 3 after a charge for theft. It rests on unsure inputs and one good year.
+result: >-
+  On 75 billion dollars traded the traders lost 17 million before fees, about as much as they paid above Binance's price: at fair prices they were even. Fees were about 12% of the pool in 2024 (9 to 16).
+  With the funding of 2022 and 2023 the middle reading is 0.7. Two to three of about 17 pools lost a quarter or more in one event in 59 pool-years, all in 2025 and 2026.
+verdict: Not decided at the bill's stage. The middle reading misses the line of 4 points by less than its error; with calm funding it misses clearly. No curve computed.
+failure_class: low_power
+trials: 3
+reopen_if: Exact fees per dollar of the pool to December 2024 lift the middle reading to 4 points or more.
+notes: Recomputed by the skeptic with own code, same sums. A second pool (JLP) looks richer, but what traders win beyond a hedge is not known.
+sources:
+- docs/research/center/departments/masters/rounds/masters-r10.md
+- docs/research/center/departments/masters/notes/masters-r10_pools.md
+- docs/research/center/departments/masters/notes/masters-r10_bill.txt
+- docs/research/center/departments/masters/notes/masters-r10_store.txt
+- docs/research/center/departments/masters/notes/masters-r10_skeptic.md
+config: config/research/ma_pool_house.yaml
+links:
+  code: scripts/research/center/masters/r10_bill.py
+  result: docs/research/center/departments/masters/rounds/masters-r10.md

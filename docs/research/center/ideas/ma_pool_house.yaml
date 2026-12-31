@@ -1,0 +1,13 @@
+id: ma_pool_house
+department: masters
+title: Hold a share of the pool that takes the other side of all traders on a coin exchange, short the coins in it
+thesis: The pool collects 63 to 75% of all fees and the traders' losses. The coins' own move is taken out by a short in perpetuals.
+who_pays: Private traders with borrowed money, through fees for opening, holding and forced closing. On GMX they were about even before fees at fair prices.
+source: Documentation of GMX and Jupiter (read in full); Chitra and others 2025, arXiv 2502.06028 (excerpt); weekly risk reports of Chaos Labs on Jupiter, 2024 (four read). List in departments/masters/notes/masters-r10_pools.md
+nearest: [ma_gmx_follow, ma_gmx_against, coin_premia, x_coin_venues]
+new: The holder of the pool was never asked about here; earlier work followed single traders or earned funding alone.
+data: "GMX version 2 traders' changes to December 2024 in the store; price and content of the pools are not. Unread: every pool's return, 2025 and 2026 closed."
+status: proposed
+decision:
+kb:
+date: 2027-01-01

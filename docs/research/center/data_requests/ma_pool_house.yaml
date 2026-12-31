@@ -1,0 +1,25 @@
+id: ma_pool_house
+department: masters
+source: "Two parts. A: GMX, its own public index of the chain, run by Envio (as ma_gmx_accounts). B: Chaos Labs' weekly risk reports on Jupiter's own forum."
+url: "A: https://gmx-io-628c7d7.dedicated.hyperindex.xyz/v1/graphql (docs.gmx.io/docs/api/graphql). B: https://discuss.jup.ag, topics 'Weekly Risk Report'"
+terms: >
+  A: as read for ma_gmx_accounts on 29 December 2026: no key, no account, use counts as consent, private copy only, nothing leaves the store.
+  B: robots.txt read 1 January 2027: topics are open to programs not named, a page of terms does not exist (404). One page every four seconds.
+asked: >
+  A: fees for the pool per dollar in it by market (entity CollectedMarketFeesInfo, field cumulativeFeeUsdPerPoolValue; two readings a quarter and market),
+  the fees in dollars, and the setting that pays the pot of price impact out to the pool, with dates. It answers pool size and borrowing fees, which now rest on
+  search summaries. No price of a pool share. Every query ends before 1 January 2025. First one query of field names and first date: whether the rows go back to 2023 is NOT checked.
+  B: the text of the reports dated 2024 (about 25 to 30 weeks, from about June): move of JLP, move of its basket, weights, fees, traders' gain. This holds returns of a pool share, so it is part of the look and
+  is read only after its plan is approved.
+size_gb: 0.01
+needed_for: [ma_pool_house]
+point_in_time: "A: time of the block; the index is rebuilt now and then. B: published two to five days after the week's end; not changed later as far as seen"
+dead_names: "A: all markets ever opened, to be checked. B: one pool that lives today. The rate of total loss is counted apart"
+second_source: "A: traded size in ext/ma_gmx_accounts x fee. B: basket moves from Binance prices in the store"
+status: approved
+decision: >-
+  Head, 1 January 2027: part A approved, part B refused (no lagged hedge can be built from weekly sums without the traders' net position, and it holds returns).
+  A: room is there (82 GB free), the source and its terms are those of ma_gmx_accounts, no key, no account; the traded size in the store times the fee is the second source; it decides whether a curve is asked at all.
+  First one query for field names and the first date; if the rows do not reach back to January 2024, stop and say so. Every query ends before 1 January 2025. One refusal ends it.
+  Fixed before an exact figure is seen: the year 2024, middle reading, fees and pay-out of the impact pot replaced by the exact ones and nothing else changed, 3 points for total loss on ALL the money (2 to 3 of about 59 pool-years are 3 to 5 in 100 on the pool's part, which is 2 to 3.5 on all of it; the harsher end counts). Under 4 points above bills: dead, closed.
+date: 2027-01-01
