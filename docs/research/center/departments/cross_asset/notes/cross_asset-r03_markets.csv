@@ -86,7 +86,7 @@ hl:io,io:NVDA,NVDA,NVDA,us_share,False,binance hl:cash hl:flx hl:io hl:km hl:mkt
 hl:io,io:NVDL,NVDL,NVDL,leveraged_fund,False,binance hl:io,stocks,False,701494.0,35098.26,15,noCross,enabled,28,2026-12-01,2026-12-28,0,0.624,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,34
 hl:io,io:OAI,OAI,OPENAI,preipo,False,binance hl:io hl:vntl hl:xyz,preipo,False,2550993.0,6967.06,6,,enabled,117,2026-09-03,2026-12-28,0,0.216,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,414,533,460,722
 hl:io,io:POLY,POLY,POLY,preipo,False,hl:io hl:xyz,preipo,False,13666.0,3645.6,6,strictIsolated,enabled,2,2026-12-27,2026-12-28,0,0.589,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,30
-hl:io,io:PRL,PRL,PRL,coin,True,,crypto,False,343844.0,4736932.199999999,3,noCross,,75,2026-10-15,2026-12-28,0,0.229,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,507,467,505
+hl:io,io:PRL,PRL,PRL,coin,True,,crypto,False,343844.0,4736932.199999999,3,noCross,,75,2026-10-15,2026-12-28,0,0.229,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,507,611,505
 hl:io,io:RBLX,RBLX,RBLX,us_share,False,binance hl:io hl:xyz,,True,0.0,0.0,10,noCross,,0,,,,,,,,,,,,,,,,,,,,,,,2021-03-10,2026-12-23,,,,,,,,,,,,,,,
 hl:io,io:SBE,SBE,SBE,other,True,hl:io,,True,0.0,0.0,6,strictIsolated,,0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 hl:io,io:SKHX,SKHX,SKHYNIX,foreign_share,False,binance hl:io hl:xyz,stocks,False,651227.0,1978.154,15,,enabled,47,2026-11-12,2026-12-28,0,0.736,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,61,258

@@ -1,0 +1,12 @@
+ban, bought two minutes after the trigger, sold at the close; error 14.0 bp, cost taken as 20
+  size 35 chance after cost 28 before 80
+  size 17.5 chance after cost 3 before 35
+   5 places, 826 cases a year, net 15 bp: 24.8% a year, largest loss middle 60%, one in ten 101%
+   5 places, 826 cases a year, net -2.5 bp: -4.1% a year, largest loss middle 101%, one in ten 166%
+tax sales, short from the close before to the close of the expected day; error 4.3 bp, cost taken as 8
+  size 17 chance after cost 67 before 99
+  size 8.5 chance after cost 6 before 63
+   5 places, 958 cases a year, net 9 bp: 17.2% a year, largest loss middle 30%, one in ten 49%
+   5 places, 958 cases a year, net 0.5 bp: 1.0% a year, largest loss middle 50%, one in ten 86%
+pay days of common shares, no price filter: {2019: 349, 2020: 5011, 2021: 6625, 2022: 6842, 2023: 6849, 2024: 6742, 2025: 6628, 2026: 6257} | days from ex to pay, median 15.0
+second vendor, S&P 1500 names: yield from 1.07% 1099 cases, extra 1.019; below 5764, extra 0.982

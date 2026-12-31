@@ -1,0 +1,19 @@
+id: ca_tax_sales
+department: cross_asset
+title: Short on the day a company's staff shares vest and the broker sells a part of them for the tax
+thesis: >-
+  Shares given to staff vest on the same day of a quarter. Where the company does not keep a part of them itself, the broker must sell a third to a half at once. The day is read from the footnotes of earlier insider filings. Short from the close before to the close of the day.
+who_pays: Staff who have no say in the hour of the sale. Companies that keep the shares themselves (code F) are the group that hurts, because there nothing reaches the market.
+source: >-
+  The lead's own idea; no study of prices on these days found in about six searches. Grants about 0.87% of market value a year (FW Cook 2024, abstract). Most companies keep the shares (68% against 42% with a sale, more than one answer allowed, weak secondary source).
+nearest: [idea_w4_05, cr_dilution, ef_lockup_short]
+new: Vesting days as the event, read from the footnotes in ext/sec_insider_trading. Never asked here.
+data: >-
+  Counted 2016 to 2021: 5,984 company-days with such a sale, 9,374 days expected from filings known before (1,157 to 2,322 a year), a third of them right; 2022 to 2026 about 3,000 company-days of sales a year, prices not read.
+  The sale is real but small: 5% more trade on the day itself (0.96 against 0.90 before and 0.89 after), 2% on the expected day, none where the company keeps the shares. Companies with large extra trade last time show none the next time.
+  Push by arithmetic 10 to 50 bp when the sale happens, so 3 to 17 on the expected day, against 8 of cost. Error 4.3 bp. Chance after cost 67 in 100 at 17 bp, 6 at half. Money at five places: 17% a year at 17 bp, 1% at half; largest loss 30 to 50% in the middle case, the loan fee not taken off.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; the sales are real but 5% of a day's trade, and only a third of the expected days are right.
+kb:
+date: 2026-12-31

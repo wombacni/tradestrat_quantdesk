@@ -1,0 +1,28 @@
+id: ca_pay_day
+department: cross_asset
+title: High dividend shares held for the one day on which the dividend is paid out and reinvested
+thesis: >-
+  Bought in the closing auction of the session before the pay day, sold in the closing auction of the pay day. Common shares from USD 5 and USD 5 million a day whose dividend is in the top fifth of the quarter before by yield.
+  Plans that reinvest dividends must buy on that day, whatever the price. At most ten a day, highest yield first, a tenth of the account each, fully paid, no short sale. One form.
+who_pays: >-
+  Holders who have ticked "reinvest" and never look at the price. The day stands in the announcement, in the middle 15 days after the ex-day. The buying is still seen: on the pay day the top fifth trades about 6% more than on the days around it,
+  measured against like shares that do not pay (1,499 cases, October 2019 to 2021), the other payers 1%. A second vendor shows 4%.
+source: >-
+  Berkman and Koch, "DRIPs and the dividend pay date effect", working paper (JFQA 2017), read in part: US 1996 to 2009, close to close, before costs, plan shares 31 bp, high yield 58, high yield and hard to trade 92; all of it back from the second day.
+  Effect grew from 12 bp in the 1970s to 40 in high yielders after 2000. Hartzmark and Solomon, AER 2025 (draft in part): whole market, days with large payments 8 bp against 2, 1926 to 2018.
+  Against: Ogden 1994 finds 7 bp for 1962 to 1989; no figure for single shares after 2009; hard to trade means dear; published since 2017 and to be seen by everybody.
+nearest: [ev60, idea_w4_14, idea_w4_08, ev11, cr_funding_minute]
+new: >-
+  The pay day of the single share. ev60 and idea_w4_14 asked about days of the whole market and were not tested, ev11 about the month of the ex-day. The payer is another one than on the ex-day: nobody receives anything by holding on the pay day.
+data: >-
+  Pay days in ext/alpaca_daily from October 2019 (complete from the second quarter of 2020), prices ext/sharadar. No signed mean was computed. Top fifth: 1,499 cases on 387 days to 2021 (840 in 2021); 7,611 with all payers. 2022 to 2026: about 6,300 to 6,800 pay days
+  of common shares a year by name, price filter not applied, prices not read.
+  Scatter against peers 2.2% a case, error of the mean 7.7 bp (days equal 11.7), from July 2020 5.8 (7.3). Cost from auction to auction 7.5 bp by the desk's rule.
+  Chance in 100 after cost, one-sided 5%: at 58 bp 100; at half, 29 bp, 87 with cases equal and 58 with days equal; at a quarter 27 and 17.
+  Money, fully paid, ten places, 566 cases a year: 28% a year at 58 bp, 12% at 29, 0 at 7.5. Largest loss with the market kept in and signs scrambled 13 to 21% in the middle, 24 to 36% in one of ten.
+  Smallest effect seen 80 times in 100: 19 bp after cost, cases equal. Weak: which company has a plan that buys in the market is not in the store, so the group is thinner than the source's; special dividends must be marked first; early 2020 lies in the sample.
+status: approved
+decision: >-
+  Head, 31 Dec 2026, 20:35: the pay day of the single share counts as unasked (ex-day and month are walked, the pay day is not). One look on October 2019 to 2021, one form, after plan and skeptic, released by my commit.
+kb:
+date: 2026-12-31
