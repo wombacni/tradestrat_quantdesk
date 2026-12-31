@@ -1,6 +1,6 @@
 # crypto-r10
 
-Started 31 December 2026. Lead: `rc-lead`. Stage: both halves run and recomputed, single trades requested; the plan below is as frozen in ad835cc5. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
+Started 31 December 2026. Lead: `rc-lead`. Stage: handed in; both halves and the single trades run and recomputed; the plan below is as frozen in ad835cc5. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
 
 ## What I change after the last feedback
 
@@ -156,15 +156,40 @@ The bid lies 0.0 and 1.7% a fill under the next open. **So the money does not ha
 
 [Note](../notes/crypto-r10_checker.md), own code from the raw files, blind: **agrees.** All 4,181 fills equal one by one; 4.26 and 3.29% an event, 5.30 and 6.95% a fill, 8,056 and 8,770 dollars. *One fault found in my program, in a side figure:* renamed and restarted coins found no spot price or the wrong one. Right for 2021 and 2022: out of step with spot 4.22%, in step 4.06% (printed: 5.12 and 4.26%); 2023 and 2024 hardly move (6.56 and 3.96%). So **the trader's split says nothing in the first half.** The program stays as frozen; the checker's figures count. 2023 and 2024 swap places when the event over new year is kept whole (3.50 and 3.06%).
 
-## What is next: the single trades
+## The single trades
 
-Request [`cr_low_bid_trades`](../../../data_requests/cr_low_bid_trades.yaml), written before any trade is read; draw [`crypto-r10_draw.csv`](../notes/crypto-r10_draw.csv). By point 3 it must answer for the purchase just after the fall as well: what 1,000 dollars pay in those seconds.
+Request [`cr_low_bid_trades`](../../../data_requests/cr_low_bid_trades.yaml) with its lines (a), (b), (c), fixed in 8531b550 before a trade file was opened; draw [`crypto-r10_draw.csv`](../notes/crypto-r10_draw.csv); program `r10_trades.py`, committed as feab28e2 before it read one.
+
+**Before the run** the skeptic was asked one thing: what would make a fill count as served that would not have been ([note](../notes/crypto-r10_skeptic_trades.md))? The counting holds. He found a fault of mine in the weights: an event kept its full weight even if nothing in it was served. Mended before the run, to the harsher side. *It also sat in the table from which "1 of 3" in line (b) was taken:* counted rightly, with every loser served, winners must be served in about 36 and 40 of 100 to keep 1% an event. Line (b) stays as fixed; line (c) carries the harsher demand.
+
+**Bids that arrive too late to rest** ([count](../notes/crypto-r10_arrival.txt)): in 14 and 1 of all fills the first price of the hour lay under the bid already. A plain limit order is filled at once then, at a better price than the one booked; without these fills 4.42 and 3.25% an event.
+
+**Result, run once ([output](../notes/crypto-r10_trades.txt)): alive by all three lines. Trades went through the price in every crowd and lone fill that could be judged. What trades cannot show: an order that was refused or came late, and a coin that found no buyer when we wanted to sell in the rush.**
+
+| | Crowd hours | Lone hours |
+|---|---|---|
+| Fills judged (left out, trades and bars differ) | 195 (5 of 200) | 21 (1 of 22) |
+| (a) at least 10,000 dollars sold below our price, within the fill bar | **195 of 195** | 21 of 21 |
+| With 100,000 dollars asked instead | 85% (79 to 89) | 95% |
+| (b) winners; losers | 160 of 160; 35 of 35 | 12 of 12; 9 of 9 |
+| Dollars sold below our price, middle; lowest tenth | 812,000; 117,000 | 5.1 million; 441,000 |
+| From the first trade below to served, middle; 9 of 10 under | 0.2 s; 6 s | 0 s; 1 s |
+| Price already below on arrival | 3 | 0 |
+| Sale from trades against the opening price: mean; worst | +0.01%; -0.44% | -0.21%; -2.99% |
+| Purchase without a resting order, 5 seconds after the bar: mean; worst | +0.12%; +2.56% | +0.17%; +1.61% |
+
+(c) The look redone with these shares and sales: 4.30 and 3.25% an event, 8,053 and 8,764 dollars a year: unchanged.
+
+*How much this is worth.* Line (a) could hardly fail: the bars are made from these trades, and a fill already asked for a low 0.5% under the bid and 100,000 dollars in the bar. New are the last three rows. The sale costs nothing beyond the planned cost, and who has no resting order pays 0.12% more in the middle of the crash, far less than the 1% set aside. Our own 1,000 dollars are small against what was sold below the price in every case.
+
+*Days with faults.* 22 February 2021, 14:00: 9 of 9. 19 May 2021, 12:00 and 14:00: 12 of 13. **13:00 that day cannot be judged:** the published trades have a hole from 13:15:33 to 13:40:10 while the bars go on, with lows up to 11.6% under any published trade (checker). My output says "0 hours with a standstill" for that day because this hour had been left out before counting; that line misleads. No lot of the look was filled in that hour, because all places were taken since 11:30. But it is the hour of the largest loss, and nobody knows whether one could have sold.
+
+*Recomputed* with own code ([note](../notes/crypto-r10_checker_trades.md)): agrees in every figure; `buyer_is_maker` is read the right way round; four of the five crowd fills left out are trades that slipped into the neighbouring bar, one (BIGTIME) is unexplained. Not checked: line (c), and the cut files against the archive.
 
 ## What the next round should do
 
-1. The single trades, on the head's word.
-2. If they stand, one frozen plan for 2025 and 2026, which hold the crash of 10 October 2025, on the head's order only. It must name beforehand: the money and not only the event, the other coins as yardstick, the loss in per cent of the starting money.
-3. Not: other depths, times, a crowd filter, a stop. These years have been looked through.
+1. One read of 2025 and 2026, which hold the crash of 10 October 2025, on the head's order only: draft [`cr_low_bid_later`](../../../../next-level/prereg/cr_low_bid_later.md), not frozen. Before it the reader for these years must be written and must give 2023 and 2024 again.
+2. Not: other depths, times, a crowd filter, a stop. These years have been looked through.
 
 ## Feedback of the head
 

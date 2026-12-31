@@ -35,7 +35,7 @@ dead_names: yes, the draw comes from all perpetuals of the archive, ended ones i
 second_source: five-minute bars of the same contracts in the store; low and dollars of every bar in the window must agree with the trades to 0.1%, else the fill is named and left out
 could_change: >-
   Whether the look counts at all. If it dies here nothing more is asked; if it stands, the head may order one frozen plan for 2025 and 2026.
-status: approved
+status: loaded
 decision: >-
   Head, 31 December 2026: approved as written. Room 87 GB, 81 left; public archive already used by the desk, no key, no account; the bars in the store are the second source; ended contracts are in the draw. The lines (a), (b), (c) are fixed with this commit, before any trade file was opened, and are not changed afterwards.
   The program that judges is committed with tests on made-up trades before it reads a real file. New folder only; the loader deletes only zips it fetched itself. Stop on any refusal. Finished or stopped by 1 January 2027, 11:30 UTC.
