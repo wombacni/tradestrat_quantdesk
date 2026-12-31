@@ -117,3 +117,34 @@ No idea card: a rerun is no idea.
 - The words are fixed and I accept their weakness knowingly: "weaker" comes in 3 of 10 readings with nothing lost, and the five-name book of the S&P 500 can hardly be decided. The page and the message to the owner say so beside the word.
 - For the owner two sentences count more than the words: what 10,000 dollars became against the fund, and the largest loss, on the full data.
 - Nothing follows for the paper books without his word.
+
+## 8. The old path against the records (`--old`, 31 December 2026; nothing bought was read)
+
+Run once, on code 61688a71, plan 81f32e43a08f, 36 register rows. **No drift above 1.0 point a year; the largest is 0.04.** Common days inside the word spans:
+
+| | Days | Old path less record, points a year | Days apart by more than 1 bp | Cause |
+|---|---|---|---|---|
+| five names, S&P 500; Nasdaq-100 | 3,649; 2,350 | 0.00; 0.00 | 0; 0 | the old simulator subtracts costs, the engine multiplies |
+| `mom_div` | 3,042 | 0.00 | 0 | see below |
+| `ndx_leaders` | 2,751 | +0.04 (-0.58 to 0.62) | 371, January 2013 to 2015 | the saved path began anew with an empty list in 2013, this one runs on from 2007 |
+| the board on S&P 500 members; `slope_rank` | 5,014; 4,278 | 0.00; 0.00 | 0; 0 | |
+| `sector_rel_resid_mom`; `sector_rel_high_leaders` | 1,027; 1,007 | -0.02; -0.04 | 1; 1 | 4 January 2013 alone: change from the frozen to the record's first yearly setting costs 0.10 and 0.14%, on old and new prices alike |
+
+- **`mom_div`:** the holdings on which the skeptic found a difference lie from January 2020 on, outside the word span. One company: ViacomCBS had no price in the record, because the link of its symbol was added to the ticker map on 22 December. From February 2017 to 2021 that is worth -0.18 points a year (-0.46 to 0.01). Wave 1 had the same (12.3 against 12.2%).
+- From February 2018 to 2021 the old paths of the six books rerun before equal the B paths of waves 1 and 2 on every day.
+- The records of the two rotation books here are their frozen settings, not the published headline (plan, section 1).
+
+What the old prices show on the word spans, known kind of figure, for the later comparison:
+
+| Old path | A year; fund | 10,000 became; fund | Sharpe ratio; fund | Largest loss; fund |
+|---|---|---|---|---|
+| five names, S&P 500 | 19.6%; 6.7% | 134,105; 25,481 | 0.70; 0.36 | -67%; -55% |
+| five names, Nasdaq-100 | 19.1%; 12.0% | 51,158; 28,819 | 0.72; 0.60 | -52%; -53% |
+| `mom_div` | 8.4%; 7.5% | 26,605; 24,034 | 0.43; 0.41 | -54%; -55% |
+| `ndx_leaders` | 17.2%; 14.3% | 56,309; 43,044 | 0.77; 0.71 | -53%; -53% |
+| the same on S&P 500 members | 6.8%; 9.6% | 36,994; 61,861 | 0.35; 0.51 | -66%; -55% |
+| `sector_rel_resid_mom` | 9.1%; 5.9% | 40,049; 24,845 | 0.47; 0.32 | -53%; -55% |
+| `sector_rel_high_leaders` | 5.5%; 5.9% | 23,388; 24,585 | 0.34; 0.32 | -43%; -55% |
+| `slope_rank` | 8.7%; 6.7% | 41,487; 30,176 | 0.56; 0.37 | -21%; -55% |
+
+No change of code or plan is needed. **Commit to release: `61688a710a282cf32ea9180705ff11a3ca54291b`.**
