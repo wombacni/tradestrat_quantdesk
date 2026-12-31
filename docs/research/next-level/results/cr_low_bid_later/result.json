@@ -1,0 +1,100 @@
+{
+ "id": "cr_low_bid_later",
+ "result": "AGAINST",
+ "frozen_commit": "ea5de991de4e579ec98da1357f47aa54a745e73c",
+ "read": "2026-12-31, once",
+ "note": "every figure is copied from read.txt; per cent as shares, dollars on an account of 25,000",
+ "known_years": {
+  "2021_2022": {
+   "mean_event": 0.043,
+   "mean_fill": 0.053,
+   "dollars_a_year": 8058,
+   "without_best_five": 0.0311,
+   "bitcoin": 0.0045
+  },
+  "2023_2024": {
+   "mean_event": 0.0325,
+   "mean_fill": 0.0693,
+   "dollars_a_year": 8758,
+   "without_best_five": 0.0209,
+   "bitcoin": 0.0043
+  }
+ },
+ "read_2025_2026": {
+  "period": [
+   "2025-01-01",
+   "2026-11-30"
+  ],
+  "fills_market": 5824,
+  "events": 81,
+  "events_a_lot": 43,
+  "crowd_events": 3,
+  "mean_event": -0.0173,
+  "range_5_95_two_units": [
+   -0.0859,
+   -0.0171
+  ],
+  "mean_fill": -0.0046,
+  "dollars": -2576,
+  "dollars_a_year": -1346,
+  "years": {
+   "2025": -3098,
+   "2026": 522
+  },
+  "bills_dollars": 1872,
+  "without_best_five": -0.0253,
+  "without_two_best_crowd_events_dollars": -5290,
+  "others": {
+   "mean_event": -0.0009,
+   "dollars": -1450
+  },
+  "bitcoin": -0.0008,
+  "cost_twice_event": -0.0191,
+  "with_funding": {
+   "mean_event": -0.0147,
+   "dollars_a_year": -642
+  },
+  "largest_loss_of_starting_money": {
+   "closes_middle": 0.508,
+   "closes_one_in_twenty": 0.624,
+   "closes_worst": 0.796,
+   "lows_middle": 0.631,
+   "lows_worst": 0.903
+  },
+  "lines_held": {
+   "1": false,
+   "2": false,
+   "3": false,
+   "4": false,
+   "5": false,
+   "6": false
+  },
+  "without_10_11_october_2025": {
+   "word": "AGAINST",
+   "mean_event": -0.0168,
+   "dollars": -194,
+   "largest_loss": 0.234
+  },
+  "without_refused_orders": {
+   "word": "AGAINST",
+   "mean_event": -0.0166,
+   "dollars": -2055,
+   "largest_loss": 0.505
+  },
+  "next_open": {
+   "word": "AGAINST",
+   "mean_event": -0.0154,
+   "mean_fill": -0.0043,
+   "dollars_a_year": -1277,
+   "largest_loss": 0.442
+  }
+ },
+ "sharpe_above_bills_middle_lot": {
+  "2021_2024": 2.008,
+  "2025_2026": -0.56,
+  "cost_twice": -0.73,
+  "others": -1.36,
+  "bitcoin_held": -0.42
+ },
+ "recomputation": "in work"
+}

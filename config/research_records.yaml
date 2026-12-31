@@ -114,6 +114,18 @@ records:
       - "The years to 2021 chose the rule, the best of about 55 looks; 2020 alone made most of their gain."
       - "From 2022 on the opening price is a stand-in for four cases in five, with 20 bp (New York) or 11 bp (Nasdaq) taken off. Without that the later years lose as well."
       - "No fee for borrowing the shares is charged. The account holds nothing over night and is credited no interest."
+  cr_low_bid_later:
+    name: "Low standing buy orders for a coin crash"
+    files: [center/crypto/r10_later/record.parquet]
+    split: ["2021-01-01", "2024-12-31", "2025-01-01", "2026-11-30"]
+    calendar: true
+    check: [2.02, -0.61]
+    benchmark: null
+    run: local-2026-12-31
+    caveats:
+      - "The curve is one middle account of 2,000 drawn by lot in each of the three spans (2021 and 2022, 2023 and 2024, 2025 and 2026), results booked by day. Within a day such an account was 42% (May 2021) and 51% (October 2025) of the starting money below its peak."
+      - "The years to 2024 chose the rule; a handful of crashes made nearly all of their gain."
+      - "The stakes are fixed and not adjusted to gains and losses. The money lies ready the whole time and is credited no interest."
   ef_gap_auction:
     name: "Orders in the opening auction against an overnight move"
     files: [center/ef_gap_auction/daily_plan.csv]

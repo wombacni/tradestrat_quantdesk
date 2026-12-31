@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 83 | 4 |
+| Pre-registered follow-up tests | 85 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **326** | **5** |
+| **All entries** | **328** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -54,10 +54,10 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 129 |
+| Why it did not pass (main reason) | Tests, of 130 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 31 |
-| no edge before costs (`no_gross_edge`) | 22 |
+| no edge before costs (`no_gross_edge`) | 23 |
 | the return is the benchmark's (`benchmark_beta`) | 18 |
 | the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
@@ -272,6 +272,9 @@ From the first round of the research center (28 Dec 2026):
 57. **Ask the function, not the sentence.** Four plans said that the coin ranking takes 20 coins; the frozen code takes 25, because it also asks for five in each fifth (`ml_coin_week_rank_unranked`). A floor, a limit or a delay in a plan is tried on the code at its edge before the freeze.
 58. **A signal's record belongs to the coins it was found on.** The same eight signals made about 15% a year where the rule looks and lost 9% where it does not, in the same three years (`ml_coin_week_rank_unranked`).
 59. **A list of companies that live today flatters whoever buys the extremes of a ranking.** Of the S&P 500 members the old store could rank in 2000 to 2014, 99% were still listed at the end of 2021; of the missing ones about one in ten. In the middle of the ranking the missing did nearly as well, among the strongest 3% they earned 4.6 points less in the next half year. The best three fell from 13.0 to 3.1% a year (`best_stock_d1`). A judgement of "1 to 4 points" had stood beside the figure, and it was still quoted. Records on S&P 500 members before 2016 need the full data before anybody rests on them.
+60. **Checks on known years tell whether the past was computed rightly, not whether it goes on.** `cr_low_bid` held in two halves, before a skeptic,
+    in a blind recomputation with 4,181 equal fills and on single trades, and lost money on the first years nobody had read (`cr_low_bid_later`). Such
+    checks take away errors and add no year. The odds given before the first look (1 in 7) were the better guide.
 
 ### Drawdown rules: what the records say
 
@@ -433,7 +436,7 @@ Counts:
 | Carry |  |  | 4 |  | 3 |  | 7 |
 | Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
-| Credit, income and other premia |  | 1 |  |  | 13 |  | 14 |
+| Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
 | Machine learning |  | 9 | 3 |  | 2 |  | 14 |
 | Method: the bar, power, evidence strength |  | 2 | 12 |  |  |  | 14 |
 <!-- /KB -->
@@ -776,6 +779,8 @@ Considered and never tested: Merger arbitrage, closed-end fund discounts, SPACs 
 | Id | What | Kind | Headline | Verdict | Main reason |
 |---|---|---|---|---|---|
 | `ma_gmx_follow` | Following each month the 50 accounts with the best record on GMX, a few minutes later at… | pre-registered test | -28.60 [-45.60, -11.50] lead over the book's usual positions in the read, per cent of the account a year after costs (95% interval, whole weeks) | AGAINST by the frozen plan; Tier C. A true lead of zero or more is ruled out. Shown is that following does no… | no edge before costs |
+| `cr_low_bid` | Resting buy orders 15% under the price on 25 coin perpetuals drawn by lot, filled only in… | exploratory | 3.25 [1.74, 4.66] mean net gain per event in 2023 and 2024, percent, on five-minute bars and if the orders were served (range 5 to 95%); 2021 and 2022 4.30 (2.62 to 5.81) | All three lines fixed beforehand held in both halves; the first is carried by 2021. Trades went through the p… | faded after the first sample |
+| `cr_low_bid_later` | Low standing buy orders for a coin crash, on the years 2025 and 2026 that nobody had read | pre-registered test | -1.73 [-8.59, -1.71] mean net gain per event in the read, percent (5 to 95%; rests on two joined units and says little) | AGAINST by the frozen plan, both forms, with and without October 2025; Tier C. The rebound within four hours… | no edge before costs |
 
 Considered and never tested: Commodity producer shares against the commodity (GDX/GLD, XLE/oil) (`idea_x4_19`: reject); Emerging-market sovereign bonds in US dollars (EMB, PCY) (`idea_x4_07`: reserve); Short-duration and low-risk credit, including AAA CLOs (`idea_x4_06`: reject); Currency and commodity value through ETFs (`idea_x4_22`: reject); Catastrophe bond ETF (ticker ILS) (`idea_x4_17`: reserve); Fallen angels (ANGL, FALN) (`idea_x4_05`: reserve); Time gold (GLD) with real yields or the dollar (`idea_t25`: reject); Preferred stock (PFF, PFXF) (`idea_x4_14`: reject); Timing credit spreads or credit factors (`idea_x4_08`: reject); Reversion of ETF premiums and discounts (`idea_x4_20`: reject); Convertibles and convertible arbitrage by ETF (`idea_x4_15`: reject); Tax-exempt municipal spread (`idea_x4_18`: reject); ETF flow pressure and reversal (`idea_w2_13`: reject).
 

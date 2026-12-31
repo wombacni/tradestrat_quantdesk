@@ -1,0 +1,67 @@
+{
+ "id": "cr_low_bid_later",
+ "name": "Low standing buy orders for a coin crash",
+ "verdict": "inconclusive",
+ "verdict_text": "Buying coins that crash within an hour and selling them four hours later lost 5% a year in 2025 and 2026, with a loss of half the money on the way. The gain of 2021 to 2024 did not last. The 95% range is above zero, but its return beyond the market is not significant (t below 2), and the later years do not confirm it.",
+ "metric": "sharpe",
+ "point": 1.988056234070717,
+ "lo": 1.306994895640772,
+ "hi": 2.598532734223283,
+ "double_cost": 1.8385426763970385,
+ "deflated_sharpe": 0.9999999965979132,
+ "n_trials": 2,
+ "period": [
+  "2021-01-04",
+  "2024-12-31"
+ ],
+ "source": "ext/crypto_archive (raw five-minute bars and funding, 663 contracts)",
+ "run_date": "2026-12-31",
+ "universe": "crypto, USDT perpetuals on Binance, ended contracts included",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "The curve is one middle account of 2,000 drawn by lot in each of the three spans (2021 and 2022, 2023 and 2024, 2025 and 2026), results booked by day. Within a day such an account was 42% (May 2021) and 51% (October 2025) of the starting money below its peak.",
+  "The years to 2024 chose the rule; a handful of crashes made nearly all of their gain.",
+  "The stakes are fixed and not adjusted to gains and losses. The money lies ready the whole time and is credited no interest."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.988056234070717,
+ "total_sharpe": 2.1853092170165445,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "other_premia",
+ "result_doc": "docs/research/next-level/results/cr_low_bid_later/RESULT.md",
+ "holdout": {
+  "period": [
+   "2025-01-02",
+   "2026-11-30"
+  ],
+  "point": -0.6432151896917379,
+  "lo": -2.0285533231810224,
+  "hi": 0.8517707099699974,
+  "double_cost": -0.8560672860360862,
+  "excess_sharpe": -0.6432151896917379,
+  "total_sharpe": -0.38125935635868613,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2026-12-31",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it lost 5% a year in 2025 and 2026 with a loss of half the starting money on the way, and nothing was left before costs either."
+ }
+}

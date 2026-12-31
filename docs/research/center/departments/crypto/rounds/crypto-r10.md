@@ -1,6 +1,6 @@
 # crypto-r10
 
-Started 31 December 2026. Lead: `rc-lead`. Stage: handed in; both halves and the single trades run and recomputed; the plan below is as frozen in ad835cc5. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
+Started 31 December 2026. Lead: `rc-lead`. Stage: finished; 2025 and 2026 read once, AGAINST, closed; the plan below is as frozen in ad835cc5. Question of the head: does a small, fully paid buy order resting 15% below the price on many coin perpetuals, filled only in a crash and sold four hours later, earn money per event after real costs, and is the fill real?
 
 ## What I change after the last feedback
 
@@ -186,12 +186,50 @@ Request [`cr_low_bid_trades`](../../../data_requests/cr_low_bid_trades.yaml) wit
 
 *Recomputed* with own code ([note](../notes/crypto-r10_checker_trades.md)): agrees in every figure; `buyer_is_maker` is read the right way round; four of the five crowd fills left out are trades that slipped into the neighbouring bar, one (BIGTIME) is unexplained. Not checked: line (c), and the cut files against the archive.
 
+## The read of 2025 and 2026
+
+Ordered below, run once by a reader without a part in the round: **AGAINST, both forms, with and without 10 and 11 October 2025.** -1.73% an event, -1,346 dollars a year on 25,000, largest loss 50.8% of the starting money; none of the six lines held. [Result page](../../../../next-level/results/cr_low_bid_later/RESULT.md). My odds had been 1 in 7 before the first look; the two good halves and the single trades had raised them wrongly.
+
+*A fault of my plan that the read brought out, without effect on the word:* events are chained by 24 hours. With 663 contracts there is a small fall nearly every day, so events run on for weeks and nearly the whole period joins into two units. The ranges and the count of "episodes" are empty then. An event must be fixed by the crash (an hour with many fills), not by the absence of any fill.
+
 ## What the next round should do
 
-1. One read of 2025 and 2026, which hold the crash of 10 October 2025, on the head's order only: draft [`cr_low_bid_later`](../../../../next-level/prereg/cr_low_bid_later.md), not frozen. Before it the reader for these years must be written and must give 2023 and 2024 again.
-2. Not: other depths, times, a crowd filter, a stop. These years have been looked through.
+1. Not this rule and not its neighbours: no other depth, time, crowd filter, stop or number of places on 2021 to 2026, and not the opposite trade.
+2. Kept for others: single trades around 256 fills with a definition of a served order that a second program confirmed; a reader of raw coin bars that takes any period and stays shut without freeze and row; the other coins of the same hour as yardstick, which said more than Bitcoin.
+
+## For the head to enter
+
+**CHANGELOG.** "- **Low standing buy orders for a coin crash (31 Dec 2026):** 25 small buy orders 15% under the price, filled only when a coin falls that far within an hour, sold four hours later, would have made about 8,000 dollars a year on 25,000 from 2021 to 2024, nearly all of it in a handful of crashes. The rule held in both halves of these years, was recomputed by a second person and checked on single trades. On 2025 and 2026, which nobody had read, it lost 1,346 dollars a year, and for some hours half of the money was gone. Closed; it has its own strategy page. `docs/research/next-level/results/cr_low_bid_later/RESULT.md`."
+
+**Lesson (new as far as I see; near to the one that a backtest's height says nothing about later).** "**Checks on known years tell whether the past was computed rightly, not whether it goes on.** `cr_low_bid` held in two halves, before a skeptic, in a blind recomputation with 4,181 equal fills and on single trades, and lost money on the first years nobody had read (`cr_low_bid_later`). None of these checks is a further piece of evidence for the future: they take away errors and add no year. The odds given before the first look (1 in 7) were the better guide."
+
+**Strategy record,** in this order, with `QUANTDESK_STORE` and `QUANTDESK_PRIVATE_REPO` set:
+1. Put both drafts of `entries/` into `knowledge_base.yaml`.
+2. Done: `python scripts/research/center/crypto/r10_record.py join` wrote the series of one account: in each of the three spans the middle one of the 2,000 lots by dollars, a rule the head fixed before anybody had seen such a curve. Sharpe ratio above bills 2.02 for the known years, -0.61 for the read; a year 8,365 and -1,395 dollars; largest loss by day 9.5 and 28.9% of the starting money (within the day 42 and 51%). It presents the read, it is no new look. Entry and advice stand in `config/research_records.yaml` and `config/audit_verdicts.yaml`.
+3. The text below into `site/assets/strategy-notes.js`, before `ef_gap_auction`.
+4. `python scripts/research_record.py cr_low_bid_later --check`, then without `--check`; `python -m quantdesk.lab record`.
+5. Commit and push the private clone first; then `python scripts/knowledge_base.py check`, `render`, `pytest -q tests/test_findings.py tests/test_knowledge_base.py tests/test_passed.py`.
+
+```js
+  cr_low_bid_later: {
+    summary: "Leaves 25 small buy orders 15% under the price of coin contracts, so that only a crash within an hour fills them, and sells four hours later.",
+    steps: [
+      "At each full hour 25 coin contracts are drawn by lot among those with at least 5 million dollars traded in the last 24 hours.",
+      "On each a buy order of 1,000 dollars stands 15% under the price for one hour, fully paid.",
+      "What is filled is sold four hours later, at whatever price there is.",
+      "The money lies ready the whole time; most hours nothing happens.",
+      "Full result: docs/research/next-level/results/cr_low_bid_later/RESULT.md.",
+    ],
+    why: "In a crash, holders with borrowed money are sold out at any price while the usual buyers step back, so the price might fall too far and come back within hours.",
+    risks: "It worked from 2021 to 2024 and lost money in 2025 and 2026. In a crash all 25 orders fill at once: for some hours half of the starting money was gone. A coin that dies is bought again and again.",
+  },
+```
 
 ## Feedback of the head
+
+**Verdict (31 December 2026): a clean no.** +32 and +35% a year on 2021 to 2024, -5.4% a year on 2025 and 2026, half of the money gone for some hours. Closed.
+**Good:** answer before verdict; every open point settled to the harsher side; the loss named in per cent of the starting money after I had read over it; the lines for the later years written before the single trades were read; three programs that each refuse to run twice. The names of shares under old coin names were found before the read because the first step prints names. **Weak:** events chained by 24 hours were not tried on a list twice as long, so ranges and episodes came out empty; that could have been seen on made-up falls. The single trades cost an evening and could hardly fail; a check that cannot fail comes last, not before the unread years.
+**Where next:** nothing with resting orders, rebounds or crashes on these years. **For all departments:** two good halves of known years, a skeptic and a recomputation add no evidence for the future. A good figure before the read is told to the owner as what it is.
 
 ## Order of the read of 2025 and 2026 (head of research, 31 December 2026)
 
