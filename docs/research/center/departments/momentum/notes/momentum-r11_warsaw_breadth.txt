@@ -1,0 +1,25 @@
+
+2011: 438 shares read, turnover 250.4 bn PLN, shares of turnover add to 99.1%, dollar at 2.97 PLN
+  largest 20 hold 81% of turnover, largest 40 90%
+  over 1.00 m dollars a day:  37 shares, middle spread 32 bp, dearest tenth over 67 bp
+  over 0.50 m dollars a day:  52 shares, middle spread 41 bp, dearest tenth over 115 bp
+  over 0.25 m dollars a day:  83 shares, middle spread 64 bp, dearest tenth over 121 bp
+  over 0.10 m dollars a day: 125 shares, middle spread 87 bp, dearest tenth over 182 bp
+  share number 100 trades 0.16 m dollars a day, spread 165 bp
+
+2016: 505 shares read, turnover 189.4 bn PLN, shares of turnover add to 99.9%, dollar at 3.94 PLN
+  largest 20 hold 81% of turnover, largest 40 91%
+  over 1.00 m dollars a day:  28 shares, middle spread 19 bp, dearest tenth over 29 bp
+  over 0.50 m dollars a day:  37 shares, middle spread 20 bp, dearest tenth over 41 bp
+  over 0.25 m dollars a day:  53 shares, middle spread 28 bp, dearest tenth over 79 bp
+  over 0.10 m dollars a day:  97 shares, middle spread 53 bp, dearest tenth over 105 bp
+  share number 100 trades 0.09 m dollars a day, spread 66 bp
+
+2021: 448 shares read, turnover 313.3 bn PLN, shares of turnover add to 99.8%, dollar at 3.86 PLN
+  largest 20 hold 79% of turnover, largest 40 90%
+  over 1.00 m dollars a day:  37 shares, middle spread 17 bp, dearest tenth over 40 bp
+  over 0.50 m dollars a day:  56 shares, middle spread 26 bp, dearest tenth over 58 bp
+  over 0.25 m dollars a day:  76 shares, middle spread 35 bp, dearest tenth over 76 bp
+  over 0.10 m dollars a day: 119 shares, middle spread 56 bp, dearest tenth over 111 bp
+  share number 100 trades 0.15 m dollars a day, spread 56 bp
+  if every share had grown like the whole market to 2025 (times 1.50, dollar at 3.76): 50 shares over a million, 66 over half a million

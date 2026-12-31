@@ -13306,3 +13306,141 @@ entries:
   links:
     code: scripts/research/center/events_flow/r09_learn.py
     result: docs/research/center/departments/events_flow/rounds/events_flow-r09.md
+
+- id: ca_merit_map
+  title: Map - on which ground do simple rules that ranked well in one year rank well in later years
+  family: factor_themes
+  group: followups
+  status: exploratory
+  asset_class: shares by country, US industries, country markets, currencies, goods futures; US funds and coins beside
+  horizon: rules held a month, merit by year, compared over one to fifteen years
+  period: 1991-01-01 to 2021-12-31
+  tested_on: '2027-01-01'
+  idea: >-
+    Before anybody digs for a rule on a ground, measure whether a good past means anything there: 23 published price rules in six families, the same on nine grounds, their order in one year against their order in later ones. A map, no strategy.
+  idea_source: Forum of 31 December 2026, method 3; nearest published work Gupta and Kelly 2019, Ilmanen and others 2021, Jacobs and Mueller 2020 (abstracts and search summaries)
+  reason: Where the order of rules does not last, neither a search nor learning from the past can help.
+  data: ext/jkp (published factors by country), ext/french, ext/fx_rates, ext/bis_policy_rates, ext/futures_proxies, ext/sharadar (funds; turnover of rules on shares), saved cells of crypto_map
+  data_read:
+  - 23 price rules on five share grounds, industries, countries, currencies, goods futures | 1991-01 to 2021-12 | the one look; US shares and industries from 1931
+  - 13 published themes in 15 countries | 1991-01 to 2021-12 | beside, before cost
+  - 23 price rules on US funds with the closed ones | 2006-01 to 2021-12 | beside
+  - saved cells of crypto_map by year | 2021 to 2024 | beside, no new return
+  locked_read: none
+  benchmark: the same tables with the sign of each year drawn by lot, and with the years in random order
+  headline:
+    value: 0.3
+    metric: rank link between the order of nine grounds in 1991-2005 and in 2006-2021 (0.5 needed)
+  plain: >-
+    We asked where trading rules that did well in one year also do well later. The order of rules carries over only a little anywhere, and the markets could not be told apart. So the map names no market to dig in.
+  result: >-
+    Dead by both rules fixed beforehand: grounds differ 26 in 100 (at most 10), halves 0.30 (0.5 needed). Links over one to five years (0 none, 1 same order): US industries 0.14, Europe 0.13, Asia 0.07, Canada and Australia 0.07, all beyond chance at 1 in 100; US shares 0.07 (2.2 in 100), currencies 0.05, countries 0.04, Japan and goods 0.01.
+    US shares since 2006 alone 0.11, error 0.09, 1.8 in 100: not shown. In true yearly Sharpe ratios a lasting link of 0.05 is a spread of 0.25 between rules, 0.12 one of 0.4. Mostly a level; only Europe shows a part that fades, within about a year.
+    The third with the best five years earned 0.21 to 0.37 a year on four grounds after the plan's cost; with two more points for the short side 0.13, 0.01 and 0.06 on the three share grounds, no better than the rules that trade least.
+  verdict: >-
+    No order of grounds, no direction. We could not tell the grounds apart; that is not proof that they are alike (true differences as large as those seen are found in 36 of 100 made-up worlds). Nowhere is it shown that following the best past can be collected. US shares since 2006 cannot be decided with sixteen years.
+  failure_class: low_power
+  trials: 1
+  reopen_if: >-
+    A list with many more unlike rules than six families on the same grounds. Not with another measure or other years on this list.
+  notes: >-
+    The rules are published winners: the link stays after the authors' years on four grounds, but the height of merit is flattered (US shares 0.78 a year inside, 0.35 after). Share returns are published ones without a day of lag. Costs outside the US and turnover there are assumptions.
+    Blind recomputation: Europe agrees; goods futures lost 2.3% of daily returns by a fault of the program (link 0.02 instead of 0.01), countries 0.4%, not repaired; the verdict does not hang on goods. Coins (0.61 over 2021 to 2024, before cost) cannot be compared: four years, other rules, other unit.
+  sources:
+  - docs/research/center/departments/cross_asset/rounds/cross_asset-r09.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_result.json
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_us_since_2006.json
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_worlds.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_worlds_16_years.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_checker.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r09_skeptic.md
+  links:
+    code: scripts/research/center/cross_asset/r09_map.py
+    result: docs/research/center/departments/cross_asset/rounds/cross_asset-r09.md
+
+- id: ma_pool_house
+  title: Holding the pool that takes the other side of all traders on a coin exchange, short the coins in it (bill only)
+  family: carry
+  group: followups
+  status: exploratory
+  asset_class: coins, pools of perpetual exchanges
+  horizon: months
+  period: 2023-10-01 to 2024-12-31
+  tested_on: '2027-01-01'
+  idea: Put two thirds of the money into the pool of GMX version 2, short its coins on Binance with the rest as margin, collect the fees and the traders' losses.
+  idea_source: The head's direction for masters-r10, after ma_gmx_follow and ma_gmx_against
+  reason: Private traders with borrowed money pay to open, hold and be closed by force.
+  data: ext/ma_gmx_accounts (all position changes), ext/crypto_archive (Binance prices and funding); ext/ma_pool_house (exact fees and size of the pools)
+  data_read:
+  - ext/ma_gmx_accounts and ext/crypto_archive | 2023-08-01 to 2024-12-31 | bill by quarter, no curve
+  - ext/ma_pool_house | 2023-10-01 to 2024-12-31 | bill by quarter, no curve
+  locked_read: none; 2025 and 2026 unopened
+  benchmark: T-bills plus 4 points a year, after costs and 3 points a year for total loss; the plain funding trade
+  headline:
+    value: 6.3
+    metric: points a year above T-bills in 2024 after costs and 3 points for total loss, middle reading of the bill with exact fees (no interval; 3.3 without a pay-out that ended in August 2024)
+  plain: By a bill, not a test, owning the pool that takes the other side of coin traders beat T-bills by 9 points in 2024, 6 after a charge for theft. A pay-out that has ended made half of it, and the year was a good one.
+  result: >-
+    On 75 billion dollars traded the traders lost 17 million before fees, about as much as they paid above Binance's price: at fair prices they were even. Fees and the pay-out of the pot of price impact were 16.6% of the pool in 2024, 4.5 of it the pot, which stopped on 21 August 2024.
+    With the funding of 2022 and 2023 the bill gives 3.9, without the pot about 1. Two to three of about 17 pools lost a quarter or more in one event in 59 pool-years, all in 2025 and 2026.
+  verdict: >-
+    Closed at the bill, no curve. The bill for 2024 passed the line of 4 points fixed before (6.3), so the plan of one look went to the head; he refused it, because no outcome would have changed what follows: 3 of the 6.3 points came from a pay-out that ended in August 2024, without it the rich year stays under the line (3.3) and a calm one leaves about 1.
+  failure_class: decay
+  trials: 4
+  reopen_if: GMX or a like exchange pays its price impact (or a like sum) to the pool again, or published fees of a calm year without it reach 15% of the pool. Then the plan of the one look on the round page is ready.
+  notes: Recomputed by the skeptic with own code, same sums. A second pool (JLP) is not billed; what traders win beyond a hedge is unknown.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r10.md
+  - docs/research/center/departments/masters/notes/masters-r10_pools.md
+  - docs/research/center/departments/masters/notes/masters-r10_bill.txt
+  - docs/research/center/departments/masters/notes/masters-r10_store.txt
+  - docs/research/center/departments/masters/notes/masters-r10_exact.txt
+  - docs/research/next-level/data/ma_pool_house.md
+  - docs/research/center/departments/masters/notes/masters-r10_skeptic.md
+  config: config/research/ma_pool_house.yaml
+  links:
+    code: scripts/research/center/masters/r10_bill.py
+    result: docs/research/center/departments/masters/rounds/masters-r10.md
+
+- id: mo_foreign_exchange
+  title: 'Count: is there a foreign share market whose own files we may use, large and cheap enough to trade?'
+  family: momentum
+  group: followups
+  status: exploratory
+  asset_class: foreign shares (Brazil, India, Warsaw, Tel Aviv, Euronext, Nordics, Istanbul, Johannesburg, Bangkok, Jakarta, Santiago, Mexico)
+  horizon: not set
+  period: 2011, 2016 and 2021 (Warsaw, yearly totals)
+  tested_on: '2027-01-01'
+  idea: >-
+    Take all shares of one foreign exchange, with those that vanished, and judge some 20 to 30 simple rules together against chance. First step: which exchange's own files may be read by a program and stored, and is the market broad and cheap enough?
+  idea_source: forum of 31 December 2026, critic, method 2; head of research, 1 January 2027
+  reason: Markets with few trading programs may still pay for simple rules. An assumption, not tested here.
+  data: yearly statistics bulletins of the Warsaw Stock Exchange (PDF, turnover and average spread of each share); terms and robots.txt of thirteen exchanges
+  data_read:
+  - turnover and spread of each Warsaw share by year | 2011, 2016, 2021 | count, no return
+  - 'left unread: every price file of every exchange | - | not opened'
+  locked_read: none
+  benchmark: none, a count (asked were 100 shares over a million dollars a day and a round trip of at most 0.6%)
+  headline:
+    value: 37
+    lo: null
+    hi: null
+    metric: Warsaw shares trading over a million dollars a day in 2021 (28 in 2016, 37 in 2011; 100 were asked)
+  plain: >-
+    We looked for a foreign share market with free price files we may use. Brazil, India and most others bar programs. Warsaw does not, but only about 40 shares there trade enough. No return was computed.
+  result: >-
+    Of thirteen exchanges ten bar or refuse programs (Brazil on the page of the files itself), two have terms that could not be read, one is silent (Warsaw). There 37 shares traded over a million dollars a day in 2021, 56 over half a million, 119 over 100,000; about 50 over a million in 2025 if all grew like the
+    market (estimated). Middle spread 17 bp for the 37 and 56 bp for the 119; with a usual commission of 0.29% a side (search summary) a round trip costs 75 and 114 bp.
+  verdict: No market passes. Closed before any price file was opened or any return computed. Says nothing on whether simple rules pay abroad.
+  failure_class: not_testable
+  trials: 1
+  reopen_if: An exchange gives written permission to read its files by program, or prices of a foreign market with its vanished companies are bought.
+  notes: >-
+    Korea was not asked. One broker is said to ask no commission in Warsaw up to a monthly limit (search summary); then cost would pass and breadth would not. Vanished shares and marks for splits in Warsaw's day files stay unchecked.
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r11.md
+  - docs/research/center/departments/momentum/notes/momentum-r11_exchanges.md
+  - docs/research/center/departments/momentum/notes/momentum-r11_warsaw_breadth.txt
+  links:
+    code: scripts/research/center/momentum/r11_breadth.py
+    result: docs/research/center/departments/momentum/rounds/momentum-r11.md

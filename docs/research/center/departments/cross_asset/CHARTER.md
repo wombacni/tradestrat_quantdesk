@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 9 (head, 1 January 2027): no direction comes from the map.** Nine grounds could not be told apart (`ca_merit_map`). The department rests until the head writes a new direction.
+
 **Round 9 (head, 1 January 2027, after midnight): where does merit last?** Point 4 of the [forum's decision](../../forum-2026-12-31/DECISION.md), method 3 of the learner (`3_learning_systems.md`). A map for the search, no strategy.
 
 1. **The question.** Do simple rules that ranked well on a ground in one year rank well there in later years? Counted by the learner from saved tables: coins 0.3 from year to year, cells of US shares about 0. Never asked for grounds with long files.

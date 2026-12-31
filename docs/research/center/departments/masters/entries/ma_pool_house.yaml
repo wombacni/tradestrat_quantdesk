@@ -1,0 +1,43 @@
+id: ma_pool_house
+title: Holding the pool that takes the other side of all traders on a coin exchange, short the coins in it (bill only)
+family: carry
+group: followups
+status: exploratory
+asset_class: coins, pools of perpetual exchanges
+horizon: months
+period: 2023-10-01 to 2024-12-31
+tested_on: '2027-01-01'
+idea: Put two thirds of the money into the pool of GMX version 2, short its coins on Binance with the rest as margin, collect the fees and the traders' losses.
+idea_source: The head's direction for masters-r10, after ma_gmx_follow and ma_gmx_against
+reason: Private traders with borrowed money pay to open, hold and be closed by force.
+data: ext/ma_gmx_accounts (all position changes), ext/crypto_archive (Binance prices and funding); ext/ma_pool_house (exact fees and size of the pools)
+data_read:
+- ext/ma_gmx_accounts and ext/crypto_archive | 2023-08-01 to 2024-12-31 | bill by quarter, no curve
+- ext/ma_pool_house | 2023-10-01 to 2024-12-31 | bill by quarter, no curve
+locked_read: none; 2025 and 2026 unopened
+benchmark: T-bills plus 4 points a year, after costs and 3 points a year for total loss; the plain funding trade
+headline:
+  value: 6.3
+  metric: points a year above T-bills in 2024 after costs and 3 points for total loss, middle reading of the bill with exact fees (no interval; 3.3 without a pay-out that ended in August 2024)
+plain: By a bill, not a test, owning the pool that takes the other side of coin traders beat T-bills by 9 points in 2024, 6 after a charge for theft. A pay-out that has ended made half of it, and the year was a good one.
+result: >-
+  On 75 billion dollars traded the traders lost 17 million before fees, about as much as they paid above Binance's price: at fair prices they were even. Fees and the pay-out of the pot of price impact were 16.6% of the pool in 2024, 4.5 of it the pot, which stopped on 21 August 2024.
+  With the funding of 2022 and 2023 the bill gives 3.9, without the pot about 1. Two to three of about 17 pools lost a quarter or more in one event in 59 pool-years, all in 2025 and 2026.
+verdict: >-
+  Closed at the bill, no curve. The bill for 2024 passed the line of 4 points fixed before (6.3), so the plan of one look went to the head; he refused it, because no outcome would have changed what follows: 3 of the 6.3 points came from a pay-out that ended in August 2024, without it the rich year stays under the line (3.3) and a calm one leaves about 1.
+failure_class: decay
+trials: 4
+reopen_if: GMX or a like exchange pays its price impact (or a like sum) to the pool again, or published fees of a calm year without it reach 15% of the pool. Then the plan of the one look on the round page is ready.
+notes: Recomputed by the skeptic with own code, same sums. A second pool (JLP) is not billed; what traders win beyond a hedge is unknown.
+sources:
+- docs/research/center/departments/masters/rounds/masters-r10.md
+- docs/research/center/departments/masters/notes/masters-r10_pools.md
+- docs/research/center/departments/masters/notes/masters-r10_bill.txt
+- docs/research/center/departments/masters/notes/masters-r10_store.txt
+- docs/research/center/departments/masters/notes/masters-r10_exact.txt
+- docs/research/next-level/data/ma_pool_house.md
+- docs/research/center/departments/masters/notes/masters-r10_skeptic.md
+config: config/research/ma_pool_house.yaml
+links:
+  code: scripts/research/center/masters/r10_bill.py
+  result: docs/research/center/departments/masters/rounds/masters-r10.md

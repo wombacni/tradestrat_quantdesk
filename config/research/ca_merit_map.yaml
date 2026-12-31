@@ -1,0 +1,58 @@
+# Settings of docs/research/center/departments/cross_asset/rounds/cross_asset-r09.md. A map, no strategy.
+end: "2021-12-31"                   # nothing later is loaded
+years: [1991, 2021]                 # the years all nine grounds share
+halves: [[1991, 2005], [2006, 2021]]
+long_years: [1931, 2021]            # beside, for grounds with older files
+near: [1, 2, 3, 4, 5]               # distances of the headline, years
+far: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+rules:                              # name as in ext/jkp: [family, sign in the source]
+  ret_3_1: [strength, 1]
+  ret_6_1: [strength, 1]
+  ret_12_1: [strength, 1]
+  ret_12_7: [strength, 1]
+  prc_highprc_252d: [strength, 1]
+  ret_1_0: [last_month, -1]
+  ret_60_12: [long_losers, -1]
+  seas_2_5na: [long_losers, -1]
+  seas_6_10na: [long_losers, -1]
+  beta_60m: [calm, -1]
+  betadown_252d: [calm, -1]
+  rvol_21d: [calm, -1]
+  ivol_capm_21d: [calm, -1]
+  ivol_capm_252d: [calm, -1]
+  rmax1_21d: [calm, -1]
+  rmax5_21d: [calm, -1]
+  rskew_21d: [lopsided, -1]
+  iskew_capm_21d: [lopsided, -1]
+  coskew_21d: [lopsided, -1]
+  rmax5_rvol_21d: [lopsided, -1]
+  seas_1_1an: [same_month, 1]
+  seas_2_5an: [same_month, 1]
+  seas_6_10an: [same_month, 1]
+themes: [accruals, debt_issuance, investment, low_leverage, low_risk, momentum, profit_growth, profitability, quality,
+         seasonality, short_term_reversal, size, value]
+build: {parts: 3, least_members: 9, vol_days: 252, least_days: 200}
+merit: {window: 36, least: 24, clip: 4.0, least_months: 10}
+follow: {years: 5, least: 3}
+error: {block: 5, draws: 2000, shuffles: 2000, seed: 20270101}
+# cost: basis points for each unit bought or sold, today's level for the whole past; bill: loan fee and rolls, points a year
+grounds:
+  shares_us: {kind: jkp, places: [usa], cost: 10, bill: 1.0}
+  shares_japan: {kind: jkp, places: [jpn], cost: 15, bill: 1.0}
+  shares_europe: {kind: jkp, places: [gbr, deu, fra, ita], cost: 15, bill: 1.0}
+  shares_canada_australia: {kind: jkp, places: [can, aus], cost: 15, bill: 1.0}
+  shares_asia: {kind: jkp, places: [hkg, kor, twn, ind, mys, sgp, tha], cost: 30, bill: 1.0}
+  industries_us: {kind: industries, cost: 5, bill: 0.5}
+  countries: {kind: countries, cost: 8, bill: 0.5, least_stocks: 20, cut: 0.25,
+    list: [aus, aut, bel, can, che, deu, dnk, esp, fin, fra, gbr, hkg, irl, ita, jpn, nld, nor, nzl, prt, sgp, swe]}
+  currencies: {kind: currencies, cost: 2, bill: 0.0, least_vol: 0.03,
+    list: {AUD: [DEXUSAL, 1, AU], CAD: [DEXCAUS, -1, CA], GBP: [DEXUSUK, 1, GB], JPY: [DEXJPUS, -1, JP], KRW: [DEXKOUS, -1, KR],
+           MYR: [DEXMAUS, -1, MY], MXN: [DEXMXUS, -1, MX], NOK: [DEXNOUS, -1, "NO"], NZD: [DEXUSNZ, 1, NZ], SEK: [DEXSDUS, -1, SE],
+           CHF: [DEXSZUS, -1, CH], THB: [DEXTHUS, -1, TH], ZAR: [DEXSFUS, -1, ZA], INR: [DEXINUS, -1, IN], BRL: [DEXBZUS, -1, BR]}}
+  goods_futures: {kind: futures, cost: 5, bill: 1.0, cut: 0.25,
+    list: [OJ, SOYOIL, SUGAR11, COTTON2, COCOA, OATIES, SOYMEAL, LIVECOW, CORN, WHEAT, LEANHOG, FEEDCOW, CANOLA, SOYBEAN, RICE,
+           REDWHEAT, MILK, SILVER, PLAT, GOLD, PALLAD, COPPER, HEATOIL, GASOILINE, GASOIL, CRUDE_W, BRENT_W, GAS_US]}
+  funds_us: {kind: funds, cost: 5, bill: 1.0, beside: true, dollars: 5000000, least_vol: 0.03, cut: 0.5,
+    not_named: [ULTRA, 2X, 3X, 1.5X, 1.25X, BEAR, SHORT, INVERSE, LEVERAGED, DAILY, VIX, ULTRAPRO]}
+turnover: {from: "2016-06-01", start: "2006-01-01", dollars: 1000000}
+coins: {file: docs/research/next-level/results/crypto_map/tests.csv, years: [2021, 2024]}

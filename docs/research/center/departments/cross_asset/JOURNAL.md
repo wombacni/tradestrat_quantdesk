@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**`cross_asset-r09`, stage `testing`, result handed in (1 January 2027). Waits for the head; nothing runs.**
+`ca_merit_map`, one look on commit 02adc95b: **MAP DEAD** (grounds differ 26 in 100, halves 0.30), no direction. Skeptic "stands with these limits"; checker: Europe agrees, goods futures show a fault of the program (returns of dropped weekend rows are lost), verdict unchanged.
+Page from "Results" on; draft entry `entries/ca_merit_map.yaml`; tables of merit in the store, `nl_results/ca_merit_map/run`; code `r09_*.py`, `check_r09.py`, `skeptic_r09.py`.
+**For the head:** entry into the knowledge base, card to `tested` with `kb: ca_merit_map`, stage, close. To decide: is the build to be repaired (`r09_build.goods`, `countries`: carry the returns of dropped rows on)? The look was not repeated. Never run `r09_map.py run` again without his word.
+
+Before that (round 8):
+
 **`cross_asset-r08`, stage `testing`, result handed in (31 Dec 2026). Waits for the head; nothing runs.**
 `ca_pay_day`: one look on October 2019 to 2021, run once on commit 04a568f5: MISS, all six rules, -0.4 bp after cost (error 7.6). Checker agrees, skeptic "stands with these limits". Page from "Result of the look" on; draft entry `entries/ca_pay_day.yaml`; card stands at `in_test`.
 **For the head:** entry into the knowledge base, card to `tested` with `kb: ca_pay_day`, `eatonvance.com` is on the closed list, close. 2022 to 2026 unread. Never run `pay_day.py run` again.

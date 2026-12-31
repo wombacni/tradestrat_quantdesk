@@ -469,5 +469,25 @@ rounds:
   closed: '2026-12-31T23:01:41+00:00'
 - id: cross_asset-r09
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2026-12-31T23:01:15+00:00'
+  outcome: not_decidable
+  feedback: '23 published rules on nine grounds, 1991 to 2021: the order of one year carries over a little (0.01
+    to 0.14), the grounds cannot be told apart, US shares since 2006 too short; no direction.'
+  closed: '2026-12-31T23:36:09+00:00'
+- id: masters-r10
+  department: masters
+  stage: closed
+  started: '2026-12-31T23:11:52+00:00'
+  outcome: useful_negative
+  feedback: 'Owning GMX''s pool, hedged: 6.3 points a year above bills in 2024 after a charge for total loss, by
+    a bill; 3.3 without a pay-out that has ended, about 1 in a calm year; closed without a curve.'
+  closed: '2026-12-31T23:48:42+00:00'
+- id: momentum-r11
+  department: momentum
+  stage: closed
+  started: '2026-12-31T23:37:07+00:00'
+  outcome: useful_negative
+  feedback: 'Files of foreign exchanges: ten of thirteen bar or refuse programs, Warsaw is open and has 37 shares
+    over a million dollars a day; closed before any price file.'
+  closed: '2026-12-31T23:50:02+00:00'

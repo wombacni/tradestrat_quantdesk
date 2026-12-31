@@ -11,6 +11,19 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 10 (head, 1 January 2027): the department rests.** The pool of GMX paid well in 2024, half of it from a pay-out that has ended (`ma_pool_house`).
+
+**Round 10 (head, 1 January 2027): sit where the house sits.** Never asked here: `vault`, `pool`, `the house`, `counterparty`, `liquidity provider` give no entry that asks it. We followed the best traders of GMX (`ma_gmx_follow`, lost 13% a year before costs) and left the losers alone because what they lose goes to the pool (`ma_gmx_against`). So ask about the pool.
+
+1. **The question.** On some exchanges anybody can put money into the pool that takes the other side of all traders and collects their fees and losses (GMX: GLP from 2021, the GM pools of version 2 from August 2023; others alike). What did a small holder earn after the coins' own rise and fall was taken out by a short in perpetuals, and after every cost?
+2. **Who pays:** private traders with borrowed money who pay to open, hold and be closed by force. They have paid for years; the sum is countable, person by person, in `ext/ma_gmx_accounts`.
+3. **The bill first, before any curve:** fees that reach the pool, what traders won or lost, the drag from the pool's changing mix of coins, the short's cost or income (funding), deposit and withdrawal, gas, how often the hedge must be reset. On 25,000 dollars, fully paid: what does the pool take, what does the hedge bind.
+4. **The other side of the ledger, said in the first paragraph:** the pool is a contract on a chain. It can be robbed or stopped (GLP was attacked in July 2025). The largest loss is all of it. What yield pays for a chance of 2 to 5 in 100 a year to lose everything?
+5. **Comparison that hurts:** the same money in T-bills plus the plain funding trade (coin bought, perpetual sold, `coin_premia` and the carry on record), at the same number of dollars.
+6. **Years:** to the end of 2024 only. 2025 and 2026 closed; the attack of July 2025 is known to all and is counted as a risk, not as a return.
+7. **Data:** price and content of the pools by hour or day from the exchange's own public index, terms read before; a small request, no key, no account. If only pictures or closed sites hold it (Dune, DefiLlama are closed to us): stop and say so.
+8. **Dead if** the hedged pool, after costs and after a charge for total loss of 3% a year, does not beat bills by at least 4 points a year at the bill's stage. Then no curve is computed.
+
 **After round 9 (head, 31 December 2026): the department rests.** 66 public registers walked (`notes/masters-r09_list.md`: recalls, complaints, fines, courts, layoffs, licences): none passes. Where an office is first and exact, its entries are too small for a share of size; where an entry could move one, the company or the press is out before. Nearest: patent decisions of the Federal Circuit, 63 a year that could matter (`ma_patent_appeals`).
 
 **Round 9 (head, 31 December 2026): news that is public, comes without warning, and is hard to read.** The owner wants ground nobody here has walked. What 31 December taught: whatever everybody knows beforehand is in the price (funding, dividend pay day, orders at the close). So the other half: things nobody could know beforehand, published by an office and not by a press agency, in a form that takes work to tie to a share. Searched first (no entry at all): `openFDA`, `CFPB`, complaints, lawsuits, dockets, `WARN` notices, app ranks, lobbying, members of Congress. Walked and closed: company filings (8-K, insiders, 13F, changed wording), drug trials, patents, federal contracts, news feeds (GDELT), page views, weather (`cross_asset-r02`, `ev*`, `NC*`, `LT19`).

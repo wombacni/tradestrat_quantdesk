@@ -1,0 +1,13 @@
+id: ca_merit_map
+department: cross_asset
+title: Map - on which ground do simple rules that ranked well in one year rank well in later years
+thesis: No strategy. 23 published price rules on nine grounds, 1991 to 2021; link of their yearly merit over one to five years, before and after cost, level told apart from merit that fades.
+who_pays: Nobody; it saves rounds on ground where a good past means nothing.
+source: Forum of 31 December 2026, method 3; Gupta and Kelly 2019, Ilmanen and others 2021, Jacobs and Mueller 2020 (abstracts and search summaries).
+nearest: [ml_setting_persistence, x_factor_themes_other, x_factor_theme_quality, x_rebuilt_books]
+new: The desk asked of single rules whether they last, never of grounds; same list on each, families counting once, shuffled years as control.
+data: ext/jkp, ext/french, ext/fx_rates, ext/bis_policy_rates, ext/futures_proxies, ext/sharadar (funds), to 2021; saved cells of crypto_map to 2024. Sees a level of merits spread by 0.4 in 78 to 92 of 100 cases, one that halves in two years in 30 to 50.
+status: tested
+decision: "Head, 1 January 2027 (charter, Round 9): a map for the search, no strategy; no rule of the map becomes a card by its own height."
+kb: ca_merit_map
+date: 2027-01-01

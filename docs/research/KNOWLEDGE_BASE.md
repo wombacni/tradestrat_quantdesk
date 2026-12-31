@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 86 | 4 |
+| Pre-registered follow-up tests | 89 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **329** | **5** |
+| **All entries** | **332** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -417,7 +417,7 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 23 | 9 | 1 | 10 | 1 | 47 |
+| Momentum (stocks and funds ranked on past return) | 3 | 23 | 10 | 1 | 10 | 1 | 48 |
 | Trend (long or cash on an asset's own trend) | 1 | 7 | 5 | 1 | 2 |  | 16 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
@@ -433,8 +433,8 @@ Counts:
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 4 | 3 |  | 1 |  | 8 |
-| Carry |  |  | 4 |  | 3 |  | 7 |
-| Stock selection on fundamentals and published signals |  | 7 | 7 | 1 | 21 |  | 36 |
+| Carry |  |  | 5 |  | 3 |  | 8 |
+| Stock selection on fundamentals and published signals |  | 7 | 8 | 1 | 21 |  | 37 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
 | Machine learning |  | 9 | 4 |  | 2 |  | 15 |
@@ -487,6 +487,7 @@ sentences, intervals and sources are in the data file.
 | `ndx_leaders_d2` | Rerun of ndx_leaders on the bought prices with the companies that vanished, Nasdaq-100 an… | pre-registered test | 1.33 [-1.92, 4.62] points a year, 2007-03-02 to 2018-02-01, all companies less the old data | Stands, higher within chance, on the Nasdaq-100; stands and trails SPY on S&P 500 members. That missing compa… | the sample cannot decide |
 | `slope_rank_d2` | Rerun of slope_rank on the bought prices with the companies that vanished | pre-registered test | 0.97 [-0.63, 2.57] points a year, 2002-01-03 to 2018-12-31, all companies less the old data | Stands; that missing companies flattered it is refuted (their own effect +1.3, -0.3 to 2.8). The falsifier me… | a simpler rule does as well |
 | `reruns_wave3` | Reruns on better data, wave 3: seven momentum records on the bought prices with the compa… | pre-registered test | Full data less old, points a year: five names S&P 500 -3.3 and Nasdaq-100 -3.7 (weaker, both within chance), mom_div -0.9, ndx_leaders +1.3 (0.0 on t… | Two of seven records weaker, five stand, none flattered beyond chance; that missing companies flattered them… | the sample cannot decide |
+| `mo_foreign_exchange` | Count: is there a foreign share market whose own files we may use, large and cheap enough… | exploratory | 37.00 Warsaw shares trading over a million dollars a day in 2021 (28 in 2016, 37 in 2011; 100 were asked) | No market passes. Closed before any price file was opened or any return computed. Says nothing on whether sim… | data or market access missing |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
 
@@ -740,6 +741,7 @@ Considered and never tested: Country-only composite (value + momentum + yield, 1
 | `x_treasury_curve_carry` | Treasury curve carry: hold IEF only when the curve slopes up (review team E) | exploratory | IEF when the curve is upward: Sharpe 0.52, against 0.56 for holding IEF. | not worth it | the return is the benchmark's |
 | `x_futures_eight_signals` | Eight published signals on 57 futures held together: carry, momentum, basis momentum, ske… | exploratory | Half and half 1.10 net in 2000 to 2012 and 0.42 (t 1.2) in 2013 to 2021. The seven neutral signals 0.71 and 0.00, before costs 0.93 and 0.28; trend 0… | Screened, no tier. Dropped; the premia between markets faded, trend is what is left | faded after the first sample |
 | `x_coin_venues` | Funding between Binance and Bybit, long the cheaper perpetual and short the dearer | exploratory | Entry at 30%, 7 days: Sharpe 4.0 and 4.0% a year on the money, 10.8% in 2021, 0.7%, 0.5% and 4.1% after. At double costs 1.5. Lower entry thresholds… | Screened, no tier. Shelved; nearly nothing in calm years, below T-bills on the margin in three of four years | faded after the first sample |
+| `ma_pool_house` | Holding the pool that takes the other side of all traders on a coin exchange, short the c… | exploratory | 6.30 points a year above T-bills in 2024 after costs and 3 points for total loss, middle reading of the bill with exact fees (no interval; 3.3 without a pay-out that ended in August 2024) | Closed at the bill, no curve. The bill for 2024 passed the line of 4 points fixed before (6.3), so the plan o… | faded after the first sample |
 
 Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/TLT versus bills) (`idea_t04`: reserve); Currency carry and dollar carry through ETFs (`idea_t05`: reject); Commodity term-structure carry, and roll-optimised ETFs (`idea_t06`: reject).
 
@@ -762,6 +764,7 @@ Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/
 | `ef_results_fall_short` | Short sale of stocks down a tenth on bad results, with a waiting order | exploratory | 31.10 [-3.60, 65.80] return a signal after 7 bp of cost, a signal not filled counts as zero, bp | Dropped: three of six conditions fixed before the run were missed (31 a signal against 50, 21 by day against… | needed a price nobody could trade at |
 | `ef_deal_pins` | Takeover targets recognised from price and volume alone, held to the payment | exploratory | 0.42 [-0.03, 0.87] form A, gain a month over T-bills after costs on the whole account, % | Not dropped, not shown: all five conditions fixed before the run were met, the Sharpe ratio of 0.75 asked for… | the sample cannot decide |
 | `ml_signal_crowd` | Published US stock signals joined into one book, each counted from the year after its pap… | exploratory | Before costs, 2005 to 2021: 1.7% a year at 2.4% swing, Sharpe ratio 0.73 (a day later 0.62; 95% range with blocks of six months 0.02 to 1.22), 0.79 a… | Screened, no tier. Closed at the first gate by a table fixed before the figures. Form A was rebuilt by a seco… | costs take it |
+| `ca_merit_map` | Map - on which ground do simple rules that ranked well in one year rank well in later yea… | exploratory | 0.30 rank link between the order of nine grounds in 1991-2005 and in 2006-2021 (0.5 needed) | No order of grounds, no direction. We could not tell the grounds apart; that is not proof that they are alike… | the sample cannot decide |
 
 Considered and never tested: Country value or long-term reversal alone (CAPE, 5-year losers) (`idea_x4_03`: reject); Long-term reversal across industries (`idea_x4_04`: reject); Global small value and profitability through ETFs (`idea_x4_09`: reserve); Quality-screened small caps (S&P 600 against Russell 2000) (`idea_x4_10`: reserve); Low risk within countries or sectors through minimum-volatility ETFs (`idea_x4_11`: reject); Equal weight against cap weight (`idea_x4_12`: reject); ETF form (equal mix of factor ETFs, optionally hedged) (`idea_x2_03`: reject); Betting against beta / defensive equity in ETF form (`idea_w2_14`: reject); Earnings-announcement premium (`idea_w4_02`: reject); Post-earnings-announcement drift in large caps (`idea_w4_01`: reject); Composite long, market hedged (`idea_x2_02`: reject); Buy the premia in a wrapper (funds or ETFs) (`idea_x1_03`: reject); Spin-offs, splits, special dividends, dividend month, ex-dividend (`idea_w4_08`: reject); Dividend and dividend-growth strategies (`idea_x4_13`: reject); Filing-text change ("Lazy prices") and 13F copying (`idea_w4_11`: reject); Insider purchases (Form 4) (`idea_w4_05`: needs data); Index additions, deletions, reconstitution flows (`idea_w4_06`: reject); Short interest (`idea_w4_09`: reject); Customer-supplier and cross-stock lead-lag (`idea_w4_12`: reject); Quality, payout and momentum in large US stocks (reserve file) (`idea_quality_payout_mom`: reserve); Earnings-reaction book in small US stocks (`idea_hr_earnings_small`: book parked by the…).
 

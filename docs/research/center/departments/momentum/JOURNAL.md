@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**31 December 2026, 23:55 UTC (1 January, German time): round `momentum-r11`, step one finished and handed in. No market passes; nothing runs, nothing committed, no return computed, no price file opened.**
+- Page `rounds/momentum-r11.md` (table, Warsaw's count, proposal: close). Notes `notes/momentum-r11_exchanges.md` (terms word for word), `notes/momentum-r11_warsaw_breadth.txt`. Card `ideas/mo_foreign_exchange.yaml`, draft `entries/mo_foreign_exchange.yaml`, new line in `CLOSED_SITES.md`, one row in `trials.csv`.
+- Programs `scripts/research/center/momentum/r11_breadth.py`, `r11_pdf_text.swift`. The three bulletins lie only in the scratch folder `mo11/gpw_pdf/`, from public addresses.
+- **Next step (head):** decide on the card, enter, render, close; or name another market (Korea was not asked).
+
 **31 December 2026, 20:10: `momentum-r10` read (by others), AGAINST, closed. The last papers are written and handed in; nothing runs, nothing committed by the department.**
 - Result page and `result.json`: `next-level/results/mo_results_auction_short_later/`. Draft `entries/mo_results_auction_short_later.yaml`; wording for the older entry `entries/mo_results_auction_short_change.yaml.txt`.
 - Record written: `history/snapshots/local-2026-12-31/mo_results_auction_short_later/`, a row in `history/lab_log.csv`, lines in `config/research_records.yaml`, `config/audit_verdicts.yaml`, `site/assets/strategy-notes.js`; daily series only in the private clone, `records/local-2026-12-31/mo_results_auction_short_later/`. Made by `scripts/research/center/momentum/r10_record.py`.

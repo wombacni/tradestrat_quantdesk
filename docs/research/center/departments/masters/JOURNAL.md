@@ -2,7 +2,11 @@
 
 ## Resume here
 
-Round `masters-r09`, 31 December 2026: **handed in at gate 1, nothing runs, waits for the head's answer.** 66 public registers listed, none passes; one at the edge (patent appeals court, size after the day unknown). Advice: an honest none. Page `rounds/masters-r09.md`; notes `masters-r09_list.md`, `_sources.md`, `_sample.md`, `_count.txt`; cards `ma_patent_appeals` (with data request), `ma_software_holes`; code `scripts/research/center/masters/r09_*.py`; samples in the scratch folder `masters/r09/lead/`. **No return was read.**
+Round `masters-r10`, 1 January 2027: **exact bill and plan of the one look handed in, nothing runs, waits for the head's word.** 2024, middle, after costs and 3 points for total loss on all the money: 6.3 points above bills (line 4; skeptic 6.4); without the pay-out of the impact pot, which ended 21 August 2024, 3.3; calm funding 3.9, both about 1. Page `rounds/masters-r10.md` (section "Plan of the one look"); data `ext/ma_pool_house`, sheet `next-level/data/ma_pool_house.md`; notes `masters-r10_exact.txt`, `_skeptic.md`, `_pools.md`, `_bill.txt`, `_store.txt`; code `r10_*.py`, `recheck_r10_bill.py`; draft entry `entries/ma_pool_house.yaml`. No price of a pool share seen.
+Next: if the head approves plan and part C, load the two share prices (458 days each, every query with a first AND a last second), build with the checks of point 11, one look, blind recomputation. If not: finish the entry's verdict and close.
+**Lessons:** ask for the size of the pool first: it decides. Traders on GMX are even at fair prices; what they lose is fees and price impact. Ask of every income whether it still flows: a quarter of the pool's came from a pot that is empty now. Rows of the kind `total` have the time 0 and run to today.
+
+*Before that:* Round `masters-r09`, 31 December 2026: **handed in at gate 1, nothing runs, waits for the head's answer.** 66 public registers listed, none passes; one at the edge (patent appeals court, size after the day unknown). Advice: an honest none. Page `rounds/masters-r09.md`; notes `masters-r09_list.md`, `_sources.md`, `_sample.md`, `_count.txt`; cards `ma_patent_appeals` (with data request), `ma_software_holes`; code `scripts/research/center/masters/r09_*.py`; samples in the scratch folder `masters/r09/lead/`. **No return was read.**
 Next: if the head approves the first card, load the court's list and decisions 2010 to 2021, tie the parties by hand, plan before any figure, skeptic. If not: set both cards to rejected and close.
 **Lessons:** ask who knew first before asking how big: the maker was ahead of the register in 19 of 26. The printed Federal Register keeps the hour of first sight in its text; use it when a government notice must be dated.
 
@@ -25,6 +29,8 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: part A loaded, exact bill 6.3, recounted by the skeptic, plan attacked and repaired; report to the head.
+- 1 Jan 2027, lead: `masters-r10` step one: memory searched, scout in, bill added, attacked twice by the skeptic; page, card, request and draft entry written; report to the head.
 - 31 Dec 2026, lead: scout in, three samples read by hand, list, cards and page written; report to the head (gate 1).
 - 31 Dec 2026, lead: `masters-r09` opened, memory searched (about 60 words, nothing on registers of offices), line fixed.
 - 31 Dec 2026, lead: step 0 passed, look taken once, all conditions missed; checker and skeptic agree; page, card and draft entry written; report to the head.

@@ -1,0 +1,8 @@
+none    size 0.00 places 1 years 16: link -0.00 (scatter 0.04, error by years 0.03, by years and families 0.05); 'something lasts' at 1 in 100: 0, at 5: 7; near less far -0.01 (scatter 0.07); 'it fades' at 5 in 100: 4
+level   size 0.25 places 1 years 16: link +0.06 (scatter 0.06, error by years 0.04, by years and families 0.06); 'something lasts' at 1 in 100: 15, at 5: 30; near less far -0.00 (scatter 0.07); 'it fades' at 5 in 100: 4
+level   size 0.40 places 1 years 16: link +0.12 (scatter 0.08, error by years 0.04, by years and families 0.08); 'something lasts' at 1 in 100: 49, at 5: 74; near less far -0.00 (scatter 0.07); 'it fades' at 5 in 100: 4
+level   size 0.60 places 1 years 16: link +0.24 (scatter 0.10, error by years 0.04, by years and families 0.10); 'something lasts' at 1 in 100: 89, at 5: 96; near less far -0.00 (scatter 0.07); 'it fades' at 5 in 100: 2
+level   size 0.90 places 1 years 16: link +0.41 (scatter 0.12, error by years 0.04, by years and families 0.11); 'something lasts' at 1 in 100: 100, at 5: 100; near less far -0.00 (scatter 0.06); 'it fades' at 5 in 100: 2
+moving  size 0.40 places 1 years 16: link +0.05 (scatter 0.05, error by years 0.04, by years and families 0.06); 'something lasts' at 1 in 100: 11, at 5: 29; near less far +0.07 (scatter 0.09); 'it fades' at 5 in 100: 21
+moving  size 0.60 places 1 years 16: link +0.09 (scatter 0.06, error by years 0.04, by years and families 0.07); 'something lasts' at 1 in 100: 36, at 5: 66; near less far +0.14 (scatter 0.10); 'it fades' at 5 in 100: 51
+moving  size 0.90 places 1 years 16: link +0.16 (scatter 0.07, error by years 0.05, by years and families 0.08); 'something lasts' at 1 in 100: 72, at 5: 90; near less far +0.24 (scatter 0.11); 'it fades' at 5 in 100: 88

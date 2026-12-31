@@ -201,12 +201,20 @@ export function mapPoints(lab, { mode = "rv", keep = null, variants = false, nar
   const sharpe = (p) => (excess ? p.oos_sharpe_excess : p.oos_sharpe);
   const pts = rv ? all : all.filter((p) => isNum(sharpe(p)));
   const named = new Set(rows.filter((r) => r.s.audit?.verdict === "improve").map((r) => r.s.id));
+  const recordOf = new Map(rows.map((r) => [r.s.id, r.s]));
+  // the map draws the years a rule was built on: what the years kept apart said stands in the box of the point
+  const later = (id) => {
+    const s = recordOf.get(id), h = s?.holdout, out = [];
+    if (isNum(h?.point)) out.push([`Later years (${s.metric === "information_ratio" ? "IR" : "Sharpe"})`, fSg(h.point)]);
+    if (s?.audit?.verdict === "retire") out.push(["Advice", "retire"]);
+    return out;
+  };
   const points = pts.map((p) => ({
     id: p.id, name: p.name, kind: p.kind,
     label: p.kind === "reference" ? p.id : narrow && !named.has(p.id) ? "" : shortName(p.name),
     x: rv ? p.oos_vol_ann : p.oos_max_drawdown, y: rv ? p.oos_cagr : sharpe(p),
     hollow: p.kind === "reference", dim: p.kind !== "reference" && !!keep && !keep.has(p.id), r: p.kind === "reference" ? 6 : 5,
-    facts: [["CAGR", fPct(p.oos_cagr)], ["Volatility", fPct(p.oos_vol_ann)], [sharpeName(excess), fNum(sharpe(p))], ["Max drawdown", fPct(p.oos_max_drawdown)], ["Period", `${p.start ? p.start.slice(0, 4) : ""}–${p.end ? p.end.slice(0, 4) : ""}`]],
+    facts: [["CAGR", fPct(p.oos_cagr)], ["Volatility", fPct(p.oos_vol_ann)], [sharpeName(excess), fNum(sharpe(p))], ["Max drawdown", fPct(p.oos_max_drawdown)], ["Period", `${p.start ? p.start.slice(0, 4) : ""}–${p.end ? p.end.slice(0, 4) : ""}`], ...(p.kind === "reference" ? [] : later(p.id))],
   }));
   const left = all.length - pts.length;
   const notes = [ref ? `SPY and QQQ over ${dLong(ref[0])} to ${dLong(ref[1])}.` : "", left ? `${left} older ${left === 1 ? "record has" : "records have"} no figure above the T-bill and ${left === 1 ? "is" : "are"} not plotted here.` : ""].filter(Boolean);
