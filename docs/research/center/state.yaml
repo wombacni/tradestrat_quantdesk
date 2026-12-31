@@ -434,3 +434,7 @@ rounds:
   feedback: '82 rule-bound events listed, 47 never asked here, one frequent and large enough: shares on the day
     their dividend is paid out; 1,273 cases of October 2019 to 2021, -0.4 bp a case after cost, all rules missed.'
   closed: '2026-12-31T19:50:22+00:00'
+- id: masters-r09
+  department: masters
+  stage: scouting
+  started: '2026-12-31T19:53:17+00:00'
