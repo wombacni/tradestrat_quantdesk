@@ -420,8 +420,12 @@ rounds:
   closed: '2026-12-31T19:07:55+00:00'
 - id: events_flow-r08
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-31T19:01:32+00:00'
+  outcome: not_decidable
+  feedback: 'Five-minute pauses of large US shares after a fall: 101 on 49 days from 2016 to 2021 outside spring
+    2020, 8 chances in 100 to see 50 bp a case; closed at the count, no return computed.'
+  closed: '2026-12-31T19:52:21+00:00'
 - id: cross_asset-r08
   department: cross_asset
   stage: closed

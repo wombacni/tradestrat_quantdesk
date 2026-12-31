@@ -1,0 +1,18 @@
+id: ef_halt_reopen
+department: events_flow
+title: Buy in the reopening auction after the exchange has paused a falling share for five minutes, sell in the closing auction
+thesis: Stop orders, forced sales and absent market makers push a share out of its band; the pause gives buyers time to read, and what was pressure comes back by the close.
+who_pays: Holders with stop orders or margin calls who sell at any price. Against it, a pause is also what news looks like in its first minute.
+source: >
+  Hautsch and Horvath, CFS working paper 571, 2017 (in part): 195 pauses at Nasdaq 2010 to 2014, price drops back at the reopening and then drifts to where the pause began, no return from a trade given. SEC staff figures on returns into
+  the band only through search summaries. No source with a return for large shares after falls.
+nearest: [IS12, IS06, ev03]
+new: The pause itself as the condition, and the auction as the way in without a spread; equal falls without a pause as the comparison.
+data: >-
+  Minute bars of S&P 1500 and Nasdaq-100 members 2016 to 2021. 307 pauses after falls on 73 days, outside February to April 2020 101 on 49 days (57 counting each share once a day). 2022 to 2026, counted only: 324 on 114 days. Error of the mean 198 bp by
+  day: chance in 100 to see 50 bp 8, 100 bp 13, 200 bp 26; with 2022 to 2026 opened as well 12, 23 and 58. About nine trades a year outside such a spring.
+status: tested
+decision: >-
+  Head, 31 Dec 2026: closed at the count; 101 pauses after falls on 49 days outside spring 2020 (300 on 100 asked), 8 chances in 100 to see 50 bp (60 asked).
+kb: ef_halt_reopen
+date: 2026-12-31

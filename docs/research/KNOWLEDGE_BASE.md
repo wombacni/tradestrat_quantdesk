@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 82 | 4 |
+| Pre-registered follow-up tests | 83 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **324** | **5** |
+| **All entries** | **325** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -422,7 +422,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 5 | 7 |  | 5 |  | 17 |
+| Sessions: overnight, last half hour, intraday momentum |  | 5 | 8 |  | 5 |  | 18 |
 | Calendar and flow effects |  | 5 | 11 |  | 13 |  | 29 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -609,6 +609,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `ef_close_limit` | Count: does a limit order in the closing auction catch the push of those who must trade t… | exploratory | 0.50 per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310) | The order cannot tell a push from a fall before the close. Closed before any return; the source's finding its… | needed a price nobody could trade at |
 | `mo_results_auction_short` | Shares down on bad results with heavy trading before the open, sold short in the opening… | exploratory | 26.50 [-2.50, 55.50] lead over like shares after 7 bp of cost, every day counted once, bp | Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from… | the sample cannot decide |
 | `mo_results_auction_short_later` | Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had… | pre-registered test | -30.30 [-53.70, -6.90] lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval) | AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money.… | no edge before costs |
+| `ef_halt_reopen` | Count: how often does the exchange pause a falling share for five minutes, and could a ru… | exploratory | 49.00 days with a pause after a fall, 2016 to 2021 without February to April 2020 (101 pauses; 300 on 100 days were asked for) | Not decidable in large and middle-sized shares, now or with the later years. Closed before any return. | the sample cannot decide |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 

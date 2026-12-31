@@ -1,0 +1,21 @@
+SHARES 2022 to 22 December 2026, any price (the file holds none)
+  falls: 324 on 114 days, first of the share that day 154, names 102; ten fullest days 47%
+    by year (pauses, days): {2022: (26, 15), 2023: (180, 31), 2024: (51, 21), 2025: (32, 21), 2026: (35, 26)} by list {1: 134, 2: 134, 3: 56}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [108, 18, 4, 258, 35]
+  rises: 359 on 148 days, first of the share that day 201, names 131; ten fullest days 45%
+    by year (pauses, days): {2022: (41, 35), 2023: (200, 36), 2024: (51, 27), 2025: (31, 24), 2026: (36, 26)} by list {1: 140, 2: 161, 3: 58}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [96, 16, 2, 282, 36]
+FUNDS 2016 to 2021 outside February to April 2020 (band taken as 5%; funds with a lever have a wider one)
+  falls: 3 on 2 days, first of the share that day 2, names 2; ten fullest days 100%
+    by year (pauses, days): {2018: (3, 2)} by list {9: 3}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [0, 0, 0, 2, 1]
+  rises: 1 on 1 days, first of the share that day 1, names 1; ten fullest days 100%
+    by year (pauses, days): {2021: (1, 1)} by list {9: 1}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [1, 0, 0, 1, 0]
+FUNDS February to April 2020
+  falls: 14 on 7 days, first of the share that day 11, names 9; ten fullest days 100%
+    by year (pauses, days): {2020: (14, 7)} by list {9: 14}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [0, 0, 0, 9, 2]
+  rises: 33 on 10 days, first of the share that day 27, names 20; ten fullest days 100%
+    by year (pauses, days): {2020: (33, 10)} by list {9: 33}
+    holes of 1, 2, 3, 4, 5 empty minutes under the same conditions: [3, 1, 0, 23, 4]

@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 8 (head, 31 December 2026): the department rests.** Five-minute pauses of large US shares after a fall: 101 on 49 days in six years outside spring 2020, too few to judge anything (`ef_halt_reopen`). No return computed.
+
 **Round 8 (head, 31 December 2026): shares the exchange has stopped for five minutes.** The owner wants new ground, no retests (Telegram, 19:25). Searched first: `halt`, `LULD`, `limit up`, `limit down`, `reopening auction`, `circuit breaker`, `trading pause`: nothing on record but book-keeping. The lists of halts at nasdaqtrader.com are closed to us; the halts themselves can be seen in the minute bars of the store.
 
 1. **The chain.** Since 2013 a US share that leaves a band around its price of the last five minutes (5% for index members and large funds, 10% for others, double near the open and the close, wider for cheap shares) is paused for five minutes and opened again by an auction. In front of a pause stand stop orders, forced sales and market makers who step back; the pause gives buyers time to read. A staff paper of the SEC on 2013 to 2016 is said to find that prices mostly return into the band they had left (search summary; sec.gov is closed to programs, so look for others who quote or repeat it).

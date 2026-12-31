@@ -23,3 +23,4 @@ One list for all departments, joined on 30 December 2026 by `masters-r06` from t
 - listingcenter.nasdaq.com (403 to a program, 31 December 2026, `momentum-r08`)
 - quant.stackexchange.com (robots.txt bars all programs, read 31 December 2026, `crypto-r09`)
 - eatonvance.com (403 to a program, 31 December 2026, `cross_asset-r08`)
+- marketwatch.com investopedia.com (do not admit our search program, 31 December 2026, `events_flow-r08`)

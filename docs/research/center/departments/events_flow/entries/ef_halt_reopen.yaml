@@ -1,0 +1,46 @@
+id: ef_halt_reopen
+title: 'Count: how often does the exchange pause a falling share for five minutes, and could a rule on it be judged?'
+family: sessions
+group: followups
+status: exploratory
+asset_class: US stocks (S&P 1500 and Nasdaq-100 members)
+horizon: within the day
+period: 2016-01-04 to 2021-12-31
+tested_on: '2026-12-31'
+idea: >-
+  A share that falls out of its price band is paused for five minutes and opened again by an auction. Buy in that auction and sell in the closing auction, if pressure and not news made the fall.
+idea_source: head of research, 31 December 2026; Hautsch and Horvath 2019 (working paper of 2017, in part)
+reason: Stop orders and forced sales are carried out at any price; the pause gives buyers time.
+data: ext/alpaca_minutes, ext/alpaca_auctions (closing auctions), ext/databento (Nasdaq's reopening auctions, to check the finder)
+data_read:
+- pauses, prices up to the reopening, scatter to the close behind a random sign a day | 2016-01-04 to 2021-12-31 | count, no return with its sign
+- number of pauses, no price kept | 2022-01-03 to 2026-12-22 | count only
+- 'left unread for this question: every return after a reopening | - | not opened'
+locked_read: none
+benchmark: falls of the same size without a pause (3,009 outside spring 2020)
+headline:
+  value: 49
+  lo: null
+  hi: null
+  metric: days with a pause after a fall, 2016 to 2021 without February to April 2020 (101 pauses; 300 on 100 days were asked for)
+plain: >-
+  Large US shares are paused after a sudden fall on only about eight days a year, apart from spring 2020. That is too rare to tell whether buying when trading resumes pays, so no return was computed.
+result: >-
+  307 pauses after falls on 73 days, 101 on 49 days outside February to April 2020, 57 counting each share once a day; 2022 to 2026 324 on 114 days. The reopening price is in the minute bars (equal to Nasdaq's auction in 483 of 487 cases). Error of the mean 198 bp by day: 8 chances in
+  100 to see 50 bp after costs, 12 with all years to 2026. 25,000 dollars would earn 0.9% a year at 50 bp a case.
+verdict: Not decidable in large and middle-sized shares, now or with the later years. Closed before any return.
+failure_class: low_power
+trials: 2
+reopen_if: A source shows more than 2% a case after pauses of large shares, or a dated list of all pauses with prices of all US shares becomes available.
+notes: >-
+  Recounted by a second person with own code; three readings of the definition were not written down beforehand and explain all differences. For small shares the only figures found say the fall goes on after the reopening (card ef_halt_small). The raw daily closes of ext/alpaca_daily are wrong on 8 share-days with
+  a late pause, by up to 24%.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r08.md
+- docs/research/center/departments/events_flow/notes/events_flow-r08_count.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r08_bill.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r08_checker.md
+- docs/research/center/departments/events_flow/notes/events_flow-r08_sources.md
+links:
+  code: scripts/research/center/events_flow/r08_count.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r08.md
