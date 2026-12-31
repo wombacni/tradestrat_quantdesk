@@ -1,0 +1,42 @@
+- id: mom_div_d2
+  title: Rerun of mom_div on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_div unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2005-01-03 to 2017-02-01
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'January 2005 to January 2017, a year after costs: 7.5% on the full data against 8.4% on the old and 7.5% for SPY; -0.9 points (-2.5 to 0.7), Sharpe 0.39 against 0.43 (SPY 0.41). 1999 to 2021: 9.7% against 7.9% for SPY and 10.5% for all members equally. February 2017 to 2021: -1.5 points (-2.6 to -0.5).'
+  headline:
+    metric: points a year, 2005-01-03 to 2017-02-01, all companies less the old data
+    value: -0.85
+    lo: -2.47
+    hi: 0.7
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands by the plan's limits, but its lead over SPY is gone, and that missing companies flattered it is not refuted. No tier change.
+  plain: With the vanished companies, spreading momentum over 30 to 100 S&P 500 stocks earned what the index earned from 2005 to 2017, 7.5% a year, and less than holding all members in equal parts since 1999.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 100 of 100 cases. mom_div_d1 (unchanged) holds for its window to 2026 only: cut at 2021 its own data show -1.2 (-2.0 to -0.4). multi_premium held about 8% of it in 2009 to 2018: -0.05 points a year, arithmetic. Recomputed blind: 7.51%, d -0.85. One counted trial (A16).
+    Parent: mom_div.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

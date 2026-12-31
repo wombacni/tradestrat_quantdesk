@@ -394,9 +394,35 @@ rounds:
   closed: '2026-12-31T16:21:39+00:00'
 - id: momentum-r09
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2026-12-31T16:03:10+00:00'
+  outcome: not_decidable
+  feedback: 'Seven momentum records on the prices with every vanished company, 1999 and 2007 to 2021: both paper
+    books beat their fund (S&P 500 13.4% a year over all days of the month against 7.9, Nasdaq-100 24.0 against
+    17.2) with losses of 60%, 3 to 4 points weaker than on the old data, all within chance; no form stands out.'
+  closed: '2026-12-31T17:29:58+00:00'
 - id: crypto-r09
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2026-12-31T16:23:20+00:00'
+  outcome: useful_negative
+  feedback: 'Around a large funding payment the price of a coin perpetual gives back 86% of it (79 to 94%): on 1,641
+    cases of 2021 to 2023 the holder loses 0.38 dollars per 1,000 after costs, whoever buys after it 2.31; 2024
+    unread.'
+  closed: '2026-12-31T19:00:29+00:00'
+- id: momentum-r10
+  department: momentum
+  stage: closed
+  started: '2026-12-31T18:25:58+00:00'
+  outcome: useful_negative
+  feedback: 'The short sale after bad results, read once on 2022 to 2026 by the owner''s order: AGAINST; -18.1%
+    a year, largest loss 64%, SPY +9.8%, no lead before costs.'
+  closed: '2026-12-31T19:07:55+00:00'
+- id: events_flow-r08
+  department: events_flow
+  stage: scouting
+  started: '2026-12-31T19:01:32+00:00'
+- id: cross_asset-r08
+  department: cross_asset
+  stage: scouting
+  started: '2026-12-31T19:09:13+00:00'

@@ -1,0 +1,24 @@
+id: cr_funding_minute
+department: crypto
+title: Buy a coin perpetual minutes before shorts pay a large funding rate, sell a minute after
+thesis: >-
+  When the funding rate is -0.3% or lower, whoever is long at the stamp is paid by the shorts. If the price gives back less in those minutes than is paid, holding through the stamp earns the difference. Bought 5 minutes before,
+  sold 1 minute after; the rate is taken from the premium index 15 minutes before. Large rates are almost all negative; large positive ones belong to spring 2021.
+who_pays: Shorts who stay through the stamp, because they are hedged elsewhere, or because leaving and coming back costs them more than the rate, or because they do not look.
+source: >-
+  Head's direction of 31 December 2026. Against: maza.trade 2026 (no name, no code), 12 liquid perpetuals 2022 to 2026: the price moves 1.2 times the rate against the receiver, 9 to 12 bp lost after fees; P. Guo 2023 (practitioner, picked cases): falls of 2.0 to 3.2% in a minute at -2.5%.
+  No reviewed study by the minute at large rates found, and nobody who measured a smaller fall.
+nearest: [crypto_map, coin_premia, x_coin_venues, coin_neutral]
+new: The price in the minutes around the payment itself. On record are funding as a sign over days, carry over weeks and between exchanges.
+data: >-
+  ext/cr_funding_minutes (minute bars, premium index, 2021 to 2024) and ext/crypto_archive (funding, all years). Nobody has read a price move over these stamps with its sign. 2024 set aside, 2025 and 2026 closed.
+  Cases (rate expected at -0.3% or lower 15 minutes ahead, tradable, at most five a stamp): 206, 566, 868, 688 in 2021 to 2024; 734 days, 208 contracts. Expected rate known: 95 of 100 are paid at the line, middle error 3.9 bp. Paid on average 0.80%, middle 0.61%.
+  Cost of a round trip about 15 bp (19 by the store's own spread table). Error of a mean 6.7 bp on 2021 to 2023, 7.5 on 2024, 5.2 on both. Chance in 100 to see 5, 10, 20 bp after costs: 18, 44, 91; both parts together 25, 61, 99. Smallest gain seen in 80 of 100: 17 bp, 13 on all years. THE GATE (80 of 100 at 5 bp) IS MISSED.
+  Money on USD 10,000, five places of 2,000, at 10 bp: about 1,400 a year at the count of 2024, about 15,000 at that of 2026 if the edge were there; largest loss in a year 8 and 13% in the middle case, 15 and 22% in one of ten, without the squeeze that breaks in our minutes.
+  Main danger: the holder is long a coin that many have sold short, and the price may break in the same minute.
+  Dropped if: see "Plan of the first look" on the page of crypto-r09.
+status: tested
+decision: >-
+  Head, 31 Dec 2026, 19:35: the one look on 2021 to 2023, after the skeptic. My power gate (80 of 100 at 5 bp) is missed; opened all the same because the owner wants the question followed up, no closed year is touched, and the look can tell a price that gives back everything from one that gives back two thirds. 2024 stays aside.
+kb: cr_funding_minute
+date: 2026-12-31

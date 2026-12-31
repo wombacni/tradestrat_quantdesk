@@ -1,0 +1,11 @@
+                            files     gb
+kind               state                
+bookTicker         done        71  3.423
+klines             done     13832  0.743
+                   missing     17  0.000
+premiumIndexKlines done      9953  0.289
+                   missing   1257  0.000
+missing by month: premiumIndexKlines 2021-01 129, premiumIndexKlines 2021-02 1059, premiumIndexKlines 2021-03 50, premiumIndexKlines 2021-05 9, premiumIndexKlines 2021-06 7
+minute bars: files 13832, rows 19856177, twice 0, short 96, bad 0, outside 0, no_trade 25408, five 3969006, unequal 362, no_store 0
+best prices: files 71, rows 23849181, crossed 0, zero 0, longest hole in seconds: middle 3, largest 24, over a minute in 0 files
+last trade of the store's five-minute bar against the best prices at its end (1429 bars): within the spread and 1 bp 93.3%, beyond it by over 5 bp 0.3%, over 50 bp 0.00%

@@ -1,0 +1,188 @@
+crypto-r09, bp, every move times one random sign a day; no mean computed. sd / 1 in 100 / worst / error of a mean by day
+
+|rate| >= 0.2% both signs, 2021-2023: 5993 stamps, 714 days, 210 contracts
+  -5 to +5   n  5992 sd    170 |    -430 |   -4221 | error   5.7 | seen net 5, 10, 20 bp:  22  55  97
+  +5 to +15  n  5992 sd    166 |    -414 |   -2574 | error   9.6 | seen net 5, 10, 20 bp:  13  27  67
+  +5 to +35  n  5992 sd    260 |    -709 |   -2622 | error   9.5 | seen net 5, 10, 20 bp:  13  28  68
+  +5 to +65  n  5990 sd    337 |    -848 |   -5053 | error  15.4 | seen net 5, 10, 20 bp:   9  16  36
+  -30 to -5  n  5993 sd    231 |    -630 |   -7086 | error  11.1 | seen net 5, 10, 20 bp:  12  23  56
+
+|rate| >= 0.2% both signs, 2024: 1085 stamps, 274 days, 149 contracts
+  -5 to +5   n  1085 sd    169 |    -395 |    -724 | error   7.0 | seen net 5, 10, 20 bp:  18  42  89
+  +5 to +15  n  1085 sd    167 |    -470 |   -1205 | error   5.3 | seen net 5, 10, 20 bp:  24  60  98
+  +5 to +35  n  1083 sd    242 |    -731 |   -1521 | error   7.9 | seen net 5, 10, 20 bp:  16  35  82
+  +5 to +65  n  1085 sd    330 |   -1032 |   -2457 | error   9.9 | seen net 5, 10, 20 bp:  13  26  64
+  -30 to -5  n  1085 sd    221 |    -631 |   -1728 | error   6.7 | seen net 5, 10, 20 bp:  19  44  91
+
+|rate| >= 0.2% both signs, 2021-2024: 7078 stamps, 988 days, 268 contracts
+  -5 to +5   n  7077 sd    170 |    -426 |   -4221 | error   4.9 | seen net 5, 10, 20 bp:  27  65  99
+  +5 to +15  n  7077 sd    166 |    -420 |   -2574 | error   8.2 | seen net 5, 10, 20 bp:  15  34  79
+  +5 to +35  n  7075 sd    257 |    -711 |   -2622 | error   8.1 | seen net 5, 10, 20 bp:  15  34  79
+  +5 to +65  n  7075 sd    336 |    -890 |   -5053 | error  13.2 | seen net 5, 10, 20 bp:  10  19  45
+  -30 to -5  n  7078 sd    230 |    -632 |   -7086 | error   9.5 | seen net 5, 10, 20 bp:  13  28  68
+
+|rate| >= 0.2% negative, 2021-2023: 2702 stamps, 670 days, 205 contracts
+  -5 to +5   n  2701 sd    200 |    -501 |   -4221 | error   5.7 | seen net 5, 10, 20 bp:  22  54  97
+  +5 to +15  n  2701 sd    210 |    -495 |   -2574 | error  17.7 | seen net 5, 10, 20 bp:   9  14  30
+  +5 to +35  n  2701 sd    318 |    -839 |   -2622 | error  14.5 | seen net 5, 10, 20 bp:  10  17  40
+  +5 to +65  n  2699 sd    408 |   -1028 |   -5053 | error  27.9 | seen net 5, 10, 20 bp:   7  10  18
+  -30 to -5  n  2702 sd    293 |    -746 |   -7086 | error  21.4 | seen net 5, 10, 20 bp:   8  12  24
+
+|rate| >= 0.2% negative, 2024: 1050 stamps, 265 days, 139 contracts
+  -5 to +5   n  1050 sd    164 |    -387 |    -724 | error   7.1 | seen net 5, 10, 20 bp:  17  41  88
+  +5 to +15  n  1050 sd    165 |    -462 |   -1205 | error   5.4 | seen net 5, 10, 20 bp:  24  58  98
+  +5 to +35  n  1048 sd    240 |    -726 |   -1521 | error   8.0 | seen net 5, 10, 20 bp:  15  34  80
+  +5 to +65  n  1050 sd    331 |   -1040 |   -2457 | error  10.0 | seen net 5, 10, 20 bp:  13  26  64
+  -30 to -5  n  1050 sd    219 |    -618 |   -1728 | error   6.7 | seen net 5, 10, 20 bp:  19  44  91
+
+|rate| >= 0.2% negative, 2021-2024: 3752 stamps, 935 days, 256 contracts
+  -5 to +5   n  3751 sd    191 |    -486 |   -4221 | error   4.6 | seen net 5, 10, 20 bp:  29  71 100
+  +5 to +15  n  3751 sd    199 |    -493 |   -2574 | error  12.9 | seen net 5, 10, 20 bp:  10  19  46
+  +5 to +35  n  3749 sd    299 |    -807 |   -2622 | error  10.7 | seen net 5, 10, 20 bp:  12  24  59
+  +5 to +65  n  3749 sd    388 |   -1031 |   -5053 | error  20.3 | seen net 5, 10, 20 bp:   8  12  25
+  -30 to -5  n  3752 sd    274 |    -732 |   -7086 | error  15.5 | seen net 5, 10, 20 bp:   9  16  36
+
+|rate| >= 0.3% both signs, 2021-2023: 2820 stamps, 576 days, 194 contracts
+  -5 to +5   n  2820 sd    217 |    -498 |   -4221 | error   7.9 | seen net 5, 10, 20 bp:  16  35  81
+  +5 to +15  n  2820 sd    205 |    -467 |   -2574 | error  17.0 | seen net 5, 10, 20 bp:   9  15  32
+  +5 to +35  n  2820 sd    313 |    -828 |   -2622 | error  14.4 | seen net 5, 10, 20 bp:  10  17  40
+  +5 to +65  n  2819 sd    400 |    -944 |   -5053 | error  27.0 | seen net 5, 10, 20 bp:   7  10  18
+  -30 to -5  n  2820 sd    293 |    -730 |   -7086 | error  20.5 | seen net 5, 10, 20 bp:   8  12  25
+
+|rate| >= 0.3% both signs, 2024: 714 stamps, 221 days, 121 contracts
+  -5 to +5   n   714 sd    180 |    -458 |    -724 | error   9.1 | seen net 5, 10, 20 bp:  14  29  71
+  +5 to +15  n   714 sd    168 |    -464 |    -819 | error   6.1 | seen net 5, 10, 20 bp:  20  50  95
+  +5 to +35  n   712 sd    256 |    -733 |   -1521 | error   9.8 | seen net 5, 10, 20 bp:  13  27  66
+  +5 to +65  n   714 sd    359 |   -1131 |   -2457 | error  12.7 | seen net 5, 10, 20 bp:  11  20  47
+  -30 to -5  n   714 sd    240 |    -703 |   -1728 | error   8.7 | seen net 5, 10, 20 bp:  14  31  75
+
+|rate| >= 0.3% both signs, 2021-2024: 3534 stamps, 797 days, 247 contracts
+  -5 to +5   n  3534 sd    211 |    -486 |   -4221 | error   6.6 | seen net 5, 10, 20 bp:  19  45  92
+  +5 to +15  n  3534 sd    198 |    -468 |   -2574 | error  13.6 | seen net 5, 10, 20 bp:  10  18  43
+  +5 to +35  n  3532 sd    303 |    -808 |   -2622 | error  11.6 | seen net 5, 10, 20 bp:  11  22  53
+  +5 to +65  n  3533 sd    392 |   -1028 |   -5053 | error  21.7 | seen net 5, 10, 20 bp:   8  12  24
+  -30 to -5  n  3534 sd    283 |    -728 |   -7086 | error  16.4 | seen net 5, 10, 20 bp:   9  15  33
+
+|rate| >= 0.3% negative, 2021-2023: 1821 stamps, 544 days, 188 contracts
+  -5 to +5   n  1821 sd    228 |    -501 |   -4221 | error   7.7 | seen net 5, 10, 20 bp:  16  36  83
+  +5 to +15  n  1821 sd    234 |    -511 |   -2574 | error  24.5 | seen net 5, 10, 20 bp:   7  11  20
+  +5 to +35  n  1821 sd    353 |    -914 |   -2622 | error  17.9 | seen net 5, 10, 20 bp:   9  14  30
+  +5 to +65  n  1820 sd    451 |   -1039 |   -5053 | error  37.8 | seen net 5, 10, 20 bp:   7   8  13
+  -30 to -5  n  1821 sd    327 |    -820 |   -7086 | error  29.0 | seen net 5, 10, 20 bp:   7  10  17
+
+|rate| >= 0.3% negative, 2024: 710 stamps, 218 days, 118 contracts
+  -5 to +5   n   710 sd    177 |    -458 |    -724 | error   9.0 | seen net 5, 10, 20 bp:  14  30  72
+  +5 to +15  n   710 sd    166 |    -458 |    -667 | error   6.0 | seen net 5, 10, 20 bp:  21  51  96
+  +5 to +35  n   708 sd    253 |    -730 |   -1521 | error   9.7 | seen net 5, 10, 20 bp:  13  27  66
+  +5 to +65  n   710 sd    358 |   -1133 |   -2457 | error  12.6 | seen net 5, 10, 20 bp:  11  20  48
+  -30 to -5  n   710 sd    238 |    -659 |   -1728 | error   8.6 | seen net 5, 10, 20 bp:  14  31  75
+
+|rate| >= 0.3% negative, 2021-2024: 2531 stamps, 762 days, 239 contracts
+  -5 to +5   n  2531 sd    215 |    -497 |   -4221 | error   6.1 | seen net 5, 10, 20 bp:  20  50  95
+  +5 to +15  n  2531 sd    217 |    -502 |   -2574 | error  17.7 | seen net 5, 10, 20 bp:   9  14  30
+  +5 to +35  n  2529 sd    328 |    -840 |   -2622 | error  13.1 | seen net 5, 10, 20 bp:  10  19  45
+  +5 to +65  n  2530 sd    427 |   -1112 |   -5053 | error  27.4 | seen net 5, 10, 20 bp:   7  10  18
+  -30 to -5  n  2531 sd    305 |    -802 |   -7086 | error  21.0 | seen net 5, 10, 20 bp:   8  12  24
+
+|rate| >= 0.5% both signs, 2021-2023: 1249 stamps, 402 days, 162 contracts
+  -5 to +5   n  1249 sd    257 |    -517 |   -4221 | error  10.9 | seen net 5, 10, 20 bp:  12  23  58
+  +5 to +15  n  1249 sd    253 |    -573 |   -2574 | error  30.5 | seen net 5, 10, 20 bp:   7   9  16
+  +5 to +35  n  1249 sd    390 |    -941 |   -2622 | error  20.2 | seen net 5, 10, 20 bp:   8  13  26
+  +5 to +65  n  1248 sd    492 |   -1256 |   -5053 | error  44.6 | seen net 5, 10, 20 bp:   6   8  12
+  -30 to -5  n  1249 sd    358 |    -822 |   -7086 | error  34.3 | seen net 5, 10, 20 bp:   7   9  14
+
+|rate| >= 0.5% both signs, 2024: 412 stamps, 152 days, 88 contracts
+  -5 to +5   n   412 sd    205 |    -486 |    -724 | error  13.8 | seen net 5, 10, 20 bp:  10  18  42
+  +5 to +15  n   412 sd    185 |    -458 |    -656 | error   8.5 | seen net 5, 10, 20 bp:  15  32  76
+  +5 to +35  n   412 sd    274 |    -730 |   -1521 | error  13.2 | seen net 5, 10, 20 bp:  10  19  45
+  +5 to +65  n   412 sd    395 |   -1334 |   -2457 | error  17.7 | seen net 5, 10, 20 bp:   9  14  30
+  -30 to -5  n   412 sd    284 |    -886 |   -1728 | error  13.5 | seen net 5, 10, 20 bp:  10  18  43
+
+|rate| >= 0.5% both signs, 2021-2024: 1661 stamps, 554 days, 204 contracts
+  -5 to +5   n  1661 sd    245 |    -505 |   -4221 | error   8.9 | seen net 5, 10, 20 bp:  14  30  73
+  +5 to +15  n  1661 sd    238 |    -509 |   -2574 | error  23.1 | seen net 5, 10, 20 bp:   8  11  22
+  +5 to +35  n  1661 sd    364 |    -875 |   -2622 | error  15.5 | seen net 5, 10, 20 bp:   9  16  36
+  +5 to +65  n  1660 sd    470 |   -1278 |   -5053 | error  33.8 | seen net 5, 10, 20 bp:   7   9  15
+  -30 to -5  n  1661 sd    342 |    -845 |   -7086 | error  26.0 | seen net 5, 10, 20 bp:   7  10  19
+
+|rate| >= 0.5% negative, 2021-2023: 1147 stamps, 394 days, 161 contracts
+  -5 to +5   n  1147 sd    265 |    -545 |   -4221 | error  11.8 | seen net 5, 10, 20 bp:  11  21  52
+  +5 to +15  n  1147 sd    258 |    -615 |   -2574 | error  32.2 | seen net 5, 10, 20 bp:   7   9  15
+  +5 to +35  n  1147 sd    397 |    -957 |   -2622 | error  18.5 | seen net 5, 10, 20 bp:   8  13  29
+  +5 to +65  n  1146 sd    499 |   -1256 |   -5053 | error  46.2 | seen net 5, 10, 20 bp:   6   8  11
+  -30 to -5  n  1147 sd    365 |    -839 |   -7086 | error  35.3 | seen net 5, 10, 20 bp:   7   9  14
+
+|rate| >= 0.5% negative, 2024: 411 stamps, 151 days, 87 contracts
+  -5 to +5   n   411 sd    204 |    -486 |    -724 | error  13.8 | seen net 5, 10, 20 bp:  10  18  42
+  +5 to +15  n   411 sd    185 |    -458 |    -656 | error   8.5 | seen net 5, 10, 20 bp:  15  32  76
+  +5 to +35  n   411 sd    274 |    -730 |   -1521 | error  13.2 | seen net 5, 10, 20 bp:  10  19  45
+  +5 to +65  n   411 sd    395 |   -1335 |   -2457 | error  17.8 | seen net 5, 10, 20 bp:   9  14  30
+  -30 to -5  n   411 sd    283 |    -887 |   -1728 | error  13.5 | seen net 5, 10, 20 bp:  10  18  44
+
+|rate| >= 0.5% negative, 2021-2024: 1558 stamps, 545 days, 202 contracts
+  -5 to +5   n  1558 sd    250 |    -511 |   -4221 | error   9.4 | seen net 5, 10, 20 bp:  13  28  69
+  +5 to +15  n  1558 sd    241 |    -526 |   -2574 | error  23.8 | seen net 5, 10, 20 bp:   8  11  21
+  +5 to +35  n  1558 sd    369 |    -920 |   -2622 | error  14.0 | seen net 5, 10, 20 bp:  10  18  41
+  +5 to +65  n  1557 sd    474 |   -1279 |   -5053 | error  34.3 | seen net 5, 10, 20 bp:   7   9  14
+  -30 to -5  n  1558 sd    346 |    -849 |   -7086 | error  26.3 | seen net 5, 10, 20 bp:   7  10  19
+
+|rate| >= 1.0% both signs, 2021-2023: 365 stamps, 150 days, 66 contracts
+  -5 to +5   n   365 sd    280 |    -568 |   -1115 | error  23.8 | seen net 5, 10, 20 bp:   8  11  21
+  +5 to +15  n   365 sd    211 |    -485 |    -826 | error  13.9 | seen net 5, 10, 20 bp:  10  18  42
+  +5 to +35  n   365 sd    387 |    -985 |   -1978 | error  23.2 | seen net 5, 10, 20 bp:   8  11  22
+  +5 to +65  n   365 sd    535 |   -1029 |   -2293 | error  45.2 | seen net 5, 10, 20 bp:   6   8  11
+  -30 to -5  n   365 sd    490 |    -853 |   -7086 | error  29.7 | seen net 5, 10, 20 bp:   7  10  17
+
+|rate| >= 1.0% both signs, 2024: 160 stamps, 76 days, 47 contracts
+  -5 to +5   n   160 sd    234 |    -527 |    -724 | error  25.6 | seen net 5, 10, 20 bp:   7  10  19
+  +5 to +15  n   160 sd    231 |    -478 |    -543 | error  17.0 | seen net 5, 10, 20 bp:   9  15  32
+  +5 to +35  n   160 sd    308 |    -753 |   -1521 | error  21.9 | seen net 5, 10, 20 bp:   8  12  23
+  +5 to +65  n   160 sd    414 |   -1367 |   -1519 | error  29.4 | seen net 5, 10, 20 bp:   7  10  17
+  -30 to -5  n   160 sd    329 |    -786 |   -1728 | error  23.8 | seen net 5, 10, 20 bp:   8  11  21
+
+|rate| >= 1.0% both signs, 2021-2024: 525 stamps, 226 days, 91 contracts
+  -5 to +5   n   525 sd    266 |    -560 |   -1115 | error  18.3 | seen net 5, 10, 20 bp:   9  14  29
+  +5 to +15  n   525 sd    218 |    -486 |    -826 | error  10.9 | seen net 5, 10, 20 bp:  12  23  57
+  +5 to +35  n   525 sd    365 |    -949 |   -1978 | error  17.5 | seen net 5, 10, 20 bp:   9  14  31
+  +5 to +65  n   525 sd    501 |   -1324 |   -2293 | error  32.7 | seen net 5, 10, 20 bp:   7   9  15
+  -30 to -5  n   525 sd    447 |    -863 |   -7086 | error  21.9 | seen net 5, 10, 20 bp:   8  12  23
+
+|rate| >= 1.0% negative, 2021-2023: 365 stamps, 150 days, 66 contracts
+  -5 to +5   n   365 sd    280 |    -568 |   -1115 | error  23.8 | seen net 5, 10, 20 bp:   8  11  21
+  +5 to +15  n   365 sd    211 |    -485 |    -826 | error  13.9 | seen net 5, 10, 20 bp:  10  18  42
+  +5 to +35  n   365 sd    387 |    -985 |   -1978 | error  23.2 | seen net 5, 10, 20 bp:   8  11  22
+  +5 to +65  n   365 sd    535 |   -1029 |   -2293 | error  45.2 | seen net 5, 10, 20 bp:   6   8  11
+  -30 to -5  n   365 sd    490 |    -853 |   -7086 | error  29.7 | seen net 5, 10, 20 bp:   7  10  17
+
+|rate| >= 1.0% negative, 2024: 160 stamps, 76 days, 47 contracts
+  -5 to +5   n   160 sd    234 |    -527 |    -724 | error  25.6 | seen net 5, 10, 20 bp:   7  10  19
+  +5 to +15  n   160 sd    231 |    -478 |    -543 | error  17.0 | seen net 5, 10, 20 bp:   9  15  32
+  +5 to +35  n   160 sd    308 |    -753 |   -1521 | error  21.9 | seen net 5, 10, 20 bp:   8  12  23
+  +5 to +65  n   160 sd    414 |   -1367 |   -1519 | error  29.4 | seen net 5, 10, 20 bp:   7  10  17
+  -30 to -5  n   160 sd    329 |    -786 |   -1728 | error  23.8 | seen net 5, 10, 20 bp:   8  11  21
+
+|rate| >= 1.0% negative, 2021-2024: 525 stamps, 226 days, 91 contracts
+  -5 to +5   n   525 sd    266 |    -560 |   -1115 | error  18.3 | seen net 5, 10, 20 bp:   9  14  29
+  +5 to +15  n   525 sd    218 |    -486 |    -826 | error  10.9 | seen net 5, 10, 20 bp:  12  23  57
+  +5 to +35  n   525 sd    365 |    -949 |   -1978 | error  17.5 | seen net 5, 10, 20 bp:   9  14  31
+  +5 to +65  n   525 sd    501 |   -1324 |   -2293 | error  32.7 | seen net 5, 10, 20 bp:   7   9  15
+  -30 to -5  n   525 sd    447 |    -863 |   -7086 | error  21.9 | seen net 5, 10, 20 bp:   8  12  23
+
+calm stamps of the same coin and hour, for rates <= -0.3%: 2423
+  -5 to +5   n  2390 sd     84 |    -254 |    -572 | error   3.1
+  +5 to +15  n  2390 sd    112 |    -266 |    -957 | error   6.4
+  +5 to +35  n  2390 sd    149 |    -402 |   -2286 | error   4.3
+  +5 to +65  n  2390 sd    204 |    -547 |   -2936 | error   5.9
+  -30 to -5  n  2390 sd    110 |    -298 |    -752 | error   3.7
+
+calm stamps of the same coin and hour, for rates <= -0.5%: 1485
+  -5 to +5   n  1464 sd     84 |    -201 |    -853 | error   4.0
+  +5 to +15  n  1464 sd    119 |    -261 |   -1139 | error   9.0
+  +5 to +35  n  1464 sd    147 |    -368 |   -1211 | error   5.4
+  +5 to +65  n  1464 sd    194 |    -514 |   -1714 | error   6.9
+  -30 to -5  n  1464 sd    113 |    -363 |    -939 | error   4.5
+
+stamps at the same moment (negative): mean, 90%, largest
+  from 0.3%: 1.4 2 104
+  from 0.5%: 1.4 2 89
+  from 1.0%: 1.2 2 4

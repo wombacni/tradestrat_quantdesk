@@ -1,0 +1,37 @@
+momentum-r10, the one read of 2022 to 2026 at 04025c7466e4c67489812416a6e3c857f041b0c1. bp a case; statistics only. Program r10_read.py.
+
+HEADLINE, 2022-01-03 to 2026-12-11, bp a case, short side positive
+lead over like shares after cost and deduction                 cases equal  -30.3 (error 11.9, t -2.5) | days equal  -41.7 (error 14.6, t -2.8) | 2981 on 859 days
+   cases without a price, not in the figures: 0
+   mean deduction 13.7, mean cost 7.2
+WORD: AGAINST
+
+MONEY, 25,000 dollars, ten places, fully paid, no hedge
+after cost and deduction                     -18.1% a year, largest loss -64.1%, worst day -8.0%, swing 16.3%, ratio above T-bills -1.39 (T-bill not taken off -1.14); 2022 -14.7, 2023 -23.7, 2024 -10.4, 2025 2.0, 2026 -37.2
+at twice the cost                            -21.4% a year, largest loss -70.7%, worst day -8.1%, swing 16.3%, ratio above T-bills -1.64 (T-bill not taken off -1.39); 2022 -16.9, 2023 -26.6, 2024 -14.2, 2025 -2.7, 2026 -40.1
+SPY, held: 9.8% a year, largest loss -24.5%, ratio 0.39; T-bills 4.1% a year; 2022 -18.2, 2023 26.2, 2024 24.9, 2025 17.7, 2026 4.2
+beta to SPY -0.17, gain beyond T-bills and beta -21.5% a year; money at work 23% on average; worst case -34% of a place; no closing price that day 0
+
+CONDITIONS OF 'PASSED' (A17) that a figure can answer; earlier ratio 0.97
+   P2 above T-bills in both spans: NO
+   P2 later ratio at least half of the earlier: NO
+   P3 later ratio at least 0.75: NO
+   P3 at least 0.5 at twice the cost: NO
+   P4 with T-bills as yardstick (the same test as P2): NO
+   P4 with SPY as yardstick, gain beyond beta above zero in both spans: NO
+   P4 with SPY as yardstick (this one counts), ratio not below SPY's in both spans: NO
+
+SHOWN, chosen from never
+before cost and deduction                                      cases equal   -9.5 (error 11.9, t -0.8) | days equal  -20.8 (error 14.6, t -1.4) | 2981 on 859 days
+after cost, no deduction                                       cases equal  -16.7 (error 11.9, t -1.4) | days equal  -28.1 (error 14.6, t -1.9) | 2981 on 859 days
+twice the cost, with the deduction                             cases equal  -37.5 (error 11.9, t -3.1) | days equal  -48.9 (error 14.6, t -3.3) | 2981 on 859 days
+plain gain after cost and deduction, no like shares taken off  cases equal  -28.5 (error 13.1, t -2.2) | days equal  -41.1 (error 15.3, t -2.7) | 2981 on 859 days
+without the ten best days                                      cases equal  -37.2 (error 11.8, t -3.2) | days equal  -60.3 (error 13.4, t -4.5) | 2967 on 849 days
+2022                                                           cases equal  -23.9 (error 33.2, t -0.7) | days equal  -17.2 (error 40.3, t -0.4) | 368 on 153 days
+2023                                                           cases equal  -49.4 (error 25.2, t -2.0) | days equal  -76.6 (error 30.7, t -2.5) | 544 on 179 days
+2024                                                           cases equal  -19.1 (error 24.4, t -0.8) | days equal  -61.5 (error 27.4, t -2.2) | 610 on 178 days
+2025                                                           cases equal   10.8 (error 25.0, t 0.4) | days equal   10.1 (error 33.3, t 0.3) | 719 on 179 days
+2026                                                           cases equal  -68.6 (error 25.8, t -2.7) | days equal  -60.7 (error 32.4, t -1.9) | 740 on 170 days
+NYSE (as named today)                                          cases equal  -32.3 (error 15.0, t -2.2) | days equal  -53.1 (error 16.7, t -3.2) | 1664 on 692 days
+Nasdaq (as named today)                                        cases equal  -27.9 (error 19.2, t -1.5) | days equal  -14.3 (error 20.5, t -0.7) | 1317 on 599 days
+bought opening over the official one, bp, where both exist (a hint) cases equal    3.9 (error 1.0, t 4.0) | days equal    3.6 (error 1.0, t 3.5) | 638 on 400 days

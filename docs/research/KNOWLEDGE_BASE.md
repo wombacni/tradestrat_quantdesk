@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 71 | 4 |
+| Pre-registered follow-up tests | 81 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 77 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **313** | **5** |
+| **All entries** | **323** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -43,7 +43,7 @@ and live results have to confirm it.
 | `ml_coin_week_rank_v2` | Coins ranked a week ahead, long and short with fixed, fully paid stakes: the one read of 2025 and 2026 | Three coins brought more than half of the gain of 2025 and 2026, and coins first listed in those years most of it. The ranking of the coins got weaker over 2025 and 2026. It is not shown that the learning adds anything to eight simple known signals. Tested on one exchange only. No other data repeats it. Largest loss 11%. A fair expectation is 6 to 7% a year, not the 22% of the test. Its simple signals lost 9% a year from 2022 to 2024 on the days when the rule leaves a coin out. It needs at least 25 coins to choose from and had 31 to 35 in December 2026. | A simulated depot of its own runs since 29 December 2026. |
 | `coin_neutral` | Two books on coin perpetuals: eight signals between coins, long and short, and trend long and short. The trend book only | Two later years are too short to rule out luck: 2025 lost 2%, 2026 gained 24%. On 57 futures markets the same rule kept almost nothing after costs. It is not shown to be more than the trend of Bitcoin. At fees of 25 hundredths of a percent a side little is left. It needs the low fees of an exchange. Largest loss 16% in 2025 and 2026. | Runs in our simulated account since 22 December 2026, with prices of another exchange. |
 | `coin_premia` | American and Korean demand between coins (Coinbase, Upbit), and spot against perpetual entered only when well paid. The book of American demand only | The signal has faded: it ranked the coins well in 2021 and hardly at all in 2026. The gain of 2025 and 2026 came from bets on falling coins in a falling market. Without its ten best days little of the later gain is left. At fees of 25 hundredths of a percent a side nothing is left. Largest loss 11% in 2025 and 2026. A fair expectation is little or no gain. | Runs in a simulated depot of its own since 28 December 2026. |
-| `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. One part, about 8% of the book, was built to 2016 on a list that lacks vanished companies. Without that part the figures are the same. | No depot: the owner decided against one on 29 December 2026. |
+| `multi_premium` | Six frozen premium sleeves in one book | The lead over a plain mix of 60% stocks and 40% bonds is too small to rule out luck. It earned less money than the S&P 500 and than that mix in both periods. The gain is a calmer ride. The later years were partly known when the rule was written. Without gold the later years fall behind the plain mix. Largest loss 10%. About 240 orders a month, some of them short sales and coins. One part, about 8% of the book, was built to 2021 on a list that lacks vanished companies. On the full list it earned 0.7 points a year less, about 0.05 for the book. Without that part the figures are the same. | No depot: the owner decided against one on 29 December 2026. |
 | `ndx_gold_mix` | Nasdaq-100 and gold, 50/50, reset once a year, plain and at 1.3 times | The lead for the risk taken is small and within luck. It earned less money than the Nasdaq-100 in both periods: 18% against 21% a year since 2019. The gain is a smaller fall. The long lead comes from the 1970s. From 1975 to 2004 the mix was behind the Nasdaq. With the broad US market instead of the Nasdaq there was no lead. The later years were publicly known when the rule was chosen. Largest loss 34% since 2004, 48% in the years before. | none |
 <!-- /KB -->
 
@@ -54,13 +54,13 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 120 |
+| Why it did not pass (main reason) | Tests, of 129 |
 |---|---|
-| a simpler rule does as well (`no_better_than_simpler`) | 30 |
-| no edge before costs (`no_gross_edge`) | 21 |
-| the return is the benchmark's (`benchmark_beta`) | 15 |
+| a simpler rule does as well (`no_better_than_simpler`) | 31 |
+| no edge before costs (`no_gross_edge`) | 22 |
+| the return is the benchmark's (`benchmark_beta`) | 18 |
+| the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 12 |
-| the sample cannot decide (`low_power`) | 11 |
 | costs take it (`costs`) | 9 |
 | faded after the first sample (`decay`) | 9 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
@@ -309,7 +309,7 @@ read with its time.
 
 | Dataset | Read by | Periods read | Still unread |
 |---|---|---|---|
-| Local store: US stocks, daily (index members as of each date, survivors only) | every stock record; `mom_div`, `loser_eom`, `tech_momentum`, `pairs_vecm`, `risk_layer` | 2000 to 11 Dec 2026. The years from 2022 were read two or three times by the records and again by these five tests | Nothing. New evidence can only come from future months or from the delisted companies that are missing |
+| Local store: US stocks, daily (index members as of each date, survivors only) | every stock record; `mom_div`, `loser_eom`, `tech_momentum`, `pairs_vecm`, `risk_layer` | 2000 to 11 Dec 2026. The years from 2022 were read two or three times by the records and again by these five tests | Nothing. The delisted companies came with the bought prices on 29 Dec 2026; seven momentum records and the best three were read on them to 2021 (`reruns_wave3`, `best_stock_d1`). New evidence comes from future months |
 | Local store and `ext/etf_daily`: US-listed ETFs, daily | the ETF records; `rb_core`, `xa_trend`, `xs_premia`, `tsy_eom`, `stockbond_flow`, `index_reversal_live` (four funds), `pairs_vecm` (60 funds), `multi_premium` | Inception to 18 Dec 2026; the locked years from 2019 were read by five tests | Funds outside the lists used, but their years are the same years |
 | 1-minute bars, SPY and QQQ | `open_us_orb`, `meanrev_etf_opt_1540`, `index_reversal_live`, review teams C and F | 2016 to 11 Dec 2026 | Nothing |
 | Databento and Alpaca minute bars of single stocks and funds | the minute-bar tests of 23 and 24 Dec (Nasdaq-100 stocks), `x_rs_short_map`, `x_rs_short_models`, `chart_patterns` | as each entry lists; the three of 25 Dec to 2021 | For S&P 400 and 600 stocks: 2022 on. Most of the 300 funds: no test has read their minute bars |
@@ -414,16 +414,16 @@ Counts:
 <!-- KB:family_counts -->
 | Family | Records | Pre-registered | Exploratory | Evidence only | Ideas, untested | Removed | Total |
 |---|---|---|---|---|---|---|---|
-| Momentum (stocks and funds ranked on past return) | 3 | 17 | 9 | 1 | 10 | 1 | 41 |
+| Momentum (stocks and funds ranked on past return) | 3 | 23 | 9 | 1 | 10 | 1 | 47 |
 | Trend (long or cash on an asset's own trend) | 1 | 7 | 5 | 1 | 2 |  | 16 |
 | Index reversal (buying index funds after weak days) | 5 | 3 | 8 |  | 7 |  | 23 |
 | Stock reversal | 1 | 1 |  |  | 1 |  | 3 |
 | Pairs and relative value | 2 | 2 | 1 |  |  | 2 | 7 |
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
-| Sector-relative stock rules | 5 | 2 |  |  |  |  | 7 |
+| Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 4 | 7 |  | 5 |  | 16 |
-| Calendar and flow effects |  | 5 | 9 |  | 13 |  | 27 |
+| Sessions: overnight, last half hour, intraday momentum |  | 5 | 7 |  | 5 |  | 17 |
+| Calendar and flow effects |  | 5 | 10 |  | 13 |  | 28 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
@@ -478,6 +478,12 @@ sentences, intervals and sources are in the data file.
 | `best_stock` | Buy the best S&P 500 stocks of the past months and hold them for months (the picture "10K… | pre-registered test | 1.05 t of the monthly log lead of the claim book over SPY, 2015 to 2026 | Not shown, Tier C. The picture is the luckiest of twelve starting months. The half-year form with three names… | the sample cannot decide |
 | `best_stock_d1` | Rerun of the best three S&P 500 stocks of the past half year on data with the companies t… | pre-registered test | -9.93 [-18.13, -2.32] points a year, June 2001 to 2014, all companies less the old data mended | Flattered. Condition P4 of Passed is missed (Sharpe ratio 0.392 against 0.464, June 2001 to 2021), so best_st… | rests on a data or cost assumption |
 | `mo_narrow_or_wide` | The three strongest of the winners against the whole group of winners, in stocks, US indu… | exploratory | 3.10 [0.90, 5.30] points a year, best three less the strongest third, US industries 1927 to 2021, after costs | Screened, no tier. The lead of the three strongest stocks holds over most spans and is not proven: twenty yea… | the sample cannot decide |
+| `mom_rot_sp500_d2` | Rerun of mom_rot_sp500 on the bought prices with the companies that vanished | pre-registered test | -3.35 [-11.74, 4.81] points a year, 2002-02-01 to 2016-07-29, all companies less the old data | Weaker: lower on the full data, within chance. The missing companies take nearly all of it (-3.2). Best of te… | the sample cannot decide |
+| `mom_rot_ndx100_d2` | Rerun of mom_rot_ndx100 on the bought prices with the companies that vanished | pre-registered test | -3.67 [-11.12, 3.63] points a year, 2007-04-02 to 2016-07-29, all companies less the old data | Weaker, within chance; on the full data the lead over QQQ per unit of risk is gone in the years judged. No ti… | the sample cannot decide |
+| `mom_div_d2` | Rerun of mom_div on the bought prices with the companies that vanished | pre-registered test | -0.85 [-2.47, 0.70] points a year, 2005-01-03 to 2017-02-01, all companies less the old data | Stands by the plan's limits, but its lead over SPY is gone, and that missing companies flattered it is not re… | the return is the benchmark's |
+| `ndx_leaders_d2` | Rerun of ndx_leaders on the bought prices with the companies that vanished, Nasdaq-100 an… | pre-registered test | 1.33 [-1.92, 4.62] points a year, 2007-03-02 to 2018-02-01, all companies less the old data | Stands, higher within chance, on the Nasdaq-100; stands and trails SPY on S&P 500 members. That missing compa… | the sample cannot decide |
+| `slope_rank_d2` | Rerun of slope_rank on the bought prices with the companies that vanished | pre-registered test | 0.97 [-0.63, 2.57] points a year, 2002-01-03 to 2018-12-31, all companies less the old data | Stands; that missing companies flattered it is refuted (their own effect +1.3, -0.3 to 2.8). The falsifier me… | a simpler rule does as well |
+| `reruns_wave3` | Reruns on better data, wave 3: seven momentum records on the bought prices with the compa… | pre-registered test | Full data less old, points a year: five names S&P 500 -3.3 and Nasdaq-100 -3.7 (weaker, both within chance), mom_div -0.9, ndx_leaders +1.3 (0.0 on t… | Two of seven records weaker, five stand, none flattered beyond chance; that missing companies flattered them… | the sample cannot decide |
 
 Considered and never tested: Short-term momentum (high-turnover winners) and reversal-timed entry (`idea_b17`: reserve); 52-week high (`idea_b10`: reject); Sector-neutral vs industry momentum; factor momentum (`idea_b13`: reject); Frog in the pan / trend clarity (`idea_b15`: reject); All-time-high entry, wide trailing stop, single stocks (`idea_x3c`: reject); Long winners among coins (`idea_t23`: reject); Beta-targeted momentum (index exposure added when the winners are low-beta) (`idea_hb_beta_target`: withdrawn by all fi…); Momentum when it is paid (winners in favourable market states, the index otherw… (`idea_hb_state_momentum`: reject); Day and night momentum (ranking on the past intraday return) (`idea_hb_day_night`: reserve); Momentum in European and German mid caps (own book or a Europe momentum fund) (`idea_hr_europe_momentum`: Own share book clos…).
 
@@ -574,6 +580,8 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `sector_rel_reversal_monthly` | Monthly: buy sector laggards, sell sector leaders | research record | -0.27 [-0.81, 0.26] Sharpe above T-bills | loses; audit advice: retire | no edge before costs |
 | `sector_rel_resid_mom_d1` | Rerun of sector_rel_resid_mom on data with the dead names | pre-registered test | -0.56 [-1.11, -0.01] points a year, mean net return with the dead names minus without | Open by the reading rule: unchanged under by_reason_v1 and strict_v1 (lower beyond chance, below the size the… | not a failure (measurement or open) |
 | `sector_rel_high_leaders_d1` | Rerun of sector_rel_high_leaders on data with the dead names | pre-registered test | -0.96 [-1.61, -0.32] points a year, mean net return with the dead names minus without | Open by the reading rule: unchanged under by_reason_v1 (lower beyond chance, just under the size the plan cal… | not a failure (measurement or open) |
+| `sector_rel_resid_mom_d2` | Rerun of sector_rel_resid_mom on the bought prices with the companies that vanished | pre-registered test | -0.94 [-1.98, 0.10] points a year, 2001-03-02 to 2017-02-01, all companies less the old data | Stands, by a hair short of weaker. That missing companies flattered it is not refuted. No better than all mem… | the return is the benchmark's |
+| `sector_rel_high_leaders_d2` | Rerun of sector_rel_high_leaders on the bought prices with the companies that vanished | pre-registered test | 0.92 [-0.60, 2.48] points a year, 2001-03-02 to 2017-01-03, all companies less the old data | Stands; that missing companies flattered it is refuted for 2001 to 2016 (their own effect +0.9, -0.5 to 2.2),… | the return is the benchmark's |
 
 ### Opening range breakout (intraday)
 
@@ -600,6 +608,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `ma_band_true_cost` | What the desk's cost assumption did to rules on the four largest index funds, and the noi… | exploratory | 0.35 [-0.92, 1.35] Sharpe ratio of the band before costs since May 2024 (95% interval) | No verdict changes. A break at publication is suggested, not shown (a true ratio of 1.2 gives so poor a stret… | faded after the first sample |
 | `ef_close_limit` | Count: does a limit order in the closing auction catch the push of those who must trade t… | exploratory | 0.50 per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310) | The order cannot tell a push from a fall before the close. Closed before any return; the source's finding its… | needed a price nobody could trade at |
 | `mo_results_auction_short` | Shares down on bad results with heavy trading before the open, sold short in the opening… | exploratory | 26.50 [-2.50, 55.50] lead over like shares after 7 bp of cost, every day counted once, bp | Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from… | the sample cannot decide |
+| `mo_results_auction_short_later` | Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had… | pre-registered test | -30.30 [-53.70, -6.90] lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval) | AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money.… | no edge before costs |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 
@@ -621,6 +630,7 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `ca_club_coins` | Holding a football club's coin over the two days before its match | exploratory | 1,781 matches in 179 weeks. Net of 5 bp a side and the measured half-spread +0.75% a case (error 0.41 by weeks, one-sided p 0.033); 2021 +2.77%, 2022… | Screened, no tier. Passed the two conditions written beforehand, thinly, and fell in the attack: the gain bel… | the return is the benchmark's |
 | `ef_expiry_friday` | Bitcoin after the weekly option expiry, every Friday from 08:05 to 09:30 UTC | exploratory | 9.66 [-7.80, 27.20] look D in 2024, mean a Friday before costs, bp (range 95%); 11 were asked | Not met: the calendar form is closed. What was measured in 2024 is no larger than the cost, and a few single… | costs take it |
 | `ma_week_a_year_ago` | Shares that fell in the same week a year ago, bought and sold at the close, held five ses… | exploratory | -7.60 [-15.60, 0.40] lead over like shares in five sessions before costs, bp, both spans together | Dropped, all five conditions fixed before the look missed. Not of the size once seen; half of that size is ex… | chosen with hindsight |
+| `cr_funding_minute` | Coin perpetuals in the minutes in which shorts pay a large funding rate: hold through the… | exploratory | 86.00 [79.00, 94.00] share of the payment that the price gives back between 5 minutes before and 1 minute after, percent (range 5 to 95%) | Dropped, both forms. Form 1 missed five of six rules fixed beforehand: the price gives back too much to pay t… | costs take it |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 

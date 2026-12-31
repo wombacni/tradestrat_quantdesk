@@ -1,0 +1,40 @@
+- id: sector_rel_resid_mom_d2
+  title: Rerun of sector_rel_resid_mom on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: sector_rel_resid_mom unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2001-03-02 to 2017-02-01
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'March 2001 to January 2017, a year after costs: 8.1% on the full data against 9.1% on the old and 5.9% for SPY; -0.94 points (-2.0 to 0.1), Sharpe 0.42 against 0.47; in the record''s years from 2013 +0.2 (-0.8 to 1.2). 1999 to 2021: 9.9% against 7.9% for SPY and 10.5% for all members equally.'
+  headline:
+    metric: points a year, 2001-03-02 to 2017-02-01, all companies less the old data
+    value: -0.94
+    lo: -1.98
+    hi: 0.1
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands, by a hair short of weaker. That missing companies flattered it is not refuted. No better than all members in equal parts. No tier change.
+  plain: With the vanished companies, S&P 500 stocks that beat their own sector made 9.9% a year from 1999 to 2021, more than the index (7.9%) but less than simply holding all members in equal parts (10.5%).
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'Yearly settings of the record from 2013, the frozen ones before. Sector labels are today''s on both sides, from different sources (97 of 100 days agree). A drop of 4 points would have been seen in 100 of 100 cases. One counted trial (A16). Parent: sector_rel_resid_mom.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

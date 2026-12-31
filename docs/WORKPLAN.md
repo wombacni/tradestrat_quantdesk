@@ -172,7 +172,7 @@ initiative; when the owner asks for one, start from the sources named here and f
 | 19 | Open, left as it is by the owner's decision of 29 December 2026; to be taken up with the next clean-up or check of the data layer |
 | 20 | Open, found on 30 December 2026: for the owner after his return |
 | 21 | Open, found on 30 December 2026: for the owner after his return |
-| 22 | Open, found on 31 December 2026: for the owner after his return; nothing is loaded or read before |
+| 22 | Put aside by the owner on 31 December 2026 (he expects a smaller effect among large companies). The rule for all shares was then read on 2022 to 2026 on his order and lost 18% a year (`mo_results_auction_short_later`); the head advises to leave this one |
 
 Closed, not open points: small-cap quality, futures trend and carry (accepted verdicts); option selling, the VIX
 roll, carry through funds, overnight and calendar effects (explored and not continued). Parked behind its two
@@ -237,6 +237,13 @@ One trial added by hand to each parent's line count (the register rows carry can
 - `pre_announce`: unchanged in the headline cell; the fault is 0.8 points, above the stated "at most about 0.5".
 - Both earnings books still trail equal weight and SPY; both sector rules still trail SPY.
 - No tier or paper change. Details: `docs/research/next-level/results/reruns_wave2/RESULT.md`.
+
+### Reruns, wave 3 (31 Dec 2026, research center `momentum-r09`)
+
+- Seven momentum records on the bought prices with every company, S&P 500 from 1999, Nasdaq-100 from 2007, to 2021.
+- `mom_rot_sp500` and `mom_rot_ndx100`: weaker by 3 to 4 points a year to the summer of 2016, within chance. The others stand; cut at 2021 `mom_div` and `sector_rel_high_leaders` lose about 1.5 points.
+- No form stands out. The five names of the S&P 500 made 19.1% a year on the month's last day and 13.4% over all days (SPY 7.9%).
+- On the same old prices and not asked: `tech_momentum`, `ath_trend`, `trend_factor`, `turnover_continuation`, `same_month_stocks`. No tier or paper change. Details: `docs/research/next-level/results/reruns_wave3/RESULT.md`.
 
 ### Third relative-strength map on small and mid caps (24 Dec 2026)
 

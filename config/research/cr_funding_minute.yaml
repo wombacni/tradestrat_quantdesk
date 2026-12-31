@@ -1,0 +1,20 @@
+# crypto-r09, the look on 2021 to 2023: docs/research/center/departments/crypto/rounds/crypto-r09.md, "Plan of the look", versions 1 to 4
+years: ["2021-01-01", "2024-01-01"]     # stamps from, before
+expected_at_most: -0.003                # rebuilt 15 minutes ahead
+dollars_day: 1000000
+dollars_five_minutes: 100000            # bars that start 20 to 16 minutes before
+at_most_a_stamp: 5
+forms:
+  collect: [-5, 1]
+  after_rush: [1, 15]
+stake: 0.2                              # share of the account a case
+fee_bp: 5.0                             # a side
+half_spread_missing_bp: 10.0
+table_level: 0.53                       # best prices over the store's table, May 2023 to March 2024
+minute_factor: {-5: 0.98, 1: 1.02, 15: 0.94}
+depth_bp: 0.6
+beside_hours: [-2, 2]                   # comparison b
+beside_intervals: [4, 8]
+cap_gap: 0.002
+drop: {net_bp: 5.0, t: 2.0, lead_share: 0.5, best_share: 0.5, largest_loss: 0.5}
+seed: 20261231

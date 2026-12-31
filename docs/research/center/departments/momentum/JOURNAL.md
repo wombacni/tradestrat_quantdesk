@@ -2,6 +2,25 @@
 
 ## Resume here
 
+**31 December 2026, 20:10: `momentum-r10` read (by others), AGAINST, closed. The last papers are written and handed in; nothing runs, nothing committed by the department.**
+- Result page and `result.json`: `next-level/results/mo_results_auction_short_later/`. Draft `entries/mo_results_auction_short_later.yaml`; wording for the older entry `entries/mo_results_auction_short_change.yaml.txt`.
+- Record written: `history/snapshots/local-2026-12-31/mo_results_auction_short_later/`, a row in `history/lab_log.csv`, lines in `config/research_records.yaml`, `config/audit_verdicts.yaml`, `site/assets/strategy-notes.js`; daily series only in the private clone, `records/local-2026-12-31/mo_results_auction_short_later/`. Made by `scripts/research/center/momentum/r10_record.py`.
+- **Next step (head):** entry into `knowledge_base.yaml`, `render`, tests (green in a copy with the draft in place), private clone first, then commit here.
+
+**31 December 2026, evening: round `momentum-r10` finished as ordered (plan and program, NOT the read) and handed in for the freeze. Nothing runs, nothing committed by the department since 945651ba.**
+- **No return of 2022 or later was computed by anybody of rounds 8 and 10;** 2,981 cases on 859 days and their sources were counted. This holds on: whoever worked on rounds 8 or 10 does not run `--read`.
+- Plan `next-level/prereg/mo_results_auction_short_later.md` (valid, not frozen), settings `config/research/mo_results_auction_short_later.yaml`, page `rounds/momentum-r10.md` (three points for the head at its end).
+- Programs `scripts/research/center/momentum/r10_build.py`, `r10_lock.py`, `r10_read.py`, `r10_lean.py`, `r10_odds.py`; tests `tests/test_mo_results_auction_short_later.py`. Notes `momentum-r10_rehearsal.txt`, `_counts.txt`, `_skeptic.md`. Tables in the store `nl_results/center/mo_r10/` (`earlier.json` and `frame_later.parquet` are needed by the read's first check or rebuilt by it).
+- Rehearsal meets round 8 to the digit; mended 32.1 / 26.5; with the later years' prices and deduction 26.8 / 20.3.
+- **Next step (head):** decide the three points, commit, freeze, release line, row in `locked_reads.csv`, commit; then an `rc-checker` without part in rounds 8 and 10 runs `r10_read.py --read <commit>` once; a second one recomputes. If settings or programs are changed before that, repeat `--rehearse` and the tests.
+
+**31 December 2026, 17:29 UTC: round `momentum-r09` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since 77d27eb4.**
+- `reruns_wave3` has run ONCE, complete; do not run it again. Result `docs/research/next-level/results/reruns_wave3/RESULT.md` with `result.json`; page `rounds/momentum-r09.md`, sections 8 and 9.
+- Words: weaker for both paper books, stands for the other five; no form stands out (best of ten t 2.79 against 2.8; 1.36 over all days of the month).
+- Checker (blind, agrees) `notes/momentum-r09_recheck.md`, code `scripts/research/center/momentum/recheck_reruns_wave3.py`. Skeptic `notes/momentum-r09_skeptic_result.md` (stands with limits, his points are in the text).
+- Drafts `entries/*_d2.yaml` (seven) and `entries/reruns_wave3.yaml`. Daily paths, holdings and looks only in the store, `ext/sharadar/results/reruns_wave3/`.
+- **Next step:** the head reviews, enters, renders, commits (also the new rows of `registry.csv`) and changes the sentences listed in section 9 of the page.
+
 **31 December 2026, 15:55 UTC: round `momentum-r08` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since fb762cfe.**
 - **Stopped: bar 1 missed.** Lead after cost 32.4 by cases, 26.5 by days, 29 asked both ways. Bar 2 met but under 1.645 errors, bar 3 missed. Account 11.9% a year, largest loss 28.6%, 62% of the profit from 2020.
 - Page `rounds/momentum-r08.md`, "Result of the one look". Output `notes/momentum-r08_look.txt`; skeptic `_look_skeptic.md`; blind recount `_look_checker.md` (agrees), its code `scripts/research/center/momentum/recheck_momentum_r08.py`. Draft `entries/mo_results_auction_short.yaml`.
@@ -82,6 +101,9 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 20:10, lead of r10: result page, entry, record and drafts written after the read (AGAINST); handed in.
+- 2026-12-31 evening, lead of r10: skeptic answered (ten points in), lock rebuilt, rehearsal and odds repeated; handed in for the freeze.
+- 2026-12-31 19:05 UTC, lead of r10: plan, lock, program, rehearsal, leans, odds; skeptic started.
 - 2026-12-31 15:55 UTC, lead of r08: released run done once, stopped at bar 1, recomputed blind (agrees), attacked (stands), written up; handed in.
 - 2026-12-31 15:35 UTC, lead of r08: skeptic twice, plan and program mended, run stopped itself at step 0, cause found in the old program; handed back.
 - 2026-12-31 15:20 UTC, lead of r08: cases rebuilt and recounted, judge, bill, chances, two cards, plan of one look; handed in at gate 1.

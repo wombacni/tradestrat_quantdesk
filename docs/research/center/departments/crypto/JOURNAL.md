@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Round `crypto-r09`: handed in, 31 December 2026; it waits for the head's result review. Nobody runs, nothing is loaded.** Page `rounds/crypto-r09.md` ("Result of the look").
+The price gives back 86% of a large funding payment (79 to 94); hold through the stamp -3.8 bp a case after costs, buy after the rush -23.1. Both dropped by the plan. Recomputed blind (equal), skeptic: stands with limits ("14% is left" must not be written).
+2021 to 2023 are spent for this question; 2024 unread (seen as scatter without a sign), 2025 and 2026 counted only.
+Files: notes `crypto-r09_*` (look, checker, checker2, checker3, diff, skeptic_plan, skeptic_result, known, spread, depth, bill, count, scatter, quality, literature); code `r09_*.py` with `test_r09_look.py`; settings `config/research/cr_funding_minute.yaml`; cards `cr_funding_minute`, `cr_funding_after_rush` (tested, one entry for both); draft `entries/cr_funding_minute.yaml`; sheet `next-level/data/cr_funding_minutes.md`; store `ext/cr_funding_minutes` (1.4 GB), `nl_results/center/crypto/r09/`; nine rows in `trials.csv`.
+Open for the head: entry into the knowledge base (until then `research_center.py check` names the cards' `kb`), feedback, status of the department.
+
 **Round `crypto-r08`: step 1 done and failed, 31 December 2026; it waits for the head's word on the card. Nobody runs, nothing is loaded.** Page `rounds/crypto-r08.md` ("Result of step 1").
 The map of forced closings is a drawing of past prices: open interest gone 0.04 LESS than in equal hours (t -1.4), hurried sellers fewer. By the plan: stop, no look at returns. Lead's advice: reject `cr_forced_map`, close the round.
 Files: notes `crypto-r08_quality.txt`, `_see.txt`, `_see_explain.txt`, `_count.txt`; code `r08_quality.py`, `r08_map.py`, `r08_see.py`, `r08_count.py`, `test_r08_map.py`; settings `config/research/cr_forced_map.yaml`; card `ideas/cr_forced_map.yaml`; draft entry `entries/cr_forced_map.yaml`; ten rows in `trials.csv`; tables in the store `nl_results/center/crypto/r08/` (1 GB, may be deleted, 5 minutes to rebuild).
@@ -51,6 +57,9 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead (r09): plan attacked and mended twice, frozen, look run once, recomputed blind, attacked, both forms dropped, entry drafted, round handed in.
+- 31 Dec 2026, lead (r09): files loaded and checked, rate known ahead, cost and bill measured, recomputed, two faults mended, report to the head.
+- 31 Dec 2026, lead (r09): page opened, one scout, stamps counted, scatter without a sign, data request approved, download begun.
 - 31 Dec 2026, lead (r08): step 1 run once, failed; one explaining look; counts without a mean return; card, entry, report to the head.
 - 31 Dec 2026, lead (r08): memory searched, quality of open interest measured, map built and tested, plan of step 1 written.
 - 30 Dec 2026, lead (r07): gate 1: plan of the measurement written, 20 test days loaded, test failed on the spread, stopped; skeptic's attack taken; round handed in.

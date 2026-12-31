@@ -1,0 +1,11 @@
+1570 tradable stamps at -0.3% or lower in 2023 and 2024, 320 with depth, 47 contracts, 153 days; dollars within 1%, mean of both sides
+minute (state at its end) | 10%, middle, 90%, thousand USD | over the reference, middle | beyond the best price at even spread, bp, USD 1,000 / 2,000 / 5,000: mean
+  -60 to -30  |    193    399    688 | 1.00 | 0.2 / 0.3 / 0.8
+  -5          |    192    419    750 | 1.05 | 0.1 / 0.3 / 0.7
+  -1          |    185    420    787 | 1.07 | 0.1 / 0.3 / 0.7
+  0           |    198    406    750 | 1.00 | 0.2 / 0.3 / 0.8
+  +1          |    163    367    688 | 0.89 | 0.2 / 0.3 / 0.8
+  +2          |    160    386    711 | 0.97 | 0.2 / 0.3 / 0.8
+  +5          |    186    393    716 | 1.00 | 0.2 / 0.3 / 0.8
+  +15         |    189    406    692 | 1.00 | 0.2 / 0.3 / 0.8
+  +30 to +60  |    204    398    667 | 1.00 | 0.1 / 0.3 / 0.7

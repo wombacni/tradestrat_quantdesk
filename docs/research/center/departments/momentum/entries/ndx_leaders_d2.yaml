@@ -1,0 +1,42 @@
+- id: ndx_leaders_d2
+  title: Rerun of ndx_leaders on the bought prices with the companies that vanished, Nasdaq-100 and S&P 500 members
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: ndx_leaders unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, S&P 500 members, endings), meta/ndx100_membership.csv for the Nasdaq-100, funds and T-bill of the store; old path as the parent
+  period: 2007-03-02 to 2021-12-31; judged on 2007-03-02 to 2018-02-01
+  data_read:
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  - ext/sharadar, S&P 500 members | 2000-02-02 to 2021-12-31 | rerun of the second set
+  result: 'March 2007 to January 2018, a year after costs: 18.7% on the full data against 17.2% on the old and 14.3% for QQQ; +1.3 points (-1.9 to 4.6), Sharpe 0.82 against 0.77; from 2013 +0.5 (-2.4 to 3.4). March 2007 to 2021: 20.5% against 17.2%, largest loss 48% against 53%, t of the lead 1.55. On S&P 500 members, 2002
+    to 2021: 7.0% against 6.8% on the old data and 9.6% for SPY; 0.0 points (-2.3 to 2.3).'
+  headline:
+    metric: points a year, 2007-03-02 to 2018-02-01, all companies less the old data
+    value: 1.33
+    lo: -1.92
+    hi: 4.62
+  benchmark: QQQ (SPY for the S&P 500 set); equal weights of all members; the same rule on the old data
+  verdict: Stands, higher within chance, on the Nasdaq-100; stands and trails SPY on S&P 500 members. That missing companies flattered it is not refuted. No tier change.
+  plain: With the vanished companies the ten Nasdaq-100 leaders made 20.5% a year from 2007 to 2021, the index fund 17.2%, a lead that can still be luck. The same rule on the S&P 500 trailed its index.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 96 and 99 of 100 cases. The gain comes from 13 companies whose old prices began in 2011 and which could not be ranked before 2013. The S&P 500 set is the parent''s own second set, no trial of its own. One counted trial (A16). Parent: ndx_leaders.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

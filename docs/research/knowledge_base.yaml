@@ -12500,8 +12500,9 @@ entries:
   failure_class: low_power
   trials: 47
   reopen_if: >-
-    Official NYSE auctions from 2022 on are in the store and the head opens a new idea with its own plan; the largest list may then be its only universe, marked as chosen from 16 rows. Not other settings, hours, lists or exits on 2017 to 2021.
+    Nothing: the years 2022 to 2026 have judged the rule (mo_results_auction_short_later). Not other settings, hours, lists or exits on 2017 to 2026.
   notes: >-
+    Refuted by the later years: read once on 2022 to 2026 the same rule lost 18.1% a year with a largest loss of 64%, -30 bp a case (mo_results_auction_short_later).
     Best of about 55 looks and cut by results after the first figure; the 45 bp from the first bar were known beforehand. A first run stopped itself at a check against the old record; cause: the old search (pressure/lib.py) dropped shares whose close of the same day was under 5 dollars,
     which made the old figure about 5 bp too low. Whether the shares could be borrowed is unknown. The S&P 500 and Nasdaq-100 row (50 a case, 62 a day) was one of 16 cuts seen afterwards. The trials are all rows of the log for this idea, counts and checks included.
     Recomputed blind with own code: 32.1 and 26.2, the same bars and words. Closest entries: ef_results_fall_short, ef_gap_auction, search_intraday.
@@ -12563,3 +12564,435 @@ entries:
   links:
     code: scripts/research/center/masters/r08_week.py
     result: docs/research/center/departments/masters/rounds/masters-r08.md
+- id: mom_rot_sp500_d2
+  title: Rerun of mom_rot_sp500 on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_rot_sp500 unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2002-02-01 to 2016-07-29
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'February 2002 to July 2016, a year after costs: 16.1% on the full data against 19.6% on the old and 6.7% for SPY; -3.3 points (-11.7 to 4.8), Sharpe 0.61 against 0.70; in the headline years from 2005 -2.5 (-10.7 to 5.6). 1999 to 2021: 19.1% against 7.9%, 10,000 became 541,000 against 57,000, largest loss 58%,
+    t of the lead 2.79 against a bar of 2.8. Bought on all 20 days of the month in equal parts: 13.4%, 177,000, t 1.36.'
+  headline:
+    metric: points a year, 2002-02-01 to 2016-07-29, all companies less the old data
+    value: -3.35
+    lo: -11.74
+    hi: 4.81
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: 'Weaker: lower on the full data, within chance. The missing companies take nearly all of it (-3.2). Best of ten forms, and none stands out. No tier change, paper book untouched.'
+  plain: With the vanished companies the five strongest S&P 500 stocks made 19.1% a year from 1999 to 2021, the index 7.9%. That needs buying on the last day of the month; spread over all days it was 13.4%.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'The word weaker comes in 43 of 100 cases with nothing lost; a drop of 4 points would have been seen in 76. The month''s last day is the best of 20 (others 4.0 to 16.7% a year); the settings were picked on it. 69% of the lead dates from 1999 to 2004; without the ten best of 409 names 12.6%. t by simple monthly returns
+    3.10, at 10 bp a side 2.58. Alpha 12.7% (t 3.2), from 2005 6.0% (t 1.9). Recomputed blind: 16.06%, d -3.35. One counted trial (A16). Parent: mom_rot_sp500.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: mom_rot_ndx100_d2
+  title: Rerun of mom_rot_ndx100 on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_rot_ndx100 unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, S&P 500 members, endings), meta/ndx100_membership.csv for the Nasdaq-100, funds and T-bill of the store; old path as the parent
+  period: 2007-03-02 to 2021-12-31; judged on 2007-04-02 to 2016-07-29
+  data_read:
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'April 2007 to July 2016, a year after costs: 14.7% on the full data against 19.1% on the old and 12.0% for QQQ; -3.7 points (-11.1 to 3.6), Sharpe 0.59 against 0.72 (QQQ 0.60), largest loss 60% against 52%; in the headline years from March 2010 -0.6 (-7.5 to 6.6). March 2007 to 2021: 24.0% against 17.2%, 243,000
+    against 105,000, Sharpe 0.81 against 0.80, t of the lead 1.42.'
+  headline:
+    metric: points a year, 2007-04-02 to 2016-07-29, all companies less the old data
+    value: -3.67
+    lo: -11.12
+    hi: 3.63
+  benchmark: QQQ; equal weights of all members; the same rule on the old data
+  verdict: Weaker, within chance; on the full data the lead over QQQ per unit of risk is gone in the years judged. No tier change, paper book untouched.
+  plain: With the vanished companies the five strongest Nasdaq-100 stocks made 24.0% a year from 2007 to 2021, the index fund 17.2%, with a fall of 60% on the way. Per unit of risk the two were level.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'The rerun tests the frozen six-month rule of the paper book; the published 0.42 came from a three-month signal in 11 of 12 test years. Weaker comes in 40 of 100 cases with nothing lost; a drop of 4 points would have been seen in 79. The loss lies in 2007 to 2010. Two Nasdaq-100 labels have no price (Millicom, Liberty
+    Latin America). The day of the month does not matter here (23.7% over all days). Recomputed blind: 14.67%, d -3.67. One counted trial (A16). Parent: mom_rot_ndx100.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: mom_div_d2
+  title: Rerun of mom_div on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: mom_div unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2005-01-03 to 2017-02-01
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'January 2005 to January 2017, a year after costs: 7.5% on the full data against 8.4% on the old and 7.5% for SPY; -0.9 points (-2.5 to 0.7), Sharpe 0.39 against 0.43 (SPY 0.41). 1999 to 2021: 9.7% against 7.9% for SPY and 10.5% for all members equally. February 2017 to 2021: -1.5 points (-2.6 to -0.5).'
+  headline:
+    metric: points a year, 2005-01-03 to 2017-02-01, all companies less the old data
+    value: -0.85
+    lo: -2.47
+    hi: 0.7
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands by the plan's limits, but its lead over SPY is gone, and that missing companies flattered it is not refuted. No tier change.
+  plain: With the vanished companies, spreading momentum over 30 to 100 S&P 500 stocks earned what the index earned from 2005 to 2017, 7.5% a year, and less than holding all members in equal parts since 1999.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 100 of 100 cases. mom_div_d1 (unchanged) holds for its window to 2026 only: cut at 2021 its own data show -1.2 (-2.0 to -0.4). multi_premium held about 8% of it in 2009 to 2018: -0.05 points a year, arithmetic. Recomputed blind: 7.51%, d -0.85. One counted trial (A16).
+    Parent: mom_div.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: ndx_leaders_d2
+  title: Rerun of ndx_leaders on the bought prices with the companies that vanished, Nasdaq-100 and S&P 500 members
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: ndx_leaders unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, S&P 500 members, endings), meta/ndx100_membership.csv for the Nasdaq-100, funds and T-bill of the store; old path as the parent
+  period: 2007-03-02 to 2021-12-31; judged on 2007-03-02 to 2018-02-01
+  data_read:
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  - ext/sharadar, S&P 500 members | 2000-02-02 to 2021-12-31 | rerun of the second set
+  result: 'March 2007 to January 2018, a year after costs: 18.7% on the full data against 17.2% on the old and 14.3% for QQQ; +1.3 points (-1.9 to 4.6), Sharpe 0.82 against 0.77; from 2013 +0.5 (-2.4 to 3.4). March 2007 to 2021: 20.5% against 17.2%, largest loss 48% against 53%, t of the lead 1.55. On S&P 500 members, 2002
+    to 2021: 7.0% against 6.8% on the old data and 9.6% for SPY; 0.0 points (-2.3 to 2.3).'
+  headline:
+    metric: points a year, 2007-03-02 to 2018-02-01, all companies less the old data
+    value: 1.33
+    lo: -1.92
+    hi: 4.62
+  benchmark: QQQ (SPY for the S&P 500 set); equal weights of all members; the same rule on the old data
+  verdict: Stands, higher within chance, on the Nasdaq-100; stands and trails SPY on S&P 500 members. That missing companies flattered it is not refuted. No tier change.
+  plain: With the vanished companies the ten Nasdaq-100 leaders made 20.5% a year from 2007 to 2021, the index fund 17.2%, a lead that can still be luck. The same rule on the S&P 500 trailed its index.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 96 and 99 of 100 cases. The gain comes from 13 companies whose old prices began in 2011 and which could not be ranked before 2013. The S&P 500 set is the parent''s own second set, no trial of its own. One counted trial (A16). Parent: ndx_leaders.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: sector_rel_resid_mom_d2
+  title: Rerun of sector_rel_resid_mom on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: sector_rel_resid_mom unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2001-03-02 to 2017-02-01
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'March 2001 to January 2017, a year after costs: 8.1% on the full data against 9.1% on the old and 5.9% for SPY; -0.94 points (-2.0 to 0.1), Sharpe 0.42 against 0.47; in the record''s years from 2013 +0.2 (-0.8 to 1.2). 1999 to 2021: 9.9% against 7.9% for SPY and 10.5% for all members equally.'
+  headline:
+    metric: points a year, 2001-03-02 to 2017-02-01, all companies less the old data
+    value: -0.94
+    lo: -1.98
+    hi: 0.1
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands, by a hair short of weaker. That missing companies flattered it is not refuted. No better than all members in equal parts. No tier change.
+  plain: With the vanished companies, S&P 500 stocks that beat their own sector made 9.9% a year from 1999 to 2021, more than the index (7.9%) but less than simply holding all members in equal parts (10.5%).
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'Yearly settings of the record from 2013, the frozen ones before. Sector labels are today''s on both sides, from different sources (97 of 100 days agree). A drop of 4 points would have been seen in 100 of 100 cases. One counted trial (A16). Parent: sector_rel_resid_mom.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: sector_rel_high_leaders_d2
+  title: Rerun of sector_rel_high_leaders on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: sector_rel_high_leaders unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2001-03-02 to 2017-01-03
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'March 2001 to 3 January 2017, a year after costs: 6.5% on the full data against 5.5% on the old and 5.9% for SPY; +0.9 points (-0.6 to 2.5), Sharpe 0.40 against 0.34; from 2013 +0.3 (-0.8 to 1.4). January 2017 to 2021: -1.4 (-2.5 to -0.2). 1999 to 2021: 7.6% against 7.9% for SPY and 10.5% for all members equally,
+    largest loss 37% against 55%.'
+  headline:
+    metric: points a year, 2001-03-02 to 2017-01-03, all companies less the old data
+    value: 0.92
+    lo: -0.6
+    hi: 2.48
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands; that missing companies flattered it is refuted for 2001 to 2016 (their own effect +0.9, -0.5 to 2.2), not for 2017 to 2021. Trails holding all members. No tier change.
+  plain: With the vanished companies, S&P 500 stocks near their yearly high within their sector made 7.6% a year from 1999 to 2021, the index 7.9%, with a smaller largest fall (37% against 55%).
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 100 of 100 cases. sector_rel_high_leaders_d1 cut at 2021 shows the same -1.4 (-2.4 to -0.4). One counted trial (A16). Parent: sector_rel_high_leaders.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: slope_rank_d2
+  title: Rerun of slope_rank on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: weeks
+  idea: 'Same rule, better data: slope_rank unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2002-01-03 to 2018-12-31
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: '2002 to 2018, a year after costs: 9.7% on the full data against 8.7% on the old and 6.7% for SPY; +1.0 points (-0.6 to 2.6), Sharpe 0.61 against 0.56 (SPY 0.37), largest loss 23% against 21%. 1999 to 2021: 10.9% against 7.9% for SPY and 10.5% for all members equally, largest loss 23% against 55%, t of the lead
+    1.00.'
+  headline:
+    metric: points a year, 2002-01-03 to 2018-12-31, all companies less the old data
+    value: 0.97
+    lo: -0.63
+    hi: 2.57
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands; that missing companies flattered it is refuted (their own effect +1.3, -0.3 to 2.8). The falsifier met by the parent in later years is untouched. No tier change.
+  plain: With the vanished companies, weekly S&P 500 trend leaders with a market filter made 10.9% a year from 1999 to 2021, the index 7.9%, and fell by 23% at most, the index by 55%.
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: no_better_than_simpler
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'First rerun of this record; d2 names the state of the data. A drop of 4 points would have been seen in 100 of 100 cases. From 2005 on its return trails SPY (9.8 against 10.5%). The filter holds 23% cash on average. One counted trial (A16). Parent: slope_rank.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+- id: reruns_wave3
+  title: 'Reruns on better data, wave 3: seven momentum records on the bought prices with the companies that vanished'
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: momentum
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: Run seven frozen momentum and sector-relative rules again with a price for every index member, S&P 500 from 1999 and Nasdaq-100 from 2007, and ask what is left of "strong shares beat the index".
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), meta/ndx100_membership.csv, funds and T-bill of the store; old paths as the parents
+  period: 1999-02-02 to 2021-12-31 (Nasdaq-100 from 2007-03-02); each record judged on the years no earlier rerun asked
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind
+  - ext/sharadar, Nasdaq-100 members | 2007-03-02 to 2021-12-31 | rerun, not blind
+  result: 'Full data less old, points a year: five names S&P 500 -3.3 and Nasdaq-100 -3.7 (weaker, both within chance), mom_div -0.9, ndx_leaders +1.3 (0.0 on the S&P 500), sector_rel_resid_mom -0.9, sector_rel_high_leaders +0.9, slope_rank +1.0 (all stand). Plain books: equal weights -1.1 and -1.9 (flattered), top tenth
+    by 12 months -1.1 and -1.1 (weaker). Of ten forms none stands out; best the five names of the S&P 500 (19.1% against 7.9%, t 2.79, bar 2.8; 13.4%, t 1.36 over all days of the month). All S&P 500 members equally made 10.5%: the broad strength books added nothing to it.'
+  benchmark: each parent on the old data; SPY, QQQ, equal weights of all members, top tenth by the past 12 months less the last
+  verdict: Two of seven records weaker, five stand, none flattered beyond chance; that missing companies flattered them is refuted for two only. No form stands out clearly. No tier change.
+  plain: With the vanished companies most of our momentum results hold up, some a little lower. On the S&P 500, broad momentum did no better than holding all members in equal parts.
+  no_record: Reruns of existing strategies on better data, summed up.
+  failure_class: low_power
+  locked_read: none; 2022 on not opened
+  trials: 0
+  reopen_if: A second source for the vanished companies, or months to come. Not another form of these rules on the same years.
+  notes: 'Summary; the trials are counted in the parents'' lines (one each). Waves 1 and 2 hold only for their windows to 2026: cut at 2021 they show the same losses for mom_div (-1.2) and sector_rel_high_leaders (-1.4). multi_premium: about 8% mom_div in 2009 to 2018, -0.05 points a year by arithmetic. Same old prices,
+    not asked: tech_momentum, ath_trend, trend_factor, turnover_continuation, same_month_stocks. Entries mom_rot_sp500_d2, mom_rot_ndx100_d2, mom_div_d2, ndx_leaders_d2, sector_rel_resid_mom_d2, sector_rel_high_leaders_d2, slope_rank_d2. 134 register rows.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_plan.md
+- id: cr_funding_minute
+  title: 'Coin perpetuals in the minutes in which shorts pay a large funding rate: hold through the payment, or buy after it'
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: crypto, USDT perpetuals on Binance
+  horizon: 6 minutes over the payment; 14 minutes after it
+  period: 2021-01-01 to 2023-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    When the funding rate is expected at -0.3% or lower 15 minutes ahead, buy the perpetual 5 minutes before the payment, receive it, sell 1 minute after (form 1); or buy 1 minute after the payment and sell 15 minutes after (form 2). At most five contracts at a time, a fifth of the account each, fully paid.
+  idea_source: own idea of the head of research; practitioners maza.trade 2026 and P. Guo 2023, both against
+  reason: Shorts who stay pay whoever holds at that second; if the price gives back less than is paid, or the collectors leave in too great a hurry, something is left.
+  data: ext/cr_funding_minutes (minute bars, premium index, best prices of 60 stamps), ext/crypto_archive (paid funding, bars)
+  data_read:
+  - minute bars around 1,641 stamps of 159 contracts | 2021-01-01 to 2023-12-31 | the one look, both forms
+  - funding stamps of all perpetuals | 2020-01 to 2026-11 | counted, no price
+  - 'left unread for this question: 2024, 2025, 2026 | - | 2024 was seen as scatter without a sign'
+  locked_read: none
+  benchmark: the same contracts in the same minutes two hours before and after, and calm stamps
+  headline:
+    value: 86
+    lo: 79
+    hi: 94
+    metric: share of the payment that the price gives back between 5 minutes before and 1 minute after, percent (range 5 to 95%)
+  plain: >-
+    When traders betting against a coin must pay a large fee to holders, the price falls by almost the same amount. Buying just for the payment lost about 40 cents per 1,000 dollars after costs, so we do not trade it.
+  result: >-
+    Form 1: price move -69.1 bp, payment 80.0, cost 14.7, net -3.8 bp a case (-9.9 to 2.3), t -1.0; 2021 -8.5, 2022 0.3, 2023 -5.3; largest loss 19.5%, about -400 dollars a year on 10,000. Form 2: net -23.1 bp (-36.4 to -9.3), t -2.8, below zero in every year, largest loss 77%.
+    With the same minutes two hours before and after taken off, 90% is given back (79 to 101). Seen after the look: each further bp of payment goes with 1.07 bp of fall (0.98 to 1.18).
+    Measured beside it: a rate of -0.3% or lower is known 15 minutes ahead in 95 of 100 cases; a round trip costs about 15 bp, the spread is wide for 15 seconds only.
+  verdict: >-
+    Dropped, both forms. Form 1 missed five of six rules fixed beforehand: the price gives back too much to pay the cost. Form 2 missed all six. The remainder before costs (10.9 bp, error 3.7) is not shown to be an unpaid part of the payment. 2024 stays unread.
+  failure_class: costs
+  trials: 2
+  reopen_if: >-
+    Resting orders in just these minutes are measured on best prices, or a round trip costs clearly under 11 bp; then a plan of its own on unread years. Not by size of the rate, interval or minute on 2021 to 2023: these were looked through afterwards.
+  notes: >-
+    The six rules together were strict: they pass a true gain of 20 bp in 1 to 20 of 100 cases, so the answer is the share given back, not the word dropped. The upper end of the net gain is 2.3 bp at the first price of the minute (line 5) and 5.5 at its mean price.
+    The whole net loss sits in 92 cases of contracts paid every two hours, mostly FTT and SOL in November 2022. Recomputed blind with own code: equal case by case. The mirror (short over the payment) loses 25.6 bp after costs.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r09.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_look.txt
+  - docs/research/center/departments/crypto/notes/crypto-r09_checker3.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_skeptic_result.md
+  - docs/research/center/departments/crypto/notes/crypto-r09_literature.md
+  - docs/research/next-level/data/cr_funding_minutes.md
+  links:
+    code: scripts/research/center/crypto/r09_look.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r09.md
+- id: mo_results_auction_short_later
+  title: Bad results sold short in the opening auction, on the years 2022 to 2026 that nobody had read
+  family: sessions
+  group: followups
+  status: preregistered
+  asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+  horizon: intraday
+  period: 2017-02-01 to 2021-12-31 (chose the rule); 2022-01-03 to 2026-12-11 (the read)
+  tested_on: '2026-12-31'
+  idea: >-
+    The rule of mo_results_auction_short unchanged: shares at least 0.75 of their daily swing down by 9:27 on results, with over 2% of a usual day's dollars traded before the bell, sold short in the opening auction, bought back in the closing auction, fully paid, ten places.
+  idea_source: mo_results_auction_short (round momentum-r08); the owner's order of 31 December 2026 to test it further
+  reason: Most holders sell only after the bell and over hours, so bad news goes on being sold. The years 2017 to 2021 chose the rule and could not judge it.
+  data: ext/alpaca_minutes, ext/us_panel, ext/sharadar (opening prices, a stand-in), ext/databento (auctions of the Nasdaq-100), ext/sec_fundamentals (results)
+  data_read:
+  - the rule on members of the day | 2017-02-01 to 2021-12-31 | rehearsal on known years, official auctions
+  - the rule on members of the day | 2022-01-03 to 2026-12-11 | the one locked read, 31 December 2026
+  locked_read: 2022-01-03 to 2026-12-11, once, 31 December 2026 (locked_reads.csv)
+  benchmark: like shares (same day, list, third of swing) over the same auctions for the lead; SPY for the account
+  headline:
+    metric: lead over like shares after cost and deduction in the read, every case the same weight, bp (95% interval)
+    value: -30.3
+    lo: -53.7
+    hi: -6.9
+  plain: Selling shares short at the opening after bad results lost 18% a year from 2022 to 2026, while the S&P 500 fund gained 10%. The gain of 2017 to 2021 did not carry over.
+  result: >-
+    Read: 2,981 cases on 859 days, lead -30.3 bp a case (error 11.9) and -41.7 a day (error 14.6); before cost and deduction -9.5 and -20.8. Account of 25,000 dollars, fully paid, -18.1% a year, largest loss 64.1%, at twice the cost -21.4% and 70.7%; years -15, -24, -10, 2, -37%. SPY +9.8% a year, largest loss 24.5%.
+    2017 to 2021, official auctions: 32.1 and 26.5 bp, 11.8% a year, largest loss 28.6%.
+  verdict: >-
+    AGAINST by the frozen plan; Tier C. The rule does not carry over to 2022 to 2026, and the account lost money. Nothing was left before costs either, so neither the cost nor the deduction for the stand-in prices decides it. Luck in the years that chose the rule or an effect that has gone: that cannot be told.
+  failure_class: no_gross_edge
+  trials: 48
+  config: config/research/mo_results_auction_short_later.yaml
+  reopen_if: >-
+    Nothing on these shares and hours. The opposite trade (buying them at the opening) was seen on the years that judged the rule and is no find; it would need years to come and a reason of its own.
+  notes: >-
+    Recomputed with own code, the same to the last digit. From 2022 on official auctions are stored for the Nasdaq-100 only (638 cases); for the rest a bought opening stands in, 20 bp taken off New York and 11 off Nasdaq cases as measured on 2017 to 2021. The chance to confirm an effect as large as before was 42 in 100, to call it against at no effect 59.
+    Borrowing is not charged and not known. Large companies alone were not computed. The trials are the 47 rows of mo_results_auction_short and this read. Closest entries: mo_results_auction_short, ef_results_fall_short, ef_gap_auction.
+  sources:
+  - docs/research/next-level/results/mo_results_auction_short_later/RESULT.md
+  - docs/research/next-level/results/mo_results_auction_short_later/result.json
+  - docs/research/next-level/prereg/mo_results_auction_short_later.md
+  - docs/research/center/departments/momentum/rounds/momentum-r10.md
+  - docs/research/center/departments/momentum/notes/momentum-r10_read.txt
+  - docs/research/center/departments/momentum/notes/momentum-r10_recheck.md
+  - docs/research/center/departments/momentum/notes/momentum-r10_skeptic.md
+  links:
+    code: scripts/research/center/momentum/r10_read.py
+    prereg: docs/research/next-level/prereg/mo_results_auction_short_later.md
+    result: docs/research/next-level/results/mo_results_auction_short_later/RESULT.md

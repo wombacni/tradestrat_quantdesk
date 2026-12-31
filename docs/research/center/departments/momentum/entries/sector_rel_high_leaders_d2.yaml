@@ -1,0 +1,41 @@
+- id: sector_rel_high_leaders_d2
+  title: Rerun of sector_rel_high_leaders on the bought prices with the companies that vanished
+  group: followups
+  status: preregistered
+  tested_on: '2026-12-31'
+  family: sector_relative
+  asset_class: US large-cap stocks
+  horizon: months
+  idea: 'Same rule, better data: sector_rel_high_leaders unchanged, now with a price for every index member.'
+  reason: Half of the S&P 500 members of 2000 and 40 in 100 of the Nasdaq-100 members of 2007 had no price in the old files, because they were bought or failed later. That may have flattered the record.
+  idea_source: Owner's standing rule of 24 Dec 2026 (docs/WORKPLAN.md), protocol amendment A16; data bought by the owner on 29 Dec 2026.
+  data: ext/sharadar (prices, members, endings), funds and T-bill of the store; old path as the parent
+  period: 1999-02-02 to 2021-12-31; judged on 2001-03-02 to 2017-01-03
+  data_read:
+  - ext/sharadar, S&P 500 members | 1999-02-02 to 2021-12-31 | rerun, not blind (the rule was read on the old data)
+  result: 'March 2001 to 3 January 2017, a year after costs: 6.5% on the full data against 5.5% on the old and 5.9% for SPY; +0.9 points (-0.6 to 2.5), Sharpe 0.40 against 0.34; from 2013 +0.3 (-0.8 to 1.4). January 2017 to 2021: -1.4 (-2.5 to -0.2). 1999 to 2021: 7.6% against 7.9% for SPY and 10.5% for all members equally,
+    largest loss 37% against 55%.'
+  headline:
+    metric: points a year, 2001-03-02 to 2017-01-03, all companies less the old data
+    value: 0.92
+    lo: -0.6
+    hi: 2.48
+  benchmark: SPY; equal weights of all members; the same rule on the old data
+  verdict: Stands; that missing companies flattered it is refuted for 2001 to 2016 (their own effect +0.9, -0.5 to 2.2), not for 2017 to 2021. Trails holding all members. No tier change.
+  plain: With the vanished companies, S&P 500 stocks near their yearly high within their sector made 7.6% a year from 1999 to 2021, the index 7.9%, with a smaller largest fall (37% against 55%).
+  no_record: A rerun of an existing strategy on better data; its figures stand here.
+  failure_class: benchmark_beta
+  locked_read: none; 2022 on not opened
+  trials: 1
+  reopen_if: Months to come, or a second source for the vanished companies. Not another form of the rule on the same years.
+  notes: 'A drop of 4 points would have been seen in 100 of 100 cases. sector_rel_high_leaders_d1 cut at 2021 shows the same -1.4 (-2.4 to -0.4). One counted trial (A16). Parent: sector_rel_high_leaders.'
+  config: config/research/reruns_wave3.yaml
+  links:
+    prereg: docs/research/next-level/prereg/reruns_wave3.md
+    result: docs/research/next-level/results/reruns_wave3/RESULT.md
+    code: scripts/nl/tests_reruns_wave3
+  sources:
+  - docs/research/next-level/results/reruns_wave3/RESULT.md
+  - docs/research/next-level/results/reruns_wave3/result.json
+  - docs/research/next-level/prereg/reruns_wave3.md
+  - docs/research/center/departments/momentum/notes/momentum-r09_skeptic_result.md

@@ -1,0 +1,122 @@
+crypto-r09, funding stamps, all USDT perpetuals of the archive. No price read.
+rows 2821716, without copies 2821714, contracts 679, first 2020-01-01 00:00:00, last 2026-11-30 23:00:00
+seconds after the full hour, quantiles 50, 99, 99.9, max: [0.0, 0.018, 0.027, 0.047] min 0.0
+rows by year and interval in hours
+hours      1     2       4       8
+year                              
+2020       0     0       0   43027
+2021       0     6       0  124275
+2022       0   147      29  156302
+2023       0   129   19385  206855
+2024       0     0  226745  209950
+2025   58431  3210  637088  178755
+2026   25894     0  811574  119912
+
+== 2021 to 2024
+|rate| >= 0.1% all       stamps  23510 days 1362 contracts  355  top10 contracts 12% top10 days 13%  same at the stamp before 62%  mean |rate| 0.25% median 0.17%
+|rate| >= 0.1% negative  stamps   8763 days 1256 contracts  317  top10 contracts 20% top10 days 7%  same at the stamp before 53%  mean |rate| 0.35% median 0.19%
+|rate| >= 0.1% positive  stamps  14747 days  446 contracts  292  top10 contracts 12% top10 days 21%  same at the stamp before 68%  mean |rate| 0.18% median 0.16%
+|rate| >= 0.2% all       stamps   8715 days 1030 contracts  288  top10 contracts 15% top10 days 22%  same at the stamp before 55%  mean |rate| 0.43% median 0.29%
+|rate| >= 0.2% negative  stamps   4156 days  959 contracts  271  top10 contracts 23% top10 days 10%  same at the stamp before 53%  mean |rate| 0.59% median 0.39%
+|rate| >= 0.2% positive  stamps   4559 days  166 contracts  142  top10 contracts 15% top10 days 42%  same at the stamp before 58%  mean |rate| 0.29% median 0.26%
+|rate| >= 0.3% all       stamps   4162 days  832 contracts  258  top10 contracts 19% top10 days 26%  same at the stamp before 49%  mean |rate| 0.65% median 0.46%
+|rate| >= 0.3% negative  stamps   2731 days  785 contracts  248  top10 contracts 25% top10 days 11%  same at the stamp before 51%  mean |rate| 0.78% median 0.61%
+|rate| >= 0.3% positive  stamps   1431 days   79 contracts  121  top10 contracts 20% top10 days 71%  same at the stamp before 44%  mean |rate| 0.39% median 0.37%
+|rate| >= 0.5% all       stamps   1801 days  577 contracts  213  top10 contracts 26% top10 days 17%  same at the stamp before 48%  mean |rate| 1.00% median 0.75%
+|rate| >= 0.5% negative  stamps   1643 days  562 contracts  209  top10 contracts 28% top10 days 13%  same at the stamp before 49%  mean |rate| 1.04% median 0.75%
+|rate| >= 0.5% positive  stamps    158 days   24 contracts   59  top10 contracts 32% top10 days 91%  same at the stamp before 32%  mean |rate| 0.59% median 0.55%
+|rate| >= 1.0% all       stamps    555 days  236 contracts   97  top10 contracts 39% top10 days 15%  same at the stamp before 50%  mean |rate| 1.69% median 1.62%
+|rate| >= 1.0% negative  stamps    552 days  236 contracts   97  top10 contracts 39% top10 days 15%  same at the stamp before 51%  mean |rate| 1.69% median 1.62%
+|rate| >= 1.0% positive  stamps      3 days    3 contracts    3  top10 contracts 100% top10 days 100%  same at the stamp before 0%  mean |rate| 1.44% median 1.24%
+negative: stamps/days/contracts by year
+              0.1%          0.2%         0.3%        0.5%        1.0%
+2021  1364/264/126   565/168/122  389/119/118   247/75/98      12/4/1
+2022  2487/326/143  1046/242/107   669/203/95  388/140/72    94/38/24
+2023  2469/330/167  1367/277/134  905/240/107  573/189/91  276/114/53
+2024  2443/336/211  1178/272/151  768/223/126  435/158/94   170/80/51
+negative: by interval
+       0.1%  0.2%  0.3%  0.5%  1.0%
+hours                              
+2       137   104    88    62    40
+4      2153  1110   743   468   198
+8      6473  2942  1900  1113   314
+positive: stamps/days/contracts by year
+               0.1%         0.2%         0.3%       0.5%   1.0%
+2021  12873/191/131  4449/91/115  1397/50/109  148/14/54  0/0/0
+2022        83/56/9      25/18/6      13/11/5      4/4/2  0/0/0
+2023      131/68/33      18/16/8        6/6/5      2/2/2  1/1/1
+2024   1660/131/264     67/41/31     15/12/11      4/4/4  2/2/2
+positive: by interval
+        0.1%  0.2%  0.3%  0.5%  1.0%
+hours                               
+4        666    58    13     2     1
+8      14081  4501  1418   156     2
+
+== 2025 and 2026, counted only
+|rate| >= 0.1% all       stamps  45862 days  699 contracts  585  top10 contracts 10% top10 days 4%  same at the stamp before 68%  mean |rate| 0.32% median 0.19%
+|rate| >= 0.1% negative  stamps  40772 days  699 contracts  557  top10 contracts 11% top10 days 4%  same at the stamp before 71%  mean |rate| 0.34% median 0.20%
+|rate| >= 0.1% positive  stamps   5090 days  653 contracts  242  top10 contracts 40% top10 days 8%  same at the stamp before 39%  mean |rate| 0.18% median 0.13%
+|rate| >= 0.2% all       stamps  21483 days  698 contracts  532  top10 contracts 12% top10 days 5%  same at the stamp before 66%  mean |rate| 0.53% median 0.36%
+|rate| >= 0.2% negative  stamps  20525 days  696 contracts  505  top10 contracts 13% top10 days 5%  same at the stamp before 67%  mean |rate| 0.53% median 0.37%
+|rate| >= 0.2% positive  stamps    958 days  322 contracts  144  top10 contracts 41% top10 days 13%  same at the stamp before 41%  mean |rate| 0.39% median 0.28%
+|rate| >= 0.3% all       stamps  13456 days  689 contracts  504  top10 contracts 14% top10 days 5%  same at the stamp before 63%  mean |rate| 0.70% median 0.52%
+|rate| >= 0.3% negative  stamps  13054 days  685 contracts  474  top10 contracts 14% top10 days 5%  same at the stamp before 64%  mean |rate| 0.70% median 0.53%
+|rate| >= 0.3% positive  stamps    402 days  175 contracts   98  top10 contracts 42% top10 days 21%  same at the stamp before 42%  mean |rate| 0.59% median 0.41%
+|rate| >= 0.5% all       stamps   7152 days  657 contracts  429  top10 contracts 16% top10 days 6%  same at the stamp before 57%  mean |rate| 0.97% median 0.80%
+|rate| >= 0.5% negative  stamps   7016 days  656 contracts  413  top10 contracts 16% top10 days 6%  same at the stamp before 57%  mean |rate| 0.97% median 0.80%
+|rate| >= 0.5% positive  stamps    136 days   63 contracts   46  top10 contracts 51% top10 days 40%  same at the stamp before 46%  mean |rate| 1.01% median 0.78%
+|rate| >= 1.0% all       stamps   2414 days  544 contracts  324  top10 contracts 21% top10 days 9%  same at the stamp before 45%  mean |rate| 1.52% median 1.44%
+|rate| >= 1.0% negative  stamps   2376 days  542 contracts  309  top10 contracts 21% top10 days 9%  same at the stamp before 46%  mean |rate| 1.51% median 1.43%
+|rate| >= 1.0% positive  stamps     38 days   22 contracts   22  top10 contracts 68% top10 days 68%  same at the stamp before 34%  mean |rate| 1.82% median 1.63%
+negative: stamps/days/contracts by year
+               0.1%           0.2%          0.3%          0.5%          1.0%
+2025  17703/365/473   8717/362/392  5681/354/360  3123/333/292  1206/268/200
+2026  23069/334/431  11808/334/384  7373/331/353  3893/323/311  1170/274/228
+negative: by interval
+        0.1%   0.2%  0.3%  0.5%  1.0%
+hours                                
+1      12958   6737  4150  2149   737
+2        307    235   197   152   103
+4      24753  12229  7838  4221  1338
+8       2754   1324   869   494   198
+positive: stamps/days/contracts by year
+              0.1%        0.2%       0.3%      0.5%      1.0%
+2025  2451/331/168  484/171/93  204/94/65  71/35/33  21/12/12
+2026  2639/322/161  474/151/78  198/81/43  65/28/18  17/10/10
+positive: by interval
+       0.1%  0.2%  0.3%  0.5%  1.0%
+hours                              
+1       279    67    35    11     6
+2         1     0     0     0     0
+4      4524   822   336   114    28
+8       286    69    31    11     4
+
+== 2021 to 2024, dollars traded
+|rate| >= 0.1% all       with bars 97%, can be traded: stamps 17704 days 1320 contracts  326 | five minutes before, thousand USD, 10/50/90%: [139.0, 507.0, 4068.0] after: [232.0, 945.0, 7989.0]
+|rate| >= 0.1% negative  with bars 96%, can be traded: stamps  7225 days 1228 contracts  295 | five minutes before, thousand USD, 10/50/90%: [170.0, 874.0, 5941.0] after: [316.0, 1724.0, 11923.0]
+|rate| >= 0.1% positive  with bars 97%, can be traded: stamps 10479 days  291 contracts  260 | five minutes before, thousand USD, 10/50/90%: [130.0, 370.0, 2561.0] after: [201.0, 672.0, 5129.0]
+|rate| >= 0.2% all       with bars 97%, can be traded: stamps  7078 days  988 contracts  268 | five minutes before, thousand USD, 10/50/90%: [149.0, 682.0, 5696.0] after: [258.0, 1307.0, 11831.0]
+|rate| >= 0.2% negative  with bars 96%, can be traded: stamps  3752 days  935 contracts  256 | five minutes before, thousand USD, 10/50/90%: [234.0, 1365.0, 8470.0] after: [452.0, 2865.0, 17423.0]
+|rate| >= 0.2% positive  with bars 97%, can be traded: stamps  3326 days  106 contracts  125 | five minutes before, thousand USD, 10/50/90%: [127.0, 350.0, 1943.0] after: [202.0, 634.0, 3982.0]
+|rate| >= 0.3% all       with bars 96%, can be traded: stamps  3534 days  797 contracts  247 | five minutes before, thousand USD, 10/50/90%: [182.0, 1106.0, 8308.0] after: [314.0, 2287.0, 17176.0]
+|rate| >= 0.3% negative  with bars 96%, can be traded: stamps  2531 days  762 contracts  239 | five minutes before, thousand USD, 10/50/90%: [313.0, 1948.0, 10371.0] after: [613.0, 3896.0, 20882.0]
+|rate| >= 0.3% positive  with bars 95%, can be traded: stamps  1003 days   46 contracts  111 | five minutes before, thousand USD, 10/50/90%: [130.0, 346.0, 1416.0] after: [188.0, 600.0, 2870.0]
+|rate| >= 0.5% all       with bars 96%, can be traded: stamps  1661 days  554 contracts  204 | five minutes before, thousand USD, 10/50/90%: [327.0, 2506.0, 12241.0] after: [707.0, 5125.0, 24821.0]
+|rate| >= 0.5% negative  with bars 97%, can be traded: stamps  1558 days  545 contracts  202 | five minutes before, thousand USD, 10/50/90%: [406.0, 2766.0, 13027.0] after: [913.0, 5709.0, 25768.0]
+|rate| >= 0.5% positive  with bars 91%, can be traded: stamps   103 days   10 contracts   47 | five minutes before, thousand USD, 10/50/90%: [136.0, 372.0, 1307.0] after: [273.0, 662.0, 2227.0]
+|rate| >= 1.0% all       with bars 96%, can be traded: stamps   525 days  226 contracts   91 | five minutes before, thousand USD, 10/50/90%: [1457.0, 5997.0, 18458.0] after: [2978.0, 12890.0, 37144.0]
+|rate| >= 1.0% negative  with bars 96%, can be traded: stamps   525 days  226 contracts   91 | five minutes before, thousand USD, 10/50/90%: [1457.0, 5997.0, 18458.0] after: [2978.0, 12890.0, 37144.0]
+|rate| >= 1.0% positive  with bars 100%, can be traded: stamps     0 days    0 contracts    0 | five minutes before, thousand USD, 10/50/90%: [nan, nan, nan] after: [nan, nan, nan]
+tradable, by year: stamps/days/contracts
+negative
+              0.1%          0.2%         0.3%        0.5%        1.0%
+2021  1145/256/123   534/160/119  376/115/116   238/72/97      12/4/1
+2022  1932/319/136   894/238/101   585/194/91  353/136/71    87/36/23
+2023  2196/328/161  1274/272/129  860/235/103  556/186/88  266/110/51
+2024  1952/325/186  1050/265/139  710/218/118  411/151/87   160/76/47
+positive
+              0.1%         0.2%        0.3%      0.5%   1.0%
+2021  9458/152/124  3277/69/111  994/37/104  102/9/46  0/0/0
+2022         3/3/3        2/2/2       1/1/1     0/0/0  0/0/0
+2023      74/39/24      12/10/3       4/4/3     0/0/0  0/0/0
+2024    944/97/227     35/25/18       4/4/4     1/1/1  0/0/0

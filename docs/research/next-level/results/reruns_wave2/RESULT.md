@@ -5,6 +5,8 @@ Numbers: `result.json` in this folder.
 
 ## Answer
 
+> **Note of 31 December 2026.** Cut at 2021 the same paths show `sector_rel_high_leaders` 1.4 points a year lower (-2.4 to -0.4). The years before 2017 were asked by [`reruns_wave3`](../reruns_wave3/RESULT.md).
+
 **The two sector rules are open: they earn less on the fuller data, and how much depends on an assumption.** With
 the main table of delisting payments (what a holder gets when a stock stops trading), `sector_rel_resid_mom` loses
 0.6 points a year and `sector_rel_high_leaders` 1.0 points (0.96, just under the line). Both losses are beyond
