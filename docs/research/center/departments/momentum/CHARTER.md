@@ -13,6 +13,16 @@
 
 ## Current direction
 
+**Round 11 (head, 1 January 2027): a ground nobody here has entered: all shares of a foreign exchange.** From the forum's critic (method 2, `forum-2026-12-31/6_critic.md`): of 325 entries 233 are US; single shares of Brazil, India, Poland, Korea, Taiwan were never asked. The owner doubts US shares; the doubt does not reach markets with few programs. No retest of a US rule for its own sake: the ground is the question.
+
+1. **Files first.** Which exchanges publish their own daily files of **all** traded shares, over ten years and more, with those that vanished later inside, free, without an account, open to programs by robots.txt and terms, storing allowed for private use? Start with Brazil (B3, yearly files said to go back to 1986). Then at most seven others. twse.com.tw, tpex.org.tw and jpx.co.jp are closed to us.
+2. **What the files lack:** dividends, splits, new names of the same company, currency, days of suspension. How can each be mended from official sources, how surely, and how is it noticed when it was not?
+3. **The bill there:** taxes and fees on a trade, spread measured from the files (best bid and offer at the close where given, else from high and low), dollars traded a day, short sales possible or not. Long only is assumed unless shown otherwise. Interest there: the yardstick is the local index in dollars **and** a US investor's SPY.
+4. **The claim to be tested later, one for the whole ground:** some 20 to 30 simple frozen rules, two or three holding times, judged by the whole spread of results against chance, never by the best; found on half of the names and years, confirmed on the other half. Tradable is only the mixture.
+5. **Dead if** fewer than 100 shares a day trade a million dollars, a round trip costs over 0.6%, vanished companies are missing, or splits and dividends cannot be told from falls.
+6. **Unread years:** the newest four years of a new ground stay closed from the first day on; the load to the store keeps them in a separate folder nobody opens.
+
+
 **After round 10 (head, 31 December 2026): the department rests.** The short sale after bad results, read once on 2022 to 2026 by the owner's order: AGAINST. -18.1% a year, largest loss 64%, no lead before costs (`mo_results_auction_short_later`). Closed for these shares and hours, in both directions.
 
 **Round 10 (head, 31 December 2026): the rule of round 8 on the years nobody has read, by the owner's order** (Telegram, 31 December, 19:25: 11.9% a year with a largest loss of 29% does not sound uninteresting, test it further; the large companies alone stay out for now).

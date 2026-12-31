@@ -479,3 +479,7 @@ rounds:
   department: masters
   stage: scouting
   started: '2026-12-31T23:11:52+00:00'
+- id: momentum-r11
+  department: momentum
+  stage: scouting
+  started: '2026-12-31T23:37:07+00:00'
