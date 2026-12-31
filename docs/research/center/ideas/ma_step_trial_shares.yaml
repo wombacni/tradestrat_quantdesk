@@ -1,0 +1,17 @@
+id: ma_step_trial_shares
+department: masters
+title: The US trial with five-cent price steps - did trends last longer in the companies drawn by lot?
+thesis: From October 2016 to September 2018 some 1,200 smaller US companies, drawn by lot, had to be quoted in steps of five cents instead of one. If a larger step keeps trends alive, the trend rule must earn more in them than in the others.
+who_pays: Nobody; it tests the reason behind ma_futures_trend_step and gives no rule, the trial is over.
+source: Own thought. The trial as described by the SEC and FINRA (search summaries only, both sites are closed to us). No study of trend or return persistence in the trial was found in two searches.
+nearest: [ma_futures_trend_step, ma_futures_own_step]
+new: The step was set by lot, so nothing else can explain a difference. No split of futures can offer that.
+data: >-
+  ext/sharadar, prices as traded. 855 companies are read as coarse from their closing prices alone, 2,320 comparable ones stayed at one cent; the official lists are not needed. Error of the gap 1.0 a year in a company's own swings; the source's slope would give 8.
+  So a tenth of the source's size is seen in 21 of 100 cases, half of it in practically all.
+  Against it: trend funds do not trade small companies, both groups have large steps by the measure of futures, and a coarser step makes closing prices bounce, which looks like the opposite of a trend. A "no" says little about futures.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: not taken. The trial has strong power but tests only the reason; no rule to hold comes of it, and a no would not bind futures.
+kb:
+date: 2026-12-31

@@ -3,6 +3,25 @@
 One section per cycle, newest first, written by the head of research after six closed rounds: what was learned, which finds go on, which directions
 change and why, what the owner has to decide.
 
+## Cycle 4, third look: 31 December 2026, evening, twenty-seven rounds closed
+
+**No new strategy, no locked year spent.** The owner asked in the afternoon for more topics; five rounds closed the same day, two run (`crypto-r09`, `momentum-r09`).
+
+| Round | Question | Answer |
+|---|---|---|
+| `masters-r07` | Trend in futures where the price step is large (the owner's wish) | Cannot be asked on anything the source did not use; 3 to 4% a year above T-bills at best for a small account |
+| `events_flow-r07` | A low buy order in the closing auction, against those who must trade there | 99 of 100 fills come from the fall before the close |
+| `momentum-r08` | Shares down on bad results, sold short in the opening auction | 32 bp a case and 26 a day after cost, 29 asked both ways: stopped. 11.9% a year, largest loss 28.6%, mostly 2020 |
+| `masters-r08` | Which share rules has the spread killed? | Few: most had no lead before cost. The one look (losers of the same week a year ago) failed on fresh years |
+| `models-r09` | Our near misses held together in one account | -0.8 points a year at half their size: cost does not halve with the gain |
+
+**What it adds**
+1. **"Good rules, bad fills" is wrong** for index funds, coins and shares alike. Work on fills pays only where a gain before costs has been shown.
+2. **Near misses do not add up.** Each brings its whole bill.
+3. **A find from a long list deserves one try on years nobody read, and mostly dies there:** +20 where it was found, -8 on fresh years.
+4. **Look into `reopen_if` before looking for something new:** the bought prices had met the condition of several entries; `momentum-r09` came from there.
+5. **A good question has many cases, a large amount a case against its cost, and a holding time of minutes or days.** The payment of funding (`crypto-r09`) is the first of this kind since the week ranking; found by asking what in the data we hold is only used as book-keeping.
+
 ## Cycle 4, second look: 31 December 2026, twenty-two rounds closed
 
 **No new strategy, no locked year spent.** Three more rounds closed in the night: `cross_asset-r07` (rules that only lacked cases), `crypto-r08` (prices of forced closing), `models-r08` (all liquid US funds).

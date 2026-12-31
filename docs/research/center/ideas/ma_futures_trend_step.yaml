@@ -1,20 +1,22 @@
 id: ma_futures_trend_step
 department: masters
-title: Trend on futures with a large price step only (bonds, grains, meat)
+title: Trend on futures with a large price step only (grains, meat, some indices and currencies; bonds beside it)
 thesis: Follow trends of 5 to 50 days, long and short, only in the half of the futures whose price step is large against a day's swing. The source finds trends alive there and dead in the other half since 2009.
 who_pays: Hedgers and slow investors who trade against a move; by the source the followers' own orders keep it going, and only a deep order book lets them trade.
-source: Kurth, Eisler, Rej, Bouchaud, 2 July 2026, https://arxiv.org/abs/2607.01550 (read - signal, results by step, mechanism, data, appendix F). 101 futures, 1995 to 2025, filled a day later; ratio 1.0 to 1.2 with large steps after 2009, about zero with small ones; no charge for costs stated. The house sells trend funds.
-nearest: [line_futures_trend_carry, x_futures_trend_check, x_futures_eight_signals, xa_trend, ml_decay_weighted_speeds]
+source: Kurth, Eisler, Rej, Bouchaud, 2 July 2026, https://arxiv.org/abs/2607.01550 (read in full, figures read off the pictures). 101 futures, 1995 to the middle of 2024, filled a day later; ratio 1.03 to 1.13 with large steps after 2009, -0.08 to 0.20 with small ones, and 0.56 to 0.71 with large steps when stakes follow trading volume. No charge for costs stated. The house sells trend funds.
+nearest: [line_futures_trend_carry, x_futures_trend_check, x_futures_eight_signals, xa_trend, ff_t2, ma_coin_trend_step]
 new: >-
-  The condition. The line was closed because a true ratio of 0.2 to 0.3 cannot be seen; the source gives about 1 for half of the markets, which can.
+  The condition, asked on 16 markets with a large step that are not among the source's 101 (sectors of European and US shares, property, dividends, rand, rupee, rouble, euro against franc, both volatility indices).
+  They set the step against its rival: inside share indices and currencies the source's own pictures show next to nothing, so step says 0.7 for this book, class says about zero.
 data: >-
-  ext/futures_proxies, 2010 to 2021, 34 markets with a large and 35 with a small step (r06_tick_futures.py). The same years and mostly the same markets as the source, read here three times for trend, so a look would be a rebuild, no new evidence.
-  Nothing after March 2024.
+  ext/futures_proxies, 2010 to 2021. The years are known; six of the 16 (dividends, franc, rupee, rouble, rand, VIX) were read in other looks, no split by step ever. 2022 to March 2024 closed.
+  The later file ext/futures_ext holds 40 markets, all but three of them the source's own, 1.2 years beyond its curves: chance 31 in 100 at full size.
 chances: >-
-  Costs take 0.05 to 0.13 of the ratio (half the quoted spread, change of contract included). Chance in 12 years 97 in 100 at the source's size, 49 at half of it.
-  Fully paid the book is mostly short bonds with a swing of 2% - 2.0% a year above T-bills, 0.9% at half; without bonds 6.7% and 3.1%, largest loss 10 to 14%, 15 to 23% in one of ten. At five times the account 10.2% and 4.7%, loss 16 to 21%, 22 to 32% in one of ten.
-  34 whole contracts are worth millions; the desk's own note asked for 200,000 dollars on margin.
+  Chance in 100 at the source's size and at half: 81 and 35, after costs 78 and 31; with four markets that repeat the source's 87 and 40. A market's own step over time 13 to 27 at full size.
+  Money for a private account without bonds, whole contracts, fully paid: 3 to 4% a year above T-bills between 25,000 and 200,000 dollars, 1.1 to 1.5% at half the size, largest loss 9 to 12%, 14 to 19% in one of ten.
+  On margin at a swing of 10%: 6 to 7%, 2.5 to 3% at half, loss 18 to 20%, up to 29% in one of ten.
 status: rejected
-decision: "Head, 30 Dec 2026: not taken up. Trend on futures is one of the three lines the owner closed, and only the owner reopens it; a look would rebuild the source on its own years, and fully paid it gives 2 points a year above T-bills. Named to the owner as the one find with a ratio near 1."
+decision: >-
+  Reopened on the owner's word, 31 Dec 2026; stopped by the head the same day at gate 1, no return computed. The gate stood before the count: 60 chances in 100 at half the source's size on something it did not use; the best honest count gives 31 to 35. Ten of the 16 new markets are share indices, where the source itself saw nothing, so not even a no would answer the question. Fully paid a small account would earn 3 to 4% a year above T-bills at the full size, 1 to 1.5% at half, about what a trend fund gives. Reopen with a source that shows it on other markets or later years, or if the owner wants the one look described on the page of masters-r07.
 kb:
-date: 2026-12-30
+date: 2026-12-31

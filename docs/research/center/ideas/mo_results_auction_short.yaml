@@ -1,0 +1,21 @@
+id: mo_results_auction_short
+department: momentum
+title: Sell short in the opening auction what has fallen on bad results with heavy trading before the bell, buy back in the closing auction
+thesis: >-
+  Results after the close or before the open are bad, the share is at least 0.75 of its daily swing down by 9:27 and more than 2% of a usual day's dollars have traded. Most holders sell only from the bell on, over hours. Market order for
+  the opening auction by 9:28, back in the closing auction. No night, no spread, fully paid stakes.
+who_pays: Holders and funds that sell after the bell and spread their orders over the day. No source shows this for the years since 2015.
+source: >
+  The desk's own look P05 (pressure.md, 27 Dec 2026). Rule 201 read at law.cornell.edu (17 CFR 242.201) and in Nasdaq's FAQ of 2011. Against: Dubach, arXiv 2611.39750, Nov 2026 (abstract by the lead, text by the scout):
+  no going on and no turning back after the official opening on average over all results, 2016 to 2026.
+nearest: [P05, IS02, ef_results_fall_short, ef_gap_auction]
+new: >-
+  The official opening auction as the entry. The open of the first minute bar was already seen for these cases (45 bp before cost against 55 from 9:31), so the auction gives up about 10 bp and saves the spread; the gain after cost is about the same, not larger.
+data: >-
+  2017 to 2021: 1,713 cases on 741 days, all with both official prints. Judge 2022 to 2026, counted only: 2,999 on 859 days; official auction for 638 of them, stand-in prices for the rest (NYSE 47 to 55 bp off on average in size, no lean seen on other falls).
+  Chance in 100 to see 27 bp after cost: days equal 57 open and 54 closed, cases equal 63 and 76. At 15 bp (half of what the first bar showed, less cost) 26 to 37. Money, ten places, 25 bp before cost: 6% a year in the open years, 10% at the later number of cases.
+status: tested
+decision: >-
+  Head, 31 Dec 2026: one look on 2017 to 2021, bar missed (32.4 bp by cases, 26.5 by days, 29 asked both ways). Stopped; 2022 on stays closed for this rule. The gate could be read two ways, so every bar had to hold both ways: that decided it.
+kb: mo_results_auction_short
+date: 2026-12-31

@@ -1,0 +1,25 @@
+id: ma_week_a_year_ago
+department: masters
+title: Shares that fell in the same week a year ago, bought and sold in the closing auction, held five sessions
+thesis: >-
+  Buy at the official close the tenth of shares with the lowest return in the same trading week of the year before, sell at the official close five sessions later, a fifth of the money each day.
+  Nothing has to be seen on the day: the ranking is known a year ahead, so both orders can wait for the auction and no spread is paid.
+who_pays: >-
+  Found after the figure, so weigh it lightly: the same week a year ago is mostly the week of the same quarterly report. Profits against the year before tend to turn at the fourth quarter, and traders who compare only with last year's
+  quarter are surprised each time (Foster 1977, Bernard and Thomas 1990, known here from excerpts only). If that is the reason, the gain must sit in the shares that report in that week.
+source: The desk's own search (area discovery, feature year_ago_next5), one of 1,620 rules; no paper with this rule was found in two searches.
+nearest: [same_month_stocks, search_us_stocks, ev12, ev08, pre_announce]
+new: >-
+  The week, not the month. same_month_stocks bought the WINNERS of the same month in the S&P 500 and found nothing (2005 to 2018); the area carried only the 21-session form on (R3), which was halved in the last period and gave nothing
+  against its own sector (-3.5 bp). The five-session form was left out as "not held" (p 0.060) and never costed or asked in an auction.
+data: >-
+  Saved: +18.7 bp in five sessions over like shares before costs, April 2016 to 2018 (t 3.9); +17.2 (t 1.6), January 2019 to June 2020; the other end -24.2 (t -5.1) in the first period. Years are not on record, so the row does NOT meet
+  the round's rule of choice (three of four conditions, one unknown). Unread for this rule: 2012 to March 2016 (Sharadar with vanished companies, 1,844 to 2,228 shares, 1,067 sessions), July 2020 to 2021 (us_panel); 2022 to 2026 closed.
+  Chance in 100 to see 18 bp, 9 bp: 98 and 59; 72 and 30; both spans 100 and 70; 2022 to 2026 99 and 65.
+  Money: at 7 bp there and back 11 bp a case, about 5.5% a year above like shares at full size, 1% at half; at 3.2 bp (2,500 dollars, broker with commission) 7.5 and 3%. Long only, so the loss of the market is carried as well.
+  Against it: best of 1,620 worthless rules shows t 3.5 in the middle case and up to 5.5; the published season in shares has the opposite sign for eighty years to 2011.
+status: tested
+decision: >-
+  Head, 31 Dec 2026, 16:30: one look on the years this rule has never seen (2012 to March 2016, July 2020 to 2021), after the skeptic and behind a freeze. It did not meet the round's rule of choice and is no survivor of it; it is let in because unread open years can decide it in 70 of 100 cases at half its size. My odds are the lead's: one in eight.
+kb: ma_week_a_year_ago
+date: 2026-12-31

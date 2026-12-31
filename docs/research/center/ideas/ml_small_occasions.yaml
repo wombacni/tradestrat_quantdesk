@@ -1,0 +1,19 @@
+id: ml_small_occasions
+department: models
+title: Twelve weak rules on single US shares held together in one fully paid account
+thesis: >-
+  Rules that failed one by one because each was too weak to be shown share one account of ten equal places, given in the order the orders come. Together they have far more cases, and each alone leaves most of the money idle.
+who_pays: >-
+  A different payer for each part (holders who sell slowly after bad results, late buyers of breaks and of gaps without news, frightened sellers). About half of the rows are expected to be luck, and nobody can say which.
+source: The desk's own saved rows, chosen by the rule of masters-r08; no paper.
+nearest: [audit_combinations, portfolio_multi, search_portfolio, ml_signal_crowd, mo_results_auction_short, chart_patterns, x_rs_short_map]
+new: Own rules on single cases in US shares held together, chosen by a written rule; earlier mixes held whole strategies, funds or published signals.
+data: >-
+  Saved leads and counted cases, February 2017 to December 2021; nothing from 2022 on opened. 13 parts, 12 ideas, 11 independent directions.
+  Ten places, all money at work, 277 cases a year. Points a year above T-bills after all bills: 2.1 at the full saved size, -0.8 at half, -2.2 at a quarter; swing 13, with the market 18, largest loss 43 (worst twentieth 88). Chance to see the half size in 2022 to 2026: 4 in 100.
+  Kinder forms at half size: own places for each idea 1.8 (16 in 100); ceiling with hindsight 6.1 (24 in 100). Gate was 5 points and 60 in 100. Advice of the lead: reject.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected at the count. At half the saved size the account loses 0.8 points a year against T-bills (5 above were asked) and 2022 to 2026 would show it in 4 of 100 cases (60 asked); no other way of giving places meets both. Many weak rules together stay weak, because cost and the interest on short sales do not halve with the gain.
+kb:
+date: 2026-12-31

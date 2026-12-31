@@ -4293,6 +4293,9 @@ entries:
   notes: One optional measurement of risk properties (the fund next to the Nasdaq-100 momentum book, fixed weights, no tier)
     is drafted and needs the owner's approval. Sale of futures to retail clients in Germany is restricted since 2023; one
     broker route was confirmed on its page.
+    On 31 December 2026 the owner reopened one condition, trend only where the price step is large (Kurth and others 2026);
+    round masters-r07 stopped it at the count without a return. New markets would show half the size in 31 to 35 of 100 cases;
+    a small account would keep 3 to 4% a year above T-bills at the full size, 1 to 1.5% at half. Closed again.
   links:
     result: docs/research/lines/futures_trend_carry/EVIDENCE.md
     prereg: docs/research/lines/futures_trend_carry/PROPOSAL.md
@@ -12420,3 +12423,143 @@ entries:
   links:
     code: scripts/research/center/crypto/r08_see.py
     result: docs/research/center/departments/crypto/rounds/crypto-r08.md
+- id: ef_close_limit
+  title: 'Count: does a limit order in the closing auction catch the push of those who must trade there?'
+  family: sessions
+  group: followups
+  status: exploratory
+  asset_class: US stocks (S&P 1500 and Nasdaq-100 members)
+  horizon: one night
+  period: 2017-02-01 to 2021-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Index funds must trade in the closing auction at any price. A buy order for that auction with a limit well under the price of 15:45 is filled only when the price is low; sold in the next opening auction.
+  idea_source: head of research, 31 December 2026; Bogousslavsky and Muravyev 2023 (draft of 2021, in part)
+  reason: Whoever is measured by the official close pays for trading at it, and by the source 85% of the push is gone by 9:45 next day.
+  data: ext/alpaca_auctions (official auctions), ext/alpaca_minutes, ext/databento crosses (second source)
+  data_read:
+  - fills and the way to the auction price | 2017-02-01 to 2021-12-31 | count, no return after the auction
+  - 'left unread for this question: the night after the auction; 2022 on | - | not opened'
+  locked_read: none
+  benchmark: the fall between 15:45 and 16:00, which fills the same order without any push in the auction
+  headline:
+    value: 0.5
+    lo: null
+    hi: null
+    metric: per cent of fills at a limit of 1% in which at least half of the fall came in the auction itself (113 of 21,310)
+  plain: >-
+    We wanted to buy when index funds press a share down in the closing auction. In 99 of 100 cases such an order catches an ordinary fall just before the close instead, so nothing was tested.
+  result: >-
+    Limit 0.5%: 108,266 fills, 989 pushed on 504 days. 1%: 21,310, 113 on 70. 2%: 3,133, 24 on 14. With the late Nasdaq order (15:58) 4 to 8 in 100 are pushes. A push of 1% or more happens on 1 of 10,000 share-days. By the source's slopes all fills would give back 6 to 18 bp (arithmetic) against a cost of 7 to 9.
+  verdict: The order cannot tell a push from a fall before the close. Closed before any return; the source's finding itself is untouched.
+  failure_class: untradable_fill
+  trials: 3
+  reopen_if: Imbalance messages of the auction (side and size, from 15:50) become available, or a source with a gain a case above 40 bp after costs for a group known by 15:50.
+  notes: >-
+    Shares that leave an index that evening are pushed 38 bp on average (254 clean cases, middle case zero), but at the seller's own figure (Dimensional, 63 bp back by the open) an account of 25,000 dollars earns 2.6% a year, 1.1% at half; rejected as card ef_close_leavers.
+    Not recomputed by a second person. Nearest: P07 and P08 of the strategy search, ef_gap_auction, ef_resting_bid.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r07.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r07_count.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r07_leavers.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r07_bill.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r07_sources.md
+  links:
+    code: scripts/research/center/events_flow/r07_count.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r07.md
+- id: mo_results_auction_short
+  title: Shares down on bad results with heavy trading before the open, sold short in the opening auction, bought back at the close
+  family: sessions
+  group: exploratory
+  status: exploratory
+  asset_class: US stocks, S&P 1500 and Nasdaq-100 members of the day, dead companies included
+  horizon: intraday
+  period: 2017-02-01 to 2021-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Results are out after the close or before the open, the share is at least 0.75 of its daily swing down by 9:27 and more than 2% of a usual day's dollars have traded. Sell it short in the official opening auction, buy it back in the official closing auction, fully paid, ten places.
+  idea_source: P05 short of the strategy search (27 Dec 2026, pressure.md); charter of momentum, round 8 (31 Dec 2026); card mo_results_auction_short
+  reason: Most holders sell only after the bell and over hours, so bad news goes on being sold. In the auction no spread is paid and the short-sale rule does not yet bind on the day.
+  data: ext/alpaca_auctions (official auctions), ext/alpaca_minutes (before the bell), ext/us_panel, earnings calendar and 8-K of ext/sec_fundamentals; ext/sharadar openings as a stand-in
+  data_read:
+  - official auctions, members of the day | 2017-02-01 to 2021-12-31 | one look, on years that chose the signal, not blind
+  - the same signal | 2022-01-03 to 2026-12-11 | counted only, 2999 cases on 859 days
+  locked_read: none; no return after 2021 was read
+  benchmark: like shares (same day, list, third of swing) over the same auctions; equally deep falls on results with light trading; the same cases sold at 9:31; SPY
+  headline:
+    metric: lead over like shares after 7 bp of cost, every day counted once, bp
+    value: 26.5
+    lo: -2.5
+    hi: 55.5
+  plain: Shares that fell on bad results went on falling to the close, but selling them short in the opening auction caught too little of it to be sure. Most of the gain came from 2020; 2019 lost a fifth.
+  result: >-
+    1,701 cases on 737 days. Lead after cost 32.4 bp a case (error 13.5, t 2.4), 26.5 a day (error 14.8, t 1.8). Against equally deep falls with light trading +33.5 and +28.2 (errors 26 and 31). The official opening lay 9 bp under the first minute bar and 23 to 26 under the price at 9:31.
+    Account of 25,000 dollars, ten places, fully paid: 11.9% a year, largest loss 28.6%; at twice the cost 9.1% and 30.9%; years 24, 8, -20, 43, 13%; 62% of the profit from 2020. SPY made 18.2% a year. Without 2020 the lead is 15.5 a case and 0.8 a day.
+  verdict: >-
+    Stopped: the bar was missed. It is not shown that heavy trading adds anything. The NYSE cannot be judged from 2022 on without its official auctions. The bar of 29 bp had to hold both by cases and by days; it held by cases only. It stops this order and does not show that nothing is there. Exploratory, no tier.
+  failure_class: low_power
+  trials: 47
+  reopen_if: >-
+    Official NYSE auctions from 2022 on are in the store and the head opens a new idea with its own plan; the largest list may then be its only universe, marked as chosen from 16 rows. Not other settings, hours, lists or exits on 2017 to 2021.
+  notes: >-
+    Best of about 55 looks and cut by results after the first figure; the 45 bp from the first bar were known beforehand. A first run stopped itself at a check against the old record; cause: the old search (pressure/lib.py) dropped shares whose close of the same day was under 5 dollars,
+    which made the old figure about 5 bp too low. Whether the shares could be borrowed is unknown. The S&P 500 and Nasdaq-100 row (50 a case, 62 a day) was one of 16 cuts seen afterwards. The trials are all rows of the log for this idea, counts and checks included.
+    Recomputed blind with own code: 32.1 and 26.2, the same bars and words. Closest entries: ef_results_fall_short, ef_gap_auction, search_intraday.
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r08.md
+  - docs/research/center/departments/momentum/notes/momentum-r08_look.txt
+  - docs/research/center/departments/momentum/notes/momentum-r08_look_skeptic.md
+  - docs/research/center/departments/momentum/notes/momentum-r08_look_checker.md
+  - docs/research/center/departments/momentum/notes/momentum-r08_skeptic_plan.md
+  - docs/research/center/departments/momentum/notes/momentum-r08_count.txt
+  - docs/research/center/departments/momentum/notes/momentum-r08_sources.md
+  - scripts/research/center/momentum/trials.csv
+  links:
+    code: scripts/research/center/momentum/r08_look.py
+    result: docs/research/center/departments/momentum/rounds/momentum-r08.md
+- id: ma_week_a_year_ago
+  title: Shares that fell in the same week a year ago, bought and sold at the close, held five sessions
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: US stocks, common shares from 3 million dollars a day, vanished companies included
+  horizon: days
+  period: 2012-01-03 to 2016-03-31 and 2020-07-01 to 2021-12-31
+  tested_on: '2026-12-31'
+  idea: >-
+    Every session buy at the official close the tenth of shares with the lowest return in the same five sessions of the year before, sell at the official close five sessions later. The ranking is known a year ahead, so both orders can wait for the closing auction.
+  idea_source: The desk's own search (area discovery, feature year_ago_next5, one of 1,620 rules), taken up by masters-r08, which asked what share rules lost to the spread could be filled in an auction
+  reason: >-
+    Found after the figure and weak: the same week a year ago can be the week of the same quarterly report, and profits against the year before tend to turn at the fourth quarter. Only 8 of 100 chosen shares report in both weeks.
+  data: ext/sharadar/panel (US daily prices with vanished companies), endings booked by reason
+  data_read:
+  - ext/sharadar/panel | 2016-12-30 to 2018-12-31 | step 0, the months the rule was picked on
+  - ext/sharadar/panel | 2012-01-03 to 2016-03-31 and 2020-07-01 to 2021-12-31 | the one look, unread for this rule before
+  locked_read: none; 2022 on and 1 April to 29 December 2016 unopened
+  benchmark: like shares of the same day (third by dollars traded times third by swing); the same rule with four other old weeks; the industry
+  headline:
+    value: -7.6
+    lo: -15.6
+    hi: 0.4
+    metric: lead over like shares in five sessions before costs, bp, both spans together
+  plain: Buying last year's losers of the same week looked good in 2017 and 2018, the years it was found in. On fresh years it lagged similar shares even before costs. The gain is not of the size once seen.
+  result: >-
+    -7.6 bp in five sessions over like shares before costs (error 4.0, t -1.9) on 1,435 days; -7.4 (4.6) in 2012 to March 2016, -8.1 (9.3) in July 2020 to 2021; inside the industry -5.0 (3.0); other old weeks -0.2 in the mean. The months it was picked on gave +19.8 (5.6) with the same program.
+    Ten places by lot, fully paid, after 7 bp: 3.0% a year with a largest loss of 38% in the first span, 28.3% and 22% in the second; like shares after the same cost 8.0 and 35.0%, the market 14.1 and 34.4%.
+  verdict: Dropped, all five conditions fixed before the look missed. Not of the size once seen; half of that size is excluded too, for both spans together. Exploratory, no tier; the card is closed for good, in both directions.
+  failure_class: selection
+  trials: 2
+  reopen_if: Not as this rule or its opposite. A signal built on the quarterly reports themselves would be another idea with its own plan.
+  notes: >-
+    Picked from 1,620 rules; the best of so many worthless ones reaches t 3.5 in the middle case. The highest tenth led by 8.8 bp (t 2.3) here and trailed by 24 in the months of the find; chosen after the sight, nothing follows. A true half would have passed the plan in only 16 to 23 of 100 cases.
+    Recomputed blind with own code to the same lead and verdict; the account was not. The trials are step 0 and the look, one form. The round's table of 4,996 saved rows holds 23 open passes of a rule written beforehand; passes are about twice what luck gives, none worth a test.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r08.md
+  - docs/research/center/departments/masters/notes/masters-r08_plan.md
+  - docs/research/center/departments/masters/notes/masters-r08_look.txt
+  - docs/research/center/departments/masters/notes/masters-r08_recheck.md
+  - docs/research/center/departments/masters/notes/masters-r08_skeptic_result.md
+  - docs/research/center/departments/masters/notes/masters-r08_table.txt
+  links:
+    code: scripts/research/center/masters/r08_week.py
+    result: docs/research/center/departments/masters/rounds/masters-r08.md

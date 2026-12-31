@@ -1,0 +1,25 @@
+id: ef_close_leavers
+department: events_flow
+title: Buy in the closing auction the shares that index funds must sell that evening, sell in the next opening auction
+thesis: >-
+  A share that leaves an index (or moves down from the S&P 400 to the 600) is sold by the funds in ONE closing auction, the last of its membership, whatever the price. The date is published
+  days ahead. A market order for the same auction (in by 15:50) is always filled, at the price the sellers push down; out in the next opening auction. One night, fully paid.
+who_pays: Index funds that are measured against the official close and therefore must sell in it. They keep paying as long as they are judged by distance from the index and not by price.
+source: >
+  Dimensional, "Index reconstitution costs continue to add up" (page read by the lead): 10 US indices, 2019 to 2023; leavers fall 30 bp from 16:00 to the auction against other shares and gain 63 bp by the next opening; no number
+  of cases, no scatter, before costs; the house sells funds that avoid this. Bogousslavsky and Muravyev, draft June 2021 (part): the largest 1% of auction pushes give back 66% overnight, 2010 to 2018. Against:
+  Pegoraro, Sammon, Shim 2026 (excerpts): the reversal after S&P 500 ADDITIONS has shrunk since 2010.
+nearest: [ev04, LT42, P07, idea_w4_06, ma_russell_additions]
+new: >-
+  Not the share after its exit (ev04 held a year, LT42 for years, both dropped) but the one auction in which the sale takes place and the night after it. P07 looked at all pushed auctions, about 2,900 a year; these evenings are
+  at most 2% of them and were never looked at apart. Nobody here read the first night after a leaving.
+data: >-
+  Auctions in the store 2017 to 2021. Counted without a return: 254 clean cases on 126 evenings (45, 40, 50, 70, 49 a year), next opening auction there for all but 5 of 284. Up to the auction our data show the source's push: -38 bp
+  against the middle share, though the middle case is 0 and 45 cases carry it. Error of the mean 19 bp by evening: chance in 100 to see 60 bp 94, 30 bp 49, 15 bp 20; with cases swinging 1.5 times as much 70, 29, 13. Cost about 8 bp there
+  and back. Account of 25,000 dollars, ten places of 2,500: 2.6% a year at 60 bp, 1.1% at 30, on 26 evenings a year; the money is free on all others. Weak: for the S&P 400 and 600 the evening is found by the size of the auction
+  because the store has only quarterly lists. Unread judge: 2022 to 2026 (locked), or some 50 cases a year from now on.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: one night is another question than ev04 and LT42, but the money decides: 2.6% a year at the seller's own figure, 1.1% at half, on 26 evenings a year; half the size would be seen in 29 to 49 of 100 cases, and the middle case shows no push. Reopen with imbalance data or an independent source with cases and scatter.
+kb:
+date: 2026-12-31

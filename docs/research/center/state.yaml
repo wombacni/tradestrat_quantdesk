@@ -349,3 +349,54 @@ rounds:
     the sources promise 1 to 2, so no look was taken; a small account also misses about 2 points a year of interest
     on its short sales.'
   closed: '2026-12-31T02:40:08+00:00'
+- id: masters-r07
+  department: masters
+  stage: closed
+  started: '2026-12-31T14:29:22+00:00'
+  outcome: not_decidable
+  feedback: 'Trend on futures with a large price step, on the owner''s word: on markets the source did not use,
+    half its size would be seen in 31 to 35 of 100 cases, and a small account would earn 3 to 4% a year above T-bills
+    at the full size, 1 to 1.5% at half; stopped at the count, no return computed.'
+  closed: '2026-12-31T14:50:06+00:00'
+- id: events_flow-r07
+  department: events_flow
+  stage: closed
+  started: '2026-12-31T14:36:49+00:00'
+  outcome: useful_negative
+  feedback: 'A limit order in the US closing auction does not catch the push of index funds: 99 of 100 fills on
+    1.57 million share-days come from the fall before 16:00; closed at the count, no return computed.'
+  closed: '2026-12-31T14:52:10+00:00'
+- id: momentum-r08
+  department: momentum
+  stage: closed
+  started: '2026-12-31T14:51:31+00:00'
+  outcome: not_decidable
+  feedback: 'Shares down on bad results, sold short in the opening auction: 32 bp a case and 26 a day after cost
+    against a bar of 29 both ways; 11.9% a year with a largest loss of 28.6%, 62% of it from 2020; stopped, 2022
+    on unread.'
+  closed: '2026-12-31T15:50:09+00:00'
+- id: masters-r08
+  department: masters
+  stage: closed
+  started: '2026-12-31T14:53:16+00:00'
+  outcome: useful_negative
+  feedback: 'The spread has not killed a crowd of good share rules: 4,996 rows read, most without a lead before
+    costs; the one look, losers of the same week a year ago, gave -7.6 bp on 5.7 unread years against +19 where
+    it was found.'
+  closed: '2026-12-31T16:02:29+00:00'
+- id: models-r09
+  department: models
+  stage: closed
+  started: '2026-12-31T15:51:57+00:00'
+  outcome: useful_negative
+  feedback: 'Twelve of our own near misses on US shares held together: 2.1 points a year above T-bills at the full
+    saved size, -0.8 at half, seen in 4 of 100 cases; cost and short interest do not halve with the gain.'
+  closed: '2026-12-31T16:21:39+00:00'
+- id: momentum-r09
+  department: momentum
+  stage: scouting
+  started: '2026-12-31T16:03:10+00:00'
+- id: crypto-r09
+  department: crypto
+  stage: scouting
+  started: '2026-12-31T16:23:20+00:00'

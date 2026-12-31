@@ -1,0 +1,42 @@
+1. WHAT THE FALL IS MADE OF, mean bp: way; of it the middle share's way that day; own part; last five minutes; push; and what the source's slopes would give back:
+   0.85 of the push (0.66 for large ones) and 0.19 of the last five minutes (Bogousslavsky and Muravyev, 2010 to 2018, pooled, before costs). Arithmetic, no measurement.
+  all filled at 0.5%                                       n  108266 days  1226  way    -84  market    -37  own    -47  last5    -26  push   -0.8  given back     6 (5)
+  all filled at 1%                                         n   21310 days  1023  way   -154  market    -69  own    -85  last5    -48  push   -0.7  given back    10 (10)
+  all filled at 2%                                         n    3133 days   263  way   -293  market   -115  own   -178  last5    -86  push   -1.5  given back    18 (17)
+  pushed at 0.5%                                           n     989 days   504  way    -78  market    -13  own    -65  last5      7  push  -53.6  given back    44 (34)
+  pushed at 1%                                             n     113 days    70  way   -181  market    -21  own   -160  last5     -5  push -130.5  given back   112 (87)
+  pushed at 0.5%, no results                               n     867 days   465  way    -75  market    -13  own    -63  last5      9  push  -51.5  given back    42 (32)
+  own fall of 1% (less the middle share), filled at 1%     n    6655 days   988  way   -200  market    -34  own   -166  last5    -57  push   -2.5  given back    13 (13)
+  filled at 1%, 25 widest-swinging shares                  n    1152 days   507  way   -157  market    -34  own   -123  last5    -42  push   -0.5  given back     9 (8)
+
+2. COST there and back, bp, by the desk's model of ef_gap_auction (floor 7, fees 1, impact 37.5 and 12.5 times the root of the order's share of a day's trade in %): mean over the cases, once (twice)
+   fees alone: SEC fee and activity fee on the sale, about 0.1 to 0.4 bp (rates from memory); commission 0 at the broker of the paper books; one dollar an order elsewhere = 20 bp on 1,000, 4 bp on 5,000 there and back
+   all filled at 0.5% ['1000: 7.0 (14.1), without the floor 4.1, order as share of the closing auction, median 0.03%, 95th 0.2%', '2500: 7.8 (15.5), without the floor 6.0, order as share of the closing auction, median 0.08%, 95th 0.5%', '5000: 9.2 (18.3), without the floor 8.0, order as share of the closing auction, median 0.17%, 95th 1.1%']
+   all filled at 1% ['1000: 7.0 (14.1), without the floor 4.0, order as share of the closing auction, median 0.03%, 95th 0.2%', '2500: 7.7 (15.5), without the floor 5.8, order as share of the closing auction, median 0.07%, 95th 0.5%', '5000: 9.1 (18.1), without the floor 7.8, order as share of the closing auction, median 0.14%, 95th 1.0%']
+   pushed at 0.5% ['1000: 7.1 (14.2), without the floor 5.4, order as share of the closing auction, median 0.09%, 95th 0.4%', '2500: 8.8 (17.6), without the floor 7.9, order as share of the closing auction, median 0.22%, 95th 1.1%', '5000: 11.3 (22.7), without the floor 10.8, order as share of the closing auction, median 0.44%, 95th 2.1%']
+   pushed at 1% ['1000: 7.1 (14.2), without the floor 4.3, order as share of the closing auction, median 0.02%, 95th 0.3%', '2500: 8.1 (16.2), without the floor 6.1, order as share of the closing auction, median 0.05%, 95th 0.7%', '5000: 9.6 (19.3), without the floor 8.3, order as share of the closing auction, median 0.10%, 95th 1.4%']
+
+3. THE ACCOUNT: 25,000 dollars, fully paid, every open order ties up its stake. Orders go to the shares with the widest swing (known the evening before).
+   filled a year; pushed a year; share of the money at work an average night; earned a year in % of the account at 5, 10, 20, 40 bp a case after costs, on all fills | on the pushed ones alone
+  limit 0.5%, 25 orders of 1000:    894 filled,  15.6 pushed, 14.19% at work; [1.79, 3.58, 7.15, 14.3] | [np.float64(0.031), np.float64(0.062), np.float64(0.125), np.float64(0.25)]
+  limit 0.5%, 10 orders of 2500:    397 filled,   9.2 pushed, 15.77% at work; [1.99, 3.97, 7.95, 15.89] | [np.float64(0.046), np.float64(0.092), np.float64(0.185), np.float64(0.369)]
+  limit 0.5%,  5 orders of 5000:    197 filled,   3.3 pushed, 15.65% at work; [1.97, 3.94, 7.89, 15.78] | [np.float64(0.033), np.float64(0.066), np.float64(0.131), np.float64(0.263)]
+  limit 1.0%, 25 orders of 1000:    236 filled,   1.8 pushed,  3.75% at work; [0.47, 0.95, 1.89, 3.78] | [np.float64(0.004), np.float64(0.007), np.float64(0.015), np.float64(0.03)]
+  limit 1.0%, 10 orders of 2500:    112 filled,   1.2 pushed,  4.45% at work; [0.56, 1.12, 2.24, 4.48] | [np.float64(0.006), np.float64(0.012), np.float64(0.025), np.float64(0.049)]
+  limit 1.0%,  5 orders of 5000:     62 filled,   1.0 pushed,  4.92% at work; [0.62, 1.24, 2.48, 4.96] | [np.float64(0.01), np.float64(0.021), np.float64(0.041), np.float64(0.082)]
+  limit 2.0%, 25 orders of 1000:     34 filled,   0.0 pushed,  0.54% at work; [0.07, 0.14, 0.27, 0.54] | [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  limit 2.0%, 10 orders of 2500:     17 filled,   0.0 pushed,  0.68% at work; [0.09, 0.17, 0.34, 0.69] | [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+  limit 2.0%,  5 orders of 5000:      9 filled,   0.0 pushed,  0.75% at work; [0.09, 0.19, 0.38, 0.76] | [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+   most fills at 1% on one day: 1046 of 1385 shares; days with none 205; middle day 2; 95th 54
+
+4. SWING AND CHANCE
+   stand-ins 1246703; scatter of one share's night 124 bp, less the others of the night 84; of the mean of all in a night 94
+   error of the mean of the cases, bp, days as they are (sums by day); chance in 100 to see 5, 10, 20, 40 bp a case at p 0.05 one-sided; in brackets with 1.5 times the scatter (cases swing more than stand-ins)
+  all filled at 0.5%                                       n 108266, no stand-in   356; error held alone   9.3, less the others   1.2 -> [99, 100, 100, 100] [87, 100, 100, 100]; every day the same weight   0.8 -> [100, 100, 100, 100]
+  all filled at 1%                                         n  21310, no stand-in    21; error held alone  23.9, less the others   3.5 -> [41, 88, 100, 100] [24, 59, 98, 100]; every day the same weight   2.1 -> [78, 100, 100, 100]
+  all filled at 2%                                         n   3133, no stand-in     0; error held alone  37.2, less the others   5.1 -> [25, 62, 99, 100] [16, 37, 83, 100]; every day the same weight   6.4 -> [19, 46, 93, 100]
+  pushed at 0.5%                                           n    989, no stand-in     0; error held alone   8.6, less the others   3.8 -> [38, 85, 100, 100] [22, 55, 97, 100]; every day the same weight   3.6 -> [39, 86, 100, 100]
+  pushed at 1%                                             n    113, no stand-in     0; error held alone  25.4, less the others  11.2 -> [12, 23, 55, 97] [9, 15, 32, 77]; every day the same weight  13.3 -> [10, 19, 44, 91]
+  pushed at 0.5%, no results                               n    867, no stand-in     0; error held alone   9.0, less the others   4.0 -> [34, 80, 100, 100] [21, 50, 95, 100]; every day the same weight   4.1 -> [34, 79, 100, 100]
+  own fall of 1% (less the middle share), filled at 1%     n   6655, no stand-in     1; error held alone  26.6, less the others   3.1 -> [48, 94, 100, 100] [28, 68, 100, 100]; every day the same weight   2.2 -> [75, 100, 100, 100]
+  filled at 1%, 25 widest-swinging shares                  n   1152, no stand-in     0; error held alone  15.7, less the others   7.6 -> [16, 37, 84, 100] [11, 22, 55, 97]; every day the same weight   5.6 -> [22, 55, 97, 100]

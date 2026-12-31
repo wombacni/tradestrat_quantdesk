@@ -1,0 +1,21 @@
+# One look, plan: docs/research/center/departments/masters/notes/masters-r08_plan.md
+panel_from: 2010-06-01
+last: 2021-12-31
+spans:
+  step0: [2016-12-30, 2018-12-31]      # the 25 months of the saved row; gate, no evidence
+  A: [2012-01-03, 2016-03-31]
+  B: [2020-07-01, 2021-12-31]
+eligible: {price: 5.0, dollars: 3.0e+6, window: 63, at_least: 40}
+signal: {near: 246, days: 5}           # sessions t-250 .. t-246
+old_weeks: [-35, -20, 10, 25]          # shift in sessions, minus = nearer; all four and the last two alone must stay under half of L
+cells: {size: 3, swing: 3, least: 20}
+share: 0.10
+hold: 5
+least_cases: 5
+industry: {sic_digits: 2, others: 5}
+costs_bp: [7.0, 14.0, 3.2]
+ending: sharadar_reason_v1
+error: {blocks: [1, 3], draws: 2000, seed: 11}
+gate: {step0_bp: 9.0, lead_bp: 9.0, t: 2.0, cost_bp: 7.0, old_share: 0.5, industry_bp: 9.0}
+crash_echo: [2021-02-20, 2021-04-30]     # shown without
+account: {places: 10, new_a_day: 2, draws: 200, seed: 8}

@@ -1,0 +1,56 @@
+Results (8-K item 2.02, evening or before the open) of S&P 400 and 600 companies, by year: reports, days
+  2017:   3829  227
+  2018:   3839  225
+  2019:   3890  229
+  2020:   4057  232
+  2021:   3950  224
+  2022:   3948  217
+  2023:   4053  216
+  2024:   3988  223
+  2025:   3938  226
+  2026:   3649  212
+Shares of us_panel from 5 dollars and 3 million dollars a day, middle day of the year; sessions
+  2017:  2304  251
+  2018:  2388  251
+  2019:  2313  252
+  2020:  2367  253
+  2021:  2789  252
+  2022:  2573  251
+  2023:  2388  250
+  2024:  2401  252
+  2025:  2456  250
+  2026:  2547  238
+  minute bars, group etf: 300 series, alive in 2022 293, reaching December 2026 300
+  minute bars, group smid: 1587 series, alive in 2022 1311, reaching December 2026 1095
+  minute bars, group stock: 762 series, alive in 2022 669, reaching December 2026 634
+Closing auction in dollars, 2017 to 2021: tenth from below, middle; 2,500 dollars in 10,000 of it (middle)
+  S&P 400:      880,948    2,809,349   8.9
+  S&P 600:      213,853    1,070,709   23.3
+Cost of a case there and back, both fills in an auction, bp (commission 0.35 cents a share, at least 0.35 dollars an order, share of 30 dollars, SEC and FINRA fee 0.4)
+    1000 dollars: broker with commission  7.4; without 0.4; the desk's floor for auctions 7
+    2500 dollars: broker with commission  3.2; without 0.4; the desk's floor for auctions 7
+    5000 dollars: broker with commission  2.7; without 0.4; the desk's floor for auctions 7
+   10000 dollars: broker with commission  2.7; without 0.4; the desk's floor for auctions 7
+Chance in 100 to see a lead in five years (one-sided, 5 in 100), error carried from the saved row
+  row                                              lead  error  5 years  full  half  need for 80 at half (years)
+  NC08 A peers of a reporter, three sessions       13.4    5.8      5.8    75    31     23
+  year_ago_next5 losers, first period              18.7    4.8      3.5   100    84      4
+  year_ago_next5 losers, second period             17.2   10.5      5.7    91    44     14
+  year_ago_next5 winners sold, first period        24.2    4.8      3.5   100    96      3
+  V_air_above ten sessions                         45.8   22.3     22.3    66    27     29
+  V_break sold ten sessions                        53.8   19.8     19.8    86    39     17
+  IN01 A 18 funds, against all days                10.9    3.4      3.7    91    44     14
+  IN01 A alpha a year at 2 bp, points               5.6    4.3      4.7    33    15     85
+  NC09 C winners that open lower, sold             54.9   19.6     19.4    88    41     16
+  ev12 C repeat winners at results                 30.2   13.9     15.2    63    26     32
+Sharadar panel, shares from 5 dollars and 3 million dollars a day (median of 63 sessions), middle day; sessions
+  2012:  1844  250
+  2013:  2001  252
+  2014:  2200  252
+  2015:  2228  252
+  2016:  2179   61
+Losers of the same week a year ago: error of the mean carried from both saved periods, bp; chance in 100 at 18, 9 and 5 bp (one-sided, 5 in 100)
+  2012 to March 2016    4.8     98   59   27
+  July 2020 to 2021     8.1     72   30   15
+  both                  4.1    100   70   33
+  2022 to 2026          4.4     99   65   30

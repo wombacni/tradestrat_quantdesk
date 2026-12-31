@@ -2,6 +2,34 @@
 
 ## Resume here
 
+**31 December 2026, 15:55 UTC: round `momentum-r08` finished and handed in for `result_review`. Nothing runs, nothing committed by the department since fb762cfe.**
+- **Stopped: bar 1 missed.** Lead after cost 32.4 by cases, 26.5 by days, 29 asked both ways. Bar 2 met but under 1.645 errors, bar 3 missed. Account 11.9% a year, largest loss 28.6%, 62% of the profit from 2020.
+- Page `rounds/momentum-r08.md`, "Result of the one look". Output `notes/momentum-r08_look.txt`; skeptic `_look_skeptic.md`; blind recount `_look_checker.md` (agrees), its code `scripts/research/center/momentum/recheck_momentum_r08.py`. Draft `entries/mo_results_auction_short.yaml`.
+- The look is spent (`look_result.json` in the store). Closed years unread. Known faults of the programs, not mended: results matched by today's ticker, reader of bought openings loads to 2026 before it cuts.
+- For the head: `listingcenter.nasdaq.com` to `CLOSED_SITES.md` if not yet there; card `mo_results_auction_short` to `tested` when the entry is in.
+- **Next step:** the head reviews. For the next lead: "What the next round should do" on the page.
+
+**31 December 2026, 15:40 UTC: the head released the run once (his word at the end of the round page, commit fb762cfe).**
+- Only change: step 0 leaves out the 11 cases (raw close of the day under 5 dollars; counted, the same 11). Fingerprints r08_frame, r08_look: 18fb940cfe19a4e4 32d9a88669bbbc5f .
+- Old start mark moved to `look_result_stopped_step0_2026-12-31.json` in the store, its note to `notes/momentum-r08_look_stopped.txt`. The new mark is `look_result.json`: if it is there, the look is spent.
+- **Next:** result on the page, recount by a fresh `rc-checker` from the plan (he sees no figure first), `rc-skeptic` on the result, entry `entries/mo_results_auction_short.yaml`, hand in.
+
+**31 December 2026, 15:35 UTC: the one look stopped itself at step 0; handed back to the head. Nothing runs, nothing committed by the department.**
+- Rebuilt known figures 49.2 and 59.3 bp against 45.2 and 54.7 on record, 3 bp allowed. **No figure of the auction was computed.** `look_result.json` in the store stands as the mark; do not remove it without the head's written word.
+- Cause: the old `pressure/lib.py` drops shares whose close of the SAME day is under 5 dollars (11 of 1,806 cases, look-ahead). Without them our function gives 44.3 and 54.6. Page, last section; counts by `scripts/research/center/momentum/r08_step0.py`.
+- Plan in force: "second form" and "After the skeptic read the program" on the round page. Skeptic: `notes/momentum-r08_skeptic_plan.md`, both parts. Tests: `tests/test_mo_results_auction_short.py`.
+- **Next step:** the head releases the run (then: step 0 without the 11 cases, remove the mark, run once, recount by `rc-checker`, skeptic on the result, entry) or closes.
+
+**31 December 2026: round `momentum-r08`, stage `scouting` finished and handed in for `ideas_review` (gate 1). Nothing runs, nothing committed by the department.**
+- **Gate missed by its letter:** chance to see 27 bp after cost with every day counted once 57 (open) and 54 (closed) against 60; by cases 63 and 76. The head chooses the reading.
+- Page `rounds/momentum-r08.md` (count, judge, bill, chances, plan of ONE look with bars and words). Notes `notes/momentum-r08_sources.md`, `_count.txt`, `_bill.txt`, `_checker.md`. Cards `mo_results_auction_short`, `mo_results_auction_long`.
+- Programs `scripts/research/center/momentum/r08_build.py`, `r08_cases.py`, `r08_prices.py`, `r08_bill.py`, in this order (about two minutes); tables in the store `nl_results/center/mo_r08/` (never in git).
+- In the record already: the open of the first bar, 45 bp before cost (`search/pressure/trials.csv`, column excess_open). No signed return of a case computed; 2022 on only counted.
+- For the head: add `listingcenter.nasdaq.com` (403) to `CLOSED_SITES.md`. Wish, not asked for: official auctions from 2022 on (owner and his key).
+- **Next step:** the head decides: close, or open the one look. Then: `rc-skeptic` on the plan first, run by `rc-quant`, recount by `rc-checker`.
+
+**Round r07, closed by the head on 31 December:**
+
 **31 December 2026: round `momentum-r07`, stage `scouting` finished and handed in for `ideas_review`. Nothing runs, nothing committed by the department.**
 - **No pair passes, no card.** 111 pairs in `notes/momentum-r07_pairs.md` (47 asked, 10 closed, 7 money, 12 few cases, 16 no size, 19 no reason). Page `rounds/momentum-r07.md`.
 - Three pairs with a size: insiders after a fall, reversal in fear, against hurried speculators in futures. Counts `notes/momentum-r07_count.txt`, money `notes/momentum-r07_money.txt`, programs `scripts/research/center/momentum/r07_count.py`, `r07_money.py`.
@@ -54,6 +82,10 @@
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2026-12-31 15:55 UTC, lead of r08: released run done once, stopped at bar 1, recomputed blind (agrees), attacked (stands), written up; handed in.
+- 2026-12-31 15:35 UTC, lead of r08: skeptic twice, plan and program mended, run stopped itself at step 0, cause found in the old program; handed back.
+- 2026-12-31 15:20 UTC, lead of r08: cases rebuilt and recounted, judge, bill, chances, two cards, plan of one look; handed in at gate 1.
+- 2026-12-31 14:55 UTC, lead of r08: round opened, record read, scout briefed.
 - 2026-12-31, lead of r07: 111 pairs written, two counted, three put in money, none passes; handed in.
 - 2026-12-31 00:30, lead of r07: round opened, record read, table of pairs begun.
 - 2026-12-30, lead of r06: 100 rows joined, three near misses checked, none stands, no card; handed in.

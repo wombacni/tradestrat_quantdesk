@@ -1,0 +1,16 @@
+id: ma_futures_own_step
+department: masters
+title: Does trend in one futures market live and die with its own price step?
+thesis: Follow trends in a market more while its price step is large by its own standard (after a fall in price, or a change by the exchange), less while it is small.
+who_pays: As ma_futures_trend_step; it asks the reason, it is no rule of its own.
+source: Own thought from Kurth, Eisler, Rej, Bouchaud, https://arxiv.org/abs/2607.01550 (read in full). The source asked it for calm and wild days of a market only and leaves markets whose step was changed to later work.
+nearest: [ma_futures_trend_step, ma_coin_trend_step]
+new: It takes out everything that tells bonds and grains from shares.
+data: >-
+  ext/futures_proxies, 112 markets, 2010 to 2021. The step moves too little within a market (deviation of the log 0.19, against a gap of 1.22 between the source's halves); exchanges changed it 20 times in 18 markets, six of them in 2021.
+  Chance in 100 at the source's size 22 to 27, at half 11 to 13; the exchanges' changes alone 31 and 14.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised. A market's own step moves too little: 13 to 27 chances in 100 at the full size.
+kb:
+date: 2026-12-31

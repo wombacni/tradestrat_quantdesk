@@ -18,4 +18,6 @@ One list for all departments, joined on 30 December 2026 by `masters-r06` from t
 **`binance.com` does not mean the archive:** `data.binance.vision` is open under its own terms ([data sheet](../next-level/data/crypto_archive.md)).
 
 **Slips against this list, found by the head on 30 December 2026.** `binance.com` was closed on 29 December (`cross_asset-r03`: the terms page answers with a bot check). `crypto-r06` and `crypto-r07` read fee pages there on 30 December, because robots.txt allows them and nobody had told them of the closing. The fee figures of the two rounds rest on these pages; no verdict does. From now on fees of Binance are quoted from search summaries or from the contract's own trades. The head fetched one paper at `bankofcanada.ca` the same evening, when the site still answered; it was never read and is deleted.
+- bmlltech.com (refused a program, 31 December 2026, `events_flow-r07`)
 - gwern.net: not for copies of journal articles (a copy was read there by `models-r08` on 31 December 2026, against the rule on copies put up by others)
+- listingcenter.nasdaq.com (403 to a program, 31 December 2026, `momentum-r08`)

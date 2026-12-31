@@ -1,0 +1,27 @@
+cases by list, side, year: all / still trading 15 of the next 20 days / separate evenings of these
+  ndx100 enters: {2017: (10, 8, 5), 2018: (9, 9, 4), 2019: (7, 7, 2), 2020: (12, 11, 6), 2021: (8, 2, 2)} sum 46 37 19 | auction against the usual one, median 68 times, 391 m dollars; a night's scatter before the event, median 99 bp, root of the mean square 178
+  ndx100 leaves: {2017: (11, 10, 5), 2018: (9, 4, 3), 2019: (7, 4, 1), 2020: (13, 13, 7), 2021: (9, 0, 0)} sum 49 31 16 | auction against the usual one, median 73 times, 195 m dollars; a night's scatter before the event, median 94 bp, root of the mean square 165
+  sp500 enters: {2017: (26, 25, 16), 2018: (25, 25, 19), 2019: (19, 19, 16), 2020: (19, 19, 13), 2021: (20, 16, 11)} sum 109 104 75 | auction against the usual one, median 455 times, 1235 m dollars; a night's scatter before the event, median 78 bp, root of the mean square 108
+  sp500 leaves: {2017: (26, 13, 9), 2018: (24, 11, 8), 2019: (19, 11, 9), 2020: (19, 14, 9), 2021: (20, 10, 5)} sum 108 59 40 | auction against the usual one, median 268 times, 324 m dollars; a night's scatter before the event, median 122 bp, root of the mean square 218
+error of the mean of the leavers and chance in 100 (one-sided 5%), scatter of the 60 nights before, less the market; 60 bp is the seller's own figure (Dimensional, 63 bp, 2019 to 2023), and the same at 1.5 times the scatter
+  sp500: 56 cases, 37 evenings, error 29 bp {15: (13, 10), 30: (27, 17), 60: (66, 39)} a year 11.4
+  both lists: 87 cases, 49 evenings, error 22 bp {15: (17, 12), 30: (40, 24), 60: (87, 58)} a year 17.8
+  leavers and joiners: 218 cases, 87 evenings, error 11 bp {15: (39, 23), 30: (86, 57), 60: (100, 98)} a year 44.5
+
+S&P 400 AND 600, from the quarterly lists: names that move down (400 to 600) or leave the S&P 1500 between two lists, still trading; the evening = largest closing auction against the usual one in between
+  4 to 6: 96 names, still trading 94, of these with an auction at least 20 times the usual 94 on 66 evenings, by year {2017: 13, 2018: 14, 2019: 18, 2020: 24, 2021: 25}; the ten fullest evenings hold 32; auction 102 m dollars, scatter 149 bp
+  4 to none: 117 names, still trading 44, of these with an auction at least 20 times the usual 23 on 21 evenings, by year {2017: 5, 2018: 7, 2019: 4, 2020: 4, 2021: 3}; the ten fullest evenings hold 12; auction 120 m dollars, scatter 144 bp
+  6 to none: 246 names, still trading 108, of these with an auction at least 20 times the usual 77 on 56 evenings, by year {2017: 11, 2018: 11, 2019: 19, 2020: 23, 2021: 13}; the ten fullest evenings hold 28; auction 7 m dollars, scatter 249 bp
+  S&P 400 and 600 leavers: 193 cases, 107 evenings, error 20 bp {15: (19, 13), 30: (44, 26), 60: (91, 64)} every evening the same weight 19 bp {15: (19, 13), 30: (46, 27), 60: (93, 66)} a year 39.4
+  all four lists: 280 cases, 138 evenings, error 15 bp {15: (25, 16), 30: (62, 37), 60: (99, 83)} every evening the same weight 17 bp {15: (22, 14), 30: (53, 31), 60: (96, 74)} a year 57.1
+  S&P 500 and Nasdaq-100 leavers: next opening auction in the store for 89 of 90
+  S&P 400 and 600 leavers: next opening auction in the store for 190 of 194
+  all leavers without doubles: 283 cases, 141 evenings; most on one evening 16 ; by year {2017: 52, 2018: 46, 2019: 56, 2020: 78, 2021: 51}
+  up to the auction, bp less the middle share: 15:45 to 16:00 mean 8 (median -8); auction against the last trade mean -34 (median 0), under -50 bp in 47, over +50 in 15 of 283; error by evening 11 bp
+  2018 and before; 2019 to 2021: [(98, -28), (185, -38)]
+  5,000 dollars as share of the closing auction: 95th percentile 0.12%
+  within seven days of a renaming, spin-off, split, merger or delisting: 12 {'spinoff': 8, 'tickerchangeto': 3, 'tickerchangefrom': 3, 'spunofffrom': 2, 'delisted': 2, 'acquisitionby': 2} | auction under 20 times the usual: 20 | both clean: 254 on 126 evenings
+  clean cases: push mean -38 bp, median 0, under -50 in 45; by year {2017: 45, 2018: 40, 2019: 50, 2020: 70, 2021: 49}
+  clean cases: 253 with a swing, error 16 bp by case, 19 by evening; chance in 100 at 15, 20, 30, 40, 60 bp by evening: [20, 29, 49, 70, 94], at 1.5 times the scatter [13, 18, 29, 42, 70]
+  account of 25,000, 10 places of 2500: 50 cases a year on 26 evenings; % of the account a year at 60, 30, 15 bp before costs less 8 (16) bp: [(np.float64(2.6), np.float64(2.2)), (np.float64(1.1), np.float64(0.7)), (np.float64(0.35), np.float64(-0.05))]
+  account of 25,000, 5 places of 5000: 45 cases a year on 26 evenings; % of the account a year at 60, 30, 15 bp before costs less 8 (16) bp: [(np.float64(4.63), np.float64(3.92)), (np.float64(1.96), np.float64(1.25)), (np.float64(0.62), np.float64(-0.09))]

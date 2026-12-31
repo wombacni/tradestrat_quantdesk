@@ -1,0 +1,56 @@
+Step 0. L 19.77 bp, error 5.59, t 3.54: pass
+
+Look at ma_week_a_year_ago, spans A and B together. Lead over like shares in bp a case, before costs. Statistics only.
+
+  L                                                                 -7.60 bp  error   3.99  t  -1.90  1435 days
+
+CONDITIONS (all needed, equality is a miss)
+  MISSED 1. L -7.60 bp more than 9 and t -1.90 more than 2
+  MISSED 2. L less 7 bp: -14.60 above zero
+  MISSED 3. A -7.42 and B -8.11 above zero
+  MISSED 4. other old weeks: L on their days -7.60, C -0.21, D 1.00; L - C -7.39 and L - D -8.61 more than -3.80
+  MISSED 5. inside the industry -5.02 bp more than 9
+
+VERDICT: dropped
+
+SHOWN, chosen from never
+  after costs of 7 bp: -14.60, 14 bp: -21.60, 3.2 bp: -10.80
+  span A                                                            -7.42 bp  error   4.61  t  -1.61  1061 days
+  span B                                                            -8.11 bp  error   9.29  t  -0.87  374 days
+  signals of 2012                                                  -14.39 bp  error   7.27  t  -1.98  250 days
+  signals of 2013                                                    0.58 bp  error   8.34  t   0.07  252 days
+  signals of 2014                                                    0.41 bp  error   6.74  t   0.06  252 days
+  signals of 2015                                                  -10.69 bp  error  12.20  t  -0.88  252 days
+  signals of 2016                                                  -33.35 bp  error    nan  t    nan  55 days
+  signals of 2020                                                    2.85 bp  error    nan  t    nan  128 days
+  signals of 2021                                                  -13.81 bp  error  12.95  t  -1.07  246 days
+  old week 45 (-35 sessions), days all five have                    -3.54 bp  error   3.57  t  -0.99  1435 days
+  old week 48 (-20 sessions), days all five have                     0.69 bp  error   3.73  t   0.19  1435 days
+  old week 54 (+10 sessions), days all five have                     1.98 bp  error   3.24  t   0.61  1435 days
+  old week 57 (+25 sessions), days all five have                     0.03 bp  error   4.28  t   0.01  1435 days
+  L on those days                                                   -7.60 bp  error   3.99  t  -1.90  1435 days
+  highest tenth                                                      8.78 bp  error   3.80  t   2.31  1435 days
+  cell money 1, swing 1 (1 = lowest; a day counts from one case)    -4.19 bp  error   4.28  t  -0.98  1435 days
+  cell money 1, swing 2 (1 = lowest; a day counts from one case)   -11.14 bp  error   5.13  t  -2.17  1435 days
+  cell money 1, swing 3 (1 = lowest; a day counts from one case)   -11.38 bp  error   7.66  t  -1.49  1435 days
+  cell money 2, swing 1 (1 = lowest; a day counts from one case)    -6.08 bp  error   2.92  t  -2.08  1435 days
+  cell money 2, swing 2 (1 = lowest; a day counts from one case)   -10.89 bp  error   4.26  t  -2.56  1435 days
+  cell money 2, swing 3 (1 = lowest; a day counts from one case)   -22.18 bp  error   9.85  t  -2.25  1435 days
+  cell money 3, swing 1 (1 = lowest; a day counts from one case)    -3.40 bp  error   3.21  t  -1.06  1435 days
+  cell money 3, swing 2 (1 = lowest; a day counts from one case)    -4.56 bp  error   4.99  t  -0.91  1435 days
+  cell money 3, swing 3 (1 = lowest; a day counts from one case)    13.26 bp  error  12.98  t   1.02  1435 days
+  without the ten best days: -9.66 bp
+  no share whose purchase or sale falls on a spike                  -7.60 bp  error   3.99  t  -1.90  1435 days
+  strict endings                                                    -7.58 bp  error   3.99  t  -1.90  1435 days
+  inside the industry                                               -5.02 bp  error   3.01  t  -1.67  1435 days
+  the same cases without the industry rule                          -7.64 bp  error   3.92  t  -1.95  1435 days
+  cases without an industry or with too few others, left out there: 4614 of 297017
+  cases that report results in t+2 to t+6                          -16.95 bp  error   8.87  t  -1.91  33276 cases
+  the other cases                                                   -6.69 bp  error   4.55  t  -1.47  263680 cases
+  cases whose signal week held a report                            -11.96 bp  error   7.17  t  -1.67  44394 cases
+  cases without a company number, in none of the three: 61
+  ex-dividend day in t+2 to t+6: chosen 3.88%, like shares 4.49%
+  L without signals of 20 February to 30 April 2021                 -8.75 bp  error   3.97  t  -2.20  1386 days
+  account of 10 places, 2 new a session by lot, 200 draws, 7 bp a case, idle money earns nothing:
+    span A: middle return 3.0% a year (tenth to ninetieth in 100 draws -4.6 to 10.9), largest loss -38.1% in the middle draw; market 14.1% a year, largest loss -15.5%
+    span B: middle return 28.3% a year (tenth to ninetieth in 100 draws 9.3 to 54.2), largest loss -22.4% in the middle draw; market 34.4% a year, largest loss -9.4%

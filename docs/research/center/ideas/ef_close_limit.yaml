@@ -1,0 +1,18 @@
+id: ef_close_limit
+department: events_flow
+title: A limit order in the closing auction, 0.5 to 2% under the price of 15:45, sold in the next opening auction
+thesis: Whoever must trade at the official close pushes the auction price; a waiting limit order is filled only then and pays no spread; the push is given back by the morning.
+who_pays: Index funds, leveraged funds and everybody paid at the official close. But the order cannot tell them from news of the last fifteen minutes.
+source: >
+  Bogousslavsky and Muravyev, draft June 2021 (part read): 85% of the auction's step is back by 9:45, 66% for the largest 1% (over 20 bp), but only 19% of the move from 15:55 to 16:00. 2010 to 2018, before costs. Nothing by size of push after 2018.
+nearest: [P07, P08, ef_gap_auction, ef_resting_bid]
+new: The order that can really be filled; P07 B measured the auction price itself, without a limit fixed before it.
+data: >-
+  1,574,622 orders, S&P 1500 and Nasdaq-100, February 2017 to 2021. At 0.5% 108,266 are filled, at 1% 21,310, at 2% 3,133. Of these only 989, 113 and 24 were filled by a push in the auction (at least half of the way), under 1 in 100;
+  all others by the price's own fall before 16:00. Pushed cases at 1%: 70 days, 40% of the cases on ten days. An account of 25,000 dollars binds 25 orders of 1,000 and gets 1.8 pushed fills a year at 1%. Late Nasdaq order (15:58): 4 to 8
+  pushed fills in 100.
+status: tested
+decision: >-
+  Head, 31 Dec 2026: closed at the count. 99 of 100 fills come from the fall before 16:00 and not from the auction; pushes of 1% on 70 days in five years, 100 were asked.
+kb: ef_close_limit
+date: 2026-12-31

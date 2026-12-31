@@ -1,0 +1,15 @@
+id: mo_results_auction_long
+department: momentum
+title: Buy in the opening auction what has risen on good results with heavy trading before the bell, sell in the closing auction
+thesis: The mirror of mo_results_auction_short. Counted beside it by order of the head, not proposed.
+who_pays: Buyers who come only after the bell. No source with a size.
+source: The desk's own look P05 C (pressure.md, 27 Dec 2026); Dubach, arXiv 2611.39750 (against, see the short side).
+nearest: [P05, ef_gap_auction, mo_results_auction_short]
+new: Entry in the official opening auction, mornings with results only.
+data: >-
+  1,908 cases on 762 days in 2017 to 2021, 2,661 on 815 days from 2022 on (counted only). The same rise with heavy trading, with and without results, bought at 9:31: 8 bp before cost (t 0.5), about the cost of two auctions. Advice of the lead: no.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised; 8 bp before cost at 9:31. It may be shown beside the short, never chosen.
+kb:
+date: 2026-12-31

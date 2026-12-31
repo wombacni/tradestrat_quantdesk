@@ -2,6 +2,13 @@
 
 ## Resume here
 
+**Round `models-r09` (31 December 2026, stage `scouting`): one account filled from many small occasions.** Page `rounds/models-r09.md` (rule written first, then the sums). **Gate missed by far:** ten places, half the saved size: -0.8 points a year above T-bills, 4 chances in 100; asked were 5 and 60. No return of a part or the group was computed; 2022 on was not opened.
+**Done:** case lists of 15 parts found again with the old signal programs (`scripts/research/center/models/r09_cases_{maps,minutes,panel}.py`), overlap (`r09_links.py`), account (`r09_money.py`); lists in the store `nl_results/center/ml_small_occasions/`; outputs `notes/models-r09_money.txt`, `notes/models-r09_links.txt`; recomputed by `rc-checker` with own code (`notes/models-r09_check.md`, `check/r09_check.py`): agrees. Card `ml_small_occasions`.
+**Handed in at gate 1; nothing runs. Next step:** the head closes the round. No plan was written, as the order asks when the gate is missed.
+**Traps found:** the old reduced minute tables lie only in a scratch folder (`R09_OLD` in the program) and can be rebuilt with `search/intraday_stocks/reduce.py` and `search/pressure/reduce.py`; the two books of groups against groups hold 800 shares at once and fill every place.
+
+*What follows is round `models-r08`, closed.*
+
 **Round `models-r08` (31 December 2026, stage `scouting`): all liquid US funds, long and short, the vanished ones in.** Page `rounds/models-r08.md`. Searches done (ground is new). **No return of a signal or rule.**
 **Done:** set, faults, directions, costs, loan fee, swing by lot (`scripts/research/center/models/r08_{base,set,ways,costs,more,lot,form}.py`; outputs `notes/models-r08_tables.txt`; tables in the store `nl_results/center/ml_funds_wide/`); card `ml_fund_wide_rank`; plan, first draft (`notes/models-r08_plan.md`); round page sections 1 to 4.
 **Result:** 40 to 144 funds, 11 to 17 directions; the book swings 5% a year and pays 1.7 points (3.4 in the locked years); it needs 5.2 points before costs where 1 to 2 are to be expected. Advice: reject.

@@ -1,0 +1,32 @@
+momentum-r08, bill, 31 December 2026. One random sign a day, spreads only. Program r08_bill.py.
+
+cases with both prints, like shares and no Rule 201: 1701 of 1701 on 737 days
+
+spread of a case, less like shares: 516 bp; plain 528; of a day's mean 403
+cases that moved over 10, 20, 30% either way: [np.float64(7.2), np.float64(0.5), np.float64(0.1)] in 100 ; largest 33%
+swing of the cases before the day, closed against open years: x1.12
+
+error of the mean in bp and chance in 100 to see a true net effect (days equal / cases equal)
+           shares        years  cases  days  err_day  err_case  see55_day  see55_case  see38_day  see38_case  see27_day  see27_case  see20_day  see20_case  see15_day  see15_case
+             all 2017 to 2021   1701   737     14.8      13.6       98.0        99.0       82.0        87.0       57.0        63.0       38.0        43.0       26.0        29.0
+             all 2022 to 2026   2979   858     15.4      11.5       97.0       100.0       80.0        95.0       54.0        76.0       36.0        54.0       25.0        37.0
+            NYSE 2017 to 2021    968   571     17.2      16.9       94.0        95.0       71.0        73.0       47.0        48.0       31.0        32.0       22.0        22.0
+            NYSE 2022 to 2026   1626   688     17.5      14.6       93.0        98.0       70.0        83.0       46.0        58.0       31.0        39.0       22.0        27.0
+          Nasdaq 2017 to 2021    733   453     23.6      21.1       75.0        83.0       49.0        56.0       31.0        36.0       21.0        24.0       16.0        18.0
+          Nasdaq 2022 to 2026   1281   587     23.1      17.9       77.0        92.0       50.0        69.0       32.0        45.0       22.0        30.0       16.0        21.0
+Nasdaq-100 cross 2022 to 2026    636   400     28.0      25.3       62.0        70.0       39.0        44.0       25.0        28.0       18.0        20.0       13.0        15.0
+
+cost, bp there and back: mean / 90th percentile
+  place   1000 open   7.0 / 7.0  place   1000 closed 7.0 / 7.0
+  place   2500 open   7.2 / 7.6  place   2500 closed 7.2 / 7.0
+  place   5000 open   7.8 / 10.4  place   5000 closed 7.6 / 9.3
+  place  10000 open   8.8 / 14.3  place  10000 closed 8.4 / 12.8
+stand-in for easy to borrow (S&P 500, Nasdaq-100, 400 or 50 million a day, from 10 dollars): 80 and 81 in 100 cases
+
+money: percent a year on the whole account, fully paid, before cost 10 / 25 / 50 bp a case; cost of the place in an account of 25,000
+  2017 to 2021,  3 places: 287 cases a year on 150 days, places full on 19 in 100 days, money at work 38%, cost 8.5 bp: 1.4 / 15.8 / 39.6 ; at twice the cost -6.7 / 7.6 / 31.5; swing a year 30.8%, largest day either way 11.8%
+  2017 to 2021,  5 places: 332 cases a year on 150 days, places full on 7 in 100 days, money at work 26%, cost 7.8 bp: 1.5 / 11.4 / 28.0 ; at twice the cost -3.7 / 6.3 / 22.8; swing a year 21.4%, largest day either way 9.6%
+  2017 to 2021, 10 places: 346 cases a year on 150 days, places full on 0 in 100 days, money at work 14%, cost 7.2 bp: 1.0 / 6.1 / 14.8 ; at twice the cost -1.6 / 3.6 / 12.3; swing a year 11.1%, largest day either way 4.8%
+  2022 to 2026,  3 places: 375 cases a year on 174 days, places full on 32 in 100 days, money at work 50%, cost 8.2 bp: 2.3 / 21.0 / 52.3 ; at twice the cost -7.9 / 10.9 / 42.1
+  2022 to 2026,  5 places: 475 cases a year on 174 days, places full on 17 in 100 days, money at work 38%, cost 7.6 bp: 2.3 / 16.6 / 40.3 ; at twice the cost -4.9 / 9.3 / 33.1
+  2022 to 2026, 10 places: 573 cases a year on 174 days, places full on 4 in 100 days, money at work 23%, cost 7.2 bp: 1.6 / 10.2 / 24.5 ; at twice the cost -2.5 / 6.1 / 20.4

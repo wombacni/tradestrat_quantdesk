@@ -1,0 +1,129 @@
+rows 10791 -> /Users/wombacni/Documents/tradestrat_quantdesk/.claude/worktrees/holiday-week/docs/research/center/departments/masters/notes/masters-r08_table.csv
+by source and group
+  center/cross_asset           no figure                12
+  center/cross_asset           outside                  14
+  center/crypto                outside                  134
+  center/events_flow           no figure                118
+  center/events_flow           no lead of 10 bp         41
+  center/events_flow           not killed by cost       7
+  center/events_flow           open (closed)            4
+  center/events_flow           outside                  7
+  center/events_flow           t under 2                12
+  center/masters               no figure                2
+  center/masters               outside                  20
+  center/models                no figure                12
+  center/models                outside                  93
+  center/momentum              no figure                98
+  center/momentum              no lead of 10 bp         36
+  center/momentum              open                     4
+  knowledge base               PASS (closed)            1
+  knowledge base               entry names another cause than cost 72
+  knowledge base               no lead of 10 bp         27
+  knowledge base               not killed by cost       1
+  knowledge base               outside                  101
+  knowledge base               t under 2                7
+  knowledge base               years                    2
+  results/chart_patterns       PASS                     5
+  results/chart_patterns       no figure                18
+  results/chart_patterns       no lead of 10 bp         12
+  results/chart_patterns       not killed by cost       3
+  results/chart_patterns       t under 2                35
+  results/x_rs_filter_map      no figure                87
+  results/x_rs_filter_map      no lead of 10 bp         13
+  results/x_rs_filter_map      open                     8
+  results/x_rs_filter_map      t under 2                75
+  results/x_rs_onset_map       no figure                79
+  results/x_rs_onset_map       no lead of 10 bp         74
+  results/x_rs_onset_map       open                     7
+  results/x_rs_onset_map       t under 2                313
+  results/x_rs_short_map       PASS                     7
+  results/x_rs_short_map       no lead of 10 bp         72
+  results/x_rs_short_map       not killed by cost       1
+  results/x_rs_short_map       t under 2                54
+  results/x_rs_short_map       years                    1
+  results/x_rs_smid_map        t under 2                5
+  search/breadth_gates         outside                  170
+  search/closed_end_funds      no figure                22
+  search/closed_end_funds      not killed by cost       9
+  search/closed_end_funds      t under 2                4
+  search/closed_end_funds      years                    8
+  search/crypto_other          outside                  601
+  search/de_stocks             outside                  69
+  search/discovery             no figure                138
+  search/discovery             no lead of 10 bp         1140
+  search/discovery             not killed by cost       1
+  search/discovery             open                     78
+  search/discovery             t under 2                405
+  search/discovery             void                     200
+  search/etf_allocation        no figure                6
+  search/etf_allocation        no lead of 10 bp         9
+  search/etf_allocation        not killed by cost       110
+  search/etf_allocation        open                     8
+  search/etf_allocation        outside                  254
+  search/etf_allocation        t under 2                172
+  search/europe_momentum       outside                  128
+  search/events                no figure                116
+  search/events                no lead of 10 bp         17
+  search/events                not killed by cost       1
+  search/events                open                     15
+  search/events                outside                  29
+  search/events                t under 2                78
+  search/events                void                     5
+  search/executable_eu         outside                  55
+  search/exits                 outside                  734
+  search/factors_futures       outside                  413
+  search/holdings              no figure                19
+  search/holdings              no lead of 10 bp         2
+  search/holdings              not killed by cost       3
+  search/holdings              t under 2                33
+  search/holdings              void                     5
+  search/holdings              years                    2
+  search/intraday              PASS                     3
+  search/intraday              no figure                15
+  search/intraday              no lead of 10 bp         51
+  search/intraday              outside                  384
+  search/intraday              t under 2                3
+  search/intraday              years                    4
+  search/intraday_stocks       PASS                     1
+  search/intraday_stocks       PASS (closed)            1
+  search/intraday_stocks       no figure                16
+  search/intraday_stocks       no lead of 10 bp         77
+  search/intraday_stocks       t under 2                3
+  search/literature            no figure                8
+  search/literature            outside                  100
+  search/news_clock            PASS                     5
+  search/news_clock            no figure                19
+  search/news_clock            no lead of 10 bp         32
+  search/news_clock            not killed by cost       18
+  search/news_clock            open                     8
+  search/news_clock            open (closed)            11
+  search/news_clock            repeat of a row above    15
+  search/news_clock            t under 2                25
+  search/news_clock            years                    2
+  search/portfolio             outside                  1474
+  search/pressure              PASS                     2
+  search/pressure              PASS (closed)            2
+  search/pressure              no figure                8
+  search/pressure              no lead of 10 bp         30
+  search/pressure              not killed by cost       1
+  search/pressure              t under 2                13
+  search/risk_budget           outside                  849
+  search/second_looks          no figure                12
+  search/second_looks          not killed by cost       4
+  search/second_looks          outside                  23
+  search/second_looks          t under 2                21
+  search/smid_weekly           no figure                261
+  search/smid_weekly           no lead of 10 bp         12
+  search/smid_weekly           t under 2                21
+  search/us_stocks             no figure                183
+  search/us_stocks             no lead of 10 bp         10
+  search/us_stocks             not killed by cost       19
+  search/us_stocks             open                     1
+  search/us_stocks             t under 2                143
+  search/us_stocks             void                     1
+  search/us_stocks             years                    4
+  search/volatility            outside                  143
+Counter({'outside': 5795, 'no lead of 10 bp': 1655, 't under 2': 1422, 'no figure': 1249, 'void': 211, 'not killed by cost': 178, 'open': 129, 'entry names another cause than cost': 72, 'PASS': 23, 'years': 23, 'open (closed)': 15, 'repeat of a row above': 15, 'PASS (closed)': 4})
+luck: shares and funds, lead, t and years on record: 365 rows; would pass if all were worthless: mean 11.0, 5 to 95 of 100: 6 to 16; passed 22
+      best t among them if worthless and independent: middle 3.1, one in twenty 3.8; seen 3.6 over like shares
+discovery, first period: 1620 rows, |t| of 2 or more in 93 (5.7 in 100)
