@@ -2,6 +2,9 @@
 
 ## Resume here
 
+**Round `crypto-r10`, stage plan of the look, 31 December 2026, evening. No price after a fill has been read.** Page `rounds/crypto-r10.md` ("Plan of the look"). Card `cr_low_bid`. Settings `config/research/cr_low_bid.yaml`, program `r10_look.py` (extra, count, sums, run), 19 tests `test_r10_look.py`, notes `crypto-r10_count1.txt`, `_count2.txt`; added contracts in the store `nl_results/center/crypto/r10/extra*`.
+Skeptic on plan and program: done (note `crypto-r10_skeptic_plan.md`), two mends made, 19 tests. **Waits for the head: commit (the freeze) and the word.** Next step: `python scripts/research/center/crypto/r10_look.py run 1 <commit>` through `research_center.py run --`; only if passed `run 2` with the SAME commit; round page, settings, program and tests stay untouched until then (results go to `notes/crypto-r10_look1.txt`). Then a blind `rc-checker` and the skeptic on the result, trials rows, draft entry; only after a pass a request for single trades of 20 crowd and 20 lone hours. No heavy computation from 1 January 11:30 UTC on.
+
 **Round `crypto-r09`: handed in, 31 December 2026; it waits for the head's result review. Nobody runs, nothing is loaded.** Page `rounds/crypto-r09.md` ("Result of the look").
 The price gives back 86% of a large funding payment (79 to 94); hold through the stamp -3.8 bp a case after costs, buy after the rush -23.1. Both dropped by the plan. Recomputed blind (equal), skeptic: stands with limits ("14% is left" must not be written).
 2021 to 2023 are spent for this question; 2024 unread (seen as scatter without a sign), 2025 and 2026 counted only.

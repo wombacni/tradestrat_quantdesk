@@ -1,0 +1,17 @@
+id: cr_low_bid
+department: crypto
+title: Small, fully paid buy orders resting 15% under the price on coin perpetuals, filled only in a crash, sold four hours later
+thesis: >-
+  Each full hour 25 bids of 1,000 dollars, drawn by lot among perpetuals with 5 million dollars a day, stand 15% under the price of five minutes before and are not touched for 60 minutes. Whoever must sell at once in a crash sells to them; four hours later the coin is sold again.
+who_pays: Holders with a loan who are closed by force and must sell at any price while the usual buyers step back.
+source: Forum of 31 December 2026, contributions 1 (small trader) and 2 (insurer), second round; no outside source gives a size
+nearest: [co39, cr_fall_goes_on, cr_forced_map, crypto_map, ef_close_limit, ca_night_bids]
+new: >-
+  The order rests before the fall and gets the price inside the bar; it is out within hours. All earlier work acted after the fall, at a close, for hours to days. Bids never exceed the money.
+data: >-
+  crypto_base/dev five-minute bars, 2021 to 2024, 29 left-out contracts added from the raw files. Counted without a return: 1,725 fills in 76 events (2021, 2022), 2,456 in 118 (2023, 2024); one lot meets 40 and 38 events. With a swing of 8% an event the error is 1.1 and 1.0 points: a true 2% passes line 1 in both halves in 69 of 100, a true zero in 3.
+status: in_test
+decision: >-
+  Head, 31 December 2026: ordered with the direction of round 10 (handbook rule 7); one look on 2021 and 2022, then 2023 and 2024 unchanged only if it passes.
+kb:
+date: 2026-12-31

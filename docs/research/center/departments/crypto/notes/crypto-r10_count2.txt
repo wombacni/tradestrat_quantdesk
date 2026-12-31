@@ -1,0 +1,13 @@
+crypto-r10, half 2: 2023-01-01 00:00 to 2025-01-01 00:00
+contracts 394, hours 17539, contract-hours that may be drawn 3676406, in an hour on average 210 (least 0, most 334)
+fills in the whole market 2456, contracts 340, hours 239, events 118; by year {2023: 710, 2024: 1746}; largest hour 266 at 2024-12-09 21:00
+no fill: {'touch': 181}
+events with 1 to 3 fills 81, over 50 12; longest 3.0 days, from 2024-03-16 14:00
+by lot (2000 draws): fills in the half 253 (238 to 268); events met 38; events that count as much as 66 equal ones; met in 9 of 10 draws 13
+events met by year of their start: 2023 20, 2024 18
+sale later than asked 0, by more than an hour 0; contract without a later trade 0
+dollars traded in the five minutes of the sale, all: middle 183996, lowest tenth 39840, under 100000: 31%, under a tenth of that: 0.4%
+dollars traded in the five minutes of the sale, hours with over 50 fills: middle 153025, lowest tenth 37080, under 100000: 35%, under a tenth of that: 0.5%
+contracts at their bid by the end of the fill bar: {'1 to 3': 238, '4 to 50': 158, 'over 50': 2060}; out of step with spot by 3%: 457, in step 1720, no spot price 279
+fall of 40% and more by the close of the fill bar (hole or unit?): 
+sale more than an hour late, or none: 

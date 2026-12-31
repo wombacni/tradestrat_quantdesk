@@ -1,0 +1,24 @@
+# crypto-r10, the look on the low bid: docs/research/center/departments/crypto/rounds/crypto-r10.md, "Plan of the look"
+halves:                                 # fills of [from, before); no bar that starts at `before` or later is read
+  1: ["2021-01-01", "2023-01-01"]
+  2: ["2023-01-01", "2025-01-01"]
+depth: 0.15                             # bid = (1 - depth) x reference
+reference_bars_before_hour: 2           # close of the five-minute bar that ended five minutes before the full hour
+through: 0.005                          # a low at least this share under the bid
+bar_dollars: 100000                     # the bar traded at least this (100 x the stake)
+dollars_day: 5000000                    # in the 288 bars up to the reference bar
+hold_bars: 48                           # four hours after the end of the fill bar
+places: 25
+stake: 1000
+account: 25000
+cost: 0.0015                            # in and out together, share of the stake
+crowd_cost: 0.01                        # more, in hours with over `crowd` fills in the whole market
+crowd: 50
+event_hours: 24                         # fills whose hours lie at most this far apart are one event
+draws: 2000
+split_crowd: [4, 50]                    # 1 to 3, 4 to 50, more than 50 contracts at their bid by the end of the fill bar
+out_of_step: -0.03
+doubtful_hours: ["2021-05-19 12:00", "2021-05-19 15:00"]   # Binance futures faulty by the press; shown without them, decides nothing
+drop: {event_mean: 0.01, best_events: 5}
+look_at_fall: 0.4                       # fills with a bar that closes this far under the reference are named before the look
+seed: 20261231

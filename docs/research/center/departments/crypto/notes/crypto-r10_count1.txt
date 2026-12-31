@@ -1,0 +1,13 @@
+crypto-r10, half 1: 2021-01-01 00:00 to 2023-01-01 00:00
+contracts 394, hours 17515, contract-hours that may be drawn 2169875, in an hour on average 124 (least 0, most 146)
+fills in the whole market 1725, contracts 155, hours 220, events 76; by year {2021: 1331, 2022: 394}; largest hour 125 at 2021-12-04 05:00
+no fill: {'touch': 125, 'thin bar': 1}
+events with 1 to 3 fills 44, over 50 11; longest 4.1 days, from 2022-11-08 02:00
+by lot (2000 draws): fills in the half 304 (289 to 320); events met 40; events that count as much as 55 equal ones; met in 9 of 10 draws 19
+events met by year of their start: 2021 29, 2022 11
+sale later than asked 0, by more than an hour 0; contract without a later trade 6
+dollars traded in the five minutes of the sale, all: middle 532771, lowest tenth 119237, under 100000: 7%, under a tenth of that: 0.0%
+dollars traded in the five minutes of the sale, hours with over 50 fills: middle 436594, lowest tenth 119514, under 100000: 6%, under a tenth of that: 0.0%
+contracts at their bid by the end of the fill bar: {'1 to 3': 266, '4 to 50': 378, 'over 50': 1081}; out of step with spot by 3%: 468, in step 1142, no spot price 115
+fall of 40% and more by the close of the fill bar (hole or unit?): 
+sale more than an hour late, or none: LUNAUSDT 2022-05-12 12:00 ended; LUNAUSDT 2022-05-12 13:30 ended; LUNAUSDT 2022-05-12 14:05 ended; ANCUSDT 2022-05-13 00:10 ended; ANCUSDT 2022-05-13 01:40 ended; ANCUSDT 2022-05-13 02:00 ended
