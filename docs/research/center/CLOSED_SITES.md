@@ -24,3 +24,4 @@ One list for all departments, joined on 30 December 2026 by `masters-r06` from t
 - quant.stackexchange.com (robots.txt bars all programs, read 31 December 2026, `crypto-r09`)
 - eatonvance.com (403 to a program, 31 December 2026, `cross_asset-r08`)
 - marketwatch.com investopedia.com (do not admit our search program, 31 December 2026, `events_flow-r08`)
+- Refused or barred on 31 December 2026, `masters-r09`: nhtsa.gov, war.gov, nrc.gov, gao.gov, courtlistener.com, edd.ca.gov (403); open.fda.gov and download.open.fda.gov (403 on robots.txt, perhaps only a missing file); federalregister.gov (its help page leads to a block page); data.uspto.gov, developer.uspto.gov and ecf.nysd.uscourts.gov (bot check); fjc.gov only /research/idb/ and /sites/default/files/idb. accessdata.fda.gov is open from 23:00 to 5:00 New York time only, 30 seconds apart. Open: cafc.uscourts.gov, govinfo.gov outside /search/

@@ -1,0 +1,20 @@
+id: ma_patent_appeals
+department: masters
+title: After a decision of the patent appeals court, hold the winner and sell the loser short for a week
+thesis: >-
+  The court posts its patent decisions around 8:30 to 11:00 without notice. Read who won, and at the close of the same day (price seen before 15:40) buy the listed winner or sell the listed loser short, five sessions, a fixed stake each.
+who_pays: >-
+  Holders who do not read 20 to 60 pages of patent law and wait for an analyst. Against it: the parties and patent news services report the same day, and in large companies one patent hardly counts.
+source: >-
+  List of the court (cafc.uscourts.gov, open to programs, read). Size: about 0.7 to 0.85% on the day of a decision on validity, patents of 1977 to 1997 (Henry; Marco; excerpts only). No study after 2010 and none of the days after the decision.
+nearest: [ca_fall_without_news, ev07]
+new: No register of a court or office was ever asked here.
+data: >-
+  2,713 patent decisions 2016 to 2021, 452 a year, release day kept, from October 2004 on; 2,637 more in 2022 to 2026 (counted only). By a hand sample of 50 a listed party of 5 million dollars a day in 217 a year (155 to 280), of weight for the share in 63 (30 to 120).
+  Swing against like shares in five sessions 400 to 587 bp. Chance in 100 with six years: 40 bp after the day 79 to 98, 20 bp 34 to 56; for the 63 that could matter 38 to 62 and 16 to 25.
+  Bill: 8 bp a case, the loan for the short half, 2 points a year of interest on it. In money at a tenth of the account a case: 6.9% a year at 40 bp, 2.6% at 20 bp over all; 2.0 and 0.8% for the 63, before loan and interest. Comparison that hurts: same industry, same day, and other shares with the same first-day move.
+status: rejected
+decision: >-
+  Head, 31 Dec 2026: rejected as advised. The best dated register of the list, but about 63 decisions a year could matter to a share; half of the hoped-for move would be seen in 16 to 25 of 100 cases and pays under 1% a year. No study of the days after the decision. Reopen with a measured drift after such decisions since 2010.
+kb:
+date: 2026-12-31

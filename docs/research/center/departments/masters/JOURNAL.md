@@ -2,7 +2,11 @@
 
 ## Resume here
 
-Round `masters-r08`, 31 December 2026: **handed in for `result_review`, nothing runs.** The one look at `ma_week_a_year_ago` is made: step 0 passed (+19.8), A and B -7.6 bp (error 4.0), all five conditions missed, dropped and closed in both directions. Recomputed blind to the same figures; the skeptic found no fault. Page `rounds/masters-r08.md` (result at the end); notes `masters-r08_plan.md`, `_look.txt`, `_recheck.md`, `_skeptic_plan.md`, `_skeptic_result.md`, `_build.md`; table `masters-r08_table.csv`, `_check.md`, `_check2.md`; draft entry `entries/ma_week_a_year_ago.yaml`; card `tested`; code `r08_table.py`, `r08_count.py`, `r08_week.py`, `recheck_r08_week.py`; daily series only in the store, `nl_results/center/ma_week_a_year_ago/`.
+Round `masters-r09`, 31 December 2026: **handed in at gate 1, nothing runs, waits for the head's answer.** 66 public registers listed, none passes; one at the edge (patent appeals court, size after the day unknown). Advice: an honest none. Page `rounds/masters-r09.md`; notes `masters-r09_list.md`, `_sources.md`, `_sample.md`, `_count.txt`; cards `ma_patent_appeals` (with data request), `ma_software_holes`; code `scripts/research/center/masters/r09_*.py`; samples in the scratch folder `masters/r09/lead/`. **No return was read.**
+Next: if the head approves the first card, load the court's list and decisions 2010 to 2021, tie the parties by hand, plan before any figure, skeptic. If not: set both cards to rejected and close.
+**Lessons:** ask who knew first before asking how big: the maker was ahead of the register in 19 of 26. The printed Federal Register keeps the hour of first sight in its text; use it when a government notice must be dated.
+
+*Before that:* Round `masters-r08`, 31 December 2026: **handed in for `result_review`, nothing runs.** The one look at `ma_week_a_year_ago` is made: step 0 passed (+19.8), A and B -7.6 bp (error 4.0), all five conditions missed, dropped and closed in both directions. Recomputed blind to the same figures; the skeptic found no fault. Page `rounds/masters-r08.md` (result at the end); notes `masters-r08_plan.md`, `_look.txt`, `_recheck.md`, `_skeptic_plan.md`, `_skeptic_result.md`, `_build.md`; table `masters-r08_table.csv`, `_check.md`, `_check2.md`; draft entry `entries/ma_week_a_year_ago.yaml`; card `tested`; code `r08_table.py`, `r08_count.py`, `r08_week.py`, `recheck_r08_week.py`; daily series only in the store, `nl_results/center/ma_week_a_year_ago/`.
 Next: the head's review and entry. 2022 on and 1 April to 29 December 2016 stay closed for this rule. No further rule from the 1,620 of `discovery`.
 **Lessons:** a find picked from 1,620 needs fresh years before anything is built on it. A mean of several comparison weeks can hide two effects that cancel: ask each side alone. A first signal day is a year later than the first price: read the count of months, not the label of a row. Saved tables mix units; a checker who searches for overlooked rows finds more than one who confirms.
 
@@ -21,6 +25,8 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 31 Dec 2026, lead: scout in, three samples read by hand, list, cards and page written; report to the head (gate 1).
+- 31 Dec 2026, lead: `masters-r09` opened, memory searched (about 60 words, nothing on registers of offices), line fixed.
 - 31 Dec 2026, lead: step 0 passed, look taken once, all conditions missed; checker and skeptic agree; page, card and draft entry written; report to the head.
 - 31 Dec 2026, lead: program built, read by the skeptic, one repair; plan and program handed to the head before the run.
 - 31 Dec 2026, lead: gate 1 answered (one look); plan attacked and repaired, second draw of the table clean, quant starts on the program.

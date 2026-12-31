@@ -436,5 +436,10 @@ rounds:
   closed: '2026-12-31T19:50:22+00:00'
 - id: masters-r09
   department: masters
-  stage: scouting
+  stage: closed
   started: '2026-12-31T19:53:17+00:00'
+  outcome: useful_negative
+  feedback: '66 public registers of offices and courts walked for news that comes without warning: none holds 200
+    cases a year that are well dated, tied to a listed company and large enough; nearest are patent decisions of
+    the Federal Circuit, 63 a year that could matter.'
+  closed: '2026-12-31T20:16:18+00:00'
