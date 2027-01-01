@@ -1,0 +1,67 @@
+# momentum-r12, workshop halves, drawn by scripts/research/center/momentum/r12_halves.py.
+# Learning = learning units IN learning years. Everything else stays closed until the test.
+halves:
+  seed: 3c690d163d26653cf5053f11a867532fb2b016e5
+  years_learning:
+  - 2000
+  - 2002
+  - 2004
+  - 2007
+  - 2009
+  - 2011
+  - 2013
+  - 2014
+  - 2016
+  - 2018
+  - 2021
+  years_closed:
+  - 2001
+  - 2003
+  - 2005
+  - 2006
+  - 2008
+  - 2010
+  - 2012
+  - 2015
+  - 2017
+  - 2019
+  - 2020
+  units_learning:
+  - AUD
+  - AUX
+  - CAD
+  - CHF
+  - ETX
+  - EUR
+  - GRX
+  - HUF
+  - JPX
+  - JPY
+  - MXN
+  - NSX
+  - OIL
+  - PLN
+  - SEK
+  - SGD
+  - SPX
+  - TRY
+  - UKX
+  - XAG
+  units_withheld:
+  - GBP
+  - NZD
+  - NOK
+  - CZK
+  - ZAR
+  - XAU
+  - FRX
+  - HKX
+  units_not_counted:
+  - GRX
+  - JPY
+  - NSX
+  - SPX
+  units_unfit:
+    DKK: pegged to the euro
+    HKD: pegged to the dollar
+    UDX: basket of the others

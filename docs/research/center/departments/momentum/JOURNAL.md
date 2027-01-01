@@ -2,6 +2,11 @@
 
 ## Resume here
 
+**1 January 2027, evening: round `momentum-r12` under way (page `rounds/momentum-r12.md`; the head's second message counts: depth before speed, until 3 January evening).**
+- Halves drawn, before any return: `scripts/research/center/momentum/r12_halves.py`, `config/research/mo_minutes_ground.yaml`. Handed to the head for commit. Until he has committed: no return, not even in the learning half.
+- Load runs in the background: `r12_load.py`, log `<scratch>/mo12/load.log`, files `ext/mo_minutes_ground/raw/`, 913 files at two requests each, about five hours. It goes on where it stopped when started again; any refusal ends it for good.
+- Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/mo12
+
 **31 December 2026, 23:55 UTC (1 January, German time): round `momentum-r11`, step one finished and handed in. No market passes; nothing runs, nothing committed, no return computed, no price file opened.**
 - Page `rounds/momentum-r11.md` (table, Warsaw's count, proposal: close). Notes `notes/momentum-r11_exchanges.md` (terms word for word), `notes/momentum-r11_warsaw_breadth.txt`. Card `ideas/mo_foreign_exchange.yaml`, draft `entries/mo_foreign_exchange.yaml`, new line in `CLOSED_SITES.md`, one row in `trials.csv`.
 - Programs `scripts/research/center/momentum/r11_breadth.py`, `r11_pdf_text.swift`. The three bulletins lie only in the scratch folder `mo11/gpw_pdf/`, from public addresses.
