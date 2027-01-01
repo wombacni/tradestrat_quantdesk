@@ -5,9 +5,9 @@
 **Round `models-r12` (opened 1 January 2027, stage `scouting`): what is a locked coin worth against its own perpetual?** Long round, until the evening of 3 January. Page `rounds/models-r12.md`; order: charter, "Round 12".
 **Done:** foundation (`notes/models-r12_sources.md`, `_rates.md`); lot drawn (`config/research/ca_staked_hedge_halves.yaml`, seed fb65209f); skeptic on the plan (`notes/models-r12_skeptic_plan1.md`), all musts in; second draft of the plan with words and the look inside coins (round page, sections 6 to 8); door mended; missing funding of ICP, TLM, BNX on the data sheet `crypto_archive.md`.
 **Since then:** bills (round page, section 9); `r12_reward.py` shows the answer also without thin rows; date of SOL read on a page, ATOM's change seen in the supply of our own store.
-**Runs:** data engineer (a4b930f85433e40a2): Kusama load, then `rates.parquet` with column `basis`, sheet `ml_staking_rates.md`. **ATOM and NEAR are not loaded:** the operators' terms bar it (end of `notes/models-r12_rates.md`); ATOM comes from supply growth in the store, NEAR by hand or not at all.
-**Next step:** lead checks rates and sheet; head commits; then `R12_OUT=<folder in the store or scratch> python scripts/research/center/models/r12_reward.py look` ONCE, then `beside`, then `inside` (`PYTHONPATH` not needed), each number a row in `trials.csv`; two or three sentences; to the head; then the workshop link by link, a commit after each.
-**Not done:** no figure of funding by coin, no return. Whoever fills the rates must not see funding.
+**Breaking question answered** (round page, section 10; `notes/models-r12_look1.txt`; table in the store `nl_results/center/ca_staked_hedge/`): funding loses 0.48 points for each point of reward (0.16 to 0.80), "a part is taken out"; gap 1.04 (0.44 to 1.64), "cannot be told"; inside coins cannot be told. 42 of 60 looks used, all in `trials.csv`.
+**Nothing runs. Next step, the head's:** commit and say which link opens. Lead's advice: link 4 with one line fixed beforehand (reward plus funding against the bill of section 9, by quarter, from the saved table, no price); if it misses, the hedge is closed and link 6 (printing and price) opens with a budget of its own.
+**Not done:** no price return of any coin, nothing of the quarters left alone.
 
 *What follows is round `models-r11`, closed.*
 

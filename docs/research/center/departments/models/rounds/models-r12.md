@@ -127,4 +127,34 @@ What coin and short together must bring in a year (reward after the validator's 
 
 With funding at its fixed 11% a year and a reward of 7% a coin brings 18: in 2024 just the line, and only if the perpetual never pays less than the fixed part. What is left out: a rise of more than the margin closes the short unless coins are sold, and the locked ones cannot be (21 and 28 days); tax; the exchange. **So the hedge needs funding that is high and steady, and the reward alone never carries it: 4 to 15 points of reward are spread over two dollars.**
 
+## 10. The breaking question: answered on the learning quarters (1 January 2027, before cost)
+
+Sixteen payers with a rate, 18 own-chain coins that pay nobody, 178 coin-quarters. [All figures](../notes/models-r12_look1.txt). Tezos: powered by TzKT API (tzkt.io).
+
+| For each point of reward | Lost | Range | Word of the plan |
+|---|---|---|---|
+| **b: funding paid to the short** | **0.48 points** | 0.16 to 0.80 | **a part is taken out** |
+| g: the gap, in % a year | 1.04 | 0.44 to 1.64 | **cannot be told** (holds 1, but reaches below 0.5) |
+| placebo: applications against own chain, points of funding | 1.4 lower | -2.8 to 5.6 | under the 5 that would have spoiled the answer |
+| placebo: jokes against own chain | 6.4 higher | 1.2 to 11.6 | no fair comparison, as feared; not used |
+
+**The word for funding holds** without thin points (0.37, range 0.11 to 0.63), on the six coins with good rates alone (0.36, 0.04 to 0.67), without 2021 (0.55) and on eight-hour contracts (0.41). It rests on neither Avalanche nor Cosmos. Among payers alone 0.72 (0.20 to 1.24): too wide for a word, same direction. By quarter seven of eight show something taken out, none for itself beyond its range but 2024 Q4.
+
+**The same coin before and after does not settle it.** ATOM's reward fell by 7.3 points, its funding rose by 2.0 against the others (one coin scatters by 2.9); KAVA's fell by 8.1, funding rose by 23.1, far more than the reward and so not explained by it alone (its printing for others stopped the same day). SOL's first reward came in the heat of February 2021: funding *rose* by 71 points against the others. Together -1.9 with an error of 1.2: cannot be told. November 2023 to February 2024, where ATOM's rate is smeared, lie in closed quarters and are in neither side.
+
+**What was understood.** Whoever locks and sells the perpetual loses about half of his reward through lower funding and keeps about half. The middle figures fit one story: the market takes the whole reward out of the price of the perpetual, and the exchange's rule (funding stands at 11% a year while the gap is small) hands about half back to the short. In the skeptic's invented market, full pricing in the gap gave just 0.53 in funding and 0.98 in the gap. But the gap's own range is too wide to say so.
+
+**What it means in money, a rough reckoning from middle figures only** (% a year on the coin, before the costs of the round trip are checked again):
+
+| Learning quarter | 2021 Q1 | 2021 Q3 | 2022 Q1 | 2022 Q3 | 2023 Q2 | 2023 Q3 | 2024 Q2 | 2024 Q4 |
+|---|---|---|---|---|---|---|---|---|
+| middle funding of the payers | 91 | 18 | 3 | -5 | 4 | 0 | 9 | 12 |
+| middle reward after the fee | 10 | 9 | 10 | 8 | 7 | 6 | 6 | 7 |
+| together | 101 | 27 | 13 | 3 | 11 | 6 | 16 | 18 |
+| needed for 4 points above bills (section 9) | 8.5 | 8.5 | 12.4 | 12.4 | 18.5 | 18.5 | 18.3 | 18.3 |
+
+Passed in 2021 and by a hair in early 2022, level at the end of 2024, missed by 3 to 12 points in the other four. What threatens the hedge is not the pass-through but the two dollars it binds.
+
+**Left out or changed, by name.** The lines "BNB for itself" and "printing by the rule" were not run. `beside` broke off at its first start with an error, before any figure; I then put "the six coins with good rates" in the place of two finer cuts of the thin points, after the answer had been seen and on the head's reminder. Counted number by number, 42 of 60 looks are used (16 of them are the single quarters).
+
 ## Feedback of the head
