@@ -147,5 +147,19 @@ def likeness(last: pd.Timestamp, days: int = 180, least: int = 60) -> pd.DataFra
     return pd.DataFrame(r, names, names)
 
 
+@cache
+def beta(last: pd.Timestamp, days: int = 180, least: int = 60) -> pd.Series:
+    """How much a coin moves when the mean of the listed coins moves by one, over the same days."""
+    names = list(likeness(last, days, least).index)
+    x = _daily()[0].loc[last - (days - 1) * DAY : last, names]
+    every = x.mean(axis=1)
+    c = x.sub(x.mean()).mul(every - every.mean(), axis=0).sum(min_count=least)
+    v = pd.DataFrame({n: ((every - every.mean()) ** 2).where(x[n].notna()) for n in names}).sum()
+    return (c / v).clip(0, 3).fillna(1.0)
+
+
 # no dictionary and no frame of the whole past leaves by mistake
-__all__ = ["Closed", "coins", "fives", "hours", "is_open", "likeness", "listed", "swing", "usual"]
+__all__ = [
+    *("Closed", "beta", "coins", "fives", "hours", "is_open"),
+    *("likeness", "listed", "swing", "usual"),
+]

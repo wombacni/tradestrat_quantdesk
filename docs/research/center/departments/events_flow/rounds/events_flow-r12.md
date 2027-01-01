@@ -1,6 +1,6 @@
 # Round `events_flow-r12`: one coin is hit, what happens to the coins tied to it?
 
-Opened 1 January 2027, evening. A long round (handbook, section 4, point 8). Lead: `rc-lead`. Stage: foundation done, halves drawn, **no return read so far**. Card: [`ef_linked_coins`](../../../ideas/ef_linked_coins.yaml).
+Opened 1 January 2027, evening. A long round (handbook, section 4, point 8). Lead: `rc-lead`. Stage: workshop (section 10). Sections 1 to 9 were written before any return. Card: [`ef_linked_coins`](../../../ideas/ef_linked_coins.yaml).
 
 ## What I change after the last feedback
 
@@ -113,6 +113,65 @@ A book that is long one dollar and short one dollar binds two (fully paid). A fu
 - **First odds** that something earns after cost on the quarters left alone: the head 1 in 12, **mine 1 in 15.** That a tie foretells anything at all there, before cost: 1 in 4.
 - **Sources read in full:** 5 of 25.
 - **Links looked at one by one:** seven planned, one answered.
+
+## 9. The workshop: how the 100 looks will be spent (written before the first)
+
+One tie along one ladder is one look; three ties in one fit are three. A map's own shuffled twins (names exchanged by lot within thirds of size) and a cut of the same figure by quarter are yardsticks and no looks.
+
+| Link | Looks | What |
+|---|---|---|
+| 2 Does a tie bind on the same day? | 6 | day, three ties, each alone and all at once |
+| 3 Is anything left for later? | 24 | hours, days, weeks: three ties alone and at once on the coins of the owners' map; theme and price on all coins |
+| 4 Falls against rises | 8 | only ties that showed something |
+| 5 Where the reason is stronger | 12 | two or three conditions named before: small neighbour of a large coin; much borrowed money; falling market |
+| 6 The next simple thing | 6 | own week, theme's mean, size held equal |
+| 7 Books after cost | 12 | holding times |
+| Second builder and skeptic | 12 | |
+| Held back | 20 | for what is understood on the way |
+
+**Rules.** The first hour after the moment is shown and never summed: a coin's last price stands in its past and in its next return. What a map must beat is its twin and the coin's own past. If link 3 shows nothing, two or three conditions of link 5, then I stop. The great shocks lie in the other half, so nothing here can speak about forced days; no rule about crashes will be built.
+
+## 10. What the workshop shows after 66 looks
+
+Learning quarters only. Bench [`r12_lab.py`](../../../../../../scripts/research/center/events_flow/r12_lab.py), tried first on 32 invented worlds ([figures](../notes/events_flow-r12_invented.txt)): without an effect its t values scatter by about 1.0 to 1.2, a planted follower is found on the owners' tie and not on the others. Every look is a row in `trials.csv`.
+
+**Link 2 holds.** On the same day a coin moves with each kind of tie, 35 to 56 bp above the shuffled twins for a score one width high. ([figures](../notes/events_flow-r12_links.txt))
+
+**Link 3 holds for owners, and for owners only.** After a one-day move of the coins that share its owners a coin goes on the same way:
+
+| Tie, its move of the last day | Next 7 days, first hour left out | t | Quarters above zero | Shuffled twins |
+|---|---|---|---|---|
+| owners | +21 bp | 3.6 | 8 of 8 | -1, width 4 |
+| theme | +9 bp | 1.5 | 6 of 8 | +1, width 5 |
+| like movement | +8 bp | 1.2 | 5 of 8 | -1, width 3 |
+| owners, all three at once | +19 bp | 3.1 | 8 of 8 | |
+
+(For a score one width high; 688 days, eight quarters, 56 coins a day.) Two thirds of it come in the first two days; nothing after a week. After a move of one hour it starts at once and goes on through the day. Over weeks there is nothing to be told.
+
+**Link 4: it goes on, and it is the rises.** The ties' rises carry it (first day +8.4 bp, t 3.4), their falls do not (-0.7). So this is not story 2, forced sellers. It looks like story 1 with a crowd in it: buyers come into a circle of coins and reach one after the other. **The sign is the opposite of the one `cross_asset-r10` had chosen.**
+
+**Link 5: no wall found.** About the same in large and small coins, after falling and rising markets, with high and low funding. That is not what slow news would look like, and it is the weak point of the story: nothing here says what keeps others away ([figures](../notes/events_flow-r12_where.txt)).
+
+**Link 6:** the coin's own last 3, 7 and 28 days, its size, the width of its moves and its funding, all held equal, change nothing (+23 bp, t 3.4 to 3.7).
+
+**Link 7: it pays in the workshop, once the coin's own move is taken into account.** A coin's own last day turns back. So the coin to buy is one whose circle rose while it has not risen itself, the coin to sell one that ran ahead of its circle ([figures](../notes/events_flow-r12_books.txt)).
+
+| Book, learning quarters, part held 3 days | Before cost | **After all cost** | Ratio | At twice the cost | Largest loss |
+|---|---|---|---|---|---|
+| Owners' ties alone | 23.8% | 10.6% | 0.88 | -2.4% | 10% |
+| Own last day turned round, alone | 22.0% | 8.4% | 0.56 | -4.6% | 18% |
+| **Circle less own** | 30.3% | **16.3%** | 1.69 | 3.2% | 10% |
+| **Circle's rises less own** | 34.4% | **20.9%** | 2.00 | 8.0% | 6% |
+| the same with a map half a year older | 29.0% | 16.2% | 1.58 | 3.3% | 6% |
+| the same by theme | 23.3% | 9.9% | 0.85 | -3.0% | 11% |
+| the same by like movement | 20.8% | 7.5% | 0.77 | -5.4% | 13% |
+| eight shuffled twins less own | 1 to 17% | -12% to +3.5% | -0.9 to 0.3 | all below zero | |
+
+Per cent of the account a year, half of it long and half short, fully paid, no leverage, stake never raised. Cost: 5 bp fee and the coin's half-spread for every dollar traded, funding as paid, filled an hour after the ranking.
+
+**Against it, before anybody asks.** (1) These are the best of 66 looks on eight quarters. (2) 2023 gave nothing (Q2 -2.5, Q3 +0.9). (3) Costs take 13 of 34 points. (4) The own move turning back is old and was tried here before; the new part is what the circle adds to it, about 12 points. (5) No reason found why nobody takes it. (6) The great shocks are not in these quarters.
+
+At 66 looks I stop looking. A second builder and the skeptic come next.
 
 ## Feedback of the head
 
