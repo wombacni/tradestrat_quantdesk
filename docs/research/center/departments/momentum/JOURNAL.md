@@ -2,14 +2,12 @@
 
 ## Resume here
 
-**1 January 2027, evening: round `momentum-r12` under way (page `rounds/momentum-r12.md`; the head's second message counts: depth before speed, until 3 January evening).**
-- Halves drawn and committed by the head; he repeated the draw. The workshop (learning units in learning years) may open ONCE THE GROUND IS DESCRIBED: holes, clock, level, fit instruments. All prices go through `r12_bars.bars`, which refuses the closed part. His two remarks for the plan: the closed YEARS carry the verdict, withheld instruments in learning years stand beside it with a weight said beforehand; the yen may be a signal, never a market.
-- **Load ended for good** at 20:15 UTC (second empty answer, ETXEUR 2020): 332 files, 23 instruments. No further request to HistData.com. Data sheet `next-level/data/mo_minutes_ground.md`, tables `notes/momentum-r12_holes.csv`, `_ground.csv`, section 3 of the round page.
-- **Workshop, 1 January, 20:21 to 20:35 UTC: 95 of 100 looks used; round page section 4, steps A to F, each planned before its figures.** What is left standing in the learning part: euro and franc fall 11:00 to 14:15 Frankfurt (only Europe's currencies, not AUD, CAD); share indices abroad fall by day (3.5 bp, three of three) and rise by night; Brent goes with the day in the half hour to 14:30 New York, only after large moves (6.6 bp) and turns back after it. Timetable of the three after cost: 9.3% a year, ratio 0.73, largest loss 13%; after 2013 9.8%, 0.87. Costs are about 10% a year, so at double cost nothing is left.
-- Programs `r12_w0_*.py`; outputs `notes/momentum-r12_{break,cause,forced,second,shares,timetable,timetable_large}.txt`. ETXEUR holds another index from 17 December 2018 on, the loader cuts it.
-- **Plan written, attacked and mended** (1 January, 20:42 UTC): `next-level/prereg/mo_day_timetable.md`, settings `config/research/mo_day_timetable.yaml`, program `r12_test.py` (`proof`, `invented`, `read`), skeptic `notes/momentum-r12_skeptic_plan.md`. 96 looks used.
-- **Next (head):** commit, freeze, row in `locked_reads.csv`, commit. Then an `rc-checker` without part in the round writes his own program from the plan; `r12_test.py read` runs ONCE; then his. Nobody runs `read` before. Result goes to `<store>/ext/mo_minutes_ground/test/`.
-- Scratch: /private/tmp/claude-501/s/873273256953/scratchpad/mo12
+**1 January 2027, night: round `momentum-r12` finished and handed in for `result_review`. AGAINST. Nothing runs, nothing committed by the department.**
+- Read once by a checker: -4.2% a year, largest loss 39%. Result `next-level/results/mo_day_timetable/` (`RESULT.md`, `result.json`, `read.txt`, `reader.txt`, `READER.md`). Page `rounds/momentum-r12.md`, sections 6 to 9 (read, outside reader, lessons, what next).
+- Drafts: `entries/mo_day_timetable.yaml`, `entries/mo_minutes_ground.yaml` (workshop), `entries/mo_day_timetable_record.yaml.txt` (record, verdict, notes, card). Series for the record only in the store, `nl_results/center/momentum/r12_timetable/record.parquet`, made by `r12_record.py`.
+- Never run: `scripts/research/center/momentum/r12_w3_hurry.py` (large moves, weekend gap, London month-end); nobody has seen those figures.
+- HistData.com: load ended for good, no further request. All prices only through `r12_bars.bars`; the closed years are read for the hours of the plan, for nothing else.
+- **Next step (head):** enter both entries, render, set the card to `tested`, write the record (private clone first), close.
 
 **31 December 2026, 23:55 UTC (1 January, German time): round `momentum-r11`, step one finished and handed in. No market passes; nothing runs, nothing committed, no return computed, no price file opened.**
 - Page `rounds/momentum-r11.md` (table, Warsaw's count, proposal: close). Notes `notes/momentum-r11_exchanges.md` (terms word for word), `notes/momentum-r11_warsaw_breadth.txt`. Card `ideas/mo_foreign_exchange.yaml`, draft `entries/mo_foreign_exchange.yaml`, new line in `CLOSED_SITES.md`, one row in `trials.csv`.

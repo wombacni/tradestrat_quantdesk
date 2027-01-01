@@ -562,8 +562,13 @@ rounds:
   closed: '2027-01-01T16:32:51+00:00'
 - id: momentum-r12
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2027-01-01T15:35:25+00:00'
+  outcome: useful_negative
+  feedback: 'A timetable of fixed hours (indices sold by day, euro and franc before 14:15, oil before its settlement):
+    9.6% a year where it was learned, -4.2% a year with a largest loss of 39% on five years closed by lot; against,
+    in two programs.'
+  closed: '2027-01-01T21:00:23+00:00'
 - id: masters-r12
   department: masters
   stage: closed

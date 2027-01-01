@@ -7,7 +7,8 @@ source: see notes/momentum-r12_sources.md
 nearest: [ef_gotobi_fix_now2, intraday_band, ma_band_true_cost, x_fx_carry, x_futures_eight_signals, x_dax_opening_range_cost]
 new: markets never read here by the minute; learning and test parts separated by lot before the first return; judged by the spread of all that was tried
 data: ext/mo_minutes_ground and ext/ef_fx_minutes, 2000 (currencies) and November 2010 (indices, oil) to 2021; 2022 on not loaded; smallest effect to be counted before the test
-status: proposed
-decision:
-kb:
+status: tested
+decision: >-
+  Head, 1 January 2027: ground described and smaller question accepted, the dollar's day in the large currencies, breaking look first. Five of six legs bring less than they cost; the one left went with share indices and oil into a timetable, tested once on the years closed by lot (mo_day_timetable): AGAINST, -4.2% a year. Not asked: 20 to 30 rules together against chance; large moves, weekend gaps, London month-end.
+kb: mo_minutes_ground
 date: 2027-01-01

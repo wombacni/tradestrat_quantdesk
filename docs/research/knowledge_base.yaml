@@ -13996,3 +13996,105 @@ entries:
   links:
     code: scripts/research/center/masters/r12_rule.py
     result: docs/research/center/departments/masters/rounds/masters-r12.md
+- id: mo_minutes_ground
+  title: "The dollar's day by the minute: do the hours around reference rates and interest booking leave more than they cost?"
+  family: sessions
+  group: exploratory
+  status: exploratory
+  asset_class: currencies (euro, franc, Australian and Canadian dollar against the US dollar)
+  horizon: hours
+  period: learning years drawn by lot, 2000 to 2021 (2000, 02, 04, 07, 09, 11, 13, 14, 16, 18, 21)
+  tested_on: '2027-01-01'
+  idea: >-
+    The dollar is said to rise towards the reference rates of Tokyo, Frankfurt and London and to fall after them, and high-rate currencies to fall by night and rise by day, because interest is booked at 17:00 New York. Look at six legs, their sign fixed by the sources, against the round trip of a small account.
+  idea_source: 'Krohn, Mueller, Whelan 2022 and 2024; Breedon, Ranaldo 2011; round momentum-r12, smaller question after the load ended early'
+  reason: Importers and funds order dollars for the reference rate; dealers fill them ahead.
+  data: ext/mo_minutes_ground (23 of 63 instruments, load ended) and ext/ef_fx_minutes; one-minute bid bars of HistData.com
+  data_read:
+  - six legs in four currencies, learning years | 2000 to 2021, years by lot | breaking look and its follow-up, 61 looks
+  locked_read: none under this entry; the closed years were read under mo_day_timetable
+  benchmark: zero, and the cost of a round trip (1.0 bp in the middle of the four)
+  headline:
+    metric: best of six legs, basket of four in 2014, 2016, 2018, 2021, bp a day before cost (range 95%); cost 1.0
+    value: 1.4
+    lo: 0.2
+    hi: 2.6
+  plain: >-
+    The dollar still moves in a daily rhythm around the hours at which banks set reference rates, but five of six published hours bring a private investor less than a trade costs.
+  result: >-
+    After 2013, bp a day in the direction of the source: until Tokyo 0.45, after it 0.49, Frankfurt's morning 1.40 (t 2.2), after London 0.64, high rates by night -2.09 and by day -1.53 (wrong sign; cost 2.0). Only the morning passes: euro and franc fall 11:00 to 14:15 by 1.67 (t 3.3), Australian and Canadian dollar do not. Month end, quarter end and American holidays do not make it stronger.
+  verdict: >-
+    Dropped as a strategy of its own: the one leg left brings about 2% a year. It went into mo_day_timetable, held in the closed years and shrank on. The first charter's question, 20 to 30 rules together against chance, was not asked; large moves, weekend gaps and the London month-end were prepared and not run.
+  failure_class: costs
+  trials: 61
+  reopen_if: >-
+    A rule whose expected move is at least three times its cost, such as what follows large moves, on the files that lie here. Interest (legs 5 and 6) could not have passed at the source's own size, so it is not refuted.
+  notes: >-
+    The files hold 16 separate markets, too few to speak for currencies, metals, oil and indices as kinds. Clock proved from the times of the bars: New York, from 2019 on with Europe's dates.
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r12.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_break.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_cause.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_forced.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_sources.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_outside_reader.md
+  - docs/research/next-level/data/mo_minutes_ground.md
+  links:
+    code: scripts/research/center/momentum/r12_w0_break.py
+    result: docs/research/center/departments/momentum/rounds/momentum-r12.md
+    config: config/research/mo_minutes_ground.yaml
+- id: mo_day_timetable
+  title: 'A timetable of fixed hours: share indices abroad sold by day, euro and franc sold before the 14:15 reference rate, Brent with the day before its settlement'
+  family: sessions
+  group: followups
+  status: preregistered
+  asset_class: currencies, share index contracts abroad, oil
+  horizon: half an hour to a day, nothing held over night
+  period: 2011, 2013, 2014, 2016, 2018, 2021 (chose the rule); 2012, 2015, 2017, 2019, 2020 (the read)
+  tested_on: '2027-01-01'
+  idea: >-
+    Some must trade at known hours. Sell Nikkei, ASX 200 and Euro Stoxx from five minutes after the home opening to the home close, euro and franc against the dollar from 11:00 to 14:15 Frankfurt time, and go with the day in Brent from 14:00 to 14:30 New York after large moves. One account, never lent, positions fully paid.
+  idea_source: round momentum-r12; Krohn, Mueller, Whelan 2022; Knuteson 2020, arXiv 2010.01727; Baltussen, Da, Lammers, Martens 2021 (abstract)
+  reason: Orders for the reference rate, hedgers before the settlement; for the indices no forced trader is known.
+  data: ext/mo_minutes_ground and ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown
+  data_read:
+  - six learning years from 2011, for the currencies also 2000, 2002, 2004, 2007, 2009 | workshop, 96 looks and 26 of the skeptic
+  - 2012, 2015, 2017, 2019, 2020 | the one frozen read, 1 January 2027
+  - euro, franc, pound, Norwegian and Czech crown, New Zealand dollar, 11:00 to 14:15 Frankfurt | 2001 to 2020, closed years | beside the word
+  locked_read: years closed by lot, once, 1 January 2027 (locked_reads.csv); 2022 on not loaded
+  benchmark: three-month bills; made-up timetables with the same markets, sides, lengths and costs
+  headline:
+    metric: return above three-month bills after cost in the read, % a year (range 95%, from the swing of 12.7% over five years)
+    value: -4.9
+    lo: -16.0
+    hi: 6.2
+  plain: >-
+    Trading share indices, euro, franc and oil at fixed hours lost 4.2% a year after costs on the years kept apart, with a largest loss of 39%. On the years it was built on it had gained 9.6%.
+  result: >-
+    Read: -4.2% a year after the middle cost, +4.4% before it, -12.8% at twice the cost; largest loss 39.4%; years -1.5, 15.2, -3.6, -17.5, -13.7%. Ratio above bills -0.39. Better than 98.9% of made-up timetables, which lose nearly their cost. A second program gives -4.0% and the same word.
+    Legs before cost, learning and read, bp: Nikkei by day 3.6 and -0.4, Australia 3.6 and -0.4, Euro Stoxx 3.3 and 1.1, euro 2.5 and 1.8 (t 3.1), franc 1.3 and 1.4 (t 2.4), Brent 6.6 and 3.7.
+    Euro and franc alone, arithmetic after the fact: 1.7% a year fully paid, 5.9, 5.4, 0.5, -0.5 and -2.8% by year; 4.9 and 4.6 bp in 2001 to 2010.
+  verdict: >-
+    AGAINST by the frozen plan; Tier C. The timetable is closed on 2001 to 2021, also in smaller bundles. Of its legs, which were shown and not judged, the fall of share indices by day was not seen even before cost, oil is undecided, and the fall of euro and franc is real in these files, shrinking and too small to live on.
+  failure_class: no_gross_edge
+  trials: 97
+  config: config/research/mo_day_timetable.yaml
+  reopen_if: >-
+    Nothing on these hours and years. For euro and franc first the free question whether anything is left after the European Central Bank moved its publication to 16:00 in July 2016; only then days from 2022 on.
+  notes: >-
+    Three of the six legs, the indices, were put together after their single figures had been seen; they brought two thirds of the gain in the workshop and lost it in the read. The costs, about 9% a year, are today's averages without slippage. At twice the cost nothing was left even in the learning years, so it could not have been Passed.
+    The Euro Stoxx file holds Spain's index from 17 December 2018 on and is cut there. Closest entries: mo_minutes_ground, intraday_band, ef_gotobi_fix_now2, x_overnight_only.
+  sources:
+  - docs/research/next-level/results/mo_day_timetable/RESULT.md
+  - docs/research/next-level/results/mo_day_timetable/result.json
+  - docs/research/next-level/results/mo_day_timetable/READER.md
+  - docs/research/next-level/prereg/mo_day_timetable.md
+  - docs/research/center/departments/momentum/rounds/momentum-r12.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_sources.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_skeptic_plan.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_outside_reader.md
+  links:
+    code: scripts/research/center/momentum/r12_test.py
+    prereg: docs/research/next-level/prereg/mo_day_timetable.md
+    result: docs/research/next-level/results/mo_day_timetable/RESULT.md
+    config: config/research/mo_day_timetable.yaml

@@ -109,7 +109,9 @@ def test_a_file_whose_bars_were_all_cut_gives_no_marks():
     assert lab.five_minutes(nothing).empty
 
 
-def test_the_loader_of_the_proof_keeps_the_lock():
+def test_the_loader_of_the_proof_keeps_the_lock(monkeypatch):
+    # the list of files is given, so that the test does not need the price store
+    monkeypatch.setattr(trial.r12_bars, "files", lambda: [("EURUSD", 2012)])
     with pytest.raises(door.Closed):
         trial.load(["EURUSD"], [2012], door.bars)
 

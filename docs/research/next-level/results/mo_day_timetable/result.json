@@ -1,0 +1,98 @@
+{
+ "id": "mo_day_timetable",
+ "result": "AGAINST",
+ "read": "2027-01-01, once",
+ "years": [
+  2012,
+  2015,
+  2017,
+  2019,
+  2020
+ ],
+ "unit": "per cent of one fixed account, a year; legs in hundredths of a per cent a trade",
+ "account": {
+  "before cost": {
+   "a year": 4.364,
+   "above bills": 3.664,
+   "ratio above bills": 0.289,
+   "ratio": 0.344,
+   "swing": 12.688,
+   "largest loss": -20.915
+  },
+  "middle cost": {
+   "a year": -4.206,
+   "above bills": -4.905,
+   "ratio above bills": -0.387,
+   "ratio": -0.332,
+   "swing": 12.68,
+   "largest loss": -39.391
+  },
+  "dearer cost": {
+   "a year": -5.386,
+   "above bills": -6.085,
+   "ratio above bills": -0.48,
+   "ratio": -0.425,
+   "swing": 12.68,
+   "largest loss": -44.558
+  },
+  "double cost": {
+   "a year": -12.775,
+   "above bills": -13.475,
+   "ratio above bills": -1.063,
+   "ratio": -1.008,
+   "swing": 12.675,
+   "largest loss": -76.656
+  }
+ },
+ "by year, middle cost": {
+  "2012": -1.49,
+  "2015": 15.22,
+  "2017": -3.56,
+  "2019": -17.49,
+  "2020": -13.71
+ },
+ "legs": {
+  "JPXJPY": {
+   "trades": 1280,
+   "before cost": -0.349,
+   "error": 1.994,
+   "cost": 1.3
+  },
+  "AUXAUD": {
+   "trades": 1237,
+   "before cost": -0.368,
+   "error": 2.271,
+   "cost": 1.3
+  },
+  "ETXEUR": {
+   "trades": 759,
+   "before cost": 1.068,
+   "error": 3.496,
+   "cost": 2.7
+  },
+  "EURUSD": {
+   "trades": 1294,
+   "before cost": 1.757,
+   "error": 0.57,
+   "cost": 0.8
+  },
+  "USDCHF": {
+   "trades": 1294,
+   "before cost": 1.379,
+   "error": 0.575,
+   "cost": 1.0
+  },
+  "BCOUSD": {
+   "trades": 651,
+   "before cost": 3.728,
+   "error": 3.077,
+   "cost": 3.2
+  }
+ },
+ "made-up timetables beaten": 0.989,
+ "checker": {
+  "word": "AGAINST",
+  "middle cost a year": -4.034,
+  "largest loss": -38.627
+ }
+}

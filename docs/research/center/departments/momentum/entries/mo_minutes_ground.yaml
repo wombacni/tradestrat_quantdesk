@@ -1,0 +1,47 @@
+id: mo_minutes_ground
+title: "The dollar's day by the minute: do the hours around reference rates and interest booking leave more than they cost?"
+family: sessions
+group: exploratory
+status: exploratory
+asset_class: currencies (euro, franc, Australian and Canadian dollar against the US dollar)
+horizon: hours
+period: learning years drawn by lot, 2000 to 2021 (2000, 02, 04, 07, 09, 11, 13, 14, 16, 18, 21)
+tested_on: '2027-01-01'
+idea: >-
+  The dollar is said to rise towards the reference rates of Tokyo, Frankfurt and London and to fall after them, and high-rate currencies to fall by night and rise by day, because interest is booked at 17:00 New York. Look at six legs, their sign fixed by the sources, against the round trip of a small account.
+idea_source: 'Krohn, Mueller, Whelan 2022 and 2024; Breedon, Ranaldo 2011; round momentum-r12, smaller question after the load ended early'
+reason: Importers and funds order dollars for the reference rate; dealers fill them ahead.
+data: ext/mo_minutes_ground (23 of 63 instruments, load ended) and ext/ef_fx_minutes; one-minute bid bars of HistData.com
+data_read:
+- six legs in four currencies, learning years | 2000 to 2021, years by lot | breaking look and its follow-up, 61 looks
+locked_read: none under this entry; the closed years were read under mo_day_timetable
+benchmark: zero, and the cost of a round trip (1.0 bp in the middle of the four)
+headline:
+  metric: best of six legs, basket of four in 2014, 2016, 2018, 2021, bp a day before cost (range 95%); cost 1.0
+  value: 1.4
+  lo: 0.2
+  hi: 2.6
+plain: >-
+  The dollar still moves in a daily rhythm around the hours at which banks set reference rates, but five of six published hours bring a private investor less than a trade costs.
+result: >-
+  After 2013, bp a day in the direction of the source: until Tokyo 0.45, after it 0.49, Frankfurt's morning 1.40 (t 2.2), after London 0.64, high rates by night -2.09 and by day -1.53 (wrong sign; cost 2.0). Only the morning passes: euro and franc fall 11:00 to 14:15 by 1.67 (t 3.3), Australian and Canadian dollar do not. Month end, quarter end and American holidays do not make it stronger.
+verdict: >-
+  Dropped as a strategy of its own: the one leg left brings about 2% a year. It went into mo_day_timetable, held in the closed years and shrank on. The first charter's question, 20 to 30 rules together against chance, was not asked; large moves, weekend gaps and the London month-end were prepared and not run.
+failure_class: costs
+trials: 61
+reopen_if: >-
+  A rule whose expected move is at least three times its cost, such as what follows large moves, on the files that lie here. Interest (legs 5 and 6) could not have passed at the source's own size, so it is not refuted.
+notes: >-
+  The files hold 16 separate markets, too few to speak for currencies, metals, oil and indices as kinds. Clock proved from the times of the bars: New York, from 2019 on with Europe's dates.
+sources:
+- docs/research/center/departments/momentum/rounds/momentum-r12.md
+- docs/research/center/departments/momentum/notes/momentum-r12_break.txt
+- docs/research/center/departments/momentum/notes/momentum-r12_cause.txt
+- docs/research/center/departments/momentum/notes/momentum-r12_forced.txt
+- docs/research/center/departments/momentum/notes/momentum-r12_sources.md
+- docs/research/center/departments/momentum/notes/momentum-r12_outside_reader.md
+- docs/research/next-level/data/mo_minutes_ground.md
+links:
+  code: scripts/research/center/momentum/r12_w0_break.py
+  result: docs/research/center/departments/momentum/rounds/momentum-r12.md
+  config: config/research/mo_minutes_ground.yaml

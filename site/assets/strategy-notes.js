@@ -217,6 +217,18 @@ export const NOTES = {
     why: "Importers have to buy dollars on fixed days at whatever price the bank sets. What everybody knows can also be traded away, and the pattern was published in January 2023.",
     risks: "It made 0.25% a year after costs, less than T-bills, and its trades lost money in each year from 2023 to 2025.",
   },
+  mo_day_timetable: {
+    summary: "Trades a few markets at the same hours every day: share indices of Japan, Australia and Europe are sold in the morning and bought back in the evening, euro and franc are sold before midday, oil follows the day's direction for half an hour.",
+    steps: [
+      "Nikkei, ASX 200 and Euro Stoxx contracts are sold five minutes after their home market opens and bought back when it closes, half of the account each.",
+      "Euro and Swiss franc are sold against the dollar at 11:00 Frankfurt time and bought back at 14:15, a quarter of the account each.",
+      "Brent oil is bought or sold at 14:00 New York time in the direction of the day so far, only after large moves, and closed at 14:30.",
+      "Nothing is held over night, and never more than the whole account is at work.",
+      "Full result: docs/research/next-level/results/mo_day_timetable/RESULT.md.",
+    ],
+    why: "Some have to trade at fixed hours: firms that order at the day's reference rate, and hedgers who must be done before oil is settled. For the share indices nobody is known who must.",
+    risks: "It lost 4.2% a year on the years kept apart, with a largest loss of 39%. Costs alone take about 9% a year, and selling shares every day loses whenever they rise by day.",
+  },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
     steps: [

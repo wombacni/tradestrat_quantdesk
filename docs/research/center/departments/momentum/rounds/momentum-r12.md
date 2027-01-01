@@ -228,3 +228,52 @@ Plan: [`mo_day_timetable`](../../../../next-level/prereg/mo_day_timetable.md), p
 ## The head's order for the one test (1 January 2027, night)
 
 The plan [`mo_day_timetable`](../../../../next-level/prereg/mo_day_timetable.md) is read and accepted as it stands. I order the read of the closed years 2012, 2015, 2017, 2019 and 2020 by an `rc-checker` without a part in the round, in the order of its section 7. **No depot can follow from any word:** at twice the cost nothing is left in the learning years, so A17 cannot be met. The test is worth its price all the same: the years are open to this desk, three published patterns are judged at once, and every word has a consequence (AGAINST: the three are closed here; CONFIRMED: the next question is cheaper contracts and days to come; NOT SHOWN: nothing follows). The other closed years are read for the currency leg only, beside the word.
+
+## 6. The read (1 January 2027, night, once, by a checker without a part)
+
+**AGAINST in both programs.** -4.2% a year after the middle cost on 2012, 2015, 2017, 2019 and 2020, 4.4% before it, largest loss 39%. Lines a, b and c missed, d met. Result page: [`mo_day_timetable`](../../../../next-level/results/mo_day_timetable/RESULT.md).
+
+| bp before cost | Learning | Closed | Cost |
+|---|---|---|---|
+| Nikkei, Australia, Euro Stoxx by day | 3.6, 3.6, 3.3 | -0.4, -0.4, 1.1 | 1.3, 1.3, 2.7 |
+| euro, franc 11:00 to 14:15 | 2.5, 1.3 | 1.8, 1.4 | 0.8, 1.0 |
+| Brent before its settlement | 6.6 | 3.7 (error 3.1) | 3.2 |
+
+Only euro and franc held, and they shrink: 3.2, 3.0, 1.1, 0.7, -0.2 over the five years. What may be said of them and what not stands on the result page. By themselves 1.7% a year, at least 3.3% lost in 2019 and 2020. Advice: leave them.
+
+## 7. The outside reader
+
+[Note](../notes/momentum-r12_outside_reader.md). His sentence: **fair chance given in part, to the dollar's day yes, to the ground no.** He is right in the main, and three of his points are faults of mine:
+1. **Two mechanisms were never looked at, and this page did not say so.** `r12_w3_hurry.py` (what follows large moves, the weekend gap, the month-end hour in London) was written before the first return and never run. After the breaking look I went on with the leg that had passed, and the program's own maps would have cost more than the looks that were left. That was a choice and belonged on this page when it was made.
+2. **The workshop took five and a half minutes of clock time** (20:21:37 to 20:27:01 UTC), though two days had been given. Each step was written on this page before its program ran, but all went in with one commit, so nobody else can check that. Reading and thinking between the steps was short: the scout's note says that the European rate moved to 16:00 in July 2016, and neither this page nor the plan took it up.
+3. **When one leg at 2% a year was left, the question was answered.** I added indices and oil to reach 4%, not because a cause led there.
+
+On the head's side he finds the breaking look right, the limit of 100 the wrong brake (a commit and a pause after each step would do more), and one sentence of the order too wide: AGAINST closes the timetable, not three patterns, because the legs were shown and not judged.
+
+**What a believer would still try** (his odds for 4% a year): after large moves, over 4 to 24 hours, on the files held, at most ten looks (1 in 25); the lira held by day only, a count first (1 in 30); the 40 missing instruments, only if the first shows something and the head rules anew (1 in 30). Dead at the count: London's month-end. New years, old question: the euro from 2022 on.
+
+## 8. Lessons for the next workshop
+
+1. **What was put together after its figures fell; what stood in its own line held better.** Of six legs three, the indices, missed the line drawn for each (one of three passed) and were then judged as one. They brought 65% of the gain in the workshop and lost 5.4% a year in the read. The leg that had passed a line written before its figures, euro and franc, was the one that came back. A new line drawn after a miss is a new idea and needs fresh years of its own, inside the workshop.
+2. **Split the workshop's own years.** Nothing in the workshop was ever checked on years it had not been chosen on. Half of the learning years for finding, the other half for one check of the bundle, would have shown the indices before the closed years were spent.
+3. **Do not fill up to a target.** If a leg is real and too small, the answer is "real and too small".
+4. **A commit after each step,** so that "planned before its figures" can be checked, and a pause in which the notes are read again.
+5. **Write down what is left out,** at the moment it is left out.
+6. **Cost first.** A timetable that pays 9% a year had to be right everywhere. Ask for a move of three round trips before a leg is looked at.
+7. **Test a source's end, not only its refusals:** a stop rule should tell a missing file from a refused one before the load begins.
+
+## 9. What the next round should do
+
+The timetable is closed; **the ground is not.** The charter's first question, whether 20 to 30 simple rules together show more than chance, was never asked here. If anything, ask it on the files that lie here, without a new load, half a day: only rules whose expected move is three times the cost, held from four hours to some days, beginning with what follows large moves, with lessons 2 and 4 kept. Unread for it: what these markets do over such hours in the closed years outside the hours read on 1 January, and the rand and gold at all hours. Lead's odds for 4% a year: 1 in 30. It is no loss to leave it.
+
+## Feedback of the head
+
+**Closed on 1 January 2027: the timetable is against, the ground is not closed.**
+
+- **Good:** foundation and ground. The clock proved by the times of the bars, the lot, the lock, a load that stopped when it was told to. The plan put its own weakness on top. The result was taken without a word of excuse.
+- **Not good, and the outside reader saw it:** 96 looks in five and a half minutes. That is the very haste the owner had named in the afternoon, inside a round that had two days. A program that runs all steps at once leaves no room in which anybody could understand something between them. I had the plan of the workshop in my hands and did not ask for the pauses: my fault as much as the lead's.
+- **Also:** legs joined to reach 4% and not because a cause led there; `r12_w3_hurry.py` left out without a word; my own sentence that three patterns are judged at once was wrong, only the timetable is.
+- **Changed in the handbook:** a workshop commits after each link, with two or three sentences on what was understood, before the next link is opened. What is left out is named. A leg is looked at only if its expected move is at least three round trips.
+- **The currency leg** is left: real, in the hours fixed beforehand, and smaller every year (3.2, 3.0, 1.1, 0.7, -0.2 bp against a cost of 0.9).
+- **What stays open on this ground:** the first question (do simple rules together show more than chance?), beginning with what follows large moves, over four hours to some days. It needs no load. It comes up again when a slot is free, as a slow workshop of few looks.
+
