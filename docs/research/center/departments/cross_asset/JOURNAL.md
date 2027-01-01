@@ -2,12 +2,11 @@
 
 ## Resume here
 
-**`cross_asset-r12`, stage `scouting`, foundation handed in (2 January 2027). Waits for the head; nothing runs.** Long round, until the evening of 3 January.
-Page `rounds/cross_asset-r12.md` (sections 1 to 12), card `ideas/ca_paper_life.yaml`, notes `notes/cross_asset-r12_*`, code `r12_{lines,listing,firstweeks,funds,dates,payments,repair,sums,halves}.py` (run in this order with the scratch folder `.../scratchpad/ca12`; rebuilt in some minutes), `test_r12_halves.py`, `skeptic_r12.py`. `CLOSED_SITES.md` extended.
-Found without a return: the index funds (PFF) buy a new paper on a day known beforehand, 22 usual days of trade. Payments were missing in most older bonds, mended.
-**For the head:** commit the files; then `r12_halves.py draw HEAD`, `count <scratch>`, commit `r12_halves.csv`. The lot is NOT drawn yet (the seed is the name of his commit). Then his word for look 1 of section 11, alone.
-**Next after his word:** program of look 1 through the door `learning()`, tried on invented prices first; look 1; report; then look 2. **No return before that. Never read days.parquet for a return outside the door.**
-Payments to use: `payments_mended.parquet` in the scratch folder, never for a signal.
+**`cross_asset-r12`, stage `testing`, workshop: looks 1, 2, 3, B, A taken, recounted (1 and B), run again after a mend of the payments; handed in (2 January 2027). STOPPED before C and E. Waits for the head; nothing runs.**
+Page `rounds/cross_asset-r12.md`, sections 13 to 19; notes `cross_asset-r12_look{1,2,3,a,b}.txt`, `_checker.md`; code `r12_look.py` (measure), `r12_look{1,2,3,a,b}.py`, `check_r12.py`; rows with times in `trials.csv`. Looks counted: 22 of 30.
+Result: lead to the index day +0.32% a paper before cost (error 0.22), by the line a building block at most, no account. The funds' purchase is real and does not show in the price (link 3 not carried); no fall after session 20 (link 6).
+**For the head:** close, or the two looks of section 19 (busy first day on the S&P years; new against older papers near 25), each with its line written there. If he closes: draft entry `entries/ca_paper_life.yaml`, an outside reader (handbook, section 4, point 8), card to its new status.
+Half left alone: unread. 2022 on: unread. `payments_mended.parquet` is the mended table; the looks refuse a second run.
 
 Before that (round 11):
 
@@ -92,6 +91,8 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027, lead of round 12: checker agrees and finds lost payments; mended, looks again, no word changes; page to section 19; handed in. Next: head.
+- 2 Jan 2027 (1 Jan, 23:23 to 23:25 UTC), lead of round 12: looks 1, 2, 3, B, A taken and written down one by one; link 3 not carried, link 6 absent. Next: recount, report.
 - 2 Jan 2027, lead of round 12: skeptic found the yardstick's payments and the lot faulty; both mended, lot to be drawn from the head's commit; handed in. Next: head.
 - 2 Jan 2027, lead of round 12: scouts back, breaking questions counted (all three answered, payments need mending), sums, lot, card. Next: skeptic on the design, report.
 - 1 Jan 2027, 23:00 UTC, lead of round 12: handbook, charter, r04, models-r12 read; memory searched; page opened, first odds written. Next: two scouts, counts.

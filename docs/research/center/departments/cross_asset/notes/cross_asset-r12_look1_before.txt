@@ -1,0 +1,11 @@
+new papers of the ICE years in the learning half: 159 | index day in 2021 or before and alive there: 159 | left out (index day after 2021, or ended before): 0
+first month end on session 0 or 1, index day a month later: 16 | on session 2, held one session only: 11
+sessions held, tenths 10 25 50 75 90: [2, 5, 8, 16, 20]
+papers by index day, as they fall: {'2019-11-29': 12, '2019-12-31': 19, '2020-01-31': 6, '2020-05-29': 4, '2020-06-30': 18, '2020-07-31': 9, '2021-02-26': 8, '2021-03-31': 11, '2021-04-30': 9, '2021-05-28': 1, '2021-08-31': 17, '2021-09-30': 7, '2021-10-29': 13, '2021-11-30': 13, '2021-12-31': 12}
+after joining days of fewer than three papers: 14 days [12, 19, 6, 4, 18, 9, 8, 11, 10, 17, 7, 13, 13, 12]
+kinds: {'pfd': 119, 'etd': 40}
+older papers in the yardstick, fewest and middle, preferred: 129.0 188.0 | bonds: 48.0 59.5
+cases with a payment in the window: 7 | papers without any payment on file or mended: 69
+
+planted 0.0%: found in the mean -0.01%, scatter of 40 worlds 0.18, beyond two errors in 2 of 40; over 0.27% in 3, over 0.5% in 0
+planted 0.5%: found in the mean +0.49%, scatter of 40 worlds 0.19, beyond two errors in 33 of 40; over 0.27% in 33, over 0.5% in 22

@@ -1,0 +1,14 @@
+index days with both sides: 6 | bought papers 25 | waiting papers 20
+by index day: two to seven bought papers, one to six waiting
+sessions compared, fewest, middle, most: 4 8 13
+papers without any payment on file or mended: 2
+LOOK 2. S&P years, learning half, bought less waiting papers over the same sessions to the index day, before cost
+HEADLINE: each index day alike -0.21% (error 0.39, 6 days); each waiting paper alike -0.48% (error 0.28, 20)
+by index day (single days kept out, some hold one or two papers): above zero 3 of 6
+beside it: bought papers over older ones -0.63%, waiting papers over older ones -0.42%
+
+AGAIN after the mend of the payments (the checker's find; same look, same definitions)
+LOOK 2. S&P years, learning half, bought less waiting papers over the same sessions to the index day, before cost
+HEADLINE: each index day alike -0.21% (error 0.39, 6 days); each waiting paper alike -0.48% (error 0.28, 20)
+by index day (single days kept out, some hold one or two papers): above zero 3 of 6
+beside it: bought papers over older ones -0.63%, waiting papers over older ones -0.42%

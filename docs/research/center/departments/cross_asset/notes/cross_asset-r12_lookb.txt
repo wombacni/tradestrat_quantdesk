@@ -1,0 +1,25 @@
+new papers in the learning half: 407 | with payments: 295 | {'pfd': 231, 'etd': 64}
+  sessions 1 to 5: cases 295
+  sessions 5 to 20: cases 295
+  sessions 20 to 62: cases 295
+  sessions 62 to 125: cases 295
+  sessions 125 to 250: cases 268
+  sessions 1 to 62: cases 295
+LOOK B. Learning half, lead over older papers of the kind, before cost; each month of listing alike, error over 14 blocks
+  all, sessions 1 to 5: +0.18% (error 0.09, +2.0 errors; 295 papers, 36 months); blocks above zero 10 of 13; each paper alike +0.23%, middle +0.17%; own +0.28%
+  all, sessions 5 to 20: -0.08% (error 0.20, -0.4 errors; 295 papers, 36 months); blocks above zero 6 of 13; each paper alike +0.03%, middle +0.22%; own +0.17%
+  all, sessions 20 to 62: +0.48% (error 0.34, +1.4 errors; 295 papers, 36 months); blocks above zero 11 of 13; each paper alike +0.38%, middle +0.84%; own +0.63%
+  all, sessions 62 to 125: +1.13% (error 0.71, +1.6 errors; 295 papers, 36 months); blocks above zero 10 of 13; each paper alike +0.81%, middle +0.51%; own +2.12%
+  all, sessions 125 to 250: +2.53% (error 1.38, +1.8 errors; 268 papers, 33 months); blocks above zero 9 of 12; each paper alike +3.63%, middle +1.74%; own +6.80%
+  preferred shares, sessions 1 to 62: +0.66% (error 0.39, +1.7 errors; 231 papers, 36 months); blocks above zero 10 of 13; each paper alike +0.94%, middle +1.25%; own +1.14%
+  small bonds, sessions 1 to 62: -0.38% (error 0.79, -0.5 errors; 64 papers, 27 months); blocks above zero 5 of 12; each paper alike -0.84%, middle +0.17%; own -0.47%
+
+AGAIN after the mend of the payments (the checker's find; same look, same definitions)
+LOOK B. Learning half, lead over older papers of the kind, before cost; each month of listing alike, error over 14 blocks
+  all, sessions 1 to 5: +0.15% (error 0.08, +2.0 errors; 329 papers, 41 months); blocks above zero 11 of 14; each paper alike +0.21%, middle +0.16%; own +0.25%
+  all, sessions 5 to 20: -0.01% (error 0.19, -0.0 errors; 326 papers, 41 months); blocks above zero 7 of 14; each paper alike +0.10%, middle +0.27%; own +0.27%
+  all, sessions 20 to 62: +0.46% (error 0.32, +1.4 errors; 318 papers, 38 months); blocks above zero 12 of 14; each paper alike +0.39%, middle +0.82%; own +0.60%
+  all, sessions 62 to 125: +1.13% (error 0.71, +1.6 errors; 295 papers, 36 months); blocks above zero 10 of 13; each paper alike +0.81%, middle +0.51%; own +2.12%
+  all, sessions 125 to 250: +2.53% (error 1.38, +1.8 errors; 268 papers, 33 months); blocks above zero 9 of 12; each paper alike +3.63%, middle +1.74%; own +6.80%
+  preferred shares, sessions 1 to 62: +0.70% (error 0.37, +1.9 errors; 252 papers, 38 months); blocks above zero 11 of 14; each paper alike +1.01%, middle +1.35%; own +1.15%
+  small bonds, sessions 1 to 62: -0.29% (error 0.76, -0.4 errors; 66 papers, 28 months); blocks above zero 6 of 13; each paper alike -0.75%, middle +0.17%; own -0.34%

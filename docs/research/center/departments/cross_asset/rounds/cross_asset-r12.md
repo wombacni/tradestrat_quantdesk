@@ -198,3 +198,127 @@ Stations left out, by name: the call and the last year (85 papers reach it in a 
 
 [Note](../notes/cross_asset-r12_skeptic_design.md), own counts in `skeptic_r12.py`, no return computed. Verdict: **open the workshop after changes.** All seven are made: the yardstick's payments (7c), the lot (10), the line for the first look (11), the give-back (5), telling the papers from session 0 (7b), half the looks (11), the 17 papers out at the door (10). I recounted the faulty yardstick, the sides of the list days and the sums for the ICE years with my own programs: they agree with him.
 *Attacked in vain:* the buying day and its volume, PFF as the buyer, the first price as the listing, the door, the tilt by ended papers, the arithmetic of the sums.
+
+## 13. Look 1: settled before it was taken (2 January 2027)
+
+The lot was drawn with the head's commit 28426f85 as seed ([counts](../notes/cross_asset-r12_halves.txt)): learning 407 new papers, left alone 371. Looks: about 30, the call and the ex-day left out (head).
+
+- **The mean: each index day alike is the headline,** as the head prefers. The day is the separate case, and the error is taken over the days; with each paper alike, June 2020 and August 2021 alone would carry a quarter. Each paper alike stands beside it. A day with fewer than three papers is joined to the one before (this happens once).
+- **No time to hold:** the index day is the first month end on which the paper is at least two sessions old. For 16 of 159 papers the first month end falls on session 0 or 1; their index day is the next one, and volume says the same (1.5 times the usual on the first, 6.4 on the second). 11 papers are held for one session only; they stay in.
+- **How few days carry it:** 159 papers (119 preferred, 40 bonds) on 14 days: November and December 2019, January 2020; May, June, July 2020; February to April, and August to December 2021. 12, 19, 6, 4, 18, 9, 8, 11, 10, 17, 7, 13, 13, 12 papers. Held 8 sessions in the middle (2 to 20).
+- Yardstick: 129 older preferred shares at the fewest, 48 bonds. Seven cases have a payment in the window.
+- **Tried on invented prices** with the true dates ([output](../notes/cross_asset-r12_look1_before.txt)): without a lead the mean is -0.01%, over 0.27% in 3 of 40 worlds and never over 0.5%; with 0.5% planted it finds 0.49%, over 0.27% in 33 of 40. The worlds are invented, their shared swing is a guess.
+
+### What came out (taken once, 1 January 2027, 23:23 UTC, before cost; [figures](../notes/cross_asset-r12_look1.txt))
+
+| From the close of session 1 to the index day | Each index day alike | Each paper alike |
+|---|---|---|
+| **Lead over older papers of its kind** | **+0.30%, error 0.21, 14 days** | +0.50%, error 0.24, 159 papers |
+| the new paper's own return | +0.70% | +0.84% |
+| lead over older papers PFF does not hold | +0.30% | +0.45% |
+| lead without the best index day | +0.19% | |
+
+Nine of 14 days above zero. Middle paper +0.14%, 53 of 100 above zero. The line as written: between 0.27 and 0.5%, so **a building block at most, no account; go on to look 2.**
+
+**Understood.** There may be something, but it is not the picture of a push that lifts every paper: the middle paper hardly leads, and two small bonds with leads above 10% and with no fault to be seen in their prices ([search for faults](../notes/cross_asset-r12_look1_faults.txt)) make about 0.09 of the 0.30. Without them the headline would lie under the first line. The figure is 1.4 errors from zero, and the cost of 0.27% takes nearly all of it. The older papers did not fall, so the lead is not made by PFF selling them.
+
+## 14. Look 2: bought against waiting, settled before it was taken
+
+- **Only preferred shares.** Counted on volume first: on the third Friday the middle new preferred share listed in time trades 7.6 times the usual, the middle small bond 0.8 times. The S&P index did not take bonds. (In the ICE years both kinds burst, 8.0 and 6.2 times.)
+- For each waiting paper (listed one to ten sessions after the list was fixed), from the close of its session 1 to the close of the index day: mean return of the bought papers (listed 5 to 15 sessions before) over the same sessions, less its own. Each index day alike.
+- **Six index days only,** 25 bought and 20 waiting papers, 8 sessions in the middle. By judgement this sees about 1% with two errors. *Words fixed now:* wholly above zero by two errors: a push shows here. Two errors above the mean still under 0.5%: a push large enough for the money is refuted here. Else: cannot be told.
+- *What can still differ:* the waiting papers are younger by some 15 sessions.
+
+### What came out (taken once, 23:24 UTC; [figures](../notes/cross_asset-r12_look2.txt))
+
+**Bought less waiting: -0.21%, error 0.39, six days, three of them above zero.** By the words: **cannot be told,** by a hair (two errors above the mean is 0.57%, the bar for "refuted" was 0.5%). Each waiting paper alike -0.48% (error 0.28).
+
+**Understood.** Where the funds' day separates two groups of the same weeks and the same kind, the bought group did not run ahead; if anything it lagged. A push of 1% a paper is out. Beside it, and not expected by link 3: both groups fell behind older preferred shares in those weeks, by 0.6 and 0.4%. That is what links 6 and the cousins (new closed-end funds) foretell: new is a little dear. Look B will show whether that holds over all papers.
+
+## 15. Look 3: papers likely taken against papers likely not, settled before it was taken
+
+The cases of look 1. Likely taken: more than 2 million dollars traded in session 0 (known before the order; 65% of the papers, as many as PFF takes). Difference of the lead between the two groups within an index day, each day with both groups alike. *Words:* above zero by two errors supports link 3; below zero speaks against it; else a hint without weight. Beside it, with hindsight and so marked: papers PFF held at some later report date against the rest. They are different papers (small and quiet against large), so no word of this look can carry link 3 alone.
+
+### What came out (taken once, 23:24 UTC; [figures](../notes/cross_asset-r12_look3.txt))
+
+**Likely taken less likely not: +1.10%, error 0.36, 13 days, ten above zero** (+0.74% for the busy, -0.36% for the quiet, before cost). By the words this supports link 3. **With hindsight it does not:** papers PFF really held later led those it never held by only +0.22% (error 0.28).
+
+**Understood.** What tells the good from the poor new papers is how busily they trade on their first day, and not whether PFF buys them. If the purchase were the cause, the true list of purchases would part the papers better than a guess of it. So link 3 is not carried by this look; something that goes with a busy first day is. It may be demand that outlasts the sale (private holders and active funds who got too little), or the size and name of the issuer, or luck: it is the third look, the groups are different papers, and 2 million was a line chosen for another purpose.
+
+## 16. Look B: the way from the listing, settled before it was taken
+
+- All new papers of the learning half, 2015 to 2021, whose payments are on file or mended (first one within 130 days). Lead over older papers of the kind, from close to close: sessions 1 to 5, 5 to 20, 20 to 62, 62 to 125, 125 to 250; and 1 to 62 for preferred shares and for bonds. Seven numbers. Cases whose window ends after 2021 are left out; a paper that ends on the way is carried at its last price.
+- Mean: each month of listing alike. Error over the 14 blocks of the lot, because windows of neighbouring months overlap.
+- *Words:* a stretch counts as seen beyond 2.5 errors (seven numbers; two errors would come up by luck in one of three such looks). Link 6 foretells a fall after session 20. Link 4 foretells a lead from session 1 on.
+
+### What came out (taken once, 23:24 UTC; [figures](../notes/cross_asset-r12_lookb.txt))
+
+| Sessions after the listing | Lead over older papers | Error | In errors | Blocks above zero |
+|---|---|---|---|---|
+| 1 to 5 | +0.18% | 0.09 | 2.0 | 10 of 13 |
+| 5 to 20 | -0.08% | 0.20 | -0.4 | 6 of 13 |
+| 20 to 62 | +0.48% | 0.34 | 1.4 | 11 of 13 |
+| 62 to 125 | +1.13% | 0.71 | 1.6 | 10 of 13 |
+| 125 to 250 | +2.53% | 1.38 | 1.8 | 9 of 12 |
+| 1 to 62, preferred shares (231) | +0.66% | 0.39 | 1.7 | 10 of 13 |
+| 1 to 62, small bonds (64) | -0.38% | 0.79 | -0.5 | 5 of 12 |
+
+295 papers with payments, 36 months, before cost. **No stretch passes 2.5 errors, so by the words nothing is seen.**
+
+**Understood.** Link 6 is not there: new papers do not fall behind after session 20 as new closed-end funds did, they rather run ahead, and more the longer one waits. That contradicts my reading of look 2, where both groups lagged in six short stretches. But the lead grows with time and not with a station, and that is the sign of the trap in section 6: a new paper has today's coupon and five years until its call, an old one stands near the price at which it is called and cannot rise. What looks like "new beats old" may only be "can still rise beats cannot", a reward for carrying more interest-rate risk and not for newness. This look cannot part the two; only older papers of like price and like distance to the call can.
+
+## 17. Look A: after the index day, settled before it was taken
+
+S&P years, learning half, preferred shares listed at least five sessions before the list was fixed, at their first index day. Lead over older preferred shares from the close of the index day to ten sessions after, and from ten to thirty after. Each index day alike, days of fewer than three papers joined to the one before. *Words:* link 3 foretells a fall in the first ten sessions; it is seen beyond two errors below zero. The run before the day is not looked at again.
+
+### What came out (taken once, 23:25 UTC; [figures](../notes/cross_asset-r12_looka.txt))
+
+| After the index day, 93 preferred shares, nine days | Each index day alike | Each paper alike |
+|---|---|---|
+| ten sessions | **+0.54%**, error 0.21 | +0.40%, error 0.22 |
+| ten to thirty sessions | -0.61%, error 0.54 | -0.61%, error 0.59 |
+
+**Understood.** The papers the funds had just bought did not fall afterwards, they went on ahead for two weeks. A price pushed up by a forced buyer comes back; this one did not. What followed later is too wide to read. That speaks against link 3 and not for another rule: it was foretold by nobody, and the opposite sign is not taken up after the look.
+
+## 18. The recount, a fault, and the same looks again (2 January 2027)
+
+[`rc-checker`](../notes/cross_asset-r12_checker.md), own code from a description without figures: every case of looks 1 and B is the same to the last digit. Looks 2, 3 and A were not recounted. **He found a fault both of us carried:** my table of payments had lost the payments on file of papers with less than half a year of days (84 payments of 51 papers, both halves). Put back, all five looks were run again with unchanged definitions; the first results stay in the notes, and sections 13 to 17 show them.
+
+| | First | After the mend | Word |
+|---|---|---|---|
+| Look 1, lead to the index day | +0.30% | **+0.32%,** error 0.22; without the best day +0.20%; each paper alike +0.52% | building block at most: unchanged |
+| Look 2, bought less waiting | -0.21% | -0.21% | cannot be told: unchanged |
+| Look 3, busy less quiet | +1.10% | +1.07%, error 0.35 | unchanged |
+| Look B, sessions 1 to 5; 5 to 20; 20 to 62 | +0.18; -0.08; +0.48% | +0.15; -0.01; +0.46% | nothing beyond 2.5 errors: unchanged |
+| Look B, later; preferred; bonds | +1.13; +2.53; +0.66; -0.38% | +1.13; +2.53; +0.70; -0.29% | unchanged |
+| Look A | +0.54; -0.61% | the same | unchanged |
+
+- *Of the late lead in look B* (2.53% over sessions 125 to 250) up to 0.14 points are missing payments of older papers, and older papers that end on the way and are carried without interest make another 0.27 (checker).
+- *A small look ahead:* "about 25 dollars" is judged on the first ten sessions, not on the first one.
+- **Counted looks: 22 of 30.** Twelve are mine; ten more the checker printed by mistake (look B split by kind in every window). They are not used and not quoted.
+- **Pace.** The five looks were taken within two and a half minutes, each after its plan was written and the one before it set down. The order is clean, but that is too fast for much thought between them, and the handbook names this fault.
+
+## 19. Where the chain stands
+
+| Link | | Seen |
+|---|---|---|
+| 1 listing and fill | holds | volume, spread |
+| 2 the funds must buy on a known day | holds | volume, holdings |
+| 3 the purchase moves the price | **not carried** | bought papers do not beat waiting ones (look 2), papers PFF took hardly beat those it did not (+0.22%), and nothing is given back (look A) |
+| 4 not bought ahead by others | open | +0.32% is left after session 1, 1.5 errors, about the cost of one round trip |
+| 5 the waiting is paid | no | the long wait of the S&P years brought nothing to be seen |
+| 6 the bank's bid ends, the paper falls | **not there** | no fall after session 20 |
+| 7 the call | left out | |
+| 8 money | no | line of look 1: no account |
+
+**In plain words:** the funds buy on a day everybody can know, and everybody seems to know it. Their purchase is large in shares and hardly to be seen in the price.
+
+**Two things remain that the chain did not foretell:** papers with a busy first day led quiet ones by 1.07% to the index day, and new papers lead old ones more the longer one holds. Both are finds of the workshop, chosen among 22 numbers. The busy ones alone made +0.74% a case before cost; section 8 asked 0.58% for 4 points above T-bills and 0.69% to be level with PFF, on the hard fill 0.96 and 1.07%. So even the picture on the years that chose it does not carry the hard fill.
+
+**What I would do, if the round goes on: two looks and no more, each with its line.**
+1. *Busy first day, on the S&P years of the learning half,* where nobody has looked at it: session 1 to 20, busy less quiet, the same 2 million dollars. Reason: a sale that did not fill its buyers leaves demand behind. Under 0.5% or under two errors: dropped.
+2. *New against like:* the lead of sessions 20 to 125 over older papers that stand within half a dollar of 25, as the new ones do. If the lead falls by half or more, it was the distance to the call and not newness: dropped.
+
+If both fall, the round closes, and the half left alone stays unread for a better question.
+
+**Odds now:** a station shows on the part left alone 1 in 8, point 10 is met 1 in 40.

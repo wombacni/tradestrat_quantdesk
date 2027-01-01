@@ -119,6 +119,8 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 | Entry in the knowledge base | one per screened idea or group, `exploratory` | `preregistered`, one per test |
 | May say | "worth a test" or "dropped" | shown, not shown, against; Passed only by A17, never from a screen |
 
+**No row about a single security from bought data in any file of this repository, with or without its name** (`cross_asset-r12`): means, errors, counts and quantiles over a handful or more; single cases stay in the scratch folder.
+
 Both: lag 1, or a price seen before 15:40 New York time; costs at once and twice; dead companies where the data has them; the simple rule and
 the index beside it; result in money, largest loss and years, not only a Sharpe ratio. Where a rule has settings, a form that re-estimates them
 from past data only is tried beside the fixed one (owner's preference), and beside both the average of all sensible settings (`ml_setting_persistence`).

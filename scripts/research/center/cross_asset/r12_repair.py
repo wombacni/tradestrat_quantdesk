@@ -34,7 +34,9 @@ def main(out: Path) -> None:
     d = d[d.ticker.isin(t.index) & (d.closeunadj > 0)]
     by = {n: g.set_index("date") for n, g in d.groupby("ticker") if len(g) >= 126}
     a = pd.read_parquet(out / "actions.parquet")
-    a = a[(a.action == "dividend") & (a.value > 0) & a.ticker.isin(by)].sort_values("date")
+    a = a[(a.action == "dividend") & (a.value > 0) & a.ticker.isin(t.index)].sort_values("date")
+    everything = a                            # the checker's find: payments of papers with less than half a year of days stay in the table
+    a = a[a.ticker.isin(by)]
     paid = {n: g for n, g in a.groupby("ticker")}
     ex = r04.excess(by, paid)
     print("papers of 25 dollars with half a year of days:", len(by), "| without any payment on file:", len(by) - len(paid), {k: int(sum(t.kind[n] == k for n in by if n not in paid)) for k in ("pfd", "etd", "cefpfd")})
@@ -110,7 +112,7 @@ def main(out: Path) -> None:
     x = use[use.end.notna()]
     print("usable among those that ended before 2022:", f"{x.use.mean():.0%};", "others:", f"{use[use.end.isna()].use.mean():.0%}")
     # older papers: usable on a day means a payment, on file or mended, in the 130 calendar days before it
-    pay = pd.concat([a[["ticker", "date", "value"]].assign(how="file"), pd.DataFrame(made).assign(how="mended")], ignore_index=True).sort_values("date")
+    pay = pd.concat([everything[["ticker", "date", "value"]].assign(how="file"), pd.DataFrame(made).assign(how="mended")], ignore_index=True).sort_values("date")
     pay.to_parquet(out / "payments_mended.parquet")
     grid = pd.date_range("2015-01-31", "2021-12-31", freq="ME")
     rows = []
