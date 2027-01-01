@@ -1,5 +1,5 @@
-# momentum-r12, workshop halves, drawn by scripts/research/center/momentum/r12_halves.py.
-# Learning = learning units IN learning years. Everything else stays closed until the test.
+# momentum-r12, halves drawn by scripts/research/center/momentum/r12_halves.py.
+# Learning = learning units IN learning years. All else stays closed until the test.
 halves:
   seed: 3c690d163d26653cf5053f11a867532fb2b016e5
   years_learning:

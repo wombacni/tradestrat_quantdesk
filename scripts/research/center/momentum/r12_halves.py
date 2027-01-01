@@ -25,7 +25,7 @@ READ_BEFORE = {
 }
 # For learning without a lot for another reason; they count in the test on the other years
 FORCED = {
-    "EUR": "the hub: without it no cross and no Scandinavian or East European pair against the euro",
+    "EUR": "the hub: without it no cross and no Scandinavian or East European pair",
     "OIL": "the only oil; WTI and Brent are one unit",
 }
 # One of each group is withheld in all years
@@ -63,8 +63,8 @@ def draw() -> dict:
 if __name__ == "__main__":
     table = draw()
     head = (
-        "# momentum-r12, workshop halves, drawn by scripts/research/center/momentum/r12_halves.py.\n"
-        "# Learning = learning units IN learning years. Everything else stays closed until the test.\n"
+        "# momentum-r12, halves drawn by scripts/research/center/momentum/r12_halves.py.\n"
+        "# Learning = learning units IN learning years. All else stays closed until the test.\n"
     )
     OUT.write_text(head + yaml.safe_dump({"halves": table}, sort_keys=False, width=110))
     print(OUT.read_text())
