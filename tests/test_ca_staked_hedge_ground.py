@@ -67,13 +67,50 @@ def test_a_bar_that_ends_at_midnight_belongs_to_the_day_before():
 
 @needs_lot
 @needs_store
-@pytest.mark.parametrize(
-    ("market", "field"), [("um", "close"), ("um", "funding"), ("spot", "close")]
-)
-def test_nothing_closed_is_loaded(market, field):
-    x = door.hours(market, field)
-    k = (x.index - pd.Timedelta(seconds=1)).to_period("Q")
-    assert set(k.unique()) == set(door.learning())
+def test_nothing_closed_is_loaded():
+    for x in (door.funding(), *door.prices()):
+        filled = x.dropna(how="all")
+        assert set(door.quarter(filled.index).unique()) == set(door.learning())
+
+
+@needs_lot
+def test_no_level_leads_from_one_quarter_to_the_next():
+    t = pd.date_range("2021-01-01 01:00", "2022-07-01", freq="h")
+    rng = np.random.default_rng(3)
+    spot = pd.DataFrame({"X": np.exp(np.cumsum(rng.normal(0, 0.01, len(t))))}, t)
+    k = door.mask(t)
+    perp, coin = door.rebased(spot[k] * 1.001, spot[k])
+    assert np.allclose((perp / coin).dropna(), 1.001)
+    for q, x in coin.dropna().groupby(door.quarter(coin.dropna().index)):
+        assert x.X.iloc[0] == 1.0, q
+    assert coin.X.pct_change(fill_method=None).abs().max() < 0.06
+
+
+@needs_lot
+def test_a_lot_changed_by_hand_opens_nothing(monkeypatch, tmp_path):
+    h = yaml.safe_load(door.HALVES.read_text())
+    h["quarters_learning"] += h["quarters_left_alone"]
+    (tmp_path / "h.yaml").write_text(yaml.safe_dump(h))
+    monkeypatch.setattr(door, "HALVES", tmp_path / "h.yaml")
+    door.learning.cache_clear()
+    with pytest.raises(door.Closed):
+        door.learning()
+    door.learning.cache_clear()
+
+
+@needs_lot
+@needs_store
+def test_missing_funding_is_empty_and_not_zero():
+    f = door.funding()
+    icp = f.loc["2022-01-02":"2022-03-30", "ICPUSDT"]
+    assert icp.isna().all() and f.loc["2022-01-02":"2022-03-30", "ATOMUSDT"].notna().all()
+
+
+def test_no_program_goes_round_the_door():
+    for p in HERE.glob("r12_*.py"):
+        if p.name != "r12_door.py":
+            text = p.read_text()
+            assert ".npy" not in text and "crypto_base" not in text, p.name
 
 
 def test_units_of_a_contract():

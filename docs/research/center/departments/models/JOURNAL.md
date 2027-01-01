@@ -3,9 +3,9 @@
 ## Resume here
 
 **Round `models-r12` (opened 1 January 2027, stage `scouting`): what is a locked coin worth against its own perpetual?** Long round, until the evening of 3 January. Page `rounds/models-r12.md`; order: charter, "Round 12".
-**Done:** searches; chain and first odds; foundation (`notes/models-r12_sources.md`, `_rates.md`); ground, lock and plan of the breaking question with its words (round page, sections 4 to 7); `r12_halves.py`, `r12_door.py`, `r12_classes.py`, `r12_told_apart.py`, tests `tests/test_ca_staked_hedge_ground.py`.
+**Done:** foundation (`notes/models-r12_sources.md`, `_rates.md`); lot drawn (`config/research/ca_staked_hedge_halves.yaml`, seed fb65209f); skeptic on the plan (`notes/models-r12_skeptic_plan1.md`), all musts in; second draft of the plan with words and the look inside coins (round page, sections 6 to 8); door mended; missing funding of ICP, TLM, BNX on the data sheet `crypto_archive.md`.
 **Runs:** data engineer: hand table of rough rates, then the approved load of `ml_staking_rates` into the store, builder and sheet.
-**Next step:** head commits; `r12_halves.py <full hash of that commit>` once; to the head for commit; when `rates.parquet` stands: the breaking question by section 7, learning quarters only; answer to the head by message; then the workshop link by link, a commit after each.
+**Next step:** head commits the second draft; program of the look `r12_reward.py`, tried on invented funding; when `rates.parquet` stands: the breaking question by section 7 once, then section 8; answer to the head by message; then the workshop link by link, a commit after each.
 **Not done:** no figure of funding by coin, no return. Whoever fills the rates must not see funding.
 
 *What follows is round `models-r11`, closed.*

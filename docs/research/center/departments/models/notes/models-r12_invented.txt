@@ -1,0 +1,6 @@
+7 payers, truth 0.0: mean -0.05, scatter 0.25, range holds 0.93; words {'nothing': 0.6, 'cannot be told': 0.34, 'another difference is at work': 0.04, 'a part': 0.02}
+7 payers, truth 0.5: mean 0.49, scatter 0.25, range holds 0.90; words {'cannot be told': 0.65, 'a part': 0.25, 'nothing': 0.06, 'all': 0.04}
+7 payers, truth 1.0: mean 1.01, scatter 0.24, range holds 0.92; words {'all': 0.52, 'cannot be told': 0.4, 'another difference is at work': 0.05, 'a part': 0.03}
+16 payers, truth 0.0: mean -0.00, scatter 0.16, range holds 0.96; words {'nothing': 0.84, 'cannot be told': 0.12, 'a part': 0.02, 'another difference is at work': 0.02}
+16 payers, truth 0.5: mean 0.50, scatter 0.17, range holds 0.94; words {'a part': 0.6, 'cannot be told': 0.35, 'nothing': 0.04, 'all': 0.02}
+16 payers, truth 1.0: mean 0.99, scatter 0.18, range holds 0.94; words {'all': 0.76, 'cannot be told': 0.19, 'another difference is at work': 0.04, 'a part': 0.02}

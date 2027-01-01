@@ -59,26 +59,59 @@ By year, from our own records and the sources: bitcoin 31, 4, 8 and 12% a year f
 
 ## 6. The halves and the lock
 
-Changed against the order, with the head's word: **the lot comes before the breaking question,** because funding is most of what the hedge earns. Eight of sixteen quarters, one of each neighbouring pair, all coins; [`r12_halves.py`](../../../../../../scripts/research/center/models/r12_halves.py), seed = hash of the head's commit that holds the program. The door [`r12_door.py`](../../../../../../scripts/research/center/models/r12_door.py) gives funding, gap and prices of learning quarters only; without a lot it opens nothing. Trade and age come as finished numbers.
+Changed against the order, with the head's word: **the lot comes before the breaking question,** because funding is most of what the hedge earns. Eight of sixteen quarters, one of each neighbouring pair, all coins; [`r12_halves.py`](../../../../../../scripts/research/center/models/r12_halves.py), seed fb65209f, drawn once on 1 January 2027.
 
-**Which coins pay** was written down by hand beforehand ([`r12_classes.py`](../../../../../../scripts/research/center/models/r12_classes.py)): 77 that pay lockers, 74 that pay nobody, the rest unclear and left out.
+- **Learning:** 2021 Q1, 2021 Q3, 2022 Q1, 2022 Q3, 2023 Q2, 2023 Q3, 2024 Q2, 2024 Q4.
+- **Left alone:** 2021 Q2, 2021 Q4, 2022 Q2, 2022 Q4, 2023 Q1, 2023 Q4, 2024 Q1, 2024 Q3. May 2021, Luna, FTX and the hot start of 2024 lie there. The workshop sees no great break and must not pretend to know what one costs.
+- **The door** ([`r12_door.py`](../../../../../../scripts/research/center/models/r12_door.py)), after the skeptic broke it once: prices of a quarter are divided by the coin's own first price in it and an empty row stands between quarters, so that no return of a closed quarter can be formed; a lot changed by hand opens nothing; a month without a file of funding is empty and not zero; no other program of the round may name the price tables. Eleven tests.
+- **What is really unseen** (the skeptic): the height of funding in all sixteen quarters is known to this desk. New is only how it lies between coins with high and low reward. A good result of the hedge as a whole on the other half would be weak evidence; only what comes from the reward is new.
+- **Looks:** at most 60 numbers, each a row in `trials.csv`.
 
-## 7. Plan of the breaking question (before any figure)
+**Which coins pay** was written down by hand ([`r12_classes.py`](../../../../../../scripts/research/center/models/r12_classes.py)) and mended after the skeptic before anything was seen: 66 payers (16 with a rate to be had), 18 old coins with a chain of their own that pay nobody, 17 jokes, 27 applications; the rest unclear and left out.
 
-**One look.** For each coin and learning quarter with at least 45 days on the list (usual trade 5 million dollars a day): funding paid to a short in per cent a year; the mean gap in per cent; the share of payments at exactly the fixed part. Each set against the reward rate **of the quarter before** (so it was known), the mean of each quarter taken off, coins with reward zero in it, size of trade held equal. Errors counted by coin, not by quarter.
+## 7. Plan of the breaking question, second draft (before any figure)
 
-| Line | Form |
-|---|---|
-| **The answer** | funding on reward, exact and rough rates together, with coins that pay nobody |
-| Beside it | exact rates only; payers among themselves only; without BNB; 2021 left out; each quarter for itself |
-| Second half of the same answer | the gap on the reward; share of payments at the fixed part |
+**The comparison that counts.** Four fifths of the answer is payers against coins that pay nobody, so these must be alike in all else. Counted on the learning quarters, without funding ([table](../notes/models-r12_groups.txt)):
 
-**What can be told apart,** tried on invented funding with the scatter between coins that S6 shows (5.5 points) ([table](../notes/models-r12_told_apart.txt)): with nine payers and 30 others the error is 0.20 points of funding for each point of reward. None and all are told apart always, half from either in 72 of 100 cases; with 22 payers in 84. **Among nine payers alone the error is 0.45: none is told from all in 62 of 100 cases, and half from nothing.** Everything hangs on the coins that pay nobody being a fair comparison.
+| | Coins | Usual trade a day, middle half | Age, middle | Kind |
+|---|---|---|---|---|
+| payers with a rate | 16 | 51 to 397 million, middle 153 | 724 days | programs (69%), own chain |
+| **own chain, pays nobody** | 18 | 25 to 388 million, middle 85 | 731 days | payment, mined (83%) |
+| applications | 27 | 17 to 91 million, middle 41 | 531 days | |
+| jokes | 17 | 91 to 354 million, middle 163 | 131 days | |
 
-**The words, fixed now** (b = points of funding lost for each point of reward, range = two errors):
-- **All taken out:** the range holds 1 and lies above 0.5. The hedge is dead, only link 6 is left.
-- **Nothing taken out:** the range holds 0 and lies below 0.5. Link 3 holds; the trade is the old one plus the reward.
-- **A part:** the range lies between 0 and 1 and touches neither.
-- **Cannot be told:** anything wider. Then the coins whose reward began or changed (ether in September 2022, Cosmos, Celestia's start and others) are looked at one by one, as a second look.
+Same age, trade not far apart; jokes and applications are no match. **The form that counts from now on: payers with a rate against own-chain coins that pay nobody, log of the trade of the quarter before held equal, each quarter its own level.** What can still differ by itself: a mined coin has miners who sell ahead (funding down), old payment coins have quieter buyers (down), lockers of ATOM, SOL, TIA, INJ also got gifts of other coins (true reward higher than the table, so b too high). New coins sold short by those who got them free push funding down; both groups are old, so this matters little.
+
+**What is measured,** coin by quarter, at least 45 days on the list, funding files complete:
+1. *What the hedger loses:* funding paid to the short, % a year, on the reward of the quarter before, after the usual fee of a tenth. Slope b = points of funding lost for each point of reward.
+2. *Whether anybody prices the reward:* the mean gap per payment period x 1,095, so in % a year as well, on the same reward. Slope g. Needed because of the band: in the skeptic's invented market a reward priced **fully** in the gap takes only 0.53 out of funding. Beside both stands the share of payments off the fixed part.
+
+**The words, for b and for g, each by itself.** Range = two errors by coin or the middle 95% of 2,000 re-dealings of the rewards among coins, whichever is wider.
+
+| Range | For b (the hedger's money) | For g (the market) | Said when true, 7 payers / 16 payers |
+|---|---|---|---|
+| holds 0, below 0.5 | nothing taken out | nobody prices it | 60 / 84 in 100 |
+| between 0 and 1, touches neither | a part taken out | priced in part | 25 / 60 |
+| holds 1, above 0.5 | all taken out: dead as a steady holding of all payers | fully priced | 52 / 76 |
+| wholly below 0, or wholly above 1 | another difference between the groups is at work; nothing said on link 3 | the same | 5 or fewer in a clean world |
+| anything wider | cannot be told | cannot be told | the rest |
+
+The chances come from the program itself ([`r12_reward.py`](../../../../../../scripts/research/center/models/r12_reward.py), `invented`) on invented funding: own level of a coin 5.5 points, 8 points of noise a quarter; the range holds the truth in 90 to 96 of 100 cases. If payers share a level of their own, all of this is too kind: hence the next paragraph. In 2021 Q1 there is no quarter before in the rates; the rate of the quarter itself is used, and SOL is left out there.
+
+**Placebo, fixed now:** own chain, applications and jokes against each other, no reward in it. If own chain and applications differ by 5 points of funding a year or more, the word is "cannot be told" whatever b says, and the look inside coins carries the question.
+
+**Beside it, no words:** exact rates only; a yes or no for "pays" beside the reward; payers alone; eight-hour contracts only; without the trade; 2021 left out; printing by the rule in place of the rate; BNB for itself (its fixed part is zero; never in the answer). Coins without a good word remain visible: the rated payers are living coins but for FTM and POL, which only changed their names.
+
+## 8. The second look, in any case: the same coin before and after
+
+Dates written down before any funding was seen. "Reward" is gross, as the source says.
+
+| Coin | What changed | When | Reward | In learning quarters | Source |
+|---|---|---|---|---|---|
+| SOL | first reward ever paid | 10 February 2021 | none, then about 12% | 1 January to 9 February against 11 February to 31 March 2021 | helius.dev, issuance schedule (search summary) |
+| ATOM | printing capped at 10% | 25 November 2023 | 19% to 13.4% | 2023 Q2, Q3 against 2024 Q2, Q4 | proposal 848 (search summary); our own rates will show it |
+| KAVA | printing ended, fixed pot instead | 1 January 2024 | 24.5% to 7.75% | the same | Kava 15; Everstake (search summary) |
+
+Each against the own-chain coins in the same days; the change of funding and of the gap divided by the change of the reward, the three weighted by the size of the change squared. **What it can see:** if a coin's funding against the others wanders by 8 points from one stretch to the next, the error of the three together is about 0.4. So it tells none from all in seven of ten cases and nothing finer. Thin, but free of the question whether the groups are alike. Not used: ether (September 2022 changed the rate and ended mining in the week of the fork, lockers were paid since December 2020), Algorand (its largest change lies in a closed quarter), Hedera and Zilliqa (no rate or date read), coins listed with their reward (no before).
 
 ## Feedback of the head
