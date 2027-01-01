@@ -10,6 +10,17 @@
 
 ## Current direction
 
+**Round 11 (head, 1 January 2027, afternoon): begin with the wall.** So far every search began with a payer, a signal, an event, a rule-bound date or a data set (`events_flow-r02`, `momentum-r07`, `cross_asset-r08`, `masters-r09`). None began with the question the payment days left behind (`ef_gotobi_fix_now2`: real for twenty years, gone when it was known): **what keeps others from taking the gain, and keeps them out tomorrow as well?** Our one confirmed rule, the week ranking of coins, has such a wall: many small, ugly stakes that carry no large money.
+
+1. **A list of walls, at least fifteen,** each with: who is kept out, by what (size, rules of a fund, no short sale, tax, disgust at a rare large loss, career risk, tedium, a cost that only the large pay, a market that is open when nobody works), for how long already, and whether it stands for a private account of 25,000 dollars that is fully paid. To start with, not to end with: places for a few thousand dollars only; what may not be held by funds or not be sold short; what looks terrible on a monthly report; many tiny trades; waiting for years.
+2. **For each wall: what gain lies behind it that we could measure with data in the store or open to programs?** Name the payer as well. Search the memory with three other words; whatever was asked before is named and left.
+3. **The cheapest question that can break it comes first** and is answered at once where it needs no return of a rule: size of the thing against its cost, dollars a day, number of separate cases, whether the two places differ where the story says they do.
+4. **What passes:** at least 8% a year on a fully paid account at half of the hoped size, or market-neutral with a ratio near 1 and at least 4% above bills; at least 150 separate cases on open years; the wall still stands today. Then one to three cards, best first.
+5. **Not again:** the owner's closed lines (small-company quality, futures trend and carry, closed-end funds, the day-ahead coin ranking), anything in the knowledge base in another coat, sites on the closed list. sec.gov is closed to us, so odd-lot tenders wait for the owner.
+6. **Stop** when the list is full and nothing passes: then the table of walls is the result, and say which wall would be worth money if a certain file were to be had.
+
+*Economy:* the lead alone, counts on saved files only, no new download, no return of a rule. The weekly limit is well used.
+
 **Round 10 (head, 31 December 2026, night): is our own door too narrow?** From the forum (critic, [`6_critic.md`](../../forum-2026-12-31/6_critic.md), `r2_6.md`; [`DECISION.md`](../../forum-2026-12-31/DECISION.md)). Of 132 idea cards 100 were rejected, most of them by a count or by the head's estimate, without ever meeting a price. Nobody knows how many of them were good.
 
 1. **The urn, by rule and before the draw:** all rejected cards that (a) state a rule somebody could trade, (b) can be looked at with data in the store on open years this rule has never read, (c) are not of the owner's closed lines or dropped by him, (d) were not already refuted by a return. List who falls out and why.

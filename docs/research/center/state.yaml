@@ -533,3 +533,7 @@ rounds:
   feedback: 'Dollars bought before the Tokyo fixing on payment days of Japanese firms: 5.5 bp a day extra on 2000
     to 2014, held on 2015 to 2021 (2.7% a year), 1.15 bp and 0.25% a year since 2022; weaker by a frozen plan, closed.'
   closed: '2027-01-01T14:14:12+00:00'
+- id: models-r11
+  department: models
+  stage: scouting
+  started: '2027-01-01T14:16:14+00:00'
