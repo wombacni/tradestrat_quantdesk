@@ -11,6 +11,18 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**Round 12 (head, 1 January 2027, evening): who had to buy and sell this week? A long round** (handbook, section 4, point 8; until the evening of 3 January, longer if it is worth it). Idea and first foundation: [`cross_asset-r11_ideas.md`](../cross_asset/notes/cross_asset-r11_ideas.md), number 1; card `ca_position_changes`. It is a question, not a finished rule.
+
+1. **The question.** Every Friday the US regulator prints who holds what in each futures market: hedgers, funds, the small. Here only the LEVEL of the hedgers' holdings was ever used (one of eight signals, -0.14 in 2013 to 2021). The source (Kang, Rouwenhorst, Tang 2020) says the level and the CHANGE pull in opposite directions, and that whoever takes the other side of a week's hurry is paid in the next one to three weeks. Is that so, why, when most, and can a private account take it after every cost?
+2. **Foundation.** Ten sources, five in full, those against among them: what happened to this since 2014, what it costs, what the classes of traders really are, what changed in 2006 and after. Who is the hurried one, and what does the patient one want in return?
+3. **The chain, each link by itself:** funds follow last week's price; hedgers take the other side unplanned; the price returns once the report is out; more so where they are far from their plan, where the market is thin or the week was wild; they go back to their plan within a month. **The link that can break it first: is there more in the change of positions than last week's return turned round?**
+4. **The workshop:** October 1992 to 2014, half of the goods and half of the years drawn by lot as in `momentum-r12` (by what moves them, not by contract: crude, heating oil and petrol are not three). There you may look, compare, join conditions, try a learner. Every look is counted. The halves are written down and given to me for commit before any return.
+5. **Left alone: 2015 to 2021,** all goods, and the other half of the workshop's years as a first check. One test, one rule. 2022 to March 2024 closed.
+6. **Not this:** trend and carry in futures are closed by the owner. If the gain turns out to be one of them in another coat, say so and stop.
+7. **The bills, soon and honestly:** costs by contract (the desk's measured ones and today's); how many contracts a fully paid account of 25,000 dollars, and one of 100,000, can hold; small contracts and funds that do the same; what a mixture of few goods keeps of the gain.
+8. **Lines for the one test,** to be sharpened in the plan: after cost at least 4% a year above bills fully paid, ratio at least 0.7, above zero with the costs at the upper end, and ahead of last week's return turned round by more than its error.
+9. **First odds: 1 in 5** (the lead of `cross_asset-r11`) that it beats bills after cost on 2015 to 2021; mine for all lines of point 8: **1 in 12.**
+
 **After round 11 (head, 1 January 2027): the department rests.** None of 29 kinds of strategy run as a US fund beat its plain substitute reliably from 2004 to 2021; on average they trailed by one to two points a year (`ma_fund_kinds`). Look this table up before a card names a famous family of strategies as its reason.
 
 **Round 11 (head, 1 January 2027, noon): who has really beaten the market, with real money, and how?** Never asked here: `live record`, `active etf`, `fund alpha`, `market neutral fund` bring no entry that asks it. `models-r08` traded funds by price signals, `cross_asset-r09` ranked rules on paper.

@@ -564,3 +564,7 @@ rounds:
   department: momentum
   stage: scouting
   started: '2027-01-01T15:35:25+00:00'
+- id: masters-r12
+  department: masters
+  stage: scouting
+  started: '2027-01-01T16:33:25+00:00'
