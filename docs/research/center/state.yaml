@@ -495,3 +495,7 @@ rounds:
   department: events_flow
   stage: scouting
   started: '2026-12-31T23:59:00+00:00'
+- id: cross_asset-r10
+  department: cross_asset
+  stage: scouting
+  started: '2027-01-01T08:18:53+00:00'
