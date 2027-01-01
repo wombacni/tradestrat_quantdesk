@@ -1,0 +1,23 @@
+id: ef_linked_coins
+department: events_flow
+title: One coin is hit, what happens to the coins tied to it by owners, by theme or by like movement?
+thesis: >-
+  Coins are tied by the same owners, the same theme and by having moved alike. After a large move of one, its neighbours may go on the same way (slow news), fall and come back (owners who must sell) or go the other way (money moves over).
+  The sign, the horizon and the tie are left open on purpose; they are learned on eight quarters drawn by lot, one rule is then written down and tried once on the other eight.
+who_pays: Those who notice late, or those who must sell one coin because they lost on another. In large coins market makers are faster than both; the only wall is that small coins take little money.
+source: >-
+  25 sources, notes/events_flow-r12_sources.md. In full - Shams 2019 (goes on, 0.71% and 0.33% on days 1 and 2, 2017-18, before fees); Bian, Da, Lou, Zhou 2018 (indebted accounts only, two days, falls only); Coval and Stafford 2005 (forced sales come back over a year, others do not);
+  Pinchuk 2018 (customers and suppliers, halved after publication); Mungo and others 2023 (coins with common funds move together). In part or abstract - Guo, Haerdle, Tao 2021 (one day, 1.08%); Jia and others 2023 (opposite sign within the day); Wardlaw 2020 (fire sales mostly an artefact).
+nearest: [ca_shared_owners, ef_deposit_rank, idea_w4_12, cr_whose_hours, coin_neutral]
+new: Three kinds of tie on the same coins, never used for a forecast here; the map of owners mended; no sign and no horizon fixed beforehand, but the years that judge are locked before anything is seen.
+data: >-
+  Binance perpetuals, hourly and five-minute bars, funding, 2021 to 2024 (about 105 to 194 liquid coins a day, 21 to 118 of them on the owners' map); ext/ef_eth_flows and ef_eth_flows_weeks (40 windows); ext/ef_coin_themes (tags, 1 January 2027).
+  Left alone - eight quarters of 2021 to 2024; 2025 and 2026 closed. Smallest effect the workshop can show: about 10 bp for a spread held a day, 70 bp for one held a week; a full change of both sides costs 27 bp.
+status: proposed
+decision:
+kb:
+notes_before_first_figure:
+  first_odds: 1 in 12 (head), 1 in 15 (lead) for something that earns after cost on the quarters left alone; 1 in 4 that a tie foretells anything there before cost
+  sources_read_in_full: 5 of 25
+  links_looked_at_one_by_one: 7 planned
+date: 2027-01-01
