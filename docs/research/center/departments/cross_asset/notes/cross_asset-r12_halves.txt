@@ -1,0 +1,19 @@
+seed 28426f855be3c4afd286f7e11905f82d8b332fe0
+learning, blocks from: 2014-11-01, 2015-08-01, 2015-11-01, 2016-08-01, 2017-02-01, 2017-08-01, 2018-02-01, 2018-08-01, 2018-11-01, 2019-08-01, 2019-11-01, 2020-05-01, 2021-02-01, 2021-08-01
+left alone, blocks from: 2015-02-01, 2015-05-01, 2016-02-01, 2016-05-01, 2016-11-01, 2017-05-01, 2017-11-01, 2018-05-01, 2019-02-01, 2019-05-01, 2020-02-01, 2020-08-01, 2020-11-01, 2021-05-01
+
+new papers by half and kind
+kind      cefpfd  etd  pfd
+half                      
+alone         15   90  266
+learning      23  114  270
+out            0    2   15
+
+by half and index rule at the listing
+first     S&P  moving  ICE
+half                      
+alone     191      53  127
+learning  208      40  159
+out        15       0    2
+
+papers from before 2015: {'learning': 292, 'alone': 290}
