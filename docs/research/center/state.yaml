@@ -596,3 +596,7 @@ rounds:
     reward, between coins; reward plus funding clears the bar in 2 to 4 of 8 quarters where 5 were asked, 1.4 points
     a year above T-bills outside 2021 on money bound twice; closed, eight quarters kept unread.'
   closed: '2027-01-01T22:43:34+00:00'
+- id: cross_asset-r12
+  department: cross_asset
+  stage: scouting
+  started: '2027-01-01T22:47:34+00:00'
