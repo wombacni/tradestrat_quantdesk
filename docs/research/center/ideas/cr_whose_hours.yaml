@@ -1,0 +1,21 @@
+id: cr_whose_hours
+department: crypto
+title: Of two coins with the same gain last week, buy the one that gained in America's hours and sell the one that gained in the others'
+thesis: >-
+  Coins trade round the clock, their buyers sleep. What a coin gained last week is split into the eight hours from 9:00 in New York and the sixteen others, freed of the whole gain and of beta. A large American buyer would need days and go on; a crowd that hurries after a rise would leave a price that comes back.
+  Long the best fifth, short the worst on perpetuals, half the money each, held a week.
+who_pays: The group that arrives last, private traders who buy after a rise in Asia's hours.
+source: >-
+  Head's direction of 1 January 2027. Lou, Polk, Skouras, A tug of war, Journal of Financial Economics 2019 (introduction, section 4.1, Table 1 read): in US shares night gains go on at night (+3.47% a month) and turn by day (-3.24%), so held round the clock 0.23% a month is left.
+  Against: Barardehi, Bogousslavsky, Muravyev (search excerpts), last month's day gain turns. No source on coins against coins.
+nearest: [coin_premia, coin_america_fade, search_crypto_other, night_day, idea_hb_day_night]
+new: The hour in which a coin's gain was made was never used to rank coins; co12 asked it of Bitcoin alone as a trend rule, the American book reads a price gap between exchanges.
+data: >-
+  crypto_base/dev hourly bars, 109 to 225 coins a day in 2021 to 2024; 2025 and 2026 closed; the week after is unread in all years.
+  BROKEN BEFORE ANY RETURN: the split lasts to the next week in 2021 and 2022 (rank link 0.058, t 8.0), but America is place 15 of 24 windows (6 needed), and in 2023 and 2024 the link is 0.000. Not one of ten old signals in another coat (they explain 1%).
+  Cost 7.8% a year against 6 to 9% by the sources' size. The chance to see an effect was not computed. Lead's odds 1 in 25 before, 1 in 50 after.
+status: tested
+decision: >-
+  Head, 1 January 2027: broken at its first question, by the lines written before it. American hours are nothing special among the hours of the day, and since 2023 the split of a week says nothing about the next. No return read.
+kb: cr_whose_hours
+date: 2027-01-01

@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Who bought the rise of a coin? (1 Jan 2027)** Coins trade round the clock, their buyers sleep. We split each week's gain by the hours in which it was made and asked whether American hours show buyers of their own. They do not, and since 2023 the split of one week says nothing about the next. Stopped before any return was read.
 - **What keeps big investors out? (1 Jan 2027)** We listed 18 barriers and asked what gain lies behind each and who pays it. The firm ones give one small helping per person, for example one lot of new shares in Hong Kong, so they are worth about 1,000 to 4,000 dollars a year and no more. None passed with the data we have.
 - **Dollars before the days on which Japanese firms pay (1 Jan 2027):** bought against the yen at 3:00 Tokyo time and sold at 9:55, on about 61 days a year. Found on 2000 to 2014, it held on 2015 to 2021 behind a frozen plan: 2.7% a year, every year above zero. On 2022 to October 2026, again behind a frozen plan, 0.25% a year were left, less than T-bills. The pattern had been published in January 2023. Not followed.
 - **Coins that many holders send to an exchange (1 Jan 2027):** the idea had looked good on 24 weeks. On 162 further weeks of 2021 to 2024 nobody had read for it, it made 1% a year, two points less than T-bills, with a largest loss of 42%. Closed for good.

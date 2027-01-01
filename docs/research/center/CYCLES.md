@@ -26,7 +26,7 @@ change and why, what the owner has to decide.
 7. **Terms before the charter.** Brazil was called a likely yes on the word of a search summary; its own page forbids programs.
 8. **Traders on GMX lost costs, not bets:** 17 million on 75 billion dollars, what they overpaid in price. So neither following nor opposing them can pay.
 
-**Closed after this look was written, 1 January 2027, day (forty-five rounds):** no new strategy.
+**Closed after this look was written, 1 January 2027, day (forty-six rounds):** no new strategy.
 
 | Round | Question | Answer |
 |---|---|---|
@@ -36,6 +36,7 @@ change and why, what the owner has to decide.
 | `masters-r11` | Which kinds of strategy have beaten their plain substitute with real money, as funds? | None of 29; on average one to two points a year behind, 2004 to 2021 |
 | `events_flow-r11` | Does the dollar rise against the yen before the Tokyo fixing when Japanese importers must pay? | Yes from 2000 to 2014, yes on 2015 to 2021 behind a frozen plan (2.7% a year, every year above zero), **hardly any more since 2022** (0.25% a year, two frozen reads, two programs). Closed |
 | `models-r11` | What keeps others from taking a gain, and what lies behind it for a small account? | Eighteen walls. The firm ones count heads, not money, and give 1,000 to 4,000 dollars a year; no card passes, two points for the owner |
+| `crypto-r12` | Do the hours in which a coin rose tell who bought it, and does that matter? | American hours are nothing special, and since 2023 the split does not last a week. No return read |
 
 *What they add:* (1) Unread weeks of open years are the cheapest judge of a near miss: one night, no closed year. (2) Ask first the cheapest question that can break the chain: two of these rounds did their whole bill before a figure that lay in the store. (3) That a strategy is sold as a fund is no argument for it. (4) Three of the four ended before a rule's return was read, so they cost no evidence. (5) The payment days were the first rule here to hold on years kept apart, and they died on the next ones, around their publication. A pattern with a known date and nothing that keeps others out does not wait: every new card names the wall.
 

@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 12 (head, 1 January 2027): the department rests.** In whose hours a coin made its gain says nothing: American hours are no group of their own, and since 2023 the split does not last from one week to the next (`cr_whose_hours`). No return read.
+
 **Round 12 (head, 1 January 2027, late afternoon): who bought the rise?** Never asked between coins: `tug of war`, `asian hours`, `clientele`, `overnight coins` bring no entry; `co12` asked it of Bitcoin alone, as a trend rule, and dropped it. The book on American demand reads a price gap between two exchanges, not the hour.
 
 1. **The chain.** A coin trades round the clock, its buyers sleep. What a coin gained last week can be split by the hours in which it was gained: Asia awake, Europe awake, America awake. Two coins with the same gain may have been bought by different people: one group hurries after what has risen, the other stays. In US shares the split into day and night tells more about the following weeks than the whole return (Lou, Polk, Skouras; to be read). Payer: the group that arrives last.
