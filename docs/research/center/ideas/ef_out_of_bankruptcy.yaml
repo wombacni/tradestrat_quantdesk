@@ -1,0 +1,16 @@
+id: ef_out_of_bankruptcy
+department: events_flow
+title: New shares of companies that come out of bankruptcy, held for a year
+thesis: Creditors are handed shares they never wanted and sell them; buy after the first month, hold a year, a fixed stake each.
+who_pays: Lenders and bond funds that may not or do not want to hold shares.
+source: >-
+  Seen as search excerpts only, not read in full. Eberhart, Altman, Aggarwal 1999: large gains over 200 days, 1980 to 1993. A later study of US companies that filed from 1981 to 2016 (blog of Duke's law school, September 2021, https://sites.duke.edu/thefinregblog/2021/09/17/has-post-reorg-equity-outperformed-in-the-last-three-decades/):
+  0.8 to 1.2% a month beyond five factors from 2000 to 2010, zero after it; the middle share earns nothing, a few large winners carry the mean.
+nearest: [ef_spinoff_hold, idea_w4_08]
+new: Never asked here; bankruptcy, emergence and distress bring no entry of this kind.
+data: >-
+  Count by name between the file of actions and the list of shares (rough, no return looked at): 133 candidates from 1998 to 2026, two to nine a year before 2022, some of them false matches.
+status: rejected
+decision: "Head, 1 January 2027: gone since 2010 by the source, a few cases a year, and the mean rests on a handful of names, as with ef_spinoff_hold."
+kb:
+date: 2027-01-01

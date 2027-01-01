@@ -1,0 +1,17 @@
+papers behind the door that are at least 4.5 years old in the file, by quarter's end
+quarter     2014Q4  2015Q1  2015Q2  2015Q3  2015Q4  2016Q1  2016Q2  2016Q3  2016Q4  2017Q1  2017Q2  2017Q3  2017Q4  2018Q1  2018Q2  2018Q3  2018Q4  2019Q1  2019Q2  2019Q3  2019Q4  2020Q1  2020Q2  2020Q3  2020Q4  2021Q1  2021Q2  2021Q3
+side                                                                                                                                                                                                                                      
+neither         13       9       9      11       8      14       8       2      12      17      19      23      22      19      18      14      21      54      52      46      33      66      56      52      34      36      26      31
+above            6       8       6       8      12      11      22      21       8      12      17      16      11      11      15       9       3      43      50      47      38       7      22      30      38      40      50      40
+below            3       3       6       5       4       0       2       4       8       7       3       3      12      12       9      12      13      31      24      27       8      25      30      18      13      16      12      10
+all papers     236     242     241     239     247     252     255     242     266     259     267     262     272     269     272     269     294     301     294     292     258     303     315     327     311     297     300     288
+by kind, middle quarter from 2019Q1 on: {'above': {'etd': 10.0, 'pfd': 31.0}, 'below': {'etd': 4.0, 'pfd': 15.0}}
+before 2018Q4: paper-quarters of certain age 504 {'etd': 422, 'pfd': 82} {'': 218, 'above': 193, 'below': 93}
+above: papers leave the group from quarter to quarter 33%, so a place changes 1.3 times a year; issuers 87; coupon on face value, middle 6.0%; price without the accrued payment, quarters [25.73, 26.2, 27.23]
+below: papers leave the group from quarter to quarter 62%, so a place changes 2.5 times a year; issuers 81; coupon on face value, middle 5.3%; price without the accrued payment, quarters [24.28, 24.68, 24.88]
+above: end within the quarter 5% of paper-quarters; below: 8%
+LOOK 6, link 7. Learning half; papers that can be called: above 25.50 less below 25 (without the accrued payment), before cost
+HEADLINE, freed of the moves with PFF and the ten-year bond: +2.2 points a year (error 2.3, +1.0 errors; 19 quarters, 57 months); slopes on PFF -0.45, on the bond +0.25
+beside it, as it stands: +0.3 points a year, error 3.3; above +2.7% a year, below +2.4%; quarters in which above lagged 13 of 19
+  without February to May 2020, freed: -1.5 (error 2.5, 53 months)
+  from April 2019, freed: +3.3 (error 3.6, 33 months)

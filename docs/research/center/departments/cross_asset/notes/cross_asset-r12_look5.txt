@@ -1,0 +1,10 @@
+cases: 296 | older papers near 25, by kind, fewest and middle: {'etd': (8, 22), 'pfd': (9, 49)} | cases with fewer than ten such papers: 3
+where the older papers stand at the start, mean: above 25.5 52%, below 24.5 18%, between 30%
+new papers at session 20: above 25.5 37%, below 24.5 17%, between 46%
+LOOK 5. Learning half, sessions 20 to 125, before cost; each month of listing alike, error over the blocks
+lead over all older papers of the kind: +1.07% (error 0.66, +1.6 errors; 293 papers, 36 months, 13 blocks); each paper alike +0.30%, middle +1.01%
+HEADLINE, lead over those within half a dollar of 25: +1.67% (error 0.78, +2.1 errors; 293 papers, 36 months, 13 blocks); each paper alike +0.92%, middle +1.60%
+beside it, new papers that are themselves within half a dollar of 25 at session 20: +1.12% (error 0.96, 137 papers)
+beside it, months of listing with a falling ten-year yield over the window: 22, yield -0.51 points; lead over all +1.01%, over like ones +1.72%
+beside it, months of listing with a rising ten-year yield over the window: 14, yield +0.33 points; lead over all +1.16%, over like ones +1.59%
+link of a month's lead with the change of the yield: over all 0.05 | over like ones -0.05

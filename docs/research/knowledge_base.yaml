@@ -14146,3 +14146,115 @@ entries:
     code: scripts/research/center/events_flow/r12_check.py
     config: config/research/ef_linked_coins.yaml
     result: docs/research/center/departments/events_flow/rounds/events_flow-r12.md
+- id: ca_staked_hedge
+  title: 'Own a coin that pays for being locked, sell its perpetual: what is left of the reward?'
+  family: carry
+  group: followups
+  status: exploratory
+  asset_class: coins and their perpetuals (16 that pay lockers, 18 old coins that pay nobody)
+  horizon: a quarter and longer
+  period: eight quarters of 2021 to 2024 drawn by lot; the other eight left alone
+  tested_on: '2027-01-01'
+  idea: >-
+    Many networks pay whoever locks his coins; the buyer of a perpetual gets nothing of it. Hold the locked coin, sell as much of its perpetual, keep reward and funding. First question: is the reward taken out of funding?
+  idea_source: cross_asset-r11; Cong, He, Tang (draft of 2022) on staking rewards and coin prices, read in full
+  reason: The lock of days to weeks keeps fast money out, and holders who do not lock are diluted.
+  data: ext/ml_staking_rates (rewards by month, 16 coins, no dead one), ext/crypto_archive (funding, perpetual and spot of Binance), ext/cr_coinmetrics (supply)
+  data_read:
+  - funding and gap | 2021Q1, 2021Q3, 2022Q1, 2022Q3, 2023Q2, 2023Q3, 2024Q2, 2024Q4 | breaking question, links 4 and 5, 54 numbers
+  - printing and supply | 2021 to 2024 | counted for link 6, no return
+  locked_read: none; eight quarters of 2021 to 2024 left alone for this question, 2025 and 2026 not opened
+  benchmark: T-bills on two dollars for one of coin; for the pass-through, old coins that pay nobody
+  headline:
+    lo: 0.16
+    hi: 0.8
+    metric: points of funding lost for each point of reward, between coins, before cost
+    value: 0.48
+  plain: Locking a coin for its reward and betting against it with a contract earned about 1.4% a year more than T-bills outside 2021, before rare bad weeks. That is too little for the money it ties up.
+  result: >-
+    Between coins funding lies 0.48 points lower for each point of reward (0.16 to 0.80): a part is taken out. It is carried by five coins with high rewards and long locks (0.38 kept); six that come free within three days lose nothing (1.06 kept). Gap between perpetual and coin 1.04 (0.44 to 1.64) and the coins whose reward changed: cannot be told.
+    Reward plus funding, fully paid, against 4 points above T-bills: cleared in 2 of 8 quarters for all payers, 4 of 8 for the best fourth, 3 of 8 for the long locks, 5 asked. Above T-bills at all in 6 of 8, by 1.4 points a year outside 2021. Changes of the gap and forced closing left out.
+    Printing against price: 7.7 points a year between high and low printers would be seen in 7 of 100 cases; not opened. One dollar instead of two (staked token as margin): possible for ether only, from about May 2023; not tested, since its funding in those years was known.
+  verdict: >-
+    Missed by lines fixed before each look; exploratory, no tier. Closed as a steady, fully paid holding of two dollars for one of coin. The lock is no wall that pays. Every figure was recounted blind; the part taken out is a difference between coins, not a proven cause, and lock, height of reward and family of coin cannot be told apart.
+  failure_class: costs
+  trials: 54
+  reopen_if: >-
+    A rate table that holds the dead coins, or, for the form with one dollar, a staked token counted as margin at 0.9 or more while ether's funding stands two points above T-bills for some months. Not with a loan, and not on the quarters left alone without a new question.
+  notes: >-
+    No dead coin has a rate, so steadiness is flattered. Luna and FTX lie in the quarters left alone; no largest loss was computed. Figures on Tezos: Powered by TzKT API (tzkt.io).
+    Binance holds funding at 11% a year while the gap is small, so a reward priced in the gap need not show in funding.
+  sources:
+  - docs/research/center/departments/models/rounds/models-r12.md
+  - docs/research/center/departments/models/notes/models-r12_sources.md
+  - docs/research/center/departments/models/notes/models-r12_look1.txt
+  - docs/research/center/departments/models/notes/models-r12_link4.txt
+  - docs/research/center/departments/models/notes/models-r12_checker.md
+  - docs/research/center/departments/models/notes/models-r12_outside.md
+  - docs/research/center/departments/models/notes/models-r12_link5.txt
+  - docs/research/center/departments/models/notes/models-r12_one_dollar.md
+  - docs/research/next-level/data/ml_staking_rates.md
+  links:
+    code: scripts/research/center/models/r12_reward.py
+    config: config/research/ca_staked_hedge_halves.yaml
+    result: docs/research/center/departments/models/rounds/models-r12.md
+- id: ca_paper_life
+  title: 'The life of a 25-dollar paper: buy a new preferred share or small bond before the index funds must'
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: US preferred shares and small bonds of 25 dollars
+  horizon: days to five months
+  period: blocks of three months of 2015 to 2021 drawn by lot (407 new papers); the other blocks (371) left alone
+  tested_on: '2027-01-02'
+  idea: >-
+    Index funds must take up a new 25-dollar paper on a day known beforehand. Buy it the day after its listing and sell on that day. Beside it: the way of a new paper over its first year, a busy first day, and papers above 25 that can be called.
+  idea_source: Head of research, charter of cross_asset-r12; no study of these papers found. Cousins - Hanley, Lee, Seguin 1996, Shao, Ritter 2018, Kozhanov and others 2011, Dick-Nielsen and Rossi 2016, Hartley and Schwarz 2019, all read in full
+  reason: PFF has to hold the paper from a fixed day on whatever its price, and buys about 22 usual days of trade. Who waited with the paper should be paid for it.
+  data: ext/sharadar (stocks, funds, actions, tickers), missing payments mended; ext/sec_nport_holdings (PFF and others, September 2019 to 2021); ext/ust_gsw
+  data_read:
+  - new 25-dollar papers, daily returns | 14 of 28 blocks of three months, 2015 to 2021 | workshop, 28 of 30 looks (lead 17, checker 10 by mistake, one search for faults)
+  - older papers of half of the issuers, daily returns | 2015 to 2021 | yardstick of all looks, and look 6
+  - volume, spread, payments, index days, fund holdings | 2015 to 2021, all papers | counted without a return, on both halves
+  locked_read: none; 371 new papers and the older papers of the other issuers were never read for a return, 2022 and later not opened
+  benchmark: older papers of the same kind over the same days; PFF and a ten-year Treasury for look 6
+  headline:
+    lo: -0.12
+    hi: 0.76
+    metric: lead over older papers in % a case, close of session 1 to the index day, before cost; range of two errors
+    value: 0.32
+  plain: Index funds buy new preferred shares on a day known in advance. Buying before them gained about 0.3% a case more than older papers, roughly what trading costs. Nothing is left to earn, as far as we looked.
+  result: >-
+    The day is real: on the first month end after the listing the middle paper trades 5.9 times its usual volume. Lead from the day after the listing to that day, November 2019 to 2021: +0.32% a paper before cost (error 0.22, 14 index days), without the best day +0.20%; one purchase and sale cost 0.27%, on the hard fill 0.65%. Held to ten sessions after it: +0.19% (error 0.27, 13 days), each paper alike +0.36% (0.30); 0.48% and two errors were asked.
+    Papers bought on a date did not beat those that had to wait (-0.21%, error 0.39, six days), and gave nothing back afterwards (+0.54%, error 0.21). Busy first day, +1.07% (0.35) in 2019 to 2021, -0.63% (0.50) in 2015 to 2018. Sessions 20 to 125 against older papers near 25: +1.67% (0.78) with each month alike, +0.92% (0.93) with each paper alike. Callable and above 25.50 against below 25, freed of PFF and bond: +2.2 points a year (error 2.3).
+    No account was computed, so there is no largest loss; the whole class fell by about a third in March 2020.
+  verdict: >-
+    Workshop on half of the papers, exploratory, no tier. Selling to the index funds is closed: by the line written first a building block at most. Busy first day dropped. New against older papers met its line thinly and is not taken: it hangs on the weighting, on a few weak older papers and on papers chosen with a later payment. Papers above their call price: not decided. Looks 1, B and 5 recounted with own code, the others not.
+    The time to ten sessions after the index day, missing until the outside reader named it, was looked at last behind a committed plan and missed its line: closed as a trade, no proof that nothing is there. Whether the waiting is paid was not looked at. Head, 2 January 2027: closed, the half left alone stays unread.
+  failure_class: costs
+  trials: 28
+  reopen_if: >-
+    A rule whose lead is at least half a per cent a case before cost by a reason of its own, written with one window and the weighting of an account before the run. Not the sale to the index funds, look 5 or the busy first day as they stand.
+  notes: >-
+    54% of new small bonds have no first payment on file within 130 days and 46% of the older papers alive in 2015 none at all from 2015 on; unmended, every new paper looks good. Days over the counter before the listing are not in the file. Call dates and issue sizes are not in the store. About twelve index days a half show 0.4 to 0.5% at best.
+    The looks were taken within minutes of each other; the order of the first ones rests on the times in trials.csv, only the last had its plan committed before.
+  sources:
+  - docs/research/center/departments/cross_asset/rounds/cross_asset-r12.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_scout_market.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_scout_index.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_dates.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look1.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look4.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look5.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look5_faults.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look6.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_look7.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_lookb.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_skeptic_design.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_checker.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r12_reader.md
+  - scripts/research/center/cross_asset/trials.csv
+  links:
+    code: scripts/research/center/cross_asset/r12_look1.py
+    config: scripts/research/center/cross_asset/r12_halves.csv
+    result: docs/research/center/departments/cross_asset/rounds/cross_asset-r12.md

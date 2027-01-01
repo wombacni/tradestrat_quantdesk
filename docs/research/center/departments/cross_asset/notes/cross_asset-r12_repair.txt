@@ -1,0 +1,54 @@
+papers of 25 dollars with half a year of days: 1285 | without any payment on file: 273 {'pfd': 156, 'etd': 115, 'cefpfd': 2}
+
+trial, payments hidden, bar of round 4 (t 5, lead 1.5)
+  preferred: papers 578, pass the bar 47%; right month and day in 98%, payments within one day 91%, within five 98%, invented 4%; size found over true, 5 25 50 75 95 in 100: [0.7, 0.81, 0.93, 1.08, 1.36]
+  small bonds: papers 86, pass the bar 45%; right month and day in 100%, payments within one day 90%, within five 100%, invented 11%; size found over true, 5 25 50 75 95 in 100: [0.72, 0.88, 0.98, 1.12, 1.26]
+  new papers: papers 428, pass the bar 40%; right month and day in 98%, payments within one day 90%, within five 98%, invented 7%; size found over true, 5 25 50 75 95 in 100: [0.74, 0.84, 0.95, 1.11, 1.32]
+  new small bonds: papers 55, pass the bar 38%; right month and day in 100%, payments within one day 90%, within five 100%, invented 11%; size found over true, 5 25 50 75 95 in 100: [0.78, 0.9, 1.03, 1.18, 1.24]
+
+papers without any payment on file, and papers whose payments stop more than 130 days before their end (stop): mended of all
+                    sum  size
+stop  new   kind             
+False False cefpfd    0     2
+            etd      16    22
+            pfd     107   135
+      True  etd      49    93
+            pfd       6    21
+True  False cefpfd    0     6
+            etd      79   103
+            pfd      12    48
+      True  etd       3     3
+            pfd       3    28
+years of life, mended 3.0 | not 2.2
+first payment as (days since first price +  0) / 91.3 of a usual one: middle error +0.22, half of the papers within 0.04 of a payment
+first payment as (days since first price + 10) / 91.3 of a usual one: middle error +0.11, half of the papers within 0.04 of a payment
+first payment as (days since first price + 15) / 91.3 of a usual one: middle error +0.06, half of the papers within 0.04 of a payment
+first payment as (days since first price + 20) / 91.3 of a usual one: middle error +0.00, half of the papers within 0.04 of a payment
+first payment as (days since first price + 25) / 91.3 of a usual one: middle error -0.05, half of the papers within 0.04 of a payment
+first payment as (days since first price + 30) / 91.3 of a usual one: middle error -0.10, half of the papers within 0.04 of a payment
+papers: 492; the first payment fits an issue some days before the first price within 0.1 of a payment (nine days): 68%, within 0.2: 88%
+
+NEW papers of 25 dollars: 795 | first payment on file by day 130: 623 | repaired: 61 | together by kind and year
+      usable            all         
+kind  cefpfd etd pfd cefpfd etd  pfd
+first                               
+2015       0  11  41      0  19   46
+2016       5  22  85      5  28   88
+2017       4  17  83      4  30   87
+2018       2  26  62      2  38   66
+2019       7  22  87      8  28   89
+2020       3  20  64      3  24   75
+2021      15  18  85     16  39  100
+usable among those that ended before 2022: 74%; others: 90%
+
+OLDER papers (before 2015, or listed more than a year ago) at month ends: % with a payment in the 130 days before; usable papers a month end, middle and fewest
+                                             %  middle  fewest
+years              kind how                                   
+S&P years          etd  on file           21.0    30.0      20
+                        with mended ones  75.0   110.0     100
+                   pfd  on file           77.0   283.0     253
+                        with mended ones  92.0   359.0     341
+from February 2019 etd  on file           46.0    68.0      48
+                        with mended ones  79.0   120.0     101
+                   pfd  on file           86.0   382.0     255
+                        with mended ones  89.0   395.0     273

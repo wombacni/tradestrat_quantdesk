@@ -4,9 +4,13 @@
 
 **Round `models-r12` (opened 1 January 2027, stage `scouting`): what is a locked coin worth against its own perpetual?** Long round, until the evening of 3 January. Page `rounds/models-r12.md`; order: charter, "Round 12".
 **Done:** foundation (`notes/models-r12_sources.md`, `_rates.md`); lot drawn (`config/research/ca_staked_hedge_halves.yaml`, seed fb65209f); skeptic on the plan (`notes/models-r12_skeptic_plan1.md`), all musts in; second draft of the plan with words and the look inside coins (round page, sections 6 to 8); door mended; missing funding of ICP, TLM, BNX on the data sheet `crypto_archive.md`.
-**Runs:** data engineer: hand table of rough rates, then the approved load of `ml_staking_rates` into the store, builder and sheet.
-**Next step:** head commits the second draft; program of the look `r12_reward.py`, tried on invented funding; when `rates.parquet` stands: the breaking question by section 7 once, then section 8; answer to the head by message; then the workshop link by link, a commit after each.
-**Not done:** no figure of funding by coin, no return. Whoever fills the rates must not see funding.
+**Since then:** bills (round page, section 9); `r12_reward.py` shows the answer also without thin rows; date of SOL read on a page, ATOM's change seen in the supply of our own store.
+**Breaking question answered** (round page, section 10; `notes/models-r12_look1.txt`; table in the store `nl_results/center/ca_staked_hedge/`): funding loses 0.48 points for each point of reward (0.16 to 0.80), "a part is taken out"; gap 1.04 (0.44 to 1.64), "cannot be told"; inside coins cannot be told. 42 of 60 looks used, all in `trials.csv`.
+**Link 4 missed** (two of eight, four of eight, five asked; section 11): hedge closed as a steady, fully paid holding of two dollars. **Recount** by `rc-checker` agrees (section 12). **Link 6** counted, not opened: 7 chances in 100 (section 13). **Outside reader** (section 14): one-dollar form and link 5 never asked; unit fault in the count of link 6 mended. 48 of 60 looks used; none of the 40 of link 6.
+**The head's word: way A** (round page, after section 14). **Step 1 done:** one-dollar form, `notes/models-r12_one_dollar.md` and `notes/models-r12_margin_sources.md`, round page section 15: for ether only and from May 2023, two warm years whose funding is known; advice: closed for testing. Nothing loaded, no income computed.
+**Step 2 done:** link 5 missed both halves (3 of 8; long locks keep 0.38, free ones 1.06), recounted blind (round page, section 16; `notes/models-r12_link5.txt`). 54 of 60 looks used, 0 of 40 of link 6.
+**Handed in for review. Nothing runs. Next step, the head's:** entry `entries/ca_staked_hedge.yaml` into the knowledge base, lessons of section 18, feedback, close. Card set to `tested`.
+**Not done:** no price return of any coin; nothing of the quarters left alone; no largest loss.
 
 *What follows is round `models-r11`, closed.*
 

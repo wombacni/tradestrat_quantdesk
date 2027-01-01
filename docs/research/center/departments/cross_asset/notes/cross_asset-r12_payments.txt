@@ -1,0 +1,31 @@
+alive 100 calendar days or longer: 751; first payment on file by then 71.9% (preferred 82%, small bonds 41%, funds' preferred 88%)
+alive 130 calendar days or longer: 743; first payment on file by then 81.2% (preferred 93%, small bonds 46%, funds' preferred 97%)
+alive 200 calendar days or longer: 694; first payment on file by then 82.4% (preferred 95%, small bonds 47%, funds' preferred 96%)
+
+not by day 130, % by year of the first price and by whether the paper ended before 2022
+ended  False  True 
+first              
+2015     7.0   40.0
+2016     5.0   33.0
+2017     6.0   57.0
+2018     6.0   67.0
+2019     2.0   64.0
+2020    14.0   60.0
+2021     7.0    NaN
+papers ended  False  True 
+first              
+2015    14.0   50.0
+2016    42.0   79.0
+2017    84.0   35.0
+2018    66.0   39.0
+2019   110.0   14.0
+2020    97.0    5.0
+2021   108.0    NaN
+
+of those not by day 130: 140 | no payment at all before 2022: 120 | first one later: 20 | days to it, quarters: [140.0, 165.0, 313.0]
+
+quarterly payers with four payments or more: 492; gaps between payments: about a quarter 97.2%, under 20 days (doubles) 0.10%, twice a quarter or more (holes) 1.97%
+monthly payers: 31 | half-yearly: 4
+two rows on one day: 0
+
+older papers alive in the middle of 2015: 569; without any payment on file from 2015 on: 46% (ended before 2022: 56%, others 2%)

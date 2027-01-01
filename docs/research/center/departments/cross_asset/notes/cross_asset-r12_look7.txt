@@ -1,0 +1,9 @@
+LOOK 7. ICE years, learning half, close of session 1 to ten sessions after the index day, before cost; program of commit 9cc561fa851f36072aae79b0621b8a8bfce89025
+HEADLINE, lead over older papers: each index day alike +0.19% (error 0.27, 13 days); each paper alike +0.36% (error 0.30, 147 papers) ; +0.7 errors
+LINE (0.48% and two errors, and each paper alike above 0.48%): MISSED
+beside it, no looks of their own
+  the ten sessions after the index day alone: each index day alike -0.08% (error 0.21, 13 days); each paper alike -0.13% (error 0.25, 147 papers)
+  without the best index day +0.08%; days above zero 8 of 13
+  without the three largest cases: each index day alike +0.07% (error 0.22, 13 days); each paper alike +0.17% (error 0.24, 144 papers)
+  without the three largest and the three smallest: each index day alike +0.24% (error 0.18, 13 days); each paper alike +0.35% (error 0.18, 141 papers)
+  own return: each index day alike +1.02% (error 0.38, 13 days); each paper alike +1.17% (error 0.40, 147 papers)

@@ -1,0 +1,10 @@
+papers 93 | index days 9 [9, 9, 16, 12, 20, 5, 5, 10, 7]
+LOOK A. Lead over older preferred shares after the index day, before cost
+  sessions 0 to 10 after it: each index day alike +0.54% (error 0.21, 9 days); each paper alike +0.40% (error 0.22, 93 papers) ; days above zero 6 of 9
+  sessions 10 to 30 after it: each index day alike -0.61% (error 0.54, 9 days); each paper alike -0.61% (error 0.59, 93 papers) ; days above zero 4 of 9
+
+AGAIN after the mend of the payments (the checker's find; same look, same definitions)
+papers 93 | index days 9 [9, 9, 16, 12, 20, 5, 5, 10, 7]
+LOOK A. Lead over older preferred shares after the index day, before cost
+  sessions 0 to 10 after it: each index day alike +0.54% (error 0.21, 9 days); each paper alike +0.40% (error 0.22, 93 papers) ; days above zero 6 of 9
+  sessions 10 to 30 after it: each index day alike -0.61% (error 0.54, 9 days); each paper alike -0.61% (error 0.59, 93 papers) ; days above zero 4 of 9

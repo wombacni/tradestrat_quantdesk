@@ -1,0 +1,22 @@
+LOOK 1. ICE years, learning half, close of session 1 to close of the index day, before cost
+HEADLINE, lead over older papers: each index day alike +0.30% (error 0.21, 14 days); each paper alike +0.50% (error 0.24, 159 papers)
+without its best index day: +0.19%; without its worst +0.38%; days above zero 9 of 14
+by index day, lead % (papers): 2019-11 +0.52 (12), 2019-12 +1.47 (19), 2020-01 -0.53 (6), 2020-05 not shown (fewer than five), 2020-06 +1.76 (18), 2020-07 -0.54 (9), 2021-02 +0.75 (8), 2021-03 +0.70 (11), 2021-04 -0.41 (10), 2021-08 +0.36 (17), 2021-09 +0.10 (7), 2021-10 -0.69 (13), 2021-11 +0.73 (13), 2021-12 +0.71 (12)
+beside it, no looks of their own
+  own return: each index day alike +0.70% (error 0.23, 14 days); each paper alike +0.84% (error 0.27, 159 papers)
+  older papers: each index day alike +0.40% (error 0.22, 14 days); each paper alike +0.34% (error 0.23, 159 papers)
+  lead over older papers PFF does not hold: each index day alike +0.30% (error 0.19, 14 days); each paper alike +0.45% (error 0.21, 159 papers) | fewest of them 12
+  change of the ten-year yield over the window, mean of the days, points: 0.009 | link of a day's lead with it: 0.32
+  middle case +0.14%; cases above zero 53%; scatter of a case 2.05; cases with a payment in the window 7
+
+AGAIN after the mend of the payments (the checker's find; same look, same definitions)
+LOOK 1. ICE years, learning half, close of session 1 to close of the index day, before cost
+HEADLINE, lead over older papers: each index day alike +0.32% (error 0.22, 14 days); each paper alike +0.52% (error 0.24, 159 papers)
+without its best index day: +0.20%; without its worst +0.40%; days above zero 9 of 14
+by index day, lead % (papers): 2019-11 +0.52 (12), 2019-12 +1.47 (19), 2020-01 -0.53 (6), 2020-05 not shown (fewer than five), 2020-06 +1.76 (18), 2020-07 -0.54 (9), 2021-02 +0.75 (8), 2021-03 +0.70 (11), 2021-04 -0.41 (10), 2021-08 +0.36 (17), 2021-09 +0.12 (7), 2021-10 -0.69 (13), 2021-11 +0.73 (13), 2021-12 +0.91 (12)
+beside it, no looks of their own
+  own return: each index day alike +0.72% (error 0.24, 14 days); each paper alike +0.86% (error 0.28, 159 papers)
+  older papers: each index day alike +0.40% (error 0.22, 14 days); each paper alike +0.34% (error 0.23, 159 papers)
+  lead over older papers PFF does not hold: each index day alike +0.31% (error 0.20, 14 days); each paper alike +0.47% (error 0.22, 159 papers) | fewest of them 12
+  change of the ten-year yield over the window, mean of the days, points: 0.009 | link of a day's lead with it: 0.33
+  middle case +0.16%; cases above zero 54%; scatter of a case 2.05; cases with a payment in the window 12

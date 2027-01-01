@@ -1,0 +1,52 @@
+id: ca_staked_hedge
+title: 'Own a coin that pays for being locked, sell its perpetual: what is left of the reward?'
+family: carry
+group: followups
+status: exploratory
+asset_class: coins and their perpetuals (16 that pay lockers, 18 old coins that pay nobody)
+horizon: a quarter and longer
+period: eight quarters of 2021 to 2024 drawn by lot; the other eight left alone
+tested_on: '2027-01-01'
+idea: >-
+  Many networks pay whoever locks his coins; the buyer of a perpetual gets nothing of it. Hold the locked coin, sell as much of its perpetual, keep reward and funding. First question: is the reward taken out of funding?
+idea_source: cross_asset-r11; Cong, He, Tang (draft of 2022) on staking rewards and coin prices, read in full
+reason: The lock of days to weeks keeps fast money out, and holders who do not lock are diluted.
+data: ext/ml_staking_rates (rewards by month, 16 coins, no dead one), ext/crypto_archive (funding, perpetual and spot of Binance), ext/cr_coinmetrics (supply)
+data_read:
+- funding and gap | 2021Q1, 2021Q3, 2022Q1, 2022Q3, 2023Q2, 2023Q3, 2024Q2, 2024Q4 | breaking question, links 4 and 5, 54 numbers
+- printing and supply | 2021 to 2024 | counted for link 6, no return
+locked_read: none; eight quarters of 2021 to 2024 left alone for this question, 2025 and 2026 not opened
+benchmark: T-bills on two dollars for one of coin; for the pass-through, old coins that pay nobody
+headline:
+  lo: 0.16
+  hi: 0.8
+  metric: points of funding lost for each point of reward, between coins, before cost
+  value: 0.48
+plain: Locking a coin for its reward and betting against it with a contract earned about 1.4% a year more than T-bills outside 2021, before rare bad weeks. That is too little for the money it ties up.
+result: >-
+  Between coins funding lies 0.48 points lower for each point of reward (0.16 to 0.80): a part is taken out. It is carried by five coins with high rewards and long locks (0.38 kept); six that come free within three days lose nothing (1.06 kept). Gap between perpetual and coin 1.04 (0.44 to 1.64) and the coins whose reward changed: cannot be told.
+  Reward plus funding, fully paid, against 4 points above T-bills: cleared in 2 of 8 quarters for all payers, 4 of 8 for the best fourth, 3 of 8 for the long locks, 5 asked. Above T-bills at all in 6 of 8, by 1.4 points a year outside 2021. Changes of the gap and forced closing left out.
+  Printing against price: 7.7 points a year between high and low printers would be seen in 7 of 100 cases; not opened. One dollar instead of two (staked token as margin): possible for ether only, from about May 2023; not tested, since its funding in those years was known.
+verdict: >-
+  Missed by lines fixed before each look; exploratory, no tier. Closed as a steady, fully paid holding of two dollars for one of coin. The lock is no wall that pays. Every figure was recounted blind; the part taken out is a difference between coins, not a proven cause, and lock, height of reward and family of coin cannot be told apart.
+failure_class: costs
+trials: 54
+reopen_if: >-
+  A rate table that holds the dead coins, or, for the form with one dollar, a staked token counted as margin at 0.9 or more while ether's funding stands two points above T-bills for some months. Not with a loan, and not on the quarters left alone without a new question.
+notes: >-
+  No dead coin has a rate, so steadiness is flattered. Luna and FTX lie in the quarters left alone; no largest loss was computed. Figures on Tezos: Powered by TzKT API (tzkt.io).
+  Binance holds funding at 11% a year while the gap is small, so a reward priced in the gap need not show in funding.
+sources:
+- docs/research/center/departments/models/rounds/models-r12.md
+- docs/research/center/departments/models/notes/models-r12_sources.md
+- docs/research/center/departments/models/notes/models-r12_look1.txt
+- docs/research/center/departments/models/notes/models-r12_link4.txt
+- docs/research/center/departments/models/notes/models-r12_checker.md
+- docs/research/center/departments/models/notes/models-r12_outside.md
+- docs/research/center/departments/models/notes/models-r12_link5.txt
+- docs/research/center/departments/models/notes/models-r12_one_dollar.md
+- docs/research/next-level/data/ml_staking_rates.md
+links:
+  code: scripts/research/center/models/r12_reward.py
+  config: config/research/ca_staked_hedge_halves.yaml
+  result: docs/research/center/departments/models/rounds/models-r12.md

@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**`cross_asset-r12`, closed by the head on 2 January 2027, handed in for his feedback. Nothing runs.**
+Result: the index funds buy a new 25-dollar paper on a day known beforehand; the lead up to it is +0.32% a case before cost, about the cost. No account, no read of the half left alone. Page `rounds/cross_asset-r12.md` (section 24: outside reader, and the lines for a stranger who wants the unread half); draft entry `entries/ca_paper_life.yaml`; card at `tested`; code `r12_*.py`, `check_r12.py`, `skeptic_r12.py`; 28 of 30 looks.
+**Look 7, the last (plan committed first, 9cc561fa):** session 1 to ten sessions after the index day, +0.19% a case (error 0.27), line of 0.48% missed: the first candidate is closed as a trade, no proof that nothing is there.
+**For the head:** entry into the knowledge base, feedback, close.
+**Never:** look 5, the busy first day or look 6 again on the same papers; any row about a single paper in the repository, also without its name.
+**Lesson (head):** three looks in three minutes again, after five in two and a half. In the next long round the head opens the looks one by one himself. A plan and its result need two commits, or their order cannot be shown.
+
+Before that (round 11):
+
 **`cross_asset-r11`, stage `result_review`, handed in (1 January 2027, evening). Waits for the head; nothing runs.**
 Result: nothing on an idea card and nothing in our way of working tells held rules from fallen ones (-0.08, -0.17); the first figure is a hint (0.24). Seen afterwards: the first odds of the plans (0.63), perhaps memory of the writer. No guide, so the ideas are ordered by reasons.
 Page `rounds/cross_asset-r11.md`; table `notes/cross_asset-r11_judged.csv`; output `_judgement.txt`, `_beside.txt`, `_odds.txt`; ideas with their foundation `_ideas.md`; draft `entries/ca_own_record.yaml`; code `r11_{hide,traits,join,judge,odds}.py`.
@@ -83,6 +92,14 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027 (1 Jan, 23:51 UTC), lead of round 12: look 7 run once, missed; page, entry, card, journal in line; handed in. Next: head closes.
+- 2 Jan 2027, lead of round 12: closed by the head; outside reader heard, sentences mended, entry, card, journal. Next: head's feedback.
+- 2 Jan 2027 (1 Jan, 23:39 to 23:42 UTC), lead of round 12: looks 4, 5, 6 taken and written down; 4 and 6 dropped, 5 stands thinly. Next: recount of 5, report.
+- 2 Jan 2027, lead of round 12: checker agrees and finds lost payments; mended, looks again, no word changes; page to section 19; handed in. Next: head.
+- 2 Jan 2027 (1 Jan, 23:23 to 23:25 UTC), lead of round 12: looks 1, 2, 3, B, A taken and written down one by one; link 3 not carried, link 6 absent. Next: recount, report.
+- 2 Jan 2027, lead of round 12: skeptic found the yardstick's payments and the lot faulty; both mended, lot to be drawn from the head's commit; handed in. Next: head.
+- 2 Jan 2027, lead of round 12: scouts back, breaking questions counted (all three answered, payments need mending), sums, lot, card. Next: skeptic on the design, report.
+- 1 Jan 2027, 23:00 UTC, lead of round 12: handbook, charter, r04, models-r12 read; memory searched; page opened, first odds written. Next: two scouts, counts.
 - 1 Jan 2027, 09:20 UTC, lead of round 10: gate planned, tried on invented data, skeptic heard, mended; reported. Next: head's word, run or close.
 - 1 Jan 2027, 08:40 UTC, lead of round 10: trial on invented people, map run once (holds), attack, money, chances, page, card, rows; handed in. Next: head's answer.
 - 1 Jan 2027, lead of round 10: handbook, charter, events_flow r05/r10 read; memory and literature searched; card, page, lines for the map. Next: program.

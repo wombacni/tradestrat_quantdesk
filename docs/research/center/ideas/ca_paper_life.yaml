@@ -1,0 +1,26 @@
+id: ca_paper_life
+department: cross_asset
+title: Buy a new 25-dollar paper at its listing and sell it to the index funds on the day they must buy
+thesis: New US preferred shares and small bonds of 25 dollars are bought by index funds on one day that is known beforehand, about 22 usual days of trade at once. Hold them
+  from the day after the listing to that day, or to two weeks after, and compare with older papers of the same kind. The other stations (bank support, first payment, call)
+  are looked at beside it.
+who_pays: The index funds (PFF before all), which must hold the paper from a fixed day on whatever the price, and behind them their holders. Banks and quick buyers want to be
+  rid of the new issue before. Who bought the paper early and waited is paid, if anybody is.
+source: No study of these papers found. Cousins - Hanley, Lee, Seguin 1996 and Shao, Ritter 2018 (new closed-end funds, held up by the bank, then 8.5% behind in six
+  months), Kozhanov, Ogden, Vaghefi 2011 (new company bonds, +1.2% in the first month, then -1.4%), Dick-Nielsen, Rossi (bonds leaving an index, 0.14% in a day, spread inside),
+  Hartley, Schwarz 2019 (Treasuries, last three days of the month), fact sheet of PSK (index rules). All six read in full, the rest in part or as summaries.
+nearest:
+- ca_pref_sisters
+- LT25
+- idea_x4_14
+new: Nobody here or in the sources found has looked at new issues, index days or calls of 25-dollar papers. The buying day was found in traded volume and fund holdings, without a return.
+data: ext/sharadar (778 new papers 2015 to 2021, half for learning and half left alone, drawn by blocks of three months; older papers by issuer), ext/sec_nport_holdings 2019 to 2021. Payments
+  missing in most older small bonds, mended for three quarters. Smallest lead to be seen with two errors 0.4 to 0.5% a paper in the ICE years (about twelve index days a half), 0.6% and more in the S&P years
+  (judgement); needed for the money, before cost, 0.42% for 4 points above T-bills and 0.52% to be level with PFF, on the hard fill 0.80 and 0.90%.
+  Three notes (cross_asset-r12, 1 and 2 January 2027). First odds, before any figure - 1 in 5 that a station shows on the part left alone (head 1 in 6), 1 in 15 that the lines of point 10 are met (head 1 in 12); at the close 1 in 5 and 1 in 100.
+  Sources read in full - 6 of 21. Links looked at one by one - links 1 and 2 by counts (hold), 3, 4, 6 and 7 by looks (3 not carried, 4 about the cost, 6 not there, 7 not decided), 5 not looked at, 8 without an account. Looks 28 of 30; the last, to ten sessions after the index day, missed its line.
+status: tested
+decision: >-
+  Head, 2 January 2027: approved for the workshop after the foundation was checked. Look 1 alone first, by the line written before it (0.27 and 0.5%); about 30 looks in all; the call and the ex-day are left out. The part left alone and 2022 on stay closed.
+kb: ca_paper_life
+date: 2027-01-02

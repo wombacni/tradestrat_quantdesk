@@ -1,0 +1,14 @@
+papers 1555 | days 1584274 | last day read 2021-12-31
+
+first price in the year, all / about 25 dollars in the first ten sessions
+         all          25 dollars         
+kind  cefpfd etd  pfd     cefpfd etd  pfd
+first                                    
+2015       0  20   59          0  19   46
+2016       6  28  100          5  28   88
+2017       4  31   94          4  30   87
+2018       4  38   77          2  38   66
+2019       8  30  103          8  28   89
+2020       3  27   90          3  24   75
+2021      16  42  109         16  39  100
+sum {('all', 'cefpfd'): 41, ('all', 'etd'): 216, ('all', 'pfd'): 632, ('25 dollars', 'cefpfd'): 38, ('25 dollars', 'etd'): 206, ('25 dollars', 'pfd'): 551}

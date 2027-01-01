@@ -48,7 +48,7 @@ def known_rate(reward: pd.DataFrame, asset: str, quarter: str) -> float:
 
 def payments(f: pd.Series) -> tuple[float, float]:
     """Hours between payments and the share of payments that are there, from the times alone."""
-    paid = np.flatnonzero((f != 0).to_numpy())
+    paid = np.flatnonzero(((f != 0) & f.notna()).to_numpy())
     if len(paid) < 30:
         return np.nan, 0.0
     step = float(np.median(np.diff(paid)))
@@ -229,32 +229,40 @@ if __name__ == "__main__" and sys.argv[1:] == ["look"]:
         x = t[t.kind.isin(["chain", kind])].assign(reward=lambda d, k=kind: (d.kind == k) * 1.0)
         show(f"  {kind}", fit(x))
 
+GOOD = {"ADA", "XTZ", "DOT", "KSM", "KAVA", "ETH"}  # chain or issuance, by the data sheet
+
+
 if __name__ == "__main__" and sys.argv[1:] == ["beside"]:
     t = pd.read_csv(Path(os.environ["R12_OUT"]) / "reward_table.csv")
     fair = t[t.kind.isin(["pays", "chain"])].assign(pays=lambda d: (d.kind == "pays") * 1.0)
-    for name, less in (
-        ("without interpolated points", {"interpolated"}),
-        ("without points from a barred page", {"barred_summary"}),
-        ("without any thin point", THIN),
-        ("rates from the chain or a formula only", THIN | {"page"}),
-    ):
-        firm = rates(less)
-        x = fair.copy()
-        ok = [
-            k != "pays" or known_rate(firm, a, q)
-            for a, q, k in zip(x.asset, x.quarter, x.kind, strict=True)
+    firm = rates(THIN)
+    has = np.array(
+        [
+            k != "pays" or known_rate(firm, a, q) > 0
+            for a, q, k in zip(fair.asset, fair.quarter, fair.kind, strict=True)
         ]
-        show(name, fit(x[ok]))
-    show("beside a yes or no for paying", fit(fair, extra=("pays",)))
-    show("payers alone", fit(fair[fair.kind == "pays"]))
-    show("eight-hour contracts only", fit(fair[fair.step == 8]))
-    show("without the trade", fit(fair, trade=False))
-    show("without 2021", fit(fair[fair.quarter >= "2022"]))
-    for q, x in fair.groupby("quarter"):
-        show(f"  {q}", fit(x))
-    print(
-        t.groupby(["quarter", "kind"])[["funding", "gap", "off_fixed"]].median().unstack().round(2)
     )
+    good = (fair.kind != "pays") | fair.asset.isin(GOOD)
+    lines = {
+        "without thin points": (fair[has], {}),
+        "six coins with good rates only": (fair[good], {}),
+        "a yes or no for paying beside it": (fair, {"extra": ("pays",)}),
+        "payers alone": (fair[fair.kind == "pays"], {}),
+        "eight-hour contracts only": (fair[fair.step == 8], {}),
+        "without the trade": (fair, {"trade": False}),
+        "without 2021": (fair[fair.quarter >= "2022"], {}),
+    }
+    for of in ("funding", "gap"):
+        print(of.upper())
+        for name, (x, more) in lines.items():
+            show("  " + name, fit(x, of, **more))
+        for q, x in fair.groupby("quarter"):
+            show(f"  {q}", fit(x, of))
+    x = t[(t.kind != "pays") | t.reward.notna()]
+    print(
+        x.groupby(["kind", "quarter"])[["funding", "gap", "off_fixed"]].median().round(2).unstack(0)
+    )
+
 
 if __name__ == "__main__" and sys.argv[1:] == ["inside"]:
     r = rates()

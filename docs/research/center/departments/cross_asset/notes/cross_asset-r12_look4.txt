@@ -1,0 +1,12 @@
+S&P years: papers 208, busy 63%
+  busy by kind: {'cefpfd': '43% of 7', 'etd': '68% of 66', 'pfd': '61% of 135'}
+  quiet: papers of the same issuer in the half so far, mean 1.5, first paper of its issuer 64%; price of session 0, tenths 10 25 50 75 90: [24.22, 24.63, 25.0, 25.5, 25.91]; under 25: 44%; financial 23%, land 30%
+  busy : papers of the same issuer in the half so far, mean 2.1, first paper of its issuer 56%; price of session 0, tenths 10 25 50 75 90: [24.62, 24.8, 24.97, 25.13, 25.31]; under 25: 54%; financial 31%, land 20%
+ICE years (look 3): papers 159, busy 68%
+  busy by kind: {'cefpfd': '36% of 14', 'etd': '70% of 40', 'pfd': '71% of 105'}
+  quiet: papers of the same issuer in the half so far, mean 1.9, first paper of its issuer 53%; price of session 0, tenths 10 25 50 75 90: [24.2, 24.58, 24.84, 25.28, 25.65]; under 25: 55%; financial 41%, land 10%
+  busy : papers of the same issuer in the half so far, mean 2.7, first paper of its issuer 45%; price of session 0, tenths 10 25 50 75 90: [24.68, 24.85, 25.15, 25.36, 25.75]; under 25: 41%; financial 48%, land 8%
+cases of the look (payments known): 176; by block after joining small ones, busy and quiet: 2015-08 12/4, 2015-11 3/7, 2016-08 22/12, 2017-02 13/3, 2017-08 35/10, 2018-02 8/5, 2018-08 21/13, 2018-11 4/4
+LOOK 4. S&P years, learning half, session 1 to 20, before cost; busy less quiet within a block of the lot
+HEADLINE, all papers: -0.63% (error 0.50, 8 blocks, above zero 3); papers 118 and 58; lead over older papers, each paper alike: busy -0.05%, quiet +0.53%; middle +0.30, +0.53%
+beside it, preferred shares only: -0.92% (error 0.75, 6 blocks, above zero 3); papers 82 and 44; lead over older papers, each paper alike: busy -0.17%, quiet +0.63%; middle +0.28, +0.76%
