@@ -219,13 +219,10 @@ def kava() -> None:
         for rank in range(3):
             path = ("/cosmos/distribution/v1beta1/validators/"
                     f"{vals[rank]['operator_address']}/outstanding_rewards")
-            pots = []
             for step, h in enumerate((height, height + 50)):
-                rewards = get(f"{month}_pot{rank}_{step}", path, h)["rewards"]["rewards"]
-                pots.append(sum(float(c["amount"]) for c in rewards if c["denom"] == "ukava"))
+                get(f"{month}_pot{rank}_{step}", path, h)
             block(f"{month}_end", height + 50)
-            if pots[1] > pots[0]:
-                break
+        # All three are asked: a withdrawal inside the window shrinks a pot's gain, never raises it.
 
 
 SOURCES = {"koios": koios, "tzkt": tzkt, "kava": kava, "polkadot": polkadot, "kusama": kusama}

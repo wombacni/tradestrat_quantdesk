@@ -27,7 +27,7 @@ dead_names: >
 second_source: >
   Coin Metrics supply and issuance in the store (ADA, XTZ, ATOM, DOT, ETH, AVAX); validators' published
   reports for single dates (Everstake ATOM Q1 2023: 1.0 point apart). NEAR and KAVA have none yet.
-status: approved
+status: loaded
 decision: >
   Head, 1 January 2027: approved, at most 30 MB and 1,500 requests in all. Koios, TzKT and Kava as written. The archive nodes of ATOM and NEAR as well: public read interfaces meant for
   programs, no account, no key, no terms that bar it, and the figures are public state of a chain. Manners there: the operator's own site is looked at once for terms before the first request;
