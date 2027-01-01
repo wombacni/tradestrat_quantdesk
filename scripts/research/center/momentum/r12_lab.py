@@ -43,26 +43,29 @@ def marks(name: str) -> pd.DataFrame:
     target = MARKS / f"{name}.parquet"
     if target.exists():
         return pd.read_parquet(target)
-    parts = []
-    for year in HALVES["years_learning"]:
-        if (name, year) not in set(files()):
-            continue
-        if not is_open(name, year):
-            raise Closed(f"{name} {year}")
-        b = bars(name, year)
-        grid = pd.date_range(b.index[0].ceil("5min"), b.index[-1].floor("5min"), freq="5min")
-        at = b.index.searchsorted(grid, side="right") - 1
-        age = (grid - b.index[at]).total_seconds().to_numpy() / 60
-        part = pd.DataFrame({"c": np.log(b.c.to_numpy()[at])}, index=grid)
-        part.loc[age > STALE, "c"] = np.nan
-        slot = b.index.ceil("5min")
-        part["h"] = np.log(b.h.groupby(slot).max()).reindex(grid)
-        part["l"] = np.log(b.l.groupby(slot).min()).reindex(grid)
-        parts.append(part)
-    whole = pd.concat(parts)
+    have = set(files())
+    years = [y for y in HALVES["years_learning"] if (name, y) in have]
+    if not all(is_open(name, y) for y in years):
+        raise Closed(name)
+    whole = pd.concat([five_minutes(bars(name, y)) for y in years])
     MARKS.mkdir(parents=True, exist_ok=True)
     whole.to_parquet(target)
     return whole
+
+
+def five_minutes(b: pd.DataFrame) -> pd.DataFrame:
+    """Minute bars to five-minute marks: last close, none if older than ``STALE`` minutes."""
+    if b.empty:  # a file whose bars were all cut (ETXEUR 2019 holds another index)
+        return pd.DataFrame(columns=["c", "h", "l"], index=pd.DatetimeIndex([]), dtype=float)
+    grid = pd.date_range(b.index[0].ceil("5min"), b.index[-1].floor("5min"), freq="5min")
+    at = b.index.searchsorted(grid, side="right") - 1
+    age = (grid - b.index[at]).total_seconds().to_numpy() / 60
+    part = pd.DataFrame({"c": np.log(b.c.to_numpy()[at])}, index=grid)
+    part.loc[age > STALE, "c"] = np.nan
+    slot = b.index.ceil("5min")
+    part["h"] = np.log(b.h.groupby(slot).max()).reindex(grid)
+    part["l"] = np.log(b.l.groupby(slot).min()).reindex(grid)
+    return part
 
 
 def utc(days: pd.DatetimeIndex, clock: str, zone: str, plus: int = 0) -> pd.DatetimeIndex:
@@ -127,7 +130,7 @@ def look(idea: str, form: str, data: str, result: str, forms: int = 1, unit: str
         f"[{forms} forms] {result}", unit,
     ]  # fmt: skip
     with TRIALS.open("a", newline="") as out:
-        csv.writer(out).writerow(row)
+        csv.writer(out, lineterminator="\n").writerow(row)
 
 
 LARGE = ["EURUSD", "USDCHF", "AUDUSD", "USDCAD"]

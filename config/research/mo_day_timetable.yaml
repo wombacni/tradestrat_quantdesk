@@ -1,0 +1,26 @@
+# mo_day_timetable: the one test of momentum-r12 on the closed years. Plan: docs/research/next-level/prereg/mo_day_timetable.md
+years: [2012, 2015, 2017, 2019, 2020]      # closed years with all markets; Euro Stoxx has no files of 2019 and 2020
+proof_years: [2011, 2013, 2014, 2016, 2018, 2021]
+legs:
+  # side: -1 sold, 1 bought, 0 in the direction of the day so far; part of the account; round trip today, middle and dearer (bp)
+  JPXJPY: {zone: Asia/Tokyo, in: "09:05", out: "15:00", side: -1, part: 0.5, cost: 1.3, dear: 1.5}
+  AUXAUD: {zone: Australia/Sydney, in: "10:05", out: "16:00", side: -1, part: 0.5, cost: 1.3, dear: 1.4}
+  ETXEUR: {zone: Europe/Berlin, in: "09:05", out: "17:30", side: -1, part: 0.5, cost: 2.7, dear: 2.9}
+  EURUSD: {zone: Europe/Berlin, in: "11:00", out: "14:15", side: -1, part: 0.25, cost: 0.8, dear: 1.0}
+  USDCHF: {zone: Europe/Berlin, in: "11:00", out: "14:15", side: 1, part: 0.25, cost: 1.0, dear: 1.4}
+  BCOUSD: {zone: America/New_York, in: "14:00", out: "14:30", side: 0, part: 0.5, cost: 3.2, dear: 3.6}
+brent: {from_close: "14:30", seen: "13:55", middle_after_days: 40}
+lines: {above_bills: 4.0, ratio: 0.7, better_than_chance: 0.95}
+chance: {draws: 20000, seed: 20270102, step_minutes: 30}
+# first and last possible entry of a made-up timetable, in the zone of the leg; nothing between 16:45 and 19:00 New York
+chance_hours:
+  JPXJPY: ["09:00", "23:30"]
+  AUXAUD: ["10:00", "23:00"]
+  ETXEUR: ["08:00", "13:30"]
+  EURUSD: ["01:30", "19:00"]
+  USDCHF: ["01:30", "19:00"]
+  BCOUSD: ["04:00", "16:00"]
+beside:                                    # no weight in the word
+  currencies_earlier: [2001, 2003, 2005, 2006, 2008, 2010]
+  withheld: [GBPUSD, USDNOK, USDCZK, NZDUSD]
+checks: {fed_gap: 3.0, index_correlation: 0.85, missing: 0.10}

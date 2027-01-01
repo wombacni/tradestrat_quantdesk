@@ -1,0 +1,84 @@
+EURUSD 2011: gap to the noon rate 1.4; an hour off 11.8, 8.5
+EURUSD 2013: gap to the noon rate 1.0; an hour off 6.2, 4.5
+EURUSD 2014: gap to the noon rate 0.8; an hour off 4.6, 3.8
+EURUSD 2016: gap to the noon rate 0.7; an hour off 7.1, 6.2
+EURUSD 2018: gap to the noon rate 0.5; an hour off 6.0, 4.9
+EURUSD 2021: gap to the noon rate 0.5; an hour off 6.2, 4.3
+USDCHF 2011: gap to the noon rate 1.0; an hour off 10.9, 9.1
+USDCHF 2013: gap to the noon rate 0.8; an hour off 7.2, 5.9
+USDCHF 2014: gap to the noon rate 0.9; an hour off 5.7, 4.3
+USDCHF 2016: gap to the noon rate 0.6; an hour off 7.8, 6.3
+USDCHF 2018: gap to the noon rate 0.5; an hour off 6.1, 4.8
+USDCHF 2021: gap to the noon rate 0.5; an hour off 6.3, 4.5
+JPXJPY 2011: day's change against the cash index, correlation 0.994, furthest 0.011
+JPXJPY 2013: day's change against the cash index, correlation 0.995, furthest 0.009
+JPXJPY 2014: day's change against the cash index, correlation 0.997, furthest 0.008
+JPXJPY 2016: day's change against the cash index, correlation 0.997, furthest 0.009
+JPXJPY 2018: day's change against the cash index, correlation 0.994, furthest 0.009
+JPXJPY 2021: day's change against the cash index, correlation 0.997, furthest 0.005
+AUXAUD 2011: day's change against the cash index, correlation 0.987, furthest 0.009
+AUXAUD 2013: day's change against the cash index, correlation 0.977, furthest 0.010
+AUXAUD 2014: day's change against the cash index, correlation 0.957, furthest 0.013
+AUXAUD 2016: day's change against the cash index, correlation 0.979, furthest 0.011
+AUXAUD 2018: day's change against the cash index, correlation 0.964, furthest 0.013
+AUXAUD 2021: day's change against the cash index, correlation 0.976, furthest 0.004
+ETXEUR 2011: day's change against the cash index, correlation 0.953, furthest 0.051
+ETXEUR 2013: day's change against the cash index, correlation 0.979, furthest 0.024
+ETXEUR 2014: day's change against the cash index, correlation 0.984, furthest 0.021
+ETXEUR 2016: day's change against the cash index, correlation 0.982, furthest 0.024
+ETXEUR 2018: day's change against the cash index, correlation 0.962, furthest 0.027
+JPXJPY 2011: working days without a price at entry or exit 3.8%
+JPXJPY 2013: working days without a price at entry or exit 2.3%
+JPXJPY 2014: working days without a price at entry or exit 2.7%
+JPXJPY 2016: working days without a price at entry or exit 1.5%
+JPXJPY 2018: working days without a price at entry or exit 1.1%
+JPXJPY 2021: working days without a price at entry or exit 1.9%
+AUXAUD 2011: working days without a price at entry or exit 19.6%
+AUXAUD 2013: working days without a price at entry or exit 10.3%
+AUXAUD 2014: working days without a price at entry or exit 6.1%
+AUXAUD 2016: working days without a price at entry or exit 5.7%
+AUXAUD 2018: working days without a price at entry or exit 5.4%
+AUXAUD 2021: working days without a price at entry or exit 5.7%
+ETXEUR 2011: working days without a price at entry or exit 1.5%
+ETXEUR 2013: working days without a price at entry or exit 3.4%
+ETXEUR 2014: working days without a price at entry or exit 3.4%
+ETXEUR 2016: working days without a price at entry or exit 1.5%
+ETXEUR 2018: working days without a price at entry or exit 6.5%
+EURUSD 2011: working days without a price at entry or exit 0.0%
+EURUSD 2013: working days without a price at entry or exit 1.1%
+EURUSD 2014: working days without a price at entry or exit 1.1%
+EURUSD 2016: working days without a price at entry or exit 0.8%
+EURUSD 2018: working days without a price at entry or exit 0.8%
+EURUSD 2021: working days without a price at entry or exit 0.8%
+USDCHF 2011: working days without a price at entry or exit 0.0%
+USDCHF 2013: working days without a price at entry or exit 1.1%
+USDCHF 2014: working days without a price at entry or exit 1.1%
+USDCHF 2016: working days without a price at entry or exit 0.8%
+USDCHF 2018: working days without a price at entry or exit 0.8%
+USDCHF 2021: working days without a price at entry or exit 0.8%
+BCOUSD 2011: working days without a price at entry or exit 3.1%
+BCOUSD 2013: working days without a price at entry or exit 3.4%
+BCOUSD 2014: working days without a price at entry or exit 3.8%
+BCOUSD 2016: working days without a price at entry or exit 3.1%
+BCOUSD 2018: working days without a price at entry or exit 3.8%
+BCOUSD 2021: working days without a price at entry or exit 2.7%
+checks missed: AUXAUD 2011 days missing; AUXAUD 2013 days missing
+WORD: CONFIRMED   a above bills True, b ratio True, c dearer cost True, d chance True
+middle cost  a year 9.57, above bills 9.17, ratio above bills 0.71, ratio 0.74, swing 12.88, largest loss -13.27
+dearer cost  a year 8.36, above bills 7.95, ratio above bills 0.62, ratio 0.65, swing 12.88, largest loss -13.72
+double cost  a year 0.41, above bills 0.00, ratio above bills 0.00, ratio 0.03, swing 12.87, largest loss -25.49
+before cost  a year 18.74, above bills 18.33, ratio above bills 1.42, ratio 1.45, swing 12.89, largest loss -9.72
+made-up timetables beaten: 1.000; their middle and 95th: [-8.31, -1.74]
+        trades  bp before cost     t  cost  % a year after cost
+JPXJPY  1530.0            3.55  1.49   1.3                 2.86
+AUXAUD  1427.0            3.60  2.25   1.3                 2.73
+ETXEUR  1261.0            3.30  1.12   2.7                 0.63
+EURUSD  1553.0            2.48  4.94   0.8                 1.09
+USDCHF  1553.0            1.27  2.43   1.0                 0.18
+BCOUSD   735.0            6.60  3.78   3.2                 2.08
+by year: 2011 +20.3 2013 -3.1 2014 +9.3 2016 +22.4 2018 +4.0 2021 +4.5
+t of the whole after cost 1.8; without its ten best days 3.1% a year; one bp more for each round trip costs 5.4% a year
+
+beside, without weight
+EURUSD sold 11:00 to 14:15, to 2010: 1.69 bp (t 2.1, 1119 days)
+USDCHF sold 11:00 to 14:15, to 2010: 1.84 bp (t 2.3, 1108 days)

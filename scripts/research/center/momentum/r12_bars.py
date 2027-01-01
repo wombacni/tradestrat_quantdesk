@@ -23,6 +23,9 @@ STORE = Path(os.environ.get("QUANTDESK_STORE", ROOT / "data/store")) / "ext"
 HALVES = yaml.safe_load((ROOT / "config/research/mo_minutes_ground.yaml").read_text())["halves"]
 INDICES = {"SPXUSD", "NSXUSD", "GRXEUR", "FRXEUR", "ETXEUR", "UKXGBP", "JPXJPY", "HKXHKD", "AUXAUD"}
 OIL = {"WTIUSD", "BCOUSD"}
+# from 17 December 2018 on the file ETXEUR holds another index: 1.001 times Spain's IBEX 35,
+# three times the Euro Stoxx (found in the learning part by the jump of the level)
+LAST_GOOD = {"ETXEUR": pd.Timestamp("2018-12-14 23:59")}
 
 
 class Closed(Exception):
@@ -85,17 +88,23 @@ def to_utc(stamp: pd.DatetimeIndex) -> pd.DatetimeIndex:
     return utc.where(stamp.year < 2019, london.tz_convert("UTC").tz_localize(None))
 
 
-@cache
-def bars(name: str, year: int) -> pd.DataFrame:
-    """Open, high, low, close of the bid, indexed by the END of the bar in UTC."""
-    if not is_open(name, year):
-        raise Closed(f"{name} {year} is not for learning")
+def _bars(name: str, year: int) -> pd.DataFrame:
+    """Prices without the lock. Called by ``bars`` and, once, by the frozen test of the round."""
     table = _read(name, year, ["t", "o", "h", "l", "c"])
     stamp = pd.DatetimeIndex(pd.to_datetime(table.pop("t"), format="%Y%m%d %H%M%S"))
     table.index = to_utc(stamp) + pd.Timedelta("1min")
     table = table[table.index.notna()]
+    table = table[table.index <= LAST_GOOD.get(name, pd.Timestamp.max)]
     # a minute that stands twice: the first copy counts
     table = table[~table.index.duplicated(keep="first")].sort_index()
     middle = table.c.rolling(1001, center=True, min_periods=1).median().to_numpy()[:, None]
     good = (table > 0.5 * middle) & (table < 2 * middle)
     return table[good.all(axis=1)].astype(np.float64)
+
+
+@cache
+def bars(name: str, year: int) -> pd.DataFrame:
+    """Open, high, low, close of the bid, indexed by the END of the bar in UTC."""
+    if not is_open(name, year):
+        raise Closed(f"{name} {year} is not for learning")
+    return _bars(name, year)

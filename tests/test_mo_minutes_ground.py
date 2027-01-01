@@ -88,3 +88,51 @@ def test_nothing_is_held_over_the_end_of_a_learning_year(monkeypatch):
     monkeypatch.setattr(lab, "marks", invented)
     w = lab.window(["A"], ("16:00", lab.LDN), ("16:00", lab.LDN, 1), lab.days([2014]))["A"]
     assert pd.isna(w.loc["2014-12-31"])
+
+
+trial = load("r12_test")
+
+
+def test_the_read_needs_a_frozen_plan_and_runs_once(monkeypatch, tmp_path):
+    empty = tmp_path / "frozen.csv"
+    empty.write_text("id,sha256,commit\n")
+    monkeypatch.setattr(trial, "FROZEN", empty)
+    with pytest.raises(SystemExit, match="not frozen"):
+        trial.frozen()
+    empty.write_text(f"id,sha256,commit\n{trial.ID},0000,HEAD\n")
+    with pytest.raises(SystemExit, match="not the frozen one"):
+        trial.frozen()
+
+
+def test_a_file_whose_bars_were_all_cut_gives_no_marks():
+    nothing = pd.DataFrame(columns=["o", "h", "l", "c"], index=pd.DatetimeIndex([]), dtype=float)
+    assert lab.five_minutes(nothing).empty
+
+
+def test_the_loader_of_the_proof_keeps_the_lock():
+    with pytest.raises(door.Closed):
+        trial.load(["EURUSD"], [2012], door.bars)
+
+
+def test_oil_looks_at_nothing_after_five_minutes_before_the_trade():
+    m = trial.invented("nothing", 1)
+    first = trial.leg(m, "BCOUSD")
+    day = m.days[300]
+    seen = (day + pd.Timedelta("13h55min")).tz_localize("America/New_York").tz_convert("UTC")
+    oil = m.prices["BCOUSD"].copy()
+    later = (oil.index > seen.tz_localize(None)) & (oil.index.normalize() == day)
+    oil[later] = -oil[later] + 2 * oil[seen.tz_localize(None)]  # the rest of the day turned round
+    other = trial.leg(trial.Market({**m.prices, "BCOUSD": oil}, m.years), "BCOUSD")
+    assert pd.Series(first[:300]).equals(pd.Series(other[:300]))  # days before: unchanged
+    if pd.notna(first[300]):  # the same trade was made, the result has the other sign
+        assert other[300] == pytest.approx(-first[300])
+
+
+def test_never_more_than_the_whole_account_at_work():
+    clock = pd.date_range("2012-01-02", "2012-12-31", freq="5min", tz="UTC")
+    used = pd.Series(0.0, index=clock)
+    for x in trial.LEGS.values():
+        there = clock.tz_convert(x["zone"])
+        hm = there.strftime("%H:%M")
+        used += x["part"] * ((hm >= x["in"]) & (hm < x["out"]))
+    assert used.max() == pytest.approx(1.0)

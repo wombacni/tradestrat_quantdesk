@@ -1,0 +1,2 @@
+JPXJPY: contract 3.62, cash 2.85, difference 0.77 (error 1.04), correlation 0.925, 1446 days
+ETXEUR: contract 2.70, cash 1.97, difference 0.73 (error 1.62), correlation 0.869, 1237 days
