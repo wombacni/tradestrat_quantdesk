@@ -14,8 +14,8 @@ LAST_YEAR = 2021
 FOLDER = Path(os.environ.get("QUANTDESK_STORE", "data/store")) / "ext" / "ef_fx_minutes"
 
 
-def read_year(pair: str, year: int) -> pd.Series:
-    """Closes of one-minute bars, indexed by the start of the bar in the file's clock."""
+def read_year(pair: str, year: int, column: str = "c") -> pd.Series:
+    """Closes (or another column) of one-minute bars, indexed by the start in the file's clock."""
     if year > LAST_YEAR:
         raise ValueError("2022 and later are closed")
     with zipfile.ZipFile(FOLDER / "raw" / f"{pair}_M1_{year}.zip") as z:
@@ -25,12 +25,12 @@ def read_year(pair: str, year: int) -> pd.Series:
         io.BytesIO(data), sep=";", header=None, names=["t", "o", "h", "l", "c", "v"]
     )
     stamp = pd.to_datetime(table.t, format="%Y%m%d %H%M%S")
-    out = pd.Series(table.c.to_numpy(float), index=stamp, name=pair)
+    out = pd.Series(table[column].to_numpy(float), index=stamp, name=pair)
     middle = out.median()  # a few bars carry nonsense (1965 or below zero for the euro in 2001)
     return out[(out > middle / 2) & (out < middle * 2)]
 
 
-def bars(pair: str, first: int, last: int, clock: str = "new_york") -> pd.Series:
+def bars(pair: str, first: int, last: int, clock: str = "new_york", column: str = "c") -> pd.Series:
     """Closes indexed by the END of the bar, in Tokyo time.
 
     The site says "EST without daylight saving". The data say New York time with daylight saving
@@ -38,7 +38,7 @@ def bars(pair: str, first: int, last: int, clock: str = "new_york") -> pd.Series
     ``clock="est"`` is the site's word, kept for the check.
     """
     parts = [
-        read_year(pair, y)
+        read_year(pair, y, column)
         for y in range(first, last + 1)
         if (FOLDER / "raw" / f"{pair}_M1_{y}.zip").exists()
     ]

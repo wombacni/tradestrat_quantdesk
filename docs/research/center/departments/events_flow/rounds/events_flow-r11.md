@@ -251,3 +251,16 @@ HistData states on two pages (FAQ and file specification) that its files keep "E
 **The tick sample, if the head allows it:** USDJPY, one month a year from 2003 to 2014 drawn by lot, 12 files, only the spread at 3:00 and 9:55, payment days and other days apart. It decides the cost, not the effect.
 
 **Lead's odds now:** 1 in 2 that the read of 2015 to 2021 passes, 1 in 6 that a small account has something left from it today.
+
+## The frozen plan for 2015 to 2021 (ordered by the head on 1 January 2027)
+
+[`ef_gotobi_fix_later`](../../../../next-level/prereg/ef_gotobi_fix_later.md) replaces the sketch above. Same rule, lines a, b, c, three words fixed beforehand. No return of a payment day after 2014 was computed for it.
+- **Files checked first:** clock right in every year and season, also after 2019; one day a year without a trade; nothing stops the read ([output](../notes/events_flow-r11_later_checks.txt)).
+- **Chances in 100 of "held":** 99 at the size of 2000 to 2014, 56 at half, 20 at a third, 1 without an effect, 27 to 31 at the sources' 2.5 a trade, because line b is meant to fail there. If the morning of the British vote cost 250, an example and no figure anybody looked up, half the size would hold in 32 instead of 56.
+- **New beside the old years** (proof of the program, every figure of the look again): largest loss with falls inside the night 4.3%. Buying on every Tuesday to Friday made as much money, 3.5%, but with a loss of 16.3%; its ratio above bills is 0.41 against 0.80 when idle money earns nothing.
+- **Skeptic on this plan, one pass** ([report](../notes/events_flow-r11_skeptic_later.md)): rule, lines and chances sound; six musts on what happens when something goes wrong, all taken over: the weaker word counts if the two programs differ, our program runs first and his unchanged after it, one way to mend a fault, a start mark, prices pinned, one yardstick named.
+- **Tick files:** request [`ef_fx_ticks_spread`](../../../data_requests/ef_fx_ticks_spread.yaml) lies ready, program `r11_ticks.py` refuses until it is approved.
+
+## The head's order for the later years (1 January 2027)
+
+The plan [`ef_gotobi_fix_later`](../../../../next-level/prereg/ef_gotobi_fix_later.md) is read and accepted as it stands, with line b at 3.0 and 24 June 2016 inside. I order the one read of 2015 to 2021 by an `rc-checker` who had no part in this round, in the order of its section 7. Tick files (`ef_fx_ticks_spread`, 2010 to 2021, spread only) are approved for the case "held" and for no other. 2022 to 2026 stay closed whatever comes out.

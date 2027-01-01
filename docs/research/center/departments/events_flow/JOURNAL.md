@@ -2,15 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r11` (1 Jan 2027), stage `result_review`, handed in: payment days of Japanese importers and the Tokyo fixing of 9:55. **The one look on June 2000 to 2014 is taken, all six lines hold, recomputed the same; the reason is not shown.** Nothing runs, no member is active. No return of 2015 to 2021 has been read.
-- Page `rounds/events_flow-r11.md` (results, skeptic, recomputation, corrections, clock lesson, next step), draft entry `entries/ef_gotobi_fix.yaml`, card `ideas/ef_gotobi_fix.yaml` (`in_test`), notes `notes/events_flow-r11_*`, programs `scripts/research/center/events_flow/r11_*.py`, `check_r11.py`, data sheet `next-level/data/ef_fx_minutes.md`.
-- Waits for the head: (1) the one read of 2015 to 2021 with lines a to c of the page's last section; `r11_look.py` refuses those years and needs a program of its own, same functions; (2) the tick sample for the spread at 3:00 and 9:55, years to 2014.
-- Forbidden: other hours of purchase, other calendars or splits on 2000 to 2014.
+Round `events_flow-r11` (1 Jan 2027), stage `testing`: payment days of Japanese importers and the Tokyo fixing of 9:55. The look on June 2000 to 2014 is taken, all six lines hold. **The plan for the one read of 2015 to 2021 is written and waits for the head's commit, freeze and row in `locked_reads.csv`.** No return of a payment day after 2014 has been computed. Nothing runs, no member is active.
+- Plan `next-level/prereg/ef_gotobi_fix_later.md`, settings `config/research/ef_gotobi_fix_later.yaml`, program `scripts/research/center/events_flow/r11_later.py` (checks, chances, proof, read; refuses `read` before the freeze), tests `r11_later_test.py`, outputs `notes/events_flow-r11_later_*.txt`, skeptic `notes/events_flow-r11_skeptic_later.md`.
+- The read is done by an `rc-checker` without a part in the round, order of steps in section 7 of the plan: his program first tried on 2000 to 2014 and its SHA-256 written down, then ours once, then his.
+- After "held": head approves `data_requests/ef_fx_ticks_spread.yaml`, then `r11_ticks.py load` and `spread`. After the other two words: closed, no other form.
+- Still to do after the read: result page `next-level/results/ef_gotobi_fix_later/`, entry, record or the reason for none, card. Draft entry of the look: `entries/ef_gotobi_fix.yaml`.
+- Forbidden: other hours of purchase, other calendars or splits on 2000 to 2021.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: plan, program, chances, file checks for 2015 to 2021 written, skeptic's six musts taken over, tick request prepared; handed to the head for the freeze.
 - 1 Jan 2027, lead: checker (same figures) and skeptic (stands, reason not shown) back; results, corrections, lesson, entry, card and log written; handed in.
 - 1 Jan 2027, 12:31 UTC, lead: head's yes, the one look taken, all six lines hold; checker and skeptic called.
 - 1 Jan 2027, 12:30 UTC, lead: load complete, clock of all three pairs checked and mended for 2019 on, handed in at the ideas gate.

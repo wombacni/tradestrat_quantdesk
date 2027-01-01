@@ -1,0 +1,28 @@
+swing of the window by year: {2015: 21, 2016: 31, 2017: 22, 2018: 16, 2019: 13, 2020: 20, 2021: 13}
+
+swing times 1.0, 24 June 2016 set to None
+                                             a    b    c  held  lives on, too small  gone
+the size of 2000 to 2014                    99  100   99    99                    0     1
+half of it                                  65   70   91    56                    8    35
+a third of it                               38   26   82    20                   19    62
+no effect, all days as other days were       5    1   50     1                    4    95
+the source's 2.5 a trade, other days 0      58   31   89    27                   30    42
+the source's 2.5 a trade, other days -4.4  100   31  100    31                   69     0
+
+swing times 1.25, 24 June 2016 set to None
+                                            a    b   c  held  lives on, too small  gone
+the size of 2000 to 2014                   94  100  98    94                    0     6
+half of it                                 49   67  86    44                    5    51
+a third of it                              28   30  77    18                   10    72
+no effect, all days as other days were      5    4  50     2                    3    95
+the source's 2.5 a trade, other days 0     43   34  84    26                   17    57
+the source's 2.5 a trade, other days -4.4  99   34  99    34                   65     1
+
+swing times 1.0, 24 June 2016 set to -250.0
+                                             a    b    c  held  lives on, too small  gone
+the size of 2000 to 2014                    96  100   98    96                    0     4
+half of it                                  42   48   80    32                   10    58
+a third of it                               18   10   65     7                   12    82
+no effect, all days as other days were       1    0   31     0                    1    99
+the source's 2.5 a trade, other days 0      35   13   77    11                   24    65
+the source's 2.5 a trade, other days -4.4  100   13  100    13                   86     1

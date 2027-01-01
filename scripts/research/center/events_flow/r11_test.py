@@ -104,3 +104,13 @@ def test_price_is_never_from_later_and_never_old():
 def test_closed_years_are_refused():
     with pytest.raises(ValueError):
         r11_bars.read_year("USDJPY", 2022)
+
+
+def test_ticks_give_the_spread_at_the_right_minute():
+    import r11_ticks
+
+    data = b"20140710 135930000,100.000,100.010,0\n20140710 205430000,101.000,101.030,0\n"
+    got = r11_ticks.spreads(r11_ticks.parse(data), CAL["2014-07-11":"2014-07-11"])
+    assert got["3:00"].iloc[0] == pytest.approx(1.0, abs=0.001)
+    assert got["9:55"].iloc[0] == pytest.approx(2.97, abs=0.01)
+    assert len(r11_ticks.months()) == 12
