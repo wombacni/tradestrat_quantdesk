@@ -10,6 +10,7 @@ source: Kang, Rouwenhorst, Tang, A Tale of Two Premiums, draft of December 2016 
 nearest:
 - x_futures_eight_signals
 - co18
+- P12
 new: The weekly CHANGE of positions, which the source finds to work against the level; the desk used only the level. Years 2015 to 2021 unread for it.
 data: ext/futures_proxies - positions with release day, prices of 22 goods by contract to March 2024. Learn October 1992 to 2014, left alone 2015 to 2021, 2022 on
   closed. By arithmetic from the source a ratio of 0.8 before and about 0.5 after cost, seen on seven years in 40 of 100 cases. First odds 1 in 5.

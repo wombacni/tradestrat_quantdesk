@@ -40,7 +40,7 @@ def test_one_year_of_each_pair_and_no_unit_twice():
 
 @pytest.mark.parametrize("good", WITHHELD)
 def test_withheld_goods_have_no_door(good):
-    for way in (door.curve, door.returns, door.positions):
+    for way in (door.curve, door.returns, door.positions, door.finer):
         with pytest.raises(door.Closed):
             way(good)
 

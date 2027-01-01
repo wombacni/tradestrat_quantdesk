@@ -85,3 +85,17 @@ def positions(good: str) -> pd.DataFrame:
         c[(c.market_code == k) & (c.report_date < end)] for k, end in zip(codes, ends, strict=True)
     ]
     return pd.concat(parts).set_index("report_date").sort_index()
+
+
+@cache
+def finer(good: str) -> pd.DataFrame:
+    """Report by class since June 2006 (producers, banks, funds), same goods and last day."""
+    if GOODS[good]["unit"] not in HALVES["units_learning"]:
+        raise Closed(f"{good} is withheld")
+    codes = GOODS[good]["codes"]
+    c = pd.read_parquet(
+        _clean("cot_disaggregated"), filters=[("market_code", "in", codes)]
+    ).reset_index()
+    c["report_date"], c["available"] = pd.to_datetime(c.report_date), pd.to_datetime(c.available)
+    c = c[(c.report_date <= LAST) & (c.available <= LAST) & (c.market_code == codes[-1])]
+    return c.set_index("report_date").sort_index()
