@@ -1,0 +1,135 @@
+masters-r11, counts after the skeptic's repairs, 1 January 2027. No mean lead in here.
+kinds judged together 29 | blocks of four weeks 235
+luck: best of all kinds, worse of two yardsticks, t: middle 1.45 | one draw in ten above 2.23
+luck: spread of t over kinds: middle 0.87 | one in ten above 1.06
+luck: rank link first to second half: one in ten above 0.27
+luck: best lead in points a year, middle 2.1 | draws in which a kind passes all conditions, of 100 2.8 | without the t line 35.7
+                                              err  visible  pass_at_2  pass_at_3  pass_at_4  left_narrow  left_wide  err_5y  judge_sees_2  judge_sees_4
+bonds picked by a rule or a manager          2.01     6.72        1.0        5.0       14.0         0.13       0.01    3.38          15.0          32.0
+both sides of shares                         1.04     3.49       20.0       55.0       85.0        -0.01      -0.06    1.61          34.0          80.0
+bought with a floor                          1.24     4.15       13.0       38.0       68.0        -0.03      -0.05    1.39          42.0          89.0
+buyback                                      1.53     5.11        6.0       20.0       43.0         0.03      -0.00    1.93          27.0          66.0
+currency carry and baskets                   0.87     2.90       31.0       74.0       96.0         0.01      -0.01    1.50          38.0          85.0
+dividend growers                             1.08     3.61       12.0       44.0       80.0         0.01      -0.02    1.95          27.0          66.0
+equal stakes                                 0.90     3.02       24.0       67.0       94.0         0.03       0.01    1.57          35.0          82.0
+fixed mixes and equal risk                   0.95     3.17       25.0       64.0       93.0         0.05       0.03    1.60          35.0          81.0
+followed insiders, gurus and spin-offs       1.32     4.41       10.0       29.0       60.0         0.02      -0.04    1.89          28.0          68.0
+good conscience                              1.67     5.59        6.0       18.0       38.0         0.03       0.01    2.88          17.0          40.0
+growth                                       0.83     2.77       33.0       79.0       98.0         0.00      -0.03    1.57          35.0          81.0
+hedge fund copies and mixes of alternatives  0.93     3.10       23.0       66.0       92.0         0.03      -0.02    1.45          40.0          87.0
+high dividend                                1.00     3.35       18.0       56.0       87.0         0.02      -0.01    1.88          28.0          68.0
+high income outside shares                   3.54    11.84        1.0        3.0        5.0         0.18       0.07    6.08           9.0          16.0
+low swing                                    0.97     3.25       22.0       61.0       91.0         0.02      -0.03    1.41          41.0          88.0
+merger                                       1.30     4.36       12.0       36.0       65.0         0.04       0.02    1.88          28.0          68.0
+momentum                                     1.03     3.44       19.0       55.0       87.0         0.01      -0.05    1.89          28.0          68.0
+options sold for income                      1.62     5.42        6.0       18.0       38.0        -0.02      -0.09    2.48          20.0          49.0
+picked by a manager                          0.94     3.14       24.0       64.0       92.0        -0.01      -0.04    1.55          36.0          82.0
+quality and moat                             1.02     3.42       19.0       55.0       86.0        -0.00      -0.05    1.77          30.0          73.0
+raw material futures, smarter roll           3.59    11.99        1.0        1.0        4.0         0.06      -0.04    5.98           9.0          16.0
+several factors at once, scored by computer  0.79     2.63       33.0       81.0       97.0         0.03      -0.01    1.45          40.0          87.0
+shares protected against the currency        1.37     4.59        9.0       29.0       56.0        -0.03      -0.07    2.00          26.0          64.0
+themes of nature and new energy              2.37     7.90        2.0        6.0       14.0         0.03      -0.05    4.11          12.0          25.0
+themes of people and habits                  2.38     7.94        3.0        7.0       15.0         0.01      -0.06    4.02          13.0          26.0
+themes of technology                         1.78     5.95        4.0       12.0       28.0        -0.02      -0.05    3.38          15.0          32.0
+trend filter and rotation                    1.27     4.23       11.0       35.0       66.0        -0.05      -0.11    2.13          24.0          59.0
+value                                        1.00     3.32       17.0       53.0       87.0         0.02      -0.00    1.89          28.0          68.0
+weighted by size of business                 1.07     3.57       16.0       49.0       82.0         0.02      -0.01    1.86          28.0          69.0
+middle of kinds: err 1.08 visible 3.6 {'pass_at_2': 13.0, 'pass_at_3': 44.0, 'pass_at_4': 80.0, 'judge_sees_2': 28.0, 'judge_sees_4': 68.0}
+if true leads were dealt with mean -0.75, scatter 0.5: a kind passes in 1 of 100; truth of those passing, middle -0.2 | spread seen in 32 | link seen in 21
+if true leads were dealt with mean -0.75, scatter 1.0: a kind passes in 9 of 100; truth of those passing, middle 1.4 | spread seen in 85 | link seen in 55
+if true leads were dealt with mean -0.75, scatter 1.5: a kind passes in 38 of 100; truth of those passing, middle 2.2 | spread seen in 99 | link seen in 86
+if true leads were dealt with mean -0.75, scatter 2.0: a kind passes in 65 of 100; truth of those passing, middle 2.9 | spread seen in 100 | link seen in 97
+if true leads were dealt with mean 0, scatter 1.5: a kind passes in 65 of 100; truth of those passing, middle 2.5 | spread seen in 99 | link seen in 85
+planted 0, everybody flattered by 0: planted kinds passing 0 of 100 | some kind without a lead passes in 0.7 of 100 draws | alarm 0
+planted 0, everybody flattered by 0.5: planted kinds passing 0 of 100 | some kind without a lead passes in 1.0 of 100 draws | alarm 1
+planted 0, everybody flattered by 1.0: planted kinds passing 0 of 100 | some kind without a lead passes in 1.0 of 100 draws | alarm 21
+planted 0, everybody flattered by 2.0: planted kinds passing 0 of 100 | some kind without a lead passes in 0.0 of 100 draws | alarm 96
+planted 3, everybody flattered by 0: planted kinds passing 39 of 100 | some kind without a lead passes in 0.7 of 100 draws | alarm 0
+planted 4, everybody flattered by 0: planted kinds passing 64 of 100 | some kind without a lead passes in 0.7 of 100 draws | alarm 0
+planted 4, everybody flattered by 1.0: planted kinds passing 54 of 100 | some kind without a lead passes in 1.0 of 100 draws | alarm 21
+
+                                             funds  closed  before2009  2009-14  2015-18  2019-21  mid_life_years
+kind                                                                                                             
+P bonds plain                                  491     128          66      181      120      124             4.6
+P country or region plain                      323     124         111      116       67       29             6.8
+P currency                                      28      18          21        3        3        1             7.7
+P inverse                                       27       9          10       13        2        2            11.8
+P levered                                      419     232         108      167       84       60             5.2
+P raw materials plain                          179      80          67       67       31       14             7.9
+P sector plain                                 307     109         126      100       51       30             7.8
+P size or whole market plain                   163      52          47       38       33       45             3.6
+P volatility long                               15      11           0       12        3        0             1.3
+U unsorted                                     147      69          21       31       43       52             1.8
+bonds picked by a rule or a manager            112      30           8       29       48       27             3.7
+both sides of shares                            25      15           1       16        5        3             5.3
+bought with a floor                            177       5           1        2       13      161             1.2
+buyback                                          8       2           1        3        4        0             6.7
+currency carry and baskets                      15       4           4        4        2        5             4.0
+dividend growers                                30       3           5       10       11        4             6.6
+equal stakes                                    33       9          13       12        6        2             9.8
+fixed mixes and equal risk                      49      21          16       12       11       10             5.7
+followed insiders, gurus and spin-offs          20      10           2        7        7        4             3.1
+futures trend                                    7       3           0        2        2        3             2.5
+good conscience                                107      11           5       10       38       54             1.7
+growth                                          69      17          25       19        6       19             4.5
+hedge fund copies and mixes of alternatives     22       7           1        9        8        4             4.8
+high dividend                                  138      27          28       30       53       27             5.6
+high income outside shares                      86      32           7       39       24       16             5.1
+high swing and high beta                         3       2           0        3        0        0             1.4
+low swing                                       53      17           0       26       17       10             5.2
+merger                                          10       4           0        4        3        3             3.4
+momentum                                        53       8          17        9       19        8             6.1
+new listings and blank cheques                   6       0           0        1        0        5             1.0
+options sold for income                         19       5           3        9        3        4             5.9
+picked by a manager                            100      36           8       23       37       32             2.9
+quality and moat                                42       8           5        7       20       10             4.0
+raw material futures, smarter roll              34      15          12        4       12        6             4.8
+several factors at once, scored by computer    307     106          40       66      119       82             3.9
+shares protected against the currency           89      62           1       28       57        3             3.9
+themes of nature and new energy                 53      14          24        8        7       14             4.9
+themes of people and habits                     74      44          21        9       23       21             1.6
+themes of technology                           169      22          21       15       45       88             2.2
+trend filter and rotation                      119      39           5       22       40       52             2.7
+value                                           63      18          29       17        7       10             9.2
+volatility sold                                 15      13           0       13        1        1             1.0
+weighted by size of business                    51      26          24        8       13        6             3.3
+all 4257 judged side 2158 plain or product 1952 unsorted 147
+                                                   from          to years funds_mid swing_narrow err_narrow swing_wide err_wide
+P bonds plain                                2004-01-02  2021-12-31  18.0       166          2.5        0.6        2.2     0.52
+growth                                       2004-01-02  2021-12-31  18.0        32          3.5       0.83        2.9     0.69
+value                                        2004-01-02  2021-12-31  18.0        32          4.2       0.99        2.6     0.61
+P sector plain                               2004-01-02  2021-12-31  18.0       152          2.9       0.68        2.5     0.59
+P size or whole market plain                 2004-01-02  2021-12-31  18.0        53          2.2       0.52        2.2     0.52
+themes of technology                         2004-01-02  2021-12-31  18.0        20          7.6       1.78        6.3      1.5
+P country or region plain                    2004-01-02  2021-12-31  18.0       149          2.7       0.64        3.0      0.7
+high dividend                                2004-05-28  2021-12-31  17.6        40          4.2        1.0        3.2     0.75
+P raw materials plain                        2005-01-07  2021-12-31  17.0        99         12.7       3.08        6.4     1.56
+several factors at once, scored by computer  2005-02-25  2021-12-31  16.9        61          3.2       0.78        3.2     0.79
+momentum                                     2005-04-01  2021-12-31  16.8        20          4.2       1.02        4.2     1.03
+dividend growers                             2005-10-14  2021-12-31  16.2        10          4.4       1.08        3.3     0.83
+weighted by size of business                 2006-10-20  2021-12-31  15.2        19          4.2       1.07        3.5     0.89
+themes of nature and new energy              2006-11-17  2021-12-31  15.1        25          9.2       2.36        8.5     2.19
+equal stakes                                 2006-12-08  2021-12-31  15.1        20          3.5       0.91        2.6     0.67
+U unsorted                                   2007-01-19  2021-12-31  15.0        25          5.8       1.49        4.8     1.25
+quality and moat                             2007-02-09  2021-12-31  14.9        10          3.9        1.0        3.9     1.02
+currency carry and baskets                   2007-03-30  2021-12-31  14.8         6          2.9       0.77        3.3     0.87
+good conscience                              2007-03-30  2021-12-31  14.8         7          6.1       1.59        6.4     1.68
+high income outside shares                   2007-04-27  2021-12-31  14.7        39         13.6       3.55       10.8     2.82
+themes of people and habits                  2007-05-04  2021-12-31  14.4         6          8.5       2.23        9.3     2.45
+fixed mixes and equal risk                   2007-11-16  2021-12-31  14.1        18          3.6       0.95        2.9     0.78
+bonds picked by a rule or a manager          2007-11-23  2021-12-31  14.1        30          7.5       2.01        4.1      1.1
+trend filter and rotation                    2007-11-23  2021-12-31  14.1        18          4.4       1.17        4.8     1.26
+raw material futures, smarter roll           2008-02-22  2021-12-31  13.9        14         13.4       3.58        6.9     1.86
+picked by a manager                          2008-05-09  2021-12-31  13.7        25          3.5       0.94        3.4     0.92
+hedge fund copies and mixes of alternatives  2009-11-27  2021-12-31  12.1        10          3.2       0.91        3.2     0.93
+both sides of shares                         2010-03-19  2021-12-31  11.8        11          3.5       1.03        3.6     1.04
+options sold for income                      2008-10-24  2021-12-31  11.7        11          5.5       1.62        5.0     1.48
+shares protected against the currency        2011-06-10  2021-12-31  10.6        31          4.4       1.35        4.5     1.37
+merger                                       2011-04-08  2021-12-31  10.5         4          4.5       1.39        4.6     1.41
+low swing                                    2011-07-01  2021-12-31  10.5        26          3.1       0.97        2.2     0.67
+followed insiders, gurus and spin-offs       2011-11-04  2021-12-31  10.2         8          3.5       1.09        4.2     1.32
+buyback                                      2014-01-03  2021-12-31   8.0         6          4.3       1.52        3.3     1.18
+volatility sold                              2010-12-31  2018-12-21   8.0         5         34.8      12.31       37.1    13.13
+bought with a floor                          2015-10-09  2021-12-31   6.2        12          2.9       1.14        3.1     1.24
+futures trend                                2018-01-05  2021-12-31   4.0         4          5.3       2.64        5.7     2.83
+new listings and blank cheques               2021-01-15  2021-12-31   1.0         6          7.0       7.03       10.6    10.69

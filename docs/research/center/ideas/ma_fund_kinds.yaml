@@ -1,0 +1,23 @@
+id: ma_fund_kinds
+department: masters
+title: Which kinds of strategy have beaten their plain substitute as funds run with real money
+thesis: >-
+  A listed fund is a strategy with money, costs and a launch date. Sorted into 29 kinds by name alone, each kind is measured by the average lead of all its funds, closed ones to their last day, over a mix of plain
+  funds known beforehand. At most two kinds that lead in both halves of their life and beyond the best of 29 coin tossers are followed up: hold the fund, or build it at home.
+who_pays: >-
+  Differs by kind and is asked only for a kind that passes. On average nobody pays: the whole group of special funds lost 0.7 to 1 point a year in the literature.
+source: >-
+  Blitz and Vidojevic 2021, The Performance of Exchange-Traded Funds, Journal of Alternative Investments, robeco.com, read to the results by kind; Huang, Song, Xiang, The Smart Beta Mirage, JFQA, search summary only;
+  Ben-David and others 2023, Competition for Attention in the ETF Space, figures as in models-r08.
+nearest: [x_buy_write_funds, ml_fund_wide_rank, ma_cheap_winners_fund]
+new: >-
+  The fund as evidence of its kind, not as a thing to trade: no entry asks whether a kind has beaten its substitute with real money. Years 2018 to 2021, both halves, and about two dozen kinds are not in the literature read.
+data: >-
+  ext/sharadar funds to 31 December 2021, 1,969 funds in 29 kinds (527 closed). Smallest lead a kind can show among 29: 3.6 points a year for the middle kind, 2.6 for the best measured, above 5 for themes, income and raw materials.
+  2022 to 2026 would show a true lead of 2 points in 28 of 100 cases, 4 points in 68.
+status: approved
+decision: >-
+  Head, 1 January 2027: approved for the one run to the end of 2021, rule as on the round page (2.5 errors, 2 points over the life, 1 in each half instead of the 2 of my order, which would drop good kinds; yardstick of the first 26 weeks from their own swings, averages out).
+  The years 2022 to 2026 open only when they can show half of the lead seen in 50 of 100 cases; a kind that passes below that is reported as found and not judged.
+kb:
+date: 2027-01-01

@@ -515,5 +515,5 @@ rounds:
   closed: '2027-01-01T10:26:37+00:00'
 - id: masters-r11
   department: masters
-  stage: scouting
+  stage: testing
   started: '2027-01-01T10:27:25+00:00'
