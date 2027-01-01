@@ -254,6 +254,7 @@ Nobody gives investment advice; a `promising` result is a finding about past dat
 | Claude app | everything in full; **only here** are the start, stop or change of a depot, money and deletions confirmed | the head |
 
 - **Program:** `tg.py` in `~/Library/Application Support/quantdesk/telegram/` on the owner's laptop, never in this repository: `send` (private chat), `team <momentum, masters, crypto, events_flow, cross_asset, models>`, `group` (the head in the group), `teams` (who exists), `listen <minutes>` (ends when he writes, also when he answers a team in the group). Text comes from standard input.
+- **A question in the group is always answered in the group:** by the department he names or whose message he answers, else by the head. `listen` shows the number of his message and whom he means; `team <department> <number>` and `group <number>` answer it.
 - **Agents do not write there themselves.** They hand in to the head; he sends. So nothing leaves that he has not read.
 - **Keys** lie in two files beside the program (mode 600). They are never printed, copied or committed, and neither are the names of the bots, since this repository is public.
 - **Only the owner counts.** Messages of others are dropped, and the program sends nothing into the group while somebody unknown is in it. New bots and the group itself can be made by him alone (Telegram's rule).
