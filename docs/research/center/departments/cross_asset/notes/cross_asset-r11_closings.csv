@@ -1,0 +1,90 @@
+id,closed_by,returns_read,reason,chain_open
+ca_bond_sales,source,0,"one to two points a year, literature finds nothing after auctions abroad",1
+ca_bonds_month_end,cost,0,neutral form 0.44 where 0.7 is needed; the days themselves known from tsy_eom,0
+ca_class_pairs,count,0,"14 to 25 pairs a year, tested once before in pairs_range",0
+ca_coin_shares_gap,count,0,"a handful of shares, dead miners missing",1
+ca_fall_without_news,count,1,"half of the cases in one year, 1 in 30; the fall without news itself unproven; one look at falls is on record",1
+ca_float_growth,source,0,"falls with cr_dilution: size too small, 180 GB to read",1
+ca_forced_leverage_payback,source,0,the sources expect nothing,1
+ca_foreign_night,source,0,no source gives a size,1
+ca_gambler_index,count,0,the years at hand cannot decide it,1
+ca_money_of_winners,repeat,0,"closed with ma_gmx_follow, same reason tested there",0
+ca_night_bids,count,0,three documented events,1
+ca_perp_carry_home,cost,0,about a T-bill on all the money,0
+ca_slow_links,source,0,"five forms, gone after publication by the sources",1
+ca_spac_trust,data,0,"trust money and deadline not in the store, one wave of cases",1
+ca_stacked_book,cost,0,"1.7 points a year at most, all from borrowed positions",0
+ca_tax_sales,count,0,"sales measured, 5% of a day's trade; a third of the days right; price never looked at",1
+ca_weekend_giveback,cost,0,"0.47 to 0.51% a round trip; no gain looked at, all weekends unread",1
+cr_america_refined,look,1,"weaker than the unchanged rule on the read years, no unread sample",0
+cr_climax_short,cost,1,36 bp a case on record against 29 of cost; 7 in 100,1
+cr_crowd_heads,count,0,"427 days, 32 in 100; measure called sound and new",1
+cr_delisting_short,count,0,claim cannot be told from falls that go on,1
+cr_dilution,count,0,supply steps are mostly no releases; 20 in 100,1
+cr_gap_crowd,source,0,"size unknown, no source",1
+cr_patient_day_rank,cost,0,gate of 4.3 bp a trade missed at 4.5,1
+cr_perp_share,other,0,no forced payer named,1
+cr_rise_turns,source,0,"most evidence has the other sign, size guessed",1
+cr_trend_held_size,other,1,premise does not hold in own data,0
+cr_two_venues,cost,0,gap that can be held is worth a T-bill,1
+ef_big_holder_sale,count,0,"38 clean cases, no size",1
+ef_close_late_fall,cost,0,10 bp against 7 to 9 of cost,1
+ef_close_leavers,cost,0,"2.6% a year at the seller's own figure, 1.1 at half",1
+ef_deal_wave,source,0,"source itself not significant, 30 in 100",1
+ef_deposit_event,count,0,ceiling 0.52% against 0.55; hangs on an assumption that half is sold before,1
+ef_expiry_run,other,0,"shown beside ef_expiry_turn, decides nothing",0
+ef_five_dollar_line,count,0,"24 in 100, a third of the cases in one month",1
+ef_halt_small,data,0,"bars of 4,000 names missing; spread 1.9%",1
+ef_lockup_short,cost,0,spread and loan eat what newer studies find; terms missing,1
+ef_new_holders,count,0,"36 in 100 at the assumed size, 12 at half",1
+ef_new_listing_index_buy,count,0,"23 dates, one study finds nothing clear",1
+ef_night_winners,cost,0,2 to 4 bp against 4 of cost; night against day is on record,0
+ef_october_losers,count,0,one trade a year,1
+ef_resting_bid,source,0,published: bids are filled when it is bad to be filled,1
+ef_spinoff_hold,count,0,"132 cases, 26 in 100; 44 with forced selling",1
+ma_evening_results,repeat,1,"measured before, the gain sat where no quote stood",0
+ma_event_favourites,data,0,terms of the market to be accepted by the owner,1
+ma_famous_new_buys,count,0,"24 in 100, five persons",1
+ma_futures_own_step,count,0,13 to 27 in 100,1
+ma_futures_trend_step,count,0,31 to 35 in 100 where 60 was asked; no return computed,1
+ma_gmx_against,source,0,losers lose fees nobody can collect,0
+ma_grades_and_metals,count,0,"too few cases, one market missing",1
+ma_hl_follow,repeat,0,closed with ma_gmx_follow; not tested on its own exchange,1
+ma_last_weeks_long,other,0,a private account must leave the near month before,1
+ma_margin_beyond_curve,look,1,later months already show the closing,0
+ma_near_far_store,cost,0,"half a point a year fully paid, near a closed line",0
+ma_night_and_band,cost,0,3.5 to 5% of cost a year,0
+ma_patent_appeals,count,0,"63 decisions a year, 16 to 25 in 100",1
+ma_peers_at_close,look,1,gain gone by 2021 in saved rows,0
+ma_results_small,cost,0,nothing left at half the published size,1
+ma_reverse_crush,data,0,matched months on 37 of 100 days only,1
+ma_russell_additions,count,0,five dates,1
+ma_software_holes,count,0,19 of 26 cases were public before the register,1
+ma_step_trial_shares,other,0,"tests only the reason, no rule to hold",1
+ml_band_or_learned_cost,count,0,"0.1 to 0.3 expected, 0.7 needed",1
+ml_coin_day_rank,cost,1,"edge 1.2 to 1.96 times its cost, two asked",1
+ml_coin_week_rank_elsewhere,data,0,one coin a day where twenty are needed,1
+ml_decay_weighted_speeds,owner,0,"futures trend book closed by the owner; 0.05 expected, 0.12 needed",1
+ml_fund_wide_rank,cost,0,"needs 5.2 points before cost, sources promise 1 to 2",1
+ml_risk_settings,count,0,difference below what the sample sees,0
+ml_small_occasions,cost,1,loses 0.8 points a year at half the saved size,0
+ml_smid_rank_ls,cost,1,23 bp a week against 42 of cost,0
+ml_thin_waiting_bid,cost,0,nothing left at half size; best form not testable on daily bars,1
+ml_two_clocks,cost,0,0.9 points a year; 25 to 39 in 100,1
+ml_us_busy_month,data,0,shares outstanding missing; 20 in 100,1
+ml_us_long_rank,source,0,even at the source's size only level with SPY,1
+ml_us_neutral_rank,count,0,"0.47 at best, 16 in 100",1
+mo_country_year,source,0,"two estimates not told from zero, half the power",1
+mo_even_beta,repeat,0,no payer; near a sizing that failed five times,0
+mo_forced_close,look,1,gate mo_semis_close found no push by size,0
+mo_forced_close_payback,count,0,"146 days, 95 bp needed",1
+mo_industry_links,count,0,can be judged on 1927 to 1959 only,1
+mo_late_order,count,0,"26 days, 49 bp needed",1
+mo_midcap_winners,count,0,"25 in 100, 12 at half",1
+mo_results_auction_long,look,1,8 bp before cost at 9:31,0
+mo_sectors_abroad,count,0,eleven sectors cannot answer it,1
+mo_sectors_after_2000,other,0,"asks whether an effect lives, no form to buy",1
+mo_small_leaders,count,0,9 to 24 in 100,1
+mo_wiki_coins,source,0,"no size, nearest study has the other sign; 11 in 100",1
+mo_wiki_shares,cost,0,0.2% a year after cost; 6 in 100,1
+mo_winners_not_january,cost,0,a point a year on a book not shown to lead,0

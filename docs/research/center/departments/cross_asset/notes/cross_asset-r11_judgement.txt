@@ -1,0 +1,41 @@
+59 rows, 15 families; held (t of the later lead at least 1): 15, by luck alone 9; mean later t -0.05, spread 1.52
+
+== card: link -0.08, 90 of 100 from -0.29 to 0.17, above 30 of 100 shuffles; place of the held 0.49, of the fallen 0.52
+   without one family: least -0.16 (without share strength), most -0.02 (without results)
+   without one market: least -0.13 (without coins), most 0.05 (without funds and indices)
+   cost_share (expected -): link -0.24 on 59 rows
+   bets_a_year (expected +): link -0.20 on 58 rows
+   years_published (expected -): link 0.02 on 58 rows
+   forced_payer (expected +): link 0.01 on 59 rows
+   wall (expected +): link -0.30 on 59 rows
+
+== work: link -0.17, 90 of 100 from -0.41 to 0.10, above 12 of 100 shuffles; place of the held 0.41, of the fallen 0.54
+   without one family: least -0.27 (without calendar), most -0.10 (without learned on shares)
+   without one market: least -0.18 (without Europe), most -0.09 (without US shares)
+   foundation (expected +): link -0.20 on 59 rows
+   links (expected +): link -0.14 on 59 rows
+   forms_tried (expected -): link 0.04 on 59 rows
+   long_search (expected -): link -0.02 on 59 rows
+
+== first: link 0.24, 90 of 100 from 0.05 to 0.39, above 96 of 100 shuffles; place of the held 0.60, of the fallen 0.48
+   without one family: least 0.20 (without learned on shares), most 0.31 (without fear gauge)
+   without one market: least 0.18 (without currencies and futures), most 0.25 (without Europe)
+   t_first (expected +): link 0.24 on 59 rows
+
+not scored, one by one (one in twenty looks good by luck):
+   holding_days: 0.01 on 58 rows, above 53 of 100 shuffles
+   breadth: -0.19 on 59 rows, above 11 of 100 shuffles
+   cases: 0.02 on 59 rows, above 57 of 100 shuffles
+   ratio_first: 0.22 on 59 rows, above 93 of 100 shuffles
+   years_first: 0.22 on 59 rows, above 90 of 100 shuffles
+   best_year: -0.28 on 45 rows, above 4 of 100 shuffles
+   neutral: -0.16 on 59 rows, above 18 of 100 shuffles
+   first_odds: 0.63 on 34 rows, above 100 of 100 shuffles
+   days_worked: -0.11 on 59 rows, above 20 of 100 shuffles
+
+by market:
+   Europe: mean later t -0.39, 2 rows, 0 held
+   US shares: mean later t -0.59, 25 rows, 3 held
+   coins: mean later t -0.15, 11 rows, 3 held
+   currencies and futures: mean later t 2.56, 2 rows, 2 held
+   funds and indices: mean later t 0.48, 19 rows, 7 held

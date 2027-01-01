@@ -542,3 +542,29 @@ rounds:
     account 1,000 to 4,000 dollars a year; none passes with the data at hand, sec.gov and Hong Kong are the owner''s
     to open.'
   closed: '2027-01-01T14:37:13+00:00'
+- id: crypto-r12
+  department: crypto
+  stage: closed
+  started: '2027-01-01T14:46:41+00:00'
+  outcome: useful_negative
+  feedback: 'The hours in which a coin made its gain show no group of buyers: American hours hold place 15 of 24
+    in 2021 and 2022, and since 2023 the split of one week says nothing about the next; closed before any return
+    was read.'
+  closed: '2027-01-01T14:54:42+00:00'
+- id: cross_asset-r11
+  department: cross_asset
+  stage: closed
+  started: '2027-01-01T15:35:25+00:00'
+  outcome: useful_negative
+  feedback: On 59 rules of our own nothing on the idea card and nothing in the way of working told the 15 that held
+    from the 44 that fell; a strong first figure is a hint; whether slower work holds better cannot be answered
+    yet.
+  closed: '2027-01-01T16:32:51+00:00'
+- id: momentum-r12
+  department: momentum
+  stage: scouting
+  started: '2027-01-01T15:35:25+00:00'
+- id: masters-r12
+  department: masters
+  stage: scouting
+  started: '2027-01-01T16:33:25+00:00'

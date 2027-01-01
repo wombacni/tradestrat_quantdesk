@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**Round `crypto-r12`: broken before any return, 1 January 2027; waits for the head's word at the ideas gate. Nobody runs, nothing was loaded.** Page `rounds/crypto-r12.md` ("Result of the breaking question"). Lead's advice: reject `cr_whose_hours`, close the round.
+Split of a week's gain by the hours in which it was made: lasts to the next week in 2021 and 2022 (0.058), not in 2023 and 2024 (0.000); America is place 15 of 24 windows where 6 was needed. New as a signal, but there is no American group in it. The week after is unread for it in all years.
+Files: notes `crypto-r12_split.txt`, `_after.txt`; code `r12_signal.py`, `r12_split.py`, `r12_after.py`, `test_r12_signal.py` (8 tests); card, draft `entries/cr_whose_hours.yaml`; three rows in `trials.csv`; store `nl_results/center/crypto/r12/panel` (daily panel cut from the tables to 2024, rebuilt in a minute by `neutral/crypto_panel.py`).
+Trap: `nl_results/coin_neutral/panel/h00` runs to December 2026. Always cut it, or use the panel of r12.
+Open for the head: card's status, entry, feedback. If he wants the look all the same: plan, lines, program on made-up data and skeptic are not written.
+
 **Round `crypto-r11`: bill done, 1 January 2027; dead by the head's line 1, waits for his word at the ideas gate. Nobody runs, nothing is loaded.** Page `rounds/crypto-r11.md` ("Result of the bill"). Lead's advice: reject `cr_weekend_twins`, close the round.
 Three of twelve pairs pass where four were needed (lira, Mexican and Colombian peso); at a fee of 0.15% for both ways the lines would be met, carried by 2021 and by two tiny pairs of 2024. Whether gaps close on Monday is unread in all years; 2025 and 2026 are not loaded.
 Files: notes `crypto-r11_bill.txt`, `_beside.txt`, `_after.txt`, `_quality.txt`; code `r11_load.py`, `r11_bill.py`, `r11_beside.py`, `r11_after.py`, `r11_quality.py`, `test_r11_bill.py` (7 tests); card, request, draft `entries/cr_weekend_twins.yaml`; sheet `next-level/data/cr_weekend_twins.md`; three rows in `trials.csv`; store `ext/cr_weekend_twins` (593 files, 0.65 GB), `nl_results/center/crypto/r11/`.
@@ -67,6 +73,7 @@ By section 6a of the plan the read is therefore ordered, although the figures of
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead (r12): papers read, hours, signal, sign and lines written, breaking question run once, dead by line 2; one explaining run; card, entry, report to the head.
 - 31 Dec 2026, lead (r09): plan attacked and mended twice, frozen, look run once, recomputed blind, attacked, both forms dropped, entry drafted, round handed in.
 - 31 Dec 2026, lead (r09): files loaded and checked, rate known ahead, cost and bill measured, recomputed, two faults mended, report to the head.
 - 31 Dec 2026, lead (r09): page opened, one scout, stamps counted, scatter without a sign, data request approved, download begun.

@@ -1,0 +1,8 @@
+1 eight hours by lot, 2021-22: 5th +0.006, middle +0.022, 95th +0.036; America +0.058, above it 0 of 100
+1 eight hours by lot, 2023-24: 5th -0.004, middle +0.009, 95th +0.023; America +0.000, above it 88 of 100
+2 the signal by a second way, from the raw table
+  2021-03-17: coins 79 of 79, largest difference 1.15e-14
+  2021-11-10: coins 122 of 122, largest difference 2.34e-14
+  2022-10-05: coins 135 of 135, largest difference 3.90e-14
+  2023-07-19: coins 169 of 169, largest difference 4.76e-14
+  2024-12-11: coins 286 of 286, largest difference 5.50e-14

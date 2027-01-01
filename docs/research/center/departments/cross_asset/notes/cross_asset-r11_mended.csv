@@ -1,0 +1,128 @@
+row,column,old,new,why
+few_strong_shares,t_later,0.8789,0.873,mom_div: saved alpha t 0.56 in place of the rounded 0.6
+few_strong_shares,ratio_later,0.3899,0.3873,mom_div: saved alpha t 0.56 in place of the rounded 0.6
+few_strong_shares,form_t_later,printed alpha t / printed t,printed alpha t,mom_div: saved alpha t 0.56 in place of the rounded 0.6
+few_strong_shares,source_file,history/snapshots/local-2026-12-22/mom_rot_sp500/summary.json: holdout / history/snapshots/local-2026-12-22/mom_rot_ndx100/summary.json: holdout / history/snapshots/local-2026-12-23/mom_fill/summary.json: holdout / docs/research/next-level/results/mom_div/RESULT.md:20 / history/snapshots/local-2026-12-23/ndx_leaders/summary.json: holdout / history/snapshots/local-2026-12-29/best_stock/summary.json: holdout,history/snapshots/local-2026-12-22/mom_rot_sp500/summary.json: holdout / history/snapshots/local-2026-12-22/mom_rot_ndx100/summary.json: holdout / history/snapshots/local-2026-12-23/mom_fill/summary.json: holdout / docs/research/next-level/results/mom_div/RESULT.md:20 and nl_results/mom_div/locked/stats.json: alpha.grid_average.ew / history/snapshots/local-2026-12-23/ndx_leaders/summary.json: holdout / history/snapshots/local-2026-12-29/best_stock/summary.json: holdout,mom_div: saved alpha t 0.56 in place of the rounded 0.6
+ath_trend,links,0,1,random entries with the same exit as control
+ath_trend,basis,"payer: holders who sell at the old high; two papers read in full, none against","payer: holders who sell at the old high; two papers read in full, none against; links: random entries with the same exit as control",says what the mended cells rest on
+tech_momentum,basis,foundation doubtful: plan points to an evidence file without saying what was read,"foundation doubtful: plan points to an evidence file without saying what was read; the plan counts the weaker of two yardsticks, like shares with 0.26, printed for the first years only, so SPY on both sides",says what the mended cells rest on
+tech_momentum,yardstick,SPY,"SPY; like shares, the weaker of two in the first years, not printed for the later ones",text of the form or source only
+xs_premia,t_first,-2.246,-2.41,printed t of the mean above T-bills on both sides
+xs_premia,ratio_first,-0.7105,-0.7623,printed t of the mean above T-bills on both sides
+xs_premia,form_t_first,ratio x root years,printed t above T-bills,printed t of the mean above T-bills on both sides
+xs_premia,basis,wall: short sale of funds hard to borrow,"wall: short sale of funds hard to borrow; t_first: printed t of the mean above T-bills -2.41, saved figures of the run (nl_results/xs_premia/dev_*/dev.json)",says what the mended cells rest on
+xs_premia,t_later,-1.172,-1.147,printed t of the mean above T-bills on both sides
+xs_premia,ratio_later,-0.4154,-0.4067,printed t of the mean above T-bills on both sides
+xs_premia,lead_later,-1.098,-1.1,printed t of the mean above T-bills on both sides
+xs_premia,form_t_later,ratio x root years,printed t,printed t of the mean above T-bills on both sides
+xs_premia,source_file,history/snapshots/local-2026-12-28/xs_premia/summary.json: holdout,"saved figures of the read, nl_results/xs_premia/read_*/locked.json: path.t_mean_excess",printed t of the mean above T-bills on both sides
+earn_reaction,first_odds,0.2,0.25,"the later form's odds are against its parent's fill, not its yardstick"
+earn_reaction,basis,"earn_reaction: payer: slow holders and funds too large for the share; cases: weeks, an estimate; earn_react_intraday: events and weeks printed","earn_reaction: payer: slow holders and funds too large for the share; cases: weeks, an estimate; earn_react_intraday: events and weeks printed; odds: the 0.15 of the plan is against the parent's fill, so empty",says what the mended cells rest on
+results_short,t_first,1.79,2.084,"mean of both ways of counting, cases and days"
+results_short,ratio_first,0.8086,0.9415,"mean of both ways of counting, cases and days"
+results_short,links,0,1,control with light trading in the first look
+results_short,form_t_first,printed lead by days over its error,"printed lead over its error, mean of cases and days","mean of both ways of counting, cases and days"
+results_short,basis,"lead over like shares after cost 26.5 bp, error 14.8; payer: holders and funds who spread their orders","lead over like shares after cost 26.5 bp, error 14.8; payer: holders and funds who spread their orders; t_first: mean of both ways of counting, 32.1 over 13.5 and 26.5 over 14.8; links: control with light trading in the first look",says what the mended cells rest on
+results_short,t_later,-2.847,-2.692,"mean of both ways of counting, cases and days"
+results_short,ratio_later,-1.282,-1.212,"mean of both ways of counting, cases and days"
+eq_composite,form_t_later,printed t,printed alpha t,text of the form or source only
+orb_in_play,first_odds,0.25,,"the 0.25 is above zero, not against SPY"
+orb_in_play,links,0,1,names least in play as control
+orb_in_play,basis,abstract and extracted summaries,"abstract and extracted summaries; links: the names least in play as control; odds: the 0.25 of the plan is above zero and not against SPY, so empty",says what the mended cells rest on
+night_day,first_odds,0.1,,"the 0.10 is against the same names held all day, not QQQ"
+night_day,basis,"payer: buyers near the open, institutions that lean against; part picked on the first years","payer: buyers near the open, institutions that lean against; part picked on the first years; odds: the 0.10 of the plan is against the same names held all day, not against QQQ, so empty",says what the mended cells rest on
+index_reversal,basis,"meanrev_etf_opt: payer: growth of indexing only; meanrev_etf_opt_1540: as its sister; index_reversal_live: payer: index products and hedgers near the close, by habit as read strictly; reversal_open_funds: sources not reopened; members differ: forced_payer 0/0/1/1, foundation 0/0/1/0, long_search 1/1/0/0","meanrev_etf_opt: payer: growth of indexing only; meanrev_etf_opt_1540: as its sister; index_reversal_live: payer: index products and hedgers near the close, by habit as read strictly; reversal_open_funds: sources not reopened; links: 1,000 random placements as control; members differ: forced_payer 0/0/1/1, foundation 0/0/1/0, links 0/0/0/1, long_search 1/1/0/0",says what the mended cells rest on
+index_reversal,form_t_later,printed alpha t / printed t / derived from printed swing and slope,printed alpha t / derived from printed swing and slope,text of the form or source only
+xa_trend,t_first,0.51,1.26,"alpha t against the same mix held printed for the first years (1.26); later years: range of the difference, no t printed"
+xa_trend,ratio_first,0.1538,0.3799,"alpha t against the same mix held printed for the first years (1.26); later years: range of the difference, no t printed"
+xa_trend,form_t_first,difference of ratios over a quarter of its range,printed alpha t against the same mix held,"alpha t against the same mix held printed for the first years (1.26); later years: range of the difference, no t printed"
+xa_trend,basis,"yardstick: same mix always held, +0.12 (-0.36 to 0.58); payer: central banks and hedgers","yardstick: same mix always held, +0.12 (-0.36 to 0.58); payer: central banks and hedgers; t_first: alpha t 1.26 against the same mix held, result page line 39",says what the mended cells rest on
+xa_trend,source_file,docs/research/next-level/results/xa_trend/RESULT.md:19,docs/research/next-level/results/xa_trend/RESULT.md:19; the alpha t is printed for the first years only,"alpha t against the same mix held printed for the first years (1.26); later years: range of the difference, no t printed"
+ind_trend,t_first,1.23,1.86,alpha t against the same industries held printed on both sides
+ind_trend,ratio_first,0.2822,0.4267,alpha t against the same industries held printed on both sides
+ind_trend,form_t_first,difference of ratios over a quarter of its range,printed alpha t against the same industries held,alpha t against the same industries held printed on both sides
+ind_trend,basis,"yardstick: same industries always held, +0.16 (-0.10 to 0.42)","yardstick: same industries always held, +0.16 (-0.10 to 0.42); t_first: alpha t 1.86 against the same industries held, result page line 38",says what the mended cells rest on
+ind_trend,t_later,-0.5479,0.2396,alpha t against the same industries held printed on both sides
+ind_trend,ratio_later,-0.1959,0.08565,alpha t against the same industries held printed on both sides
+ind_trend,lead_later,-0.973,0.57,alpha t against the same industries held printed on both sides
+ind_trend,form_t_later,lead over a quarter of its range,printed alpha t,alpha t against the same industries held printed on both sides
+ind_trend,source_file,docs/research/next-level/results/ind_trend/RESULT.md:19,"saved figures of the read, nl_results/ind_trend/read_*/locked.json: alpha.B1",alpha t against the same industries held printed on both sides
+turning_point_lev,links,0,1,swing of the index by state measured by itself
+turning_point_lev,basis,definitions read in their sections,definitions read in their sections; links: swing of the index by state measured by itself,says what the mended cells rest on
+coin_trend_long,t_first,2.855,3.13,"crypto_trend: alpha t 3.2 against the coins held printed for the first years; later years: range, no t printed"
+coin_trend_long,ratio_first,1.01,1.107,"crypto_trend: alpha t 3.2 against the coins held printed for the first years; later years: range, no t printed"
+coin_trend_long,form_t_first,difference of ratios over a quarter of its range / printed alpha t against the same coins held,printed alpha t against the same coins held,"crypto_trend: alpha t 3.2 against the coins held printed for the first years; later years: range, no t printed"
+coin_trend_long,basis,"crypto_trend: yardstick: same coins held, +0.57 (0.12 to 0.98); payer: the late buyer, forced sales of levered holders; breadth reckoned from the share of time invested; crypto_trend_slow: as its parent, two fast channels dropped after the parent's read; members differ: long_search 0/1","crypto_trend: yardstick: same coins held, +0.57 (0.12 to 0.98); payer: the late buyer, forced sales of levered holders; breadth reckoned from the share of time invested; t_first: alpha t 3.2 against the same coins held, result page line 32; crypto_trend_slow: as its parent, two fast channels dropped after the parent's read; odds: the 0.45 of the plan is against its parent, so empty; members differ: long_search 0/1",says what the mended cells rest on
+coin_trend_long,source_file,docs/research/next-level/results/crypto_trend/RESULT.md:13 / history/snapshots/local-2026-12-23/crypto_trend_slow/summary.json: holdout,docs/research/next-level/results/crypto_trend/RESULT.md:13; the alpha t is printed for the first years only / history/snapshots/local-2026-12-23/crypto_trend_slow/summary.json: holdout,"crypto_trend: alpha t 3.2 against the coins held printed for the first years; later years: range, no t printed"
+coin_trend_both,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+coin_trend_both,basis,"wall: offshore perpetuals, closed to many; payer: late traders; yardstick zero after cost","wall: offshore perpetuals, closed to many; yardstick zero after cost; payer: the plan names none; wall: a short leg and an exchange closed to many",says what the mended cells rest on
+loser_eom,best_year,1.484,,nothing earned above T-bills in the first years
+season_sectors,t_first,2.66,1.885,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,ratio_first,0.5944,0.4212,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,first_odds,0.25,0.35,0.35 is the chance against the all-year mix
+season_sectors,links,0,1,reverse rule and ten other start months as controls
+season_sectors,form_t_first,printed alpha t against SPY,printed alpha t against the all-year mix,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,basis,paper read in full,"paper read in full; t_first: alpha t 1.89 against the all-year mix, result.json average_against_mix; the plan counts the weaker of two; odds 0.35 against that mix; links: ten other start months and the reverse rule as controls",says what the mended cells rest on
+season_sectors,t_later,-0.4448,-0.2131,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,ratio_later,-0.1577,-0.07553,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,lead_later,-1.612,-0.4645,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,yardstick,SPY,all-year mix of the same funds,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+season_sectors,source_file,history/snapshots/local-2026-12-23/season_sectors/summary.json: holdout,docs/research/next-level/results/season_sectors/locked.json: average_against_mix,"plan counts the weaker of two yardsticks: the all-year mix, printed on both sides"
+tsy_eom,basis,"plan's yardstick is the same bond at the same share, printed for one period only; payer: index funds that buy on the last days","plan's yardstick is the same bond at the same share, printed for one period only; payer: index funds that buy on the last days; against the plan's bond at the same share 2.3 is printed for the first years only, so SPY on both sides",says what the mended cells rest on
+tsy_eom,yardstick,SPY,SPY; the same bond at the same share printed for the first years only,text of the form or source only
+muni_january,t_first,1.95,2.56,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,ratio_first,0.5629,0.7528,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,years_first,12,11.57,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,form_t_first,printed t of the hedged January,"printed alpha t against SPY, MUB the same in the first years","printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,basis,"payer: private holders who sell losers for tax, by choice near a date; wall: too small for large money","payer: private holders who sell losers for tax, by choice near a date; wall: too small for large money; t_first: the regression of the record, 2.56 against SPY; against MUB 2.6 is printed for the first years only, result page line 35",says what the mended cells rest on
+muni_january,t_later,0.6,0.8892,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,ratio_later,0.2268,0.3259,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,years_later,7,7.447,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,lead_later,0.61,0.8249,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,form_t_later,printed t,printed alpha t,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,yardstick,MUB,"SPY; against MUB printed for the first years only (2.6, as against SPY)","printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+muni_january,source_file,docs/research/next-level/results/muni_cef_january/RESULT.md:11,history/snapshots/local-2026-12-28/muni_cef_january/summary.json: holdout,"printed regression goes before the t of the January; against SPY on both sides, against MUB 2.6 printed for the first years only"
+futures_eight,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+futures_eight,basis,"0.80 and 1.10 for half and half; turnover not written; payer: hedgers, one of eight signals; half the money neutral, half trend","0.80 and 1.10 for half and half; turnover not written; half the money neutral, half trend; payer: the page names none",says what the mended cells rest on
+futures_eight,t_later,1.26,1.2,printed t 1.2 goes before ratio x root of years; first years print ratios only
+futures_eight,ratio_later,0.42,0.4,printed t 1.2 goes before ratio x root of years; first years print ratios only
+futures_eight,form_t_later,ratio x root years,printed t,printed t 1.2 goes before ratio x root of years; first years print ratios only
+futures_eight,source_file,docs/research/notes/futures_eight_signals.md:12,docs/research/notes/futures_eight_signals.md:12; for the first years only ratios are printed,printed t 1.2 goes before ratio x root of years; first years print ratios only
+risk_mix,t_first,0.61,1.83,"alpha t against 60/40 printed for the first years (1.83); later years: range of the difference, no t printed"
+risk_mix,ratio_first,0.1685,0.5056,"alpha t against 60/40 printed for the first years (1.83); later years: range of the difference, no t printed"
+risk_mix,form_t_first,difference of ratios over a quarter of its range,printed alpha t against 60/40,"alpha t against 60/40 printed for the first years (1.83); later years: range of the difference, no t printed"
+risk_mix,basis,"yardstick 60/40, +0.17 (-0.46 to 0.65); payer: investors who cannot borrow","yardstick 60/40, +0.17 (-0.46 to 0.65); payer: investors who cannot borrow; t_first: alpha t 1.83 against 60/40, result page line 42",says what the mended cells rest on
+risk_mix,source_file,docs/research/next-level/results/rb_core/RESULT.md:19,docs/research/next-level/results/rb_core/RESULT.md:19; the alpha t is printed for the first years only,"alpha t against 60/40 printed for the first years (1.83); later years: range of the difference, no t printed"
+premia_mix,t_first,0.55,1.75,alpha t against 60/40 printed on both sides
+premia_mix,ratio_first,0.1739,0.5534,alpha t against 60/40 printed on both sides
+premia_mix,form_t_first,difference of ratios over a quarter of its range,printed alpha t against 60/40,alpha t against 60/40 printed on both sides
+premia_mix,basis,"yardstick 60/40, +0.12 (-0.36 to 0.51); breadth by the plan's up to 180","yardstick 60/40, +0.12 (-0.36 to 0.51); breadth by the plan's up to 180; t_first: alpha t 1.75 against 60/40, result page line 43",says what the mended cells rest on
+premia_mix,t_later,0.8824,1.331,alpha t against 60/40 printed on both sides
+premia_mix,ratio_later,0.3131,0.4725,alpha t against 60/40 printed on both sides
+premia_mix,lead_later,0.821,1.56,alpha t against 60/40 printed on both sides
+premia_mix,form_t_later,lead over a quarter of its range,printed alpha t,alpha t against 60/40 printed on both sides
+premia_mix,source_file,docs/research/next-level/results/multi_premium/RESULT.md:23,"saved figures of the read, nl_results/multi_premium/locked/stats.json: against.sixty_forty.alpha",alpha t against 60/40 printed on both sides
+coin_eight_signals,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+coin_eight_signals,basis,payer: borrowers and buyers of lottery coins; best year from the printed ratios by year; gross exposure taken as 1,best year from the printed ratios by year; gross exposure taken as 1; payer: the plan names none; wall: a short leg and an exchange closed to many; links: 60 trials with other coins' scores as control,says what the mended cells rest on
+coin_week_rank,bets_a_year,1695,2040,"printed: 6,115 positions begun in three years"
+coin_week_rank,t_first,2.321,2.702,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,ratio_first,1.346,1.567,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,form_t_first,ratio x root years,printed t above zero,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,basis,ml_coin_week_rank_v2: card says no forced trader; odds = 100 less the 47 given for a loss; ml_coin_week_rank: as its second version,"ml_coin_week_rank_v2: card says no forced trader; odds = 100 less the 47 given for a loss; t_first: printed Newey-West t 2.63, check/forms.csv; bets: positions begun in three years, 6,115; ml_coin_week_rank: as its second version; t_first: printed Newey-West t 2.78, forms.csv; bets as its second version, same positions",says what the mended cells rest on
+coin_week_rank,t_later,2.208,2.123,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,ratio_later,1.606,1.544,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,lead_later,22.09,21.9,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,form_t_later,ratio x root years,printed t,"printed Newey-West t of both versions, later of the second"
+coin_week_rank,source_file,history/snapshots/local-2026-12-28/ml_coin_week_rank_v2/summary.json: holdout,"docs/research/next-level/results/ml_coin_week_rank_v2/read/forms.csv: main, stakes","printed Newey-West t of both versions, later of the second"
+coin_america,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+coin_america,basis,"picked after the first look; payer: later buyers of what Americans buy, not spelled out",picked after the first look; payer: the plan names none; wall: a short leg and an exchange closed to many,says what the mended cells rest on
+coin_korea,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+coin_korea,basis,best year 23 points of a sum of 3,best year 23 points of a sum of 3; payer: the plan names none; wall: a short leg and an exchange closed to many,says what the mended cells rest on
+coin_carry,forced_payer,1,0,"plan or page names no payer; the words came from the knowledge base, written with the result"
+coin_carry,basis,"payer: levered buyers by choice; breadth and holding time reckoned from a cap of a tenth a coin and the printed cost, rough","breadth and holding time reckoned from a cap of a tenth a coin and the printed cost, rough; payer: the plan names none; wall: a short leg and an exchange closed to many",says what the mended cells rest on
+coin_new_perp,links,0,1,"same coins four weeks later, old coins on a like day"
+coin_new_perp,basis,idea is a row of an earlier map; payer: buyers of the first days,idea is a row of an earlier map; payer: buyers of the first days; links: same coins four weeks later and old coins on a like day,says what the mended cells rest on
+coin_low_bid,links,0,1,coins not filled and single trades of the crowd hours
+coin_low_bid,basis,payer: holders closed by force; the lead over the others has no printed error; fills reckoned from dollars a year over the mean fill,"payer: holders closed by force; the lead over the others has no printed error; fills reckoned from dollars a year over the mean fill; links: coins not filled, single trades of the crowd hours",says what the mended cells rest on
+coin_follow,forced_payer,0,1,the card names whoever trades late at Binance after the followed account
+coin_follow,basis,"one source read in sections; payer: whoever trades late, no group",one source read in sections; payer: the card names whoever trades late at Binance after the followed account,says what the mended cells rest on

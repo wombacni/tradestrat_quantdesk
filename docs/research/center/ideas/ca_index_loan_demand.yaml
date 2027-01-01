@@ -1,0 +1,19 @@
+id: ca_index_loan_demand
+department: cross_asset
+title: Share indices in which borrowed money crowds into the futures, against those in which it does not
+thesis: From two contracts of an index future at the same second take the loan rate inside the price, less money rate and expected dividends. Short the indices where
+  it stands highest, long those where it stands lowest, renewed monthly or weekly.
+who_pays: Buyers who want shares with borrowed money and pay the dealer above the money rate for it.
+source: Hazelkorn, Moskowitz, Vasudevan, Beyond Basis Basics, Journal of Finance 2023 (abstract and search summary only; two authors with a house that sells such
+  strategies) - the gap foretells later returns with a minus sign, premium 5 to 6% a year. No second source.
+nearest:
+- x_futures_eight_signals
+- coin_neutral
+new: The loan rate inside index futures was never asked here. The head has to say whether it touches the closed line of carry in futures.
+data: ext/futures_proxies - some twenty index futures, about nine before 2002, most from 2009 or later, to March 2024; rates in ext/bis_policy_rates.
+  Learn to 2014, left alone 2015 to 2021. Few separate bets; smallest visible effect to be counted. First odds 1 in 8.
+status: rejected
+decision: >-
+  Head, 1 January 2027: a book in futures on a signal that is carry with its plain part taken off; the owner has closed carry in futures. One paper, abstract only. Only on the owner's word.
+kb:
+date: 2027-01-01

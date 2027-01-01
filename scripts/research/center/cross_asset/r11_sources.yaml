@@ -1,0 +1,38 @@
+# cross_asset-r11: where each member's first years are written and when they end.
+# Members not named here: the newest record in history/snapshots, its first block and the frozen plan.
+# first_end: last day of the first years. docs: older texts, cut by program before they are read.
+members:
+  europe_momentum_oos: {first_end: 2021-12-31, docs: [docs/research/lines/high_return/search/areas/europe_momentum.md]}
+  europe_smallcap_filter: {first_end: 2021-12-31, docs: [docs/research/lines/high_return/search/areas/europe_momentum.md]}
+  eq_composite: {first_end: 2018-12-31, docs: [docs/research/next-level/ideas/shortlist/eq_composite.md]}
+  x_futures_eight_signals: {first_end: 2012-12-31, docs: [docs/research/notes/futures_eight_signals.md, config/research/neutral.yaml]}
+  ma_week_a_year_ago: {first_end: 2026-12-31, docs: [docs/research/center/ideas/ma_week_a_year_ago.yaml, docs/research/center/departments/masters/rounds/masters-r08.md], stop_at: "## Result of the one look"}
+  ef_deposit_rank: {first_end: 2024-12-31, docs: [docs/research/center/ideas/ef_deposit_rank.yaml, docs/research/center/departments/events_flow/rounds/events_flow-r05.md, docs/research/center/departments/events_flow/rounds/events_flow-r10.md], stop_at: "## Results"}
+  ml_coin_week_rank: {docs: [docs/research/center/ideas/ml_coin_week_rank.yaml]}
+  cr_new_perp_short: {docs: [docs/research/center/ideas/cr_new_perp_short.yaml]}
+  cr_low_bid_later: {docs: [docs/research/center/ideas/cr_low_bid.yaml]}
+  ma_gmx_follow: {docs: [docs/research/center/ideas/ma_gmx_follow.yaml]}
+  mo_results_auction_short_later: {docs: [docs/research/center/ideas/mo_results_auction_short.yaml]}
+  ef_gotobi_fix_later: {docs: [docs/research/center/ideas/ef_gotobi_fix.yaml]}
+# old records without a plan: their section in docs/STRATEGIES.md (design paragraphs only) or their written plan, and
+# their settings; the result pages are left out because they were written with the later figures
+old:
+  mom_rot_sp500: {section: "## 3f.", config: [config/research/momentum_rotation.yaml]}
+  mom_rot_ndx100: {section: "## 3f.", config: [config/research/momentum_rotation.yaml]}
+  mom_rot_sectors: {section: "## 3f.", config: [config/research/momentum_rotation.yaml]}
+  dual_momentum_etf: {section: "## 3f.", config: [config/research/momentum_rotation.yaml]}
+  swing_sp500: {section: "## 3e.", config: [config/research/momentum_swing.yaml]}
+  swing_ndx100: {section: "## 3e.", config: [config/research/momentum_swing.yaml]}
+  meanrev_etf_opt: {section: "## 3c.", config: [config/research/meanrev_ext.yaml]}
+  meanrev_etf_opt_1540: {section: "## 3c.", config: [config/research/meanrev_ext.yaml]}
+  open_us_orb: {section: "## 3. Opening"}
+  open_eu_orb: {section: "## 3. Opening"}
+  orb_dax_futures: {section: "## 3. Opening"}
+  sector_rel_resid_mom: {docs: [docs/research/sector-relative-plan.md], config: [config/research/sector_relative.yaml]}
+  sector_rel_high_leaders: {docs: [docs/research/sector-relative-plan.md], config: [config/research/sector_relative.yaml]}
+  sector_rel_reversal_monthly: {docs: [docs/research/sector-relative-plan.md], config: [config/research/sector_relative.yaml]}
+  sector_rel_reversal_conditioned: {docs: [docs/research/sector-relative-plan.md], config: [config/research/sector_relative.yaml]}
+  sector_rel_reversal_event: {docs: [docs/research/sector-relative-plan.md], config: [config/research/sector_relative.yaml]}
+  vix_spike_spy: {docs: [docs/research/vix-plan.md], config: [config/research/vix.yaml]}
+  vix_term_regime: {docs: [docs/research/vix-plan.md], config: [config/research/vix.yaml]}
+  vix_vrp_spy: {docs: [docs/research/vix-plan.md], config: [config/research/vix.yaml]}

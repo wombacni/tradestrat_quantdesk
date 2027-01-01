@@ -97,6 +97,16 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
    short sales, about 2 points a year at the rates of 2022 to 2026); what the simple alternative earns. What the source promises must be left over after all three.
 7. **The count ranks, it does not kill** (forum of 31 December 2026). An idea whose data lie here, that touches no closed year and costs less than an evening gets its look even when the chance to see half of its size is small; the words are then bound to what the look can see. For a closed year the count still decides. Where the cost has been measured, the upper end of the measurement replaces double cost in our drop rules; double cost stays beside it, and A17 is not touched. How good a rule looked on the years that chose it is no reason for a larger stake. [`DECISION.md`](forum-2026-12-31/DECISION.md).
 
+8. **Depth before speed** (owner, 1 January 2027: "die Forschungsrunden sind zu wenig fundiert und nicht gründlich genug wenn du so schnell die Edges findest, testest und am Ende wieder verwirfst"). He is right about the finding, and points 5 and 7 had a part in it: papers were read after the count, ideas came from the head in minutes, and each got one form and one look. For every round that seeks a strategy, from now on:
+   - **Foundation.** At least ten sources, five of them read in full, among them those that failed to find the effect or found it gone. What is known about who trades there, why he must, who stands on the other side, and what happened after publication. The head's direction is a question, not a finished rule.
+   - **The mechanism as a chain of links,** each with what should be seen if it is true. Each link is looked at by itself before a rule is built on all of them.
+   - **A workshop.** Part of the open years or of the names, drawn by lot and written down first, is for learning: there returns may be looked at, forms compared, conditions joined, learners tried. Every look is counted. The other part is not touched until the rule stands. So a rule is built from what was understood, and not guessed once.
+   - **Then one test** on the part left alone, behind a plan, and only then closed years.
+   - **Before a round is closed without a find,** somebody who had no part in it reads the page with one question: was this given a fair chance, and what would a believer still try? His answer stands on the page.
+   - **One or two rounds a day for the whole center, not seven.** A round may take two days. What stays fast: a breaking question that needs no more than a count, when its "no" is beyond doubt.
+   - **Three notes on every card, before the first figure** (`cross_asset-r11`): the first odds, the number of sources read in full, the links of the chain looked at one by one. After some 30 new reads they will show whether slower work holds better.
+   What does not change: the later parts stay closed, looks are counted, a good picture of the workshop proves nothing.
+
 ## 5. Two kinds of test
 
 | | Screen | Test |

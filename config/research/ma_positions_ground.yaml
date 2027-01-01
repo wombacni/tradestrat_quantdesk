@@ -1,0 +1,30 @@
+# masters-r12: goods futures with a weekly positions report. Written 1 January 2027 before any return.
+# codes: contract codes of the regulator's old report (futures only), oldest first; each is used until the next begins.
+# unit: what moves the good. The lot draws units, not contracts.
+goods:
+  CRUDE_W:   {unit: oil, codes: ["067651"]}
+  HEATOIL:   {unit: oil, codes: ["022651"]}
+  GASOILINE: {unit: oil, codes: ["111652", "111659"]}
+  GAS_US:    {unit: gas, codes: ["023651"]}
+  GOLD:      {unit: gold_silver, codes: ["088691"]}
+  SILVER:    {unit: gold_silver, codes: ["084691"]}
+  PLAT:      {unit: platinum_palladium, codes: ["076651"]}
+  PALLAD:    {unit: platinum_palladium, codes: ["075651"]}
+  COPPER:    {unit: copper, codes: ["085691", "085692"]}
+  WHEAT:     {unit: wheat, codes: ["001601", "001602"]}
+  REDWHEAT:  {unit: wheat, codes: ["001611", "001612"]}
+  CORN:      {unit: corn_oats, codes: ["002601", "002602"]}
+  OATIES:    {unit: corn_oats, codes: ["004601", "004603"]}
+  SOYBEAN:   {unit: soy, codes: ["005601", "005602"]}
+  SOYMEAL:   {unit: soy, codes: ["026603"]}
+  SOYOIL:    {unit: soy, codes: ["007601"]}
+  RICE:      {unit: rice, codes: ["039601"]}
+  LIVECOW:   {unit: cattle, codes: ["057642"]}
+  FEEDCOW:   {unit: cattle, codes: ["061641"]}
+  LEANHOG:   {unit: hogs, codes: ["054641", "054642"]}
+  MILK:      {unit: milk, codes: ["052641"]}
+  SUGAR11:   {unit: sugar, codes: ["080732"]}
+  COCOA:     {unit: cocoa, codes: ["073732"]}
+  COFFEE:    {unit: coffee, codes: ["083731"]}
+  COTTON2:   {unit: cotton, codes: ["033661"]}
+  OJ:        {unit: orange_juice, codes: ["040701"]}

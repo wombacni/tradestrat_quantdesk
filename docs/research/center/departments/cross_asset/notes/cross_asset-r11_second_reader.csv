@@ -1,0 +1,60 @@
+row,forced_payer,wall,foundation,links,doubt
+ath_trend,0,0,2,1,payer: holders selling at the old high read as behaviour; foundation: 2nd paper against only on net small account
+band_stocks,0,0,2,1,foundation borrowed from intraday_band (SPY sources); links: exposure twin only
+coin_america,0,1,0,0,foundation: one paper read in part (Borri) not counted
+coin_carry,0,1,0,0,payer: perpetual longs pay funding but plan names no group; foundation: read in part
+coin_deposits,1,1,0,1,foundation: no reading of tables stated; links: matched coins / same-day explanation
+coin_eight_signals,0,1,0,0,
+coin_follow,1,1,1,1,
+coin_korea,0,1,0,0,foundation: read in part not counted; links: Korea alone is a variant
+coin_low_bid,2,1,0,1,payer: unnamed forced sellers; links: unfilled coins as control
+coin_new_perp,1,1,0,1,links: same coins four weeks later (D2)
+coin_trend_both,0,1,0,0,
+coin_trend_long,1,0,2,1,"payer 1 or 2 (late buyer named, forced sales too); foundation: 2nd source is a web page; links: matched holding"
+coin_week_rank,1,1,1,1,"payer: holders of worst coins, plan says no forced trader"
+earn_reaction,1,1,2,1,"payer 0/1 (slow holders, funds); wall 0/1; foundation: one paper only definitions and notes; links: path by time of day"
+eq_composite,0,0,2,0,payer 0/1 (issuing managers)
+europe_filter,0,0,0,1,links: constant 49% holding quoted as comparison; foundation from memory
+europe_momentum,0,1,2,0,wall 0/1 (many small foreign shares)
+few_strong_shares,0,0,2,1,many members; foundation rests on fund sheets plus one thesis
+fund_rotation,0,0,0,1,links: only equal-weight of same members as control
+futures_eight,0,0,0,0,
+gotobi,2,0,0,1,foundation: sources quoted with figures but no reading stated
+ind_trend,0,0,1,1,links: always-invested twin; 2nd source hobby replication not counted as against
+index_reversal,2,0,2,1,"foundation: web page and repository, no paper stated read"
+intraday_band,1,0,2,1,"payer 1/2 (dealers hedging, only ""helped by""); wall 0 as headline is long or flat"
+learned_weights,0,0,2,1,
+loser_eom,2,1,1,0,"links: other-sessions check registered, no figure in file"
+muni_january,1,1,1,0,payer 1/2 (tax seller with year-end date); foundation: Starks not marked as read; links 0/1
+nasdaq_gold,0,0,0,1,links: correlation of the two parts
+night_day,1,0,1,1,links: night against day split
+opening_range_index,0,1,0,0,wall 0/1 (short of QQQ only by the listed rule)
+orb_in_play,0,0,0,1,
+pairs_vecm,0,1,1,0,"foundation: thesis worked from, reading not stated"
+path_shape,0,0,0,1,
+pre_announce,1,0,2,1,wall 0/1 (mid-size shares)
+premia_mix,0,0,0,0,
+results_short,1,1,1,1,foundation: one preprint read by a scout
+reversal_lowturn,2,0,1,1,"payer: ""must sell at once"", no date or rule named"
+risk_mix,1,0,1,0,payer 1/2 (cannot borrow)
+same_month,0,0,1,1,
+season_sectors,0,0,1,1,
+sector_rel_reversal,0,1,0,1,links: equal-weight and plain baseline only
+sector_rel_strength,0,0,0,1,links: equal-weight and plain baseline only; wall 0/1 (hedged variant)
+short_term_mix,1,0,1,1,
+slope_rank,0,0,2,1,"foundation: rule web pages and one retest, book not read"
+state_switch,2,0,0,1,"payer: forced sellers only for the dip leg; foundation: papers listed, no reading stated"
+stockbond_flow,2,1,2,0,foundation: 2nd source a personal repository
+swing_jump,0,0,0,1,
+tech_energy,0,0,0,1,links: correlation of the two parts
+tech_momentum,0,0,0,1,foundation: support cited without reading notes
+trend_factor,0,0,2,1,
+tsy_eom,2,0,2,0,"foundation: 2nd source a personal repository; links: other-days check registered, no figure in file"
+turning_point_lev,0,0,1,1,links: equal-exposure comparison
+turnover_continuation,0,0,1,1,
+vix_premium,0,0,0,0,"links 0/1: matched-exposure blend registered, no figure in the file"
+vix_spike,0,0,0,0,"links 0/1: matched-exposure blend registered, no figure in the file"
+vix_term,0,0,0,0,"links 0/1: matched-exposure blend registered, no figure in the file"
+week_a_year_ago,1,0,0,1,"payer 0/1; links: like shares only, old-week control planned"
+xa_trend,1,0,2,1,payer 0/1; links: always-invested twin
+xs_premia,0,1,2,0,

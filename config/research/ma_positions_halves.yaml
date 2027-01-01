@@ -1,0 +1,54 @@
+# masters-r12, drawn by scripts/research/center/masters/r12_halves.py before any return.
+# Learning = learning units IN learning years. All else stays closed.
+seed: f365e34c2734dc6182a47313e80a49a604193918
+years_learning:
+- 1993
+- 1996
+- 1998
+- 1999
+- 2002
+- 2004
+- 2006
+- 2007
+- 2009
+- 2012
+- 2014
+years_closed:
+- 1994
+- 1995
+- 1997
+- 2000
+- 2001
+- 2003
+- 2005
+- 2008
+- 2010
+- 2011
+- 2013
+years_left_alone:
+- 2015
+- 2016
+- 2017
+- 2018
+- 2019
+- 2020
+- 2021
+units_learning:
+- oil
+- platinum_palladium
+- copper
+- corn_oats
+- soy
+- hogs
+- milk
+- cocoa
+- coffee
+- orange_juice
+units_withheld:
+- gas
+- gold_silver
+- rice
+- wheat
+- cattle
+- cotton
+- sugar

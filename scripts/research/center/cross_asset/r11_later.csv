@@ -1,0 +1,48 @@
+member,how,t,years,lead,yardstick,source
+mom_div,regress,0.5647,,3.1,equal weight of the same shares,docs/research/next-level/results/mom_div/RESULT.md:20 and nl_results/mom_div/locked/stats.json: alpha.grid_average.ew
+turnover_continuation,json,locked.json:against.base,,,equal weight of the same shares,
+state_switch,json,result_locked.json:switch_against_core,,,QQQ,
+trend_factor,json,result_locked.json:books.headline_against.equal_weight,,,equal weight of the same shares,
+path_shape,json,result_locked.json:books.headline_against.equal_weight,,,equal weight of the same shares,
+reversal_lowturn,json,locked.json:against.low,,,equal weight of the same shares,
+short_term_mix,json,locked.json:against.all,,,equal weight of the same shares,
+reversal_open_funds,derived,index_reversal_live 0.638897,,,SPY,
+europe_momentum_oos,lead_error,-1.1225/3.2578,4.83,-1.1,same size group,"docs/research/next-level/results/europe_momentum_oos/result.json: net_second_fifth, euro area without taxed names, central; error of claim"
+ma_week_a_year_ago,lead_error,-14.6/4.0,5.7,-7.3,like shares of the same day,docs/research/center/departments/masters/rounds/masters-r08.md: result table lines 1 and 2; lead = 50 turns a year
+pairs_vecm,ratio,,,,T-bills,
+xs_premia,hand,-1.1473,,-1.1,T-bills,"saved figures of the read, nl_results/xs_premia/read_*/locked.json: path.t_mean_excess"
+loser_eom,ratio,,,,T-bills,
+sector_rel_reversal_monthly,ratio,,,,T-bills,
+sector_rel_reversal_conditioned,ratio,,,,T-bills,
+sector_rel_reversal_event,ratio,,,,T-bills,
+mo_results_auction_short_later,lead_error,-30.311/11.947 -41.666/14.633,,,like shares over the same auctions,"docs/research/next-level/results/mo_results_auction_short_later/result.json: read_2022_2026, days; lead in bp a day, not turned into points a year"
+eq_composite,regress,0.28,7,0.56,market of the same source,docs/research/next-level/results/eq_composite/RESULT.md:12
+open_us_orb,ratio,,,,T-bills,
+open_eu_orb,ratio,,,,T-bills,
+orb_dax_futures,ratio,,,,T-bills,
+index_reversal_live,regress,1.29,,3.5,both funds held half and half,docs/research/next-level/results/index_reversal_live/RESULT.md:20
+xa_trend,range,0.03 -0.43 0.49,,,same mix always held,docs/research/next-level/results/xa_trend/RESULT.md:19; the alpha t is printed for the first years only
+ind_trend,regress,0.2396,,0.57,same industries always held,"saved figures of the read, nl_results/ind_trend/read_*/locked.json: alpha.B1"
+rb_core,range,0.00 -0.45 0.42,,,60/40,docs/research/next-level/results/rb_core/RESULT.md:19; the alpha t is printed for the first years only
+multi_premium,regress,1.3315,,1.56,60/40,"saved figures of the read, nl_results/multi_premium/locked/stats.json: against.sixty_forty.alpha"
+crypto_trend,range,0.09 -0.56 0.66,,,same coins held,docs/research/next-level/results/crypto_trend/RESULT.md:13; the alpha t is printed for the first years only
+europe_smallcap_filter,range,-1.2164 -6.6698 4.3941,4.9,-1.2,same fund at the same average share,docs/research/next-level/results/europe_smallcap_filter/result.json: forms.present.same_share
+coin_neutral:trend book,hand,1.067,,10.9,zero after cost,docs/research/next-level/results/coin_neutral/result.json: table.trend
+coin_neutral:signal book,hand,-0.301,,-3.6,zero after cost,docs/research/next-level/results/coin_neutral/result.json: table.neutral
+coin_premia:American demand,hand,1.598,,12.9,zero after cost,docs/research/next-level/results/coin_premia/result.json: table
+coin_premia:Korean demand,hand,-1.005,,-8.3,zero after cost,docs/research/next-level/results/coin_premia/result.json: table
+coin_premia:spot against perpetual,hand,-1.261,,-1.8,T-bills,docs/research/next-level/results/coin_premia/result.json: table
+stockbond_flow,hand,-0.09,,,T-bills,docs/research/next-level/results/stockbond_flow/RESULT.md:11
+same_month_stocks,hand,3.93,31,4.5,mean of all ten tenths,"docs/research/next-level/results/same_month_stocks/replication.json: osap_before_1963.main; 1932 to 1962, published portfolios, another form than the first years"
+muni_cef_january,snap,,,,"SPY; against MUB printed for the first years only (2.6, as against SPY)",
+ef_gotobi_fix_later,hand,3.91,7,3.5,other working days,"docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md:13; lead = 5.67 hundredths a trade, 61 trades a year"
+x_futures_eight_signals,hand,1.2,9,,T-bills,docs/research/notes/futures_eight_signals.md:12; for the first years only ratios are printed
+ml_coin_week_rank_v2,hand,2.1231,,21.9,zero after cost,"docs/research/next-level/results/ml_coin_week_rank_v2/read/forms.csv: main, stakes"
+ml_coin_week_rank,none,,,,,no later figure of its own: first years only
+ef_deposit_rank,hand,-0.22,3.12,-2.6,T-bills,"docs/research/center/departments/events_flow/rounds/events_flow-r10.md: results, line 1; 162 weeks"
+cr_new_perp_short,hand,0.051,1.91,2.0,ten most traded coins,"docs/research/next-level/results/cr_new_perp_short/result.json: read.claim; lead = 0.139% a case, 141 cases a year at a tenth of the account"
+cr_low_bid_later,ratio,,,,T-bills,
+ma_gmx_follow,hand,-3.32,1.91,-28.6,own usual weights,docs/research/next-level/results/ma_gmx_follow/RESULT.md:23
+season_sectors,json,locked.json:average_against_mix,,,all-year mix of the same funds,
+tsy_eom,snap,,,,SPY; the same bond at the same share printed for the first years only,
+tech_momentum,snap,,,,"SPY; like shares, the weaker of two in the first years, not printed for the later ones",

@@ -1,0 +1,70 @@
+COINS WITH A READING A DAY (least, middle, most) AND WITHOUT, BY REASON (middle of the days)
+  2021: 61 109 129; days without any 0 | trading 114, under 60 days 8, under 5 million 0, silent hours or no spread 0, no swing or beta 0
+  2022: 85 135 141; days without any 0 | trading 139, under 60 days 5, under 5 million 0, silent hours or no spread 0, no swing or beta 0
+  2023: 130 166 210; days without any 0 | trading 183, under 60 days 12, under 5 million 4, silent hours or no spread 0, no swing or beta 0
+  2024: 196 225 289; days without any 0 | trading 261, under 60 days 17, under 5 million 11, silent hours or no spread 0, no swing or beta 0
+
+SHARE OF A WEEK'S DOLLARS IN AMERICA'S EIGHT HOURS, middle coin, by year, and spread between coins
+  2021: lowest tenth 0.312, middle 0.358, highest tenth 0.412
+  2022: lowest tenth 0.324, middle 0.375, highest tenth 0.430
+  2023: lowest tenth 0.322, middle 0.389, highest tenth 0.445
+  2024: lowest tenth 0.321, middle 0.382, highest tenth 0.438
+
+RANK LINKS BETWEEN COINS                                   2021-22             2023-24             by year
+line 1: does the split last?
+signal, next week                                          +0.058 (t +8.0)   +0.000 (t +0.1)   +0.052 +0.064 +0.020 -0.019
+signal, 2 weeks later                                      +0.039 (t +4.9)   +0.022 (t +3.1)   +0.024 +0.053 +0.025 +0.019
+signal, 4 weeks later                                      +0.041 (t +5.3)   +0.023 (t +3.3)   +0.035 +0.047 +0.030 +0.015
+signal, 13 weeks later                                     +0.034 (t +4.0)   +0.014 (t +1.8)   +0.034 +0.034 +0.027 -0.004
+signal, 26 weeks later                                     +0.016 (t +2.0)   +0.006 (t +0.7)   +0.034 -0.001 +0.005 +0.006
+signal, next week, larger half of coins                    +0.072 (t +7.3)   -0.002 (t -0.2)   +0.075 +0.070 +0.015 -0.019
+signal, next week, smaller half                            +0.040 (t +4.0)   -0.005 (t -0.5)   +0.026 +0.054 +0.017 -0.028
+line 2: windows of eight hours begun at each hour of New York's clock, next week
+  from 00:00                                               +0.078 (t +7.1)   -0.010 (t -1.3)   +0.098 +0.058 -0.006 -0.014
+  from 01:00                                               +0.062 (t +6.0)   -0.001 (t -0.2)   +0.089 +0.035 +0.010 -0.012
+  from 02:00                                               +0.054 (t +6.1)   -0.004 (t -0.6)   +0.053 +0.055 +0.010 -0.018
+  from 03:00                                               +0.043 (t +4.8)   -0.004 (t -0.5)   +0.043 +0.042 +0.010 -0.018
+  from 04:00                                               +0.037 (t +5.8)   -0.003 (t -0.4)   +0.036 +0.037 +0.006 -0.013
+  from 05:00                                               +0.032 (t +4.5)   -0.012 (t -1.4)   +0.038 +0.026 -0.002 -0.021
+  from 06:00                                               +0.036 (t +5.2)   -0.011 (t -1.4)   +0.034 +0.038 -0.003 -0.020
+  from 07:00                                               +0.047 (t +5.9)   -0.003 (t -0.4)   +0.041 +0.054 +0.010 -0.016
+  from 08:00                                               +0.045 (t +4.8)   -0.014 (t -1.8)   +0.033 +0.058 -0.003 -0.025
+  from 09:00  AMERICA                                      +0.058 (t +8.0)   +0.000 (t +0.1)   +0.052 +0.064 +0.020 -0.019
+  from 10:00                                               +0.064 (t +6.5)   +0.015 (t +2.1)   +0.051 +0.078 +0.032 -0.002
+  from 11:00                                               +0.077 (t +7.6)   +0.021 (t +2.8)   +0.079 +0.075 +0.022 +0.020
+  from 12:00                                               +0.083 (t +7.6)   +0.011 (t +1.3)   +0.096 +0.070 +0.018 +0.003
+  from 13:00                                               +0.072 (t +6.5)   +0.002 (t +0.2)   +0.105 +0.040 +0.004 +0.000
+  from 14:00                                               +0.070 (t +6.2)   +0.002 (t +0.2)   +0.111 +0.029 +0.010 -0.007
+  from 15:00                                               +0.067 (t +5.9)   +0.002 (t +0.3)   +0.100 +0.035 +0.001 +0.003
+  from 16:00                                               +0.065 (t +5.4)   +0.003 (t +0.4)   +0.085 +0.045 +0.006 +0.001
+  from 17:00                                               +0.057 (t +5.6)   +0.002 (t +0.3)   +0.059 +0.055 +0.010 -0.006
+  from 18:00                                               +0.058 (t +6.3)   +0.005 (t +0.8)   +0.053 +0.062 +0.017 -0.006
+  from 19:00                                               +0.068 (t +7.6)   +0.013 (t +1.6)   +0.061 +0.074 +0.026 -0.001
+  from 20:00                                               +0.088 (t +8.2)   +0.007 (t +0.7)   +0.100 +0.075 +0.036 -0.023
+  from 21:00                                               +0.079 (t +7.4)   +0.001 (t +0.1)   +0.100 +0.058 +0.031 -0.030
+  from 22:00                                               +0.082 (t +8.0)   -0.002 (t -0.3)   +0.117 +0.048 +0.016 -0.021
+  from 23:00                                               +0.086 (t +8.2)   +0.002 (t +0.3)   +0.119 +0.053 +0.012 -0.008
+line 3: does it go with who trades? same week
+signal and more dollars than usual in America's hours      +0.267 (t +17.6)   +0.207 (t +14.9)   +0.334 +0.201 +0.202 +0.213
+signal and Coinbase: us_premium                            +0.008 (t +0.9)   +0.007 (t +1.0)   +0.016 +0.001 +0.003 +0.011
+signal and Coinbase: us_share                              +0.060 (t +4.6)   +0.013 (t +1.4)   +0.086 +0.037 +0.003 +0.022
+share of dollars in America's hours, next week             +0.174 (t +15.1)   +0.242 (t +27.3)   +0.138 +0.209 +0.239 +0.245
+share of dollars, 26 weeks later                           +0.126 (t +13.8)   +0.151 (t +18.4)   +0.103 +0.148 +0.142 +0.168
+line 4: an old signal in another coat? same day
+signal and funding                                         +0.027 (t +2.9)   -0.030 (t -3.2)   +0.040 +0.013 -0.050 -0.009
+signal and mom                                             +0.006 (t +0.6)   +0.003 (t +0.3)   +0.007 +0.004 -0.015 +0.021
+signal and lowvol                                          +0.019 (t +2.0)   -0.014 (t -1.6)   +0.030 +0.008 -0.015 -0.012
+signal and max                                             +0.008 (t +0.8)   -0.014 (t -1.7)   +0.007 +0.008 -0.013 -0.014
+signal and crowd                                           +0.027 (t +2.6)   +0.029 (t +3.4)   -0.001 +0.029 +0.031 +0.028
+signal and top                                             +0.013 (t +0.6)   +0.003 (t +0.4)   +0.061 -0.005 -0.013 +0.020
+signal and oi                                              +0.016 (t +1.6)   +0.023 (t +3.9)   -0.021 +0.018 +0.024 +0.021
+signal and flow                                            +0.016 (t +1.9)   -0.010 (t -1.3)   +0.032 +0.001 -0.021 +0.001
+signal and last week's whole gain                          -0.009 (t -1.5)   +0.001 (t +0.1)   -0.001 -0.016 -0.016 +0.017
+signal and the swing of 30 days                            -0.019 (t -2.0)   +0.014 (t +1.6)   -0.030 -0.008 +0.015 +0.012
+adjusted share explained by the ten together               +0.008 (t +2.0)   +0.029 (t +9.9)   -0.009 +0.025 +0.023 +0.035
+
+THE LINES (2021 and 2022)
+1 lasts: +0.058, t 8.0; needs 0.020 and 2.0 -> True
+2 America among 24 windows: place 15; needs 6 or better -> False
+3 goes with who trades: t 17.6, 0.9, 4.6; one of them 2.0 -> True
+4 own coat: explained 0.01, largest single us_share +0.06; both at most 0.5 -> True

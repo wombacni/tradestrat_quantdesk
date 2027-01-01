@@ -13660,7 +13660,7 @@ entries:
     Spread at 3:00 on payment days of 2014 to 2021: 0.28 bp in the middle, 0.58 on nine of ten days; 2.5 until 2013.
   verdict: >-
     HELD ON THE LATER YEARS by the frozen plan; the sources had read 2015 to 2020, so not proven. It did not last: on 2022 to October 2026 the word is WEAKER (ef_gotobi_fix_now2), 0.25% a year.
-  failure_class: none
+  failure_class: decay
   trials: 4
   reopen_if: >-
     Only days from November 2026 on. No other hour, pair, calendar or filter on 2000 to 2021.
@@ -13750,7 +13750,7 @@ entries:
     Fully paid, 1.0 bp a round trip: 3.6% a year, largest loss 3.3% on finished trades, two losing years of fifteen; 2.9% with the higher costs of the time (assumed). Buying every Tuesday to Friday made 3.5% at the same cost and 1.6% against 3.0% at double cost. A second person with own code finds the same figures.
   verdict: >-
     Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sources' figures for 2018 to 2020 come to about 1% a year. The reason is not shown: the extra arises before 9:00, and already before the purchase, not in the last hour before the fixing.
-  failure_class: none
+  failure_class: decay
   trials: 4
   reopen_if: >-
     Read on 2015 to 2021 (ef_gotobi_fix_later, held) and on 2022 to October 2026 (ef_gotobi_fix_now2, weaker). No other hour of purchase, no other calendar and no split on these years.
@@ -13854,3 +13854,97 @@ entries:
   links:
     code: scripts/research/center/models/r11_walls.py
     result: docs/research/center/departments/models/rounds/models-r11.md
+- id: cr_whose_hours
+  title: 'Measurement: does it last from week to week in whose hours a coin makes its gains, and are American hours special?'
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals, ended contracts included
+  horizon: a week
+  period: 2021-01-01 to 2024-12-31
+  tested_on: '2027-01-01'
+  idea: >-
+    Split a coin's gain of last week into the eight hours from 9:00 in New York and the sixteen others, take out the whole gain and beta, and rank the coins by what is left. First question, before any return: are there groups of buyers to be seen in it at all?
+  idea_source: head of research, 1 January 2027; Lou, Polk, Skouras 2019
+  reason: Buyers in America and in Asia are awake at different hours; if one group spreads its orders over days and the other hurries after a rise, the hours tell who bought.
+  data: nl_results/crypto_base/dev (hourly bars of Binance perpetuals, 2022 holes filled from spot), ext/coinbase_daily
+  data_read:
+  - crypto_base/dev perpetuals, split of each week's gain by hour | 2021-01-01 to 2024-12-31 | links between signals; no return of a rule
+  - ext/coinbase_daily | 2021-01-01 to 2024-12-31 | link with the signal of the same week
+  - 'numbers of coins above 5 and 10 million dollars a day | 2025-01-01 to 2026-12-24 | printed by mistake; no price or return'
+  - 'left unread for this question: the whole gain of the week after | all years | -'
+  locked_read: none
+  benchmark: the same split with the eight hours begun at every other hour of the day
+  headline:
+    value: 15
+    lo: null
+    hi: null
+    metric: place of American hours among 24 eight-hour windows by how well the split lasts to the next week, 2021 and 2022 (needed 6 or better)
+  plain: >-
+    We asked whether a coin that rises in American trading hours has different buyers. American hours turned out to be nothing special, and since 2023 the pattern is gone, so we stopped before testing a rule.
+  result: >-
+    Rank link of a week's split with the next week's: 0.058 in 2021 and 2022 (t 8.0), 0.000 in 2023 and 2024. Other eight-hour windows 0.032 to 0.088 in the first two years, at most 0.021 in the last two. Eight scattered hours drawn by lot: 0.022 and 0.009. Same week: more dollars than usual in American hours 0.267,
+    Coinbase's price gap 0.008, its share of dollars 0.060 (0.013 later). The eight signals of the week ranking and the two of the American book explain 1% of it.
+  verdict: Stopped before any look at returns. No sign that American hours mark a group of their own; connected parts of the day did last in 2021 and 2022, and no longer do. Whether the split ranks coins is unread.
+  failure_class: no_better_than_simpler
+  trials: 3
+  reopen_if: A source that shows the split ranking shares or coins for a holder round the clock, or data that know the buyer's country. Not for Asia's hours chosen after these figures, nor for four weeks instead of one.
+  notes: >-
+    The windows overlap and mirror each other, so 24 places are fewer independent ones. In US shares the night part goes on and the day part turns by almost as much (Table 1 of the source), so a holder round the clock keeps 0.23% a month. Cost would have been 7.8% a year. Not recomputed by a second agent; the signal of five days was worked out a second way and agrees.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r12.md
+  - docs/research/center/departments/crypto/notes/crypto-r12_split.txt
+  - docs/research/center/departments/crypto/notes/crypto-r12_after.txt
+  links:
+    code: scripts/research/center/crypto/r12_split.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r12.md
+- id: ca_own_record
+  title: What did our rules that held have in common before we knew? 59 rules of the desk, traits before against results after
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: all markets of the desk (US and European shares, funds and indices, coins, currencies, futures)
+  horizon: n/a (a table of printed figures; no rule)
+  period: first years 1980 to 2024, later years 2013 to 2026 by rule; one row on 1931 to 1962
+  tested_on: '2027-01-01'
+  idea: >-
+    One row for each of the desk's rules with a figure on first years and one on other years kept apart. Traits known before the later years were opened (cost, bets, age, payer, wall, and how the work was done) are ranked into fixed scores and compared with the lead of the later years.
+  idea_source: Head of research and owner, 1 January 2027; nearest inside the desk ca_merit_map (published rules) and ml_door_lot (rejected ideas by lot)
+  reason: The desk's own record knows its habits, costs and mistakes as no paper does; if something had told the held from the fallen, the next ideas could be chosen by it.
+  data: the knowledge base, frozen plans, result files and records of the desk; no market data
+  data_read:
+  - printed results of 59 rules in 15 families | as each rule read them | one judgement, run once; no return computed, no year opened
+  locked_read: none
+  benchmark: 2,000 shuffles in which whole families of rules move together
+  headline:
+    value: -0.08
+    metric: rank link between a score of five traits on the idea card and the t of the later lead (0 nothing, 1 perfect)
+    lo: -0.29
+    hi: 0.17
+  plain: >-
+    We checked whether anything visible beforehand separated our 15 rules that held from the 44 that fell. Costs, payer, age of the idea or care of the work did not. A strong first result helps a little.
+  result: >-
+    Later lead above zero in 29 of 59 rules, mean t -0.05 after 0.81 on the first years; 15 held (t at least 1), nine are expected by luck. Card score (cost share, bets a year, age, payer who must, wall) -0.08, above 30 of 100 shuffles. Work score (sources read, steps of the reason measured, forms tried, long search) -0.17, above 12. First figure alone 0.24 (0.05 to 0.39), above 96, and above zero without any family or market.
+    Seen afterwards: the chance written in the plan before its first figure goes with the later lead, 0.63 on 34 rules (0.53 on 31 by a second, blind reader); of eight rules with 50 in 100 or more seven led later and five held, of 21 under 40 in 100 two held. In 43 of 59 rows the writer had already read something about the later years.
+  verdict: >-
+    No guide from the idea card, and none from the way of working. The first figure is a hint by the words fixed beforehand. The first odds are a find after the fact and may be memory instead of judgement. Whether slower work holds better cannot be answered: half of the rules went from the first look to the later years in under half an hour, none had a week.
+  failure_class: low_power
+  trials: 1
+  reopen_if: >-
+    Some 30 new reads of later years, each with first odds, number of sources read in full and steps of the reason measured, written down before the first figure. Not with other traits or scores on these 59 rows.
+  notes: >-
+    A link of 0.3 between score and true merit would be found in 22 to 35 of 100 cases, one of 0.7 in 85 to 91. The table was mended after a checker had read ten rows drawn by lot (printed t ignored, wrong yardsticks, payers taken from text written after the read: 127 cells in 30 rows), with the later figures already fetched; the answer is the same on the first table. Readers agreed on the payer in 53, on the wall in 56, on sources in 48 and on measured steps in only 38 of 59 rows.
+    By market, not a question asked beforehand: US shares 3 of 25 held, funds and indices 7 of 19, coins 3 of 11.
+  sources:
+  - docs/research/center/departments/cross_asset/rounds/cross_asset-r11.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_judged.csv
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_judgement.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_odds.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_invented.txt
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_checker.md
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_mended.csv
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_closings.csv
+  - docs/research/center/departments/cross_asset/notes/cross_asset-r11_ideas.md
+  links:
+    code: scripts/research/center/cross_asset/r11_judge.py
+    result: docs/research/center/departments/cross_asset/rounds/cross_asset-r11.md

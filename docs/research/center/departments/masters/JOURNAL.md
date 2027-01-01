@@ -2,7 +2,10 @@
 
 ## Resume here
 
-Round `masters-r11`, 1 January 2027: **handed in for `result_review`, nothing runs.** The one run is made: none of 29 kinds of funds led its plain mix (best 0.3 errors, 2.5 needed; on average -1.2 and -1.6 points a year). Three kinds recomputed blind, they agree once the rule for a returning fund is fixed. Page `rounds/masters-r11.md` (result at the end); notes `masters-r11_result.txt`, `_counts.txt`, `_skeptic_plan.md`, `_recheck.md`; draft entry `entries/ma_fund_kinds.yaml`; card `tested`; code `r11_kinds.py`, `r11_leads.py`, `r11_luck.py`, `recheck_r11_kinds.py`. In the store only: `nl_results/center/ma_fund_kinds/`.
+Round `masters-r12`, opened 1 January 2027, evening: **foundation, ground and halves are done; waits for the head's commit of the halves, then the workshop begins. No return computed yet.** Page `rounds/masters-r12.md` (sections 1 to 5); sources `notes/masters-r12_sources.md` (16, five in full); counts `notes/masters-r12_ground.txt`; goods and codes `config/research/ma_positions_ground.yaml`, halves `ma_positions_halves.yaml` (seed f365e34c, drawn once); code `scripts/research/center/masters/r12_ground.py`, `r12_halves.py`, `r12_door.py` (the only door to prices); tests `tests/test_ma_positions_ground.py`. Papers in the scratch folder `ma12/papers`.
+Next, after the commit: `r12_lab.py` (weekly table: position change, past price, later price from the first close after the print), then link 1: position change against last week's price turned round. Every look a row in `trials.csv`.
+
+*Before that:* Round `masters-r11`, 1 January 2027: **handed in for `result_review`, nothing runs.** The one run is made: none of 29 kinds of funds led its plain mix (best 0.3 errors, 2.5 needed; on average -1.2 and -1.6 points a year). Three kinds recomputed blind, they agree once the rule for a returning fund is fixed. Page `rounds/masters-r11.md` (result at the end); notes `masters-r11_result.txt`, `_counts.txt`, `_skeptic_plan.md`, `_recheck.md`; draft entry `entries/ma_fund_kinds.yaml`; card `tested`; code `r11_kinds.py`, `r11_leads.py`, `r11_luck.py`, `recheck_r11_kinds.py`. In the store only: `nl_results/center/ma_fund_kinds/`.
 Next: the head's review and entry. No further cut of these funds; 2022 on stays closed.
 **Lesson of the check:** a rule for leaving needs a rule for coming back; one thin fund moved a kind by a point.
 **Lessons:** a non-negative fit leaves a fund leaning against the market; let the market itself be sold. Dead lines in the fund table show gains of thousands of per cent: ask for trades first. Sort by name, then look for the word that catches the wrong kind (`hedged equity`).
@@ -34,6 +37,7 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: `masters-r12` opened; 16 sources in, ground counted, halves drawn by lot and locked; to the head for commit.
 - 1 Jan 2027, lead: part A loaded, exact bill 6.3, recounted by the skeptic, plan attacked and repaired; report to the head.
 - 1 Jan 2027, lead: `masters-r10` step one: memory searched, scout in, bill added, attacked twice by the skeptic; page, card, request and draft entry written; report to the head.
 - 31 Dec 2026, lead: scout in, three samples read by hand, list, cards and page written; report to the head (gate 1).

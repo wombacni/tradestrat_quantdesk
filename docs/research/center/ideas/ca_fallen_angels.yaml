@@ -1,0 +1,19 @@
+id: ca_fallen_angels
+department: cross_asset
+title: Hold bonds just downgraded to junk through their fund instead of the junk bond fund
+thesis: Insurers and index funds must sell bonds that lose the good class; the fund of such bonds buys them at the low price. Hold it against junk bonds of the same
+  length and class.
+who_pays: Holders bound by rule to sell after the downgrade.
+source: FTSE Russell, Are Fallen Angels still angelic performers, October 2025 (first seven of 19 pages read; sells the index) - better ratio since 2020, smaller
+  push than before. Bloomberg (search summary) - 2.5 points a year over twenty years. Against - Ambrose, Cai, Helwege (search summary), hardly any pressure 1995 to
+  2008.
+nearest:
+- idea_x4_05
+new: On file as reserve, never met a price.
+data: ext/etf_daily - the fund from 2012. Learn 2012 to 2016, left alone 2017 to 2021. One series, so a short look and no long round; single bonds are closed to us.
+  First odds 3 in 10 that it beats junk bonds of the same length, by half a point to two points a year.
+status: rejected
+decision: >-
+  Head, 1 January 2027: one fund, half a point to two points above junk bonds at their largest loss; it does not beat the share market and cannot be decided on one series.
+kb:
+date: 2027-01-01

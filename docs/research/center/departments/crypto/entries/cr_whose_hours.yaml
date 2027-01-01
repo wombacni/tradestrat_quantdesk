@@ -1,0 +1,44 @@
+id: cr_whose_hours
+title: 'Measurement: does it last from week to week in whose hours a coin makes its gains, and are American hours special?'
+family: method
+group: followups
+status: exploratory
+asset_class: crypto perpetuals, ended contracts included
+horizon: a week
+period: 2021-01-01 to 2024-12-31
+tested_on: '2027-01-01'
+idea: >-
+  Split a coin's gain of last week into the eight hours from 9:00 in New York and the sixteen others, take out the whole gain and beta, and rank the coins by what is left. First question, before any return: are there groups of buyers to be seen in it at all?
+idea_source: head of research, 1 January 2027; Lou, Polk, Skouras 2019
+reason: Buyers in America and in Asia are awake at different hours; if one group spreads its orders over days and the other hurries after a rise, the hours tell who bought.
+data: nl_results/crypto_base/dev (hourly bars of Binance perpetuals, 2022 holes filled from spot), ext/coinbase_daily
+data_read:
+- crypto_base/dev perpetuals, split of each week's gain by hour | 2021-01-01 to 2024-12-31 | links between signals; no return of a rule
+- ext/coinbase_daily | 2021-01-01 to 2024-12-31 | link with the signal of the same week
+- 'numbers of coins above 5 and 10 million dollars a day | 2025-01-01 to 2026-12-24 | printed by mistake; no price or return'
+- 'left unread for this question: the whole gain of the week after | all years | -'
+locked_read: none
+benchmark: the same split with the eight hours begun at every other hour of the day
+headline:
+  value: 15
+  lo: null
+  hi: null
+  metric: place of American hours among 24 eight-hour windows by how well the split lasts to the next week, 2021 and 2022 (needed 6 or better)
+plain: >-
+  We asked whether a coin that rises in American trading hours has different buyers. American hours turned out to be nothing special, and since 2023 the pattern is gone, so we stopped before testing a rule.
+result: >-
+  Rank link of a week's split with the next week's: 0.058 in 2021 and 2022 (t 8.0), 0.000 in 2023 and 2024. Other eight-hour windows 0.032 to 0.088 in the first two years, at most 0.021 in the last two. Eight scattered hours drawn by lot: 0.022 and 0.009. Same week: more dollars than usual in American hours 0.267,
+  Coinbase's price gap 0.008, its share of dollars 0.060 (0.013 later). The eight signals of the week ranking and the two of the American book explain 1% of it.
+verdict: Stopped before any look at returns. No sign that American hours mark a group of their own; connected parts of the day did last in 2021 and 2022, and no longer do. Whether the split ranks coins is unread.
+failure_class: no_better_than_simpler
+trials: 3
+reopen_if: A source that shows the split ranking shares or coins for a holder round the clock, or data that know the buyer's country. Not for Asia's hours chosen after these figures, nor for four weeks instead of one.
+notes: >-
+  The windows overlap and mirror each other, so 24 places are fewer independent ones. In US shares the night part goes on and the day part turns by almost as much (Table 1 of the source), so a holder round the clock keeps 0.23% a month. Cost would have been 7.8% a year. Not recomputed by a second agent; the signal of five days was worked out a second way and agrees.
+sources:
+- docs/research/center/departments/crypto/rounds/crypto-r12.md
+- docs/research/center/departments/crypto/notes/crypto-r12_split.txt
+- docs/research/center/departments/crypto/notes/crypto-r12_after.txt
+links:
+  code: scripts/research/center/crypto/r12_split.py
+  result: docs/research/center/departments/crypto/rounds/crypto-r12.md

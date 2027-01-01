@@ -1,0 +1,24 @@
+id: ca_position_changes
+department: cross_asset
+title: 'Against the hurried in goods futures: buy what speculators sold most this week, sell what they bought most'
+thesis: Each week, after the positions report is out, rank goods futures by the week's change of the hedgers' net position over open interest; long the fifth the
+  hedgers bought most, short the fifth they sold most, held one to three weeks in parts, mainly among goods with much hedging.
+who_pays: Funds that follow prices and want in or out at once; hedgers take the other side without need and are paid for it when the price comes back.
+source: Kang, Rouwenhorst, Tang, A Tale of Two Premiums, draft of December 2016 (data, sorting, main tables read), Journal of Finance 2020 - 26 goods, 1994 to 2014,
+  0.30% on days 5 to 10 (t 3.6), before costs, stronger in the later half. Marechal 2023, Journal of Futures Markets (search summary) - repeats it, the price of hurry
+  unchanged. Against - nothing after costs, perhaps only last week turned round.
+nearest:
+- x_futures_eight_signals
+- co18
+new: The weekly CHANGE of positions, which the source finds to work against the level; the desk used only the level. Years 2015 to 2021 unread for it.
+data: ext/futures_proxies - positions with release day, prices of 22 goods by contract to March 2024. Learn October 1992 to 2014, left alone 2015 to 2021, 2022 on
+  closed. By arithmetic from the source a ratio of 0.8 before and about 0.5 after cost, seen on seven years in 40 of 100 cases. First odds 1 in 5.
+status: approved
+decision: >-
+  Head, 1 January 2027: approved for a long round (handbook, section 4, point 8). First link to be tried: is there more in the change of positions than last week's return turned round? 2015 to 2021 stays alone until the rule stands.
+kb:
+notes_before_first_figure:
+  first_odds: 1 in 5 for beating bills after cost on 2015 to 2021 (cross_asset-r11); 1 in 12 for all lines of the test (head); 1 in 15 (lead of masters-r12, after reading, before any return)
+  sources_read_in_full: 5 of 16
+  links_looked_at_one_by_one: 6 planned
+date: 2027-01-01

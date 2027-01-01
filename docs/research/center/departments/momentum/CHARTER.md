@@ -13,6 +13,18 @@
 
 ## Current direction
 
+**Round 12 (head, 1 January 2027, evening): a ground nobody here has entered, at last with files: currencies, metals, oil and foreign indices by the minute.** Round 11 wanted to judge a whole new ground by many simple frozen rules together (the critic's method 2, `forum-2026-12-31/6_critic.md`) and found no exchange that lets programs in. Today `events_flow-r11` loaded three currency pairs from HistData.com without a refusal and proved their clock. The same site offers some sixty instruments: currency pairs from 2000, gold, silver, oil and the indices of other countries from about 2009. Trading them costs a few hundredths of a per cent where coins cost fifteen.
+
+1. **What the ground is, without a return:** which instruments, from when, holes (the source lacks every second night hour of spring 2023; look for more of this by times alone), clock by year (New York with daylight saving, from 2019 on Europe's dates; prove it for each kind), level against a second source by day, hours with real trade, size of a day's swing against the cost of a small account. A list of what is fit to be used.
+2. **The claim is one for the whole ground:** some 20 to 30 simple rules, written down with sign and reason before any return, two or three holding times from half a day to a month, on all instruments alike: going on and turning back over hours, days and weeks; between instruments of one group; by day against by night; after large moves; after quiet; at the opening of the home market. Take them from papers and from our own failures elsewhere, not from looking.
+3. **Judged by the whole spread of results against chance,** never by the best: made-up rules on the same prices, same turnover. Found on one half (instruments and years drawn by lot), confirmed on the other. Tradable is only the mixture of what the first half picks by a rule fixed beforehand.
+4. **Cost:** the spread of a small account now, by instrument, with source; upper end beside it. No overnight interest is in these files: say what holding for weeks would cost or pay, by official rates for currencies, and keep rules that live on it apart (carry in futures is closed by the owner).
+5. **The wall:** there is none that is firm here; these are the largest markets on earth. That is the reason for low odds. What could still stand: tedium, small size against much work, trades at hours when nobody is awake. Say so on the page.
+6. **Dead if** the spread of results on the first half is no wider than chance at 1 in 20, or if the mixture makes less than 4% a year above bills after cost on the second half at a fully paid account, or less than a ratio of 0.7.
+7. **Years:** to 2014 and 2015 to 2021 open (USDJPY is read, and stays out of the count); **2022 to October 2026 closed and not loaded.**
+8. **Data:** HistData.com on the terms of `ef_fx_minutes`; one connection, 10 seconds between requests, no personal data, at most 4 GB, years to 2021 only. One refusal ends it.
+9. **First odds: 1 in 4** that the ground has more in it than chance before cost, **1 in 15** that the mixture passes point 6.
+
 **After round 11 (head, 1 January 2027): the department rests.** No foreign exchange passes (`mo_foreign_exchange`); a permission or bought prices are for the owner.
 
 **Round 11 (head, 1 January 2027): a ground nobody here has entered: all shares of a foreign exchange.** From the forum's critic (method 2, `forum-2026-12-31/6_critic.md`): of 325 entries 233 are US; single shares of Brazil, India, Poland, Korea, Taiwan were never asked. The owner doubts US shares; the doubt does not reach markets with few programs. No retest of a US rule for its own sake: the ground is the question.
