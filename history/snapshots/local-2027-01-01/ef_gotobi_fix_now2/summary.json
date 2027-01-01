@@ -2,7 +2,7 @@
  "id": "ef_gotobi_fix_now2",
  "name": "Dollar before the Tokyo fixing on Japanese payment days, since 2022",
  "verdict": "inconclusive",
- "verdict_text": "The overnight dollar trade on Japanese payment days worked until 2021. Since 2022 it made 0.25% a year after costs, less than T-bills, and it lost money in each year from 2023 to 2025. The 95% range is above zero, but its return beyond the market is not significant (t below 2), and the later years do not confirm it.",
+ "verdict_text": "The overnight dollar trade on Japanese payment days worked until 2021. Since 2022 it made 0.25% a year after costs, less than T-bills, and its trades lost money in each year from 2023 to 2025. The 95% range is above zero, but its return beyond the market is not significant (t below 2), and the later years do not confirm it.",
  "metric": "sharpe",
  "point": 1.3764783210763778,
  "lo": 0.726409509184194,
@@ -62,6 +62,6 @@
   "date": "2027-01-01",
   "verdict": "retire",
   "by": "lead",
-  "reason": "Lead's advice after the test, not the audit's: 0.25% a year since 2022, less than T-bills, and a loss in each year from 2023 to 2025."
+  "reason": "Lead's advice after the test, not the audit's: 0.25% a year since 2022, less than T-bills, and its trades lost in each year from 2023 to 2025."
  }
 }
