@@ -108,10 +108,23 @@ Dates written down before any funding was seen. "Reward" is gross, as the source
 
 | Coin | What changed | When | Reward | In learning quarters | Source |
 |---|---|---|---|---|---|
-| SOL | first reward ever paid | 10 February 2021 | none, then about 12% | 1 January to 9 February against 11 February to 31 March 2021 | helius.dev, issuance schedule (search summary) |
-| ATOM | printing capped at 10% | 25 November 2023 | 19% to 13.4% | 2023 Q2, Q3 against 2024 Q2, Q4 | proposal 848 (search summary); our own rates will show it |
-| KAVA | printing ended, fixed pot instead | 1 January 2024 | 24.5% to 7.75% | the same | Kava 15; Everstake (search summary) |
+| SOL | first reward ever paid | 10 February 2021 (epoch 150; none before) | none, then about 9% (8% by rule, years of the chain longer than ours, seven tenths locked) | 1 January to 9 February against 11 February to 31 March 2021 | [helius.dev](https://www.helius.dev/blog/solana-issuance-inflation-schedule), **page read by me** |
+| ATOM | printing capped at 10% | 25 November 2023 | 19% to 13.4% | 2023 Q2, Q3 against 2024 Q2, Q4 | proposal 848 (search summary); our own rates must show it, else struck |
+| KAVA | printing ended, fixed pot instead | 1 January 2024 | 24.5% to 7.75% | the same | Kava 15; Everstake (search summary); our own rates must show it, else struck |
 
 Each against the own-chain coins in the same days; the change of funding and of the gap divided by the change of the reward, the three weighted by the size of the change squared. **What it can see:** if a coin's funding against the others wanders by 8 points from one stretch to the next, the error of the three together is about 0.4. So it tells none from all in seven of ten cases and nothing finer. Thin, but free of the question whether the groups are alike. Not used: ether (September 2022 changed the rate and ended mining in the week of the fork, lockers were paid since December 2020), Algorand (its largest change lies in a closed quarter), Hedera and Zilliqa (no rate or date read), coins listed with their reward (no before).
+
+## 9. The bills, before any funding
+
+What coin and short together must bring in a year (reward after the validator's fee, plus funding, plus what the gap does), for one dollar of coin. One round trip a year: coin 10 bp fee and 2 bp spread, perpetual 5 and 2, each twice, 0.38 points. Account = coin plus margin.
+
+| | Bills | To equal bills, fully paid | **For 4 points above, fully paid** | For 4 above, margin a third |
+|---|---|---|---|---|
+| 2021 | 0.0% | 0.5 | **8.5** | 5.8 |
+| 2022 | 2.0% | 4.4 | **12.4** | 8.4 |
+| 2023 | 5.1% | 10.5 | **18.5** | 12.5 |
+| 2024 | 5.0% | 10.3 | **18.3** | 12.3 |
+
+With funding at its fixed 11% a year and a reward of 7% a coin brings 18: in 2024 just the line, and only if the perpetual never pays less than the fixed part. What is left out: a rise of more than the margin closes the short unless coins are sold, and the locked ones cannot be (21 and 28 days); tax; the exchange. **So the hedge needs funding that is high and steady, and the reward alone never carries it: 4 to 15 points of reward are spread over two dollars.**
 
 ## Feedback of the head

@@ -22,15 +22,28 @@ FEE, LEAST_DAYS, DEALS, YEAR = 0.10, 45, 2000, 365.0
 GROUPS = ("pays", "chain", "app", "joke")
 
 
-def rates() -> pd.DataFrame:
+THIN = {"interpolated", "search_summary", "barred_summary"}
+
+
+def rates(without: set[str] = frozenset()) -> pd.DataFrame:
     """Reward in % a year after the usual fee, rows = quarters, columns = assets."""
     path = Path(os.environ["QUANTDESK_STORE"]) / "ext/ml_staking_rates/rates.parquet"
     r = pd.read_parquet(path).dropna(subset=["reward_pct_gross"])
+    r = r[~r["basis"].isin(without)]
     q = pd.PeriodIndex(pd.to_datetime(r["month"].astype(str)), freq="Q")
     table = r.assign(quarter=q).pivot_table(
         index="quarter", columns="asset", values="reward_pct_gross", aggfunc="mean"
     )
     return table * (1 - FEE)
+
+
+def known_rate(reward: pd.DataFrame, asset: str, quarter: str) -> float:
+    """The rate of the quarter before, else of the quarter itself; 0.0 if there is none."""
+    q = pd.Period(quarter, "Q")
+    if asset not in reward:
+        return 0.0
+    before, now = reward[asset].get(q - 1, np.nan), reward[asset].get(q, np.nan)
+    return float(before if before == before else (now if now == now else 0.0))
 
 
 def payments(f: pd.Series) -> tuple[float, float]:
@@ -61,17 +74,16 @@ def table(reward: pd.DataFrame) -> pd.DataFrame:
             hours = (f_q.index >= on[0]) & (f_q.index <= on[-1] + door.DAY)
             f, g = f_q.loc[hours, name], gap_q.loc[hours, name]
             step, there = payments(f)
-            known = reward[asset].get(q - 1, np.nan) if asset in reward else np.nan
+            known = known_rate(reward, asset, str(q)) or np.nan
             if (asset, str(q)) == ("SOL", "2021Q1"):
                 continue  # its first reward began in the middle: section 8 of the plan
-            now = reward[asset].get(q, np.nan) if asset in reward else np.nan
             fixed = 1e-4 * step / 8 if step == step else np.nan
             out.append(
                 {
                     "quarter": str(q),
                     "asset": asset,
                     "kind": kind,
-                    "reward": 0.0 if kind != "pays" else (known if known == known else now),
+                    "reward": known if kind == "pays" else 0.0,
                     "funding": f.mean() * 24 * YEAR * 100 if there >= 0.95 else np.nan,
                     "gap": g.mean() * 24 / step * YEAR * 100 if g.notna().mean() > 0.9 else np.nan,
                     "off_fixed": float((np.abs(f[f != 0] - fixed) > 1e-6).mean()),
@@ -220,8 +232,19 @@ if __name__ == "__main__" and sys.argv[1:] == ["look"]:
 if __name__ == "__main__" and sys.argv[1:] == ["beside"]:
     t = pd.read_csv(Path(os.environ["R12_OUT"]) / "reward_table.csv")
     fair = t[t.kind.isin(["pays", "chain"])].assign(pays=lambda d: (d.kind == "pays") * 1.0)
-    rough = set(os.environ["R12_ROUGH"].split())
-    show("exact rates only", fit(fair[~fair.asset.isin(rough)]))
+    for name, less in (
+        ("without interpolated points", {"interpolated"}),
+        ("without points from a barred page", {"barred_summary"}),
+        ("without any thin point", THIN),
+        ("rates from the chain or a formula only", THIN | {"page"}),
+    ):
+        firm = rates(less)
+        x = fair.copy()
+        ok = [
+            k != "pays" or known_rate(firm, a, q)
+            for a, q, k in zip(x.asset, x.quarter, x.kind, strict=True)
+        ]
+        show(name, fit(x[ok]))
     show("beside a yes or no for paying", fit(fair, extra=("pays",)))
     show("payers alone", fit(fair[fair.kind == "pays"]))
     show("eight-hour contracts only", fit(fair[fair.step == 8]))
