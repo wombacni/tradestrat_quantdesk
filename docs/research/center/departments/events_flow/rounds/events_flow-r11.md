@@ -285,3 +285,5 @@ No page, size or file of the source for 2022 or later was opened.
 4. `ef_gotobi_fix_later` is **not** named Passed before this read, whatever its figures meet.
 5. The read is made by an `rc-checker` who had no part in this round nor in the read before, in the order of section 8.
 
+
+**The read of 2022 to October 2026 was stopped by a file check, before any return** (1 January 2027): 44 of 199 asked days of 2023 have no price, 5 in 100 were allowed. Clock, gaps to the noon rate and false jumps are in order; 2022, 2024, 2025 and 2026 pass. By section 5 and 7 of the plan this ends `ef_gotobi_fix_now`: **no word, neither for nor against the rule.** Output: [`read.txt`](../../../../next-level/results/ef_gotobi_fix_now/read.txt). No figure of these years is known to anybody here, so a new plan may be written; it says in its first lines that it is the second attempt and why.
