@@ -244,3 +244,18 @@ The owner's order of 28 December 2026 replaces, for work of the center, the rule
 | merging research after green checks | changes to the bar of the protocol, to the site beyond new results, to workflows and secrets |
 
 Nobody gives investment advice; a `promising` result is a finding about past data. The head reports to the owner in German, in plain words.
+
+### How the owner is reached (his wish of 1 January 2027)
+
+| Where | What | Who writes |
+|---|---|---|
+| Private Telegram chat with the status bot | the update in the morning (about 9:15) and in the evening (about 19:15), at most twelve lines; questions to him and his decisions; what is truly urgent | the head |
+| Telegram group with one bot for each department ("Momentum Team", "Masters Team", "Crypto Team", "Events Team", "Cross-Asset Team", "Models Team") | progress and results of the rounds: question, answer in money and largest loss, how sure, what follows; three to eight lines, German, plain words | the head, in the name of the department, from what its lead handed in |
+| Claude app | everything in full; **only here** are the start, stop or change of a depot, money and deletions confirmed | the head |
+
+- **Program:** `tg.py` in `~/Library/Application Support/quantdesk/telegram/` on the owner's laptop, never in this repository: `send` (private chat), `team <momentum, masters, crypto, events_flow, cross_asset, models>`, `group` (the head in the group), `teams` (who exists), `listen <minutes>` (ends when he writes, also when he answers a team in the group). Text comes from standard input.
+- **Agents do not write there themselves.** They hand in to the head; he sends. So nothing leaves that he has not read.
+- **Keys** lie in two files beside the program (mode 600). They are never printed, copied or committed, and neither are the names of the bots, since this repository is public.
+- **Only the owner counts.** Messages of others are dropped, and the program sends nothing into the group while somebody unknown is in it. New bots and the group itself can be made by him alone (Telegram's rule).
+- No names of securities from bought data, no prices, nothing invented, there as anywhere.
+
