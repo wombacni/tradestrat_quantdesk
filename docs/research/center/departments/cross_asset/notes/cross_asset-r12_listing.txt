@@ -1,0 +1,29 @@
+1. an older line ended within ten sessions of the first price
+kind                                    cefpfd  etd  pfd
+replaces                                                
+                                            32  188  475
+other company number, same payment           0    1   38
+same company, other or unknown payment       5   17   33
+same company, same payment                   1    0    5
+
+2. volume of session k over the paper's own middle volume of sessions 60 to 119 (middle paper, lower and upper quarter); papers 754
+   sessions  0 to  0:   8.5  (4.3 to 16.1)
+   sessions  1 to  1:   7.5  (3.8 to 12.4)
+   sessions  2 to  2:   6.4  (3.4 to 10.6)
+   sessions  3 to  4:   5.3  (3.2 to 8.8)
+   sessions  5 to  9:   4.5  (2.7 to 7.3)
+   sessions 10 to 19:   3.3  (2.1 to 5.7)
+   sessions 20 to 39:   2.3  (1.5 to 3.7)
+   sessions 40 to 59:   1.7  (1.2 to 2.5)
+   first ten sessions busier than twice the later ones: 88%; quieter than the later ones: 2%
+   by year, share of papers busier than twice: {2015: 0.88, 2016: 0.92, 2017: 0.93, 2018: 0.83, 2019: 0.97, 2020: 0.91, 2021: 0.74}
+   those that replace an older line, middle: 5.1 | all others: 6.1
+
+3. payments on file: 643 of 795 papers have one before 2022
+   calendar days from first price to first payment, tenths: [22, 41, 70, 88, 105]
+   papers with four payments or more: 526; first payment equal to the usual one 20%, larger 43%, smaller 37%
+   of those that replace an older line, equal: 39%
+   quiet start AND whole first payment AND nothing replaced (may be old papers entering the file late): 10
+   by kind {'pfd': 8, 'etd': 2} by year {2015: 2, 2016: 2, 2018: 6}
+   an older line with the same payment ended near by: 45 | of these with a busy start, so new issues that happen to pay the same: 37
+   leave the round as no new issues: 17
