@@ -1,0 +1,10 @@
+FAULTS OF LOOK 5, lead over older papers within half a dollar of 25, sessions 20 to 125, before cost; errors over the blocks
+as taken: each month alike +1.67% (error 0.78); each paper alike +0.92% (error 0.93)
+older papers near 25 that end inside the window: 12.0%; that end inside it or within 42 sessions after: 15.0%; still there but without a payment in the last 130 days of it: 1.9%
+money of ended papers moves on into the others: each month alike +2.01% (error 0.63); each paper alike +1.47% (error 0.76)
+without older papers whose payments stop: each month alike +1.57% (error 0.79); each paper alike +0.83% (error 0.94)
+without older papers that end soon (hindsight, a check only): each month alike +1.80% (error 0.62); each paper alike +1.26% (error 0.74)
+against the middle older paper instead of the mean: each month alike +0.66% (error 1.11); each paper alike -0.50% (error 1.25)
+months with fewer than five new papers: 9 of 36, their mean +3.02%; the others +1.22%
+blocks above zero 10 of 13; without the best block +1.26%, without the worst +2.16%
+without the two hundredths of cases at either end: each month alike +1.60% (error 0.51); each paper alike +1.16% (error 0.63)

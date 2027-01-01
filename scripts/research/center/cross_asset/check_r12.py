@@ -3,6 +3,7 @@
 
     python check_r12.py <scratch>             both results; cases and figures to <scratch>/checker
     python check_r12.py <scratch> faults      both results and the fault counts on the same cases
+    python check_r12.py <scratch> result3     the third result alone (nothing of the first two is computed)
 
 Prices come only through r12_halves.learning (the learning half). Statistics only are printed.
 
@@ -255,11 +256,57 @@ def report_faults(k: Book, c1: pd.DataFrame, c2: pd.DataFrame, actions: Path) ->
         print(f"  {g} {w}: lead {100 * month_mean(y)['lead']:.3f}, trimmed {100 * month_mean(trim(y))['lead']:.3f} | older ended {y.y_ended.sum()}/{y.n_y.sum()} lifts {m.ended_lift:.3f} | older missing {y.y_miss.sum()} lifts {m.y_lift:.3f} | new missing {(y.own_lift > 0).sum()} takes {m.own_lift:.3f} | mended net {m.mended_net:.3f} | new ended {y.own_ended.sum()}, stale a {y.stale_a.sum()} b {y.stale_b.sum()}")
 
 
+def cases3(k: Book) -> pd.DataFrame:
+    """Result 3: session 20 to 125, against all older papers (wide) and those at 24.50 to 25.50 (near).
+
+    An ended paper's money goes on, from its last day, with the equal mean of the near papers priced to session b
+    (`near_on`); the two stretches are compounded.
+    """
+    e = k.earliest
+    gap = (e.date - k.t["first"].reindex(e.index)).dt.days
+    take = set(gap[gap <= 130].index)
+    rows = []
+    for j in np.flatnonzero(k.isnew):
+        a, b = int(k.first[j] + 20), int(k.first[j] + 125)
+        if k.names[j] not in take or b > len(k.cal) - 1 or a > k.last[j]:
+            continue
+        y = k.yard(k.group[j], a)
+        near = y[(k.unadj[a, y] >= 24.5) & (k.unadj[a, y] <= 25.5)]
+        if len(near) < 10:
+            continue
+        r, on = k.ret(near, a, b), k.ret(near, a, b)
+        stay = near[k.last[near] >= b]
+        ended = np.flatnonzero(k.last[near] < b)
+        for i in ended:
+            end = int(k.last[near[i]])
+            on[i] = (1 + k.ret(near[i], a, end)) * (1 + k.ret(stay, end, b).mean()) - 1
+        own = k.ret(j, a, b)
+        rows.append({"ticker": k.names[j], "first": k.cal[k.first[j]], "own": own, "lead_wide": own - k.ret(y, a, b).mean(),
+                     "lead_near": own - r.mean(), "lead_near_on": own - on.mean(), "n_wide": len(y), "n_near": len(near), "n_ended": len(ended)})
+    return pd.DataFrame(rows)
+
+
+def report3(c: pd.DataFrame) -> None:
+    print("RESULT 3 (percent)")
+    for name in ("wide", "near", "near_on"):
+        x = c.assign(lead=c["lead_" + name])
+        m = month_mean(x)
+        print(f"  {name:8s} months alike {100 * m['lead']:.3f} (error {100 * m['se']:.3f}), papers alike {100 * x.lead.mean():.3f}; cases {m['cases']}, months {m['months']}, blocks {m['blocks']}")
+    print(f"  near paper-cases ending inside the window: {100 * c.n_ended.sum() / c.n_near.sum():.2f} percent ({c.n_ended.sum()} of {c.n_near.sum()})")
+    q = c.n_near.quantile([0, 0.5, 1]).astype(int).tolist()
+    print("  near papers per case, least, middle, most:", q)
+
+
 def main() -> None:
     scratch = Path(sys.argv[1])
     out = scratch / "checker"
     out.mkdir(exist_ok=True)
     k = Book(scratch)
+    if sys.argv[2:] == ["result3"]:
+        c3 = cases3(k)
+        c3.to_parquet(out / "cases3.parquet")
+        report3(c3)
+        return
     c1, c2 = cases1(k), cases2(k)
     c1.to_parquet(out / "cases1.parquet")
     c2.to_parquet(out / "cases2.parquet")

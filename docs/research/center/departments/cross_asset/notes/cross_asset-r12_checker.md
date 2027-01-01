@@ -109,3 +109,40 @@ nothing about its sizes.
    are the same.
 5. "Listed more than 250 sessions" taken as more than 250 after the first price; "130 days before" includes the day.
 6. A thin index day goes to the kept day before; one paper is moved.
+
+## Third recount: result 3, on the mended payment table
+
+Everything above was computed on the table before the mend. This section uses the table as mended since: no file
+dividend from a paper's first price on is missing any more. Only result 3 was computed (`... result3`); results 1
+and 2 were not rerun.
+
+Result 3: new papers with a payment within 130 days, close of session 20 to close of session 125, percent. Saved
+before any file of the lead's on this result was opened. 293 cases, 36 months of listing, 13 blocks.
+
+| lead over | months alike | error | papers alike |
+|---|---|---|---|
+| (i) all older papers of the kind | 1.068 | 0.656 | 0.304 |
+| (ii) older papers at 24.50 to 25.50 | 1.671 | 0.782 | 0.921 |
+| (ii), money of ended papers goes on | 2.010 | 0.628 | 1.470 |
+
+- In (ii), 11.80 percent of paper-cases end inside the window (1,455 of 12,328). The middle case has 45 papers.
+- Letting the money go on **raises** the lead. This is not a sign error (a second way gives the same cases): after an
+  ended paper's last day those still there made -3.76 percent in the mean, but +0.36 in the middle; 43 percent of the
+  paper-cases are below zero and a tenth of them are below -23.21. A paper that ended was out before a fall that the others
+  took, and carrying it flat spares the yardstick that fall.
+- Choice made: "those still there" are the papers of (ii) priced up to session 125; their equal mean over the stretch
+  from the ended paper's last day to session 125 is compounded on what the ended paper had returned by then.
+
+### Compared with the lead's look 5 (opened after the figures above)
+
+Agrees. All 293 cases are the same; own return, both leads and both yardstick counts are identical case by case.
+
+| percent, checker / lead | months alike (error) | papers alike |
+|---|---|---|
+| (i) all older | 1.068 (0.656) / 1.07 (0.66) | 0.304 / 0.30 |
+| (ii) near 25 | 1.671 (0.782) / 1.67 (0.78) | 0.921 / 0.92 |
+| (ii), money goes on | 2.010 (0.628) / 2.01 (0.63) | 1.470 / 1.47 |
+| ended inside the window | 11.80 / 12.0 | |
+
+The only gap above 0.02 points is the share of ended papers, and it is a matter of counting: 11.80 is over all
+paper-cases, which was asked; the lead's 12.0 is the mean of the shares case by case (12.015 here too). Both right.

@@ -2,11 +2,13 @@
 
 ## Resume here
 
-**`cross_asset-r12`, stage `testing`, workshop: looks 1, 2, 3, B, A taken, recounted (1 and B), run again after a mend of the payments; handed in (2 January 2027). STOPPED before C and E. Waits for the head; nothing runs.**
-Page `rounds/cross_asset-r12.md`, sections 13 to 19; notes `cross_asset-r12_look{1,2,3,a,b}.txt`, `_checker.md`; code `r12_look.py` (measure), `r12_look{1,2,3,a,b}.py`, `check_r12.py`; rows with times in `trials.csv`. Looks counted: 22 of 30.
-Result: lead to the index day +0.32% a paper before cost (error 0.22), by the line a building block at most, no account. The funds' purchase is real and does not show in the price (link 3 not carried); no fall after session 20 (link 6).
-**For the head:** close, or the two looks of section 19 (busy first day on the S&P years; new against older papers near 25), each with its line written there. If he closes: draft entry `entries/ca_paper_life.yaml`, an outside reader (handbook, section 4, point 8), card to its new status.
-Half left alone: unread. 2022 on: unread. `payments_mended.parquet` is the mended table; the looks refuse a second run.
+**`cross_asset-r12`, stage `testing`, workshop: looks 4, 5, 6 taken (2 January 2027); 27 of 30 counted.** Before them 1, 2, 3, B, A (section 19).
+Page `rounds/cross_asset-r12.md`, sections 20 to 23; notes `cross_asset-r12_look{4,5,6}.txt`, `_look5_faults.txt`; code `r12_look{4,5,6}.py`, `r12_look5_faults.py`.
+Look 4 (busy first day) and look 6 (above 25 and callable) dropped. **Look 5 (new papers against older ones near 25, sessions 20 to 125) stands by its line, thinly:** +1.67% (0.78) with each month alike, +0.92% (0.93) with each paper alike. So by the head's order: stop, rule written in its slowest form (section 23), no account, report.
+Look 5 recounted by `rc-checker`: identical. Handed in; **waits for the head; nothing runs.** The lead advises: no account, half left alone stays unread, close.
+**If he closes:** outside reader (fresh `rc-skeptic`, had no part; question of the handbook, section 4, point 8), his answer on the page, draft entry `entries/ca_paper_life.yaml` (`plain` at most 220 characters), card to its new status, hand-in. **If he wants look 5 checked on the half left alone:** plan first, with one weighting as headline (each paper alike), then skeptic, then his freeze.
+**Rule of the head: no row about a single paper in the repository, also without its name;** single cases in the scratch folder only, also for checker and reader.
+Half left alone: unread. 2022 on: unread.
 
 Before that (round 11):
 
@@ -91,6 +93,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027 (1 Jan, 23:39 to 23:42 UTC), lead of round 12: looks 4, 5, 6 taken and written down; 4 and 6 dropped, 5 stands thinly. Next: recount of 5, report.
 - 2 Jan 2027, lead of round 12: checker agrees and finds lost payments; mended, looks again, no word changes; page to section 19; handed in. Next: head.
 - 2 Jan 2027 (1 Jan, 23:23 to 23:25 UTC), lead of round 12: looks 1, 2, 3, B, A taken and written down one by one; link 3 not carried, link 6 absent. Next: recount, report.
 - 2 Jan 2027, lead of round 12: skeptic found the yardstick's payments and the lot faulty; both mended, lot to be drawn from the head's commit; handed in. Next: head.
