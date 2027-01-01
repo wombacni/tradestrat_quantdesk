@@ -2,10 +2,13 @@
 
 ## Resume here
 
-**`cross_asset-r10`, stage `ideas_review`, handed in (1 January 2027, morning). Waits for the head; nothing runs, nobody was started.**
-**There is a map** (four lines, all hold), no return read. Page `rounds/cross_asset-r10.md`, card `ideas/ca_shared_owners.yaml` (sign fixed: the push comes back), figures `notes/cross_asset-r10_map.txt`, code `r10_map.py` (run once), `r10_beside.py`, rows in `trials.csv`.
+**`cross_asset-r10`, stage `testing`, gate only (1 January 2027, morning).** The map holds; the head approved the gate "do owners who lost on A bring B to the exchange?" and nothing beyond it.
+Plan on the page, section "The gate"; program `r10_gate.py` (trial done on invented prices, `run` refuses without the look of `events_flow-r10` and `--word`). No price read.
+Skeptic heard (`notes/cross_asset-r10_skeptic.md`, stands with limits), all seven points mended or named; trials in `notes/cross_asset-r10_gate_trial.txt`, tests `test_r10_gate.py`. Nothing runs.
+**Waits for the head.** The lead advises to close: odds of opening under 1 in 50, and neither likely answer changes anything.
+**If he wants the run:** after the look of `events_flow-r10` and his word: commit, `r10_map.py people <new folder>` on the full load, `r10_gate.py run <that folder> --word`, once. Opens: plan for one look. Else: close. **If he closes:** card to `rejected` with the reason.
+Map: page, card `ideas/ca_shared_owners.yaml` (sign fixed), `notes/cross_asset-r10_map.txt`, `r10_map.py`, `r10_beside.py`.
 Scratch `ca10/people` holds who moved what in the 57 windows (numbers made from addresses: never into the repository); rebuilt in one minute with `r10_map.py people <new folder>`, then with the weeks loaded by that time.
-**If the head goes on:** plan of the gate "do owners who lost on A bring B to the exchange?" on the page, then `rc-skeptic`, then the gate; only after `events_flow-r10` has made its look and with his word, since it needs past price changes. No later return before the gate holds. **If he closes:** card to its new status, no entry (no data on returns was looked at), or one for the map if he wants it kept.
 **Never:** the other sign; a second run of the map for better figures; `r10_load.py` is not ours.
 
 Before that (round 9):
@@ -70,6 +73,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, 09:20 UTC, lead of round 10: gate planned, tried on invented data, skeptic heard, mended; reported. Next: head's word, run or close.
 - 1 Jan 2027, 08:40 UTC, lead of round 10: trial on invented people, map run once (holds), attack, money, chances, page, card, rows; handed in. Next: head's answer.
 - 1 Jan 2027, lead of round 10: handbook, charter, events_flow r05/r10 read; memory and literature searched; card, page, lines for the map. Next: program.
 - 31 Dec 2026, lead of round 8: the look run once, miss; checker agrees, skeptic heard; page, draft entry, rows; handed in. Next: head closes.

@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 10 (head, 1 January 2027): the department rests.** Coins are linked by their owners, for a year and longer (`ca_shared_owners`), but the links look like themes and the money of the owners we see stays under the cost. No price read.
+
 **Round 10 (head, 1 January 2027, morning): coins that share their owners.** Never asked here: `same holders`, `common owners`, `connected`, `spillover`, `shared wallets`, `network` bring no entry that asks it. For shares a literature on common owners exists; the lead finds it and says what it reports after costs.
 
 1. **The chain.** Who holds coins A and B and loses badly on A sells B too, to raise money or out of fright. B then falls for a reason that has nothing to do with B. That push should end when the owners of A are done, and B should come back against coins that fell as much without sharing owners with a loser. Payer: the holder of A who has to sell B. Neutral by build: long the coins pushed by their owners' other losses, short the coins whose owners had gains elsewhere.

@@ -497,5 +497,10 @@ rounds:
   started: '2026-12-31T23:59:00+00:00'
 - id: cross_asset-r10
   department: cross_asset
-  stage: testing
+  stage: closed
   started: '2027-01-01T08:18:53+00:00'
+  outcome: useful_negative
+  feedback: Coins are linked by the same owners, 0.60 from month to month and for over a year, but the links look
+    like themes and the push of the people seen (0.10%) stays under the cost (0.15%); closed before any price was
+    read.
+  closed: '2027-01-01T09:18:59+00:00'

@@ -18,9 +18,8 @@ data: >-
   Map, 1 January 2027: steady from month to month at 0.60 (size and age taken out), at 0.52 with other people, 21 to 112 coins, middle 55. But the links look like themes, and the many-coin owners seen bring 0.04% of a coin's daily trade to exchanges (ceiling of their push 0.10%, cost 0.15%).
   Chance in 100 after cost over about 200 weeks: 23 at the size of Anton and Polk (12% a year), 7 at half of it (2%). 50 in 100 needs 0.42% a week after cost.
   To be beaten: the coin's own past week turned round; links by lot among coins of like size; links by like price movement. 15 bp in and out.
-status: approved
+status: tested
 decision: >-
-  Head, 1 January 2027: approved for the gate only (do people who lost on A bring more of B to the exchange?), not for a look at later returns. The map is real (0.60 from month to month) but looks like themes, and the money of the people seen stays under the cost.
-  The gate has to hold beside links by like price movement in the same estimate, not only alone. Failed: closed without a return read.
-kb:
+  Head, 1 January 2027: first approved for a gate without later returns, then closed before it ran. The map is real (0.60 from month to month), the push it could carry is smaller than the cost, and every likely answer of the gate would have ended the round.
+kb: ca_shared_owners
 date: 2027-01-01

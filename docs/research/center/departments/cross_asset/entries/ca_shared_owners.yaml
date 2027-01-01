@@ -1,0 +1,44 @@
+id: ca_shared_owners
+title: Map - coins that share their owners, and whether losses elsewhere could push a coin
+family: long_short_premia
+group: followups
+status: exploratory
+asset_class: coins on Ethereum with a liquid perpetual (21 to 112 a month)
+horizon: links by month; the rule in mind would have held a week
+period: 2021-01-01 to 2024-12-31
+tested_on: '2027-01-01'
+idea: >-
+  Who holds coins A and B and loses badly on A sells B too. B falls for a reason that is not its own and should come back. Buy the coins whose owners just lost on their other coins, sell short those whose owners gained. First step: are there lasting links between coins through the same people?
+idea_source: Head of research, 1 January 2027; nearest published work Anton and Polk 2014 (US shares with common funds), Bian and others 2018 (Chinese margin accounts), Shams 2019 (coins, the other sign)
+reason: A forced or frightened sale says nothing about the coin that is sold.
+data: ext/ef_eth_flows and ext/ef_eth_flows_weeks (single transfers of 204 contracts, two days a week), dollars traded in perpetuals; no price change was read
+data_read:
+- links between coins by people who got or sent both | 2021-01 to 2024-12, 132 drawn weeks and 24 old blocks | the map, run once, no return
+locked_read: none
+benchmark: the same links with the names of the coins exchanged by lot; links of one half of the people against those of the other
+headline:
+  value: 0.6
+  metric: rank correlation of the links of one month with those of the next, size and age of the coins taken out (0.20 asked; no return)
+plain: >-
+  Coins do share owners, and the links last over a year. But they look like themes such as gaming coins, and the owners we see move too little money to beat trading costs. No price was read.
+result: >-
+  Links of one month foretell the next at 0.60 (names by lot 0.01), 0.49 after a year and a half; other people show the same map (0.52 against 0.53). The strongest links are coins of one theme. People with two or more coins bring 0.04% of the middle coin's daily trade to exchanges:
+  their push is at most 0.10% in the middle, 0.37% in the upper tenth, against a cost of 0.15%. To pay, the fifth of coins whose owners lost most would have to get 80% more deposits for a whole week than the fifth whose owners lost least, from a difference of about 3 points of loss.
+  Known before: on 48 days coins that had risen got more deposits, not those that had fallen (0.14, t 5.5).
+verdict: >-
+  The map is real, the rule was not tested. By a bill the push is smaller than the cost, so the planned check of the first link (do people who lost on A bring more of B to the exchange?) was written, attacked and not run: none of its likely answers would have led to a rule.
+  That owners' losses push other coins is neither shown nor refuted.
+failure_class: costs
+trials: 1
+reopen_if: >-
+  Holdings of accounts on a large exchange, where the money is, on years that may be read; or a use of the links that needs no push above cost, such as spreading risk over coins with different owners. Not with more days of the chain.
+notes: >-
+  Eight days of a month are seen, an address is not a person, and the map was not recomputed by a second program. Chance to see a rule of the size found in US shares (12% a year after cost) about 23 in 100, at half of it 7.
+sources:
+- docs/research/center/departments/cross_asset/rounds/cross_asset-r10.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r10_map.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r10_gate_trial.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r10_skeptic.md
+links:
+  code: scripts/research/center/cross_asset/r10_map.py
+  result: docs/research/center/departments/cross_asset/rounds/cross_asset-r10.md

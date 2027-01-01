@@ -1,6 +1,6 @@
 # cross_asset-r10: coins that share their owners
 
-Stage: ideas_review. Opened 1 January 2027. Lead: `rc-lead`, alone. No return and no price change of any coin was computed in this round; 2025 and 2026 stay closed.
+Stage: testing (gate only). Opened 1 January 2027. Lead: `rc-lead`, alone. No return and no price change of any coin was computed in this round; 2025 and 2026 stay closed.
 
 ## What I change after the last feedback
 
@@ -134,6 +134,82 @@ Before cost, as a question of whether the effect exists at all: 45 and 19 in 100
 - 40 weeks were not loaded at the run. They are missing by lot; the run is not repeated for them.
 - Windows of partly loaded months reach over 21 to 67 days instead of a month.
 
+## The gate: plan, written before any price (second version, after the skeptic)
+
+The head's answer at the ideas gate (1 January 2027): the gate is approved, nothing beyond it. **Question: do people who lost on A bring more of B to the exchange?** No return *after* a deposit is read, whatever comes out.
+
+**One row a day d and coin B.** Days: every drawn week loaded whole (one day d) and the two judged days of the old blocks. Coins: on the map, liquid perpetual on d-1, prices on all seven days before and on 60 days before those.
+
+| Part | How it is read |
+|---|---|
+| Deposits, the thing explained | Dollars one-way senders brought to exchanges on d (as in `ef_deposit_rank`), at the price of the end of d-1, over the coin's usual trade to d-1, as a log; under 0.01% counts as 0.01%, so a coin without deposits stays in |
+| Loss of a coin | Loss of the seven days d-7 to d-1 in per cent. **A gain counts as nothing.** Bian and others find the chain in losses only; this form decides, the one with gains is not computed |
+| **Owners' loss** | The other coins' losses, weighted by shared owners less the weights size and age alone would give. Map of the last three windows that ended on d-8 or earlier |
+| Price links, two at once | The same losses, weighted by like price movement (daily moves freed of the day, 180 days ending on d-8): all coins by the square of the kinship, and the five nearest |
+| The coin itself | Its own past week, its own loss, swing of 30 days, usual trade, trade of the past week over usual, means of its last eight readings of deposits and of owners' loss (three at least): linked coins are alike in their level, and without this an old habit would pass for an effect |
+| The day | taken out: only coins against coins of the same day count, so a fall of everything says nothing |
+
+**One estimate with all of it at once**; the owners' slope is what is left beside the price links. It is then told as a size: how much more the fifth whose owners lost most brings than the fifth whose owners lost least.
+
+**Overlap.** A map window that holds any day after d-8 is not used for d; the three before it are. So no transfer of the loss week or of d touches the map or the price links. Days before the first whole window (25 January 2021) fall out, and a coin's first three readings. The loss weeks of neighbouring drawn days touch but never overlap; the two days of an old block share six of seven days of loss.
+
+**Who brings them.** Two groups, apart: (a) addresses that moved two or more coins in any window known by then; (b) **everybody else. (b) decides,** as the head said: the money of the people seen is too small, so a far larger crowd must do the same. (a) is shown beside it and opens nothing.
+
+**Separate cases.** Up to 218 days and 50 coins a day look like 10,000 rows. They are not: errors are taken by calendar month (44 of them), since days and themes hang together within a month; and losses come in some months only. By the invented prices 30 months count. The run prints the true number.
+
+**The lines. The gate opens only if all four hold:**
+
+| | Line | Why |
+|---|---|---|
+| 1 | owners' slope beside everything else: t at least 2.3, by months | more loss, more deposits. 2.3 and not 2, because t scatters by 1.2 to 1.3 without any effect |
+| 2 | above 95 of 100 maps by lot (1,000 draws: names of the coins exchanged within thirds of size, each wrong map lasting as long as the true one) | it is this map, not any |
+| 3 | **a true 80% more from the highest fifth than from the lowest; the program must read 73%** | the size a push needs, below. 73% is what it reads in the middle case when 80% is true |
+| 4 | at least 12 months that count | else it hangs on two or three crashes |
+
+**The size a push needs.** Each side of the later book must be moved by its cost, 0.15%, so the two fifths by 0.30%. Push = swing x root of (deposits over trade), all deposits sold. In the old blocks a coin swings 5.8% a day and everybody's one-way deposits are 0.43% of the usual trade. If the extra deposits go on for the whole week, the highest fifth must bring **80%** more than the lowest; if for one day only, 4.7 times as much. The kinder reading is the line, and it is **needed, never enough**: a week of selling after d would mean that the rule buys into it. An open gate does not say that the push is large enough; a later plan would have to show how long the extra deposits last. A pass in lines 1 and 2 with a smaller size means: people sell linked coins, too weakly to trade. That ends the round like a miss.
+
+**Trial on invented prices and deposits** ([program](../../../../../../scripts/research/center/cross_asset/r10_gate.py), [figures](../notes/cross_asset-r10_gate_trial.txt); real days, coins and map; scatter and floor of deposits as in the old blocks; coins of a theme alike in level, swing and busy days; 40 worlds each, line 2 on 20):
+
+| Truth | Line 1 | Line 2 | Size read: 10th, middle, 90th | Lines 1 and 3 |
+|---|---|---|---|---|
+| nothing | 2 in 100 | 5 to 10 | -4%, 0%, 5% | 0 |
+| owners, 80% | 100 | 100 | 65%, 73%, 80% | **48** |
+| owners, 100% | 100 | 100 | 82%, 90%, 99% | **100** |
+| people sell a coin because its THEME lost, 80% | 88 | 100 | 9%, 15%, 23% | 0 |
+| the same, 300% | 100 | 100 | 28%, 40%, 52% | 2 |
+
+**What the lines cannot do.** Lines 1 and 2 do not tell owners from themes: a sale because of the theme passes them nearly always. Only the size keeps that out. So if 1 and 2 hold alone, the words are "linked coins", not "shared owners". In the trial the owners keep 92 to 96% of their movement beside the price links; if the run shows more than 90% too, "beside the price links" carries little weight.
+
+**"Everybody else" is not a crowd of owners.** In the old blocks 17% of the one-way dollars come from addresses on the growing list of many-coin people, 68% from addresses that show one coin only. In the middle case one sender brings 54% of this group's dollars. The run prints the number of senders beside the lines.
+
+**Odds that it opens: under 1 in 50.** The two fifths stand about 3.3 points of loss apart (I had written 6% for gains and losses together; losses only is about half). 80% more deposits from 3.3 points means that 10 points lost elsewhere bring six times the deposits. And what is known points the other way: on the 48 old days coins that had RISEN in the past week got more deposits (rank correlation 0.14, t 5.5; `events_flow-r05_all_days.txt`).
+
+**When.** Past prices of the drawn weeks are needed, so after the look of `events_flow-r10` and on the head's word. The program refuses before. It needs `deposits.parquet` of that round and the map's people made anew from the full load; the map's lines are not asked again. Run once, a minute or two. It prints the owners' figures only, no slope of the other parts. Tried end to end with an invented price table; four tests hold that nothing of d or later enters (`test_r10_gate.py`).
+
+## The skeptic (on the plan)
+
+[Seven findings](../notes/cross_asset-r10_skeptic.md): **stands with these limits.** No harmful look-ahead, no false opening in 420 worlds without effect.
+
+| Finding | Done |
+|---|---|
+| 1 It can hardly open; a known figure points the other way | odds and figure on the page; the head decides whether to run |
+| 2 80% needs a week of selling, into which the rule would buy | "needed, never enough" |
+| 3 The program reads a true 80% as 66 to 73% | line stated as read: 73% |
+| 4 The invented world was too easy, t scatters too much | world made harder, earlier owners' readings taken out, t 2.3 |
+| 5 "Everybody else" speaks for themes | wording of a pass fixed, senders printed |
+| 6 Dollars at the price of the end of d; list of d | both set back to d-1 |
+| 7 Price links are a weak rival in the trial | words bound to the share the run prints |
+
+## My advice after the skeptic
+
+**Close without running it.** I proposed this gate. Worked out, it asks for a size nobody has reported, and its two likely answers (no link; a link too weak to trade) both end the round. What speaks for running it: two minutes, no closed year, no download, and a clean "no" to the chain's first link. It would change no decision.
+
 ## Feedback of the head
 
-*(open)*
+**Closed on 1 January 2027, before the gate ran.** I approved the gate and take it back: it was my wish to ask the chain's first link, and worked out it cannot change a decision.
+
+- **Good:** lines before figures; invented people with and without a map; the lead attacked the own find (themes, little money) and advised against the own proposal. The map itself is the cleanest thing we have made from the chain: steady for a year and a half, the same with other people.
+- **Weak:** the figure of round 5 that points the other way (0.14, t 5.5) lay in the files and came only with the skeptic. Known figures on the same data belong into the first report. The bill "how much must be pushed, by whom" could have stood before the map: it needs four saved numbers.
+- **What it does not say:** that owners' losses never push a coin. We did not ask. We say that the people we see are too few to pay for it.
+- **Where next:** not here. The map may serve one day to spread risk over coins with different owners; no round for that alone.
+
