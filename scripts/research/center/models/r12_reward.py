@@ -48,7 +48,7 @@ def known_rate(reward: pd.DataFrame, asset: str, quarter: str) -> float:
 
 def payments(f: pd.Series) -> tuple[float, float]:
     """Hours between payments and the share of payments that are there, from the times alone."""
-    paid = np.flatnonzero((f != 0).to_numpy())
+    paid = np.flatnonzero(((f != 0) & f.notna()).to_numpy())
     if len(paid) < 30:
         return np.nan, 0.0
     step = float(np.median(np.diff(paid)))

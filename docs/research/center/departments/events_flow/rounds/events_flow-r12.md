@@ -104,7 +104,7 @@ A book that is long one dollar and short one dollar binds two (fully paid). A fu
 | two weeks | 3.5% | 27 bp | about 140 |
 | four weeks | 1.8% | 27 bp | about 280 |
 
-(Width of a spread of 11 coins a side by lot: 3.6% a week, `events_flow-r10`; eight quarters.) **Read it so:** at days the workshop sees things far too small to pay; at weeks it sees only what would be large. An answer about weeks will therefore come from the daily path summed up, not from weekly books.
+(Width of a spread of 11 coins a side by lot: 3.6% a week, `events_flow-r10`; eight quarters.) *Corrected on 2 January 2027 (found in `models-r12`): 3.6% is the swing of the ACCOUNT, half the money on each side; the spread of one dollar against one is twice as wide, so the last column is too small by half. The table was read before the workshop only; no figure of the workshop or the check hangs on it.* **Read it so:** at days the workshop sees things far too small to pay; at weeks it sees only what would be large. An answer about weeks will therefore come from the daily path summed up, not from weekly books.
 
 **What an account holds.** 25,000 dollars, ten coins a side, each fully paid: 1,250 dollars a coin. In seven daily parts 180 dollars an order. Coin contracts go in steps of a few dollars (from memory: smallest order 5 dollars, more for Bitcoin and Ether), and the quietest quarter of these coins trades 17 million dollars a day. **The account is no obstacle here,** unlike in goods futures. Funding is paid or received every eight hours and will be counted in every book.
 

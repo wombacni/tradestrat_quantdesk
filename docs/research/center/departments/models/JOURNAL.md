@@ -6,8 +6,9 @@
 **Done:** foundation (`notes/models-r12_sources.md`, `_rates.md`); lot drawn (`config/research/ca_staked_hedge_halves.yaml`, seed fb65209f); skeptic on the plan (`notes/models-r12_skeptic_plan1.md`), all musts in; second draft of the plan with words and the look inside coins (round page, sections 6 to 8); door mended; missing funding of ICP, TLM, BNX on the data sheet `crypto_archive.md`.
 **Since then:** bills (round page, section 9); `r12_reward.py` shows the answer also without thin rows; date of SOL read on a page, ATOM's change seen in the supply of our own store.
 **Breaking question answered** (round page, section 10; `notes/models-r12_look1.txt`; table in the store `nl_results/center/ca_staked_hedge/`): funding loses 0.48 points for each point of reward (0.16 to 0.80), "a part is taken out"; gap 1.04 (0.44 to 1.64), "cannot be told"; inside coins cannot be told. 42 of 60 looks used, all in `trials.csv`.
-**Nothing runs. Next step, the head's:** commit and say which link opens. Lead's advice: link 4 with one line fixed beforehand (reward plus funding against the bill of section 9, by quarter, from the saved table, no price); if it misses, the hedge is closed and link 6 (printing and price) opens with a budget of its own.
-**Not done:** no price return of any coin, nothing of the quarters left alone.
+**Link 4 missed** (two of eight, four of eight, five asked; section 11): hedge closed as a steady, fully paid holding of two dollars. **Recount** by `rc-checker` agrees (section 12). **Link 6** counted, not opened: 7 chances in 100 (section 13). **Outside reader** (section 14): one-dollar form and link 5 never asked; unit fault in the count of link 6 mended. 48 of 60 looks used; none of the 40 of link 6.
+**Nothing runs. Next step, the head's:** commit; then either (A) count for the one-dollar form (which exchange took which staked token as margin since when, discount, terms; no income), and link 5 with at most four looks, each committed before the next; or (B) close. Draft entry `entries/ca_staked_hedge.yaml`.
+**Not done:** no price return of any coin; nothing of the quarters left alone; no largest loss.
 
 *What follows is round `models-r11`, closed.*
 

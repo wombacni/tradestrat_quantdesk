@@ -1,0 +1,31 @@
+models-r12, link 4. % a year on the coin; "over" = above the bill (4 points above T-bills, fully paid, cost in it).
+Changes of the gap and forced closing are not in it. Tezos: Powered by TzKT API (tzkt.io).
+
+quarter  coins  reward  together  bill                                                   names  over
+ 2021Q1      6     8.9      82.6   8.5                                ADA AVAX DOT KSM SOL XTZ  74.1
+ 2021Q3      6     8.9      26.5   8.5                                ADA AVAX DOT KSM SOL XTZ  18.0
+ 2022Q1      8     9.8      10.3  12.4                      ADA ALGO ATOM AVAX DOT KSM SOL XTZ  -2.1
+ 2022Q3     10    11.2       6.8  12.4             ADA ALGO ATOM AVAX DOT KAVA KSM POL SOL XTZ  -5.6
+ 2023Q2     13    10.1       8.3  18.5 ADA ALGO APT ATOM AVAX DOT ETH INJ KAVA KSM POL SOL XTZ -10.2
+ 2023Q3     13     9.8       8.1  18.5  ADA APT ATOM AVAX DOT ETH INJ KAVA KSM POL SOL SUI XTZ -10.4
+ 2024Q2     13     8.3      16.8  18.3 ADA APT ATOM AVAX DOT ETH KAVA KSM POL NEAR SOL TIA XTZ  -1.5
+ 2024Q4     11     8.4      16.5  18.3          ADA APT ATOM AVAX DOT ETH KAVA KSM SOL TIA XTZ  -1.8
+all: clears the bill in 2 of 8, 5 asked -> MISS; worst quarter -10.4 points
+all: clears the bill in 2 of 8, 5 asked -> MISS
+worst quarter -10.4 points
+account above bills, points a year, whole quarter, after cost:
+{'2021Q1': 41.0, '2021Q3': 13.0, '2022Q1': 3.0, '2022Q3': 1.2, '2023Q2': -1.1, '2023Q3': -1.2, '2024Q2': 3.2, '2024Q4': 3.1}
+
+quarter  coins  reward  together  bill             names  over
+ 2021Q1      2    13.0     119.5   9.6           KSM DOT 109.9
+ 2021Q3      2    11.6      32.2   9.6          KSM AVAX  22.6
+ 2022Q1      2    13.9      12.6  13.5          ALGO KSM  -0.9
+ 2022Q3      3    13.8      12.9  13.5     KAVA ALGO SOL  -0.6
+ 2023Q2      4    17.6       4.6  19.6 ATOM KSM KAVA DOT -15.0
+ 2023Q3      4    17.6      12.1  19.6 KSM ATOM DOT KAVA  -7.6
+ 2024Q2      4    14.3      20.2  19.4 KSM ATOM DOT NEAR   0.8
+ 2024Q4      3    12.2      23.5  19.4     DOT ATOM KAVA   4.1
+best: clears the bill in 4 of 8, 5 asked -> MISS
+worst quarter -15.0 points
+account above bills, points a year, whole quarter, after cost:
+{'2021Q1': 38.0, '2021Q3': 9.6, '2022Q1': 2.0, '2022Q3': 2.1, '2023Q2': -2.5, '2023Q3': -0.1, '2024Q2': 2.6, '2024Q4': 3.7}

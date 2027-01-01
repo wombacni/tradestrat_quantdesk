@@ -140,9 +140,9 @@ Sixteen payers with a rate, 18 own-chain coins that pay nobody, 178 coin-quarter
 
 **The word for funding holds** without thin points (0.37, range 0.11 to 0.63), on the six coins with good rates alone (0.36, 0.04 to 0.67), without 2021 (0.55) and on eight-hour contracts (0.41). It rests on neither Avalanche nor Cosmos. Among payers alone 0.72 (0.20 to 1.24): too wide for a word, same direction. By quarter seven of eight show something taken out, none for itself beyond its range but 2024 Q4.
 
-**The same coin before and after does not settle it.** ATOM's reward fell by 7.3 points, its funding rose by 2.0 against the others (one coin scatters by 2.9); KAVA's fell by 8.1, funding rose by 23.1, far more than the reward and so not explained by it alone (its printing for others stopped the same day). SOL's first reward came in the heat of February 2021: funding *rose* by 71 points against the others. Together -1.9 with an error of 1.2: cannot be told. November 2023 to February 2024, where ATOM's rate is smeared, lie in closed quarters and are in neither side.
+**The same coin before and after does not settle it.** ATOM's reward fell by 7.3 points, its funding rose by 2.0 against the others (one coin scatters by 2.9); KAVA's fell by 8.1, funding rose by 23.1, far more than the reward and so not explained by it alone (its printing for others stopped the same day). SOL's first reward came in the heat of February 2021: funding *rose* by 71 points against the others. Together -1.9 with an error of 1.2: cannot be told. **For the gap the same look gave -11.2 with an error of 1.75,** the opposite of what pricing would do; it rests mostly on SOL's start, but it speaks against the story below and was missing here until the checker named it. November 2023 to February 2024, where ATOM's rate is smeared, lie in closed quarters and are in neither side.
 
-**What was understood.** Whoever locks and sells the perpetual loses about half of his reward through lower funding and keeps about half. The middle figures fit one story: the market takes the whole reward out of the price of the perpetual, and the exchange's rule (funding stands at 11% a year while the gap is small) hands about half back to the short. In the skeptic's invented market, full pricing in the gap gave just 0.53 in funding and 0.98 in the gap. But the gap's own range is too wide to say so.
+**What was understood** (wording mended after the recount). Between coins a part of the reward is taken out of funding; the middle figure is about half, the range runs from a sixth to four fifths, and no dated change of a reward settles it. A story that would fit: the market prices the reward into the gap, and the exchange's rule (funding stands at 11% a year while the gap is small) hands a part back to the short. **It is a story and not shown:** the gap's range holds a half as well as the whole, and the look inside coins contradicts it.
 
 **What it means in money, a rough reckoning from middle figures only** (% a year on the coin, before the costs of the round trip are checked again):
 
@@ -153,8 +153,96 @@ Sixteen payers with a rate, 18 own-chain coins that pay nobody, 178 coin-quarter
 | together | 101 | 27 | 13 | 3 | 11 | 6 | 16 | 18 |
 | needed for 4 points above bills (section 9) | 8.5 | 8.5 | 12.4 | 12.4 | 18.5 | 18.5 | 18.3 | 18.3 |
 
-Passed in 2021 and by a hair in early 2022, level at the end of 2024, missed by 3 to 12 points in the other four. What threatens the hedge is not the pass-through but the two dollars it binds.
+Passed in 2021 and by a hair in early 2022, level at the end of 2024, missed by 3 to 12 points in the other four. (With means instead of middle figures, section 11, early 2022 missed as well.) What threatens the hedge is not the pass-through but the two dollars it binds.
 
-**Left out or changed, by name.** The lines "BNB for itself" and "printing by the rule" were not run. `beside` broke off at its first start with an error, before any figure; I then put "the six coins with good rates" in the place of two finer cuts of the thin points, after the answer had been seen and on the head's reminder. Counted number by number, 42 of 60 looks are used (16 of them are the single quarters).
+**Left out or changed, by name.** Two planned lines are struck. "BNB for itself": its rate was never found, so nothing could stand beside its funding, which was known before (`models-r11_bnb_funding.txt`). "Printing by the rule in place of the rate": the rule's printing is in the rates file for eight coins only, too few for a word; it returns in link 6. `beside` broke off at its first start with an error, before any figure; I then put "the six coins with good rates" in the place of two finer cuts of the thin points, after the answer had been seen and on the head's reminder. Counted number by number, 42 of 60 looks are used (16 of them are the single quarters).
+
+## 11. Link 4: is what is left steady? Plan, written before the look (2 looks, the head's line)
+
+**Line:** reward after the validator's tenth plus funding, in % a year on the coin, clears the bill of section 9 (fully paid, 4 points above bills) in **at least five of the eight learning quarters.** The worst quarter stands beside it. If (a) and (b) both miss, the hedge is closed for good as a steady holding and the quarters left alone are not opened for it.
+
+- **(a) All payers with a rate, held equally.** One round trip a year, as in section 9. The mean of the coins, not the middle one.
+- **(b) The best fourth, chosen anew.** The head's form was "by reward plus funding of the quarter before". **The lot forbids it:** the quarter before is closed for seven of the eight (only 2023 Q3 follows a learning quarter), and choosing by it would open it. So the choice is made inside the quarter: reward plus funding of its first 30 days, the best fourth (rounded up) held from day 32 to its end, one day for the trade. A full round trip each quarter, so 1.5 points a year of cost instead of 0.4, which raises the bill by 1.1. Chosen on a fresher figure than the head's form, so if anything kinder.
+- **Two points of the head, fixed before the look at (b)** (he accepted the changed form on 1 January 2027): the bill is a yearly rate and the two months held are set against it as a yearly rate; beside it stands the account over the whole quarter, in which the first 32 days earn bills and the full round trip is paid. With 6 to 13 payers a quarter the best fourth is two to four coins; the number and the names stand in every row, so that nobody takes two coins for a book.
+- **Why (b) is the kindest form allowed:** whoever goes in only while it pays must leave when it no longer does. Locked coins come free after up to 28 days, and funding that was high falls back. `coin_premia` did just that without a lock (3.2 as ratio in development) and lost 1.8 points a year against bills in its read. A looser form would only be that trade again.
+- **Not in the figures:** changes of the gap between opening and closing, and forced closing after a rise. Both are left out on both sides of the line.
+
+### What came out (two looks, after cost, [figures](../notes/models-r12_link4.txt))
+
+| % a year | 2021 Q1 | 2021 Q3 | 2022 Q1 | 2022 Q3 | 2023 Q2 | 2023 Q3 | 2024 Q2 | 2024 Q4 | Cleared |
+|---|---|---|---|---|---|---|---|---|---|
+| (a) all, reward plus funding | 83 | 27 | 10.3 | 6.8 | 8.3 | 8.1 | 16.8 | 16.5 | |
+| over the bill | +74 | +18 | -2.1 | -5.6 | -10.2 | -10.4 | -1.5 | -1.8 | **2 of 8: missed** |
+| account above T-bills | 41 | 13 | 3.0 | 1.2 | -1.1 | -1.2 | 3.2 | 3.1 | |
+| (b) best fourth | 120 | 32 | 12.6 | 12.9 | 4.6 | 12.1 | 20.2 | 23.5 | |
+| over the bill | +110 | +23 | -0.9 | -0.6 | -15.0 | -7.6 | +0.8 | +4.1 | **4 of 8: missed** |
+| account above T-bills, whole quarter | 38 | 9.6 | 2.0 | 2.1 | -2.5 | -0.1 | 2.6 | 3.7 | |
+| coins held | 2 | 2 | 2 | 3 | 4 | 4 | 4 | 3 | |
+
+**Both miss, so by the line the hedge is closed as a steady, fully paid holding of two dollars for one of coin,** and the quarters left alone are not opened for it. (b) missed by one quarter and twice by less than a point, but only as a yearly rate: as money it stands 4 points above T-bills in two of eight quarters, both in 2021. *What the outside reader put right:* section 2 had asked for "above T-bills in most quarters", and that holds on the account in six of eight for both forms. So link 4 as first written held, weakly; what failed is the pay (link 7).
+
+**Understood.** What is left to the locker is real but small: outside 2021 the fully paid account stood on average 1.4 points a year above T-bills (between -1.2 and +3.2), before changes of the gap and any forced closing. The best fourth earned more on the coin in seven of eight quarters (its reward was 3 to 8 points higher), but waiting 32 days and a round trip each quarter took it back: as an account 1.3 points a year above T-bills outside 2021, no better than all. That is a building block at most, and the plain trade without a lock has already lost in its read.
+
+**Arithmetic beside it, no claim:** with a margin of a third of the coin instead of the whole (bills of 5.8, 8.4, 12.5 and 12.3) form (a) would clear five of eight. That is what a loan does to it, and it buys the risk left out here: after a rise of about a third the short is closed while the coins are still locked.
+
+## 12. The recount
+
+`rc-checker`, own code from [the plan alone](../notes/models-r12_recount_plan.md), his figures saved before he opened ours ([note](../notes/models-r12_checker.md)): funding 0.48 (0.15 to 0.80), gap 1.04 (0.45 to 1.65), placebos 1.4 and -6.4, link 4 two and four of eight; coins, rows and every quarter equal, and the same words.
+
+- **The word for funding is firm:** with any one coin left out (0.38 to 0.56), with older coins only (0.50), and with a level of its own for each coin, which needs no comparison of groups at all (0.72, range 0.46 to 0.99).
+- **The gap's word hangs on a hair:** two errors alone would say "all", the wider range "cannot be told". The plan takes the wider.
+- **Four faults of mine, mended above:** the gap of the look inside coins was missing; "the whole reward into the gap" said too much; "about half" is a middle figure only; "the best fourth was no better off" held for the account and not for the rate.
+- **One fault in the program:** empty hours counted as payments, which spoiled the gap of ICP, a coin that is not in the answer. Mended; every figure stays.
+
+Looks used: 48 of 60 (42, two for link 4, four by the checker). The limits of the word: it says that payers and other old coins differ in funding along the reward. Jokes and old coins differ by more (6.4 points) without any reward.
+
+## 13. Link 6, printing and price: counted, not opened
+
+**Against it, first.** [`cr_dilution`](../../../ideas/cr_dilution.yaml): large steps in the supply figure are mostly no releases (5 of 36 drawn), plain dilution brings about 6% a year and would be seen in 20 of 100 cases. [`ca_float_growth`](../../../ideas/ca_float_growth.yaml) was rejected with it. **And the one source that looked finds the other sign:** in Cong, He and Tang (66 tokens, 2018 to 2022, before cost) coins with high rewards rose *more*.
+
+**What would be new:** printing by rule, known beforehand (what lockers and miners are paid, no releases), on alike coins with a chain of their own, held for a month or a quarter. Counted without any return ([table](../notes/models-r12_print_counts.txt), [`r12_print_counts.py`](../../../../../../scripts/research/center/models/r12_print_counts.py)):
+
+| Question | Answer |
+|---|---|
+| Coins with a known rate of printing | 13 to 20 a quarter, so four to six a side |
+| Spread between the third that prints most and the third that prints least | 7.7 points a year (about 9 against 1) |
+| Which coins print most | nearly always the same: Polkadot, Kusama, Cosmos, Zcash. One bet on four coins, no ranking |
+| What plain dilution brings on one dollar long and one short | 7.7 points a year, **if** the price falls one for one |
+| Taken back | 4.4 by funding, since the seller of a paying coin loses about half of its reward (section 10); 0.3 to 1.0 by trading |
+| Left on the account | **1.2 to 1.5 points a year, ratio under 0.1** |
+| Could 2021 to 2024 see it? | Error 39 points on all four years, 55 on a half. Seen in 7 of 100 cases before cost, where luck gives 5. Visible from 96 points |
+
+The width is borrowed: 3.6% a week is the swing of an *account* with 11 coins a side in `events_flow-r10`, so 7.2% for one dollar long and one short. My first draft took 3.6 for the spread and had errors half as large; the outside reader found it.
+
+**Advice: stop here, none of the 40 looks used.** The handbook says the count ranks and does not kill. It decides here because the gain that is hoped for is 1.6 times its own cost and funding where the workshop rule asks for three times, and because one bet on the same four coins for four years could not be told from luck at thirteen times its size. (The funding taken back is not the reason: at either end of its range the chance stays as low.)
+
+**The sign of the source,** long the coins with high rewards: at its full size (52% a year before cost) four years would see it in 39 of 100 cases, at half in 17. And we have rates only for coins that are still alive, which flatters just the long side. It needs a rate table with the dead in it.
+
+## 14. The outside reader: was it given a fair chance?
+
+His [note](../notes/models-r12_outside.md), 1 January 2027: **"A fair chance for the form that was tested (two dollars for one of coin, held steadily), not for the idea."** His three corrections stand above. What he adds:
+
+- **The yardstick decides.** With the whole dollar as margin form (a) clears two of eight, with 0.65 or a third five, and with the coin itself as the margin of a short that is settled in the coin six of eight, 6.7 points above T-bills outside 2021 as an upper bound. That last is no loan: what the short loses in a rise the coin gains. It needs a tradable token of the locked coin that an exchange takes as margin. We never weighed it.
+- **Link 5 was not looked at,** and this page did not say so. Cardano (no lock) against Cosmos and Polkadot (21 and 28 days) lies in the store.
+- **No bad month was computed.** The lot put Luna and FTX among the quarters left alone. The line of 15% largest loss was therefore never tested, only never reached.
+- **Not slow enough.** From the first page to the count of link 6 it took an hour and a half; links 4 and 6 were not committed between. He is right about the second half: foundation, lot, skeptic and recount were careful, links 4 to 6 were run through.
+
+| What a believer would still try | What it needs | His odds |
+|---|---|---|
+| **One dollar:** staked ether or Solana as margin for its own coin-settled short | funding of coin-settled contracts, daily prices of the tokens, which exchange took them as margin and since when | 1 in 12 for 4 points above T-bills |
+| **Link 5:** is more left where the lock is longer? | in the store, 2 to 4 of the 12 looks left | 1 in 5 that it shows, 1 in 30 for money |
+| Locked payers long, non-payers short | rates of the dead coins, days of hand work | 1 in 25 |
+
+**The lead's view.** The first is the better idea, and it fits how the owner wants to hold a position: fully paid, no loan, one dollar. Against it: of our coins only ether and Solana have such tokens of size, ether's reward is 3%, so nearly all of the income is funding again, and that trade (`coin_premia`) lost in 2025 and 2026 even with a margin of a third. I would count first, without a figure of income: since when, where and at what discount such tokens were taken as margin. Link 5 is cheap and closes the chain honestly; I expect nothing from it in money.
 
 ## Feedback of the head
+
+## The head's word after link 4 (1 January 2027, 23:55)
+
+1. **The steady holding, fully paid with two dollars for one of coin, is closed:** two and four of eight quarters where five were asked. The part left alone is not opened for it.
+2. **The round stays open for the two questions the outside reader found unasked,** one after the other, each with a commit before the next:
+   - **The one-dollar form** (the locked coin's tradable token is itself the margin of a coin-settled short). First a count and the terms, without a figure of income: which exchange took which token, since when, at what discount, what happens in a fast fall of the token against its coin. Then the bill. It is neutral, hedges itself and binds the money once: that is what the owner asked for, and an upper bound of 6.7 points above T-bills outside 2021 deserves an honest answer. Against it from the start: two coins at most, nearly all income is funding, and the plain trade lost in 2025 and 2026 (`coin_premia`).
+   - **Link 5, the lock:** at most four looks, its line fixed first.
+3. **Link 6 is stopped** at the count, with the unit mended. The reason is the handbook's "three times the cost", as the reader says, and not that the count kills.
+4. The line for link 4 was mine and stricter than section 2: held as written there (above bills in most quarters), missed as a find. Both belong in the result.
+
