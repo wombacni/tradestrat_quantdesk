@@ -525,3 +525,7 @@ rounds:
   feedback: None of 29 kinds of strategy run as US-listed funds (1,969 funds, 527 closed) beat its plain substitute
     reliably from 2004 to 2021; best kind at 0.3 of its error, average 1.2 to 1.6 points a year behind.
   closed: '2027-01-01T10:55:03+00:00'
+- id: events_flow-r11
+  department: events_flow
+  stage: scouting
+  started: '2027-01-01T11:55:03+00:00'
