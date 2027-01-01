@@ -104,6 +104,7 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
    - **Then one test** on the part left alone, behind a plan, and only then closed years. The plan names every form that met the rule of choice, and why one of them was taken (`events_flow-r12`). It begins with the slowest book the effect allows: in three long rounds cost was the judge.
    - **Before a round is closed without a find,** somebody who had no part in it reads the page with one question: was this given a fair chance, and what would a believer still try? His answer stands on the page.
    - **One or two rounds a day for the whole center, not seven.** A round may take two days. What stays fast: a breaking question that needs no more than a count, when its "no" is beyond doubt.
+   - **Three sums before the foundation is finished** (`models-r12`): how many dollars the idea binds for one dollar at work, and what it must then bring to beat T-bills by 4 points; how often it trades and what that costs a year; how many positions of what size a private account would hold. Funding, rewards and fees received are returns: lot and lock come before they are read.
    - **Three notes on every card, before the first figure** (`cross_asset-r11`): the first odds, the number of sources read in full, the links of the chain looked at one by one. After some 30 new reads they will show whether slower work holds better.
    What does not change: the later parts stay closed, looks are counted, a good picture of the workshop proves nothing.
 

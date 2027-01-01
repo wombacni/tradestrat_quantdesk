@@ -1,0 +1,26 @@
+models-r12, link 5. % a year on the coin; "over" = above the bill. Tezos: Powered by TzKT API (tzkt.io).
+
+1. 21 days and longer against the bill
+quarter  coins  reward  together  bill             names  over
+ 2021Q1      1    12.6     103.7   8.5               DOT  95.2
+ 2021Q3      1    12.5      28.0   8.5               DOT  19.5
+ 2022Q1      2    12.3       8.2  12.4          ATOM DOT  -4.2
+ 2022Q3      3    18.4       7.5  12.4     ATOM DOT KAVA  -4.9
+ 2023Q2      4    17.2      -1.9  18.5 ATOM DOT INJ KAVA -20.4
+ 2023Q3      4    17.3       8.5  18.5 ATOM DOT INJ KAVA -10.0
+ 2024Q2      4    12.1      19.4  18.3 ATOM DOT KAVA TIA   1.1
+ 2024Q4      4    11.8      15.6  18.3 ATOM DOT KAVA TIA  -2.7
+   clears 3 of 8, worst -20.4
+2. kept: long lock 0.38, free 1.06, difference -0.68 (error 0.25)
+3. kept, without SOL and XTZ: long lock 0.37, free 0.81, difference -0.44 (error 0.26)
+4. beside it: free within three days against the bill
+quarter  coins  reward  together  bill                names  over
+ 2021Q1      3     5.9      78.6   8.5          ADA SOL XTZ  70.1
+ 2021Q3      3     5.8      25.1   8.5          ADA SOL XTZ  16.6
+ 2022Q1      3     5.6       7.9  12.4          ADA SOL XTZ  -4.5
+ 2022Q3      4     6.1       5.9  12.4      ADA POL SOL XTZ  -6.5
+ 2023Q2      4     5.4      10.3  18.5      ADA POL SOL XTZ  -8.2
+ 2023Q3      5     5.1       6.4  18.5  ADA POL SOL SUI XTZ -12.1
+ 2024Q2      5     5.6      14.9  18.3 ADA POL NEAR SOL XTZ  -3.4
+ 2024Q4      3     5.4      16.1  18.3          ADA SOL XTZ  -2.2
+   clears 2 of 8, worst -12.1

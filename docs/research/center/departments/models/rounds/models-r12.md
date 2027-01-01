@@ -235,7 +235,6 @@ His [note](../notes/models-r12_outside.md), 1 January 2027: **"A fair chance for
 
 **The lead's view.** The first is the better idea, and it fits how the owner wants to hold a position: fully paid, no loan, one dollar. Against it: of our coins only ether and Solana have such tokens of size, ether's reward is 3%, so nearly all of the income is funding again, and that trade (`coin_premia`) lost in 2025 and 2026 even with a margin of a third. I would count first, without a figure of income: since when, where and at what discount such tokens were taken as margin. Link 5 is cheap and closes the chain honestly; I expect nothing from it in money.
 
-## Feedback of the head
 
 ## The head's word after link 4 (1 January 2027, 23:55)
 
@@ -259,3 +258,75 @@ Page: [`models-r12_one_dollar.md`](../notes/models-r12_one_dollar.md), sources [
 
 1. **Accepted: closed for testing on 2021 to 2024.** A test that repeats two known numbers of one coin would look like a find and be none. The rule for later stays on the page (a staked token counted at 0.9 or more, ether's funding two points above T-bills for some months): something to show the owner when it happens, and his alone to decide, since everything would lie at one exchange.
 2. **Link 5 opens with a line that can change something:** the payers whose lock is 21 days and longer, held equally, clear the bill of section 9 in at least five of the eight learning quarters, AND keep more of their reward than those that come free within three days, by more than one error. Both, or the lock is no wall that pays. At most four looks; then the entry, the card and the end of the round, whatever comes out.
+
+## 16. Link 5, the lock. Plan, written before the look (four looks, the head's line)
+
+**Line, both halves or nothing:** payers whose lock is 21 days and longer, held equally, clear the bill of section 9 in at least five of the eight learning quarters, **and** keep more of their reward than those that come free within three days, by more than one error.
+
+| Coins with a rate | 2021 Q1 | Q3 | 2022 Q1 | Q3 | 2023 Q2 | Q3 | 2024 Q2 | Q4 | Middle reward |
+|---|---|---|---|---|---|---|---|---|---|
+| **21 days and longer:** Polkadot 28, Cosmos, Kava, Injective, Celestia 21 | 1 | 1 | 2 | 3 | 4 | 4 | 4 | 4 | 12 to 18 |
+| **free within three days:** Cardano and Tezos 0, Sui 1, Polygon and Near 2, Solana 2.5 | 2 | 3 | 3 | 4 | 4 | 5 | 5 | 3 | 5 to 6 |
+
+- **In neither group:** Kusama 7 days, Avalanche 14, Aptos 14 (30 at the start, from memory), ether (no way out before April 2023, a queue after), Algorand (bound for a quarter by promise, not by a lock). In 2021 the long group is Polkadot alone.
+- **Days from memory or not confirmed:** Solana, Tezos. The answer is shown without them.
+- **Kept** = one plus the slope of funding on the reward, each group its own slope, in one regression with the own-chain coins that pay nobody, the level of each quarter and the trade; errors by coin.
+- **Looks:** (1) the long group against the bill; (2) what each group keeps and the difference; (3) the same without Solana and Tezos; (4) beside it the free group against the bill.
+- **What it can tell apart,** tried on the real rewards with invented funding: the difference scatters by 0.58. If both keep the same, "more by one error" comes up in 21 of 100 cases; if the long lock keeps 0.75 and the free 0.25, in 52; if all against nothing, in 80. **Thin:** a yes would be half luck, a no says little about the second half. The first half decides.
+- **Known beforehand:** all payers together cleared two of eight; the long locks are the coins with the highest rewards, which the best fourth of link 4 held often. So the first half is half foreseen. Odds that both halves hold: 1 in 12. The long group also has the higher reward in every quarter, so lock and reward cannot be told apart here.
+
+### What came out (four looks, [figures](../notes/models-r12_link5.txt); recounted blind, every figure equal)
+
+| | Long lock | Free within three days | Asked |
+|---|---|---|---|
+| Quarters above the bill | **3 of 8** (worst -20.4) | 2 of 8 (worst -12.1) | 5 of 8 |
+| Share of the reward kept | **0.38** | **1.06** | long more than free, by one error |
+| Difference | **-0.68, error 0.25** | without Solana and Tezos -0.44, error 0.26 | |
+
+**Both halves missed, the second the other way round.** Who can leave at any time keeps his whole reward; who is bound for three weeks or more loses three fifths of it. The sign stays with any one of the five long coins left out (-0.53 to -0.84, checker).
+
+**Understood.** The lock is no wall that pays. If anything the sellers of the perpetual press hardest just on the coins that pay much and bind long. Whether that is the lock, the high reward or the family cannot be told: four of the five are of the Cosmos kind, and all five pay more than nearly all the free ones. This direction was not in the line, so it is a hint and no finding.
+
+**It also changes how the answer of section 10 is to be read.** "About half is taken out" is no rule for every coin. It is the middle of two groups: in the coins that come free nothing is missing, in the five that bind long about 9 points a year of funding are. "A part is taken out between coins" stands; it is carried by a few high payers.
+
+## 17. What the round found
+
+| Link | Answer |
+|---|---|
+| 1 Rewards real, known, different | Yes: 3 to 20% a year, 16 coins, none of them dead |
+| 2 and 3 Does the perpetual charge for them? | A part is taken out of funding between coins: 0.48 points for each point (0.16 to 0.80), recounted blind. Carried by the coins with high rewards and long locks. Not shown where a coin's reward changed |
+| 4 Is the rest steady? | Above T-bills in six of eight quarters, by 1.4 points a year outside 2021. Four points above in two (all) and four (best fourth) of eight, five asked |
+| 5 Is the lock the wall? | No: three of eight, and the bound keep less |
+| 6 Does printing weigh on prices? | Stopped at the count: 7 chances in 100 |
+| 7 Does it pay? | No. Two dollars bind too much; the form with one dollar had a place for ether only, from 2023, in years whose answer is known |
+
+**In one sentence:** the reward for locking is real, but where it is large the perpetual takes most of it back, and what is left does not pay for the money it binds.
+
+**Not tested, by name:** largest loss and bad months (Luna and FTX lie in the quarters left alone), changes of the gap in the account, dead coins, the sign of Cong, He and Tang, ether's fees to lockers.
+
+**The three notes, after the fact.** First odds of the lead 1 in 20 for the pay (it did not), 2 in 3 that less than half of the reward is taken out (0.48: undecided). Sources read in full: 7 of 17. Links looked at one by one: 2 to 5; link 6 counted. Looks: 54 of 60, and 0 of 40.
+
+**The quarters left alone stay unread** for a better question on funding and rewards.
+
+## 18. Lessons, drafted for the head
+
+1. **Ask first how many dollars an idea binds.** One sum with T-bills (18% a year needed on two dollars, 9% on one) told more about the end than all later looks, and could have stood on the card.
+2. **Funding is a return.** Whoever reads it "without a price" has opened most of what a carry trade earns: lot and lock come before it.
+3. **An average between coins can be two groups.** "Half is taken out" was nothing in six coins and three fifths in five.
+4. **Write the unit beside a borrowed figure** (account or spread). The width taken from another page was wrong by a factor of two, there and here.
+5. **Read the terms of a data source before the first sample, and again before the load.** Two of five approved sources barred it.
+6. **A missing value stored as zero is a claim.** The funding of three coins stood at zero for 11 quarters in tables that many rounds have used.
+
+**What the next round should do:** nothing more on this ground with these years. Worth a card of its own only with a rate table that holds the dead coins. For the owner, when it happens: a staked token counted at 0.9 or more, and ether's funding two points above T-bills for some months.
+
+## Feedback of the head
+
+**Closed on 2 January 2027: too little for the money it binds, and the best-led round so far.**
+
+- **Very good:** nothing closed was opened, and three times that was so only because the lead set my order right: the lot before the breaking question, the form of link 4, the two sources I had wrongly approved. Each answer was recounted blind. Faults were named before anybody asked. And an idea was closed by its own advocate with the sentence "a test would repeat two known numbers and look like a find".
+- **What we know now:** of the reward for locking a part is missing in funding, between coins, and nearly all of that sits in a few high payers; who sells the perpetual against a coin with a small reward and no long lock loses nothing of it. Steady and above T-bills in six of eight quarters, by 1.4 points a year outside 2021: real and too small, since two dollars are bound for one of coin.
+- **Weak:** links 4 to 6 in minutes, again; the gap inside coins left out at first. Both mended.
+- **Lessons taken into the handbook:** how many dollars an idea binds comes first; funding is a return; terms are read before the first sample and again before the load.
+- **For the owner, when it happens:** staked ether counted as margin at 0.9 or more, and its funding two points above T-bills for some months.
+- **Left unread for a better question:** eight quarters of funding and price between coins with and without reward.
+

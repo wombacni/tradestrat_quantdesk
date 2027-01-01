@@ -589,5 +589,10 @@ rounds:
   closed: '2027-01-01T21:47:07+00:00'
 - id: models-r12
   department: models
-  stage: scouting
+  stage: closed
   started: '2027-01-01T21:02:13+00:00'
+  outcome: useful_negative
+  feedback: 'A locked coin against its own perpetual: about half a point of funding is missing for each point of
+    reward, between coins; reward plus funding clears the bar in 2 to 4 of 8 quarters where 5 were asked, 1.4 points
+    a year above T-bills outside 2021 on money bound twice; closed, eight quarters kept unread.'
+  closed: '2027-01-01T22:43:34+00:00'

@@ -128,3 +128,67 @@ coin without a rate in a quarter is dealt; the clustering correction; whether B 
 known only at the quarter's end); whether "worst quarter" is the lowest sum (2022Q3, 6.8) or the lowest against the
 bill (2023Q3, -10.4; (b) 2023Q2); the placebo's rule (apps 5 points or more apart spoils the answer) stands in the
 round page, not in the recount plan. In 2021Q1 the reward is the mean of the running quarter, not known beforehand.
+
+## Link 5: does more stay with the locker where the lock is longer?
+
+Program `scripts/research/center/models/check/r12_recount_lock.py`. Figures saved 1 January 2027, 23:41, before `lock.txt` was opened.
+Readings: as in parts A and B(a); SOL 2021Q1 out of the regression, in the bill table; no level for a group; error clustered by coin (CR1).
+
+**(1) Long lock**, % a year
+
+| quarter | coins | reward | funding | sum | bill | cleared |
+|---|---|---|---|---|---|---|
+| 2021Q1 | DOT | 12.63 | 91.12 | 103.75 | 8.5 | yes |
+| 2021Q3 | DOT | 12.52 | 15.51 | 28.03 | 8.5 | yes |
+| 2022Q1 | ATOM, DOT | 12.26 | -4.02 | 8.24 | 12.4 | no |
+| 2022Q3 | ATOM, DOT, KAVA | 18.35 | -10.86 | 7.50 | 12.4 | no |
+| 2023Q2 | ATOM, DOT, INJ, KAVA | 17.16 | -19.01 | -1.85 | 18.5 | no |
+| 2023Q3 | ATOM, DOT, INJ, KAVA | 17.26 | -8.79 | 8.47 | 18.5 | no |
+| 2024Q2 | ATOM, DOT, KAVA, TIA | 12.14 | 7.25 | 19.39 | 18.3 | yes |
+| 2024Q4 | ATOM, DOT, KAVA, TIA | 11.85 | 3.79 | 15.64 | 18.3 | no |
+
+Cleared in 3 of 8.
+
+**(2), (3) Share kept (one plus the slope of funding on the reward)**
+
+| sample | long | free | long less free | coins (rows long, free) |
+|---|---|---|---|---|
+| all | 0.38 (0.23) | 1.06 (0.21) | -0.68 (0.26) | 29 (23, 29), 151 rows |
+| without SOL and XTZ | 0.37 (0.23) | 0.81 (0.24) | -0.44 (0.27) | 27 (23, 14), 136 rows |
+
+**(4) Free within three days**, % a year
+
+| quarter | coins | reward | funding | sum | bill | cleared |
+|---|---|---|---|---|---|---|
+| 2021Q1 | ADA, SOL, XTZ | 5.93 | 72.71 | 78.64 | 8.5 | yes |
+| 2021Q3 | ADA, SOL, XTZ | 5.78 | 19.34 | 25.13 | 8.5 | yes |
+| 2022Q1 | ADA, SOL, XTZ | 5.58 | 2.33 | 7.91 | 12.4 | no |
+| 2022Q3 | ADA, POL, SOL, XTZ | 6.10 | -0.19 | 5.91 | 12.4 | no |
+| 2023Q2 | ADA, POL, SOL, XTZ | 5.35 | 4.94 | 10.29 | 18.5 | no |
+| 2023Q3 | ADA, POL, SOL, SUI, XTZ | 5.13 | 1.31 | 6.43 | 18.5 | no |
+| 2024Q2 | ADA, NEAR, POL, SOL, XTZ | 5.59 | 9.29 | 14.88 | 18.3 | no |
+| 2024Q4 | ADA, SOL, XTZ | 5.36 | 10.75 | 16.11 | 18.3 | no |
+
+Cleared in 2 of 8.
+
+
+**Compared with `lock.txt`:** every figure agrees (the four bill tables quarter by quarter, 3 and 2 of 8, names; shares
+0.38, 1.06, -0.68 and 0.37, 0.81, -0.44). One gap: the error of the difference in (2) is 0.25 there and 0.26 here,
+the missing (N-1)/(N-k) of part A again. The answer to the question is **no**: the longer lock keeps less, not more.
+
+### Two checks of my own (`r12_recount_lock.py --checks`)
+
+**(a) One long coin left out.** The sign stays; no single coin carries it.
+
+| left out | DOT | ATOM | KAVA | INJ | TIA |
+|---|---|---|---|---|---|
+| long kept | 0.21 | 0.23 | 0.40 | 0.52 | 0.42 |
+| long less free | -0.84 (0.34) | -0.83 (0.34) | -0.65 (0.31) | -0.53 (0.19) | -0.63 (0.25) |
+
+**(b) Lock against height of reward: barely to be told apart.** Correlation of "long lock" with the reward over the
+payers' rows 0.82. Long rewards 6.6 to 27.3%, free 2.6 to 8.9%: 6 of 29 free rows lie above the lowest long one, 2 of
+23 long rows below the highest free one. In points of funding below own-chain coins: long 9.7 (3.5) at a mean reward of
+14.7, free -0.4 (1.3) at 5.5. With one slope for the reward and a yes or no for the long lock: slope -0.07 (0.20), long
+lock -8.8 points (3.8). So in this sample the shortfall goes with the group and not with the height, but that rests on
+the thin overlap, on 5 against 6 coins (errors clustered on so few are likely too small), and four of the five long
+coins are of one family (Cosmos). "Long lock" cannot be told from "that family".

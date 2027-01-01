@@ -24,7 +24,7 @@ def earned(f: pd.DataFrame) -> pd.Series:
     return (f.mean() * 24 * r.YEAR * 100).where(there)
 
 
-def quarters(form: str) -> pd.DataFrame:
+def quarters(form: str, only: dict | None = None) -> pd.DataFrame:
     reward, p, funding, listed = r.rates(), door.pairs(), door.funding(), door.listed()
     out = []
     for q in door.learning():
@@ -34,6 +34,8 @@ def quarters(form: str) -> pd.DataFrame:
         ]
         rate = pd.Series({x: r.known_rate(reward, p.asset[x], str(q)) for x in who})
         rate = rate[rate > 0]
+        if only is not None:
+            rate = rate[[p.asset[x] in only for x in rate.index]]
         f = funding.loc[door.quarter(funding.index) == q, rate.index]
         bill = BILL[str(q)[:4]]
         if form == "best":

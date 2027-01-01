@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 103 | 4 |
+| Pre-registered follow-up tests | 104 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 79 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **347** | **5** |
+| **All entries** | **348** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -434,7 +434,7 @@ Counts:
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
 | Long and short premia across assets |  | 4 | 7 |  | 1 |  | 12 |
-| Carry |  |  | 5 |  | 3 |  | 8 |
+| Carry |  |  | 6 |  | 3 |  | 9 |
 | Stock selection on fundamentals and published signals |  | 7 | 8 | 1 | 21 |  | 37 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
@@ -753,6 +753,7 @@ Considered and never tested: Country-only composite (value + momentum + yield, 1
 | `x_futures_eight_signals` | Eight published signals on 57 futures held together: carry, momentum, basis momentum, ske… | exploratory | Half and half 1.10 net in 2000 to 2012 and 0.42 (t 1.2) in 2013 to 2021. The seven neutral signals 0.71 and 0.00, before costs 0.93 and 0.28; trend 0… | Screened, no tier. Dropped; the premia between markets faded, trend is what is left | faded after the first sample |
 | `x_coin_venues` | Funding between Binance and Bybit, long the cheaper perpetual and short the dearer | exploratory | Entry at 30%, 7 days: Sharpe 4.0 and 4.0% a year on the money, 10.8% in 2021, 0.7%, 0.5% and 4.1% after. At double costs 1.5. Lower entry thresholds… | Screened, no tier. Shelved; nearly nothing in calm years, below T-bills on the margin in three of four years | faded after the first sample |
 | `ma_pool_house` | Holding the pool that takes the other side of all traders on a coin exchange, short the c… | exploratory | 6.30 points a year above T-bills in 2024 after costs and 3 points for total loss, middle reading of the bill with exact fees (no interval; 3.3 without a pay-out that ended in August 2024) | Closed at the bill, no curve. The bill for 2024 passed the line of 4 points fixed before (6.3), so the plan o… | faded after the first sample |
+| `ca_staked_hedge` | Own a coin that pays for being locked, sell its perpetual: what is left of the reward? | exploratory | 0.48 [0.16, 0.80] points of funding lost for each point of reward, between coins, before cost | Missed by lines fixed before each look; exploratory, no tier. Closed as a steady, fully paid holding of two d… | costs take it |
 
 Considered and never tested: Carry (slope) plus trend on Treasury duration (IEF/TLT versus bills) (`idea_t04`: reserve); Currency carry and dollar carry through ETFs (`idea_t05`: reject); Commodity term-structure carry, and roll-optimised ETFs (`idea_t06`: reject).
 

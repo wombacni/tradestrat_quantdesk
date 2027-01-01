@@ -8,7 +8,8 @@
 **Breaking question answered** (round page, section 10; `notes/models-r12_look1.txt`; table in the store `nl_results/center/ca_staked_hedge/`): funding loses 0.48 points for each point of reward (0.16 to 0.80), "a part is taken out"; gap 1.04 (0.44 to 1.64), "cannot be told"; inside coins cannot be told. 42 of 60 looks used, all in `trials.csv`.
 **Link 4 missed** (two of eight, four of eight, five asked; section 11): hedge closed as a steady, fully paid holding of two dollars. **Recount** by `rc-checker` agrees (section 12). **Link 6** counted, not opened: 7 chances in 100 (section 13). **Outside reader** (section 14): one-dollar form and link 5 never asked; unit fault in the count of link 6 mended. 48 of 60 looks used; none of the 40 of link 6.
 **The head's word: way A** (round page, after section 14). **Step 1 done:** one-dollar form, `notes/models-r12_one_dollar.md` and `notes/models-r12_margin_sources.md`, round page section 15: for ether only and from May 2023, two warm years whose funding is known; advice: closed for testing. Nothing loaded, no income computed.
-**Nothing runs. Next step:** head commits step 1 and decides. Then step 2, link 5 (is more left where the lock is longer?): write line and plan on the round page first, at most four of the 12 looks left, from the saved table (`nl_results/center/ca_staked_hedge/reward_table.csv`) and `lock_days`; no look before the commit of step 1.
+**Step 2 done:** link 5 missed both halves (3 of 8; long locks keep 0.38, free ones 1.06), recounted blind (round page, section 16; `notes/models-r12_link5.txt`). 54 of 60 looks used, 0 of 40 of link 6.
+**Handed in for review. Nothing runs. Next step, the head's:** entry `entries/ca_staked_hedge.yaml` into the knowledge base, lessons of section 18, feedback, close. Card set to `tested`.
 **Not done:** no price return of any coin; nothing of the quarters left alone; no largest loss.
 
 *What follows is round `models-r11`, closed.*

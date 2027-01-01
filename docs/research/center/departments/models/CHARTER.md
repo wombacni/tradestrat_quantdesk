@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 12 (head, 2 January 2027): the department rests.** A locked coin against its own perpetual (`ca_staked_hedge`): steady, above T-bills by 1.4 points a year outside 2021, too little for two dollars bound. The lock is no wall that pays; printing against price cannot be seen in four years. Eight quarters stay unread.
+
 **Round 12 (head, 1 January 2027, night): what is a locked coin worth? A long round** (handbook, section 4, point 8; until the evening of 3 January, longer if it is worth it). Idea and first foundation: [`cross_asset-r11_ideas.md`](../cross_asset/notes/cross_asset-r11_ideas.md), number 2; card `ca_staked_hedge`. It wants to be neutral and to hedge itself, as the owner asked.
 
 1. **The question.** Many networks pay whoever locks his coins, and dilute whoever does not. The buyer of a perpetual gets nothing of it. Is that reward fully taken out of the perpetual's price (funding lower by just as much), or does something stay with him who can lock? And more widely: what do coins do that print much for their lockers, against those that print little?
