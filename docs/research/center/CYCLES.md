@@ -26,6 +26,17 @@ change and why, what the owner has to decide.
 7. **Terms before the charter.** Brazil was called a likely yes on the word of a search summary; its own page forbids programs.
 8. **Traders on GMX lost costs, not bets:** 17 million on 75 billion dollars, what they overpaid in price. So neither following nor opposing them can pay.
 
+**Closed after this look was written, 1 January 2027, day (forty-three rounds):** no new strategy.
+
+| Round | Question | Answer |
+|---|---|---|
+| `events_flow-r10` | The best near miss of the lot, on 162 weeks nobody had read | t -0.22 where 1.645 was asked, 1% a year, largest loss 42%. Closed for good |
+| `cross_asset-r10` | Do coins share owners, and do the owners' other losses push a coin? | The links are real and last over a year, but look like themes; the push stays under the cost. No price read |
+| `crypto-r11` | Gold and currencies that trade on at the weekend against a dollar coin | Large gaps beat twice the cost in three of twelve pairs, four were asked. Closed at the bill |
+| `masters-r11` | Which kinds of strategy have beaten their plain substitute with real money, as funds? | None of 29; on average one to two points a year behind, 2004 to 2021 |
+
+*What they add:* (1) Unread weeks of open years are the cheapest judge of a near miss: one night, no closed year. (2) Ask first the cheapest question that can break the chain: two of these rounds did their whole bill before a figure that lay in the store. (3) That a strategy is sold as a fund is no argument for it. (4) Three of the four ended before a rule's return was read, so they cost no evidence.
+
 ## Cycle 4, third look: 31 December 2026, evening, twenty-seven rounds closed
 
 **No new strategy, no locked year spent.** The owner asked in the afternoon for more topics; five rounds closed the same day, two run (`crypto-r09`, `momentum-r09`).
