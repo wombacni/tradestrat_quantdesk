@@ -598,5 +598,5 @@ rounds:
   closed: '2027-01-01T22:43:34+00:00'
 - id: cross_asset-r12
   department: cross_asset
-  stage: testing
+  stage: result_review
   started: '2027-01-01T22:47:34+00:00'

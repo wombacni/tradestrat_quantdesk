@@ -1,0 +1,59 @@
+id: ca_paper_life
+title: 'The life of a 25-dollar paper: buy a new preferred share or small bond before the index funds must'
+family: calendar
+group: followups
+status: exploratory
+asset_class: US preferred shares and small bonds of 25 dollars
+horizon: days to five months
+period: blocks of three months of 2015 to 2021 drawn by lot (407 new papers); the other blocks (371) left alone
+tested_on: '2027-01-02'
+idea: >-
+  Index funds must take up a new 25-dollar paper on a day known beforehand. Buy it the day after its listing and sell on that day. Beside it: the way of a new paper over its first year, a busy first day, and papers above 25 that can be called.
+idea_source: Head of research, charter of cross_asset-r12; no study of these papers found. Cousins - Hanley, Lee, Seguin 1996, Shao, Ritter 2018, Kozhanov and others 2011, Dick-Nielsen and Rossi 2016, Hartley and Schwarz 2019, all read in full
+reason: PFF has to hold the paper from a fixed day on whatever its price, and buys about 22 usual days of trade. Who waited with the paper should be paid for it.
+data: ext/sharadar (stocks, funds, actions, tickers), missing payments mended; ext/sec_nport_holdings (PFF and others, September 2019 to 2021); ext/ust_gsw
+data_read:
+- new 25-dollar papers, daily returns | 14 of 28 blocks of three months, 2015 to 2021 | workshop, 27 of 30 looks (lead 16, checker 10 by mistake, one search for faults)
+- older papers of half of the issuers, daily returns | 2015 to 2021 | yardstick of all looks, and look 6
+- volume, spread, payments, index days, fund holdings | 2015 to 2021, all papers | counted without a return, on both halves
+locked_read: none; 371 new papers and the older papers of the other issuers were never read for a return, 2022 and later not opened
+benchmark: older papers of the same kind over the same days; PFF and a ten-year Treasury for look 6
+headline:
+  lo: -0.12
+  hi: 0.76
+  metric: lead over older papers in % a case, close of session 1 to the index day, before cost; range of two errors
+  value: 0.32
+plain: Index funds buy new preferred shares on a day known in advance. Buying before them gained about 0.3% a case more than older papers, roughly what trading costs. Nothing is left to earn, as far as we looked.
+result: >-
+  The day is real: on the first month end after the listing the middle paper trades 5.9 times its usual volume. Lead from the day after the listing to that day, November 2019 to 2021: +0.32% a paper before cost (error 0.22, 14 index days), without the best day +0.20%; one purchase and sale cost 0.27%, on the hard fill 0.65%.
+  Papers bought on a date did not beat those that had to wait (-0.21%, error 0.39, six days), and gave nothing back afterwards (+0.54%, error 0.21). Busy first day, +1.07% (0.35) in 2019 to 2021, -0.63% (0.50) in 2015 to 2018. Sessions 20 to 125 against older papers near 25: +1.67% (0.78) with each month alike, +0.92% (0.93) with each paper alike. Callable and above 25.50 against below 25, freed of PFF and bond: +2.2 points a year (error 2.3).
+  No account was computed, so there is no largest loss; the whole class fell by about a third in March 2020.
+verdict: >-
+  Workshop on half of the papers, exploratory, no tier. Selling to the index funds is closed: by the line written first a building block at most. Busy first day dropped. New against older papers met its line thinly and is not taken: it hangs on the weighting, on a few weak older papers and on papers chosen with a later payment. Papers above their call price: not decided. Looks 1, B and 5 recounted with own code, the others not.
+  Not looked at, and named by the outside reader: the time to ten sessions after the index day in the years since 2019, and whether the waiting is paid. Head, 2 January 2027: closed, the half left alone stays unread.
+failure_class: costs
+trials: 27
+reopen_if: >-
+  A rule whose lead is at least half a per cent a case before cost by a reason of its own, written with one window and the weighting of an account before the run; the first candidate whole (to ten sessions after the index day, learning half, since November 2019) comes first. Not look 5 or the busy first day as they stand.
+notes: >-
+  54% of new small bonds have no first payment on file within 130 days and 46% of the older papers alive in 2015 none at all from 2015 on; unmended, every new paper looks good. Days over the counter before the listing are not in the file. Call dates and issue sizes are not in the store. About twelve index days a half show 0.4 to 0.5% at best.
+  The looks were taken within minutes of each other; their order rests on the times in trials.csv.
+sources:
+- docs/research/center/departments/cross_asset/rounds/cross_asset-r12.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_scout_market.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_scout_index.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_dates.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_look1.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_look4.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_look5.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_look5_faults.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_look6.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_lookb.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_skeptic_design.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_checker.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r12_reader.md
+- scripts/research/center/cross_asset/trials.csv
+links:
+  code: scripts/research/center/cross_asset/r12_look1.py
+  config: scripts/research/center/cross_asset/r12_halves.csv
+  result: docs/research/center/departments/cross_asset/rounds/cross_asset-r12.md

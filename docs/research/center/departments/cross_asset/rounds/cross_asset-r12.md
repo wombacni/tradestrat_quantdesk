@@ -278,7 +278,7 @@ S&P years, learning half, preferred shares listed at least five sessions before 
 | ten sessions | **+0.54%**, error 0.21 | +0.40%, error 0.22 |
 | ten to thirty sessions | -0.61%, error 0.54 | -0.61%, error 0.59 |
 
-**Understood.** The papers the funds had just bought did not fall afterwards, they went on ahead for two weeks. A price pushed up by a forced buyer comes back; this one did not. What followed later is too wide to read. That speaks against link 3 and not for another rule: it was foretold by nobody, and the opposite sign is not taken up after the look.
+**Understood.** The papers the funds had just bought did not fall afterwards, they went on ahead for two weeks. A price pushed up by a forced buyer may come back; this one did not. What followed later is too wide to read. That speaks against a passing push, not against a lasting one, and for no other rule: it was foretold by nobody, and the opposite sign is not taken up after the look.
 
 ## 18. The recount, a fault, and the same looks again (2 January 2027)
 
@@ -306,7 +306,7 @@ S&P years, learning half, preferred shares listed at least five sessions before 
 | 2 the funds must buy on a known day | holds | volume, holdings |
 | 3 the purchase moves the price | **not carried** | bought papers do not beat waiting ones (look 2), papers PFF took hardly beat those it did not (+0.22%), and nothing is given back (look A) |
 | 4 not bought ahead by others | open | +0.32% is left after session 1, 1.5 errors, about the cost of one round trip |
-| 5 the waiting is paid | no | the long wait of the S&P years brought nothing to be seen |
+| 5 the waiting is paid | **not looked at** (mended after the outside reader; here stood "no") | look 2 covers only the last 4 to 13 sessions before the index day |
 | 6 the bank's bid ends, the paper falls | **not there** | no fall after session 20 |
 | 7 the call | left out | |
 | 8 money | no | line of look 1: no account |
@@ -359,7 +359,7 @@ If both fall, the round closes, and the half left alone stays unread for a bette
 
 Beside it: new papers that are themselves near 25 +1.12% (error 0.96). Months with falling yields +1.72%, with rising ones +1.59%; no link with the yield (-0.05). Ten of 13 blocks above zero.
 
-**By the line it stands: nothing of the lead goes, it grows, and it is 2.1 errors from zero. I had expected the opposite,** and the story of section 16 (distance to the call, more interest-rate risk) is wrong as far as this look goes: rising and falling yields give the same lead.
+**By the line it stands, on papers chosen with a later payment (section 24): nothing of the lead goes, it grows, and it is 2.1 errors from zero. I had expected the opposite,** and the story of section 16 (distance to the call, more interest-rate risk) is wrong as far as this look goes: rising and falling yields give the same lead.
 
 **What else could make it** ([faults](../notes/cross_asset-r12_look5_faults.txt), same cases, one thing changed at a time):
 
@@ -394,7 +394,7 @@ I hold it for thin and do not take it for a find. It goes to the head after link
 
 ### What came out (taken once, 23:42 UTC)
 
-**Above less below, freed of PFF and the bond: +2.2 points a year, error 2.3, 19 quarters. The wrong sign, one error from zero: dropped.** As it stands +0.3 points (error 3.3): papers above made 2.7% a year, those below 2.4%.
+**Above less below, freed of PFF and the bond: +2.2 points a year, error 2.3, 19 quarters. The wrong sign, one error from zero: dropped as a rule; the question itself is not decided (section 24).** As it stands +0.3 points (error 3.3): papers above made 2.7% a year, those below 2.4%.
 
 **What makes the figure.** Papers above 25 lagged in 13 of the 19 quarters, as link 7 foretells, and made it all good in the spring of 2020, when they fell much less; without February to May 2020 the figure is -1.5 points (error 2.5). So the two groups are a calm paper that pays a little less in most quarters and a livelier one that pays for it in a crash. That is a price for risk, not a mistake of its holders, and even the calm part of it is under the line of 2 points and far inside its error. PFF as a straight line cannot free a group whose fall in a crash is capped by its price above 25; the sign hangs on four months.
 
@@ -408,18 +408,45 @@ It also does not explain why older papers lag in look 5: that lag comes from a f
 |---|---|---|---|
 | Look 4, busy first day, S&P years | 0.5% and two errors | -0.63% (0.50) | dropped |
 | Look 5, new against like, sessions 20 to 125 | half of the lead left, and two errors | +1.67% (0.78); each paper alike +0.92% (0.93) | **stands by its line, thinly** |
-| Look 6, above 25 and callable | 2 points a year behind and two errors | +2.2 points (2.3) | dropped |
+| Look 6, above 25 and callable | 2 points a year behind and two errors | +2.2 points (2.3) | line missed; **not decided** |
 
 **The rule that would follow from look 5, in its slowest form.** Nothing is computed for it; the sums are arithmetic.
 
 - *Buy every new preferred share and small bond of 25 dollars at the close of its session 20 and hold it to session 125,* five months; when a place falls free, take the next new paper. No choice, no index day, no short sale. Some 100 to 130 papers a year, so twenty places are always full and change about 2.4 times a year.
 - *Reason:* an issuer sells when its books have just been looked at; papers near 25 that are old hold the weak ones among them. The buyer of the new paper is paid for nothing but avoiding those.
-- *Cost:* about 0.36% a case, 0.9 points a year. *Lead:* 0.9 to 1.7% a case before cost, so 1.3 to 3 points a year after it, over a basket of old papers near 25 that costs something too. Over all older papers, which is nearer to what a fund holds, look 5 gave 1.07% a case with each month alike and only 0.30% with each paper alike, and the second is what an account would get: nothing after cost.
+- *Cost:* about 0.36% a case, 0.9 points a year. *Lead:* 0.9 to 1.7% a case before cost, so 1.3 to 3 points a year after it, over a basket of old papers near 25 that costs something too. Over all older papers, which is nearer to what a fund holds, look 5 gave 1.07% a case with each month alike and 0.30% with each paper alike; an account of twenty places skips papers in full months and so lies between the two, before a cost of 0.36%.
 - **The lines of point 10 cannot be met by it.** The book is fully in the class, and the class fell by a third in March 2020: the largest loss would be over 20% whatever the lead. It would be a way to hold preferred shares, as `ca_pref_sisters` was.
 - *What the half left alone could say:* with an error like this one's, a true lead of 1.67% would be seen in somewhat more than half of the cases, a true 1% in one of four. Under the 50 in 100 of the handbook for the likelier size.
 
 *Recount:* [`rc-checker`](../notes/cross_asset-r12_checker.md), own code, figures written down before he saw mine: all 293 cases of look 5 are the same, both yardsticks, both weightings. He also saw why the lead grows when the money of ended papers moves on: those that ended escaped a later fall. Looks 4 and 6 were not recounted.
 
-**My advice: no account, and the half left alone stays unread.** The line was met by the weighting I had chosen for look B and not by the one an account has; I wrote no second condition for that, and say it now instead of moving the line. What was learned is worth keeping for an entry: the funds buy on a known day and the price hardly cares; new papers do not fall as new closed-end funds do; papers above their call price are calm rather than dear.
+**My advice: no account, and the half left alone stays unread.** The line was met by the weighting I had chosen for look B and not by the one an account has; I wrote no second condition for that, and say it now instead of moving the line. What was learned is worth keeping for an entry: the funds buy on a known day, and a push of 1% is unlikely while half a per cent is not excluded; new papers were not seen to fall as new closed-end funds do; papers above their call price fell less in the spring of 2020, whether they are dear is not decided.
 
 **Odds now:** that look 5 would show on the part left alone 1 in 5; point 10 1 in 100.
+
+## 24. The outside reader, and the close
+
+Closed by the head on 2 January 2027; the half left alone stays unread. A fresh `rc-skeptic` without any part in the round read it ([note](../notes/cross_asset-r12_reader.md), nothing computed).
+
+**His verdict, literally: "The groundwork was deep, the looks were hurried. Closing without an account is right, and the unread half should stay unread; but the round's first candidate, from the listing to two weeks after the funds have bought, was never looked at in the years in which it can be traded."**
+
+**A fair chance? In part.**
+- **The first candidate was not looked at whole.** The order, the card and section 8 speak of the time to ten sessions after the index day. Look 1 ends on the index day, and look A went on only in the S&P years. I stopped there because those days would prove nothing about the cause (section 5), and forgot that they belong to the money. **My omission.** What speaks against it is indirect: sessions 5 to 20 gave -0.01% over all years (look B).
+- **Link 5 was never looked at;** I had written "no" in section 19. The conditions (C) and the yardstick of the same issuer, called "needed" in section 6, were not used either.
+- **Look 6 is "not decided", not "dropped":** papers above 25.50 came out 2.2 points a year ahead (error 2.3), but the sign hangs on four months, and a true lag of 4 points would have been seen only half of the time. No trade follows.
+- **Look 5: right to close, partly for another reason.** 2.1 errors on 13 blocks is just short of the usual bar (2.18), and it is one of some 25 numbers. My "each paper alike is what an account holds" was wrong: an account of twenty places lies between the two weightings.
+- **A fault of look 5 he found:** a new paper counted only if its first payment came within 130 days, mostly after the start at session 20. So papers that failed at once could drop out on the new side only. *Counted afterwards, no return:* 49 of 345 papers were left out so, 37 of them because the file has no payment of theirs at all; fewer than five of the 49 ended before session 125. By arithmetic, if each of these had lost 30%, the lead would be about a quarter of a point lower. Small in number, not nothing in size.
+- **Pace:** plans and results of looks 4 to 6 share one commit, as do those of looks 1 to A, so their order rests on my word and the times in `trials.csv`.
+
+Six sentences of the page that said too much are mended: in sections 17, 19, 21, 22 and 23.
+
+**What a believer would still try** (his odds): the first candidate whole, ICE years, learning half, session 1 to ten sessions after the index day, 0.48% before cost and two errors asked (1 in 8; to hold in the other half too 1 in 25); look 5 for sessions 125 to 250 (1 in 8; as an account 1 in 50); new against old papers of the same issuer (1 in 10, few cases). Three of the 30 looks are unused. None was taken after the head's word to close.
+
+**For a stranger who one day wants the unread half** (371 new papers, `r12_halves.csv`; `learning()` never hands them out):
+1. Only the leads of new papers are unread. Volume, cost, index days, payments and who was taken were counted on both halves, and PFF's own years are known.
+2. First mend: choose papers by what is known on the day they are bought, not by a later payment; use the mended payments (`r12_repair.py`), or every new paper looks good.
+3. Commit one rule, one window, one weighting (the account's) and one line before the run. About twelve index days see 0.4 to 0.5% at best.
+4. Papers of a learning block are held into the next block: show those cases apart.
+5. Do not bring look 5 or the busy first day as they stand, and do not open it to "settle" look 6.
+
+**Lesson, by the head:** three looks in three minutes again. In the next long round he opens the looks one by one himself.
