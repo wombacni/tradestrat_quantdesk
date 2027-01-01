@@ -2,15 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r09` (31 Dec 2026) is finished and handed in: **DEAD** (0.228 and 0.293; 0.5 and 0.4 asked). No price was asked, no variant is tried. Nothing runs, no member is active.
-- Page `rounds/events_flow-r09.md`, draft entry `entries/ef_people_teacher.yaml`, card `ideas/ef_people_teacher.yaml` (tested), notes `notes/events_flow-r09_*`, programs `scripts/research/center/events_flow/r09_*.py` and `check_r09.py`, tables in the store `nl_results/center/ef_r09/`.
-- The skeptic saw returns one to three days after the midnight by mistake (October 2023 to December 2024); logged in `trials.csv`, figures not passed on. His output lies in the scratch folder `ef9/skeptic`: do not read it.
-- Next: the head's verdict, the entry into the knowledge base.
+Round `events_flow-r10` (1 Jan 2027), the frozen rule `ef_deposit_rank` on 172 unread weeks: plan handed to the head, **waits for his commit. No return of a new week has been computed; nobody may run `r10_look.py run` before the commit.**
+- Page `rounds/events_flow-r10.md`, request `data_requests/ef_eth_flows_weeks.yaml` (approved), weeks `notes/events_flow-r10_weeks.csv`, chances `notes/events_flow-r10_chances.txt`, programs `scripts/research/center/events_flow/r10_load.py`, `r10_look.py`, `test_r10_look.py`.
+- The load runs in the background into the store, `ext/ef_eth_flows_weeks/` (`ledger.jsonl`, `days/`), log in the scratch folder `ef10/load.log`. It ends by itself at 11:30 UTC. If it broke off without a refusal: `cd scripts/research/center/events_flow; python r10_load.py load` goes on.
+- Next: when the load is over, `r10_look.py build` (counts only); after the commit `r10_look.py run` once; then one rc-checker (own code), one rc-skeptic (first question: do labels written later make this?); results on the page, entry, card, report.
+- All heavy work stops at 11:30 UTC on 1 January.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, 00:06 UTC, lead: round 10 opened, memory searched, 172 weeks drawn, request written, load started, wrapper, tests, chances and page written; waits for the commit.
 - 31 Dec 2026, 23:10 UTC, lead: checker and skeptic back, results, corrections, entry, card and log written; handed in.
 - 31 Dec 2026, 22:50 UTC, lead: committed by the head (`6e8f240e`), one fit made: DEAD; checker and skeptic called.
 - 31 Dec 2026, 22:35 UTC, lead: round 9 opened, memory searched, target rebuilt (0.87, 0.79), ceiling, page, program and tests written; waits for the commit before the fit.

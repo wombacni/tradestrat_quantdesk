@@ -1,0 +1,22 @@
+id: ef_eth_flows_weeks
+department: events_flow
+source: >-
+  Amazon, open bucket "AWS Public Blockchain Data", every ERC-20 transfer on Ethereum by day: the source of ef_eth_flows, no other. The wallet lists already in the store are used as they are, nothing new is fetched for them.
+url: >-
+  https://registry.opendata.aws/aws-public-blockchain/ ; s3://aws-public-blockchain/v1.0/eth/token_transfers/date=YYYY-MM-DD/ (us-east-2)
+terms: >-
+  As on file in ef_eth_flows, read 29 and 30 December 2026: "No AWS account required", MIT-0 text, no robots.txt; Amazon calls the data experimental.
+steps: >-
+  172 weeks of 2021 to 2024 (43 a year), one day d each, drawn by lot (seed 20270101, notes/events_flow-r10_weeks.csv): 344 files, the day d and the day before it. Two files are what the program needs for a reading:
+  it asks what an address did on d and before it in the block (is it a deposit address, a pool, did it get its coins from an exchange) and who filled it on d or the day before. The two days after d served only the column `back`, which the rule does not use.
+  Loaded in the order of the lot by scripts/research/center/events_flow/r10_load.py (reader: r05_load.py unchanged), one connection, five columns by byte range, one file at a time. Kept: transfers of the 204 listed contracts. No raw file.
+  It can stop and go on. It stops at 1 January 2027 11:30 UTC, at 30 GB read, at 3 GB kept, or at the first refusal (403, 429, 451 at once; any other error code four times running).
+size_gb: 0.9   # kept, from the means of the 96 days of ef_eth_flows; read in passing 22.3 GB. Time: 30 s a file on a fair line (3 hours), 2 to 3 minutes on a slow one (11 to 17 hours; then only part is there at the end)
+needed_for: [ef_deposit_rank]
+point_in_time: >-
+  As ef_eth_flows: the transfer carries the time of its block; every file was written again in September 2025. The wallet labels were written from August 2022 on, so readings before that know names given later.
+dead_names: as ef_eth_flows, contracts of ended coins are in the table
+second_source: as ef_eth_flows (Coin Metrics' count of transfers, middle ratio 1.00 on 48 days); the same check is run on the new days
+status: approved
+decision: "Head, 1 Jan 2027: approved in advance, on the terms already on file: up to 30 GB read in passing and 3 GB kept, one connection, no raw file kept, no other source, end at 1 January 2027 11:30 UTC. One refusal (403, 429, 503 again and again) ends it."
+date: 2027-01-01
