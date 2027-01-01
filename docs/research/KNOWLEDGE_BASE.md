@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 91 | 4 |
+| Pre-registered follow-up tests | 92 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **334** | **5** |
+| **All entries** | **335** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -438,7 +438,7 @@ Counts:
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
 | Machine learning |  | 9 | 4 |  | 2 |  | 15 |
-| Method: the bar, power, evidence strength |  | 2 | 13 |  |  |  | 15 |
+| Method: the bar, power, evidence strength |  | 2 | 14 |  |  |  | 16 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -827,4 +827,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `cr_forced_map` | Measurement: can the prices at which borrowed coin positions are closed by force be estim… | exploratory | -0.04 open interest gone in the hour, % of open contracts, thick bands less equal hours (t -1.4; needed +0.08 and t 3) | The map is a drawing of past prices. Stopped before any look at returns; both claims, a move going on through… | a simpler rule does as well |
 | `ml_door_lot` | Twelve rejected ideas drawn by lot, one look each | exploratory | One pass of twelve, not marked as found on the same years; a second fell when its hedge had to pay for its trades. Leads a year after costs: the stro… | Exploratory, no tier. One pass means "no sign that the door is too narrow" by the words fixed before the draw… | not a failure (measurement or open) |
 | `cr_weekend_twins` | Measurement: are the weekend gaps of currencies and gold traded against a dollar coin lar… | exploratory | 3.00 pairs of twelve whose upper fifth of weekend gaps exceeds twice the round trip (needed 4) | Dead at the bill, narrowly and only at the ordinary fee. Stopped before any look at returns; whether the gaps… | costs take it |
+| `ma_fund_kinds` | Which kinds of strategy have beaten their plain substitute as US-listed funds run with re… | exploratory | -1.20 points a year, plain average of the leads of 29 kinds on the narrow menu (-1.6 on the wide one; no interval computed) | No kind passes the rule fixed before the run; stopped there. A lead of 2 points or more on the worse menu is… | a simpler rule does as well |
 <!-- /KB -->

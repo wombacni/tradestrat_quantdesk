@@ -13533,3 +13533,46 @@ entries:
   links:
     code: scripts/research/center/crypto/r11_bill.py
     result: docs/research/center/departments/crypto/rounds/crypto-r11.md
+- id: ma_fund_kinds
+  title: Which kinds of strategy have beaten their plain substitute as US-listed funds run with real money
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: US-listed funds and notes, closed ones included
+  horizon: months
+  period: 2004-01-02 to 2021-12-31
+  tested_on: '2027-01-01'
+  idea: Sort all special funds into kinds of strategy by name alone and ask which kinds led a mix of plain funds with the same swings, in both halves of their life and beyond luck.
+  idea_source: The head's direction for masters-r11; Blitz and Vidojevic 2021, The Performance of Exchange-Traded Funds
+  reason: None expected on average; a listed fund shows what is left of an idea after launch, costs and closings. Who pays was to be asked only of a kind that passed.
+  data: ext/sharadar funds (prices with pay-outs, closed funds), ext/fx_rates (T-bills)
+  data_read:
+  - ext/sharadar funds | 2004-01-02 to 2021-12-31 | one run, 29 kinds
+  locked_read: none; 2022 on unopened
+  benchmark: mix of plain funds that copies each fund's swings of the past 104 weeks, averages out, on a narrow and a wide menu, the worse of the two; in a fund's first 26 weeks the swings of those same weeks (a yardstick for judging, not a mix known beforehand)
+  headline:
+    value: -1.2
+    metric: points a year, plain average of the leads of 29 kinds on the narrow menu (-1.6 on the wide one; no interval computed)
+  plain: Of 29 kinds of special US funds, closed ones counted, none reliably beat a simple mix of plain funds from 2004 to 2021. On average they trailed it by 1 to 2 points a year. Small leads could not be seen.
+  result: >-
+    1,969 funds, 527 of them closed. Best kind: buyback, 0.5 and 1.2 points a year ahead on the two menus, 0.3 of its own error where 2.5 were needed. Low swing 0.1 and 0.5, ahead in the first half of its life and behind in the second. Nine of 29 kinds were ahead on
+    the narrow menu, three on the wide one, one on both menus in both halves. Technology themes led by 1.1 on the narrow menu and trailed by 0.8 once sectors were allowed. Furthest behind beyond doubt: copies of hedge funds (-2.7 and -3.2). Options sold for income
+    -2.1 and -3.4. The four plain kinds used as a control: -0.3 and -0.6 on average.
+  verdict: >-
+    No kind passes the rule fixed before the run; stopped there. A lead of 2 points or more on the worse menu is unlikely for 25 of 29 kinds; it stays open for buyback, currency-protected shares, technology themes and raw material futures. The kinds do not differ among themselves by more than luck
+    gives (scatter 1.04, line 1.06), and the first half of a life says nothing clear about the second (rank link 0.14, line 0.27). Exploratory, no tier.
+  failure_class: no_better_than_simpler
+  trials: 1
+  reopen_if: Not by other cuts of the same funds. For a kind of its own with a payer named beforehand, or when many more years of a young kind (futures trend, new listings) exist.
+  notes: >-
+    Smallest lead the middle kind could have shown 3.6 points a year, themes 6 to 8, high income and raw materials 12. About 14 in 100 names sit in the wrong kind. Three kinds recomputed blind: low swing and hedge fund copies at once, momentum only after the rule for a fund
+    that stops trading and returns was made clear (first 1.0 and -0.4, then 0.1 and -1.3); no reading passes. One thin fund can move a kind by nearly a point. Borrowed, inverse and volatility-selling funds were not judged.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r11.md
+  - docs/research/center/departments/masters/notes/masters-r11_result.txt
+  - docs/research/center/departments/masters/notes/masters-r11_counts.txt
+  - docs/research/center/departments/masters/notes/masters-r11_skeptic_plan.md
+  - docs/research/center/departments/masters/notes/masters-r11_recheck.md
+  links:
+    code: scripts/research/center/masters/r11_luck.py
+    result: docs/research/center/departments/masters/rounds/masters-r11.md

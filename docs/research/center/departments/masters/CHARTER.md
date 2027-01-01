@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** None of 29 kinds of strategy run as a US fund beat its plain substitute reliably from 2004 to 2021; on average they trailed by one to two points a year (`ma_fund_kinds`). Look this table up before a card names a famous family of strategies as its reason.
+
 **Round 11 (head, 1 January 2027, noon): who has really beaten the market, with real money, and how?** Never asked here: `live record`, `active etf`, `fund alpha`, `market neutral fund` bring no entry that asks it. `models-r08` traded funds by price signals, `cross_asset-r09` ranked rules on paper.
 
 1. **The standpoint.** Every strategy in our books is a calculation. Exchange-traded funds are strategies somebody has run with money, after every cost, with a launch date that parts invention from proof. Those that were closed are in the store too (`ext/sharadar`, funds). So let the funds say which kinds of strategy work outside of paper.
