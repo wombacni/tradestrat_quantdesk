@@ -14,6 +14,8 @@ nearest:
 new: The staking reward, never looked at here; a firm wall (the lock). First question is whether funding lies lower by the full reward, which needs no price.
 data: ext/crypto_archive - funding, coins and perpetuals 2021 to 2024. Missing - reward rates by week, source and terms to be found. Learn on half of the coins 2021
   and 2022, left alone the other half 2023 and 2024. Smallest visible effect to be counted. First odds 1 in 4 for 3 points above bills.
+  Three notes before the first figure (models-r12, 1 January 2027). First odds - 1 in 20 for 4 points a year above bills after cost, fully paid, largest loss under 15% (head 1 in 12); 2 in 3 that funding falls by less than half of the reward.
+  Sources read in full - 7 of 17. Links looked at one by one - none of seven yet.
 status: approved
 decision: >-
   Head, 1 January 2027: next in line. The first question (is funding lower by the reward?) needs the reward rates by week; the plain trade lost in its read, so the rates have to carry it. The same night: approved for a long round (models-r12), rates to be found first.

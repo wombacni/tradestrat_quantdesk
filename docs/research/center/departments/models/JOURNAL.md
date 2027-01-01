@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Round `models-r12` (opened 1 January 2027, stage `scouting`): what is a locked coin worth against its own perpetual?** Long round, until the evening of 3 January. Page `rounds/models-r12.md`; order: charter, "Round 12".
+**Done:** searches; chain and first odds; foundation (`notes/models-r12_sources.md`, `_rates.md`); ground, lock and plan of the breaking question with its words (round page, sections 4 to 7); `r12_halves.py`, `r12_door.py`, `r12_classes.py`, `r12_told_apart.py`, tests `tests/test_ca_staked_hedge_ground.py`.
+**Runs:** data engineer: hand table of rough rates, then the approved load of `ml_staking_rates` into the store, builder and sheet.
+**Next step:** head commits; `r12_halves.py <full hash of that commit>` once; to the head for commit; when `rates.parquet` stands: the breaking question by section 7, learning quarters only; answer to the head by message; then the workshop link by link, a commit after each.
+**Not done:** no figure of funding by coin, no return. Whoever fills the rates must not see funding.
+
+*What follows is round `models-r11`, closed.*
+
 **Round `models-r11` (1 January 2027, stage `ideas_review`): begin with the wall.** Page `rounds/models-r11.md`; order: charter, "Round 11". Led alone. **No return of a rule computed, no member started, nothing loaded, nothing runs.**
 **Done:** eighteen walls in a table with who is kept out, the payer, the breaking question and its answer; odds written before the counts. Counts: `scripts/research/center/models/r11_{walls,bnb_funding,netnets,thin_bids,thin_money,twins_falls}.py`, outputs `notes/models-r11_*.txt` (prices to 2021, funding of coins to 2024, splits counted to 2026).
 **Result:** no wall passes the line with what we hold. Nearest: waiting bids in US shares under 2 million dollars a day (`ml_thin_waiting_bid`): decidable in an evening, nothing left at half the hoped size. Wall worth a file: one lot of new shares per head in Hong Kong (`ml_hk_one_lot`), the owner's matter. `ml_wall_list` keeps the refused ones findable.
