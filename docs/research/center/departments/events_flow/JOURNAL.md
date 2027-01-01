@@ -2,16 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r11` (1 Jan 2027), stage `testing`: payment days of Japanese importers and the Tokyo fixing of 9:55. Look on 2000 to 2014: all lines held. Frozen read of 2015 to 2021: **held** (`next-level/results/ef_gotobi_fix_later/`). **The plan for 2022 to October 2026, `next-level/prereg/ef_gotobi_fix_now.md`, waits for the head's commit, freeze, row in `locked_reads.csv` and approval of `data_requests/ef_fx_minutes_now.yaml`.** Nothing of these years has been opened. Nothing runs, no member is active.
-- Program `scripts/research/center/events_flow/r11_now.py` (chances, proof; `load` and `read` refuse before the freeze), settings `config/research/ef_gotobi_fix_now.yaml`, tests `r11_now_test.py`, outputs `notes/events_flow-r11_now_*.txt`, skeptic `notes/events_flow-r11_skeptic_now.md`. Order of the read: section 8 of the plan.
-- Cost measured: `notes/events_flow-r11_ticks.txt` (`r11_ticks.py`).
-- For the head to enter: `entries/ef_gotobi_fix.yaml`, `entries/ef_gotobi_fix_later.yaml`, `entries/ef_gotobi_fix_later_record.yaml.txt` (record, advice, strategy note; series in the store, `r11_record.py`). `tests/test_knowledge_base.py` fails until the entry of the result folder stands.
-- Forbidden: other hours of purchase, pairs, calendars or splits on any year.
+Round `events_flow-r11` (1 Jan 2027), stage `testing`: payment days of Japanese importers and the Tokyo fixing of 9:55. Look on 2000 to 2014: all lines held. Frozen read of 2015 to 2021: **held**. First attempt at 2022 to October 2026 (`ef_gotobi_fix_now`): stopped by its file check before any return, whole hours missing in the source's file of 2023. **The second and last plan, `next-level/prereg/ef_gotobi_fix_now2.md`, waits for the head's commit, freeze, row in `locked_reads.csv` and approval of `data_requests/ef_fx_ticks_2023.yaml`.** No return of 2022 or later has been seen by anybody. Nothing runs, no member is active.
+- Program `scripts/research/center/events_flow/r11_now2.py` (trial, chances, proof; `load` and `read` refuse before the freeze), settings `config/research/ef_gotobi_fix_now2.yaml`, tests `r11_now2_test.py`, outputs `notes/events_flow-r11_now2_*.txt`, cause `notes/events_flow-r11_cover.txt`, skeptic `notes/events_flow-r11_skeptic_now2.md`. Order of the read: section 8 of the plan.
+- **Order of the head, 1 January 2027, after the cause of the holes was known and before any price of these years was seen:** the branch of section 7 (1 March to 31 July 2023 left out whole if only counts of days are missed after filling; then all checks again; a second miss ends it). Skeptic on it: `notes/events_flow-r11_skeptic_branch.md`.
+- **Do not open the price columns of `ext/ef_fx_minutes_now`**; only `r11_cover.py` (times) has looked into it.
+- Forbidden: other hours of purchase, pairs, calendars or splits on any year; a third attempt.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: branch built into the second plan on the head's order, tested on invented files, chances reckoned, skeptic's four musts taken over; handed in for the freeze.
+- 1 Jan 2027, lead: cause of the stop found by times alone, second plan with filling from ticks, program and tests written, skeptic's three musts taken over; handed in for the freeze.
 - 1 Jan 2027, lead: tick sample loaded and cost measured, result page, draft entry and record drafts written, plan for 2022 to October 2026 with program and tests, skeptic's seven musts taken over; handed in.
 - 1 Jan 2027, lead: plan, program, chances, file checks for 2015 to 2021 written, skeptic's six musts taken over, tick request prepared; handed to the head for the freeze.
 - 1 Jan 2027, lead: checker (same figures) and skeptic (stands, reason not shown) back; results, corrections, lesson, entry, card and log written; handed in.

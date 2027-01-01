@@ -1,0 +1,19 @@
+id: ef_fx_ticks_2023
+department: events_flow
+source: HistData.com, free tick files (generic ASCII) of USDJPY with bid and ask; same site, pages and terms as ef_fx_minutes and ef_fx_ticks_spread, no origin of the quotes named
+url: https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes
+terms: >-
+  As read on 1 January 2027 for ef_fx_minutes (words there): nothing bars programs or private storage.
+steps: >-
+  Only by the next reader, only after the plan ef_gotobi_fix_now2 is frozen and the read is entered: `python scripts/research/center/events_flow/r11_now2.py load`. The program refuses before that.
+  Seven month files: February to July 2023 and October 2024, the files of 2022 to October 2026 in which the missing hour of more than one asked day lies (counted by the times of the bars alone, by the file's clock: 3:00 on 1 March in Tokyo lies in the file of February, 1 November in that of October).
+  One connection, 10 seconds between requests, two requests a file; new folder data/store/ext/ef_fx_ticks_2023/raw/. Any refusal, captcha, login, or a month that cannot be had ends it.
+  The list of months was looked at on 1 January 2027 (all twelve months of 2023 are on it; the list of 2024 was not opened); no page of a file was opened.
+size_gb: 0.1
+needed_for: [ef_gotobi_fix]
+point_in_time: each quote carries its millisecond; the clock is that of the minute bars, checked minute by minute
+dead_names: does not apply
+second_source: the minute bars of the same months, which must agree within a tenth on 99 of 100 common minutes; the Federal Reserve's noon rate
+status: approved
+decision: "Head, 1 January 2027: approved as written, all seven files (five months by Tokyo date, seven by the clock of the files). Before that, in advance with the order of the second attempt: only the months of 2022 to October 2026 with more than one asked day without a price, at most 1 GB, by the next reader only, after the next freeze."
+date: 2027-01-01

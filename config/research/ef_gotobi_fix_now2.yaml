@@ -18,11 +18,16 @@ checks:                                    # one missed stops the read, and the 
   spike: 40                                # a jump of this size that turns back within a minute, none at 2:59 or 9:54
   tick_gap: 0.1                            # a minute built from ticks against the minute bar of the same minute
   tick_share: 0.99                         # share of the common minutes of a month that must agree so
-fill: ["202303", "202304", "202305", "202306", "202307"]   # months with more than one asked day without a price (times only)
+# months, by the file's clock, in which the missing hour of more than one asked day lies (counted by times only)
+fill: ["202302", "202303", "202304", "202305", "202306", "202307", "202410"]
+# The branch (ordered by the head before any return): if the ticks do not fill 2023, these Tokyo dates are left out whole, both kinds of day
+leave_out: ["2023-03-01", "2023-07-31"]
+leave_out_year: 2023                       # only a count check missed in this year, or in all, opens the branch
 load: {pause: 10, most_bytes: 1000000000}
 passed: {sharpe: 0.75, sharpe_twice: 0.5, share_of_earlier: 0.5}
 chances: {draws: 10000, seed: 20270102, hit: -250, hit_days: ["2024-05-02", "2026-05-01"]}
-without_price_expected: 7                  # asked days that stay without a price if the ticks hold the missing hours
+stay_without: ["2023-12-26", "2024-08-06", "2024-12-26", "2025-12-26"]   # asked days outside those months without a price, no payment day; for the chances only
+stay_without_unfilled: ["2023-02-28", "2024-10-23", "2024-11-01"]   # beside those, if the ticks hold nothing; for the chances only
 minute_files:                              # SHA-256 of the files the reader of the first attempt loaded (provenance.jsonl)
   USDJPY_M1_2022.zip: d290231856453b961d110430a98e2dd6074efea881ed6ebcf3211647d50e70c7
   USDJPY_M1_2023.zip: f6b03b2b9e3f7a64d64db68d73b97902e2fb6748bfcf52dfdff9730a09173cfa
