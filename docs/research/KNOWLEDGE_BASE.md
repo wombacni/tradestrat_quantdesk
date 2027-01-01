@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 99 | 4 |
+| Pre-registered follow-up tests | 100 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **342** | **5** |
+| **All entries** | **343** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -439,7 +439,7 @@ Counts:
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
 | Credit, income and other premia |  | 2 | 1 |  | 13 |  | 16 |
 | Machine learning |  | 9 | 4 |  | 2 |  | 15 |
-| Method: the bar, power, evidence strength |  | 2 | 16 |  |  |  | 18 |
+| Method: the bar, power, evidence strength |  | 2 | 17 |  |  |  | 19 |
 <!-- /KB -->
 
 Headline figures are Sharpe ratios above T-bills, net of costs, at tradable timing, unless the cell says otherwise;
@@ -836,4 +836,5 @@ Considered and never tested: Machine-learning composites of published signals (`
 | `ma_fund_kinds` | Which kinds of strategy have beaten their plain substitute as US-listed funds run with re… | exploratory | -1.20 points a year, plain average of the leads of 29 kinds on the narrow menu (-1.6 on the wide one; no interval computed) | No kind passes the rule fixed before the run; stopped there. A lead of 2 points or more on the worse menu is… | a simpler rule does as well |
 | `ml_wall_list` | Count: behind which walls that keep large money out does a gain lie that a private accoun… | exploratory | 0.00 walls of eighteen that pass the line with the data at hand | No card for a test. Three of the walls need something only the owner can give: an account and a file for Hong… | data or market access missing |
 | `cr_whose_hours` | Measurement: does it last from week to week in whose hours a coin makes its gains, and ar… | exploratory | 15.00 place of American hours among 24 eight-hour windows by how well the split lasts to the next week, 2021 and 2022 (needed 6 or better) | Stopped before any look at returns. No sign that American hours mark a group of their own; connected parts of… | a simpler rule does as well |
+| `ca_own_record` | What did our rules that held have in common before we knew? 59 rules of the desk, traits… | exploratory | -0.08 [-0.29, 0.17] rank link between a score of five traits on the idea card and the t of the later lead (0 nothing, 1 perfect) | No guide from the idea card, and none from the way of working. The first figure is a hint by the words fixed… | the sample cannot decide |
 <!-- /KB -->

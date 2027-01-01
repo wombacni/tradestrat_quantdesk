@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** Nothing that stood on an idea card told our 15 rules that held from the 44 that fell, nor did the way of working (`ca_own_record`). Four ideas closed too quickly are named on the round page, section 11.
+
 **Round 11 (head, 1 January 2027, evening): learn from our own dead.** `cross_asset-r09` asked published rules where merit lasts. Nobody has asked the desk's own record: some 340 entries, dozens of rules with a figure on the years that made them and another on years kept apart. That record knows our habits, our costs and our mistakes as no paper does.
 
 1. **The question.** What could be seen BEFORE the later years were opened that tells the few that held (the week ranking of coins, American demand, the coin trend, the payment days to 2021) from the many that fell?

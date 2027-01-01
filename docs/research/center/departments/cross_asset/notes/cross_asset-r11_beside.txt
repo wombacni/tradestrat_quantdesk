@@ -1,0 +1,130 @@
+##### b_same_form
+54 rows, 14 families; held (t of the later lead at least 1): 13, by luck alone 9; mean later t -0.16, spread 1.48
+== card: link -0.07, 90 of 100 from -0.30 to 0.19, above 33 of 100 shuffles; place of the held 0.50, of the fallen 0.51
+   without one family: least -0.14 (without share strength), most 0.00 (without results)
+   without one market: least -0.13 (without coins), most 0.13 (without funds and indices)
+== work: link -0.17, 90 of 100 from -0.41 to 0.09, above 14 of 100 shuffles; place of the held 0.42, of the fallen 0.54
+   without one family: least -0.26 (without calendar), most -0.11 (without results)
+   without one market: least -0.21 (without currencies and futures), most -0.04 (without US shares)
+== first: link 0.26, 90 of 100 from 0.04 to 0.46, above 97 of 100 shuffles; place of the held 0.63, of the fallen 0.47
+   without one family: least 0.18 (without calendar), most 0.34 (without fear gauge)
+   without one market: least 0.22 (without currencies and futures), most 0.27 (without Europe)
+   t_first (expected +): link 0.26 on 54 rows
+   holding_days: 0.01 on 54 rows, above 49 of 100 shuffles
+   breadth: -0.23 on 54 rows, above 7 of 100 shuffles
+   cases: -0.00 on 54 rows, above 50 of 100 shuffles
+   ratio_first: 0.24 on 54 rows, above 96 of 100 shuffles
+   years_first: 0.19 on 54 rows, above 87 of 100 shuffles
+   best_year: -0.29 on 41 rows, above 6 of 100 shuffles
+   neutral: -0.13 on 54 rows, above 22 of 100 shuffles
+   first_odds: 0.67 on 30 rows, above 100 of 100 shuffles
+   days_worked: -0.07 on 54 rows, above 31 of 100 shuffles
+   Europe: mean later t -0.39, 2 rows, 0 held
+   US shares: mean later t -0.78, 24 rows, 2 held
+   coins: mean later t -0.22, 10 rows, 3 held
+   currencies and futures: mean later t 3.91, 1 rows, 1 held
+   funds and indices: mean later t 0.53, 17 rows, 7 held
+##### b_quant
+59 rows, 15 families; held (t of the later lead at least 1): 15, by luck alone 9; mean later t -0.05, spread 1.52
+== card: link -0.08, 90 of 100 from -0.29 to 0.16, above 29 of 100 shuffles; place of the held 0.49, of the fallen 0.52
+   without one family: least -0.15 (without share strength), most -0.01 (without results)
+   without one market: least -0.13 (without coins), most 0.07 (without funds and indices)
+== work: link -0.19, 90 of 100 from -0.44 to 0.05, above 12 of 100 shuffles; place of the held 0.42, of the fallen 0.54
+   without one family: least -0.30 (without calendar), most -0.13 (without learned on shares)
+   without one market: least -0.21 (without Europe), most -0.15 (without coins)
+== first: link 0.24, 90 of 100 from 0.05 to 0.39, above 96 of 100 shuffles; place of the held 0.60, of the fallen 0.48
+   without one family: least 0.20 (without learned on shares), most 0.31 (without fear gauge)
+   without one market: least 0.18 (without currencies and futures), most 0.25 (without Europe)
+   t_first (expected +): link 0.24 on 59 rows
+   holding_days: 0.01 on 58 rows, above 53 of 100 shuffles
+   breadth: -0.19 on 59 rows, above 11 of 100 shuffles
+   cases: 0.02 on 59 rows, above 57 of 100 shuffles
+   ratio_first: 0.22 on 59 rows, above 93 of 100 shuffles
+   years_first: 0.22 on 59 rows, above 90 of 100 shuffles
+   best_year: -0.28 on 45 rows, above 4 of 100 shuffles
+   neutral: -0.16 on 59 rows, above 18 of 100 shuffles
+   first_odds: 0.63 on 34 rows, above 100 of 100 shuffles
+   days_worked: -0.11 on 59 rows, above 20 of 100 shuffles
+   Europe: mean later t -0.39, 2 rows, 0 held
+   US shares: mean later t -0.59, 25 rows, 3 held
+   coins: mean later t -0.15, 11 rows, 3 held
+   currencies and futures: mean later t 2.56, 2 rows, 2 held
+   funds and indices: mean later t 0.48, 19 rows, 7 held
+##### b_second
+59 rows, 15 families; held (t of the later lead at least 1): 15, by luck alone 9; mean later t -0.05, spread 1.52
+== card: link -0.03, 90 of 100 from -0.24 to 0.20, above 41 of 100 shuffles; place of the held 0.50, of the fallen 0.51
+   without one family: least -0.11 (without share strength), most 0.03 (without coin events)
+   without one market: least -0.06 (without coins), most 0.10 (without funds and indices)
+== work: link -0.13, 90 of 100 from -0.36 to 0.11, above 17 of 100 shuffles; place of the held 0.40, of the fallen 0.55
+   without one family: least -0.21 (without share strength), most -0.07 (without learned on shares)
+   without one market: least -0.15 (without Europe), most -0.07 (without US shares)
+== first: link 0.24, 90 of 100 from 0.05 to 0.39, above 96 of 100 shuffles; place of the held 0.60, of the fallen 0.48
+   without one family: least 0.20 (without learned on shares), most 0.31 (without fear gauge)
+   without one market: least 0.18 (without currencies and futures), most 0.25 (without Europe)
+   t_first (expected +): link 0.24 on 59 rows
+   holding_days: 0.01 on 58 rows, above 53 of 100 shuffles
+   breadth: -0.19 on 59 rows, above 11 of 100 shuffles
+   cases: 0.02 on 59 rows, above 57 of 100 shuffles
+   ratio_first: 0.22 on 59 rows, above 93 of 100 shuffles
+   years_first: 0.22 on 59 rows, above 90 of 100 shuffles
+   best_year: -0.28 on 45 rows, above 4 of 100 shuffles
+   neutral: -0.16 on 59 rows, above 18 of 100 shuffles
+   first_odds: 0.63 on 34 rows, above 100 of 100 shuffles
+   days_worked: -0.11 on 59 rows, above 20 of 100 shuffles
+   Europe: mean later t -0.39, 2 rows, 0 held
+   US shares: mean later t -0.59, 25 rows, 3 held
+   coins: mean later t -0.15, 11 rows, 3 held
+   currencies and futures: mean later t 2.56, 2 rows, 2 held
+   funds and indices: mean later t 0.48, 19 rows, 7 held
+##### b_v1
+59 rows, 15 families; held (t of the later lead at least 1): 14, by luck alone 9; mean later t -0.08, spread 1.52
+== card: link -0.03, 90 of 100 from -0.23 to 0.21, above 42 of 100 shuffles; place of the held 0.51, of the fallen 0.51
+   without one family: least -0.09 (without share strength), most 0.04 (without results)
+   without one market: least -0.07 (without currencies and futures), most 0.13 (without funds and indices)
+== work: link -0.16, 90 of 100 from -0.41 to 0.09, above 16 of 100 shuffles; place of the held 0.43, of the fallen 0.53
+   without one family: least -0.28 (without calendar), most -0.10 (without learned on shares)
+   without one market: least -0.17 (without currencies and futures), most -0.14 (without coins)
+== first: link 0.22, 90 of 100 from 0.03 to 0.37, above 95 of 100 shuffles; place of the held 0.61, of the fallen 0.48
+   without one family: least 0.18 (without learned on shares), most 0.29 (without fear gauge)
+   without one market: least 0.15 (without currencies and futures), most 0.24 (without funds and indices)
+   t_first (expected +): link 0.22 on 59 rows
+   holding_days: -0.00 on 58 rows, above 50 of 100 shuffles
+   breadth: -0.20 on 59 rows, above 8 of 100 shuffles
+   cases: -0.01 on 59 rows, above 47 of 100 shuffles
+   ratio_first: 0.19 on 59 rows, above 91 of 100 shuffles
+   years_first: 0.19 on 59 rows, above 87 of 100 shuffles
+   best_year: -0.26 on 46 rows, above 6 of 100 shuffles
+   neutral: -0.14 on 59 rows, above 21 of 100 shuffles
+   first_odds: 0.56 on 36 rows, above 100 of 100 shuffles
+   days_worked: -0.08 on 59 rows, above 26 of 100 shuffles
+   Europe: mean later t -0.39, 2 rows, 0 held
+   US shares: mean later t -0.60, 25 rows, 3 held
+   coins: mean later t -0.14, 11 rows, 3 held
+   currencies and futures: mean later t 2.58, 2 rows, 2 held
+   funds and indices: mean later t 0.38, 19 rows, 6 held
+##### b_good_first
+43 rows, 15 families; held (t of the later lead at least 1): 12, by luck alone 7; mean later t 0.06, spread 1.39
+== card: link -0.08, 90 of 100 from -0.33 to 0.23, above 31 of 100 shuffles; place of the held 0.49, of the fallen 0.52
+   without one family: least -0.16 (without share strength), most 0.01 (without coin events)
+   without one market: least -0.13 (without coins), most 0.08 (without funds and indices)
+== work: link -0.03, 90 of 100 from -0.31 to 0.24, above 42 of 100 shuffles; place of the held 0.42, of the fallen 0.55
+   without one family: least -0.12 (without calendar), most 0.05 (without coin events)
+   without one market: least -0.08 (without funds and indices), most 0.02 (without US shares)
+== first: link 0.25, 90 of 100 from 0.01 to 0.46, above 94 of 100 shuffles; place of the held 0.63, of the fallen 0.47
+   without one family: least 0.15 (without calendar), most 0.30 (without share strength)
+   without one market: least 0.15 (without currencies and futures), most 0.35 (without funds and indices)
+   t_first (expected +): link 0.25 on 43 rows
+   holding_days: -0.01 on 42 rows, above 47 of 100 shuffles
+   breadth: -0.24 on 43 rows, above 7 of 100 shuffles
+   cases: 0.08 on 43 rows, above 71 of 100 shuffles
+   ratio_first: 0.18 on 43 rows, above 86 of 100 shuffles
+   years_first: 0.19 on 43 rows, above 85 of 100 shuffles
+   best_year: -0.25 on 37 rows, above 9 of 100 shuffles
+   neutral: -0.13 on 43 rows, above 25 of 100 shuffles
+   first_odds: 0.67 on 24 rows, above 100 of 100 shuffles
+   days_worked: -0.16 on 43 rows, above 15 of 100 shuffles
+   Europe: mean later t -0.34, 1 rows, 0 held
+   US shares: mean later t -0.68, 13 rows, 1 held
+   coins: mean later t -0.15, 11 rows, 3 held
+   currencies and futures: mean later t 2.56, 2 rows, 2 held
+   funds and indices: mean later t 0.52, 16 rows, 6 held

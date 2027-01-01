@@ -1,0 +1,3 @@
+row,period,t,lead_hundredths_a_trade,error,years,in_the_score,source
+gotobi,2015 to 2021,3.91,5.67,1.45,7,yes,docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md:13 (error = lead over its printed t)
+gotobi,2022 to October 2026,0.54,1.15,2.14,4.83,no,docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md:11

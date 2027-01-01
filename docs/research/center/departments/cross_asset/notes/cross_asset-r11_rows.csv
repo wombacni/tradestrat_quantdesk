@@ -1,0 +1,60 @@
+row,joined,family,market,note
+few_strong_shares,mom_rot_sp500;mom_rot_ndx100;mom_fill;mom_div;ndx_leaders;best_stock,share strength,US shares,strongest shares of the past months; breadth and fill vary
+slope_rank,slope_rank,share strength,US shares,
+ath_trend,ath_trend,share strength,US shares,
+tech_momentum,tech_momentum,share strength,US shares,
+turnover_continuation,turnover_continuation,share strength,US shares,
+state_switch,state_switch,share strength,US shares,
+swing_jump,swing_sp500;swing_ndx100,share strength,US shares,
+sector_rel_strength,sector_rel_resid_mom;sector_rel_high_leaders,share strength,US shares,
+europe_momentum,europe_momentum_oos,share strength,Europe,first years: those its plan names
+trend_factor,trend_factor,learned on shares,US shares,
+path_shape,path_shape,learned on shares,US shares,
+learned_weights,learned_weights_v2,learned on shares,US shares,first version stopped before later years
+sector_rel_reversal,sector_rel_reversal_monthly;sector_rel_reversal_conditioned;sector_rel_reversal_event,share reversal,US shares,
+reversal_lowturn,reversal_lowturn,share reversal,US shares,
+short_term_mix,short_term_mix,share reversal,US shares,
+week_a_year_ago,ma_week_a_year_ago,share reversal,US shares,later = the fresh years of its one look
+pairs_vecm,pairs_vecm,pairs,US shares,
+xs_premia,xs_premia,pairs,funds and indices,neutral book of 40 funds
+earn_reaction,earn_reaction;earn_react_intraday,results,US shares,
+pre_announce,pre_announce,results,US shares,
+results_short,mo_results_auction_short_later,results,US shares,
+eq_composite,eq_composite,results,US shares,published signal families; put here because its signals are company accounts
+band_stocks,band_stocks,within the day,US shares,
+orb_in_play,orb_in_play,within the day,US shares,
+night_day,night_day,within the day,US shares,
+intraday_band,intraday_band,within the day,funds and indices,
+opening_range_index,open_us_orb;open_eu_orb;orb_dax_futures,within the day,funds and indices,
+index_reversal,meanrev_etf_opt;meanrev_etf_opt_1540;index_reversal_live;reversal_open_funds,index reversal,funds and indices,dip_overlay out (overlay)
+vix_spike,vix_spike_spy,fear gauge,funds and indices,
+vix_term,vix_term_regime,fear gauge,funds and indices,
+vix_premium,vix_vrp_spy,fear gauge,funds and indices,
+fund_rotation,mom_rot_sectors;dual_momentum_etf,trend,funds and indices,
+xa_trend,xa_trend,trend,funds and indices,
+ind_trend,ind_trend,trend,funds and indices,
+europe_filter,europe_smallcap_filter,trend,Europe,first years: those its plan names
+turning_point_lev,turning_point_lev,trend,funds and indices,
+coin_trend_long,crypto_trend;crypto_trend_slow,trend,coins,
+coin_trend_both,coin_neutral:trend book,trend,coins,second of two books in one test
+loser_eom,loser_eom,calendar,US shares,
+season_sectors,season_sectors,calendar,funds and indices,
+tsy_eom,tsy_eom,calendar,funds and indices,
+stockbond_flow,stockbond_flow,calendar,funds and indices,
+same_month,same_month_stocks,calendar,US shares,later years unread; other years 1931 to 1962 used
+muni_january,muni_cef_january,calendar,funds and indices,
+gotobi,ef_gotobi_fix_later,calendar,currencies and futures,first 2000 to 2014 then 2015 to 2021; the years since 2022 beside it
+futures_eight,x_futures_eight_signals,futures premia,currencies and futures,
+risk_mix,rb_core,mixes,funds and indices,
+premia_mix,multi_premium,mixes,funds and indices,
+nasdaq_gold,ndx_gold_mix,mixes,funds and indices,
+tech_energy,tech_energy_barbell,mixes,funds and indices,
+coin_eight_signals,coin_neutral:signal book,coin ranking,coins,first of two books in one test
+coin_week_rank,ml_coin_week_rank_v2;ml_coin_week_rank,coin ranking,coins,first version gives first years only
+coin_america,coin_premia:American demand,coin flows,coins,
+coin_korea,coin_premia:Korean demand,coin flows,coins,
+coin_carry,coin_premia:spot against perpetual,coin flows,coins,
+coin_deposits,ef_deposit_rank,coin flows,coins,later = the unread weeks of its second look
+coin_new_perp,cr_new_perp_short,coin events,coins,
+coin_low_bid,cr_low_bid_later,coin events,coins,
+coin_follow,ma_gmx_follow,coin events,coins,

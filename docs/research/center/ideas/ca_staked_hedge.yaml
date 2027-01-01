@@ -1,0 +1,21 @@
+id: ca_staked_hedge
+department: cross_asset
+title: Own a coin that pays for being locked up, sell its perpetual, keep reward and funding
+thesis: For coins that pay a staking reward hold the locked coin and as much of its perpetual short; income is reward plus funding. Only where the two together have
+  stood well above T-bills.
+who_pays: Holders who do not lock their coins and are diluted, and buyers of the perpetual who pay funding. The lock of days to weeks keeps fast money out.
+source: Cong, He, Tang, Staking, Token Pricing, and Crypto Carry, draft of 2022 (data, carry section and tables read) - 66 coins, 2018 to November 2022, ranking by
+  reward less expected price change, ratio 1.6, no costs, coins chosen at the end. Others by search summary, see the note. Against - coin_premia, the same trade without
+  rewards, lost in the read.
+nearest:
+- coin_premia
+- x_coin_venues
+- cr_dilution
+new: The staking reward, never looked at here; a firm wall (the lock). First question is whether funding lies lower by the full reward, which needs no price.
+data: ext/crypto_archive - funding, coins and perpetuals 2021 to 2024. Missing - reward rates by week, source and terms to be found. Learn on half of the coins 2021
+  and 2022, left alone the other half 2023 and 2024. Smallest visible effect to be counted. First odds 1 in 4 for 3 points above bills.
+status: needs_data
+decision: >-
+  Head, 1 January 2027: next in line. The first question (is funding lower by the reward?) needs the reward rates by week; the plain trade lost in its read, so the rates have to carry it.
+kb:
+date: 2027-01-01

@@ -2,6 +2,16 @@
 
 ## Resume here
 
+**`cross_asset-r11`, stage `result_review`, handed in (1 January 2027, evening). Waits for the head; nothing runs.**
+Result: nothing on an idea card and nothing in our way of working tells held rules from fallen ones (-0.08, -0.17); the first figure is a hint (0.24). Seen afterwards: the first odds of the plans (0.63), perhaps memory of the writer. No guide, so the ideas are ordered by reasons.
+Page `rounds/cross_asset-r11.md`; table `notes/cross_asset-r11_judged.csv`; output `_judgement.txt`, `_beside.txt`, `_odds.txt`; ideas with their foundation `_ideas.md`; draft `entries/ca_own_record.yaml`; code `r11_{hide,traits,join,judge,odds}.py`.
+**For the head:** entry into the knowledge base; choose at most two of the cards `ca_position_changes`, `ca_staked_hedge`, `ef_new_holders` (on file, rejected by a count), `ca_index_loan_demand`, `ca_fallen_angels`, or `ca_shared_owners` with a fair chance; say whether `ca_index_loan_demand` touches the owner's closed line of carry; say whether first odds, sources read in full and links looked at are written into every card from now on.
+**If idea 1 is chosen:** first question is link 6 of `_ideas.md` (change of positions with last week's return taken out, half of the goods, 1992 to 2014); 2015 to 2021 left alone.
+**Never:** the judgement again with other traits on the same 59 rows.
+**Slip:** the lead asked nber.org and acfr.aut.ac.nz once each though both are on the closed list; refused, nothing read.
+
+Before that (round 10):
+
 **`cross_asset-r10`, stage `testing`, gate only (1 January 2027, morning).** The map holds; the head approved the gate "do owners who lost on A bring B to the exchange?" and nothing beyond it.
 Plan on the page, section "The gate"; program `r10_gate.py` (trial done on invented prices, `run` refuses without the look of `events_flow-r10` and `--word`). No price read.
 Skeptic heard (`notes/cross_asset-r10_skeptic.md`, stands with limits), all seven points mended or named; trials in `notes/cross_asset-r10_gate_trial.txt`, tests `test_r10_gate.py`. Nothing runs.

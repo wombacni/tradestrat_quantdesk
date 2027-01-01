@@ -553,8 +553,13 @@ rounds:
   closed: '2027-01-01T14:54:42+00:00'
 - id: cross_asset-r11
   department: cross_asset
-  stage: scouting
+  stage: closed
   started: '2027-01-01T15:35:25+00:00'
+  outcome: useful_negative
+  feedback: On 59 rules of our own nothing on the idea card and nothing in the way of working told the 15 that held
+    from the 44 that fell; a strong first figure is a hint; whether slower work holds better cannot be answered
+    yet.
+  closed: '2027-01-01T16:32:51+00:00'
 - id: momentum-r12
   department: momentum
   stage: scouting

@@ -1,0 +1,60 @@
+row,odds,meaning,other_odds,not_blind,doubt
+ath_trend,0.25,0.25 that the first falsifier is survived,0.6 beats 3-ATR stop; 0.5 beats random entry,1,
+band_stocks,0.20,0.20 that it beats the members twin,0.30 above zero at base cost; 0.05 Tier B,0,not_blind: only member bars said unread
+coin_america,,,,1,"not_blind: regional prices unopened, perpetuals read"
+coin_carry,,,,1,"not_blind: ""not blind in one respect"""
+coin_deposits,,,"7 and 4 in 100: to be seen, sibling idea; lines by true ratio",0,odds: none for the ranked rule
+coin_eight_signals,,,,0,October 2025 fall mentioned
+coin_follow,,,1 in 15: ends before the owner,1,"not_blind: other coin rules read, no account data"
+coin_korea,,,,1,"not_blind: regional prices unopened, perpetuals read"
+coin_low_bid,,,"line chances conditional on size, e.g. 93/50/2 confirmed",1,"not_blind: knows crash and other rules, not this rule"
+coin_new_perp,,,"""under the 50 of 100"": no number; survival conditional on size",1,"odds: only ""under 50"""
+coin_trend_both,,,,0,October 2025 fall mentioned
+coin_trend_long,0.45,trend signal beats volatility-sized holding from now on,0.8 cuts drawdown; 0.9 cost falls (slow member),1,
+coin_week_rank,0.53,"complement of skeptic's ""AGAINST 47 of 100"" (zero or below)",0.11 confirmed; 0.21 confirmed or worth watching,1,"odds: complement, not written as such; second version"
+earn_reaction,0.20,book beats baseline at double cost; earlier entry differs positively,"0.25 parent, 0.15 intraday (averaged); 0.45 per-event; 0.05 alpha t",1,odds: second member yardstick is parent fill
+eq_composite,0.30,a net active return exists in large and mid caps,,1,not_blind: only quoted live figures to 2026
+europe_filter,,,"PASS 0.15 present filter, 0.25 page_hinkley, 0.25 kalman",1,odds: PASS is mainly a smaller loss; fund itself unseen
+europe_momentum,,,pass (p<0.05) 0.40; against 0.10,1,odds: pass is significance; judged months unseen
+few_strong_shares,0.40,large-cap long-only momentum beats the market net from now on,0.75 better Sharpe than five names; 0.05 differs from plain momentum,1,one of several members gives odds
+fund_rotation,,,,,
+futures_eight,,,,,
+gotobi,,,conditional on true move: held 99/56/20/1,1,
+ind_trend,0.45,it beats always-on holding at equal sizing,0.25 beats same rule on market alone,1,not_blind: only published ETF figures to 2024
+index_reversal,0.40,"net edge with 15:40 price; above equal weight, same exposure","0.45 live, 0.35 open-fill (averaged); 0.30 lag 1; 0.80 above next-close",1,odds: which of the two figures of the live member
+intraday_band,0.15,it beats the twin,0.35 above zero at base cost,1,
+learned_weights,,,0.05 pass; 0.30 tie; 0.50 falsified locked,,odds: pass could be meant; no blindness statement
+loser_eom,0.25,tradable after costs and after the change to T+1,0.55 pattern is real,1,not_blind: only the draft's figures to 2025
+muni_january,0.65,"effect is real and still there, hedged and net",,0,
+nasdaq_gold,0.60,Sharpe ratio was higher in both periods (than QQQ),0.25 beat QQQ in return; 0.70 smaller loss (1.3),1,odds: 0.25 could be meant; covers first years too
+night_day,0.10,"picked part beats holding all day, locked, base cost",0.75 development picks night; 0.03 Tier B,1,
+opening_range_index,,,,,
+orb_in_play,0.25,falsifier 1 is passed (excess above zero),0.04 Tier B,1,"odds: against T-bills, not the twin"
+pairs_vecm,0.10,a net effect of useful size is left,0.03 passing the bar,1,
+path_shape,,,0.03 pass; 0.07 tie; 0.75 falsified locked,1,odds: pass could be meant
+pre_announce,0.20,falsifier 2: book above equal-weight baseline,0.55 announcer difference; 0.45 volume condition; 0.04 alpha t,1,
+premia_mix,0.55,its Sharpe beats 60/40 over the next ten years,,1,
+results_short,,,conditional on true lead only,1,"not_blind: other rules read, not this one"
+reversal_lowturn,0.35,the book beats its baseline at double cost,0.60 rank correlation positive; 0.05 alpha t,1,
+risk_mix,0.50,Sharpe beats 60/40 from now on,0.85 excess return positive,1,not_blind: only quoted public figures
+same_month,0.30,above the equal weight after costs in both periods,0.45 above off-season book; 0.35 rule B above momentum; 0.55 correlation,1,
+season_sectors,0.35,beats the all-year mix of its funds in both periods,0.25 beats SPY; 0.60 season spread positive,1,
+sector_rel_reversal,,,words only: net edge doubtful,,
+sector_rel_strength,,,words only: Sharpe close to momentum rotation,,
+short_term_mix,0.35,the book beats the equal weight at double cost,0.55 correlation positive; 0.05 t of 2,1,
+slope_rank,,,0.70 smaller loss than SPY; 0.02 alpha t,1,"odds: figure for beating SPY is masked ""#"" in the file"
+state_switch,0.40,a higher Sharpe (than the unfiltered book),0.75 smaller loss; 0.05 Tier B,1,odds: other figures cut
+stockbond_flow,0.35,net lag-1 version earns money from now on,0.75 pressure existed,1,
+swing_jump,,,,,
+tech_energy,0.55,pair beat SPY in return over the whole fund sample,0.20 alpha t of 2; 0.25 pair ranks carry,1,"odds: whole sample, not later years alone"
+tech_momentum,0.30,above the filtered index in both sets,"0.35 above plain momentum, both sets; 0.20 no falsifier",1,"odds: ""both sets"" are development and foreign"
+trend_factor,,,0.05 pass; 0.25 tie; 0.70 falsified,1,odds: pass could be meant
+tsy_eom,0.65,effect is real and net positive,,1,
+turning_point_lev,,,0.60 loss readings; 0.35 sign test; 0.80 growth undecided,1,
+turnover_continuation,0.35,the book beats its baseline at double cost,0.55 correlation difference positive; 0.05 alpha t,1,
+vix_premium,,,,,
+vix_spike,,,,,
+vix_term,,,,,
+week_a_year_ago,,,"1 in 8 ""that it lives""; 16-23 in 100 at half size",0,odds: 0.125 could be meant; not_blind: fresh years unread
+xa_trend,0.55,it beats the static mix of the same assets,0.8 smaller drawdowns,1,
+xs_premia,0.35,a net effect is left,,1,not_blind: only quoted public figures to 2023

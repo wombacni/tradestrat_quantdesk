@@ -1,0 +1,50 @@
+id: ca_own_record
+title: What did our rules that held have in common before we knew? 59 rules of the desk, traits before against results after
+family: method
+group: followups
+status: exploratory
+asset_class: all markets of the desk (US and European shares, funds and indices, coins, currencies, futures)
+horizon: n/a (a table of printed figures; no rule)
+period: first years 1980 to 2024, later years 2013 to 2026 by rule; one row on 1931 to 1962
+tested_on: '2027-01-01'
+idea: >-
+  One row for each of the desk's rules with a figure on first years and one on other years kept apart. Traits known before the later years were opened (cost, bets, age, payer, wall, and how the work was done) are ranked into fixed scores and compared with the lead of the later years.
+idea_source: Head of research and owner, 1 January 2027; nearest inside the desk ca_merit_map (published rules) and ml_door_lot (rejected ideas by lot)
+reason: The desk's own record knows its habits, costs and mistakes as no paper does; if something had told the held from the fallen, the next ideas could be chosen by it.
+data: the knowledge base, frozen plans, result files and records of the desk; no market data
+data_read:
+- printed results of 59 rules in 15 families | as each rule read them | one judgement, run once; no return computed, no year opened
+locked_read: none
+benchmark: 2,000 shuffles in which whole families of rules move together
+headline:
+  value: -0.08
+  metric: rank link between a score of five traits on the idea card and the t of the later lead (0 nothing, 1 perfect)
+  lo: -0.29
+  hi: 0.17
+plain: >-
+  We checked whether anything visible beforehand separated our 15 rules that held from the 44 that fell. Costs, payer, age of the idea or care of the work did not. A strong first result helps a little.
+result: >-
+  Later lead above zero in 29 of 59 rules, mean t -0.05 after 0.81 on the first years; 15 held (t at least 1), nine are expected by luck. Card score (cost share, bets a year, age, payer who must, wall) -0.08, above 30 of 100 shuffles. Work score (sources read, steps of the reason measured, forms tried, long search) -0.17, above 12. First figure alone 0.24 (0.05 to 0.39), above 96, and above zero without any family or market.
+  Seen afterwards: the chance written in the plan before its first figure goes with the later lead, 0.63 on 34 rules (0.53 on 31 by a second, blind reader); of eight rules with 50 in 100 or more seven led later and five held, of 21 under 40 in 100 two held. In 43 of 59 rows the writer had already read something about the later years.
+verdict: >-
+  No guide from the idea card, and none from the way of working. The first figure is a hint by the words fixed beforehand. The first odds are a find after the fact and may be memory instead of judgement. Whether slower work holds better cannot be answered: half of the rules went from the first look to the later years in under half an hour, none had a week.
+failure_class: low_power
+trials: 1
+reopen_if: >-
+  Some 30 new reads of later years, each with first odds, number of sources read in full and steps of the reason measured, written down before the first figure. Not with other traits or scores on these 59 rows.
+notes: >-
+  A link of 0.3 between score and true merit would be found in 22 to 35 of 100 cases, one of 0.7 in 85 to 91. The table was mended after a checker had read ten rows drawn by lot (printed t ignored, wrong yardsticks, payers taken from text written after the read: 127 cells in 30 rows), with the later figures already fetched; the answer is the same on the first table. Readers agreed on the payer in 53, on the wall in 56, on sources in 48 and on measured steps in only 38 of 59 rows.
+  By market, not a question asked beforehand: US shares 3 of 25 held, funds and indices 7 of 19, coins 3 of 11.
+sources:
+- docs/research/center/departments/cross_asset/rounds/cross_asset-r11.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_judged.csv
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_judgement.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_odds.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_invented.txt
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_checker.md
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_mended.csv
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_closings.csv
+- docs/research/center/departments/cross_asset/notes/cross_asset-r11_ideas.md
+links:
+  code: scripts/research/center/cross_asset/r11_judge.py
+  result: docs/research/center/departments/cross_asset/rounds/cross_asset-r11.md

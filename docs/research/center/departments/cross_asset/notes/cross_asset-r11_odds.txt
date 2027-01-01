@@ -1,0 +1,10 @@
+first reader: 34 rows, link 0.63 (90 of 100: 0.38 to 0.76), above 100.0 of 100 shuffles
+second reader: 31 rows, link 0.53 (90 of 100: 0.28 to 0.79), above 99.3 of 100 shuffles
+second reader, without mixes: 27 rows, link 0.49 (90 of 100: 0.22 to 0.78), above 99.0 of 100 shuffles
+second reader, US shares: 16 rows, link 0.64 (90 of 100: 0.36 to 0.92), above 99.3 of 100 shuffles
+first reader, first figure taken out: 0.54
+odds 0 to 0.2: 8 rows, promised 0.10, ahead later 2, held 1
+odds 0.2 to 0.4: 13 rows, promised 0.30, ahead later 4, held 1
+odds 0.4 to 0.5: 5 rows, promised 0.42, ahead later 4, held 0
+odds 0.5 to 1: 8 rows, promised 0.57, ahead later 7, held 5
+writer had seen or read later results: yes 43, no 6, not said 10
