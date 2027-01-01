@@ -266,3 +266,22 @@ HistData states on two pages (FAQ and file specification) that its files keep "E
 The plan [`ef_gotobi_fix_later`](../../../../next-level/prereg/ef_gotobi_fix_later.md) is read and accepted as it stands, with line b at 3.0 and 24 June 2016 inside. I order the one read of 2015 to 2021 by an `rc-checker` who had no part in this round, in the order of its section 7. Tick files (`ef_fx_ticks_spread`, 2010 to 2021, spread only) are approved for the case "held" and for no other. 2022 to 2026 stay closed whatever comes out.
 
 **The read was made the same day, once: HELD on the later years.** Extra 5.67 (error 1.45, t 3.91), payment days 5.73 a trade, extra without the years of the sources 5.16 (t 2.55); two programs, same 427 days, same word, also without 24 June 2016. After one round trip of 1.0: 2.9% a year on a fully paid account, above zero in each of the seven years, largest loss 1.5% on finished trades and 2.7% inside the night. Output: [`read.txt`](../../../../next-level/results/ef_gotobi_fix_later/read.txt), [`READER.md`](../../../../next-level/results/ef_gotobi_fix_later/READER.md).
+
+## After the read of 2015 to 2021: the cost, and the plan for 2022 to October 2026
+
+Result page: [`ef_gotobi_fix_later`](../../../../next-level/results/ef_gotobi_fix_later/RESULT.md). Word: **held on the later years.**
+
+**The cost** ([output](../notes/events_flow-r11_ticks.txt), twelve months of bid and ask by lot). On payment days of 2014 to 2021 the spread at 3:00 was 0.28 in the middle and 0.58 on nine of ten days, at 9:55 0.28 and 0.54; other days the same. With a fee of 0.70 a small account pays 1.0 in the middle and 1.3 on nine of ten days, far under 2.9. Until 2013 the spread alone was 2.0 to 3.6: the money shown for 2000 to 2014 was not to be had. Not covered: which house it is, storms, slip.
+
+**The plan** [`ef_gotobi_fix_now`](../../../../next-level/prereg/ef_gotobi_fix_now.md), program `r11_now.py`. Same rule, cost 1.3; words STILL ALIVE, WEAKER, GONE in numbers; the years since February 2023 can take STILL ALIVE away; 13 official days of intervention named, 14 windows, 8 of them payment days, all in the deciding figure. Chances of STILL ALIVE: 85 at the size of 2015 to 2021, 30 at half, 13 at a third, 1 at nothing, 6 if it died with its publication.
+**Skeptic, one pass** ([report](../notes/events_flow-r11_skeptic_now.md)): rule, lines and words tight; seven musts on the files, all taken over: a load counts only when closed, 2026 as one file is foreseen, files compared with what was loaded, a stop ends the plan, the clock is checked by month, how idle money is counted stands in the text, 14 windows and not 13.
+No page, size or file of the source for 2022 or later was opened.
+
+## The head's order for 2022 to October 2026 (1 January 2027, before any price of these years)
+
+1. **Closed years are opened** for the plan [`ef_gotobi_fix_now`](../../../../next-level/prereg/ef_gotobi_fix_now.md), as it stands. The rule held twice, its cost is measured and can be paid, and its publication lies inside these years: nothing else can say whether it lives.
+2. **Idle money:** I decide for the desk's rule that holds for every record (`docs/RESULTS.md`): it earns the bill rate, on payment days nothing. That is softer than in the plan before, and I know it. The reason is that A17 is to be the same for all strategies; the harder figure is printed beside it and goes into the first paragraph of the result.
+3. Interventions stay in the deciding figure.
+4. `ef_gotobi_fix_later` is **not** named Passed before this read, whatever its figures meet.
+5. The read is made by an `rc-checker` who had no part in this round nor in the read before, in the order of section 8.
+

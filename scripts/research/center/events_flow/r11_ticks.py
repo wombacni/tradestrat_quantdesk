@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[4]
 REQUEST = ROOT / "docs/research/center/data_requests/ef_fx_ticks_spread.yaml"
 RAW = FOLDER.parent / "ef_fx_ticks_spread" / "raw"
 PAGE = "/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy"
-LIMIT = 1_000_000_000
+LIMIT = 450_000_000  # the head allows 0.5 GB
 
 
 def months() -> list[str]:
@@ -50,7 +50,7 @@ def load() -> None:
         if target.exists():
             continue
         if sum(f.stat().st_size for f in RAW.glob("*.zip")) > LIMIT:
-            sys.exit("END: 1 GB reached")
+            sys.exit("END: 0.45 GB reached")
         year, number = month.split("-")
         url = f"{BASE}{PAGE}/{year}/{int(number)}"
         time.sleep(PAUSE)
@@ -118,6 +118,17 @@ def spreads(table: pd.DataFrame, cal: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("day")
 
 
+def table_of(whole: pd.DataFrame, by: list) -> pd.DataFrame:
+    """Days, middle and 90 of 100 of the spread at both minutes."""
+    group = whole.groupby(by)
+    out = {"days": group.size()}
+    for name in ("3:00", "9:55"):
+        out[f"{name} middle"] = group[name].median()
+        out[f"{name} 90 of 100"] = group[name].quantile(0.9)
+        out[f"{name} largest"] = group[name].max()
+    return pd.DataFrame(out).round(2)
+
+
 def spread() -> None:
     parts = []
     for month in months():
@@ -127,19 +138,19 @@ def spread() -> None:
         table = ticks(month)
         gap = clock_gap(table, bars("USDJPY", start.year, start.year))
         one = spreads(table, cal)
-        print(
-            month,
-            f"gap to the minute bars {gap:.2f}",
-            one[["3:00", "9:55"]].median().round(2).to_dict(),
-        )
+        bad = float((table.ask <= table.bid).mean())
+        print(f"{month}: gap to the minute bars {gap:.2f}, ask not above bid {100 * bad:.2f}%")
         parts.append(one)
     whole = pd.concat(parts)
-    print(
-        whole.groupby("pay")[["3:00", "9:55"]]
-        .describe(percentiles=[0.5, 0.9])
-        .round(2)
-        .T.to_string()
+    whole["kind"] = np.where(whole.pay, "payment", "other")
+    print("\nask less bid, bp, the day's middle quote of the minute before; Tuesday to Friday")
+    print(table_of(whole, ["kind"]).to_string())
+    print(table_of(whole, [whole.index.year, "kind"]).to_string())
+    span = pd.Series(
+        np.where(whole.index.year >= 2014, "2014 to 2021", "2010 to 2013"), whole.index
     )
+    print(table_of(whole, [span, "kind"]).to_string())
+    print("days without a quote:", whole[["3:00", "9:55"]].isna().sum().to_dict())
 
 
 if __name__ == "__main__":

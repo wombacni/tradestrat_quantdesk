@@ -1,0 +1,28 @@
+swing of the window by year: {2022: 31, 2023: 25, 2024: 26, 2025: 24, 2026: 19}
+
+swing times 1.0, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              86  97  99     85      14     0            81
+half of it                            40  46  81     30      52    18            19
+a third of it                         23  23  62     13      49    38             6
+nothing                                5   2  19      1      16    83             0
+whole to January 2023, half since     53  64  81     44      46     9            32
+whole to January 2023, nothing since  15  13  19      6      41    54             3
+
+swing times 1.25, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              71  93  98     70      28     2            63
+half of it                            30  47  74     24      51    25            14
+a third of it                         18  27  57     13      45    42             6
+nothing                                5   5  23      2      19    79             0
+whole to January 2023, half since     39  61  74     34      50    16            24
+whole to January 2023, nothing since  12  18  23      6      39    55             3
+
+swing times 1.0, two mornings at -250: True
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              51  75  89     47      47     5            31
+half of it                             9  11  32      4      39    57             1
+a third of it                          3   3  14      1      20    79             0
+nothing                                0   0   1      0       2    98             0
+whole to January 2023, half since     14  21  32      8      52    40             3
+whole to January 2023, nothing since   2   1   1      0      11    88             0

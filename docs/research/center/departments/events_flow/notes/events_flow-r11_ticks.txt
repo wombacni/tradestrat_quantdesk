@@ -1,0 +1,51 @@
+2010-09: gap to the minute bars 0.00, ask not above bid 0.00%
+2011-04: gap to the minute bars 0.00, ask not above bid 0.00%
+2012-11: gap to the minute bars 0.00, ask not above bid 0.00%
+2013-08: gap to the minute bars 0.00, ask not above bid 0.00%
+2014-11: gap to the minute bars 0.00, ask not above bid 0.00%
+2015-01: gap to the minute bars 0.00, ask not above bid 0.00%
+2016-04: gap to the minute bars 0.00, ask not above bid 0.00%
+2017-06: gap to the minute bars 0.00, ask not above bid 0.00%
+2018-10: gap to the minute bars 0.00, ask not above bid 0.00%
+2019-02: gap to the minute bars 0.00, ask not above bid 0.00%
+2020-05: gap to the minute bars 0.00, ask not above bid 0.00%
+2021-08: gap to the minute bars 0.00, ask not above bid 0.00%
+
+ask less bid, bp, the day's middle quote of the minute before; Tuesday to Friday
+         days  3:00 middle  3:00 90 of 100  3:00 largest  9:55 middle  9:55 90 of 100  9:55 largest
+kind                                                                                               
+other     140         0.45            3.07          3.67         0.45            2.98          3.68
+payment    60         0.45            2.94          3.65         0.46            3.53          3.66
+              days  3:00 middle  3:00 90 of 100  3:00 largest  9:55 middle  9:55 90 of 100  9:55 largest
+day  kind                                                                                               
+2010 other      11         3.24            3.58          3.59         2.96            3.54          3.57
+     payment     6         2.66            2.96          2.98         2.94            3.58          3.61
+2011 other      11         3.58            3.67          3.67         3.61            3.67          3.68
+     payment     5         3.60            3.64          3.65         3.59            3.64          3.66
+2012 other      12         2.49            2.52          2.52         2.49            2.51          2.52
+     payment     5         2.46            2.50          2.51         2.46            2.51          2.51
+2013 other      13         2.05            2.07          2.07         2.05            2.06          2.07
+     payment     5         2.04            2.06          2.07         2.04            2.06          2.06
+2014 other      11         0.25            0.26          0.26         0.26            0.35          0.38
+     payment     5         0.18            0.25          0.25         0.25            0.31          0.34
+2015 other      11         0.33            0.34          0.60         0.25            0.34          0.43
+     payment     5         0.33            0.34          0.34         0.25            0.31          0.34
+2016 other      11         0.37            0.58          0.91         0.50            0.55          0.56
+     payment     5         0.45            0.76          0.90         0.46            0.51          0.55
+2017 other      13         0.45            0.46          0.50         0.54            0.63          0.64
+     payment     5         0.45            0.89          1.19         0.54            0.55          0.55
+2018 other      13         0.53            0.62          0.71         0.44            0.54          0.62
+     payment     5         0.54            0.62          0.62         0.45            0.53          0.53
+2019 other      12         0.27            0.27          0.36         0.27            0.27          0.27
+     payment     4         0.27            0.27          0.27         0.27            0.27          0.27
+2020 other      10         0.28            0.46          0.47         0.28            0.37          0.37
+     payment     5         0.28            0.28          0.28         0.28            0.28          0.28
+2021 other      12         0.27            0.36          0.45         0.27            0.27          0.28
+     payment     5         0.27            0.27          0.27         0.27            0.27          0.27
+                      days  3:00 middle  3:00 90 of 100  3:00 largest  9:55 middle  9:55 90 of 100  9:55 largest
+             kind                                                                                               
+2010 to 2013 other      47         2.48            3.59          3.67         2.49            3.62          3.68
+             payment    21         2.46            3.61          3.65         2.49            3.61          3.66
+2014 to 2021 other      93         0.33            0.53          0.91         0.31            0.54          0.64
+             payment    39         0.28            0.58          1.19         0.28            0.54          0.55
+days without a quote: {'3:00': 14, '9:55': 8}

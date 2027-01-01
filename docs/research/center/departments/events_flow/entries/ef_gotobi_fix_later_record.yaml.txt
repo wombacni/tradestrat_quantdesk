@@ -1,0 +1,38 @@
+# Drafts for the strategy record of ef_gotobi_fix_later. The head enters them; the entry in the knowledge base must stand first.
+# Public or private: one instrument is the whole exposure on 24% of the days, so by docs/RESULTS.md ("Withheld daily files") the daily series is withheld.
+# research_record.py does that by itself: statistics only here, the series into the private clone (QUANTDESK_PRIVATE_REPO).
+# Series: $QUANTDESK_STORE/nl_results/center/events_flow/r11_later/record.parquet (net, net_2x, rf, exposure), written by r11_record.py.
+# Tried with research_record.paths(): ratios 0.802 and 1.117, equal to the published 0.80 and 1.12.
+
+# 1. config/research_records.yaml, under records:
+  ef_gotobi_fix_later:
+    name: "Dollar before the Tokyo fixing on Japanese payment days"
+    files: [center/events_flow/r11_later/record.parquet]
+    split: ["2000-06-01", "2014-12-31", "2015-01-01", "2021-12-31"]
+    check: [0.80, 1.12]
+    benchmark: null
+    run: local-2027-01-01
+    caveats:
+      - "The idle money is credited no interest, as the frozen plan asked; if it earned the bill rate all day the ratios would be 1.62 and 1.58."
+      - "Costs are those of the plan, 1.0 hundredths of a per cent a trade. Measured afterwards: 1.0 to 1.3 from 2014 on, 2.5 and more before, so the earlier years look better than they were."
+      - "Published in January 2023. 2022 and later have not been read."
+      - "Why it works is not shown: the gain arises before 9:00, not in the last hour before the fixing."
+
+# 2. config/audit_verdicts.yaml (words in use there: hold, improve, retire):
+  ef_gotobi_fix_later: {verdict: hold, by: lead, date: "2027-01-01", reason: "Lead's advice after the test, not the audit's: it held on 2015 to 2021 and is small. Nothing is started before 2022 to 2026 are read."}
+
+# 3. site/assets/strategy-notes.js, tab "Method":
+  ef_gotobi_fix_later: {
+    summary: "Buys dollars for yen in the early morning, Tokyo time, of the days on which Japanese firms pay their bills, and sells them when the banks set the day's price.",
+    steps: [
+      "Payment days are the 5th, 10th, 15th, 20th, 25th and 30th; if that is no working day in Japan, the working day before.",
+      "From Tuesday to Friday, dollars are bought at 3:00 Tokyo time with one fixed stake, fully paid.",
+      "They are sold at 9:55, when Japanese banks set the dollar's price for the day.",
+      "On all other days nothing happens.",
+      "Full result: docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md.",
+    ],
+    why: "Importers have to buy dollars on fixed days at whatever price the bank sets, and everybody knows the days beforehand.",
+    risks: "The gain is small, about 2 to 3% a year. It was published in January 2023 and may have been traded away since. When the Japanese state sells dollars, a single morning can cost a year's gain.",
+  },
+
+# 4. config/passed.yaml: tests/test_passed.py will ask for the record by name, since P2 to P4 are met in numbers (see the lead's report).

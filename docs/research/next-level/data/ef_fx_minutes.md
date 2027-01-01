@@ -18,5 +18,8 @@ Open, high, low, close of the **bid** for each minute with a quote; volume alway
 - Level against the noon rate: middle size 0.5 to 2.9 by year; quotes 1 to 3 above it until 2009, slightly below from 2011 on.
 - 15 one-minute jumps over 40 that turn back at once (2000 to 2014).
 
+## Ticks beside it
+`ext/ef_fx_ticks_spread/raw/`: twelve months of USDJPY with bid and ask, one a year from 2010 to 2021, drawn by lot ([request](../../center/data_requests/ef_fx_ticks_spread.yaml)); reader `r11_ticks.ticks`. Bids equal the minute bars. Spread 2.0 to 3.6 until 2013, 0.2 to 0.5 from 2014 on, in steps: a house that changed its quoting, not the market.
+
 ## Do not use for
 Fills or costs (bid only), anything finer than a minute, a level across 2010, any year after 2021.
