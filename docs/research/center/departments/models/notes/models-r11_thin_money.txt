@@ -1,0 +1,8 @@
+bid, mean daily ranges under the close | bids filled a day, % | share of the account at work, % | trades a year per place | gain a case needed for 8% a year, %
+ 0.25 | 62.0 | 65 | 55 | 0.15
+  0.5 | 38.9 | 54 | 45 | 0.18
+  1.0 | 13.0 | 28 | 24 | 0.34
+  1.5 | 4.5 | 12 | 10 | 0.79
+  2.0 | 1.9 | 5 | 5 | 1.76
+filled during the day and not already at the opening, % of fills: {0.25: 77.0, 0.5: 88.0, 1.0: 92.0, 1.5: 91.0, 2.0: 89.0}
+second vendor, 2016 to 2021, bids at 1.5: 40312 fills found there, its low is under the bid in 99.9%; the two lows agree within 0.1% in 99.4%; trades on such a day, middle 625

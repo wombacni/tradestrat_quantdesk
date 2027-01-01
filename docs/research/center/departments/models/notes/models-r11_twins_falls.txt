@@ -1,0 +1,8 @@
+I  pair | days | common minutes a day | minutes a year with a gap above 5, 10, 20 bp | days a year with one above 10 bp | dollars in the smaller fund's bar, middle, above 10 bp
+VTWO/IWM | 1511 | 152 | 317, 195, 141 | 13 | 38629
+IAU/GLD | 1511 | 364 | 473, 18, 8 | 1 | 1084225
+GLDM/GLD | 886 | 225 | 473, 71, 44 | 6 | 14288
+IVV/SPY | 1511 | 378 | 242, 239, 227 | 9 | 2379683
+VOO/SPY | 1511 | 375 | 245, 242, 229 | 9 | 1778678
+QQQM/QQQ | 307 | 184 | 1, 0, 0 | 0 | nan
+J  falls of 60% and more: 100 | by decade: {1920: 5, 1930: 39, 1940: 1, 1960: 4, 1970: 17, 1980: 2, 1990: 2, 2000: 26, 2010: 2, 2020: 2} | years in which they began: [1929, 1930, 1931, 1932, 1938, 1948, 1962, 1966, 1969, 1970, 1973, 1974, 1982, 1990, 1998, 2000, 2001, 2002, 2008, 2009, 2010, 2013, 2020]

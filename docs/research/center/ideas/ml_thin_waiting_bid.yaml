@@ -1,0 +1,22 @@
+id: ml_thin_waiting_bid
+department: models
+title: Small waiting buy orders in US shares that trade under two million dollars a day, sold three sessions later
+thesis: >-
+  Each evening a buy order is set one and a half mean daily ranges under the close of US common shares that trade 0.1 to 2 million dollars a day, from 2 dollars. It is sent only when the price comes near, so that money does not lie idle beside bids that are not reached.
+  Filled places (50 of 500 dollars, fully paid, drawn by lot when more are filled) are sold in the closing auction of the third session after. Beside it the same rule in shares of 20 million dollars a day and more.
+who_pays: The holder who wants out today in a share where nobody stands. The wall is the small sum - a stake of 500 dollars is 0.1% of a day's trade, a desk could not place enough to pay for its work.
+source: >-
+  Dai, Medhat, Novy-Marx, Rizova, Reversals and the returns to liquidity provision, https://mysimon.rochester.edu/novy-marx/research/RRLP.pdf, parts read - losers against winners of five days among the least traded small companies nearly 0.8% on the first day, 1973 to 2021, weaker since 2001; no figure for these shares since 2001.
+  Against - Linnainmaa 2010 (abstract), private investors' waiting orders are filled when it is bad to be filled.
+nearest: [ef_resting_bid, ml_us_thin_shares, cr_low_bid, resid_reversal_sp500, search_us_stocks]
+new: >-
+  The place. ef_resting_bid was refused for index members, where fast traders take the good fills; no rule of the desk but the strength ranking ml_us_thin_shares looked below 3 million dollars a day. New is also the question behind it - is "too small for the large" worth anything in US shares.
+data: >-
+  ext/sharadar, 1999 to 2021, 860 to 2,360 shares a day, vanished ones in. 11,800 fills a year (8,200 to 39,000), error of the mean case 0.04%, so 0.15% is seen for certain. A second vendor shows the low under the bid in 99.9% of 40,312 cases.
+  Needed for 8% a year: 0.10 to 0.15% a case after costs if the account is full, 0.34 to 0.79% if every bid is covered by cash. Hope 0.4% before costs, 0.2% at half; sale and fee 0.25 to 0.4%. At half the size nothing is left, so the head's line is missed.
+  Odds of the lead, written before the count: 1 in 12. Advice: one look as a test of the wall, or none.
+status: rejected
+decision: >-
+  Head, 1 January 2027: misses the line set before. At half of the hoped size nothing is left after cost, the size rests on a text about years mostly before 2001, and its best form (a bid sent when the price comes near) cannot be tested on daily bars. A look would answer a question about thin shares, not earn money.
+kb:
+date: 2027-01-01

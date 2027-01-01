@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Round `models-r11` (1 January 2027, stage `ideas_review`): begin with the wall.** Page `rounds/models-r11.md`; order: charter, "Round 11". Led alone. **No return of a rule computed, no member started, nothing loaded, nothing runs.**
+**Done:** eighteen walls in a table with who is kept out, the payer, the breaking question and its answer; odds written before the counts. Counts: `scripts/research/center/models/r11_{walls,bnb_funding,netnets,thin_bids,thin_money,twins_falls}.py`, outputs `notes/models-r11_*.txt` (prices to 2021, funding of coins to 2024, splits counted to 2026).
+**Result:** no wall passes the line with what we hold. Nearest: waiting bids in US shares under 2 million dollars a day (`ml_thin_waiting_bid`): decidable in an evening, nothing left at half the hoped size. Wall worth a file: one lot of new shares per head in Hong Kong (`ml_hk_one_lot`), the owner's matter. `ml_wall_list` keeps the refused ones findable.
+**Next step, the head's:** decide the three cards. If he wants the look on thin shares: plan of one page with the lines at the end of the round page, skeptic, one look on 2003 to 2021, checker. If not: feedback, close.
+**Trap for whoever counts accounts again:** in `sec_fundamentals` the balance sheet stands in the rows of quarters and years, not under `instant`.
+
+*What follows is round `models-r10`, closed.*
+
 **Round `models-r10` (31 December 2026, stage `scouting`): twelve rejected cards by lot, one look each.** Page `rounds/models-r10.md`; order: charter, "Round 10". **No return computed.**
 **Done:** urn committed (2b59d480), drawn once (`notes/models-r10_draw.txt`): ml_us_thin_shares, ef_deposit_rank, ca_korea_arrival, ma_formulas_worldquant, mo_industry_companies, ca_short_ban, ma_offering_short, mo_gap_dial, ma_cheap_winners_fund, ma_sold_breakouts, ma_calm_profit_loan, ca_home_market_closed. Scale and words: round page section 3. **Twelve sheets written:** `notes/models-r10_sheets.md`.
 **Sheets committed** (e005ba2f); no sheet changes any more, a fault found later is mended openly and counted as a further look.
@@ -89,6 +97,7 @@ The allowance says how much memory may be used, not what is computed. It is the 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2027-01-01, models-r11, lead: eighteen walls, six counts, three cards, four sites added to the closed list. Handed in at the ideas gate.
 - 2026-12-31, models-r08, lead and skeptic: all liquid funds counted, costs and loan fee priced, swing by lot, plan attacked and repaired, card with advice to reject; no return of a signal or rule; handed in.
 - 2026-12-30, models-r07, lead and skeptic: two clocks counted and priced by arithmetic, too small to be seen; card with advice to reject; no return of a timed book; handed in.
 - 2026-12-30, models-r06, quant, checker, skeptic and lead: gate 1 run once, closed; rebuilt with own code, equal; entry, page, map note handed in.

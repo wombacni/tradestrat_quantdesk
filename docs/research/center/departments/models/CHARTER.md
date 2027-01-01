@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** Eighteen walls listed (`ml_wall_list`). The firm ones count heads and cap a private account at one to four thousand dollars a year; what they need (sec.gov, an account in Hong Kong) is the owner's to give.
+
 **Round 11 (head, 1 January 2027, afternoon): begin with the wall.** So far every search began with a payer, a signal, an event, a rule-bound date or a data set (`events_flow-r02`, `momentum-r07`, `cross_asset-r08`, `masters-r09`). None began with the question the payment days left behind (`ef_gotobi_fix_now2`: real for twenty years, gone when it was known): **what keeps others from taking the gain, and keeps them out tomorrow as well?** Our one confirmed rule, the week ranking of coins, has such a wall: many small, ugly stakes that carry no large money.
 
 1. **A list of walls, at least fifteen,** each with: who is kept out, by what (size, rules of a fund, no short sale, tax, disgust at a rare large loss, career risk, tedium, a cost that only the large pay, a market that is open when nobody works), for how long already, and whether it stands for a private account of 25,000 dollars that is fully paid. To start with, not to end with: places for a few thousand dollars only; what may not be held by funds or not be sold short; what looks terrible on a monthly report; many tiny trades; waiting for years.

@@ -13815,3 +13815,42 @@ entries:
     prereg: docs/research/next-level/prereg/ef_gotobi_fix_now2.md
     result: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md
     config: config/research/ef_gotobi_fix_now2.yaml
+- id: ml_wall_list
+  title: 'Count: behind which walls that keep large money out does a gain lie that a private account could take?'
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: shares, funds, new listings, coins
+  horizon: none; a list of eighteen walls
+  period: 2003-01-01 to 2026-12-31 (counts and published figures)
+  tested_on: '2027-01-01'
+  idea: >-
+    Begin with what keeps others from taking a gain (size, rules of a fund, no short sale, limits per head, hours, disgust) and ask what lies behind it, who pays and whether a fully paid account of 25,000 dollars gets through.
+  idea_source: Head of research, after the Japanese payment days faded (ef_gotobi_fix_now2)
+  reason: A gain that anybody can take does not last once it is known.
+  data: ext/sharadar, alpaca_minutes, crypto_archive (funding of BNB to 2024), ext/french; web pages and search summaries named on the round page
+  data_read:
+  - saved files, sizes, dates, dollars traded and numbers of cases | 2003 to 2021, splits by date to 2026 | counts, no return of a rule
+  locked_read: none
+  benchmark: 8% a year on a fully paid account at half of the hoped size, 150 cases, a wall that still stands
+  headline:
+    value: 0
+    metric: walls of eighteen that pass the line with the data at hand
+  plain: >-
+    We listed 18 barriers that keep big investors out and asked what lies behind them. The firm ones give one small helping per person, about 1,000 to 4,000 dollars a year. None passed with the data we have.
+  result: >-
+    The firm walls count heads, not money: one lot of new shares in Hong Kong (at most about 3,800 dollars a year at the pace of 2025, by one source), one share before a reverse split that rounds up (680 to 1,340 dollars a year in 2016 to 2021 if all had rounded up), under 100 shares served first in a tender (no figure).
+    Waiting bids in US shares under 2 million dollars a day: nothing left at half of the hoped 0.4% a case. New coins for holders of BNB, hedged: 21 gifts in 2024, five in the year to March 2026, the payer is leaving. Companies under their net current assets: 16 to 36 names a quarter, error 9.6 points a year.
+  verdict: >-
+    No card for a test. Three of the walls need something only the owner can give: an account and a file for Hong Kong, a contact address for sec.gov for tenders and rounded splits.
+  failure_class: not_testable
+  trials: 0
+  reopen_if: The owner allows a contact address for sec.gov, or data on Hong Kong listings are bought. Not for waiting bids in thin shares without a source for their size since 2001.
+  notes: The list comes from one head and a dozen searches. The figure for Hong Kong rests on one report and two good years. Nobody recounted.
+  sources:
+  - docs/research/center/departments/models/rounds/models-r11.md
+  - docs/research/center/departments/models/notes/models-r11_counts.txt
+  - docs/research/center/departments/models/notes/models-r11_thin_money.txt
+  links:
+    code: scripts/research/center/models/r11_walls.py
+    result: docs/research/center/departments/models/rounds/models-r11.md

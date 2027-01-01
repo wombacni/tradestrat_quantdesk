@@ -535,5 +535,10 @@ rounds:
   closed: '2027-01-01T14:14:12+00:00'
 - id: models-r11
   department: models
-  stage: scouting
+  stage: closed
   started: '2027-01-01T14:16:14+00:00'
+  outcome: useful_negative
+  feedback: 'Eighteen walls that keep large money out: the firm ones count heads, not money, and give a private
+    account 1,000 to 4,000 dollars a year; none passes with the data at hand, sec.gov and Hong Kong are the owner''s
+    to open.'
+  closed: '2027-01-01T14:37:13+00:00'

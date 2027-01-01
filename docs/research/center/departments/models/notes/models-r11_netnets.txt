@@ -1,0 +1,13 @@
+companies with accounts and price a quarter, by year: {2011: 2813.0, 2012: 2890.0, 2013: 2828.0, 2014: 2885.0, 2015: 2899.0, 2016: 2805.0, 2017: 2747.0, 2018: 2734.0, 2019: 2732.0, 2020: 2738.0, 2021: 2858.0}
+
+under NCAV: names a quarter by year {2011: 36.0, 2012: 23.0, 2013: 16.0, 2014: 18.0, 2015: 16.0, 2016: 26.0, 2017: 26.0, 2018: 28.0, 2019: 30.0, 2020: 26.0, 2021: 20.0}
+  companies in all 284 | company-years 564 | share drug research 0.42 | abroad 0.19 | neither, a quarter {2011: 24.0, 2012: 13.0, 2013: 7.0, 2014: 10.0, 2015: 6.0, 2016: 7.0, 2017: 8.0, 2018: 10.0, 2019: 10.0, 2020: 9.0, 2021: 5.0}
+  market value, million, quarters: [26.0, 51.0, 83.0] | dollars a day, thousand: [106.0, 237.0, 589.0] | price: [1.6, 2.6, 4.3]
+  swing a year against all thin shares, all: 30.7% over 123 months; error of the mean 9.6 points a year
+  swing a year against all thin shares, without drugs and abroad: 27.7% over 108 months; error of the mean 9.2 points a year
+
+under two thirds of it: names a quarter by year {2011: 10.0, 2012: 8.0, 2013: 8.0, 2014: 8.0, 2015: 6.0, 2016: 10.0, 2017: 11.0, 2018: 8.0, 2019: 10.0, 2020: 8.0, 2021: 5.0}
+  companies in all 124 | company-years 217 | share drug research 0.36 | abroad 0.34 | neither, a quarter {2011: 5.0, 2012: 4.0, 2013: 4.0, 2014: 3.0, 2015: 1.0, 2016: 2.0, 2017: 3.0, 2018: 3.0, 2019: 3.0, 2020: 2.0, 2021: 1.0}
+  market value, million, quarters: [18.0, 40.0, 64.0] | dollars a day, thousand: [92.0, 169.0, 408.0] | price: [1.4, 2.1, 3.3]
+  swing a year against all thin shares, all: 38.6% over 114 months; error of the mean 12.5 points a year
+  swing a year against all thin shares, without drugs and abroad: 30.3% over 15 months; error of the mean 27.1 points a year
