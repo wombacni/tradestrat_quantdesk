@@ -63,4 +63,32 @@ Trend over weeks and months (about zero since 2009 in the sources, and closed by
 
 ## 3. The ground
 
-*(written when the files are in)*
+The load ended for good at file 333 of 913 (second empty answer, the head's ruling). What came is a fair sample by the lot: 23 instruments and the three from `ef_fx_minutes`. Data sheet: [`mo_minutes_ground`](../../../../next-level/data/mo_minutes_ground.md).
+
+| Unit | For learning | Withheld | Not there |
+|---|---|---|---|
+| Currencies against the dollar | euro, franc, Australian dollar and Canadian dollar (each from two crosses), lira; the yen as a signal only | pound, New Zealand dollar, Norwegian and Czech crown, rand | Swedish crown, Singapore dollar, forint, zloty, peso |
+| Share indices | Nikkei, Australia, Euro Stoxx to January 2019; the Nasdaq, which does not count | none | S&P, DAX, FTSE, CAC, Hang Seng |
+| Oil, metals | Brent | gold to December 2018 | WTI, silver |
+
+- **Clock** proved for every file from the times of its bars alone, in both halves: New York, from 2019 on with Europe's dates. In the learning part the level confirms it: 0.4 to 3 bp from the official rate at its own minute, four to ten times as much an hour off.
+- **Holes:** of no weight from 2004 on. 2000 to 2003 lack 35 to 75 days a year and a quarter of the minutes; they are shown apart.
+- **A day's swing against the cost of a round trip** (middle day, learning part 2011 to 2021): large currencies 50 to 110 bp against 0.8 to 1.3; Nikkei 150 to 210 against 1.3; Australia 100 to 160 against 1.3; Euro Stoxx 115 to 205 against 2.7; Brent 140 to 340 against 3.3; lira 80 to 160 against 2.6 today and a multiple of it then.
+- **How many separate things:** eight large currencies (the yen not counted), three small ones, three indices, oil, gold: 16, of which 15 have at least eight years.
+
+### What question this ground can still carry
+Not "currencies, metals, oil and indices". With three indices, one oil and one gold nothing can be said about those kinds as a whole. What is complete is **the large currencies against the dollar**: euro, franc, Australian and Canadian dollar for learning; pound, New Zealand dollar and Norwegian crown withheld; only Sweden is missing among the nine on which the best supported mechanism was found. So:
+
+> **Does the dollar's day, its fixed hours of reference rates and interest booking, leave a private account more than its cost in the large currencies, in a timetable learned on one half of the years and tested on the other?**
+
+The three indices and oil may be looked at in the workshop and may join the timetable if their own mechanism holds; they carry no claim of their own.
+
+**What the closed years can show** (11 years, about 2,700 days, of them 1,290 from 2012 on). A leg of some hours in a basket of four to seven currencies swings about 25 to 30 bp a day (my estimate from the day's swing, to be measured in the learning part). Seen in 80 of 100 cases: 1.4 bp a day over all closed years, 1.8 bp from 2012 on. After a cost of about 1 bp that is what 4% a year needs from one leg used every day. So the sample can decide the claim, if only just.
+
+## The head's word on the smaller question (1 January 2027, night, no return read)
+
+1. **The load is over;** the ruling was kept to the letter, and the two empty answers look like the ends of the series. Nothing more is asked there.
+2. **The smaller question is accepted:** the dollar's day in the large currencies. It is a true question on a complete field instead of a large one on four markets.
+3. **It starts with a handicap I want on the page:** it is published, its hours are known to everybody, no wall is named, and it halved after 2013. The payment days (`ef_gotobi_fix_now2`) had the same look and were gone by 2023. So the **first thing** the workshop looks at is the breaking one: in the learning years after 2013 (2014, 2016, 2018, 2021), does any leg bring more before cost than its round trip costs a small account? If none does, in the basket and with its error, the round goes to the outside reader and ends; the closed half then stays unread.
+4. **At most 100 looks,** with a plan of how they are spent, as in `events_flow-r12`.
+5. **First odds** of the head for the smaller question: 1 in 4 that something is left before cost after 2013, **1 in 20** that a timetable earns 4% a year above bills after cost on the closed years.

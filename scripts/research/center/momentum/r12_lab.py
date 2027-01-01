@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from r12_bars import HALVES, INDICES, OIL, ROOT, STORE, Closed, bars, files, is_open, units
+from r12_bars import HALVES, ROOT, STORE, Closed, bars, files, is_open
 
 MARKS = STORE / "mo_minutes_ground" / "learn5"
 TRIALS = Path(__file__).parent / "trials.csv"
@@ -26,9 +26,20 @@ NY, LDN, FRA, TYO = "America/New_York", "Europe/London", "Europe/Berlin", "Asia/
 STALE = 10  # minutes a mark may be old
 
 
+# dollar pairs that were not loaded, from two that were (signs of their logs)
+MADE = {
+    "AUDUSD": (("AUDJPY", 1), ("USDJPY", -1)),
+    "USDCAD": (("USDJPY", 1), ("CADJPY", -1)),
+    "USDTRY": (("EURTRY", 1), ("EURUSD", -1)),
+}
+
+
 @cache
 def marks(name: str) -> pd.DataFrame:
     """Log close at each five-minute mark (UTC), high and low since the last mark; NaN if stale."""
+    if name in MADE:
+        (a, x), (b, y) = MADE[name]
+        return (x * marks(a)[["c"]] + y * marks(b)[["c"]]).dropna()
     target = MARKS / f"{name}.parquet"
     if target.exists():
         return pd.read_parquet(target)
@@ -119,7 +130,5 @@ def look(idea: str, form: str, data: str, result: str, forms: int = 1, unit: str
         csv.writer(out).writerow(row)
 
 
-DOLLAR = ["EURUSD", "USDCHF", "AUDUSD", "USDCAD", "USDSEK", "USDSGD", "USDMXN", "USDTRY"]
-EAST = ["USDHUF", "USDPLN"]
-SHARES = sorted(n for n in INDICES if units(n)[0] in HALVES["units_learning"])
-CRUDE = sorted(OIL)
+LARGE = ["EURUSD", "USDCHF", "AUDUSD", "USDCAD"]
+ABROAD = ["AUXAUD", "JPXJPY", "ETXEUR"]
