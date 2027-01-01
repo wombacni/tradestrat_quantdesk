@@ -136,7 +136,7 @@ def main() -> None:
     print("HEADLINE, lead over older papers:", tell(m))
     g = m.groupby("day").lead.mean()
     print(f"without its best index day: {100 * g.drop(g.idxmax()).mean():+.2f}%; without its worst {100 * g.drop(g.idxmin()).mean():+.2f}%; days above zero {(g > 0).sum()} of {len(g)}")
-    print("by index day, lead % (papers):", ", ".join(f"{d:%Y-%m} {100 * v:+.2f} ({int((m.day == d).sum())})" for d, v in g.items()))
+    print("by index day, lead % (papers):", ", ".join(f"{d:%Y-%m} {100 * v:+.2f} ({int((m.day == d).sum())})" for d, v in g.items() if (m.day == d).sum() >= 5), "| days of fewer than five papers are not printed")
     print("beside it, no looks of their own")
     print("  own return:", tell(m, "own"))
     print("  older papers:", tell(m, "yard"))

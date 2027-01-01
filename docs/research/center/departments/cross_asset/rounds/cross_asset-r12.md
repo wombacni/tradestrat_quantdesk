@@ -220,7 +220,7 @@ The lot was drawn with the head's commit 28426f85 as seed ([counts](../notes/cro
 
 Nine of 14 days above zero. Middle paper +0.14%, 53 of 100 above zero. The line as written: between 0.27 and 0.5%, so **a building block at most, no account; go on to look 2.**
 
-**Understood.** There may be something, but it is not the picture of a push that lifts every paper: the middle paper hardly leads, and two small bonds with leads above 10% and with no fault to be seen in their prices ([search for faults](../notes/cross_asset-r12_look1_faults.txt)) make about 0.09 of the 0.30. Without them the headline would lie under the first line. The figure is 1.4 errors from zero, and the cost of 0.27% takes nearly all of it. The older papers did not fall, so the lead is not made by PFF selling them.
+**Understood.** There may be something, but it is not the picture of a push that lifts every paper: the middle paper hardly leads, and about a third of the lead hangs on a few papers with no fault to be seen in their prices ([search for faults](../notes/cross_asset-r12_look1_faults.txt)). Without them the headline would lie under the first line. The figure is 1.4 errors from zero, and the cost of 0.27% takes nearly all of it. The older papers did not fall, so the lead is not made by PFF selling them.
 
 ## 14. Look 2: bought against waiting, settled before it was taken
 
