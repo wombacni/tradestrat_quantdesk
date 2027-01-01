@@ -2,15 +2,19 @@
 
 ## Resume here
 
-Round `events_flow-r10` (1 Jan 2027) is finished and handed in, stage `result_review`: **DEAD** (t -0.22 on 162 new weeks, 1.645 asked; double cost below zero too). Closed for good by the charter. Nothing runs, no member is active.
-- Page `rounds/events_flow-r10.md`, draft entry `entries/ef_deposit_rank.yaml`, card `ideas/ef_deposit_rank.yaml` (tested), request `data_requests/ef_eth_flows_weeks.yaml` (loaded), notes `notes/events_flow-r10_*`, programs `scripts/research/center/events_flow/r10_*.py`, `check_r10.py`, data in the store `ext/ef_eth_flows_weeks/`.
-- Known fault, not mended on purpose: `r05_flows.block` gives a contract shared by two tickers to the later one (MATIC and five others were never ranked). Mend it before any new use of the transfers (data sheet `ef_eth_flows.md`).
-- Next: the head's verdict and the entry into the knowledge base.
+Round `events_flow-r11` (1 Jan 2027), stage `ideas_review`: payment days of Japanese importers and the Tokyo fixing of 9:55. **Waits for the head's answer on card `ef_gotobi_fix`. No return of a payment day has been computed by anybody.** Nothing runs, no member is active.
+- Page `rounds/events_flow-r11.md`; the plan that counts is its section "The skeptic on the plan, and the plan as it now stands" (six lines). Card `ideas/ef_gotobi_fix.yaml`, request `data_requests/ef_fx_minutes.yaml` (loaded: USDJPY, EURUSD, GBPUSD, 2000 to 2021), data sheet `next-level/data/ef_fx_minutes.md`, skeptic `notes/events_flow-r11_skeptic_plan.md`.
+- Programs in `scripts/research/center/events_flow/`: `r11_calendar.py`, `r11_bars.py` (clock mended), `r11_clock.py`, `r11_check.py`, `r11_yardstick.py`, `r11_cases.py`, `r11_bill.py`, `r11_look.py` (tried on invented prices only; refuses to run without `--approved`), tests `r11_test.py`.
+- After a yes: set the stage to `testing`, run `r11_look.py --approved` once (years to 2014), a row in `trials.csv`, results on the page. Lines hold: `rc-skeptic` and `rc-checker`, then ask the head for the read of 2015 to 2021. One line missed: dropped, entry `entries/ef_gotobi_fix.yaml`, hand in.
+- After a no: card `rejected` with the head's sentence, close.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, 12:30 UTC, lead: load complete, clock of all three pairs checked and mended for 2019 on, handed in at the ideas gate.
+- 1 Jan 2027, 12:18 UTC, lead: files checked, cases, chances, bill and card written; skeptic on the plan back, four musts worked in; program written and tried on invented prices.
+- 1 Jan 2027, 12:05 UTC, lead: round 11 opened, memory searched, five sources read, page with calendar, windows, cost and lines written before any price, terms read, load started.
 - 1 Jan 2027, lead: checker back (same verdict, one fault in the contract join, confirmed), results, entry, card, data sheet written; handed in.
 - 1 Jan 2027, 11:39 UTC, lead: load stopped by the clock at 162 weeks, counts and new chances written, the one look taken: DEAD; checker called.
 - 1 Jan 2027, 00:06 UTC, lead: round 10 opened, memory searched, 172 weeks drawn, request written, load started, wrapper, tests, chances and page written; waits for the commit.
