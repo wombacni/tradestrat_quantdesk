@@ -1,0 +1,9 @@
+Written 1 January 2027 after the load stopped, before the run. 162 weeks loaded, 96 from September 2022; chance of each line, and of all five
+drawn from the old blocks 0 [ 3.4 60.  31.3 47.9 49.   3.3]
+drawn from the old blocks 0.5 [19.  78.8 65.  74.5 78.3 18.1]
+drawn from the old blocks 1.0 [54.9 91.  90.5 91.9 95.2 52.7]
+drawn from the old blocks 1.5 [88.2 97.2 99.2 98.8 99.6 86.5]
+bell-shaped 0 [ 5.  61.1 32.2 50.6 50.1  4.6]
+bell-shaped 0.5 [22.9 79.2 65.6 75.2 79.  21.6]
+bell-shaped 1.0 [54.8 91.1 90.2 91.4 94.6 52.8]
+bell-shaped 1.5 [83.9 97.  98.6 98.  99.3 82.3]

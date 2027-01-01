@@ -5,6 +5,7 @@ Changelog page, and `history/metrics.csv` records how results change run by run.
 
 ## Unreleased
 
+- **Coins that many holders send to an exchange (1 Jan 2027):** the idea had looked good on 24 weeks. On 162 further weeks of 2021 to 2024 nobody had read for it, it made 1% a year, two points less than T-bills, with a largest loss of 42%. Closed for good.
 - **Which strategies have won with real money? (1 Jan 2027)** 1,969 special US funds, closed ones counted, sorted into 29 kinds by name and each compared with a mix of plain funds that swings as much. From 2004 to 2021 no kind beat its mix reliably; on average they trailed by one to two points a year. A lead under about 3.6 points could not have been seen for the middle kind.
 - **Gold and currencies that trade on at the weekend (1 Jan 2027):** on a coin exchange the euro, the lira or gold are traded against a dollar coin while the real market rests. We measured the gaps of 259 weekends from 2020 to 2024. In three of twelve pairs the large ones are more than twice what a trade costs; we had asked for four. Closed before a rule was tested.
 - **Coins with the same owners (1 Jan 2027):** who loses on one coin may have to sell the others. From single transfers of 2021 to 2024 we drew a map of which coins share owners. It holds for more than a year, but it mostly shows themes such as gaming or meme coins, and the owners we can see move too little money to push a price by more than trading costs. Closed before any price was read.

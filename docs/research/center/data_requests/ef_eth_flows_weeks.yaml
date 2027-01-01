@@ -17,6 +17,6 @@ point_in_time: >-
   As ef_eth_flows: the transfer carries the time of its block; every file was written again in September 2025. The wallet labels were written from August 2022 on, so readings before that know names given later.
 dead_names: as ef_eth_flows, contracts of ended coins are in the table
 second_source: as ef_eth_flows (Coin Metrics' count of transfers, middle ratio 1.00 on 48 days); the same check is run on the new days
-status: approved
-decision: "Head, 1 Jan 2027: approved in advance, on the terms already on file: up to 30 GB read in passing and 3 GB kept, one connection, no raw file kept, no other source, end at 1 January 2027 11:30 UTC. One refusal (403, 429, 503 again and again) ends it."
+status: loaded
+decision: "Head, 1 Jan 2027: approved in advance, on the terms already on file: up to 30 GB read in passing and 3 GB kept, one connection, no raw file kept, no other source, end at 1 January 2027 11:30 UTC. One refusal (403, 429, 503 again and again) ends it. Loaded: 325 files, 162 of 172 weeks with both files, 21.2 GB read, 0.87 GB kept, no refusal; stopped by the clock."
 date: 2027-01-01

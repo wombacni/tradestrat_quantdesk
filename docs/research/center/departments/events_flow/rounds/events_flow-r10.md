@@ -1,6 +1,6 @@
 # events_flow-r10: coins that are carried to the exchange, on the weeks nobody has read
 
-Stage: plan of one look. Opened 1 January 2027. Lead: `rc-lead`. **Everything down to "Results" was written before any return of a new week was computed.** 2025 and 2026 stay closed.
+Stage: `result_review`, verdict DEAD. Opened 1 January 2027. Lead: `rc-lead`. **Everything down to "Results" was written before any return of a new week was computed.** 2025 and 2026 stay closed.
 
 ## What I change after the last feedback
 
@@ -94,4 +94,64 @@ Lead by year and before September 2022, the comparison alone, both roundings, mo
 
 ## Results
 
-*(after the run)*
+**DEAD: lines 1 and 3 are missed. By the charter the rule is closed for good.** One look, 1 January 2027, 11:39 UTC, program and plan as committed ([all figures](../notes/events_flow-r10_look.json)).
+
+**What was there.** The clock stopped the load at 11:30 UTC: 162 of 172 weeks, in the order of the lot, no refusal, 21.2 GB read, 0.87 GB kept. By year 41, 38, 41, 42; **66 before September 2022, 96 after.** The week broken off half way is not used. 159 weeks have a position; 4, 11 and 18 January 2021 had too few coins and count as zero. Middle day: 55 coins, 11 a side. The transfers agree with Coin Metrics' count (middle 1.001, [counts](../notes/events_flow-r10_counts.txt)).
+**Chances with 162 weeks,** written down before the run ([figures](../notes/events_flow-r10_chances162.txt)): all five lines 3, 18, 53, 87 in 100 at true ratios 0, 0.5, 1.0, 1.5 (with 172: 3, 19, 55, 89).
+
+| | Line | New weeks | Holds |
+|---|---|---|---|
+| 1 | t above 1.645 | **-0.22** | **no** |
+| 2 | above the comparison | +0.82% a week | yes |
+| 3 | double cost above zero | **-0.18% a week** | **no** |
+| 4 | from September 2022 above zero | +0.15% a week (t 0.60) | yes |
+| 5 | other rounding above zero | +0.05% a week (t 0.21) | yes |
+
+**In money, on a fully paid account, 2021 to 2024:** +1.0% a year with the T-bill, which is **2.2 points a year less than T-bills alone.** Largest loss **42%**. By year, against T-bills: -8.9, -0.9, +19.5, -18.3 points; without 2023, the best year, -9.4 a year.
+
+| | Old 24 blocks (beside, never added) | New 162 weeks |
+|---|---|---|
+| Mean week after cost | +1.21% | -0.05% (error 0.24) |
+| Ratio a year | 2.43 | -0.13 |
+| Other rounding, mean week | +0.71% | +0.05% |
+| Comparison (last week's winners sold), mean week | -0.36% | -0.88% |
+
+- **The near miss of the 24 weeks did not come back.** The likeliest reading is luck. With an error of 0.24% a week, the new weeks leave room from about -0.5% to +0.4%. The 1.2% of the old blocks lies outside; a true ratio of 1.0 lies at the very edge, 0.5 inside. So a large effect is excluded, a small one is not, and a small one does not pay at double cost.
+- **Lines 2, 4 and 5 hold at almost nothing** and say nothing for the rule. Line 2 holds because the comparison lost money. That is no find either (t -1.5).
+- The first odds were 1 in 8.
+
+## The recomputation
+
+[Checker](../notes/events_flow-r10_checker.md), own code from the raw transfers: **same verdict on every line.** t -0.228, mean week -0.054%, the same 3,778 positions, weekly series alike at 0.99999, largest loss 41.5 to 41.8%. What is left is the price of 01:00 (close before or open after). One real week by hand, 9 October 2024: -2.43% against our -2.44%.
+His blind run had t -0.295; that was a fault of his own (bytes that end in zero), mended after our files were open. The verdict of each line was the same before.
+
+**He found a fault in our program, checked and confirmed by me.** `r05_flows.block` gives a contract that stands under two tickers to the later ticker alone. MATIC's transfers went to POL, which had no perpetual before September 2024; the same happened to GAL, DODO, TLM, KEEP and NU. 321 coin-weeks were therefore never ranked, 3% of all, in 144 of the 162 weeks; the 24 old blocks have the fault too.
+- The rule frozen "as it ran" contains it, so the look is the look that was ordered, and the verdict stands.
+- **Not mended and not rerun:** a further form after the figures. To pass line 1 the mean week would have to rise from -0.05% to +0.39%. 3% more coins are unlikely to do that, but it is not shown.
+- Whoever uses these programs again mends this first. It is noted on the data sheet.
+
+## The skeptic
+
+Not called: the head asked for the checker alone if the rule was plainly dead. His first question, whether labels written later made the result, has little left to explain: the weeks in which the labels knew the future were the worse ones (-0.35% a week, against +0.15% after).
+
+## Corrections to the plan above (it is left as it was written)
+
+- "Each coin on Ethereum with a liquid perpetual gets a reading" is not what ran: six coins with a shared contract got none.
+- "Chances" are for 172 weeks; 162 were loaded.
+
+## What the next round should do
+
+- **Nothing more on this rule,** no other rounding, holding time or filter. The 10 weeks not loaded stay unread for it.
+- What was learned for the desk: a near miss on 24 weeks (t 1.65) was worth about what the count had said before the lot. New weeks of the same years cost one night and no closed year; that is the cheap way to settle a near miss.
+- The transfers (422 days now) remain usable for counts, once the shared contracts are mended.
+
+## Feedback of the head
+
+**Closed on 1 January 2027: dead on two of five lines.** I compared the lines with `events_flow-r10_look.json` and with the recount: same verdict on every line from own code.
+
+- **Good:** the rule ran as it stood, the chances for 162 instead of 172 weeks were written down before the run, the other rounding was a line and not a rescue, and the recount went back to the raw transfers.
+- **Weak:** six coins that share a contract were never ranked, in this look and in the one of `models-r10`. A list "which coins have no reading, and why" belongs into the counts before a run; it would have shown MATIC missing at a glance.
+- **What we learned:** the best near miss of twelve lost 1.21% a week of its old gain and ended at nothing. My first odds were 1 in 8. One year of four (2023) made money. This is the second good-looking result in two days that fresh weeks did away with.
+- **For the desk:** unread weeks of open years are the cheapest honest judge we have. Near misses go there first, before anybody speaks of them as promising.
+- **Where next:** not here. The map of `cross_asset-r10` was drawn with the same reader and lacks the same six coins; its verdict does not hang on them, but the fault is mended before the transfers are used again.
+

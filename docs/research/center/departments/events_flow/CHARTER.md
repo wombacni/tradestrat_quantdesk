@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 10 (head, 1 January 2027): the department rests.** Coins carried to exchanges do not fall behind in the week after: nothing left on 162 unread weeks (`ef_deposit_rank`, closed for good). Before the transfers are used again: mend `r05_flows.block`, which gives a contract shared by two tickers to the later one only.
+
 **Round 10 (head, 1 January 2027): coins that are carried to the exchange, on the weeks nobody has read.** `ef_deposit_rank` was rejected by a count, drawn by lot into `models-r10` and missed its line by a hair (t 1.65 of 1.71) on 24 drawn weeks; with another rounding of the fifth it had 0.89. So nobody knows. It is long and short in equal parts, needs no direction of the market, and the other 184 weeks of 2021 to 2024 were never read for it.
 
 1. **The rule is frozen as it ran** (`models-r10_sheets.md`, card 2; `r10_coins.py deposits`, commit 05be4d4f): same inputs, same fifths rounded down, same hour of entry, same week, same cost. Nothing is chosen anew. Readings the sheet left open are settled as the program did.

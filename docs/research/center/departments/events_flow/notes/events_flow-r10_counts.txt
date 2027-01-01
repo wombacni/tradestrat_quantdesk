@@ -1,0 +1,14 @@
+weeks with both files: 162 | load ended: the clock, 11:30 UTC, in the order of the lot
+weeks without any deposit row: 0
+days with a book by year: {2021: 38, 2022: 38, 2023: 41, 2024: 42}
+blocks: 162
+blocks with a position: 159
+coins ranked a day, least, middle, most: [29, 55.0, 124]
+positions: 3778
+positions a side a day, middle: 11.0
+share of coin-days with a gap in an input: 0.004168361122407482
+dropped and noted: {'coin-days with a gap in an input': 41, 'coin-days with three senders': 9836, 'days with fewer than five a side': 3, 'contracts ending inside the week': 4}
+cost a side, bp: 6.6
+first day d: 2021-01-25
+last day d: 2024-12-23
+0. Completeness: transfers here over Coin Metrics' count, 28 coins, middle 1.001 | by day, middle over coins: least {'2021-08-31': 1.0, '2021-09-08': 1.0, '2021-09-28': 1.0} | by coin, middle: {'1inch': 1.0, 'uni': 1.0, 'srm': 1.0, 'snx': 1.0, 'snt': 1.0, 'ren': 1.0, 'qnt': 1.0, 'powr': 1.0, 'perp': 1.0, 'omg': 1.0, 'mkr': 1.0, 'yfi': 1.0, 'mana': 1.0, 'link': 1.0, 'ldo': 1.0, 'ftt': 1.0, 'cvc': 1.0, 'comp': 1.0, 'bat': 1.0, 'alpha': 1.0, 'aave': 1.0, 'zrx': 1.0, 'lpt': 1.01, 'uma': 1.02, 'bal': 1.05, 'crv': 1.08, 'sushi': 1.12, 'ant': 3.53}

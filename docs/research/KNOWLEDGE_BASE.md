@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 92 | 4 |
+| Pre-registered follow-up tests | 93 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **335** | **5** |
+| **All entries** | **336** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -432,7 +432,7 @@ Counts:
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
 | Diversified premia books |  | 4 |  |  |  |  | 4 |
 | Combining strategies | 2 |  | 7 | 2 | 1 |  | 12 |
-| Long and short premia across assets |  | 4 | 4 |  | 1 |  | 9 |
+| Long and short premia across assets |  | 4 | 5 |  | 1 |  | 10 |
 | Carry |  |  | 5 |  | 3 |  | 8 |
 | Stock selection on fundamentals and published signals |  | 7 | 8 | 1 | 21 |  | 37 |
 | Closed-end funds and event trades |  | 1 |  | 1 | 1 |  | 3 |
@@ -731,6 +731,7 @@ Considered and never tested: Stacked book (index exposure through futures or a 2
 | `cr_fall_goes_on` | Shorting a coin after a deep fall, against five coins like it | pre-registered test | 0.74 [-0.13, 1.68] Sharpe ratio of the main form on 2022 to 2024 after costs (90% interval of the mean over the deviation) | Stopped in development: one of seven conditions fixed beforehand failed, 2024 alone above zero. Refutes the s… | the sample cannot decide |
 | `cr_new_perp_short` | Shorting a coin in the week after its first perpetual, against the ten most traded coins | pre-registered test | 0.05 [-1.37, 1.47] Sharpe ratio of the account in the read, after costs (95% interval); the claim itself is +0.14% a case, 95% interval -5.3 to +5.5% | NOT SHOWN by the frozen plan; Tier C. More than 5.0% a case before costs is excluded, the 3.9% assumed is unl… | the sample cannot decide |
 | `ca_shared_owners` | Map - coins that share their owners, and whether losses elsewhere could push a coin | exploratory | 0.60 rank correlation of the links of one month with those of the next, size and age of the coins taken out (0.20 asked; no return) | The map is real, the rule was not tested. By a bill the push is smaller than the cost, so the planned check o… | costs take it |
+| `ef_deposit_rank` | Do coins fall behind in the week after many holders have sent them to an exchange? | exploratory | -0.05 [-0.52, 0.42] mean week after cost on the 162 new weeks, % of the account (range 95%) | Dead by lines fixed before the load, closed for good. An effect of the size seen on the old weeks is excluded… | no edge before costs |
 
 Considered and never tested: Country-only composite (value + momentum + yield, 19 country ETFs) (`idea_x1_04`: reject).
 

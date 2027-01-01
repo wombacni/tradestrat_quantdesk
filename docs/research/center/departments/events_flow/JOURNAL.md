@@ -2,16 +2,17 @@
 
 ## Resume here
 
-Round `events_flow-r10` (1 Jan 2027), the frozen rule `ef_deposit_rank` on 172 unread weeks: plan handed to the head, **waits for his commit. No return of a new week has been computed; nobody may run `r10_look.py run` before the commit.**
-- Page `rounds/events_flow-r10.md`, request `data_requests/ef_eth_flows_weeks.yaml` (approved), weeks `notes/events_flow-r10_weeks.csv`, chances `notes/events_flow-r10_chances.txt`, programs `scripts/research/center/events_flow/r10_load.py`, `r10_look.py`, `test_r10_look.py`.
-- The load runs in the background into the store, `ext/ef_eth_flows_weeks/` (`ledger.jsonl`, `days/`), log in the scratch folder `ef10/load.log`. It ends by itself at 11:30 UTC. If it broke off without a refusal: `cd scripts/research/center/events_flow; python r10_load.py load` goes on.
-- Next: when the load is over, `r10_look.py build` (counts only); after the commit `r10_look.py run` once; then one rc-checker (own code), one rc-skeptic (first question: do labels written later make this?); results on the page, entry, card, report.
-- All heavy work stops at 11:30 UTC on 1 January.
+Round `events_flow-r10` (1 Jan 2027) is finished and handed in, stage `result_review`: **DEAD** (t -0.22 on 162 new weeks, 1.645 asked; double cost below zero too). Closed for good by the charter. Nothing runs, no member is active.
+- Page `rounds/events_flow-r10.md`, draft entry `entries/ef_deposit_rank.yaml`, card `ideas/ef_deposit_rank.yaml` (tested), request `data_requests/ef_eth_flows_weeks.yaml` (loaded), notes `notes/events_flow-r10_*`, programs `scripts/research/center/events_flow/r10_*.py`, `check_r10.py`, data in the store `ext/ef_eth_flows_weeks/`.
+- Known fault, not mended on purpose: `r05_flows.block` gives a contract shared by two tickers to the later one (MATIC and five others were never ranked). Mend it before any new use of the transfers (data sheet `ef_eth_flows.md`).
+- Next: the head's verdict and the entry into the knowledge base.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: checker back (same verdict, one fault in the contract join, confirmed), results, entry, card, data sheet written; handed in.
+- 1 Jan 2027, 11:39 UTC, lead: load stopped by the clock at 162 weeks, counts and new chances written, the one look taken: DEAD; checker called.
 - 1 Jan 2027, 00:06 UTC, lead: round 10 opened, memory searched, 172 weeks drawn, request written, load started, wrapper, tests, chances and page written; waits for the commit.
 - 31 Dec 2026, 23:10 UTC, lead: checker and skeptic back, results, corrections, entry, card and log written; handed in.
 - 31 Dec 2026, 22:50 UTC, lead: committed by the head (`6e8f240e`), one fit made: DEAD; checker and skeptic called.

@@ -493,8 +493,12 @@ rounds:
   closed: '2026-12-31T23:50:02+00:00'
 - id: events_flow-r10
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2026-12-31T23:59:00+00:00'
+  outcome: useful_negative
+  feedback: 'Coins that many holders had just sent to an exchange did not fall behind: on 162 unread weeks of 2021
+    to 2024 t -0.22 where 1.645 was asked, 1% a year, largest loss 42%; dead on two of five lines, closed for good.'
+  closed: '2027-01-01T11:53:39+00:00'
 - id: cross_asset-r10
   department: cross_asset
   stage: closed
