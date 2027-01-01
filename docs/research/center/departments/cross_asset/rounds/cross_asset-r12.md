@@ -431,7 +431,7 @@ Closed by the head on 2 January 2027; the half left alone stays unread. A fresh 
 **His verdict, literally: "The groundwork was deep, the looks were hurried. Closing without an account is right, and the unread half should stay unread; but the round's first candidate, from the listing to two weeks after the funds have bought, was never looked at in the years in which it can be traded."**
 
 **A fair chance? In part.**
-- **The first candidate was not looked at whole.** The order, the card and section 8 speak of the time to ten sessions after the index day. Look 1 ends on the index day, and look A went on only in the S&P years. I stopped there because those days would prove nothing about the cause (section 5), and forgot that they belong to the money. **My omission.** What speaks against it is indirect: sessions 5 to 20 gave -0.01% over all years (look B).
+- **The first candidate was not looked at whole** (made good afterwards: look 7, section 25, missed). The order, the card and section 8 speak of the time to ten sessions after the index day. Look 1 ends on the index day, and look A went on only in the S&P years. I stopped there because those days would prove nothing about the cause (section 5), and forgot that they belong to the money. **My omission.** What speaks against it is indirect: sessions 5 to 20 gave -0.01% over all years (look B).
 - **Link 5 was never looked at;** I had written "no" in section 19. The conditions (C) and the yardstick of the same issuer, called "needed" in section 6, were not used either.
 - **Look 6 is "not decided", not "dropped":** papers above 25.50 came out 2.2 points a year ahead (error 2.3), but the sign hangs on four months, and a true lag of 4 points would have been seen only half of the time. No trade follows.
 - **Look 5: right to close, partly for another reason.** 2.1 errors on 13 blocks is just short of the usual bar (2.18), and it is one of some 25 numbers. My "each paper alike is what an account holds" was wrong: an account of twenty places lies between the two weightings.
@@ -440,7 +440,7 @@ Closed by the head on 2 January 2027; the half left alone stays unread. A fresh 
 
 Six sentences of the page that said too much are mended: in sections 17, 19, 21, 22 and 23.
 
-**What a believer would still try** (his odds): the first candidate whole, ICE years, learning half, session 1 to ten sessions after the index day, 0.48% before cost and two errors asked (1 in 8; to hold in the other half too 1 in 25); look 5 for sessions 125 to 250 (1 in 8; as an account 1 in 50); new against old papers of the same issuer (1 in 10, few cases). Three of the 30 looks are unused. None was taken after the head's word to close.
+**What a believer would still try** (his odds): the first candidate whole, ICE years, learning half, session 1 to ten sessions after the index day, 0.48% before cost and two errors asked (1 in 8; to hold in the other half too 1 in 25); look 5 for sessions 125 to 250 (1 in 8; as an account 1 in 50); new against old papers of the same issuer (1 in 10, few cases). Of these the head opened the first one afterwards, as look 7 (section 25); the other two were not taken. Looks used in the end: 28 of 30.
 
 **For a stranger who one day wants the unread half** (371 new papers, `r12_halves.csv`; `learning()` never hands them out):
 1. Only the leads of new papers are unread. Volume, cost, index days, payments and who was taken were counted on both halves, and PFF's own years are known.
@@ -463,3 +463,21 @@ Six sentences of the page that said too much are mended: in sections 17, 19, 21,
 - **Beside it, no looks:** the ten sessions after the index day alone, without the best index day, without the three largest cases (and without the three smallest as well), the papers' own return.
 - **Known before:** look 1 (+0.32% to the index day, the same papers) and look B (sessions 5 to 20 over all years, -0.01%). So the first part of this window is no news, and only its second part is.
 - **Order that can be checked:** [`r12_look7.py`](../../../../../../scripts/research/center/cross_asset/r12_look7.py) runs only when it is given a commit that holds this very program, and only once.
+
+### What came out (taken once, 23:51 UTC, program of commit 9cc561fa; [figures](../notes/cross_asset-r12_look7.txt))
+
+**+0.19% a case before cost, error 0.27, 13 index days; each paper alike +0.36%, error 0.30. Missed by all three parts of the line.** The ten sessions after the index day alone brought -0.08% (error 0.21), and without the best index day +0.08% is left.
+
+**Understood.** Waiting two weeks longer adds nothing that can be seen to look 1: after the funds have bought, the new papers move like the older ones, within an error of 0.2%. What is left of the lead is smaller than one purchase and sale (0.27%). **The first candidate is closed as a trade for the ICE years; that is no proof that nothing is there:** a true 0.48% would have met the line in 24 of 60 invented worlds only.
+
+The round closes here. 28 of 30 looks; no account; the half left alone unread.
+
+## Feedback of the head
+
+**Closed on 2 January 2027: a day everybody knows pays nobody.**
+
+- **Very good:** the funds' buying day was found in volume and holdings without one return, dates and cause agree, and the buyer is named. Two faults that would each have made a find out of nothing (older papers without payments, a lot with its borders on the list days) were mended before the first look, a third (payments of short-lived papers) was named and every look taken again. The line missed by a hair of its own wording (look 5) was not moved.
+- **What we know now:** to the index day +0.32% a paper (error 0.22), to ten sessions after it +0.19% (0.27), one purchase and sale 0.27%. New papers do not fall behind as new closed-end funds do. Whether papers above their call price are dear is not decided.
+- **Weak, and partly mine:** I ordered time between the looks and then let several run in one go: five in two and a half minutes, three in three. The first candidate was not looked at whole until the outside reader said so. From now on a plan and its result are two commits, and I open looks one by one.
+- **Single papers:** a list of ten cases without names lay ready for the public repository and was stopped by the automatic check before it got there. The handbook has the rule now.
+- **Left unread for a better question:** 371 new papers and half of the older issuers. Section 24 tells a stranger how to use them.

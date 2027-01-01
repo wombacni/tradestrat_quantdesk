@@ -598,5 +598,10 @@ rounds:
   closed: '2027-01-01T22:43:34+00:00'
 - id: cross_asset-r12
   department: cross_asset
-  stage: result_review
+  stage: closed
   started: '2027-01-01T22:47:34+00:00'
+  outcome: useful_negative
+  feedback: 'Index funds buy new 25-dollar papers on a day known beforehand, 22 usual days of trade at once, and
+    the price hardly shows it: +0.32% a paper to that day, +0.19% to ten sessions after, one purchase and sale 0.27%;
+    closed as a trade, 371 papers kept unread.'
+  closed: '2027-01-01T23:52:01+00:00'

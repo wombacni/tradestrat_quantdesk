@@ -2,12 +2,10 @@
 
 ## Resume here
 
-**Look 7, step 1 done (2 January 2027): plan on the page, section 25; program `r12_look7.py`; count and trial in `notes/cross_asset-r12_look7_before.txt`. No return read. Waits for the head's commit and his word.**
-Step 2 after his word: `r12_look7.py run <scratch ca12> <his commit>`, once; figures to `notes/cross_asset-r12_look7.txt`; result on the page, row in `trials.csv` (28 of 30), entry, card. Then the round closes whatever comes out.
-
 **`cross_asset-r12`, closed by the head on 2 January 2027, handed in for his feedback. Nothing runs.**
-Result: the index funds buy a new 25-dollar paper on a day known beforehand; the lead up to it is +0.32% a case before cost, about the cost. No account, no read of the half left alone. Page `rounds/cross_asset-r12.md` (section 24: outside reader, and the lines for a stranger who wants the unread half); draft entry `entries/ca_paper_life.yaml`; card at `tested`; code `r12_*.py`, `check_r12.py`, `skeptic_r12.py`; 27 of 30 looks.
-**For the head:** entry into the knowledge base; feedback; his word on one omission of the lead: the first candidate to ten sessions AFTER the index day, years since November 2019, learning half, was never looked at (section 24). One look would settle it; not taken, since the round was closed.
+Result: the index funds buy a new 25-dollar paper on a day known beforehand; the lead up to it is +0.32% a case before cost, about the cost. No account, no read of the half left alone. Page `rounds/cross_asset-r12.md` (section 24: outside reader, and the lines for a stranger who wants the unread half); draft entry `entries/ca_paper_life.yaml`; card at `tested`; code `r12_*.py`, `check_r12.py`, `skeptic_r12.py`; 28 of 30 looks.
+**Look 7, the last (plan committed first, 9cc561fa):** session 1 to ten sessions after the index day, +0.19% a case (error 0.27), line of 0.48% missed: the first candidate is closed as a trade, no proof that nothing is there.
+**For the head:** entry into the knowledge base, feedback, close.
 **Never:** look 5, the busy first day or look 6 again on the same papers; any row about a single paper in the repository, also without its name.
 **Lesson (head):** three looks in three minutes again, after five in two and a half. In the next long round the head opens the looks one by one himself. A plan and its result need two commits, or their order cannot be shown.
 
@@ -94,6 +92,7 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027 (1 Jan, 23:51 UTC), lead of round 12: look 7 run once, missed; page, entry, card, journal in line; handed in. Next: head closes.
 - 2 Jan 2027, lead of round 12: closed by the head; outside reader heard, sentences mended, entry, card, journal. Next: head's feedback.
 - 2 Jan 2027 (1 Jan, 23:39 to 23:42 UTC), lead of round 12: looks 4, 5, 6 taken and written down; 4 and 6 dropped, 5 stands thinly. Next: recount of 5, report.
 - 2 Jan 2027, lead of round 12: checker agrees and finds lost payments; mended, looks again, no word changes; page to section 19; handed in. Next: head.

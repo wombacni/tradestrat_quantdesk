@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 104 | 4 |
+| Pre-registered follow-up tests | 105 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 79 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **348** | **5** |
+| **All entries** | **349** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -427,7 +427,7 @@ Counts:
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 6 | 9 |  | 5 |  | 20 |
-| Calendar and flow effects |  | 8 | 12 |  | 13 |  | 33 |
+| Calendar and flow effects |  | 8 | 13 |  | 13 |  | 34 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
@@ -644,6 +644,7 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `ef_gotobi_fix_now` | The dollar before the Tokyo fixing on Japanese payment days, 2022 to October 2026: first… | pre-registered test | 44 of 199 asked days of 2023 have no price, 10 would have been allowed. 2022, 2024, 2025 and 2026 passed every check; the clock of the files is right… | No word, neither for nor against the rule. The plan is ended by its own terms; a new plan needs a new freeze… | data or market access missing |
 | `ef_gotobi_fix` | Does the dollar rise against the yen into the Tokyo fixing on the days on which Japanese… | exploratory | 5.50 [2.90, 8.10] move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%); 3.0 were asked | Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sou… | faded after the first sample |
 | `ef_gotobi_fix_now2` | The dollar before the Tokyo fixing on Japanese payment days since 2022: the unchanged rul… | pre-registered test | 1.15 [-3.00, 5.30] move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%) | WEAKER by the frozen plan: no depot, no other form. Nearly all of the gain is gone since 2022. That it is dea… | faded after the first sample |
+| `ca_paper_life` | The life of a 25-dollar paper: buy a new preferred share or small bond before the index f… | exploratory | 0.32 [-0.12, 0.76] lead over older papers in % a case, close of session 1 to the index day, before cost; range of two errors | Workshop on half of the papers, exploratory, no tier. Selling to the index funds is closed: by the line writt… | costs take it |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 

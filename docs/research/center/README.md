@@ -105,6 +105,7 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
    - **Before a round is closed without a find,** somebody who had no part in it reads the page with one question: was this given a fair chance, and what would a believer still try? His answer stands on the page.
    - **One or two rounds a day for the whole center, not seven.** A round may take two days. What stays fast: a breaking question that needs no more than a count, when its "no" is beyond doubt.
    - **Three sums before the foundation is finished** (`models-r12`): how many dollars the idea binds for one dollar at work, and what it must then bring to beat T-bills by 4 points; how often it trades and what that costs a year; how many positions of what size a private account would hold. Funding, rewards and fees received are returns: lot and lock come before they are read.
+   - **Plan and result of a look are two commits, and the head opens the looks one by one** (`cross_asset-r12`: eight looks in two bursts of three minutes, although time between them was ordered). The program refuses to run without the commit that holds it (`r12_look7.py` is the model).
    - **Three notes on every card, before the first figure** (`cross_asset-r11`): the first odds, the number of sources read in full, the links of the chain looked at one by one. After some 30 new reads they will show whether slower work holds better.
    What does not change: the later parts stay closed, looks are counted, a good picture of the workshop proves nothing.
 

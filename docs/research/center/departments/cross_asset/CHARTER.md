@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 12 (head, 2 January 2027): the department rests.** Index funds buy new 25-dollar papers on a day known beforehand and the price hardly shows it (`ca_paper_life`). Half of the papers stays unread. The ground itself is well prepared (payments mended, spread and volume by age known); what it lacks is a reason worth half a per cent a case.
+
 **Round 12 (head, night to 2 January 2027): the life of a 25-dollar paper. A long round** (handbook, section 4, point 8; until the evening of 3 January, longer if it is worth it). US companies sell preferred shares and small bonds (exchange-traded debt) of 25 dollars to private holders. Every such paper has fixed stations: sold by the banks, listed some days later, taken up by the index funds on a set date, paying each quarter, callable after about five years, called or not, struck off. At each station somebody must trade whatever the price.
 
 1. **The question.** At which station does a paper earn more than older papers like it, or less, and who pays? First candidate: **from the listing to the first weeks after the index funds have bought.** The banks and quick buyers want to be rid of the new issue at about 25 dollars, the index funds buy it only on their date. This is a question, not a finding: I found no study of it.
