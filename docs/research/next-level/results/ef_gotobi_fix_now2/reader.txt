@@ -1,0 +1,112 @@
+minute files equal to the pinned ones: 14 of 14
+  tick file USDJPY_T_202302.zip 0fe1a6da2044ca60bed4a94f9c92f96bd59abb21d130597feb70918d645b14d1
+  tick file USDJPY_T_202303.zip 8380bcfd2253c6cc664f49566fe3ae4c1a090f25833394f48e44cc5c496057ad
+  tick file USDJPY_T_202304.zip 8ae9381641c0acd1eb0d2ce81a47d2f97fbe9276eec70329c0cbb72c965c013b
+  tick file USDJPY_T_202305.zip ea9dfb81fbbeccc8d802f12c512a2a00a09dac9679fa738dc1a10e7078da407a
+  tick file USDJPY_T_202306.zip 7adcccc243ac12adcef673dd2dedf7e99b5a754748c591c9ada0f65fc9d225b7
+  tick file USDJPY_T_202307.zip 3dce984d01d51dfbdeb854e27be4e617b0de561c4d662bc931ac3b35af075dee
+  tick file USDJPY_T_202410.zip bafc83858a9e4294f37930c48279a21c232f9197cde80345e23d528a7e67f7ae
+note: 355 doubled minutes, the last kept
+ticks against bars (month, common minutes, share close, share low, share both, minutes built):
+  202302: 25606 common, 1.00000, 1.00000, 1.00000; 0 built
+  202303: 22987 common, 1.00000, 1.00000, 1.00000; 0 built
+  202304: 19952 common, 1.00000, 1.00000, 1.00000; 0 built
+  202305: 23229 common, 1.00000, 1.00000, 1.00000; 0 built
+  202306: 22033 common, 1.00000, 1.00000, 1.00000; 0 built
+  202307: 22213 common, 1.00000, 1.00000, 1.00000; 0 built
+  202410: 32065 common, 1.00000, 1.00000, 1.00000; 0 built
+  clock 2022: london; middle gap by season {between 0.87, summer 0.45, winter 0.43}; by month {1 0.57, 2 0.44, 3 0.99, 4 0.54, 5 0.55, 6 0.62, 7 0.73, 8 0.44, 9 0.28, 10 0.27, 11 0.32, 12 0.29}; 250/250 noons
+  clock 2023: london; middle gap by season {between 0.26, summer 0.28, winter 0.21}; by month {1 0.15, 2 0.23, 3 0.34, 4 0.26, 5 0.36, 6 0.25, 7 0.29, 8 0.27, 9 0.20, 10 0.27, 11 0.20, 12 0.35}; 191/249 noons
+  clock 2024: london; middle gap by season {between 0.20, summer 0.26, winter 0.20}; by month {1 0.14, 2 0.20, 3 0.27, 4 0.13, 5 0.26, 6 0.13, 7 0.35, 8 0.24, 9 0.28, 10 0.30, 11 0.23, 12 0.20}; 250/251 noons
+  clock 2025: london; middle gap by season {between 0.26, summer 0.28, winter 0.20}; by month {1 0.19, 2 0.19, 3 0.40, 4 0.28, 5 0.28, 6 0.31, 7 0.27, 8 0.34, 9 0.14, 10 0.33, 11 0.32, 12 0.23}; 250/250 noons
+  clock 2026: london; middle gap by season {between 0.19, summer 0.19, winter 0.29}; by month {1 0.26, 2 0.32, 3 0.16, 4 0.19, 5 0.16, 6 0.12, 7 0.15, 8 0.25, 9 0.19, 10 0.25}; 209/209 noons
+false jumps: turned back 1 ; at 2:59 or 9:54 0 ; of these within one minute 0
+asked: payment 298, other 666
+  2022: without a price 0/63 payment, 0/135 other; all 0.00%; apart +0.00 points
+  2023: without a price 9/60 payment, 35/139 other; all 22.11%; apart -10.18 points
+  2024: without a price 0/61 payment, 4/142 other; all 1.97%; apart -2.82 points
+  2025: without a price 0/62 payment, 1/138 other; all 0.50%; apart -0.72 points
+  2026: without a price 0/52 payment, 0/112 other; all 0.00%; apart +0.00 points
+  whole period apart -2.99 points
+count checks missed (whole): [('without', 2023), ('alike', 2023), ('alike', 'all')]
+left out 2023-03-01 to 2023-07-31; all checks once more on the days left
+  2022: without a price 0/63 payment, 0/135 other; all 0.00%; apart +0.00 points
+  2023: without a price 0/35 payment, 2/81 other; all 1.72%; apart -2.47 points
+  2024: without a price 0/61 payment, 4/142 other; all 1.97%; apart -2.82 points
+  2025: without a price 0/62 payment, 1/138 other; all 0.50%; apart -0.72 points
+  2026: without a price 0/52 payment, 0/112 other; all 0.00%; apart +0.00 points
+  whole period apart -1.15 points
+WAY: THE BRANCH; days with a price: payment 273, other 601
+marked windows among asked days: 14, payment days 8
+
+== figures ==
+Without March to July 2023, for which the source has no complete prices; payment days missing since February 2023: 25 of 230 (of them without a price outside the span: 0)
+DECIDING: payment 273 days, others 601
+  a extra 1.1476 (error 2.1399, 0.536 errors) -> missed
+  b payment days 1.7430 a trade (others 0.6421) -> missed
+  c from Feb 2023: 205 payment, 455 other; extra 0.7052 (error 2.3324), payment 0.5305 -> missed
+  word: WEAKER
+without the marked windows (beside): payment 265 days, others 595
+  a extra 1.9802 (error 2.0629, 0.960 errors) -> missed
+  b payment days 1.8304 a trade (others 0.4302) -> missed
+  c from Feb 2023: 199 payment, 450 other; extra 1.8170 (error 2.1229), payment 0.6683 -> missed
+  word: WEAKER
+with the days of the span that have a price (16 payment, 25 other), beside: payment 289 days, others 626
+  a extra 0.9753 (error 2.1087, 0.462 errors) -> missed
+  b payment days 1.7737 a trade (others 0.6230) -> missed
+  c from Feb 2023: 221 payment, 480 other; extra 0.4088 (error 2.3019), payment 0.6585 -> missed
+  word: WEAKER
+28 July 2023 alone: payment=True, move -3.155, lowest -54.860
+payment days in the marked windows (move, lowest inside):
+  2022-09-22: 12.473, -57.714
+  2022-10-25: 2.551, -30.528
+  2024-04-30: 46.275, -33.497
+  2024-05-02: -104.262, -299.226
+  2024-07-12: 14.472, -67.034
+  2026-04-30: 3.745, -8.180
+  2026-05-01: 36.487, -11.254
+  2026-07-30: -20.964, -35.169
+extra by year (payment n, other n, extra, error, payment mean, other mean):
+  2022: 63, 135, 1.407, 4.924, 5.922, 4.351
+  2023: 35, 79, 2.271, 5.982, -0.627, -5.524
+  2024: 61, 138, 1.345, 4.145, -0.074, -0.004
+  2025: 62, 137, 3.147, 4.348, 0.705, -0.284
+  2026: 52, 112, -2.538, 4.887, 1.644, 2.449
+weekdays 1259 (2022-01-04 to 2026-10-30), years of 261: 4.8238
+bills by year, % : {2022: 2.025, 2023: 5.071, 2024: 4.97, 2025: 4.065, 2026: 3.775}
+payment days, cost 1.3: 0.2507% a year, 273 trades, largest loss 3.0695% finished, 3.9752% inside the night
+   by year (sum %, a year %, trades): {2022: (2.912, 2.934, 63), 2023: (-0.674, -0.677, 35), 2024: (-0.838, -0.835, 61), 2025: (-0.369, -0.369, 62), 2026: (0.179, 0.215, 52)}
+payment days, cost 2.6: -0.4850% a year, 273 trades, largest loss 4.8793% finished, 4.9979% inside the night
+   by year (sum %, a year %, trades): {2022: (2.093, 2.109, 63), 2023: (-1.129, -1.134, 35), 2024: (-1.631, -1.625, 61), 2025: (-1.175, -1.175, 62), 2026: (-0.497, -0.598, 52)}
+every Tuesday to Friday, cost 1.3: -0.5690% a year, 874 trades, largest loss 15.1027% finished, 16.1549% inside the night
+   by year (sum %, a year %, trades): {2022: (7.031, 7.085, 198), 2023: (-6.065, -6.088, 114), 2024: (-2.637, -2.627, 199), 2025: (-2.539, -2.539, 199), 2026: (1.466, 1.763, 164)}
+every Tuesday to Friday, cost 2.6: -2.9244% a year, 874 trades, largest loss 22.1558% finished, 22.4458% inside the night
+   by year (sum %, a year %, trades): {2022: (4.457, 4.491, 198), 2023: (-7.547, -7.576, 114), 2024: (-5.224, -5.204, 199), 2025: (-5.126, -5.126, 199), 2026: (-0.666, -0.801, 164)}
+  2022-Oct 2026, desk count (idle earns bills), cost 1.3: ratio -0.3689; every Tue-Fri -0.9491; gain beyond 0.1282% a year
+  2022-Oct 2026, desk count (idle earns bills), cost 2.6: ratio -0.8047; every Tue-Fri -1.6115; gain beyond -0.0760% a year
+  2022-Oct 2026, idle earns nothing, cost 1.3: ratio -2.3161; every Tue-Fri -1.3283; gain beyond -2.7258% a year
+  2022-Oct 2026, idle earns nothing, cost 2.6: ratio -2.7541; every Tue-Fri -1.9926; gain beyond -2.9275% a year
+
+earlier spans for P2 to P4
+note: 180 doubled minutes, the last kept
+  2015-Oct 2026, desk count (idle earns bills), cost 1.3: ratio 0.6965; every Tue-Fri -0.4623; gain beyond 1.6049% a year
+  2015-Oct 2026, desk count (idle earns bills), cost 2.6: ratio 0.2611; every Tue-Fri -1.2042; gain beyond 1.5231% a year
+  2015-Oct 2026, idle earns nothing, cost 1.3: ratio -0.2740; every Tue-Fri -0.6613; gain beyond 0.1343% a year
+  2015-Oct 2026, idle earns nothing, cost 2.6: ratio -0.7111; every Tue-Fri -1.4039; gain beyond 0.0571% a year
+  2000-2014 check: payment 849, others 1950, extra 5.496 (1.327), payment 7.049
+  2000-2014, desk count (idle earns bills), cost 1.3: ratio 1.3641; every Tue-Fri 0.3908; gain beyond 2.3779% a year
+  2000-2014, desk count (idle earns bills), cost 2.6: ratio 1.0216; every Tue-Fri -0.2864; gain beyond 2.4849% a year
+  2000-2014, idle earns nothing, cost 1.3: ratio 0.7232; every Tue-Fri 0.2578; gain beyond 1.2020% a year
+  2000-2014, idle earns nothing, cost 2.6: ratio 0.3791; every Tue-Fri -0.4192; gain beyond 1.3154% a year
+P lines, desk count (this one decides)
+  word STILL ALIVE: no
+  P2 yes: 1.3641 in 2000-2014, 0.6965 in 2015-Oct 2026 (0.511 of it)
+  P3 no: 0.6965 at 1.3, 0.2611 at 2.6
+  P4 yes: 2000-2014 gain 2.3779, ratio 1.3641 against 0.3908; 2015-2026 gain 1.6049, ratio 0.6965 against -0.4623
+  P5 no: ratio -0.3689 against -0.9491, gain 0.1282
+P lines, idle money earns nothing
+  word STILL ALIVE: no
+  P2 no: 0.7232 in 2000-2014, -0.2740 in 2015-Oct 2026 (-0.379 of it)
+  P3 no: -0.2740 at 1.3, -0.7111 at 2.6
+  P4 yes: 2000-2014 gain 1.2020, ratio 0.7232 against 0.2578; 2015-2026 gain 0.1343, ratio -0.2740 against -0.6613
+  P5 no: ratio -2.3161 against -1.3283, gain -2.7258

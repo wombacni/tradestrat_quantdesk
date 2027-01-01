@@ -203,7 +203,19 @@ export const NOTES = {
       "Full result: docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md.",
     ],
     why: "Importers have to buy dollars on fixed days at whatever price the bank sets, and everybody knows the days beforehand.",
-    risks: "The gain is small, about 2 to 3% a year. It was published in January 2023 and may have been traded away since. When the Japanese state sells dollars, a single morning can cost a year's gain.",
+    risks: "It worked until 2021. From 2022 to October 2026 hardly anything was left. When the Japanese state sells dollars, a single morning can cost a year's gain.",
+  },
+  ef_gotobi_fix_now2: {
+    summary: "The same rule on the years since 2022: dollars bought for yen in the early morning of the days on which Japanese firms pay, sold when the banks set the day's price.",
+    steps: [
+      "Payment days are the 5th, 10th, 15th, 20th, 25th and 30th; if that is no working day in Japan, the working day before.",
+      "From Tuesday to Friday, dollars are bought at 3:00 Tokyo time with one fixed stake, fully paid, and sold at 9:55.",
+      "On all other days the money earns the T-bill rate.",
+      "March to July 2023 are left out, because the price source has holes there.",
+      "Full result: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md.",
+    ],
+    why: "Importers have to buy dollars on fixed days at whatever price the bank sets. What everybody knows can also be traded away, and the pattern was published in January 2023.",
+    risks: "It made 0.25% a year after costs, less than T-bills, and its trades lost money in each year from 2023 to 2025.",
   },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",

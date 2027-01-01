@@ -1,5 +1,7 @@
 # The dollar before the Tokyo fixing on payment days: it held from 2015 to 2021
 
+> **What came later (added 1 January 2027):** on 2022 to October 2026 hardly anything was left, 0.25% a year: [`ef_gotobi_fix_now2`](../ef_gotobi_fix_now2/RESULT.md). What follows was written before that was known.
+
 **In seven years that this desk had not read, the rule made 2.9% a year on a fully paid account after a cost of 1.0, and 2.7% at the cost measured afterwards (1.3). Every year was above zero; the largest loss was 2.7%, falls inside the night included.** The word fixed beforehand is **held on the later years**. The sources had read 2015 to 2020, so it is not proven. Whether it still lives after its publication in January 2023 is not known: 2022 and later are closed.
 
 **In plain words.** Japanese firms pay their bills on the 5th, 10th, 15th, 20th, 25th and 30th. Who buys dollars for yen at 3 o'clock in the morning of such a day, Tokyo time, and sells them at 9:55, when the banks set the day's price, gained about 0.06% each time, before costs. It is a small, steady part for a mixture, about 61 nights a year, and no way to beat the market. Sizes below are in hundredths of a per cent.

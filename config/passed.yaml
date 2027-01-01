@@ -126,5 +126,5 @@ not_passed:
     source: docs/research/next-level/results/ndx_leaders/RESULT.md
   ef_gotobi_fix_later:
     missed: [P5]
-    why: "Kept back: the further years of the same market, 2022 to October 2026, are unread. A first attempt ended without a result because the price files have holes."
-    source: docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md
+    why: "On the further years of the same market, 2022 to October 2026, it earned 0.25% a year, less than T-bills."
+    source: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md

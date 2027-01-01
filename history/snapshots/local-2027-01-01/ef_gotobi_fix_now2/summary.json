@@ -1,0 +1,67 @@
+{
+ "id": "ef_gotobi_fix_now2",
+ "name": "Dollar before the Tokyo fixing on Japanese payment days, since 2022",
+ "verdict": "inconclusive",
+ "verdict_text": "The overnight dollar trade on Japanese payment days worked until 2021. Since 2022 it made 0.25% a year after costs, less than T-bills, and it lost money in each year from 2023 to 2025. The 95% range is above zero, but its return beyond the market is not significant (t below 2), and the later years do not confirm it.",
+ "metric": "sharpe",
+ "point": 1.3764783210763778,
+ "lo": 0.726409509184194,
+ "hi": 2.0728834091765926,
+ "double_cost": 0.9465091218563095,
+ "deflated_sharpe": 0.9975387821730056,
+ "n_trials": 5,
+ "period": [
+  "2015-01-05",
+  "2021-12-30"
+ ],
+ "source": "ext/ef_fx_minutes_now and ext/ef_fx_ticks_2023, bid quotes of HistData.com, origin unknown",
+ "run_date": "2027-01-01",
+ "universe": "currencies, US dollar against Japanese yen",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "March to July 2023 are left out whole because the source lacks every second night hour there; the account holds T-bills in these months.",
+  "Idle money earns the bill rate, on payment days nothing. If it earned nothing at all, the later ratio would be -2.32.",
+  "Costs are the measured 1.3 hundredths of a per cent a trade; the spread since 2022 was not measured."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": 1.3764783210763778,
+ "total_sharpe": 1.840264511197613,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "calendar",
+ "result_doc": "docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md",
+ "holdout": {
+  "period": [
+   "2022-01-04",
+   "2026-10-30"
+  ],
+  "point": -0.3690186205790486,
+  "lo": -1.2122504980401747,
+  "hi": 0.4587519919438527,
+  "double_cost": -0.8048444537650197,
+  "excess_sharpe": -0.3690186205790486,
+  "total_sharpe": 2.09912909303431,
+  "alpha_ann": null,
+  "alpha_t": null,
+  "beta": null,
+  "read_count": 1
+ },
+ "audit": {
+  "date": "2027-01-01",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: 0.25% a year since 2022, less than T-bills, and a loss in each year from 2023 to 2025."
+ }
+}

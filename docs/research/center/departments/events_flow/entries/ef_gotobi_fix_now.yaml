@@ -24,7 +24,7 @@ result: >-
 verdict: No word, neither for nor against the rule. The plan is ended by its own terms; a new plan needs a new freeze and says that it is the second attempt.
 failure_class: not_testable
 trials: 0
-reopen_if: The missing days are filled from the same source's quotes by a rule fixed beforehand.
+reopen_if: Done the same day under ef_gotobi_fix_now2.
 notes: No strategy record, because there is no result.
 no_record: The read was stopped by a file check before any return; there is nothing to record.
 sources:

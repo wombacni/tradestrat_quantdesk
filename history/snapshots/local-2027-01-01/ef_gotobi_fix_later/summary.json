@@ -2,7 +2,7 @@
  "id": "ef_gotobi_fix_later",
  "name": "Dollar before the Tokyo fixing on Japanese payment days",
  "verdict": "inconclusive",
- "verdict_text": "Buying dollars overnight before the days on which Japanese firms pay made about 2.7% a year after costs from 2015 to 2021, with a largest loss of 2.7%. Whether it still works since 2022 is not yet known. The 95% range is above zero, but its return beyond the market is not significant (t below 2).",
+ "verdict_text": "Buying dollars overnight before the days on which Japanese firms pay made about 2.7% a year after costs from 2015 to 2021, with a largest loss of 2.7%. Since 2022 hardly anything is left of it. The 95% range is above zero, but its return beyond the market is not significant (t below 2).",
  "metric": "sharpe",
  "point": 0.8018067864297855,
  "lo": 0.315422893293627,
@@ -18,13 +18,13 @@
  "run_date": "2027-01-01",
  "universe": "currencies, US dollar against Japanese yen",
  "benchmark": null,
- "stage": "research",
+ "stage": "retired",
  "lag": 1,
  "caveats": [
   "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
   "The idle money is credited no interest, as the frozen plan asked; if it earned the bill rate all day the ratios would be 1.62 and 1.58.",
   "Costs are those of the plan, 1.0 hundredths of a per cent a trade. Measured afterwards: 1.0 to 1.3 from 2014 on, 2.5 and more before, so the earlier years look better than they were.",
-  "Published in January 2023. 2022 and later are unread: a first attempt was stopped by a check of the price files.",
+  "Published in January 2023. On 2022 to October 2026 hardly anything was left: see ef_gotobi_fix_now2.",
   "Why it works is not shown: the gain arises before 9:00, not in the last hour before the fixing."
  ],
  "sharpe_basis": "excess",
@@ -61,8 +61,8 @@
  },
  "audit": {
   "date": "2027-01-01",
-  "verdict": "hold",
+  "verdict": "retire",
   "by": "lead",
-  "reason": "Lead's advice after the test, not the audit's: it held on 2015 to 2021 and is small. Nothing is started before 2022 to 2026 are read."
+  "reason": "Lead's advice after the test, not the audit's: it held on 2015 to 2021, but hardly anything was left from 2022 to October 2026."
  }
 }

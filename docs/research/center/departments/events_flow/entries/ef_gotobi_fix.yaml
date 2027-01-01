@@ -14,8 +14,7 @@ reason: Importers must buy that day at their bank's price of 9:55, whatever it i
 data: ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown
 data_read:
 - USDJPY, EURUSD, GBPUSD, one-minute bars | 2000-06-01 to 2014-12-31 | one look with six lines fixed and committed before
-- 'loaded, only clock and level checked: the same pairs | 2015-01-01 to 2021-12-31 | no return read'
-- 'not loaded: 2022 to 2026 | - | closed'
+- 'USDJPY from 2015 on was read under ef_gotobi_fix_later and ef_gotobi_fix_now2'
 locked_read: none
 benchmark: other Japanese working days of the same weekday and year; beside it buying every Tuesday to Friday
 headline:
@@ -24,7 +23,7 @@ headline:
   lo: 2.9
   hi: 8.1
 plain: >-
-  From 2000 to 2014 the dollar rose against the yen overnight when Japanese importers had to pay: 3.6% a year after today's costs, largest loss 3%. Later years must show whether it lasted; about 1% is likelier.
+  From 2000 to 2014 the dollar rose against the yen overnight when Japanese importers had to pay: 3.6% a year after today's costs. It held until 2021; since 2022 hardly anything is left.
 result: >-
   849 payment days against 1,950 others: extra 5.5 bp (error 1.33, t 4.14), payment days 7.05 bp; 3.2 bp to 2007 and 7.7 after; 5.2 without the states' sale of yen on 18 March 2011; 1.4 and 1.6 against euro and pound. All six lines hold. June 2000 to July 2010, unread by any source for this window: 4.55 bp (error 1.67).
   Fully paid, 1.0 bp a round trip: 3.6% a year, largest loss 3.3% on finished trades, two losing years of fifteen; 2.9% with the higher costs of the time (assumed). Buying every Tuesday to Friday made 3.5% at the same cost and 1.6% against 3.0% at double cost. A second person with own code finds the same figures.
@@ -33,7 +32,7 @@ verdict: >-
 failure_class: none
 trials: 4
 reopen_if: >-
-  The head orders the one read of 2015 to 2021 with the three lines on the round page. No other hour of purchase, no other calendar and no split on 2000 to 2014.
+  Read on 2015 to 2021 (ef_gotobi_fix_later, held) and on 2022 to October 2026 (ef_gotobi_fix_now2, weaker). No other hour of purchase, no other calendar and no split on these years.
 notes: >-
   The site says its files keep Eastern Standard Time without daylight saving; they keep New York time with it, from 2019 on changed on Europe's dates (proved against the Federal Reserve's noon rate). Prices are bids: the spread at 3:00 is the cost, and no source for it at that hour was found.
   The sources had read August 2010 to 2020. Trials: windows A (decides), B, C and month ends; the skeptic's 52 figures are checks. Chance to pass lines 1 to 4, written before: 84 in 100 at the published size, 26 at half of it, 0.4 without an effect.

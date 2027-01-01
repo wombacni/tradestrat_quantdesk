@@ -1,0 +1,21 @@
+{
+ "command": "python scripts/research_record.py ef_gotobi_fix_now2",
+ "data_source": "ext/ef_fx_minutes_now and ext/ef_fx_ticks_2023, bid quotes of HistData.com, origin unknown",
+ "run_date": "2027-01-01",
+ "universe": "currencies, US dollar against Japanese yen",
+ "candidate": "ef_gotobi_fix_now2",
+ "known_biases": [
+  "March to July 2023 are left out whole because the source lacks every second night hour there; the account holds T-bills in these months.",
+  "Idle money earns the bill rate, on payment days nothing. If it earned nothing at all, the later ratio would be -2.32.",
+  "Costs are the measured 1.3 hundredths of a per cent a trade; the spread since 2022 was not measured."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/ef_gotobi_fix_now2.md",
+ "result": "docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

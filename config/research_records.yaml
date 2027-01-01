@@ -136,8 +136,19 @@ records:
     caveats:
       - "The idle money is credited no interest, as the frozen plan asked; if it earned the bill rate all day the ratios would be 1.62 and 1.58."
       - "Costs are those of the plan, 1.0 hundredths of a per cent a trade. Measured afterwards: 1.0 to 1.3 from 2014 on, 2.5 and more before, so the earlier years look better than they were."
-      - "Published in January 2023. 2022 and later are unread: a first attempt was stopped by a check of the price files."
+      - "Published in January 2023. On 2022 to October 2026 hardly anything was left: see ef_gotobi_fix_now2."
       - "Why it works is not shown: the gain arises before 9:00, not in the last hour before the fixing."
+  ef_gotobi_fix_now2:
+    name: "Dollar before the Tokyo fixing on Japanese payment days, since 2022"
+    files: [center/events_flow/r11_now2/record.parquet]
+    split: ["2015-01-01", "2021-12-31", "2022-01-01", "2026-10-30"]
+    check: [1.38, -0.37]
+    benchmark: null
+    run: local-2027-01-01
+    caveats:
+      - "March to July 2023 are left out whole because the source lacks every second night hour there; the account holds T-bills in these months."
+      - "Idle money earns the bill rate, on payment days nothing. If it earned nothing at all, the later ratio would be -2.32."
+      - "Costs are the measured 1.3 hundredths of a per cent a trade; the spread since 2022 was not measured."
   ef_gap_auction:
     name: "Orders in the opening auction against an overnight move"
     files: [center/ef_gap_auction/daily_plan.csv]

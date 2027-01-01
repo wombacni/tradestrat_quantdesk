@@ -1,0 +1,47 @@
+id: ef_gotobi_fix_now2
+title: 'The dollar before the Tokyo fixing on Japanese payment days since 2022: the unchanged rule on the years around and after its publication'
+family: calendar
+group: followups
+status: preregistered
+asset_class: currencies, US dollar against Japanese yen
+horizon: seven hours, about 60 nights a year
+period: 2022-01-01 to 2026-10-31, without March to July 2023
+tested_on: '2027-01-01'
+idea: The unchanged rule of ef_gotobi_fix_later on the years nobody here had read, with its publication in January 2023 inside them.
+idea_source: ef_gotobi_fix_later; second attempt after ef_gotobi_fix_now was stopped by a file check
+reason: As ef_gotobi_fix_later. What is known to everybody may be traded away.
+data: ext/ef_fx_minutes_now and ext/ef_fx_ticks_2023, bid quotes of HistData.com, origin unknown
+data_read:
+- USDJPY, one-minute bars | 2022-01-01 to 2026-10-31 | the one frozen read, March to July 2023 left out whole because of holes in the source
+- USDJPY, one-minute bars | 2015-01-01 to 2021-12-31 | read before, shown beside at the measured cost
+locked_read: 2022-01-01 to 2026-10-31, once, 1 January 2027 (locked_reads.csv)
+benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday; three-month bills
+headline:
+  metric: move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%)
+  value: 1.15
+  lo: -3.0
+  hi: 5.3
+plain: >-
+  The overnight dollar trade on Japanese payment days worked until 2021. Since 2022 it made 0.25% a year after costs, less than T-bills, and its trades lost money in each year from 2023 to 2025.
+result: >-
+  273 payment days against 601 others: extra 1.15 bp (error 2.14), payment days 1.74 bp before a cost of 1.3; since February 2023 0.70 and 0.53. All three lines missed, in two programs. Fully paid 0.25% a year, largest loss 4.0% with falls inside the night; all of the gain is of 2022.
+  Ratio above bills -0.37. Without the 14 windows at the state's sales of dollars 1.98 and 1.83: same word.
+verdict: >-
+  WEAKER by the frozen plan: no depot, no other form. Nearly all of the gain is gone since 2022. That it is dead is not shown, half the old size lies within one error.
+failure_class: decay
+trials: 5
+reopen_if: >-
+  Only days from November 2026 on, watched with the unchanged rule. No other hour, pair, calendar, filter or stop on 2000 to October 2026.
+notes: >-
+  The source lacks about every second night hour from the end of February to the end of July 2023, in the minute and the tick files alike; the days of March to July were left out by a branch fixed before any price was seen. Publication, a large interest gap and the sales of dollars by the Japanese state fall into the same years, so the cause of the fading is not known.
+sources:
+- docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md
+- docs/research/next-level/results/ef_gotobi_fix_now2/READER.md
+- docs/research/next-level/results/ef_gotobi_fix_now2/read.txt
+- docs/research/next-level/prereg/ef_gotobi_fix_now2.md
+- docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+links:
+  code: scripts/research/center/events_flow/r11_now2.py
+  prereg: docs/research/next-level/prereg/ef_gotobi_fix_now2.md
+  result: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md
+  config: config/research/ef_gotobi_fix_now2.yaml

@@ -302,3 +302,17 @@ No page, size or file of the source for 2022 or later was opened.
 ## The head's order for the second and last attempt (1 January 2027, before any price of 2022 or later)
 
 Plan [`ef_gotobi_fix_now2`](../../../../next-level/prereg/ef_gotobi_fix_now2.md), read and accepted as it stands, with the branch I ordered and with its sentence that the branch is not wholly free of favour: it gives up to two points back where the trade is weak. 28 July 2023 stays left out with the span and is shown alone; the dates were mine and I do not trim them now that somebody has remembered what happened that day. The read is made by an `rc-checker` who had no part in the round nor in the two reads before. There is no third attempt.
+
+**The read was made the same day, once: WEAKER.** By the branch, 273 payment days: extra 1.15 (error 2.14), payment days 1.74; since February 2023 0.70 and 0.53. All three lines missed, in two programs. 0.25% a year at the measured cost, all of it from 2022. [`RESULT.md`](../../../../next-level/results/ef_gotobi_fix_now2/RESULT.md).
+
+## Feedback of the head
+
+**Closed on 1 January 2027: a real pattern that has nearly gone.** It is the first rule of this center that passed a look, an attack and a frozen read on later years, and it died on the next ones.
+
+- **Very good:** the clock. The source's own word about it was wrong, and the whole round would have been noise. The cost measured on ticks before the last years were opened. Every outcome worded before it was known. The own warning that the ticks would not fill the holes.
+- **Good:** the file check that stopped the first attempt. It cost an hour and kept a year with holes, just the one of the publication, out of a verdict.
+- **Weak:** the check should have been tried on the times of the bars before the first freeze; that needs no price. And the page's "nothing is doubled" was wrong, 355 minutes are.
+- **The first odds were 1 in 12** that a small account earns something worth having. After two good reads the lead stood at 1 in 3 and I hoped for more. The first odds were the better ones, as with the low bids.
+- **What we know now:** a published pattern with a known date and no wall around it does not wait for us. Ask of the next one: what keeps others from taking it?
+- **Where next:** not here. The unchanged rule may be looked at again on days to come, not before the end of 2028, and only if somebody asks.
+

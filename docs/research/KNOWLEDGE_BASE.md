@@ -25,12 +25,12 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | Research records, corrected 22 Dec 2026 | 31 | 0 |
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
-| Pre-registered follow-up tests | 95 | 4 |
+| Pre-registered follow-up tests | 97 | 4 |
 | Exploratory checks of the audit and the review (hypotheses, not findings) | 78 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **338** | **5** |
+| **All entries** | **340** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -54,15 +54,15 @@ dead. The entries say which.
 Main reason each finished test did not pass (records and pre-registered tests; one reason each, a judgement):
 
 <!-- KB:failures -->
-| Why it did not pass (main reason) | Tests, of 132 |
+| Why it did not pass (main reason) | Tests, of 133 |
 |---|---|
 | a simpler rule does as well (`no_better_than_simpler`) | 31 |
 | no edge before costs (`no_gross_edge`) | 23 |
 | the return is the benchmark's (`benchmark_beta`) | 18 |
 | the sample cannot decide (`low_power`) | 15 |
 | not a failure (measurement or open) (`none`) | 13 |
+| faded after the first sample (`decay`) | 10 |
 | costs take it (`costs`) | 9 |
-| faded after the first sample (`decay`) | 9 |
 | needed a price nobody could trade at (`untradable_fill`) | 7 |
 | rests on a data or cost assumption (`data_or_cost_assumption`) | 4 |
 | chosen with hindsight (`selection`) | 2 |
@@ -427,7 +427,7 @@ Counts:
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
 | Sessions: overnight, last half hour, intraday momentum |  | 5 | 8 |  | 5 |  | 18 |
-| Calendar and flow effects |  | 7 | 11 |  | 13 |  | 31 |
+| Calendar and flow effects |  | 8 | 12 |  | 13 |  | 33 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
 | Risk rules: stops, volatility sizing, leverage |  | 2 | 1 | 1 | 4 |  | 8 |
@@ -638,8 +638,10 @@ Considered and never tested: Overnight versus intraday part of the reversal (ove
 | `ma_week_a_year_ago` | Shares that fell in the same week a year ago, bought and sold at the close, held five ses… | exploratory | -7.60 [-15.60, 0.40] lead over like shares in five sessions before costs, bp, both spans together | Dropped, all five conditions fixed before the look missed. Not of the size once seen; half of that size is ex… | chosen with hindsight |
 | `cr_funding_minute` | Coin perpetuals in the minutes in which shorts pay a large funding rate: hold through the… | exploratory | 86.00 [79.00, 94.00] share of the payment that the price gives back between 5 minutes before and 1 minute after, percent (range 5 to 95%) | Dropped, both forms. Form 1 missed five of six rules fixed beforehand: the price gives back too much to pay t… | costs take it |
 | `ca_pay_day` | High dividend shares held for the one day on which the dividend is paid out and reinvested | exploratory | -0.40 [-12.80, 12.10] lead over like shares on the pay day after costs, bp a case (range 5 to 95%, errors by day) | Dropped: all six rules fixed beforehand were missed. For this group more than 12 bp after cost (15 with days… | no edge before costs |
-| `ef_gotobi_fix_later` | The dollar before the Tokyo fixing on the days on which Japanese importers pay: the uncha… | pre-registered test | 5.67 [2.80, 8.50] move on payment days less other days in 2015 to 2021, 3:00 to 9:55, bp a trade (range 95%) | HELD ON THE LATER YEARS by the frozen plan; the sources had read 2015 to 2020, so not proven. A small part fo… | not a failure (measurement or open) |
+| `ef_gotobi_fix_later` | The dollar before the Tokyo fixing on the days on which Japanese importers pay: the uncha… | pre-registered test | 5.67 [2.80, 8.50] move on payment days less other days in 2015 to 2021, 3:00 to 9:55, bp a trade (range 95%) | HELD ON THE LATER YEARS by the frozen plan; the sources had read 2015 to 2020, so not proven. It did not last… | not a failure (measurement or open) |
 | `ef_gotobi_fix_now` | The dollar before the Tokyo fixing on Japanese payment days, 2022 to October 2026: first… | pre-registered test | 44 of 199 asked days of 2023 have no price, 10 would have been allowed. 2022, 2024, 2025 and 2026 passed every check; the clock of the files is right… | No word, neither for nor against the rule. The plan is ended by its own terms; a new plan needs a new freeze… | data or market access missing |
+| `ef_gotobi_fix` | Does the dollar rise against the yen into the Tokyo fixing on the days on which Japanese… | exploratory | 5.50 [2.90, 8.10] move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%); 3.0 were asked | Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sou… | not a failure (measurement or open) |
+| `ef_gotobi_fix_now2` | The dollar before the Tokyo fixing on Japanese payment days since 2022: the unchanged rul… | pre-registered test | 1.15 [-3.00, 5.30] move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%) | WEAKER by the frozen plan: no depot, no other form. Nearly all of the gain is gone since 2022. That it is dea… | faded after the first sample |
 
 Considered and never tested: Long equity index ETF around month-end (and the settlement-clock variant) (`idea_t07`: reject); Cross-sectional same-calendar-month seasonality across asset classes and countr… (`idea_t20`: reserve); Short duration before note/bond auctions, long after (`idea_t10`: reject); Rank S&P 500 stocks by their return in the same calendar month in past years (`idea_t19`: reject); (extra) End-of-month return predicts next month's S&P 500 (flow reversal) (`idea_a18`: reserve); Equities November-April, bills May-October (`idea_t17`: reject); Long SPY from the close before a scheduled FOMC day to the announcement (`idea_t11`: reject); Hold equity (and/or duration) on scheduled macro news days (`idea_t12`: reject); January, day-of-week, dividend month (`idea_t21`: reject); Long large caps in the week of the monthly option expiry (incl. triple witching… (`idea_t14`: reject); Hold the market on the day before exchange holidays (`idea_t18`: reject); Hold equities in even weeks of the FOMC cycle (`idea_t13`: reject); Market-wide dividend-payment price pressure (something extra) (`idea_w4_14`: reject).
 
