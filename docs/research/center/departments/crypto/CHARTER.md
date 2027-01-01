@@ -11,6 +11,19 @@
 
 ## Current direction
 
+**Round 12 (head, 1 January 2027, late afternoon): who bought the rise?** Never asked between coins: `tug of war`, `asian hours`, `clientele`, `overnight coins` bring no entry; `co12` asked it of Bitcoin alone, as a trend rule, and dropped it. The book on American demand reads a price gap between two exchanges, not the hour.
+
+1. **The chain.** A coin trades round the clock, its buyers sleep. What a coin gained last week can be split by the hours in which it was gained: Asia awake, Europe awake, America awake. Two coins with the same gain may have been bought by different people: one group hurries after what has risen, the other stays. In US shares the split into day and night tells more about the following weeks than the whole return (Lou, Polk, Skouras; to be read). Payer: the group that arrives last.
+2. **The wall:** many small stakes in coins that carry no large money, as in the confirmed week ranking. Say on the page whether it counts heads or money, and whether it still stands.
+3. **One signal, one sign, chosen from the chain and the papers before any return:** the part of the past week's (or four weeks') gain made in one group's hours less the part made in the others', freed of the whole gain itself. Hours fixed by the clock of the exchanges and of daylight saving, not by looking at returns. No search over hours.
+4. **Form:** coin perpetuals of `crypto_base`, ended contracts in, share contracts and stable coins out; long the best fifth, short the worst, half the money each, fully paid, held a week, entered a day or an hour after the signal is known (say which, and why it can be done). Cost 15 bp in and out, upper end of the measurement beside it, funding paid and received.
+5. **The comparisons that hurt:** the whole past gain alone; the book on American demand; the eight signals of the confirmed ranking (is this one of them in another coat? answer this first, by the link between the signals, without a return); the same split with the hours shifted by lot.
+6. **The cheapest breaking question first:** is the split a lasting trait of a coin or noise, and is it linked to who trades (share of a day's dollars by hour)? If the split of one week says nothing about that of the next beyond the whole gain, there are no groups to speak of, and the round ends.
+7. **Years:** 2021 and 2022 first, 2023 and 2024 unchanged; 2025 and 2026 closed, and scarce: six rules have read them. What passes here is watched on days to come before it is believed.
+8. **First odds, before anything is counted: 1 in 12.**
+
+*Economy:* the lead and one skeptic on the plan; a checker only if the look passes.
+
 **After round 11 (head, 1 January 2027): the department rests.** Weekend gaps of gold and currencies against USDT are mostly smaller than twice the cost (`cr_weekend_twins`, three pairs of four needed); two open exchanges differ hardly more at weekends than in the week.
 
 **Round 11 (head, 1 January 2027, late morning): twins that go on trading while the real market is shut.** Never asked here: `paxg`, `tokenised gold`, `fiat`, `lira`, `tether`, `closed market` bring no entry (`co21` is a mix of Bitcoin and gold, `co36` and `co03` are weekends of coins themselves, `cross_asset-r03` weekends of share contracts, resting until July 2027).
