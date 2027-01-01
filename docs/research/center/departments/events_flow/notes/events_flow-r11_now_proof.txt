@@ -1,0 +1,19 @@
+2015 to 2021 again; the lines of this plan do not apply to them
+WORD: STILL ALIVE
+lines: a True, b True, c True
+all: {'payment days': 427, 'left out': 0, 'extra': 5.67, 'error': 1.45, 't': 3.91, 'payment mean': 5.73, 'payment error': 1.09}
+for line c: {'payment days': 427, 'left out': 0, 'extra': 5.67, 'error': 1.45, 't': 3.91, 'payment mean': 5.73, 'payment error': 1.09}
+extra by year: {2015: 4.56, 2016: 10.61, 2017: 2.9, 2018: 6.84, 2019: 2.86, 2020: 9.33, 2021: 2.54}
+payment days: 427 trades, mean 5.73
+   after 1.3, per cent of a fully paid account: {'a year': 2.7, 'largest loss, finished trades': 1.54, 'largest loss, inside the night': 2.69, 'by year': {2015: 2.11, 2016: 5.23, 2017: 3.16, 2018: 2.81, 2019: 1.4, 2020: 1.94, 2021: 2.25}}
+   after 2.6, per cent of a fully paid account: {'a year': 1.91, 'largest loss, finished trades': 1.74, 'largest loss, inside the night': 2.7, 'by year': {2015: 1.3, 2016: 4.44, 2017: 2.37, 2018: 2.02, 2019: 0.61, 2020: 1.14, 2021: 1.47}}
+every Tuesday to Friday: 1385 trades, mean 1.48
+   after 1.3, per cent of a fully paid account: {'a year': 0.35, 'largest loss, finished trades': 6.77, 'largest loss, inside the night': 6.89, 'by year': {2015: 0.77, 2016: -2.1, 2017: 3.56, 2018: -1.55, 2019: -0.75, 2020: -2.36, 2021: 4.9}}
+   after 2.6, per cent of a fully paid account: {'a year': -2.22, 'largest loss, finished trades': 19.3, 'largest loss, inside the night': 19.4, 'by year': {2015: -1.79, 2016: -4.66, 2017: 0.96, 2018: -4.17, 2019: -3.33, 2020: -4.91, 2021: 2.35}}
+three-month bills by year: {2015: 0.05, 2016: 0.32, 2017: 0.93, 2018: 1.94, 2019: 2.06, 2020: 0.35, 2021: 0.05}
+these years, cost once: ratio above bills 1.38 by the desk's rule, 1.02 if idle money earns nothing; yardstick -0.09; gain beyond it 2.51% a year
+these years, cost twice: ratio above bills 0.95 by the desk's rule, 0.59 if idle money earns nothing; yardstick -0.90; gain beyond it 2.55% a year
+2015 to the end, cost once: ratio above bills 1.38 by the desk's rule, 1.02 if idle money earns nothing; yardstick -0.09; gain beyond it 2.51% a year
+2015 to the end, cost twice: ratio above bills 0.95 by the desk's rule, 0.59 if idle money earns nothing; yardstick -0.90; gain beyond it 2.55% a year
+2000 to 2014, cost once: ratio above bills 1.36 by the desk's rule, 0.72 if idle money earns nothing; yardstick 0.39; gain beyond it 2.38% a year
+2000 to 2014, cost twice: ratio above bills 1.02 by the desk's rule, 0.38 if idle money earns nothing; yardstick -0.29; gain beyond it 2.48% a year

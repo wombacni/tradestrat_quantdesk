@@ -1,0 +1,25 @@
+# ef_gotobi_fix_later: the one read of 2015 to 2021. Plan: docs/research/next-level/prereg/ef_gotobi_fix_later.md.
+# The rule is that of events_flow-r11 (r11_look.py, commit 3a2fc2ec), unchanged. Sizes in hundredths of a per cent.
+periods:
+  proof: ["2000-06-01", "2014-12-31"]      # must give the look of events_flow-r11 again
+  read: ["2015-01-01", "2021-12-31"]
+pair: USDJPY
+costs: [1.0, 2.0]                          # a round trip
+lines: {errors: 1.65, payment_mean: 3.0}   # a and b; c: extra above zero without the years below
+years_of_the_source: [2018, 2019, 2020]
+shown_without: ["2016-06-24"]              # the morning of the British vote, a payment day; stays in the deciding figure
+checks:                                    # one missed stops the read
+  noon_gap: 2.0                            # middle gap to the Federal Reserve's noon rate, each year and season, at most
+  best_of_shifts: [-1, 0, 1]               # hours; 0 must be the best in each year and season
+  without_reading: 0.05                    # share of the asked days of a year, at most
+  spike: 40                                # a jump of this size that turns back within a minute, none at 2:59 or 9:54
+chances: {draws: 10000, seed: 20270101}
+prices:                                    # first 16 places of the SHA-256 of the files the read uses
+  "2015": "3c108f737d2a1c22"
+  "2016": "11706684d9f7ffdf"
+  "2017": "477a1f515586f06d"
+  "2018": "db2bb2cbfe030c8a"
+  "2019": "c1e4fed59edb1a31"
+  "2020": "2ce7a9dc44ae0abb"
+  "2021": "604d3eab8975be93"
+  "rates": "ce5e591f29820f60"

@@ -13626,3 +13626,231 @@ entries:
   links:
     code: scripts/research/center/events_flow/r10_look.py
     result: docs/research/center/departments/events_flow/rounds/events_flow-r10.md
+- id: ef_gotobi_fix_later
+  title: 'The dollar before the Tokyo fixing on the days on which Japanese importers pay: the unchanged rule on 2015 to 2021'
+  family: calendar
+  group: followups
+  status: preregistered
+  asset_class: currencies, US dollar against Japanese yen
+  horizon: seven hours, about 61 nights a year
+  period: 2000-06-01 to 2014-12-31 (one look); 2015-01-01 to 2021-12-31 (the read)
+  tested_on: '2027-01-01'
+  idea: >-
+    Japanese firms pay bills on the 5th, 10th, 15th, 20th, 25th and 30th, moved to the working day before. Buy dollars for yen at 3:00 Tokyo time on those days, sell at 9:55, when the banks set the day's price; Tuesday to Friday, one fixed stake, fully paid.
+  idea_source: ef_gotobi_fix (events_flow-r11); Ito and Yamada 2016; Bessho, Sugimoto, Suzuki 2023, arXiv 2301.13204
+  reason: Importers must buy that day at their bank's price of 9:55, whatever it is. The extra arises before 9:00, so the mechanism is not shown.
+  data: ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown; ext/ef_fx_ticks_spread for the cost
+  data_read:
+  - USDJPY, one-minute bars | 2000-06-01 to 2014-12-31 | the look of ef_gotobi_fix, proof of the program
+  - USDJPY, one-minute bars | 2015-01-01 to 2021-12-31 | the one frozen read, 1 January 2027
+  - 'USDJPY bid and ask, twelve months by lot | 2010 to 2021 | spread only, after the read'
+  - '2022 to October 2026 were read under ef_gotobi_fix_now2'
+  locked_read: 2015-01-01 to 2021-12-31, once, 1 January 2027 (locked_reads.csv)
+  benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday; three-month bills
+  headline:
+    metric: move on payment days less other days in 2015 to 2021, 3:00 to 9:55, bp a trade (range 95%)
+    value: 5.67
+    lo: 2.8
+    hi: 8.5
+  plain: >-
+    Buying dollars overnight before the days on which Japanese firms pay made about 2.7% a year after costs from 2015 to 2021, with a largest loss of 2.7%. Since 2022 hardly anything is left of it.
+  result: >-
+    427 payment days: extra 5.67 bp (error 1.45, t 3.91), payment days 5.73 bp; without 2018 to 2020 5.16 (t 2.55); without 24 June 2016 5.74. All three lines hold, in two programs with equal trades.
+    Fully paid: 2.9% a year after 1.0 bp a trade, 2.7% after the 1.3 measured later, 2.3% after 2.0; all seven years above zero; largest loss 2.7% with falls inside the night. Ratio above bills 1.12 if idle money earns nothing. Buying every Tuesday to Friday: 0.9% a year, largest loss 6.3%.
+    Spread at 3:00 on payment days of 2014 to 2021: 0.28 bp in the middle, 0.58 on nine of ten days; 2.5 until 2013.
+  verdict: >-
+    HELD ON THE LATER YEARS by the frozen plan; the sources had read 2015 to 2020, so not proven. It did not last: on 2022 to October 2026 the word is WEAKER (ef_gotobi_fix_now2), 0.25% a year.
+  failure_class: none
+  trials: 4
+  reopen_if: >-
+    Only days from November 2026 on. No other hour, pair, calendar or filter on 2000 to 2021.
+  notes: >-
+    Interest over New York's close, 0.2% a year in these years by official rates, is in no figure. Until 2013 the spread alone was 2.0 to 3.6 bp, so the money shown for 2000 to 2014 was not to be had. The plan feared 250 bp on the morning of the British vote, from memory; it was 22.
+    The files keep New York's clock with daylight saving, from 2019 on changed on Europe's dates, not the clock the site names.
+  sources:
+  - docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md
+  - docs/research/next-level/results/ef_gotobi_fix_later/READER.md
+  - docs/research/next-level/prereg/ef_gotobi_fix_later.md
+  - docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_skeptic_result.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_ticks.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_interest.txt
+  links:
+    code: scripts/research/center/events_flow/r11_later.py
+    prereg: docs/research/next-level/prereg/ef_gotobi_fix_later.md
+    result: docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md
+    config: config/research/ef_gotobi_fix_later.yaml
+- id: ef_gotobi_fix_now
+  title: 'The dollar before the Tokyo fixing on Japanese payment days, 2022 to October 2026: first attempt, stopped before any return'
+  family: calendar
+  group: followups
+  status: preregistered
+  asset_class: currencies, US dollar against Japanese yen
+  horizon: seven hours, about 61 nights a year
+  period: 2022-01-01 to 2026-10-31 (asked, not read)
+  tested_on: '2027-01-01'
+  idea: The unchanged rule of ef_gotobi_fix_later on the years after it was last read, with its publication in January 2023 inside them.
+  idea_source: ef_gotobi_fix_later
+  reason: As ef_gotobi_fix_later. Only these years can say whether the rule outlived its publication.
+  data: ext/ef_fx_minutes_now, one-minute bid bars of HistData.com, 14 files
+  data_read:
+  - USDJPY, one-minute bars | 2022-01-01 to 2026-10-31 | clock, gaps and days without a price; no return
+  locked_read: started once on 1 January 2027, stopped by the program's own file check before any return
+  benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday
+  headline:
+    value: null
+    metric: no figure; the read was stopped
+  plain: We wanted to know whether the dollar rule for Japanese payment days still works since 2022. The price files lack 44 days of 2023, so the test stopped itself before any result.
+  result: >-
+    44 of 199 asked days of 2023 have no price, 10 would have been allowed. 2022, 2024, 2025 and 2026 passed every check; the clock of the files is right in all years. No return was computed or seen.
+  verdict: No word, neither for nor against the rule. The plan is ended by its own terms; a new plan needs a new freeze and says that it is the second attempt.
+  failure_class: not_testable
+  trials: 0
+  reopen_if: Done the same day under ef_gotobi_fix_now2.
+  notes: No strategy record, because there is no result.
+  no_record: The read was stopped by a file check before any return; there is nothing to record.
+  sources:
+  - docs/research/next-level/results/ef_gotobi_fix_now/read.txt
+  - docs/research/next-level/results/ef_gotobi_fix_now/READER.md
+  - docs/research/next-level/prereg/ef_gotobi_fix_now.md
+  - docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+  links:
+    code: scripts/research/center/events_flow/r11_now.py
+    prereg: docs/research/next-level/prereg/ef_gotobi_fix_now.md
+    result: docs/research/next-level/results/ef_gotobi_fix_now/READER.md
+    config: config/research/ef_gotobi_fix_now.yaml
+- id: ef_gotobi_fix
+  title: 'Does the dollar rise against the yen into the Tokyo fixing on the days on which Japanese importers pay?'
+  family: calendar
+  group: followups
+  status: exploratory
+  asset_class: currencies, US dollar against Japanese yen
+  horizon: seven hours, about 60 times a year
+  period: 2000-06-01 to 2014-12-31
+  tested_on: '2027-01-01'
+  idea: >-
+    Japanese firms pay bills on the 5th, 10th, 15th, 20th, 25th and 30th, moved to the working day before. Their banks set the day's dollar price at 9:55 Tokyo time and buy dollars ahead. Buy dollars for yen at 3:00 Tokyo time on those days, sell at 9:55, Tuesday to Friday.
+  idea_source: Ito and Yamada 2016 (sections and tables); Bessho, Sugimoto, Suzuki 2023, arXiv 2301.13204 (whole); card ef_gotobi_fix
+  reason: Importers must buy that day at their bank's price of 9:55, whatever it is, and the day is known to everybody beforehand.
+  data: ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown
+  data_read:
+  - USDJPY, EURUSD, GBPUSD, one-minute bars | 2000-06-01 to 2014-12-31 | one look with six lines fixed and committed before
+  - 'USDJPY from 2015 on was read under ef_gotobi_fix_later and ef_gotobi_fix_now2'
+  locked_read: none
+  benchmark: other Japanese working days of the same weekday and year; beside it buying every Tuesday to Friday
+  headline:
+    metric: move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%); 3.0 were asked
+    value: 5.5
+    lo: 2.9
+    hi: 8.1
+  plain: >-
+    From 2000 to 2014 the dollar rose against the yen overnight when Japanese importers had to pay: 3.6% a year after today's costs. It held until 2021; since 2022 hardly anything is left.
+  result: >-
+    849 payment days against 1,950 others: extra 5.5 bp (error 1.33, t 4.14), payment days 7.05 bp; 3.2 bp to 2007 and 7.7 after; 5.2 without the states' sale of yen on 18 March 2011; 1.4 and 1.6 against euro and pound. All six lines hold. June 2000 to July 2010, unread by any source for this window: 4.55 bp (error 1.67).
+    Fully paid, 1.0 bp a round trip: 3.6% a year, largest loss 3.3% on finished trades, two losing years of fifteen; 2.9% with the higher costs of the time (assumed). Buying every Tuesday to Friday made 3.5% at the same cost and 1.6% against 3.0% at double cost. A second person with own code finds the same figures.
+  verdict: >-
+    Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sources' figures for 2018 to 2020 come to about 1% a year. The reason is not shown: the extra arises before 9:00, and already before the purchase, not in the last hour before the fixing.
+  failure_class: none
+  trials: 4
+  reopen_if: >-
+    Read on 2015 to 2021 (ef_gotobi_fix_later, held) and on 2022 to October 2026 (ef_gotobi_fix_now2, weaker). No other hour of purchase, no other calendar and no split on these years.
+  notes: >-
+    The site says its files keep Eastern Standard Time without daylight saving; they keep New York time with it, from 2019 on changed on Europe's dates (proved against the Federal Reserve's noon rate). Prices are bids: the spread at 3:00 is the cost, and no source for it at that hour was found.
+    The sources had read August 2010 to 2020. Trials: windows A (decides), B, C and month ends; the skeptic's 52 figures are checks. Chance to pass lines 1 to 4, written before: 84 in 100 at the published size, 26 at half of it, 0.4 without an effect.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_look.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_checker.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_skeptic_plan.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r11_skeptic_result.md
+  - docs/research/next-level/data/ef_fx_minutes.md
+  - scripts/research/center/events_flow/trials.csv
+  links:
+    code: scripts/research/center/events_flow/r11_look.py
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+- id: ef_gotobi_fix_now2
+  title: 'The dollar before the Tokyo fixing on Japanese payment days since 2022: the unchanged rule on the years around and after its publication'
+  family: calendar
+  group: followups
+  status: preregistered
+  asset_class: currencies, US dollar against Japanese yen
+  horizon: seven hours, about 60 nights a year
+  period: 2022-01-01 to 2026-10-31, without March to July 2023
+  tested_on: '2027-01-01'
+  idea: The unchanged rule of ef_gotobi_fix_later on the years nobody here had read, with its publication in January 2023 inside them.
+  idea_source: ef_gotobi_fix_later; second attempt after ef_gotobi_fix_now was stopped by a file check
+  reason: As ef_gotobi_fix_later. What is known to everybody may be traded away.
+  data: ext/ef_fx_minutes_now and ext/ef_fx_ticks_2023, bid quotes of HistData.com, origin unknown
+  data_read:
+  - USDJPY, one-minute bars | 2022-01-01 to 2026-10-31 | the one frozen read, March to July 2023 left out whole because of holes in the source
+  - USDJPY, one-minute bars | 2015-01-01 to 2021-12-31 | read before, shown beside at the measured cost
+  locked_read: 2022-01-01 to 2026-10-31, once, 1 January 2027 (locked_reads.csv)
+  benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday; three-month bills
+  headline:
+    metric: move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%)
+    value: 1.15
+    lo: -3.0
+    hi: 5.3
+  plain: >-
+    The overnight dollar trade on Japanese payment days worked until 2021. Since 2022 it made 0.25% a year after costs, less than T-bills, and its trades lost money in each year from 2023 to 2025.
+  result: >-
+    273 payment days against 601 others: extra 1.15 bp (error 2.14), payment days 1.74 bp before a cost of 1.3; since February 2023 0.70 and 0.53. All three lines missed, in two programs. Fully paid 0.25% a year, largest loss 4.0% with falls inside the night; all of the gain is of 2022.
+    Ratio above bills -0.37. Without the 14 windows at the state's sales of dollars 1.98 and 1.83: same word.
+  verdict: >-
+    WEAKER by the frozen plan: no depot, no other form. Nearly all of the gain is gone since 2022. That it is dead is not shown, half the old size lies within one error.
+  failure_class: decay
+  trials: 5
+  reopen_if: >-
+    Only days from November 2026 on, watched with the unchanged rule. No other hour, pair, calendar, filter or stop on 2000 to October 2026.
+  notes: >-
+    The source lacks about every second night hour from the end of February to the end of July 2023, in the minute and the tick files alike; the days of March to July were left out by a branch fixed before any price was seen. Publication, a large interest gap and the sales of dollars by the Japanese state fall into the same years, so the cause of the fading is not known.
+  sources:
+  - docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md
+  - docs/research/next-level/results/ef_gotobi_fix_now2/READER.md
+  - docs/research/next-level/results/ef_gotobi_fix_now2/read.txt
+  - docs/research/next-level/prereg/ef_gotobi_fix_now2.md
+  - docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+  links:
+    code: scripts/research/center/events_flow/r11_now2.py
+    prereg: docs/research/next-level/prereg/ef_gotobi_fix_now2.md
+    result: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md
+    config: config/research/ef_gotobi_fix_now2.yaml
+- id: ml_wall_list
+  title: 'Count: behind which walls that keep large money out does a gain lie that a private account could take?'
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: shares, funds, new listings, coins
+  horizon: none; a list of eighteen walls
+  period: 2003-01-01 to 2026-12-31 (counts and published figures)
+  tested_on: '2027-01-01'
+  idea: >-
+    Begin with what keeps others from taking a gain (size, rules of a fund, no short sale, limits per head, hours, disgust) and ask what lies behind it, who pays and whether a fully paid account of 25,000 dollars gets through.
+  idea_source: Head of research, after the Japanese payment days faded (ef_gotobi_fix_now2)
+  reason: A gain that anybody can take does not last once it is known.
+  data: ext/sharadar, alpaca_minutes, crypto_archive (funding of BNB to 2024), ext/french; web pages and search summaries named on the round page
+  data_read:
+  - saved files, sizes, dates, dollars traded and numbers of cases | 2003 to 2021, splits by date to 2026 | counts, no return of a rule
+  locked_read: none
+  benchmark: 8% a year on a fully paid account at half of the hoped size, 150 cases, a wall that still stands
+  headline:
+    value: 0
+    metric: walls of eighteen that pass the line with the data at hand
+  plain: >-
+    We listed 18 barriers that keep big investors out and asked what lies behind them. The firm ones give one small helping per person, about 1,000 to 4,000 dollars a year. None passed with the data we have.
+  result: >-
+    The firm walls count heads, not money: one lot of new shares in Hong Kong (at most about 3,800 dollars a year at the pace of 2025, by one source), one share before a reverse split that rounds up (680 to 1,340 dollars a year in 2016 to 2021 if all had rounded up), under 100 shares served first in a tender (no figure).
+    Waiting bids in US shares under 2 million dollars a day: nothing left at half of the hoped 0.4% a case. New coins for holders of BNB, hedged: 21 gifts in 2024, five in the year to March 2026, the payer is leaving. Companies under their net current assets: 16 to 36 names a quarter, error 9.6 points a year.
+  verdict: >-
+    No card for a test. Three of the walls need something only the owner can give: an account and a file for Hong Kong, a contact address for sec.gov for tenders and rounded splits.
+  failure_class: not_testable
+  trials: 0
+  reopen_if: The owner allows a contact address for sec.gov, or data on Hong Kong listings are bought. Not for waiting bids in thin shares without a source for their size since 2001.
+  notes: The list comes from one head and a dozen searches. The figure for Hong Kong rests on one report and two good years. Nobody recounted.
+  sources:
+  - docs/research/center/departments/models/rounds/models-r11.md
+  - docs/research/center/departments/models/notes/models-r11_counts.txt
+  - docs/research/center/departments/models/notes/models-r11_thin_money.txt
+  links:
+    code: scripts/research/center/models/r11_walls.py
+    result: docs/research/center/departments/models/rounds/models-r11.md

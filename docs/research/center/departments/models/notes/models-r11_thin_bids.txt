@@ -1,0 +1,18 @@
+names a day by year: {1999: 2357, 2000: 2051, 2001: 1602, 2002: 1396, 2003: 1464, 2004: 1426, 2005: 1345, 2006: 1259, 2007: 1153, 2008: 996, 2009: 974, 2010: 1054, 2011: 969, 2012: 968, 2013: 986, 2014: 965, 2015: 889, 2016: 906, 2017: 904, 2018: 862, 2019: 857, 2020: 859, 2021: 1028} 
+middle daily range, %: {1999: 4.3, 2000: 5.2, 2001: 4.7, 2002: 4.4, 2003: 3.8, 2004: 3.8, 2005: 3.5, 2006: 3.4, 2007: 3.7, 2008: 5.9, 2009: 6.0, 2010: 4.0, 2011: 4.0, 2012: 3.4, 2013: 3.1, 2014: 3.4, 2015: 3.7, 2016: 3.9, 2017: 3.6, 2018: 3.9, 2019: 4.0, 2020: 5.7, 2021: 4.8}
+
+bid 1.0 ranges under the close: fills a year 24564 to 94058, middle 33121; on a middle day 128; share of fills on the busiest tenth of days 0.27; days with a fill 252 a year
+  swing of a case 8.2%; error of the mean case 0.02%, 2010 on 0.03%
+  trades an account of 50 places of 500 dollars could take a year: 4124 to 4216; gain a case for 8% a year on all the money: 0.10%; stake as a share of that day's trade, middle and one in ten: 0.10%, 0.5%
+
+bid 1.5 ranges under the close: fills a year 8177 to 39028, middle 11801; on a middle day 42; share of fills on the busiest tenth of days 0.33; days with a fill 251 a year
+  swing of a case 9.3%; error of the mean case 0.04%, 2010 on 0.06%
+  trades an account of 50 places of 500 dollars could take a year: 3504 to 4200; gain a case for 8% a year on all the money: 0.10%; stake as a share of that day's trade, middle and one in ten: 0.08%, 0.5%
+
+bid 2.0 ranges under the close: fills a year 2997 to 18163, middle 5171; on a middle day 17; share of fills on the busiest tenth of days 0.37; days with a fill 251 a year
+  swing of a case 10.6%; error of the mean case 0.07%, 2010 on 0.09%
+  trades an account of 50 places of 500 dollars could take a year: 2208 to 4200; gain a case for 8% a year on all the money: 0.13%; stake as a share of that day's trade, middle and one in ten: 0.07%, 0.4%
+
+bid 3.0 ranges under the close: fills a year 671 to 5390, middle 1399; on a middle day 5; share of fills on the busiest tenth of days 0.38; days with a fill 237 a year
+  swing of a case 13.3%; error of the mean case 0.12%, 2010 on 0.15%
+  trades an account of 50 places of 500 dollars could take a year: 671 to 3748; gain a case for 8% a year on all the money: 0.33%; stake as a share of that day's trade, middle and one in ten: 0.05%, 0.3%

@@ -1,0 +1,16 @@
+minutes built from ticks against minute bars; shares within 0.1 hundredths of a per cent
+         common  close  low  only in ticks  only in bars
+201009  28367.0    1.0  1.0            0.0           0.0
+201104  25197.0    1.0  1.0            0.0           0.0
+201211  30668.0    1.0  1.0            0.0           0.0
+201308  31185.0    1.0  1.0            0.0           0.0
+201411  29201.0    1.0  1.0            0.0           0.0
+201501  30256.0    1.0  1.0            0.0           0.0
+201604  29767.0    1.0  1.0            0.0           0.0
+201706  31175.0    1.0  1.0            0.0           0.0
+201810  32936.0    1.0  1.0            0.0           0.0
+201902  28751.0    1.0  1.0            0.0           0.0
+202005  30139.0    1.0  1.0            0.0           0.0
+202108  31538.0    1.0  1.0            0.0           0.0
+days 200, without a price: whole 8, with holes 103, filled 8
+largest difference of a day's move, filled against whole: 0.000; 2015 to 2021 0.000

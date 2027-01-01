@@ -1,0 +1,210 @@
+minutes from ticks against minute bars, and the minutes filled
+         common  close  low  only in ticks  only in bars
+202302  25606.0    1.0  1.0            0.0           0.0
+202303  22987.0    1.0  1.0            0.0           0.0
+202304  19952.0    1.0  1.0            0.0           0.0
+202305  23229.0    1.0  1.0            0.0           0.0
+202306  22033.0    1.0  1.0            0.0           0.0
+202307  22213.0    1.0  1.0            0.0           0.0
+202410  32065.0    1.0  1.0            0.0           0.0
+middle gap to the noon rate under each named clock
+                          london  new_york   est
+date                                            
+2022 between the changes    0.87      3.97  0.87
+     summer                 0.45      0.45  7.17
+     winter                 0.43      0.43  0.43
+2023 between the changes    0.26      7.35  0.26
+     summer                 0.28      0.28  6.53
+     winter                 0.21      0.21  0.21
+2024 between the changes    0.20      3.10  0.20
+     summer                 0.26      0.26  6.61
+     winter                 0.20      0.20  0.20
+2025 between the changes    0.26      6.84  0.26
+     summer                 0.28      0.28  8.20
+     winter                 0.20      0.20  0.20
+2026 between the changes    0.19      1.90  0.19
+     summer                 0.19      0.19  3.69
+     winter                 0.29      0.29  0.29
+clock used: {2022: 'london', 2023: 'london', 2024: 'london', 2025: 'london', 2026: 'london'}, largest gap of a season 0.87, of a month 0.99
+days without a price, asked, share; True = payment days
+            sum  size   mean
+year pay                    
+2022 False    0   135  0.000
+     True     0    63  0.000
+2023 False   35   139  0.252
+     True     9    60  0.150
+2024 False    4   142  0.028
+     True     0    61  0.000
+2025 False    1   138  0.007
+     True     0    62  0.000
+2026 False    0   112  0.000
+     True     0    52  0.000
+jumps that turn back 2, at 2:59 or 9:54: 0
+checks: {'ticks against bars': True, 'clock by season': True, 'clock by month': True, 'days without a price by year': False, 'payment days and others alike by year': False, 'payment days and others alike in all': False, 'false jumps at 2:59 or 9:54': True}
+missed: days without a price by year; payment days and others alike by year; payment days and others alike in all
+all checks again without the days of the branch
+minutes from ticks against minute bars, and the minutes filled
+         common  close  low  only in ticks  only in bars
+202302  25606.0    1.0  1.0            0.0           0.0
+202303  22987.0    1.0  1.0            0.0           0.0
+202304  19952.0    1.0  1.0            0.0           0.0
+202305  23229.0    1.0  1.0            0.0           0.0
+202306  22033.0    1.0  1.0            0.0           0.0
+202307  22213.0    1.0  1.0            0.0           0.0
+202410  32065.0    1.0  1.0            0.0           0.0
+middle gap to the noon rate under each named clock
+                          london  new_york   est
+date                                            
+2022 between the changes    0.87      3.97  0.87
+     summer                 0.45      0.45  7.17
+     winter                 0.43      0.43  0.43
+2023 between the changes    0.26      7.35  0.26
+     summer                 0.28      0.28  6.53
+     winter                 0.21      0.21  0.21
+2024 between the changes    0.20      3.10  0.20
+     summer                 0.26      0.26  6.61
+     winter                 0.20      0.20  0.20
+2025 between the changes    0.26      6.84  0.26
+     summer                 0.28      0.28  8.20
+     winter                 0.20      0.20  0.20
+2026 between the changes    0.19      1.90  0.19
+     summer                 0.19      0.19  3.69
+     winter                 0.29      0.29  0.29
+clock used: {2022: 'london', 2023: 'london', 2024: 'london', 2025: 'london', 2026: 'london'}, largest gap of a season 0.87, of a month 0.99
+days without a price, asked, share; True = payment days
+            sum  size   mean
+year pay                    
+2022 False    0   135  0.000
+     True     0    63  0.000
+2023 False    2    81  0.025
+     True     0    35  0.000
+2024 False    4   142  0.028
+     True     0    61  0.000
+2025 False    1   138  0.007
+     True     0    62  0.000
+2026 False    0   112  0.000
+     True     0    52  0.000
+jumps that turn back 2, at 2:59 or 9:54: 0
+checks: {'ticks against bars': True, 'clock by season': True, 'clock by month': True, 'days without a price by year': True, 'payment days and others alike by year': True, 'payment days and others alike in all': True, 'false jumps at 2:59 or 9:54': True}
+THE READ MAY GO ON
+WAY: branch, 2023-03-01 to 2023-07-31 left out whole, both kinds of day
+plan bcb34f9e7445, commit c128c72c, 2027-01-01T13:59:19Z, None
+price files {'ending': 'complete', '2022': 'd290231856453b96', '2023': 'f6b03b2b9e3f7a64', '2024': 'dc99fe4b3e0ae1b4', '2025': '7e4911e0971bf99e', '202601': '6d990f8df658fb9c', '202602': 'e10301240946bee2', '202603': '1bbea2d7877f9004', '202604': '4077adff4ffd476b', '202605': '4a594f2146222f93', '202606': 'a168aa072c616b67', '202607': '5c8e3d8f539b071e', '202608': 'bb7e86f8c9744b9f', '202609': '0599df250fdf2955', '202610': '567d5e2f74b5fa2c', 'ticks 202302': '0fe1a6da2044ca60', 'ticks 202303': '8380bcfd2253c6cc', 'ticks 202304': '8ae9381641c0acd1', 'ticks 202305': 'ea9dfb81fbbeccc8', 'ticks 202306': '7adcccc243ac12ad', 'ticks 202307': '3dce984d01d51dfb', 'ticks 202410': 'bafc83858a9e4294'}, last day 2026-10-31
+minutes from ticks against minute bars, and the minutes filled
+         common  close  low  only in ticks  only in bars
+202302  25606.0    1.0  1.0            0.0           0.0
+202303  22987.0    1.0  1.0            0.0           0.0
+202304  19952.0    1.0  1.0            0.0           0.0
+202305  23229.0    1.0  1.0            0.0           0.0
+202306  22033.0    1.0  1.0            0.0           0.0
+202307  22213.0    1.0  1.0            0.0           0.0
+202410  32065.0    1.0  1.0            0.0           0.0
+middle gap to the noon rate under each named clock
+                          london  new_york   est
+date                                            
+2022 between the changes    0.87      3.97  0.87
+     summer                 0.45      0.45  7.17
+     winter                 0.43      0.43  0.43
+2023 between the changes    0.26      7.35  0.26
+     summer                 0.28      0.28  6.53
+     winter                 0.21      0.21  0.21
+2024 between the changes    0.20      3.10  0.20
+     summer                 0.26      0.26  6.61
+     winter                 0.20      0.20  0.20
+2025 between the changes    0.26      6.84  0.26
+     summer                 0.28      0.28  8.20
+     winter                 0.20      0.20  0.20
+2026 between the changes    0.19      1.90  0.19
+     summer                 0.19      0.19  3.69
+     winter                 0.29      0.29  0.29
+clock used: {2022: 'london', 2023: 'london', 2024: 'london', 2025: 'london', 2026: 'london'}, largest gap of a season 0.87, of a month 0.99
+days without a price, asked, share; True = payment days
+            sum  size   mean
+year pay                    
+2022 False    0   135  0.000
+     True     0    63  0.000
+2023 False   35   139  0.252
+     True     9    60  0.150
+2024 False    4   142  0.028
+     True     0    61  0.000
+2025 False    1   138  0.007
+     True     0    62  0.000
+2026 False    0   112  0.000
+     True     0    52  0.000
+jumps that turn back 2, at 2:59 or 9:54: 0
+checks: {'ticks against bars': True, 'clock by season': True, 'clock by month': True, 'days without a price by year': False, 'payment days and others alike by year': False, 'payment days and others alike in all': False, 'false jumps at 2:59 or 9:54': True}
+missed: days without a price by year; payment days and others alike by year; payment days and others alike in all
+all checks again without the days of the branch
+minutes from ticks against minute bars, and the minutes filled
+         common  close  low  only in ticks  only in bars
+202302  25606.0    1.0  1.0            0.0           0.0
+202303  22987.0    1.0  1.0            0.0           0.0
+202304  19952.0    1.0  1.0            0.0           0.0
+202305  23229.0    1.0  1.0            0.0           0.0
+202306  22033.0    1.0  1.0            0.0           0.0
+202307  22213.0    1.0  1.0            0.0           0.0
+202410  32065.0    1.0  1.0            0.0           0.0
+middle gap to the noon rate under each named clock
+                          london  new_york   est
+date                                            
+2022 between the changes    0.87      3.97  0.87
+     summer                 0.45      0.45  7.17
+     winter                 0.43      0.43  0.43
+2023 between the changes    0.26      7.35  0.26
+     summer                 0.28      0.28  6.53
+     winter                 0.21      0.21  0.21
+2024 between the changes    0.20      3.10  0.20
+     summer                 0.26      0.26  6.61
+     winter                 0.20      0.20  0.20
+2025 between the changes    0.26      6.84  0.26
+     summer                 0.28      0.28  8.20
+     winter                 0.20      0.20  0.20
+2026 between the changes    0.19      1.90  0.19
+     summer                 0.19      0.19  3.69
+     winter                 0.29      0.29  0.29
+clock used: {2022: 'london', 2023: 'london', 2024: 'london', 2025: 'london', 2026: 'london'}, largest gap of a season 0.87, of a month 0.99
+days without a price, asked, share; True = payment days
+            sum  size   mean
+year pay                    
+2022 False    0   135  0.000
+     True     0    63  0.000
+2023 False    2    81  0.025
+     True     0    35  0.000
+2024 False    4   142  0.028
+     True     0    61  0.000
+2025 False    1   138  0.007
+     True     0    62  0.000
+2026 False    0   112  0.000
+     True     0    52  0.000
+jumps that turn back 2, at 2:59 or 9:54: 0
+checks: {'ticks against bars': True, 'clock by season': True, 'clock by month': True, 'days without a price by year': True, 'payment days and others alike by year': True, 'payment days and others alike in all': True, 'false jumps at 2:59 or 9:54': True}
+THE READ MAY GO ON
+WAY: branch, 2023-03-01 to 2023-07-31 left out whole, both kinds of day
+Without March to July 2023, for which the source has no complete prices: 25 of 230 payment days since February 2023 are missing.
+WORD: WEAKER (not enough to go on)
+lines: a False, b False, c False
+all: {'payment days': 273, 'left out': 0, 'extra': 1.15, 'error': 2.14, 't': 0.54, 'payment mean': 1.74, 'payment error': 1.32}
+for line c: {'payment days': 205, 'left out': 0, 'extra': 0.7, 'error': 2.33, 't': 0.3, 'payment mean': 0.53, 'payment error': 1.58}
+shown: without the windows at interventions: {'payment days': 265, 'left out': 0, 'extra': 1.98, 'error': 2.06, 't': 0.96, 'payment mean': 1.83, 'payment error': 1.28}
+   {'a': False, 'b': False, 'c': False}, WEAKER (not enough to go on)
+   windows left out 14, payment days 8
+   payment days among them {'2022-09-22': 12, '2022-10-25': 3, '2024-04-30': 46, '2024-05-02': -104, '2024-07-12': 14, '2026-04-30': 4, '2026-05-01': 36, '2026-07-30': -21}
+extra by year: {2022: 1.41, 2023: 2.27, 2024: 1.35, 2025: 3.15, 2026: -2.54}
+payment days: 273 trades, mean 1.74
+   after 1.3, per cent of a fully paid account: {'a year': 0.25, 'largest loss, finished trades': 3.07, 'largest loss, inside the night': 3.98, 'by year': {2022: 2.91, 2023: -0.67, 2024: -0.84, 2025: -0.37, 2026: 0.18}}
+   after 2.6, per cent of a fully paid account: {'a year': -0.49, 'largest loss, finished trades': 4.88, 'largest loss, inside the night': 5.0, 'by year': {2022: 2.09, 2023: -1.13, 2024: -1.63, 2025: -1.17, 2026: -0.5}}
+every Tuesday to Friday: 874 trades, mean 0.99
+   after 1.3, per cent of a fully paid account: {'a year': -0.57, 'largest loss, finished trades': 15.1, 'largest loss, inside the night': 16.15, 'by year': {2022: 7.03, 2023: -6.07, 2024: -2.64, 2025: -2.54, 2026: 1.46}}
+   after 2.6, per cent of a fully paid account: {'a year': -2.92, 'largest loss, finished trades': 22.16, 'largest loss, inside the night': 22.45, 'by year': {2022: 4.46, 2023: -7.55, 2024: -5.22, 2025: -5.13, 2026: -0.67}}
+three-month bills by year: {2022: 2.02, 2023: 5.07, 2024: 4.97, 2025: 4.07, 2026: 3.77}
+these years, cost once: ratio above bills -0.37 by the desk's rule, -2.32 if idle money earns nothing; yardstick -0.95; gain beyond it 0.13% a year
+these years, cost twice: ratio above bills -0.80 by the desk's rule, -2.75 if idle money earns nothing; yardstick -1.61; gain beyond it -0.08% a year
+2015 to the end, cost once: ratio above bills 0.70 by the desk's rule, -0.27 if idle money earns nothing; yardstick -0.46; gain beyond it 1.61% a year
+2015 to the end, cost twice: ratio above bills 0.26 by the desk's rule, -0.71 if idle money earns nothing; yardstick -1.20; gain beyond it 1.52% a year
+A17: {'word': False, 'P2': True, 'P3': False, 'P4': True, 'P5': False}; all of these hold: False
+An account whose idle money earns nothing would have done better in bills.
+shown, changes nothing: with the days left out that have a price (16 payment days, 25 others)
+   {'payment days': 289, 'left out': 0, 'extra': 0.97, 'error': 2.11, 't': 0.46, 'payment mean': 1.77, 'payment error': 1.27}
+   lines {'a': False, 'b': False, 'c': False}, WEAKER (not enough to go on)
+   28 July 2023, a payment day left out: -3.2
+sha256 6b73af07d2e141f7

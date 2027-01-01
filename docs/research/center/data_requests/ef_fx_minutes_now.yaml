@@ -1,0 +1,18 @@
+id: ef_fx_minutes_now
+department: events_flow
+source: HistData.com, free one-minute bars (generic ASCII) of USDJPY, bid quotes; same site, pages and terms as ef_fx_minutes, no origin of the quotes named
+url: https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes
+terms: >-
+  As read on 1 January 2027 for ef_fx_minutes (words there): nothing bars programs or private storage.
+steps: >-
+  Only by the reader, only after the plan ef_gotobi_fix_now is frozen and the read is entered: `python scripts/research/center/events_flow/r11_now.py load`. The program refuses before that.
+  First the list page of USDJPY, then whole years 2022 to 2025 and January to October 2026 month by month (14 files), or 2026 as one file if the list shows only that (cut after 31 October). One connection, 10 seconds between requests, two requests a file, no personal data; new folder data/store/ext/ef_fx_minutes_now/raw/.
+  A month of 2026 that is not on the list ends the period. Any refusal, captcha, login, or a file on the list that cannot be had ends the load, and with it the read. Nobody has opened a page, a size or a file of these years.
+size_gb: 0.1
+needed_for: [ef_gotobi_fix]
+point_in_time: as ef_fx_minutes; the clock is settled by the plan's own rule from the Federal Reserve's noon rate before any return
+dead_names: does not apply
+second_source: the Federal Reserve's noon rate by day (ext/fx_rates, to 18 December 2026)
+status: approved
+decision: "Head, 1 January 2027: approved as written, for the reader only and only after the freeze of ef_gotobi_fix_now; 0.1 GB, one connection, no personal data. Terms as read the same day; it decides whether the rule still lives. Any refusal, captcha, login or a page that does not fit ends it."
+date: 2027-01-01

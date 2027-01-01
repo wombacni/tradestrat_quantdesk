@@ -1,0 +1,27 @@
+id: ef_fx_minutes
+department: events_flow
+source: HistData.com, free one-minute bars (generic ASCII) of currency pairs, bid quotes; the site names no origin of its quotes
+url: https://www.histdata.com/download-free-forex-data/?/ascii/1-minute-bar-quotes
+terms: >-
+  Read again on 1 January 2027, before any file: robots.txt, the list of all pages (sitemap), FAQ, data privacy policy, cookies page, About us, support, file specification, download page.
+  robots.txt, whole: "User-agent: * / Disallow: /wp-admin/ / Allow: /wp-admin/admin-ajax.php". There is no page of terms of use in the sitemap.
+  FAQ: "Since it's free data, you'll not get from us any kind of warranty or certification. Use the data at your own will and risk." and "since we need also this information, why not sharing it with you?"
+  About us: "These data is then shared for free to help you out testing your own/bought strategies and expert advisors."
+  Data privacy policy: speaks only of names, e-mail addresses and logged IP addresses of customers; nothing on programs, storing or use. Cookies page: nothing either, except "If you continue to use this site we will assume that you are happy with this" (cookies).
+  So neither programs nor private storage are barred, and neither is expressly allowed; testing one's own strategies is the stated purpose. Passing the files on is not mentioned: we do not.
+  Paid and not used: FTP or SFTP (login by e-mail after PayPal), automatic updates by Google Drive (7 dollars a month).
+steps: >-
+  Program scripts/research/center/events_flow/r11_load.py. Year files of one-minute bars: USDJPY 2000 to 2021 first, then EURUSD, GBPUSD and AUDUSD for the same years (88 files). Nothing of 2022 or later is asked for; the program refuses such a year.
+  One connection, 10 seconds between requests, two requests a file (the page with the form, then the form), the client name of the library, no cookie kept beyond the run, no personal data.
+  Into the new folder data/store/ext/ef_fx_minutes/raw/. Any 401, 403, 429, 451, captcha, login or page without the form ends it. Stop at 3 GB.
+size_gb: 0.4   # upper bound by arithmetic: 65 bytes a bar x 375,000 bars a year x 22 years x 4 pairs = 2.1 GB unpacked, about a sixth of it as zip; only the zips and one clean table a pair are kept
+needed_for: [ef_gotobi_fix]
+point_in_time: >-
+  A bar carries its minute, in Eastern Standard Time without daylight saving by the site's words (the data say otherwise: New York time with daylight saving, from 2019 on changed on Europe's dates; see the data sheet). The files are today's copies; whether old bars were corrected later is not said.
+dead_names: does not apply (four currency pairs that all still trade)
+second_source: >-
+  By day: ext/fx_rates (Federal Reserve noon rates from FRED, ECB reference rates at 14:15 Frankfurt time), level and day's change at the same minute. By the hour the clock is proved by the jumps at 8:30 New York time.
+  Traded prices at 9:55 Tokyo time: none free; the published picture of the interbank platform EBS (Ito and Yamada 2016, figure 6) is the only yardstick for that minute.
+status: loaded
+decision: "Head, 1 January 2027, in advance with the order of the round: HistData.com only, if its pages bar neither programs nor private storage; one-minute bars, USDJPY and at most five other pairs, years up to and including 2021 only, one connection, 10 seconds between requests, generic client name, at most 3 GB, new folder ext/ef_fx_minutes. Any refusal, captcha, login or fee ends it, and no copies elsewhere. Loaded the same day: USDJPY, EURUSD, GBPUSD, 2000 to 2021, 66 files, 0.18 GB, no refusal; AUDUSD not needed and not loaded."
+date: 2027-01-01

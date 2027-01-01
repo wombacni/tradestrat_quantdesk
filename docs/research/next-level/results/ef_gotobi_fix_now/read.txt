@@ -1,0 +1,22 @@
+middle gap to the noon rate under each named clock
+                          london  new_york   est
+date                                            
+2022 between the changes    0.87      3.97  0.87
+     summer                 0.45      0.45  7.17
+     winter                 0.43      0.43  0.43
+2023 between the changes    0.26      7.35  0.26
+     summer                 0.28      0.28  6.53
+     winter                 0.21      0.21  0.21
+2024 between the changes    0.20      3.10  0.20
+     summer                 0.26      0.26  6.61
+     winter                 0.20      0.20  0.20
+2025 between the changes    0.26      6.84  0.26
+     summer                 0.28      0.28  8.20
+     winter                 0.20      0.20  0.20
+2026 between the changes    0.19      1.90  0.19
+     summer                 0.19      0.19  3.69
+     winter                 0.29      0.29  0.29
+clock used: {2022: 'london', 2023: 'london', 2024: 'london', 2025: 'london', 2026: 'london'}, largest gap of a season 0.87, of a month 0.99
+days asked and without a reading: {2022: {'sum': 0, 'size': 198}, 2023: {'sum': 44, 'size': 199}, 2024: {'sum': 4, 'size': 203}, 2025: {'sum': 1, 'size': 200}, 2026: {'sum': 0, 'size': 164}}
+jumps that turn back 2, at 2:59 or 9:54: 0
+STOP: no read

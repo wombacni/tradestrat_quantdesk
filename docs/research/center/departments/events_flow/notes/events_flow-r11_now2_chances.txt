@@ -1,0 +1,54 @@
+
+== whole, the ticks fill the holes
+payment days 298, others 662; payment days since February 2023: 230
+swing times 1.0, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              86  97  99     85      14     0            81
+half of it                            40  46  81     31      51    18            20
+a third of it                         24  24  61     14      48    38             7
+nothing                                5   2  18      1      16    82             0
+whole to January 2023, half since     52  64  81     44      47     9            33
+whole to January 2023, nothing since  16  13  18      6      40    53             3
+swing times 1.25, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              71  93  98     70      28     2            63
+half of it                            30  47  74     25      51    25            15
+a third of it                         19  28  57     13      44    43             7
+nothing                                5   5  23      2      20    78             1
+whole to January 2023, half since     39  61  74     33      50    16            24
+whole to January 2023, nothing since  13  18  23      7      38    55             3
+swing times 1.0, two mornings at -250: True
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              50  75  89     47      48     5            31
+half of it                             9  11  32      5      39    57             1
+a third of it                          4   3  14      1      20    79             0
+nothing                                0   0   1      0       2    98             0
+whole to January 2023, half since     16  22  32      9      51    40             3
+whole to January 2023, nothing since   2   1   1      0      12    88             0
+
+== branch, March to July 2023 left out
+payment days 273, others 601; payment days since February 2023: 205
+swing times 1.0, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              83  96  99     82      17     1            79
+half of it                            37  47  79     29      52    19            21
+a third of it                         23  24  59     14      48    39             8
+nothing                                5   3  19      1      17    82             0
+whole to January 2023, half since     50  65  79     43      47    10            35
+whole to January 2023, nothing since  16  16  19      6      43    50             4
+swing times 1.25, two mornings at -250: False
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              67  92  96     66      31     3            61
+half of it                            28  47  72     23      51    26            16
+a third of it                         18  29  56     13      45    43             7
+nothing                                5   6  23      2      20    78             1
+whole to January 2023, half since     37  62  72     32      51    17            25
+whole to January 2023, nothing since  13  21  23      7      41    52             4
+swing times 1.0, two mornings at -250: True
+                                       a   b   c  alive  weaker  gone  alive and P3
+the size of 2015 to 2021              44  71  84     40      52     8            28
+half of it                             7  10  26      3      36    60             1
+a third of it                          3   3  11      1      18    81             0
+nothing                                0   0   1      0       2    98             0
+whole to January 2023, half since     13  20  26      7      50    43             3
+whole to January 2023, nothing since   2   1   1      0      12    88             0

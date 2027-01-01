@@ -527,5 +527,18 @@ rounds:
   closed: '2027-01-01T10:55:03+00:00'
 - id: events_flow-r11
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2027-01-01T11:55:03+00:00'
+  outcome: useful_negative
+  feedback: 'Dollars bought before the Tokyo fixing on payment days of Japanese firms: 5.5 bp a day extra on 2000
+    to 2014, held on 2015 to 2021 (2.7% a year), 1.15 bp and 0.25% a year since 2022; weaker by a frozen plan, closed.'
+  closed: '2027-01-01T14:14:12+00:00'
+- id: models-r11
+  department: models
+  stage: closed
+  started: '2027-01-01T14:16:14+00:00'
+  outcome: useful_negative
+  feedback: 'Eighteen walls that keep large money out: the firm ones count heads, not money, and give a private
+    account 1,000 to 4,000 dollars a year; none passes with the data at hand, sec.gov and Hong Kong are the owner''s
+    to open.'
+  closed: '2027-01-01T14:37:13+00:00'

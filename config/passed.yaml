@@ -124,3 +124,7 @@ not_passed:
     missed: [P4]
     why: "Its Sharpe ratio was 0.02 below that of the Nasdaq-100 fund in the later years."
     source: docs/research/next-level/results/ndx_leaders/RESULT.md
+  ef_gotobi_fix_later:
+    missed: [P5]
+    why: "On the further years of the same market, 2022 to October 2026, it earned 0.25% a year, less than T-bills."
+    source: docs/research/next-level/results/ef_gotobi_fix_now2/RESULT.md

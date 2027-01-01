@@ -1,0 +1,39 @@
+id: ef_gotobi_fix_now
+title: 'The dollar before the Tokyo fixing on Japanese payment days, 2022 to October 2026: first attempt, stopped before any return'
+family: calendar
+group: followups
+status: preregistered
+asset_class: currencies, US dollar against Japanese yen
+horizon: seven hours, about 61 nights a year
+period: 2022-01-01 to 2026-10-31 (asked, not read)
+tested_on: '2027-01-01'
+idea: The unchanged rule of ef_gotobi_fix_later on the years after it was last read, with its publication in January 2023 inside them.
+idea_source: ef_gotobi_fix_later
+reason: As ef_gotobi_fix_later. Only these years can say whether the rule outlived its publication.
+data: ext/ef_fx_minutes_now, one-minute bid bars of HistData.com, 14 files
+data_read:
+- USDJPY, one-minute bars | 2022-01-01 to 2026-10-31 | clock, gaps and days without a price; no return
+locked_read: started once on 1 January 2027, stopped by the program's own file check before any return
+benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday
+headline:
+  value: null
+  metric: no figure; the read was stopped
+plain: We wanted to know whether the dollar rule for Japanese payment days still works since 2022. The price files lack 44 days of 2023, so the test stopped itself before any result.
+result: >-
+  44 of 199 asked days of 2023 have no price, 10 would have been allowed. 2022, 2024, 2025 and 2026 passed every check; the clock of the files is right in all years. No return was computed or seen.
+verdict: No word, neither for nor against the rule. The plan is ended by its own terms; a new plan needs a new freeze and says that it is the second attempt.
+failure_class: not_testable
+trials: 0
+reopen_if: Done the same day under ef_gotobi_fix_now2.
+notes: No strategy record, because there is no result.
+no_record: The read was stopped by a file check before any return; there is nothing to record.
+sources:
+- docs/research/next-level/results/ef_gotobi_fix_now/read.txt
+- docs/research/next-level/results/ef_gotobi_fix_now/READER.md
+- docs/research/next-level/prereg/ef_gotobi_fix_now.md
+- docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+links:
+  code: scripts/research/center/events_flow/r11_now.py
+  prereg: docs/research/next-level/prereg/ef_gotobi_fix_now.md
+  result: docs/research/next-level/results/ef_gotobi_fix_now/READER.md
+  config: config/research/ef_gotobi_fix_now.yaml

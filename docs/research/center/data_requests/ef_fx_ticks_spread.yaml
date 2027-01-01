@@ -1,0 +1,20 @@
+id: ef_fx_ticks_spread
+department: events_flow
+source: HistData.com, free tick files (generic ASCII) of USDJPY with bid AND ask; the same site, pages and terms as ef_fx_minutes, no origin of the quotes named
+url: https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes
+terms: >-
+  As read on 1 January 2027 for ef_fx_minutes (words there): nothing bars programs or private storage. FAQ: "The Ask price is only included in the Tick data of the Generic ASCII format. With both Bid and Ask you'll have the spread value for each specific tick."
+steps: >-
+  Program scripts/research/center/events_flow/r11_ticks.py, which refuses to load while this request is not approved. Twelve month files of USDJPY, one a year from 2010 to 2021, the month drawn by lot before any was opened (seed 20270101):
+  2010-09, 2011-04, 2012-11, 2013-08, 2014-11, 2015-01, 2016-04, 2017-06, 2018-10, 2019-02, 2020-05, 2021-08.
+  One connection, 10 seconds between requests, two requests a file, no personal data; new folder data/store/ext/ef_fx_ticks_spread/raw/. Any 401, 403, 429, 451, captcha, login or page without the form ends it.
+size_gb: 0.3
+needed_for: [ef_gotobi_fix]
+point_in_time: each quote carries its millisecond in the file's clock; the clock is compared with the minute bars before use
+dead_names: does not apply
+second_source: bids against ef_fx_minutes at the same minute; the spread against what two Japanese houses publish for 2026 (round page)
+use: >-
+  Only the spread: middle and 90 of 100 of ask less bid in the minute before 3:00 and before 9:55 Tokyo time, payment days and other days apart, by year. No move, no return. It settles the cost and nothing else.
+status: loaded
+decision: "Head, 1 January 2027, after the word held: approved as written, twelve months of 2010 to 2021, at most 0.5 GB, spread only, no move and no return. Terms as read the same day for ef_fx_minutes; 81 GB of disk free; it can change the result, because the trade lives or dies with the cost at 3:00. One refusal ends it. Loaded the same day: 12 files, 76 MB, no refusal. Bids equal the minute bars, so the clock is the same."
+date: 2027-01-01

@@ -2,15 +2,25 @@
 
 ## Resume here
 
-Round `events_flow-r10` (1 Jan 2027) is finished and handed in, stage `result_review`: **DEAD** (t -0.22 on 162 new weeks, 1.645 asked; double cost below zero too). Closed for good by the charter. Nothing runs, no member is active.
-- Page `rounds/events_flow-r10.md`, draft entry `entries/ef_deposit_rank.yaml`, card `ideas/ef_deposit_rank.yaml` (tested), request `data_requests/ef_eth_flows_weeks.yaml` (loaded), notes `notes/events_flow-r10_*`, programs `scripts/research/center/events_flow/r10_*.py`, `check_r10.py`, data in the store `ext/ef_eth_flows_weeks/`.
-- Known fault, not mended on purpose: `r05_flows.block` gives a contract shared by two tickers to the later one (MATIC and five others were never ranked). Mend it before any new use of the transfers (data sheet `ef_eth_flows.md`).
-- Next: the head's verdict and the entry into the knowledge base.
+Round `events_flow-r11` (1 Jan 2027), stage `testing`: payment days of Japanese importers and the Tokyo fixing of 9:55. Look on 2000 to 2014: all lines held. Frozen read of 2015 to 2021: **held**. First attempt at 2022 to October 2026 (`ef_gotobi_fix_now`): stopped by its file check before any return, whole hours missing in the source's file of 2023. **The second and last plan, `next-level/prereg/ef_gotobi_fix_now2.md`, waits for the head's commit, freeze, row in `locked_reads.csv` and approval of `data_requests/ef_fx_ticks_2023.yaml`.** No return of 2022 or later has been seen by anybody. Nothing runs, no member is active.
+- Program `scripts/research/center/events_flow/r11_now2.py` (trial, chances, proof; `load` and `read` refuse before the freeze), settings `config/research/ef_gotobi_fix_now2.yaml`, tests `r11_now2_test.py`, outputs `notes/events_flow-r11_now2_*.txt`, cause `notes/events_flow-r11_cover.txt`, skeptic `notes/events_flow-r11_skeptic_now2.md`. Order of the read: section 8 of the plan.
+- **Order of the head, 1 January 2027, after the cause of the holes was known and before any price of these years was seen:** the branch of section 7 (1 March to 31 July 2023 left out whole if only counts of days are missed after filling; then all checks again; a second miss ends it). Skeptic on it: `notes/events_flow-r11_skeptic_branch.md`.
+- **Do not open the price columns of `ext/ef_fx_minutes_now`**; only `r11_cover.py` (times) has looked into it.
+- Forbidden: other hours of purchase, pairs, calendars or splits on any year; a third attempt.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: branch built into the second plan on the head's order, tested on invented files, chances reckoned, skeptic's four musts taken over; handed in for the freeze.
+- 1 Jan 2027, lead: cause of the stop found by times alone, second plan with filling from ticks, program and tests written, skeptic's three musts taken over; handed in for the freeze.
+- 1 Jan 2027, lead: tick sample loaded and cost measured, result page, draft entry and record drafts written, plan for 2022 to October 2026 with program and tests, skeptic's seven musts taken over; handed in.
+- 1 Jan 2027, lead: plan, program, chances, file checks for 2015 to 2021 written, skeptic's six musts taken over, tick request prepared; handed to the head for the freeze.
+- 1 Jan 2027, lead: checker (same figures) and skeptic (stands, reason not shown) back; results, corrections, lesson, entry, card and log written; handed in.
+- 1 Jan 2027, 12:31 UTC, lead: head's yes, the one look taken, all six lines hold; checker and skeptic called.
+- 1 Jan 2027, 12:30 UTC, lead: load complete, clock of all three pairs checked and mended for 2019 on, handed in at the ideas gate.
+- 1 Jan 2027, 12:18 UTC, lead: files checked, cases, chances, bill and card written; skeptic on the plan back, four musts worked in; program written and tried on invented prices.
+- 1 Jan 2027, 12:05 UTC, lead: round 11 opened, memory searched, five sources read, page with calendar, windows, cost and lines written before any price, terms read, load started.
 - 1 Jan 2027, lead: checker back (same verdict, one fault in the contract join, confirmed), results, entry, card, data sheet written; handed in.
 - 1 Jan 2027, 11:39 UTC, lead: load stopped by the clock at 162 weeks, counts and new chances written, the one look taken: DEAD; checker called.
 - 1 Jan 2027, 00:06 UTC, lead: round 10 opened, memory searched, 172 weeks drawn, request written, load started, wrapper, tests, chances and page written; waits for the commit.

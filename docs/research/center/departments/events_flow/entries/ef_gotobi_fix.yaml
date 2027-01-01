@@ -1,0 +1,49 @@
+id: ef_gotobi_fix
+title: 'Does the dollar rise against the yen into the Tokyo fixing on the days on which Japanese importers pay?'
+family: calendar
+group: followups
+status: exploratory
+asset_class: currencies, US dollar against Japanese yen
+horizon: seven hours, about 60 times a year
+period: 2000-06-01 to 2014-12-31
+tested_on: '2027-01-01'
+idea: >-
+  Japanese firms pay bills on the 5th, 10th, 15th, 20th, 25th and 30th, moved to the working day before. Their banks set the day's dollar price at 9:55 Tokyo time and buy dollars ahead. Buy dollars for yen at 3:00 Tokyo time on those days, sell at 9:55, Tuesday to Friday.
+idea_source: Ito and Yamada 2016 (sections and tables); Bessho, Sugimoto, Suzuki 2023, arXiv 2301.13204 (whole); card ef_gotobi_fix
+reason: Importers must buy that day at their bank's price of 9:55, whatever it is, and the day is known to everybody beforehand.
+data: ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown
+data_read:
+- USDJPY, EURUSD, GBPUSD, one-minute bars | 2000-06-01 to 2014-12-31 | one look with six lines fixed and committed before
+- 'USDJPY from 2015 on was read under ef_gotobi_fix_later and ef_gotobi_fix_now2'
+locked_read: none
+benchmark: other Japanese working days of the same weekday and year; beside it buying every Tuesday to Friday
+headline:
+  metric: move on payment days less other days, 3:00 to 9:55, bp a trade (range 95%); 3.0 were asked
+  value: 5.5
+  lo: 2.9
+  hi: 8.1
+plain: >-
+  From 2000 to 2014 the dollar rose against the yen overnight when Japanese importers had to pay: 3.6% a year after today's costs. It held until 2021; since 2022 hardly anything is left.
+result: >-
+  849 payment days against 1,950 others: extra 5.5 bp (error 1.33, t 4.14), payment days 7.05 bp; 3.2 bp to 2007 and 7.7 after; 5.2 without the states' sale of yen on 18 March 2011; 1.4 and 1.6 against euro and pound. All six lines hold. June 2000 to July 2010, unread by any source for this window: 4.55 bp (error 1.67).
+  Fully paid, 1.0 bp a round trip: 3.6% a year, largest loss 3.3% on finished trades, two losing years of fifteen; 2.9% with the higher costs of the time (assumed). Buying every Tuesday to Friday made 3.5% at the same cost and 1.6% against 3.0% at double cost. A second person with own code finds the same figures.
+verdict: >-
+  Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sources' figures for 2018 to 2020 come to about 1% a year. The reason is not shown: the extra arises before 9:00, and already before the purchase, not in the last hour before the fixing.
+failure_class: none
+trials: 4
+reopen_if: >-
+  Read on 2015 to 2021 (ef_gotobi_fix_later, held) and on 2022 to October 2026 (ef_gotobi_fix_now2, weaker). No other hour of purchase, no other calendar and no split on these years.
+notes: >-
+  The site says its files keep Eastern Standard Time without daylight saving; they keep New York time with it, from 2019 on changed on Europe's dates (proved against the Federal Reserve's noon rate). Prices are bids: the spread at 3:00 is the cost, and no source for it at that hour was found.
+  The sources had read August 2010 to 2020. Trials: windows A (decides), B, C and month ends; the skeptic's 52 figures are checks. Chance to pass lines 1 to 4, written before: 84 in 100 at the published size, 26 at half of it, 0.4 without an effect.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r11.md
+- docs/research/center/departments/events_flow/notes/events_flow-r11_look.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r11_checker.md
+- docs/research/center/departments/events_flow/notes/events_flow-r11_skeptic_plan.md
+- docs/research/center/departments/events_flow/notes/events_flow-r11_skeptic_result.md
+- docs/research/next-level/data/ef_fx_minutes.md
+- scripts/research/center/events_flow/trials.csv
+links:
+  code: scripts/research/center/events_flow/r11_look.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r11.md

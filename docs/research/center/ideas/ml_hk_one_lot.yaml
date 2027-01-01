@@ -1,0 +1,21 @@
+id: ml_hk_one_lot
+department: models
+title: One lot of every new share in Hong Kong, sold on its first day
+thesis: >-
+  Apply for the smallest lot in the public part of every listing in Hong Kong and sell what is allotted on the first day. One application per head is allowed, lots are drawn. About 600 dollars lie still for some days a case (own estimate), the rest of the account stays in bills.
+who_pays: The company that lists. It sells below the price of the first day, and the exchange's rules set a part aside for the public.
+source: >-
+  HKBU student paper, 22 January 2026 (through a summary) - 53 listings to July 2025, 30.69% chance of a lot, 1,050 HKD a won lot; 17 listings after the new rules, 7.89% and 4,217 HKD. Ritter (read) - first day 7.7% on average for 665 main-market listings of 2009 to 2017.
+  Longbridge (summary) - 133 listings in 2026, 47.6% on average, 26% below the issue price. Mazouz and others 2017 (abstract) - chance of a lot included, small applicants earned more than the riskless rate after 1998.
+nearest: [ef_new_listing_index_buy, cr_new_perp_short]
+new: No card on the allotment of new shares. Searched - allotment, first day, IPO, listing, subscription.
+data: >-
+  Not in the store. Needed by listing for 2009 to 2024 - issue price, lot, chance of one lot, first opening and close; perhaps 1,500 cases. hkex.com.hk and etnet.com.hk forbid programs.
+  Ceiling from the averages - 2,200 dollars in seven months of 2025, 725 in the ten weeks after the change, so about 3,800 a year or 15% of 25,000, half of it 7.5%. The truth is lower, because the best ones are drawn least, and 2025 and 2026 are fat years; fair guess 3 to 6% of the account a year above bills.
+  Breaking question for the file - sum over all listings of chance times gain of that same listing, by year.
+  Needs an account with a broker that applies in Hong Kong; the pages of Interactive Brokers contradict each other on a Hong Kong address (search summary). So a matter for the owner. Odds of the lead: 1 in 6.
+status: needs_data
+decision: >-
+  Head, 1 January 2027: for the owner. Needs an account in Hong Kong and a file of listings with the chance of one lot; the exchange and the news site bar programs. The size rests on one report and two good years.
+kb:
+date: 2027-01-01

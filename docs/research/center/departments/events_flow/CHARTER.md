@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** Dollars bought before the Tokyo fixing on payment days of Japanese firms: found on 2000 to 2014, held on 2015 to 2021, hardly anything left since 2022 (`ef_gotobi_fix`, `_later`, `_now2`). Currency minutes of 2000 to October 2026 lie in the store with the right clock; the next question about them must name what keeps others from taking the gain.
+
 **Round 11 (head, 1 January 2027, afternoon): the days on which a fixing must be large.** Never asked here: `gotobi`, `tokyo fix`, `london fix`, `fx intraday` bring no entry. On record as reading only: `momentum-r06` J7 and M1, the dollar before and after every fix on every day (Krohn, Mueller, Whelan): a ratio near 2 before costs, 0.29 for the yen at half the quoted spread. It was put aside for cost and for want of minute data.
 
 1. **The chain.** Banks in Tokyo set their customers' dollar price of the day at 9:55. Japanese importers pay on days that end in 5 and 0 (gotobi), moved to the working day before when that is a holiday. They must buy dollars at that price, whatever it is; the banks buy ahead of it, and the dollar should rise into 9:55 and give back after. Payer: the importer who accepts the price of 9:55.
