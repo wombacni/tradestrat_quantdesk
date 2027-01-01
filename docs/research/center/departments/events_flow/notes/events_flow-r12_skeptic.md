@@ -66,3 +66,72 @@ Marks: **C** computed by me, **R** read in code or tables, **S** suspected. All 
 **Stands with these limits:** the book is real on these quarters and free of errors that flatter it; that the *owners* make it is not shown, the story has to be rewritten, and the figure to reckon with is 6 to 8 a year, not 21.
 
 My odds for the eight quarters left alone: above zero after cost **65 in 100**; with t above 1.65 **25 in 100**; better than the own move alone by two errors **10 in 100**.
+
+## On the plan, draft 1
+
+Two looks were open. Named before it ran: **look 7,** the plan's own rule (three spans, map without lists) less the books of theme, like movement and own move in the same form, by week, early and late quarters apart. Reason: the plan gives theme no say, and my first finding was that owners are not told from theme. Look 8 is not used.
+
+Marks as above. I ran the path of `run` over the eight quarters left alone with **invented prices**. Real in it: the map, the list of contracts, and dollars traded (is there a bar, is the coin on the list). Close, spread, funding, beta and likeness were invented; my reader refuses every field but dollars traded. The head's word was not touched.
+
+**Look 7** (C), the plan's rule less the same form with another tie, after cost, points a year (errors):
+
+| less | all | 2021-22 | 2023-24 |
+|---|---|---|---|
+| own move alone | 14.6 (1.6) | 26.1 (1.6) | 3.3 (0.4) |
+| **theme** | **10.5 (0.9)** | 11.1 (0.5) | 10.0 (1.2) |
+| like movement | 17.5 (2.4) | 6.9 (0.5) | 28.1 (4.0) |
+
+### Musts
+
+**P1. `run` keeps no result and does not run once.** (R) `r12_check.py` line 150 asks whether `events_flow-r12_check.txt` exists, but no line writes it. Sent there with `>`, the shell makes the file first and the program stops with "looked already". Sent elsewhere, it can run again and again. *Settle:* the program writes the file itself, a mark before the first price is opened and the figures after; it also keeps the daily series in the private place for the recount.
+
+**P2. Any map is taken.** (R) The folder is an argument and is not checked: the map *with* wallet lists would run without a word, and both lie in a scratch folder that a restart can empty. *Settle:* hash of the 40 window files in the settings, checked before the door opens; a copy in the store.
+
+**P3. Words and program part ways.** A blind recount from the plan alone would differ here:
+
+| Plan | Program | Weight |
+|---|---|---|
+| step 3, list "at the end of the day before" | the coin must ALSO be on the list on the map's day, 8 to 14 days earlier (`r12_rule.py` 40, through `likeness`) | touches 29% of the closed rankings, 2% of the coins (C) |
+| the same, at 00 UTC | the day before the one that just ended | other list at 162 of 726 midnights (C) |
+| step 2, "less what size and age explain" | counts of three windows summed on the coins of the newest, one fit, traits of the newest window | cannot be recounted from the words |
+| step 4, beta | against the equal mean of the coins listed on the map's day (the Monday less 8 days, not the window's end), at least 60 days, held to 0 to 3, 1 if unknown | open |
+| step 6, "those the quarter already allows" | also coin by coin: a coin without a bar 48 or 72 hours ago gets the mean of the rest; a span needs 20 coins. Bites on 4 to 6 April 2022 | open |
+| step 6, places | (rank - 0.5) / n through the bell curve | open |
+| step 8 | a ranking whose fill falls on or after the quarter's last bar is dropped | open |
+| step 9 | missing half-spread: 99th percentile of all | open |
+| section 3, twins | thirds by trade on the map's day, over all coins of the map; next coin by lot | open |
+| lines 1 and 4 | all 731 days, also empty ones; weeks Monday to Sunday, broken ones too | open |
+
+*Settle:* put these into the plan, and say whether the checker gets the finished map or draws it himself.
+
+**P4. The row "own move whole, circle nothing" is reckoned wrongly.** (C) `chances` lets a rule with a worthless circle earn the whole of the own move (24 before cost). It cannot: half of its score is then noise, and it earns what the twins earn, 14. Done so, with the plan's own draws:
+
+| Truth | After cost | Lines 1 to 5 | HELD | PAYS | CIRCLE | NOT SHOWN |
+|---|---|---|---|---|---|---|
+| plan's row | 11.8 | 57 45 57 16 80 | 8 | 36 | 8 | 47 |
+| **circle worthless, own move whole** | 1.7 | 13 8 13 2 40 | **0** | 8 | 1 | 91 |
+| circle worthless, own move half | -5.4 | 2 1 13 6 16 | 0 | 1 | 5 | 94 |
+| as in the late quarters (lead 3) | 14.8 | 71 60 73 27 88 | 16 | 43 | 10 | 31 |
+
+The plan's row means "the circle neither helps nor harms". The mistake speaks against the rule, not for it: HELD is a better proof against a worthless map than the plan says. The other rows I get again to the digit.
+
+**P5. "CIRCLE SHOWN" is too strong a word.** (C, R) With nothing true at all it comes up in 11 of 100, by the plan's own table. Line 3 alone is no 5 in 100 test: the rule less the twins' mean has an error of 7.5 points, the twins among themselves only 5.8, so a true but useless map passes in 13 of 100. The word also falls on a rule with a ratio of 0.69 that earns well, where "costs eat it" is false. *Settle:* "CIRCLE HINTED, LINES OF MONEY MISSED", and no claim that the map says something true.
+
+**P6. HELD does not say "owners".** (C) Theme has no say in the lines, and the lead over it is 0.9 errors. *Settle:* either a line on theme, or HELD says "a circle of coins that belong together", with theme's book printed beside it in the same sentence.
+
+**P7. "One coin is at most 4 to 5% of the account on one side" is wrong.** (C) With 37 coins it is 6.8%. Highest by quarter: 6.8, 4.7, 6.8, 6.1, 6.6, 5.7, 4.0, 5.1; the floor of 20 coins allows 12.5. In the quarters of May 2021, Luna and FTX it is 6 to 7. And the number of coins stands still, so a sold coin that doubles weighs double. The 8 to 10% for the worst day should be reckoned anew from that.
+
+### Shoulds and notes
+
+- **P8.** Section 5 draws from weeks without a shock. Chances of lines 1 and 5 are kinder than the quarters will be. Say so beside the table.
+- **P9. Without a source in the notes I was given:** "would pass the lines less often at every size" (section 2); the largest losses of 9, 14 and 23% (section 7). `chances` prints neither. Show or strike.
+- **P10.** Section 9: "a map half a year old did nearly as well" was 16.2 against 20.9, a fifth less, on the older form with lists. "So a day a week would do" was never tried.
+- **P11.** Section 11: that mixing in theme and like movement made the book worse "speaks for the owners themselves". As a difference to theme it is 0.9 errors. Say "fits".
+- **P12.** The four words leave no gap: every pattern of the five lines has one word. Nothing lets a missed line through.
+- **P13.** The odds of 1 in 9 fit the table.
+
+### What held
+
+(C, invented prices) All 2,904 rankings of the eight quarters are scored, 37 coins at least; 731 days; every quarter ends empty. Spoiling 2021 Q3, 2023 Q1 or 2024 Q1 moves no score of the quarter before. The hole of April 2022: 37 coins are ranked until 4 April 00 UTC, 58 from 06 UTC, no order without a bar. Twins rank the same coins. Six coins of the map end inside these quarters (2, 1, 3) and pass. (R) `setup` empties the one cached table that could carry learning prices over; `weights` keeps links only; workers read the settings anew and set up their own door. **Not tried:** the real spread and funding tables of these quarters, and 200 twins in two workers through the second door.
+
+**Verdict on the plan: not ready; P1 to P7 first.** None of them needs another look.

@@ -1,0 +1,44 @@
+events_flow-r12: the head's five questions, asked of form C (r12_w7.py, r12_coat.py). Learning quarters only.
+1. map windows that end less than eight days before the Monday of the week of use: 0 of 2752 | least days from the end of the newest window to the ranking: 8
+2. coins that come to the map from window to window, mean 8.9, that leave 6.6, on it 64
+5. coins ranked 136; of them without a bar at the end of September 2024 19, they bring 3.2 of 26.4 points a year; orders without a bar 12
+    {'AGIXUSDT': ('2024-06-25', -0.16), 'AKROUSDT': ('2022-04-01', 0.95), 'ANTUSDT': ('2024-04-01', -0.7), 'AUDIOUSDT': ('2024-05-16', 1.01), 'BZRXUSDT': ('2021-12-19', 1.59), 'CVCUSDT': ('2022-10-01', 0.72), 'DODOUSDT': ('2022-04-01', 0.71), 'FRONTUSDT': ('2024-08-23', 0.08), 'FTTUSDT': ('2022-10-01', -0.12), 'GALUSDT': ('2024-07-11', 0.26), 'KEEPUSDT': ('2022-02-15', 0.83), 'MATICUSDT': ('2024-09-04', -2.98), 'MDTUSDT': ('2024-05-16', -0.14), 'NUUSDT': ('2022-02-15', 0.46), 'OCEANUSDT': ('2024-06-25', 0.42), 'RADUSDT': ('2024-05-14', -0.0), 'RNDRUSDT': ('2024-07-16', 0.24), 'TLMUSDT': ('2022-04-01', -0.73), 'YFIIUSDT': ('2022-04-01', 0.77)}
+                                    gain   cost  funding  after  twice  ratio  t week  swing  worst  long  short  a day   days
+C                                  39.51  12.45    -0.62  26.44  13.99   1.77    3.53  14.91 -10.13  9.38  29.52  49.85  730.0
+2. C, on the map for two windows   37.05  11.54    -0.31  25.19  13.65   2.05    3.85  12.31  -7.50  1.56  35.18  47.11  730.0
+3. circle alone, 1 h later         30.03  11.83    -0.02  18.18   6.35   1.06    1.86  17.19 -15.01  6.40  23.62  47.57  730.0
+3. own alone turned, 1 h later     26.82  12.70    -0.63  13.50   0.80   0.64    1.11  21.08 -29.07  4.13  22.07  50.75  730.0
+3. circle alone, 6 h later         23.70  11.73    -0.03  11.93   0.20   0.73    1.31  16.34 -17.10  0.99  22.67  47.43  730.0
+3. own alone turned, 6 h later     24.55  12.58    -0.40  11.57  -1.01   0.57    0.98  20.46 -30.40  3.18  20.97  50.61  730.0
+3. circle alone, 24 h later        11.38  11.62    -0.14  -0.38 -12.01  -0.03   -0.04  15.13 -16.07 -6.87  18.11  47.03  730.0
+3. own alone turned, 24 h later    15.71  12.45    -0.04   3.22  -9.23   0.17    0.31  18.70 -28.54 -1.71  17.38  50.14  730.0
+3. C, 6 h later                    33.33  12.35    -0.40  20.58   8.24   1.36    2.62  15.19 -14.35  5.49  27.44  49.71  730.0
+3. C, 24 h later                   19.53  12.22    -0.15   7.17  -5.05   0.46    0.88  15.53 -19.87 -0.67  20.05  49.24  730.0
+1. C, map without any wallet list  37.97  12.45    -1.25  24.27  11.82   1.68    3.46  14.43  -9.84  7.31  29.41  49.52  730.0
+
+per cent of the stake in each quarter, after all:
+                                   2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+C                                    -1.6    12.7    10.5    12.0     0.2     4.2     7.4     7.5
+2. C, on the map for two windows      2.4    14.1     5.8     9.5    -0.1     1.3    10.6     6.8
+3. circle alone, 1 h later            3.9    22.2     2.6     7.0    -1.7     5.3     5.5    -8.4
+3. own alone turned, 1 h later       -6.9    -1.5     9.7     5.5    -0.7    -2.9     5.7    18.1
+3. circle alone, 6 h later           -0.3    19.2     1.7     6.4    -2.5     5.1     4.0    -9.7
+3. own alone turned, 6 h later      -11.9     1.2     9.0     6.1    -1.6    -3.1     6.4    16.9
+3. circle alone, 24 h later          -0.6     9.3    -2.2     2.7    -2.7     7.1    -2.6   -11.7
+3. own alone turned, 24 h later     -16.5     1.7     6.4     2.7    -1.0    -3.2     7.6     8.8
+3. C, 6 h later                      -8.0    11.9    10.0    12.0    -1.4     3.9     7.1     5.6
+3. C, 24 h later                    -11.0     8.7     5.0     5.7    -0.4     4.4     4.0    -2.1
+1. C, map without any wallet list     1.2    11.3     9.6     9.7    -0.8     1.8     6.1     9.7
+
+4. Links of the daily gains with the desk's own coin books
+forms of the week ranking: ['stakes', 'stress', 'cap', 'dearer way']
+coin_premia, rows dated by the day: 640 days; {'regions': -0.1, 'Korea': -0.08, 'America': -0.09, 'us_share': -0.06, 'carry': -0.06}
+   C a year 31.1%, left beside the first three 32.2% (error 9.5)
+coin_premia, rows dated by its end: 636 days; {'regions': 0.08, 'Korea': 0.01, 'America': 0.08, 'us_share': 0.06, 'carry': 0.04}
+coin_neutral, rows dated by the day: 730 days; {'neutral': -0.12, 'trend': -0.03, 'market': 0.08, 'both': -0.09, 'trees': nan}
+   C a year 26.4%, left beside the first three 27.5% (error 10.5)
+coin_neutral, rows dated by its end: 725 days; {'neutral': 0.0, 'trend': 0.04, 'market': 0.02, 'both': 0.03, 'trees': nan}
+week ranking v2, rows dated by the day: 541 days; {'cap': -0.15, 'dearer way': -0.15, 'stakes': -0.15, 'stress': -0.14}
+   C a year 28.4%, left beside the first three 29.4% (error 8.7)
+week ranking v2, rows dated by its end: 538 days; {'cap': 0.03, 'dearer way': 0.03, 'stakes': 0.03, 'stress': 0.03}
+   C a year 28.4%, left beside the first three 30.4% (error 8.8)

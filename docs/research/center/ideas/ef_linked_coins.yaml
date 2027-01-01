@@ -1,6 +1,6 @@
 id: ef_linked_coins
 department: events_flow
-title: One coin is hit, what happens to the coins tied to it by owners, by theme or by like movement?
+title: A coin that rose alone falls back, a coin that rose with the coins of the same owners does not
 thesis: >-
   Coins are tied by the same owners, the same theme and by having moved alike. After a large move of one, its neighbours may go on the same way (slow news), fall and come back (owners who must sell) or go the other way (money moves over).
   The sign, the horizon and the tie are left open on purpose; they are learned on eight quarters drawn by lot, one rule is then written down and tried once on the other eight.
@@ -19,5 +19,8 @@ kb:
 notes_before_first_figure:
   first_odds: 1 in 12 (head), 1 in 15 (lead) for something that earns after cost on the quarters left alone; 1 in 4 that a tie foretells anything there before cost
   sources_read_in_full: 5 of 25
-  links_looked_at_one_by_one: 7 planned
+  links_looked_at_one_by_one: 7
+after_the_workshop: >-
+  89 of 100 looks on eight learning quarters. After a day on which the coins with the same owners rose, a coin goes on the same way for two days (t 3.6), falls do not carry it; theme and like movement do it less. Coin that rose alone falls back 53 bp in three days.
+  Book, fully paid, after all cost 24% a year, ratio 1.68, largest loss 10%; own move alone 10%; 200 shuffled maps 0%. Lead over the own move 26 points early, 3 late. Plan notes/events_flow-r12_plan.md; odds of the lead that all lines hold 1 in 9.
 date: 2027-01-01

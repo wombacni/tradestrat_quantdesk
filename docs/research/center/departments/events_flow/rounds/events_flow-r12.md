@@ -173,5 +173,50 @@ Per cent of the account a year, half of it long and half short, fully paid, no l
 
 At 66 looks I stop looking. A second builder and the skeptic come next.
 
+## 11. After the second builder and the skeptic
+
+**The book was built a second time from words alone:** the same scores in all 2,752 rankings, 21.9% a year against 20.9 ([note](../notes/events_flow-r12_second.md)). Three faults of mine, none flattering: the twins in section 10 belong to "circle less own", not to the form with rises (the right ones: about 0 on average, best of 30 +6%); stakes were put back to size without a charge; some changes were booked at a last price. From here on his book is used.
+
+**The skeptic reproduced it and found no look-ahead** ([note](../notes/events_flow-r12_skeptic.md)). What he changed:
+- **The story stood on its head.** What the coin did in the next three days against the market, sorted by its own last day and by its circle:
+
+| | circle quiet | circle rose |
+|---|---|---|
+| coin fell | 0 bp | +28 bp (t 2.8) |
+| middle | -3 | +23 (4.7) |
+| **coin rose** | **-53 (t -7.2)** | -8 (-0.7) |
+
+  So: **a rise without company is given back, a rise with company stays.** That is a better sentence than "the laggard catches up", and it needs no buying by the owners we can see.
+- **"Owners only" is not proven** as a difference between books: owners less theme 10.5 points (t 1.4), owners less own move alone 12.0 (t 1.6).
+- He reckons with 6 to 8% a year outside, not 21.
+
+**Six last looks, chosen and with a rule for the choice [written before](../notes/events_flow-r12_last_looks.md).** Averaging owners with theme and like movement made the book worse (ratio 1.3 against 2.0), all coins worse still (0.9). That fits the owners' map being the better one; as a difference to theme it is not proven (0.9 errors). Averaging one, two and three days made it earn more (26.4%, ratio 1.77). By the rule this form goes forward.
+
+**The head's five questions** ([figures](../notes/events_flow-r12_questions.txt)):
+
+| Could it be made by... | Answer |
+|---|---|
+| wallet lists written later? | Map without any list: 24.3% instead of 26.4. **The rule now uses this one.** No map window ends less than eight days before use |
+| coins that come to the map because they get popular? | Only coins on the map twice: 25.2%, ratio 2.05 |
+| bounce, or the price of midnight? | Circle alone 18, 12 and 0% filled 1, 6 and 24 hours later; own move alone 14, 12 and 3; together 26, 21 and 7 |
+| our own books in another coat? | No: links of the daily gains with the book on American demand, the neutral book and the week ranking between -0.15 and +0.08 |
+| coins that ended? | 19 of 136; they bring 3 of 26 points |
+
+**The rule in the workshop, as it goes forward:** 24.3% a year after cost (38.0 before), ratio 1.68, largest loss 10%, 11.8% at twice the cost, seven of eight quarters above zero; own move alone 9.6%; 200 twins 0.2% on average, the best 17.7%. By year 25, 39, 2 and 32%. **Weakest point:** the lead over the own move was 26 points a year in the four early quarters and 3 in the four late ones.
+
+90 of 100 looks are used; the last ten are not taken.
+
+## 12. The first check: what it can answer
+
+Plan: [`events_flow-r12_plan.md`](../notes/events_flow-r12_plan.md), draft 2, after the skeptic's seven musts. Five lines, all of them after all cost. If everything is as in the workshop they hold together in 65 of 100 cases, at half the size in 9, if the circle tells nothing in none. My odds: 1 in 9. The words for every outcome stand in section 8 of the plan. Largest loss to reckon with: 20 to 30% of the stake, because the great shocks of these years lie in the quarters left alone.
+
+## The head's word before the check (2027-01-01T20:59Z, no price of the eight quarters read)
+
+1. **Opened,** once, by draft 2 of the plan. I have read plan, skeptic, settings and program. The five lines are mine, all after all cost; the words for every outcome stand.
+2. **First odds stay on the page:** head 1 in 12, lead 1 in 15 (now 1 in 9), skeptic 1 in 10 that it beats the own move by two errors. Low bids, payment days, goods and the timetable of hours all looked fine where they were learned, and fell.
+3. **What I expect to see missed first** is line 4, what the circle adds. In the four late learning quarters it was 3 points.
+4. The daily series may be given to the recount from the store, **after** his own figures are written down; they stay out of the repository.
+5. The great shocks stay in. 2025 and 2026 stay closed whatever comes out.
+
 ## Feedback of the head
 

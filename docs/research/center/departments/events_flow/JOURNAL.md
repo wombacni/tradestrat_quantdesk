@@ -4,10 +4,10 @@
 
 Round `events_flow-r12` (opened 1 Jan 2027, evening), a LONG round until 3 Jan: coins tied by owners, theme, like movement. Page `rounds/events_flow-r12.md` (sections 1 to 8 are written), card `ef_linked_coins`.
 - **Done:** sources (`notes/events_flow-r12_sources.md`), map mended and drawn anew (`r12_ground.py`), theme list (`r12_theme.py`, sheet `ef_coin_themes.md`), three maps (`r12_maps.py`, `notes/events_flow-r12_maps.txt`), halves (`r12_halves.py`, `config/research/ef_linked_coins_halves.yaml`), door with tests (`r12_door.py`, `tests/test_ef_linked_coins_ground.py`).
-- **Halves committed** (d51bb3e6), workshop open. 66 of 100 looks used; results in section 10 of the page, notes `events_flow-r12_links.txt`, `_where.txt`, `_books.txt`, `_invented.txt`.
-- **Find so far:** circle's rises less own move, parts held 3 days: about 21% a year after cost in the workshop (ratio 2.0), twins about -4%. Programs `r12_lab.py` (bench), `r12_book.py` (money), `r12_w1.py` to `r12_w5.py` (looks).
-- **Runs:** second builder (`r12_second.py`, `notes/events_flow-r12_second.md`) and skeptic (`notes/events_flow-r12_skeptic.md`), 4 and 6 looks.
-- **Next:** read both, settle ONE rule (average of sensible settings, not the best), plan for the first check, skeptic on the plan, to the head.
+- **Workshop closed at 90 of 100 looks.** Sections 10 to 12 of the page; notes `_books.txt`, `_second.md`, `_skeptic.md`, `_last_looks.md/.txt`, `_questions.txt`, `_trial.txt`.
+- **The rule:** circle's rises less own move, mean of 1, 2 and 3 days, owners' map WITHOUT wallet lists, parts of 72 hours. Programs `r12_rule.py` (score), `r12_second.py` (book), `r12_check.py` (trial, chances, run), settings `config/research/ef_linked_coins.yaml`, tests `tests/test_ef_linked_coins_check.py`.
+- **Plan:** `notes/events_flow-r12_plan.md`. Draft 2, mended after the skeptic; **waits for the head.** He sets `word_of_the_head` in the settings and commits; then `r12_check.py run` (15 minutes, once). Map: store, `nl_results/center/ef_linked_coins/people`, hash in the settings.
+- **After the run:** blind recount (rc-checker), outside reader, entry, card.
 - Scratch of the map (people as numbers): `/private/tmp/claude-501/s/873273256953/scratchpad/ef12/map`; made again in two minutes by `r12_ground.py people <folder>`.
 - Forbidden: prices of the eight quarters left alone, 2025 and 2026; any further request to coinpaprika.
 
@@ -15,6 +15,7 @@ Round `events_flow-r12` (opened 1 Jan 2027, evening), a LONG round until 3 Jan: 
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, night, lead: second builder and skeptic back, six last looks, the head's five questions answered, rule chosen, check program, tests, chances and plan written; skeptic on the plan.
 - 1 Jan 2027, night, lead: workshop links 2 to 7, 66 looks; owners' ties go on, rises only; books written; second builder and skeptic called.
 - 1 Jan 2027, evening, lead: round 12 opened, scout back (25 sources, 5 in full), map mended, three maps compared, halves drawn and locked, bills and page written; handed to the head for the commit.
 - 1 Jan 2027, lead: branch built into the second plan on the head's order, tested on invented files, chances reckoned, skeptic's four musts taken over; handed in for the freeze.

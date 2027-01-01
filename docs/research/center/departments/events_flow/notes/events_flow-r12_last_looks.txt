@@ -1,0 +1,21 @@
+events_flow-r12, workshop, looks A to F. Program r12_w6.py. Learning quarters only; per cent of a fixed stake a year, 730 days.
+                                          gain   cost  funding  after  twice  ratio  t week  swing  worst   long  short  a day   days
+plain, as before                         35.02  12.35    -0.79  21.88   9.52   1.97    3.27  11.08  -6.73   8.18  26.05  49.41  730.0
+A three ties                             27.87  12.42    -0.70  14.75   2.33   1.31    1.89  11.22 -11.95   7.02  20.16  49.64  730.0
+B three ties, all coins                  22.13  12.48    -1.29   8.37  -4.11   0.92    1.12   9.11 -12.27  12.99   7.85  49.05  730.0
+C owners, 1 to 3 days                    39.51  12.45    -0.62  26.44  13.99   1.77    3.53  14.91 -10.13   9.38  29.52  49.85  730.0
+D three ties, 1 to 3 days                32.09  12.55    -0.57  18.97   6.42   1.26    2.21  15.09 -12.72   7.22  24.30  50.24  730.0
+own move alone, 1 to 3 days (yardstick)  26.82  12.70    -0.63  13.50   0.80   0.64    1.11  21.08 -29.07   4.13  22.07  50.75  730.0
+E rose alone, short, against all         22.33   6.56    -1.06  14.71   8.15   2.09    4.18   7.02  -4.10  -4.78  26.05  26.21  730.0
+
+per cent of the stake in each quarter, after all:
+                                         2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+plain, as before                           11.6     6.4     6.8     7.9    -2.5     1.3     6.6     5.7
+A three ties                               11.8     6.1     3.5     6.5    -5.2    -0.9     0.6     7.2
+B three ties, all coins                    15.7     4.2     0.1     1.5    -5.7     0.0     0.6     0.2
+C owners, 1 to 3 days                      -1.6    12.7    10.5    12.0     0.2     4.2     7.4     7.5
+D three ties, 1 to 3 days                   2.4     9.4     6.1     9.0    -0.3    -0.2     5.2     6.2
+own move alone, 1 to 3 days (yardstick)    -6.9    -1.5     9.7     5.5    -0.7    -2.9     5.7    18.1
+E rose alone, short, against all            6.6     6.6     4.2     4.5     0.2     0.6     2.0     4.8
+F plain, as before: wild days 25.5% a year, ratio 2.19; calm days 18.5% a year, ratio 1.76
+F D three ties, 1 to 3 days: wild days 28.4% a year, ratio 1.67; calm days 10.3% a year, ratio 0.79

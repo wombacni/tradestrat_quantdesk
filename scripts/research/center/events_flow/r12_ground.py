@@ -2,6 +2,7 @@
 """events_flow-r12, the ground: the map of shared owners drawn anew with the shared contracts mended.
 
     r12_ground.py people <scratch>   transfers -> who moved what (numbers instead of addresses, scratch only)
+    r12_ground.py nolist <scratch>   the same without any list of exchange wallets
     r12_ground.py map <scratch>      the four lines of cross_asset-r10 again; counts of people and links, no return
 
 The fault: six pairs of tickers share one contract (MATIC and POL, GAL and G, DODO and DODOX, TLM and its
@@ -57,13 +58,15 @@ def one_day(f: Path, c: pd.DataFrame, trade: pd.DataFrame) -> pd.DataFrame:
     return x[x.v >= m.DUST * x.groupby("coin").v.transform("median")]
 
 
-def people(scratch: Path) -> None:
+def people(scratch: Path, lists: bool = True) -> None:
+    """lists False: no address is left out by the lists of exchange wallets, which were written from August 2022 on."""
     trade = traded()
     plain, m.one_day = m.one_day, lambda f, c: one_day(f, c, trade)
+    old, m.lists = m.lists, (m.lists if lists else lambda: (old()[0], set()))
     try:
         m.people(scratch)
     finally:
-        m.one_day = plain
+        m.one_day, m.lists = plain, old
 
 
 def draw(scratch: Path) -> None:
@@ -79,5 +82,5 @@ def draw(scratch: Path) -> None:
 
 
 if __name__ == "__main__":
-    {"people": people, "map": draw}[sys.argv[1]](Path(sys.argv[2]))
+    {"people": people, "nolist": lambda p: people(p, False), "map": draw}[sys.argv[1]](Path(sys.argv[2]))
     print(json.dumps({"done": sys.argv[1]}))
