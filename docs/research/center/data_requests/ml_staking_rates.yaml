@@ -33,5 +33,7 @@ decision: >
   programs, no account, no key, no terms that bar it, and the figures are public state of a chain. Manners there: the operator's own site is looked at once for terms before the first request;
   one connection, at least 2 seconds between requests, generic client name, no personal data; the first refusal (4xx, 429, captcha, empty answer) ends that source for good. A Polkadot or
   Kusama node only if one is found that states no bar; OnFinality has answered 429 and is not asked again. TzKT is named as source wherever a figure of it is shown.
+  Later the same night: **the approval for ATOM and NEAR is withdrawn.** The data engineer read the operators' pages as ordered: ccvalidators.com forbids copying any part of its contents without written
+  permission, FastNear asks for a key on its archive host too. I had given and repeated the yes without knowing this; the lead was right not to start them. Figures of the scouting requests stay out of the answer.
 date: 2027-01-01
 notes: docs/research/center/departments/models/notes/models-r12_rates.md
