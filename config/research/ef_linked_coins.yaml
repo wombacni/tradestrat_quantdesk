@@ -1,0 +1,20 @@
+# events_flow-r12: the one rule for the first check. Fixed before any price of the quarters left alone was read.
+# Plan: docs/research/center/departments/events_flow/notes/events_flow-r12_plan.md
+rule:
+  moments_utc: [0, 6, 12, 18]
+  windows_hours: [24, 48, 72]
+  tie: owners            # map drawn without any list of exchange wallets
+  share_each_side: 0.2
+  held_hours: 72
+  filled_hours_later: 1
+  fee: 0.0005
+  least_coins: 20
+lines:
+  ratio_after_cost: 0.7
+  twins: 200
+  twins_beaten: 0.95
+  ahead_of_own_in_errors: 1.0
+  quarters_above_zero: 5
+map: nl_results/center/ef_linked_coins   # in the local store, never committed
+map_sha256: 68f55c519a5634ecefd7d15897129423f0adbb9243af3909333280de87193b46
+word_of_the_head: "head of research, 2027-01-01T20:59Z: the eight quarters left alone, once, plan draft 2"   # set by the head alone; without it r12_check.py refuses the quarters left alone

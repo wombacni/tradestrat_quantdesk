@@ -13948,3 +13948,201 @@ entries:
   links:
     code: scripts/research/center/cross_asset/r11_judge.py
     result: docs/research/center/departments/cross_asset/rounds/cross_asset-r11.md
+- id: ca_position_changes
+  title: 'Goods futures whose price rose although funds sold, against those that fell although funds bought'
+  family: long_short_premia
+  group: followups
+  status: exploratory
+  asset_class: goods futures (20 of 26 with a weekly positions report)
+  horizon: three weeks, in three weekly parts
+  period: learned on 2002 to 2014 (seven years by lot, some 1993 to 1999), checked on 2001, 2003, 2005, 2008, 2010, 2011 and 2013
+  tested_on: '2027-01-01'
+  idea: >-
+    Each week, after the positions report, rank goods by last week's price move and by the hedgers' change of position; buy the quarter with the highest sum, sell the quarter with the lowest. It came out of a workshop on the claim that hedgers are paid for taking the
+    other side of hurried funds.
+  idea_source: Kang, Rouwenhorst, Tang, A Tale of Two Premiums, draft of 2016 (Journal of Finance 2020); the sum of both ranks is the desk's own, formed in the workshop
+  reason: Funds follow prices and are in a hurry; hedgers take the other side unplanned and want to be paid. The part of a move that funds made should come back, the part that came without them should go on.
+  data: ext/futures_proxies (prices by contract, last sample of the day; weekly positions report)
+  data_read:
+  - ext/futures_proxies, 16 goods | 1993, 1996, 1998, 1999, 2002, 2004, 2006, 2007, 2009, 2012, 2014 | workshop, some 390 forms with the attacks on it
+  - ext/futures_proxies, 20 goods (26 beside it) | 2001, 2003, 2005, 2008, 2010, 2011, 2013 | one check behind a plan
+  - ext/futures_proxies, 9 withheld goods | 2001 to 2014 | the same run, without a say
+  locked_read: none; 2015 to 2021 unread for weekly position changes, 2022 on closed
+  benchmark: last week's price move alone; positions dealt out by lot; the same goods simply held
+  headline:
+    value: 0.23
+    metric: ratio after all cost on the seven years of the check (error 0.38; 0.4 was asked); recounted blind 0.25
+  plain: Buying raw materials whose price rose although funds were selling looked good on the years that taught it. On seven other years it earned 1% a year above cash, less than simply owning them.
+  result: >-
+    Check, one unit long and one short: 4.8% a year before cost, 2.3% after, ratio 0.23, largest loss 19%; fully paid 1.2%. Better than 83 of 100 draws by lot where 90 were asked; left over beside last week's price, trend, curve and the goods held 2.5 points (error 3.2).
+    Lead over last week's price alone 3.3 points (error 4.4). Goods held 2.5%, largest loss 63%. Nine withheld goods -0.6%. Workshop: 9.7% after cost, ratio 0.81.
+  verdict: >-
+    First check missed, closed. It is not shown that positions hold anything beyond last week's price; whether the rule beats that price alone cannot be told on seven years. The source's own claim was not put to the check; in the workshop it shows among goods with much
+    hedging, which are the thin and dear ones, and not without them. Exploratory, no tier.
+  failure_class: no_gross_edge
+  trials: 386
+  reopen_if: >-
+    Not by other settings, goods or holding times. As a new idea only: weekly position changes in currencies, bonds and share indices, with a count of separate bets first. 2015 to 2021 is unread for that.
+  notes: >-
+    Three of four lines are missed in both programs; the fourth (above zero at twice the cost) is zero, -0.15 and +0.08. A small fault in the ranking of unchanged prices costs 0.045 points a year. An account of 100,000 dollars would keep 43 to 47% of the gain in whole
+    contracts, 25,000 dollars 14 to 19%. The positions report was printed only every two weeks before 2000; the store assumed weekly.
+  sources:
+  - docs/research/center/departments/masters/rounds/masters-r12.md
+  - docs/research/center/departments/masters/notes/masters-r12_plan.md
+  - docs/research/center/departments/masters/notes/masters-r12_first_check.txt
+  - docs/research/center/departments/masters/notes/masters-r12_recheck.md
+  - docs/research/center/departments/masters/notes/masters-r12_outside_reader.md
+  - docs/research/center/departments/masters/notes/masters-r12_sources.md
+  links:
+    code: scripts/research/center/masters/r12_rule.py
+    result: docs/research/center/departments/masters/rounds/masters-r12.md
+- id: mo_minutes_ground
+  title: "The dollar's day by the minute: do the hours around reference rates and interest booking leave more than they cost?"
+  family: sessions
+  group: exploratory
+  status: exploratory
+  asset_class: currencies (euro, franc, Australian and Canadian dollar against the US dollar)
+  horizon: hours
+  period: learning years drawn by lot, 2000 to 2021 (2000, 02, 04, 07, 09, 11, 13, 14, 16, 18, 21)
+  tested_on: '2027-01-01'
+  idea: >-
+    The dollar is said to rise towards the reference rates of Tokyo, Frankfurt and London and to fall after them, and high-rate currencies to fall by night and rise by day, because interest is booked at 17:00 New York. Look at six legs, their sign fixed by the sources, against the round trip of a small account.
+  idea_source: 'Krohn, Mueller, Whelan 2022 and 2024; Breedon, Ranaldo 2011; round momentum-r12, smaller question after the load ended early'
+  reason: Importers and funds order dollars for the reference rate; dealers fill them ahead.
+  data: ext/mo_minutes_ground (23 of 63 instruments, load ended) and ext/ef_fx_minutes; one-minute bid bars of HistData.com
+  data_read:
+  - six legs in four currencies, learning years | 2000 to 2021, years by lot | breaking look and its follow-up, 61 looks
+  locked_read: none under this entry; the closed years were read under mo_day_timetable
+  benchmark: zero, and the cost of a round trip (1.0 bp in the middle of the four)
+  headline:
+    metric: best of six legs, basket of four in 2014, 2016, 2018, 2021, bp a day before cost (range 95%); cost 1.0
+    value: 1.4
+    lo: 0.2
+    hi: 2.6
+  plain: >-
+    The dollar still moves in a daily rhythm around the hours at which banks set reference rates, but five of six published hours bring a private investor less than a trade costs.
+  result: >-
+    After 2013, bp a day in the direction of the source: until Tokyo 0.45, after it 0.49, Frankfurt's morning 1.40 (t 2.2), after London 0.64, high rates by night -2.09 and by day -1.53 (wrong sign; cost 2.0). Only the morning passes: euro and franc fall 11:00 to 14:15 by 1.67 (t 3.3), Australian and Canadian dollar do not. Month end, quarter end and American holidays do not make it stronger.
+  verdict: >-
+    Dropped as a strategy of its own: the one leg left brings about 2% a year. It went into mo_day_timetable, held in the closed years and shrank on. The first charter's question, 20 to 30 rules together against chance, was not asked; large moves, weekend gaps and the London month-end were prepared and not run.
+  failure_class: costs
+  trials: 61
+  reopen_if: >-
+    A rule whose expected move is at least three times its cost, such as what follows large moves, on the files that lie here. Interest (legs 5 and 6) could not have passed at the source's own size, so it is not refuted.
+  notes: >-
+    The files hold 16 separate markets, too few to speak for currencies, metals, oil and indices as kinds. Clock proved from the times of the bars: New York, from 2019 on with Europe's dates.
+  sources:
+  - docs/research/center/departments/momentum/rounds/momentum-r12.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_break.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_cause.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_forced.txt
+  - docs/research/center/departments/momentum/notes/momentum-r12_sources.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_outside_reader.md
+  - docs/research/next-level/data/mo_minutes_ground.md
+  links:
+    code: scripts/research/center/momentum/r12_w0_break.py
+    result: docs/research/center/departments/momentum/rounds/momentum-r12.md
+    config: config/research/mo_minutes_ground.yaml
+- id: mo_day_timetable
+  title: 'A timetable of fixed hours: share indices abroad sold by day, euro and franc sold before the 14:15 reference rate, Brent with the day before its settlement'
+  family: sessions
+  group: followups
+  status: preregistered
+  asset_class: currencies, share index contracts abroad, oil
+  horizon: half an hour to a day, nothing held over night
+  period: 2011, 2013, 2014, 2016, 2018, 2021 (chose the rule); 2012, 2015, 2017, 2019, 2020 (the read)
+  tested_on: '2027-01-01'
+  idea: >-
+    Some must trade at known hours. Sell Nikkei, ASX 200 and Euro Stoxx from five minutes after the home opening to the home close, euro and franc against the dollar from 11:00 to 14:15 Frankfurt time, and go with the day in Brent from 14:00 to 14:30 New York after large moves. One account, never lent, positions fully paid.
+  idea_source: round momentum-r12; Krohn, Mueller, Whelan 2022; Knuteson 2020, arXiv 2010.01727; Baltussen, Da, Lammers, Martens 2021 (abstract)
+  reason: Orders for the reference rate, hedgers before the settlement; for the indices no forced trader is known.
+  data: ext/mo_minutes_ground and ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown
+  data_read:
+  - six learning years from 2011, for the currencies also 2000, 2002, 2004, 2007, 2009 | workshop, 96 looks and 26 of the skeptic
+  - 2012, 2015, 2017, 2019, 2020 | the one frozen read, 1 January 2027
+  - euro, franc, pound, Norwegian and Czech crown, New Zealand dollar, 11:00 to 14:15 Frankfurt | 2001 to 2020, closed years | beside the word
+  locked_read: years closed by lot, once, 1 January 2027 (locked_reads.csv); 2022 on not loaded
+  benchmark: three-month bills; made-up timetables with the same markets, sides, lengths and costs
+  headline:
+    metric: return above three-month bills after cost in the read, % a year (range 95%, from the swing of 12.7% over five years)
+    value: -4.9
+    lo: -16.0
+    hi: 6.2
+  plain: >-
+    Trading share indices, euro, franc and oil at fixed hours lost 4.2% a year after costs on the years kept apart, with a largest loss of 39%. On the years it was built on it had gained 9.6%.
+  result: >-
+    Read: -4.2% a year after the middle cost, +4.4% before it, -12.8% at twice the cost; largest loss 39.4%; years -1.5, 15.2, -3.6, -17.5, -13.7%. Ratio above bills -0.39. Better than 98.9% of made-up timetables, which lose nearly their cost. A second program gives -4.0% and the same word.
+    Legs before cost, learning and read, bp: Nikkei by day 3.6 and -0.4, Australia 3.6 and -0.4, Euro Stoxx 3.3 and 1.1, euro 2.5 and 1.8 (t 3.1), franc 1.3 and 1.4 (t 2.4), Brent 6.6 and 3.7.
+    Euro and franc alone, arithmetic after the fact: 1.7% a year fully paid, 5.9, 5.4, 0.5, -0.5 and -2.8% by year; 4.9 and 4.6 bp in 2001 to 2010.
+  verdict: >-
+    AGAINST by the frozen plan; Tier C. The timetable is closed on 2001 to 2021, also in smaller bundles. Of its legs, which were shown and not judged, the fall of share indices by day was not seen even before cost, oil is undecided, and the fall of euro and franc is real in these files, shrinking and too small to live on.
+  failure_class: no_gross_edge
+  trials: 97
+  config: config/research/mo_day_timetable.yaml
+  reopen_if: >-
+    Nothing on these hours and years. For euro and franc first the free question whether anything is left after the European Central Bank moved its publication to 16:00 in July 2016; only then days from 2022 on.
+  notes: >-
+    Three of the six legs, the indices, were put together after their single figures had been seen; they brought two thirds of the gain in the workshop and lost it in the read. The costs, about 9% a year, are today's averages without slippage. At twice the cost nothing was left even in the learning years, so it could not have been Passed.
+    The Euro Stoxx file holds Spain's index from 17 December 2018 on and is cut there. Closest entries: mo_minutes_ground, intraday_band, ef_gotobi_fix_now2, x_overnight_only.
+  sources:
+  - docs/research/next-level/results/mo_day_timetable/RESULT.md
+  - docs/research/next-level/results/mo_day_timetable/result.json
+  - docs/research/next-level/results/mo_day_timetable/READER.md
+  - docs/research/next-level/prereg/mo_day_timetable.md
+  - docs/research/center/departments/momentum/rounds/momentum-r12.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_sources.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_skeptic_plan.md
+  - docs/research/center/departments/momentum/notes/momentum-r12_outside_reader.md
+  links:
+    code: scripts/research/center/momentum/r12_test.py
+    prereg: docs/research/next-level/prereg/mo_day_timetable.md
+    result: docs/research/next-level/results/mo_day_timetable/RESULT.md
+    config: config/research/mo_day_timetable.yaml
+- id: ef_linked_coins
+  title: 'A coin that rose alone falls back, a coin that rose with the coins of the same owners does not'
+  family: long_short_premia
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals (37 to 111 coins with an Ethereum contract)
+  horizon: three days, in twelve parts
+  period: learned on eight quarters of 2021 to 2024 drawn by lot, checked once on the other eight
+  tested_on: '2027-01-01'
+  idea: >-
+    Coins are tied by the people who hold both. Four times a day rank coins by how much their circle (coins of the same owners) rose over one to three days, less how much they moved themselves; buy the highest fifth, sell the lowest, hold three days.
+  idea_source: cross_asset-r10 (map of shared owners); Shams 2019 on coins with the same crowd of buyers; the form is the desk's own, learned in the workshop
+  reason: A rise with company has a reason and stays, a rise without company is one coin's crowd and is given back. Who chases a single coin pays. No wall was found that keeps others away.
+  data: nl_results/crypto_base/dev (hourly bars, half-spreads and funding of Binance perpetuals), ext/ef_eth_flows_weeks (transfers on Ethereum, 162 weeks of two days), ext/ef_coin_themes (beside it)
+  data_read:
+  - crypto_base/dev perpetuals | 2021Q1, 2021Q4, 2022Q1, 2022Q3, 2023Q2, 2023Q3, 2024Q2, 2024Q3 | workshop, 90 looks
+  - crypto_base/dev perpetuals | 2021Q2, 2021Q3, 2022Q2, 2022Q4, 2023Q1, 2023Q4, 2024Q1, 2024Q4 | one check behind a plan, recounted blind
+  locked_read: none; 2025 and 2026 not opened
+  benchmark: the coin's own move turned round alone; 200 maps with the coins' names exchanged by lot; no interest on the account counted
+  headline:
+    value: 0.19
+    metric: yearly ratio after all cost on the eight quarters left alone (0.7 was asked); recounted blind 0.46
+  plain: Selling coins that had jumped alone and buying those whose related coins had risen looked good on the quarters that taught it. On eight others it earned 3% a year after costs, about nothing.
+  result: >-
+    Check, fully paid, half long and half short: 17.4% a year before cost, 3.0% after (error 12), -10.4% at twice the cost, largest loss 15%; 2024 alone -15%. Workshop: 24.3% after cost, ratio 1.68. Own move alone -8.4%.
+    Better than 97 of 100 shuffled maps; lead over the own move 11 points (error 10), most of it from the first quarter of 2024. Five of eight quarters above zero. Blind recount with its own readings 7.5%, same word.
+  verdict: >-
+    Word of the plan: CIRCLE HINTED, MONEY MISSED. Two of five lines missed, both on money, in two programs. Whether a coin's circle tells anything about its next days stays a hint, as likely under half of the effect as open to luck. Exploratory, no tier.
+  failure_class: costs
+  trials: 91
+  reopen_if: >-
+    Not on any quarter of 2021 to 2024, in no other form, span, tie, side or cost. Months to come could judge it, if the forms are written down first; new transfers would be needed for the map.
+  notes: >-
+    Measured on the way: shared owners hold from month to month at 0.59 (0.55 on the map without wallet lists that the check used), and theme with like price movement explains 7% of them, so the map is no map of themes. In the workshop a coin went on the way its circle rose for about two days (t 3.6), falls told nothing.
+    One form that met the lead's own rule of choice (sell only the lone risers, hold all others against them) was not named before the check; it is spent with these quarters. Cost was taken at 7 bp a dollar traded; at 4.5 bp the program still misses the first line.
+    The map has a fault mended that lay in events_flow-r05, ef_deposit_rank and cross_asset-r10 (shared contracts); no verdict there is known to hang on it.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r12.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_plan.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_check.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_recheck.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_outside_reader.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_skeptic.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_sources.md
+  links:
+    code: scripts/research/center/events_flow/r12_check.py
+    config: config/research/ef_linked_coins.yaml
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r12.md

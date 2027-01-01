@@ -1,0 +1,23 @@
+quarter      2021Q1  2021Q3  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q4
+kind                                                                       
+app             7.0    12.0    13.0    15.0    16.0    16.0    24.0    24.0
+chain           9.0    12.0    13.0    12.0    12.0    11.0    15.0    15.0
+joke            NaN     NaN     1.0     1.0     1.0     2.0     8.0    17.0
+pays           12.0    15.0    21.0    22.0    29.0    28.0    42.0    39.0
+pays, rated    12.0    13.0    13.0    12.0    15.0    15.0    16.0    16.0
+unclear        39.0    63.0    73.0    75.0    96.0   101.0   152.0   159.0
+            trade                  age               
+             0.25   0.50   0.75   0.25   0.50    0.75
+kind                                                 
+app          17.0   41.0   91.0  276.0  531.0   926.0
+chain        25.0   85.0  388.0  364.0  731.0  1251.0
+joke         91.0  163.0  354.0   40.0  131.0   293.0
+pays         14.0   29.0   57.0  204.0  502.0   900.0
+pays, rated  51.0  153.0  397.0  362.0  724.0  1200.0
+unclear      14.0   28.0   63.0  163.0  438.0   870.0
+app: 27 coins, tags {'defi': 0.22, 'gaming': 0.11, 'meme': 0.0, 'payments': 0.15, 'proof-of-work': 0.0, 'layer-1-l1': 0.0, 'smart-contracts': 0.33}
+chain: 18 coins, tags {'defi': 0.06, 'gaming': 0.0, 'meme': 0.0, 'payments': 0.72, 'proof-of-work': 0.83, 'layer-1-l1': 0.72, 'smart-contracts': 0.22}
+joke: 17 coins, tags {'defi': 0.06, 'gaming': 0.12, 'meme': 0.0, 'payments': 0.0, 'proof-of-work': 0.0, 'layer-1-l1': 0.0, 'smart-contracts': 0.0}
+pays: 48 coins, tags {'defi': 0.23, 'gaming': 0.1, 'meme': 0.0, 'payments': 0.06, 'proof-of-work': 0.06, 'layer-1-l1': 0.48, 'smart-contracts': 0.35}
+pays, rated: 16 coins, tags {'defi': 0.25, 'gaming': 0.06, 'meme': 0.0, 'payments': 0.12, 'proof-of-work': 0.0, 'layer-1-l1': 0.94, 'smart-contracts': 0.69}
+unclear: 197 coins, tags {'defi': 0.39, 'gaming': 0.19, 'meme': 0.0, 'payments': 0.07, 'proof-of-work': 0.02, 'layer-1-l1': 0.1, 'smart-contracts': 0.18}

@@ -1,0 +1,51 @@
+events_flow-r12: trial of r12_check.py on the learning quarters (map without wallet lists, 200 twins) and chances of the lines.
+                               gain   cost  funding  after  twice  ratio  t week  swing  worst  long  short  a day   days
+the rule                      37.97  12.45    -1.25  24.27  11.82   1.68    3.46  14.43  -9.84  7.31  29.41  49.52  730.0
+own move alone                23.52  12.73    -1.15   9.63  -3.10   0.47    0.81  20.56 -27.26  1.71  20.65  50.61  730.0
+circle alone                  22.37  11.78     0.00  10.60  -1.18   0.67    1.19  15.77 -15.50  3.54  18.84  47.19  730.0
+circle's whole move less own  34.73  12.90    -1.35  20.48   7.58   1.47    2.85  13.97 -12.51  6.24  27.14  51.34  730.0
+one day only                  34.31  12.36    -1.03  20.91   8.55   1.84    3.21  11.37  -9.74  6.93  26.34  49.12  730.0
+by theme                      27.06  12.49    -0.83  13.74   1.25   0.86    1.22  15.94 -16.81  4.95  21.28  49.81  730.0
+by like movement              20.13  12.53    -0.86   6.74  -5.79   0.47    0.81  14.38 -18.27 -0.98  20.25  49.96  730.0
+filled 6 hours later          32.11  12.34    -1.03  18.74   6.40   1.29    2.56  14.57 -12.03  3.66  27.42  49.37  730.0
+
+per cent of the stake in each quarter, after all:
+                              2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+the rule                         1.2    11.3     9.6     9.7    -0.8     1.8     6.1     9.7
+own move alone                  -6.9    -1.9    10.2     4.3    -4.4    -3.9     4.4    17.4
+circle alone                     4.1    11.7    -2.0     6.1     0.1     5.3     3.7    -7.6
+circle's whole move less own     1.3     6.4     9.6     9.3    -2.4    -2.4     6.7    12.3
+one day only                    10.5    10.5     6.8     6.9    -5.6     2.9     5.1     4.8
+by theme                         6.7     8.9     1.9     3.2    -0.7    -2.5     3.4     6.4
+by like movement                 8.7    11.4     0.5     4.3    -7.6    -2.4    -3.3     1.9
+filled 6 hours later            -5.4    11.5     8.1     9.5    -1.4     1.1     6.1     8.0
+
+200 twins after all cost, % a year: mean 0.2, width 5.8, 95th 10.5, highest 17.7
+line 1 ratio after all cost: 1.68 met
+line 2 a year at twice the cost, %: 11.82 met
+line 3 share of twins beaten, after all cost: 1.00 met
+line 4 ahead of the own move alone, in errors, after all cost: 1.57 met
+line 5 quarters above zero, after all cost: 7.00 met
+-> HELD
+
+beside it, without a say: {'2021': '24.9%', '2022': '38.8%', '2023': '1.9%', '2024': '31.5%'} | worst days: {'2021-02-19': -5.1, '2021-11-26': -4.9, '2021-03-23': -3.0, '2021-02-13': -2.9, '2021-11-01': -2.8, '2023-05-24': -2.7, '2021-02-23': -2.0, '2021-10-27': -2.0}
+largest loss by the hour 9.8% of the stake; worst hour -2.6%; orders without a bar 13
+coins: 140, above zero 59%; best five bring 26.9 of 48.5 points, worst five -27.9
+
+CHANCES: weeks of the workshop drawn again in blocks of four, gain before cost set as named, cost left as it is
+
+form: rule
+all as in the workshop: after cost 24.1% a year | lines 1 to 5 in [96, 93, 98, 70, 98] of 100 | {'HELD': 64.9, 'PAYS, CIRCLE NOT SHOWN': 27.4, 'CIRCLE HINTED, MONEY MISSED': 5.4, 'NOT SHOWN': 2.3} | largest loss by weeks 7%, one in ten 11%
+half of it: after cost 5.8% a year | lines 1 to 5 in [28, 19, 63, 41, 58] of 100 | {'NOT SHOWN': 50.1, 'CIRCLE HINTED, MONEY MISSED': 31.7, 'PAYS, CIRCLE NOT SHOWN': 9.6, 'HELD': 8.6} | largest loss by weeks 12%, one in ten 22%
+a third of it: after cost -0.2% a year | lines 1 to 5 in [8, 5, 43, 31, 32] of 100 | {'NOT SHOWN': 67.2, 'CIRCLE HINTED, MONEY MISSED': 28.2, 'PAYS, CIRCLE NOT SHOWN': 2.8, 'HELD': 1.8} | largest loss by weeks 17%, one in ten 30%
+own move whole, lead of the late quarters: after cost 15.1% a year | lines 1 to 5 in [73, 61, 74, 28, 88] of 100 | {'PAYS, CIRCLE NOT SHOWN': 43.3, 'NOT SHOWN': 29.0, 'HELD': 17.4, 'CIRCLE HINTED, MONEY MISSED': 10.4} | largest loss by weeks 9%, one in ten 15%
+own move whole, circle tells nothing: after cost 1.7% a year | lines 1 to 5 in [13, 8, 13, 2, 40] of 100 | {'NOT SHOWN': 90.9, 'PAYS, CIRCLE NOT SHOWN': 7.5, 'CIRCLE HINTED, MONEY MISSED': 1.4, 'HELD': 0.1} | largest loss by weeks 15%, one in ten 27%
+nothing at all: after cost -12.4% a year | lines 1 to 5 in [0, 0, 13, 16, 4] of 100 | {'NOT SHOWN': 89.0, 'CIRCLE HINTED, MONEY MISSED': 11.0, 'PAYS, CIRCLE NOT SHOWN': 0.0, 'HELD': 0.0} | largest loss by weeks 32%, one in ten 49%
+
+form: whole move
+all as in the workshop: after cost 20.9% a year | lines 1 to 5 in [90, 83, 95, 54, 95] of 100 | {'HELD': 45.5, 'PAYS, CIRCLE NOT SHOWN': 36.5, 'NOT SHOWN': 9.0, 'CIRCLE HINTED, MONEY MISSED': 8.9} | largest loss by weeks 8%, one in ten 14%
+half of it: after cost 4.0% a year | lines 1 to 5 in [25, 14, 55, 30, 54] of 100 | {'NOT SHOWN': 61.6, 'CIRCLE HINTED, MONEY MISSED': 24.7, 'PAYS, CIRCLE NOT SHOWN': 9.0, 'HELD': 4.8} | largest loss by weeks 14%, one in ten 26%
+a third of it: after cost -1.6% a year | lines 1 to 5 in [9, 4, 37, 23, 33] of 100 | {'NOT SHOWN': 75.1, 'CIRCLE HINTED, MONEY MISSED': 21.1, 'PAYS, CIRCLE NOT SHOWN': 2.7, 'HELD': 1.1} | largest loss by weeks 18%, one in ten 33%
+own move whole, lead of the late quarters: after cost 14.6% a year | lines 1 to 5 in [71, 58, 74, 24, 86] of 100 | {'PAYS, CIRCLE NOT SHOWN': 42.9, 'NOT SHOWN': 33.6, 'HELD': 14.4, 'CIRCLE HINTED, MONEY MISSED': 9.1} | largest loss by weeks 10%, one in ten 17%
+own move whole, circle tells nothing: after cost 1.2% a year | lines 1 to 5 in [15, 8, 11, 1, 43] of 100 | {'NOT SHOWN': 91.7, 'PAYS, CIRCLE NOT SHOWN': 7.4, 'CIRCLE HINTED, MONEY MISSED': 0.8, 'HELD': 0.1} | largest loss by weeks 16%, one in ten 30%
+nothing at all: after cost -12.9% a year | lines 1 to 5 in [0, 0, 11, 13, 5] of 100 | {'NOT SHOWN': 90.9, 'CIRCLE HINTED, MONEY MISSED': 9.0, 'PAYS, CIRCLE NOT SHOWN': 0.1, 'HELD': 0.0} | largest loss by weeks 32%, one in ten 51%

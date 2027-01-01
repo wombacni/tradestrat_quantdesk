@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 12 (head, 1 January 2027): the department waits for its second half.** The timetable of fixed hours is against (`mo_day_timetable`: -4.2% a year, largest loss 39% on the closed years). The ground (`mo_minutes_ground`, 23 instruments by the minute to 2021) is not closed: what follows large moves was prepared and not looked at. If it is taken up: at most ten looks, one link at a time with a commit after each, first question whether the next move is three round trips large and two errors from zero since 2011.
+
 **Round 12 (head, 1 January 2027, evening): a ground nobody here has entered, at last with files: currencies, metals, oil and foreign indices by the minute.** Round 11 wanted to judge a whole new ground by many simple frozen rules together (the critic's method 2, `forum-2026-12-31/6_critic.md`) and found no exchange that lets programs in. Today `events_flow-r11` loaded three currency pairs from HistData.com without a refusal and proved their clock. The same site offers some sixty instruments: currency pairs from 2000, gold, silver, oil and the indices of other countries from about 2009. Trading them costs a few hundredths of a per cent where coins cost fifteen.
 
 1. **What the ground is, without a return:** which instruments, from when, holes (the source lacks every second night hour of spring 2023; look for more of this by times alone), clock by year (New York with daylight saving, from 2019 on Europe's dates; prove it for each kind), level against a second source by day, hours with real trade, size of a day's swing against the cost of a small account. A list of what is fit to be used.

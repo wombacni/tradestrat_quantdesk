@@ -1,0 +1,26 @@
+JPXJPY sold by day                              3.55 (t 1.5, 1530 days), after 2013 4.35 (t 1.6), cost 1.3 
+      2011:4.6 2013:-0.7 2014:3.2 2016:7.1 2018:0.6 2021:6.5
+AUXAUD sold by day                              3.60 (t 2.3, 1427 days), after 2013 2.74 (t 1.5), cost 1.3 JOINS
+      2011:8.7 2013:2.7 2014:1.3 2016:6.7 2018:1.0 2021:1.9
+ETXEUR sold by day                              3.30 (t 1.1, 1261 days), after 2013 4.14 (t 1.3), cost 2.7 
+      2011:4.4 2013:-0.4 2014:4.6 2016:-0.7 2018:8.7
+JPXJPY bought for the night                     4.63 (t 1.7, 1512 days), after 2013 3.82 (t 1.3), cost 2.3 
+      2011:-4.9 2013:17.2 2014:4.8 2016:7.6 2018:-4.3 2021:7.2
+AUXAUD bought for the night                     3.79 (t 2.1, 1403 days), after 2013 2.97 (t 1.6), cost 2.3 JOINS
+      2011:3.3 2013:7.7 2014:0.7 2016:8.8 2018:-3.0 2021:5.4
+ETXEUR bought for the night                     2.12 (t 0.9, 1244 days), after 2013 3.08 (t 1.1), cost 3.7 
+      2011:-3.7 2013:5.2 2014:4.9 2016:-0.0 2018:4.5
+JPXJPY day against the night before             2.59 (t 1.1, 1504 days), after 2013 1.29 (t 0.5), cost 1.3 
+      2011:-0.2 2013:10.6 2014:1.3 2016:15.2 2018:-2.6 2021:-8.8
+AUXAUD day against the night before             3.35 (t 2.1, 1360 days), after 2013 3.99 (t 2.2), cost 1.3 JOINS
+      2011:3.8 2013:0.3 2014:5.5 2016:7.4 2018:1.8 2021:1.3
+ETXEUR day against the night before             1.64 (t 0.5, 1223 days), after 2013 0.20 (t 0.1), cost 2.7 
+      2011:5.8 2013:1.7 2014:-1.0 2016:5.7 2018:-4.4
+JPXJPY last half hour with the day              1.20 (t 1.8, 1509 days), after 2013 -0.42 (t -0.6), cost 1.3 
+      2011:2.4 2013:6.5 2014:-1.7 2016:-0.8 2018:-0.7 2021:1.5
+AUXAUD last half hour with the day              0.62 (t 1.9, 1441 days), after 2013 -0.12 (t -0.3), cost 1.3 
+      2011:3.0 2013:1.3 2014:-0.6 2016:0.5 2018:0.4 2021:-0.8
+ETXEUR last half hour with the day              1.44 (t 2.0, 1245 days), after 2013 1.24 (t 1.4), cost 2.7 
+      2011:1.4 2013:2.1 2014:2.3 2016:-1.3 2018:2.7
+BCOUSD last half hour with the day              3.95 (t 3.5, 1470 days), after 2013 3.78 (t 2.7), cost 3.2 JOINS
+      2011:5.2 2013:3.4 2014:4.3 2016:10.1 2018:-1.3 2021:2.0

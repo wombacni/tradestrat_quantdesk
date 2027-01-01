@@ -1,0 +1,84 @@
+AUDUSD 11:00 to 14:15: all   0.22 (t  0.4, 2420) | after 2013   0.43 (t  0.7, 1035)
+USDCAD 11:00 to 14:15: all  -0.17 (t -0.3, 2016) | after 2013   0.23 (t  0.5, 1035)
+
+last business day of the month, from 8:00
+   expected side  all  -1.47 (t -0.5,  122) | after 2013   0.49 (t  0.1,   47)
+   other side     all   2.25 (t  3.3, 2536) | after 2013   2.11 (t  2.7,  988)
+   difference     all -3.73 (t -1.3) | after 2013 -1.62 (t -0.4)
+   a year after cost: expected side only -0.27%, every day 2.96%
+
+last business day of the quarter, from 8:00
+   expected side  all  -5.09 (t -1.0,   41) | after 2013   2.04 (t  0.2,   16)
+   other side     all   2.20 (t  3.3, 2617) | after 2013   2.04 (t  2.6, 1019)
+   difference     all -7.28 (t -1.4) | after 2013 0.00 (t 0.0)
+   a year after cost: expected side only -0.23%, every day 2.96%
+
+last business day of the month, from 11:00
+   expected side  all  -1.63 (t -0.7,  121) | after 2013   2.79 (t  0.9,   47)
+   other side     all   2.06 (t  4.9, 2540) | after 2013   1.62 (t  3.1,  988)
+   difference     all -3.69 (t -1.6) | after 2013 1.17 (t 0.4)
+   a year after cost: expected side only -0.29%, every day 2.47%
+
+last business day of the quarter, from 11:00
+   expected side  all  -1.49 (t -0.4,   41) | after 2013   9.20 (t  1.5,   16)
+   other side     all   1.94 (t  4.6, 2620) | after 2013   1.55 (t  3.0, 1019)
+   difference     all -3.43 (t -0.9) | after 2013 7.65 (t 1.3)
+   a year after cost: expected side only -0.09%, every day 2.47%
+
+Monday to Friday, from 11:00
+                           0                      1                      2                      3                      4
+11:00    2.69 (t  3.2,  543)   -0.02 (t -0.0,  541)    2.16 (t  2.4,  543)    1.97 (t  1.9,  516)    2.67 (t  3.0,  518)
+
+usual swing high against low, from 8:00
+   expected side  all   3.99 (t  1.7,  449) | after 2013   8.82 (t  2.5,   60)
+   other side     all   1.20 (t  1.7, 1383) | after 2013   1.54 (t  1.7,  736)
+   difference     all 2.79 (t 1.1) | after 2013 7.28 (t 2.0)
+   a year after cost: expected side only 1.31%, every day 2.96%
+
+usual swing high against low, from 11:00
+   expected side  all   3.30 (t  2.3,  450) | after 2013   4.63 (t  1.9,   60)
+   other side     all   0.80 (t  1.7, 1383) | after 2013   1.06 (t  1.9,  736)
+   difference     all 2.49 (t 1.6) | after 2013 3.57 (t 1.4)
+   a year after cost: expected side only 1.01%, every day 2.47%
+
+rose over night against fell, from 8:00
+   expected side  all   2.00 (t  2.2, 1280) | after 2013   1.90 (t  1.6,  497)
+   other side     all   2.08 (t  2.2, 1283) | after 2013   2.18 (t  2.2,  537)
+   difference     all -0.08 (t -0.1) | after 2013 -0.28 (t -0.2)
+   a year after cost: expected side only 1.33%, every day 2.96%
+
+fell 8:00 to 11:00 against rose, from 11:00
+   expected side  all   3.02 (t  5.3, 1346) | after 2013   2.06 (t  2.8,  519)
+   other side     all   0.83 (t  1.4, 1310) | after 2013   1.28 (t  1.8,  516)
+   difference     all 2.19 (t 2.6) | after 2013 0.77 (t 0.8)
+   a year after cost: expected side only 2.69%, every day 2.47%
+
+Euro Stoxx up the day before against down
+   expected side  all   2.70 (t  2.4,  384) | after 2013   2.37 (t  1.8,  237)
+   other side     all   2.68 (t  2.7,  362) | after 2013   1.28 (t  1.2,  208)
+   difference     all 0.02 (t 0.0) | after 2013 1.09 (t 0.6)
+   a year after cost: expected side only 0.65%, every day 2.47%
+
+Nasdaq down the day before against up
+   expected side  all   2.70 (t  2.6,  399) | after 2013   2.44 (t  2.2,  265)
+   other side     all   2.70 (t  3.3,  480) | after 2013   1.53 (t  1.7,  323)
+   difference     all 0.00 (t 0.0) | after 2013 0.90 (t 0.6)
+   a year after cost: expected side only 0.68%, every day 2.47%
+
+America's rate above Europe's against below
+   expected side  all   1.14 (t  2.2, 1332) | after 2013   1.29 (t  2.3,  842)
+   other side     all   2.57 (t  3.8, 1286) | after 2013   3.34 (t  2.9,  193)
+   difference     all -1.42 (t -1.7) | after 2013 -2.05 (t -1.6)
+   a year after cost: expected side only 0.30%, every day 2.47%
+
+no holiday in America against holiday
+   expected side  all   1.90 (t  4.4, 2573) | after 2013   1.67 (t  3.2, 1001)
+   other side     all   1.48 (t  1.0,   88) | after 2013   1.59 (t  0.8,   34)
+   difference     all 0.42 (t 0.3) | after 2013 0.08 (t 0.0)
+   a year after cost: expected side only 2.42%, every day 2.47%
+
+turn after the rate, after a large fall against other days
+   expected side  all   0.36 (t  0.3,  726) | after 2013   0.86 (t  0.5,  275)
+   other side     all   1.74 (t  2.6, 1939) | after 2013   0.49 (t  0.6,  760)
+   difference     all -1.37 (t -1.1) | after 2013 0.37 (t 0.2)
+   a year after cost: expected side only -0.36%, every day 1.16%

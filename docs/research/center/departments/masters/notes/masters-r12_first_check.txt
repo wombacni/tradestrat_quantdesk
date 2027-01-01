@@ -1,0 +1,136 @@
+== PART ONE: 20 goods, closed years
+goods 20: COCOA COFFEE COPPER CORN COTTON2 CRUDE_W FEEDCOW GASOILINE GAS_US GOLD HEATOIL LEANHOG LIVECOW REDWHEAT SILVER SOYBEAN SOYMEAL SOYOIL SUGAR11 WHEAT
+years counted 7, days 1788; weeks ranked 728 of 1162
+one unit a side; gain and swing in % a year, not compounded; net = with rolls
+                         gross no roll    net  upper  swing r gross r noroll  r net r upper   loss  turn  paid
+rule                       4.8     2.8    2.3   -0.2   10.2    0.47     0.27   0.23   -0.01  -19.0  51.0   1.2
+past move alone            1.5    -0.6   -1.0   -3.6   11.5    0.13    -0.05  -0.09   -0.31  -26.2  51.2  -0.5
+trend of 20 days           0.7    -1.1   -1.8   -4.3   17.3    0.04    -0.06  -0.11   -0.25  -59.9  43.4  -0.9
+trend of 250 days          4.5     3.9    3.2    1.9   19.2    0.24     0.21   0.17    0.10  -38.2  15.3   1.6
+slope of the curve        14.2    13.4   12.8   11.3   16.9    0.84     0.79   0.76    0.67  -30.7  23.2   6.4
+hedgers' change alone      0.5    -1.6   -2.2   -4.8   11.7    0.04    -0.14  -0.19   -0.41  -29.4  51.4  -1.1
+all goods held long        2.8     2.8    2.5    2.1   14.3    0.20     0.20   0.17    0.15  -62.9   0.0   1.2
+rule, long side            2.8     1.8    1.6    0.4   10.6    0.26     0.17   0.15    0.04  -39.9  25.6   0.8
+rule, short side           2.0     1.0    0.7   -0.5   10.8    0.18     0.09   0.07   -0.05  -42.1  25.4   0.4
+error of the rule's ratio after cost: 0.38
+lead over past move alone, gross: 3.3 points a year, error 4.4
+lead over past move alone, net: 3.3 points a year, error 4.4
+left over, gross, a year (error) beside
+  past move alone        4.1 (3.3); ties past move alone 0.45
+  trend of 20 days       4.6 (3.7); ties trend of 20 days 0.19
+  trend of 250 days      3.8 (3.7); ties trend of 250 days 0.21
+  the four of line 2b    2.5 (3.2); ties past move alone 0.37, trend of 250 days 0.10, slope of the curve 0.09, all goods held long 0.00
+  all five together      2.2 (3.1); ties past move alone 0.45, trend of 250 days 0.11, slope of the curve 0.10, all goods held long 0.01, trend of 20 days -0.09
+draws by lot: 200, ratio gross 10/50/90%: -0.20 0.17 0.53; rule as good or better than 83.0%; tie to past move -0.46, draws -0.44
+year     gross    net  upper  past net  rank tie
+2001     -1.9   -5.9  -10.0      -3.5     0.010
+2003      4.4    1.1   -2.3      -6.8     0.024
+2005     -0.1   -2.9   -5.7       7.0     0.037
+2008     21.9   20.0   18.2      -0.0     0.048
+2010      1.7   -0.1   -1.8      -1.0     0.026
+2011     12.4   10.9    9.3       5.8     0.041
+2013     -5.1   -7.0   -8.8      -8.6    -0.005
+rank tie of score and the next 15 days, mean of weeks: 0.026
+net gain a year without the best 5 months: -2.4
+... without the 3 best goods: -1.3
+by good: WHEAT 1.3, SOYMEAL 1.1, HEATOIL 1.1, COTTON2 1.0, GASOILINE 0.9, SOYOIL 0.9, COPPER 0.9, CORN 0.5, GOLD 0.3, SUGAR11 0.3, GAS_US -0.1, FEEDCOW -0.3, LIVECOW -0.3, LEANHOG -0.4, SOYBEAN -0.5, COCOA -0.6, COFFEE -0.7, SILVER -0.8, CRUDE_W -0.9, REDWHEAT -1.4
+days with a position 100%, mean stake a side 0.61; empty returns while held 62
+round trip paid, bp, low/mid/high: COCOA 15/25/67, COFFEE 5/11/15, COPPER 2/2/11, CORN 4/9/17, COTTON2 2/5/12, CRUDE_W 1/2/8, FEEDCOW 7/10/14, GASOILINE 3/5/18, GAS_US 1/3/6, GOLD 1/3/10, HEATOIL 2/3/14, LEANHOG 4/5/7, LIVECOW 5/7/9, REDWHEAT 3/7/12, SILVER 2/7/27, SOYBEAN 2/4/8, SOYMEAL 3/6/10, SOYOIL 3/5/13, SUGAR11 5/11/24, WHEAT 3/6/13
+days from count to fill: median 6, longest 27; ranked weeks never filled 0 
+
+== PART TWO, decides nothing: withheld goods, all years
+goods 9: COTTON2 FEEDCOW GAS_US GOLD LIVECOW REDWHEAT SILVER SUGAR11 WHEAT
+years counted 14, days 3582; weeks ranked 724 of 1162
+one unit a side; gain and swing in % a year, not compounded; net = with rolls
+                         gross no roll    net  upper  swing r gross r noroll  r net r upper   loss  turn  paid
+rule                       1.8    -0.2   -0.6   -3.0   14.6    0.12    -0.01  -0.04   -0.21  -41.2  52.5  -0.3
+past move alone            8.5     6.4    6.0    3.5   17.0    0.50     0.38   0.35    0.21  -35.8  53.0   3.0
+trend of 20 days           4.6     2.9    2.3   -0.1   24.9    0.19     0.12   0.09   -0.00  -65.4  44.5   1.1
+trend of 250 days          4.6     4.0    3.3    2.0   28.1    0.16     0.14   0.12    0.07  -80.0  15.0   1.7
+slope of the curve         7.4     6.3    5.6    3.9   24.5    0.30     0.26   0.23    0.16  -68.6  27.7   2.8
+hedgers' change alone     -5.0    -7.1   -7.6  -10.2   17.2   -0.29    -0.41  -0.44   -0.59 -134.5  52.7  -3.8
+all goods held long        3.6     3.6    3.3    3.0   13.5    0.27     0.27   0.25    0.22  -56.2   0.0   1.7
+rule, long side            2.9     1.9    1.7    0.5   12.3    0.24     0.16   0.14    0.04  -49.0  26.6   0.9
+rule, short side          -1.1    -2.1   -2.3   -3.5   11.8   -0.10    -0.18  -0.20   -0.30  -75.7  25.9  -1.2
+error of the rule's ratio after cost: 0.27
+lead over past move alone, gross: -6.7 points a year, error 4.6
+lead over past move alone, net: -6.6 points a year, error 4.6
+left over, gross, a year (error) beside
+  past move alone       -0.8 (3.3); ties past move alone 0.31
+  trend of 20 days       1.5 (3.5); ties trend of 20 days 0.07
+  trend of 250 days      1.3 (3.5); ties trend of 250 days 0.11
+  the four of line 2b   -1.0 (3.3); ties past move alone 0.29, trend of 250 days 0.07, slope of the curve 0.00, all goods held long -0.01
+  all five together     -1.5 (3.2); ties past move alone 0.38, trend of 250 days 0.10, slope of the curve 0.02, all goods held long -0.01, trend of 20 days -0.13
+draws by lot: 200, ratio gross 10/50/90%: 0.07 0.34 0.59; rule as good or better than 16.5%; tie to past move -0.43, draws -0.37
+year     gross    net  upper  past net  rank tie
+2001     -3.1   -6.4   -9.7     -12.7     0.066
+2002     -1.4   -5.2   -9.1      15.8     0.034
+2003     -4.7   -8.0  -11.3      -1.4    -0.061
+2004     10.1    6.8    3.5      18.3     0.069
+2005     -2.0   -5.0   -7.9       7.6     0.043
+2006     -4.3   -6.5   -8.7      24.1    -0.037
+2007     20.2   17.9   15.7       7.2     0.081
+2008      4.3    2.3    0.4      -4.2     0.038
+2009    -22.2  -24.4  -26.6     -13.1    -0.097
+2010      9.9    8.0    6.1      28.8     0.072
+2011     25.6   24.2   22.7      23.8     0.051
+2012     -1.0   -2.7   -4.3       3.6    -0.003
+2013    -10.9  -12.6  -14.3      -8.8    -0.090
+2014      4.7    2.9    1.2      -5.3    -0.009
+rank tie of score and the next 15 days, mean of weeks: 0.011
+net gain a year without the best 5 months: -3.9
+... without the 3 best goods: -2.9
+by good: WHEAT 1.0, SILVER 0.8, LIVECOW 0.5, FEEDCOW 0.3, GOLD 0.2, SUGAR11 -0.4, COTTON2 -0.6, REDWHEAT -0.8, GAS_US -1.7
+days with a position 100%, mean stake a side 0.63; empty returns while held 72
+round trip paid, bp, low/mid/high: COTTON2 2/6/13, FEEDCOW 5/10/15, GAS_US 1/3/7, GOLD 1/3/10, LIVECOW 4/7/10, REDWHEAT 3/7/12, SILVER 2/8/27, SUGAR11 5/11/30, WHEAT 3/6/13
+days from count to fill: median 6, longest 27; ranked weeks never filled 0 
+
+== beside it: all 26 goods, closed years
+goods 26: COCOA COFFEE COPPER CORN COTTON2 CRUDE_W FEEDCOW GASOILINE GAS_US GOLD HEATOIL LEANHOG LIVECOW MILK OATIES OJ PALLAD PLAT REDWHEAT RICE SILVER SOYBEAN SOYMEAL SOYOIL SUGAR11 WHEAT
+years counted 7, days 1797; weeks ranked 728 of 1162
+one unit a side; gain and swing in % a year, not compounded; net = with rolls
+                         gross no roll    net  upper  swing r gross r noroll  r net r upper   loss  turn  paid
+rule                       7.8     3.1    1.8   -4.2    9.8    0.79     0.32   0.18   -0.43  -17.0  52.4   0.9
+past move alone            5.3     0.5   -0.7   -6.7   10.8    0.49     0.05  -0.07   -0.61  -25.3  52.0  -0.4
+trend of 20 days           5.2     1.2   -0.7   -6.6   15.8    0.33     0.08  -0.04   -0.41  -45.8  44.1  -0.3
+trend of 250 days          6.2     4.8    2.7   -0.8   17.5    0.35     0.27   0.15   -0.04  -28.8  15.7   1.4
+slope of the curve        11.2     9.1    7.4    3.6   14.3    0.79     0.64   0.52    0.25  -25.1  23.9   3.7
+hedgers' change alone      2.4    -2.6   -4.1  -10.5   10.9    0.22    -0.24  -0.37   -0.96  -46.1  53.0  -2.0
+all goods held long        1.7     1.7    0.7   -0.3   13.6    0.12     0.12   0.05   -0.02  -68.6   0.0   0.3
+rule, long side            4.2     2.0    1.3   -1.6   10.2    0.41     0.19   0.13   -0.15  -47.3  26.2   0.6
+rule, short side           3.6     1.1    0.5   -2.7   10.5    0.34     0.11   0.04   -0.25  -45.3  26.2   0.2
+error of the rule's ratio after cost: 0.38
+lead over past move alone, gross: 2.5 points a year, error 4.3
+lead over past move alone, net: 2.5 points a year, error 4.3
+left over, gross, a year (error) beside
+  past move alone        5.5 (3.2); ties past move alone 0.43
+  trend of 20 days       6.8 (3.6); ties trend of 20 days 0.18
+  trend of 250 days      6.5 (3.4); ties trend of 250 days 0.20
+  the four of line 2b    4.7 (3.1); ties past move alone 0.36, trend of 250 days 0.12, slope of the curve 0.04, all goods held long -0.02
+  all five together      4.6 (3.1); ties past move alone 0.42, trend of 250 days 0.13, slope of the curve 0.04, all goods held long -0.01, trend of 20 days -0.07
+draws by lot: 200, ratio gross 10/50/90%: -0.09 0.30 0.67; rule as good or better than 97.0%; tie to past move -0.46, draws -0.44
+year     gross    net  upper  past net  rank tie
+2001      2.7   -5.2  -13.1       4.7     0.021
+2003     16.2    7.7   -0.7      -0.7     0.045
+2005     -0.2   -7.8  -15.3       7.2     0.047
+2008     17.2   12.0    6.7      -6.9     0.028
+2010     -0.4   -5.1   -9.8       1.5     0.038
+2011     16.1   12.2    8.4       3.1     0.071
+2013      2.8   -1.5   -5.8     -13.8     0.034
+rank tie of score and the next 15 days, mean of weeks: 0.041
+net gain a year without the best 5 months: -2.8
+... without the 3 best goods: -1.1
+by good: COPPER 1.2, SOYMEAL 0.9, COTTON2 0.8, RICE 0.8, GASOILINE 0.8, SOYOIL 0.8, WHEAT 0.6, PLAT 0.5, OATIES 0.5, SUGAR11 0.4, CORN 0.2, GOLD 0.1, HEATOIL 0.1, LEANHOG -0.1, FEEDCOW -0.1, GAS_US -0.1, LIVECOW -0.1, MILK -0.2, COFFEE -0.4, OJ -0.5, SILVER -0.5, CRUDE_W -0.6, SOYBEAN -0.6, COCOA -0.8, PALLAD -0.8, REDWHEAT -1.0
+days with a position 100%, mean stake a side 0.64; empty returns while held 77
+round trip paid, bp, low/mid/high: COCOA 15/25/64, COFFEE 5/11/15, COPPER 2/2/11, CORN 4/9/17, COTTON2 2/5/12, CRUDE_W 1/2/8, FEEDCOW 7/10/14, GASOILINE 3/4/18, GAS_US 1/3/6, GOLD 1/3/10, HEATOIL 2/3/14, LEANHOG 4/5/7, LIVECOW 5/7/9, MILK 15/22/34, OATIES 36/67/153, OJ 52/91/149, PALLAD 24/57/164, PLAT 4/6/21, REDWHEAT 3/7/12, RICE 10/17/59, SILVER 2/6/27, SOYBEAN 2/4/8, SOYMEAL 3/6/10, SOYOIL 3/5/13, SUGAR11 5/11/24, WHEAT 3/6/13
+days from count to fill: median 6, longest 27; ranked weeks never filled 0 
+
+beside the lines, without a say (% a year, one unit a side):
+  lead over past move alone, gross: 3.3, error 4.4
+  lead over past move alone, net: 3.3, error 4.4
+  net: long side 1.6, short side 0.7, without the 3 best goods -1.3, with the thin goods in 1.8
+  forms tried before: see trials.csv
+line 1 ratio after cost: MISSED
+line 2a against draws by lot: MISSED
+line 2b left over beside four books: MISSED
+line 3 above zero at twice the cost: MISSED

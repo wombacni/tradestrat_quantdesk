@@ -1,0 +1,3 @@
+nothing  {'AGAINST': 23, 'NOT SHOWN': 1}, before cost 1.18% a year, lines met {'a above bills': 0, 'b ratio': 0, 'c dearer cost': 0, 'd chance': 5} of 24
+flicker  {'AGAINST': 23, 'NOT SHOWN': 1}, before cost -0.45% a year, lines met {'a above bills': 0, 'b ratio': 0, 'c dearer cost': 0, 'd chance': 3} of 24
+size     {'CONFIRMED': 16, 'NOT SHOWN': 7, 'AGAINST': 1}, before cost 17.80% a year, lines met {'a above bills': 20, 'b ratio': 16, 'c dearer cost': 23, 'd chance': 23} of 24

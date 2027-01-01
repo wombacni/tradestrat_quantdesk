@@ -1,0 +1,25 @@
+# models-r12, drawn once by scripts/research/center/models/r12_halves.py before any
+# figure of funding by coin and any return. The rest waits for one check.
+seed: fb65209fa7d3aec656081554f3da2d09fb73c14a
+quarters_learning:
+- 2021Q1
+- 2021Q3
+- 2022Q1
+- 2022Q3
+- 2023Q2
+- 2023Q3
+- 2024Q2
+- 2024Q4
+quarters_left_alone:
+- 2021Q2
+- 2021Q4
+- 2022Q2
+- 2022Q4
+- 2023Q1
+- 2023Q4
+- 2024Q1
+- 2024Q3
+years_closed:
+- 2025
+- 2026
+looks_at_most: 60

@@ -1,0 +1,22 @@
+{
+ "command": "python scripts/research_record.py mo_day_timetable",
+ "data_source": "ext/mo_minutes_ground and ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown",
+ "run_date": "2027-01-01",
+ "universe": "currencies, share index contracts abroad, oil",
+ "candidate": "mo_day_timetable",
+ "known_biases": [
+  "These are the five years closed by lot, read once. The rule was built on 2011, 2013, 2014, 2016, 2018 and 2021, where it made 9.6% a year; those years are not in the curve, which jumps over them.",
+  "Costs are today's averages without slippage; they take about 9% of the account a year.",
+  "The Euro Stoxx leg has no prices after 2017.",
+  "Idle money is credited no interest, as the frozen plan asked."
+ ],
+ "lag": 1,
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "prereg": "docs/research/next-level/prereg/mo_day_timetable.md",
+ "result": "docs/research/next-level/results/mo_day_timetable/RESULT.md",
+ "returns_source": "The test's own saved path; nothing was tested again.",
+ "disclosure": {
+  "checked": false,
+  "publish_daily": false
+ }
+}

@@ -46,4 +46,6 @@ Never plan less research because of the figure. It only tells you when to save.
 
 ## 5. Report
 
+**Two places since 1 January 2027** (handbook, section "How the owner is reached"): results and progress of a round go to the Telegram group in the name of the department (`tg.py team <department>`); the private chat holds only the two daily updates, questions, decisions and what is urgent. Keep `tg.py listen 1440` running in the background and start it again after each message.
+
 To the owner, without being asked: when a round closes (three to five lines: question, answer in money and largest loss, how sure, what follows), when something needs his decision, when work is saved or resumed. After six closed rounds: the review in `CYCLES.md`, `docs/HANDOVER.md` brought up to date, a summary with at most one page. Say "nothing found" as plainly as "found". Never call a result proven that is not, never give investment advice, and keep every figure traceable to a file.

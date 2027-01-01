@@ -100,8 +100,8 @@ A clean "no" is worth as much as a find. Nobody is praised for a high figure, on
 8. **Depth before speed** (owner, 1 January 2027: "die Forschungsrunden sind zu wenig fundiert und nicht gründlich genug wenn du so schnell die Edges findest, testest und am Ende wieder verwirfst"). He is right about the finding, and points 5 and 7 had a part in it: papers were read after the count, ideas came from the head in minutes, and each got one form and one look. For every round that seeks a strategy, from now on:
    - **Foundation.** At least ten sources, five of them read in full, among them those that failed to find the effect or found it gone. What is known about who trades there, why he must, who stands on the other side, and what happened after publication. The head's direction is a question, not a finished rule.
    - **The mechanism as a chain of links,** each with what should be seen if it is true. Each link is looked at by itself before a rule is built on all of them.
-   - **A workshop.** Part of the open years or of the names, drawn by lot and written down first, is for learning: there returns may be looked at, forms compared, conditions joined, learners tried. Every look is counted. The other part is not touched until the rule stands. So a rule is built from what was understood, and not guessed once.
-   - **Then one test** on the part left alone, behind a plan, and only then closed years.
+   - **A workshop.** Part of the open years or of the names, drawn by lot and written down first, is for learning: there returns may be looked at, forms compared, conditions joined, learners tried. Every look is counted, and how many it may take is written down first (`masters-r12`: 386 forms on seven clean years were too many). **One link at a time: a commit after each, with two or three sentences on what was understood, before the next is opened** (`momentum-r12` ran 96 looks in five and a half minutes: that is haste with a counter). What is left out is named. A move is looked at only if it can be three times its cost. The other part is not touched until the rule stands. So a rule is built from what was understood, and not guessed once.
+   - **Then one test** on the part left alone, behind a plan, and only then closed years. The plan names every form that met the rule of choice, and why one of them was taken (`events_flow-r12`). It begins with the slowest book the effect allows: in three long rounds cost was the judge.
    - **Before a round is closed without a find,** somebody who had no part in it reads the page with one question: was this given a fair chance, and what would a believer still try? His answer stands on the page.
    - **One or two rounds a day for the whole center, not seven.** A round may take two days. What stays fast: a breaking question that needs no more than a count, when its "no" is beyond doubt.
    - **Three notes on every card, before the first figure** (`cross_asset-r11`): the first odds, the number of sources read in full, the links of the chain looked at one by one. After some 30 new reads they will show whether slower work holds better.
@@ -244,3 +244,19 @@ The owner's order of 28 December 2026 replaces, for work of the center, the rule
 | merging research after green checks | changes to the bar of the protocol, to the site beyond new results, to workflows and secrets |
 
 Nobody gives investment advice; a `promising` result is a finding about past data. The head reports to the owner in German, in plain words.
+
+### How the owner is reached (his wish of 1 January 2027)
+
+| Where | What | Who writes |
+|---|---|---|
+| Private Telegram chat with the status bot | the update in the morning (about 9:15) and in the evening (about 19:15), at most twelve lines; questions to him and his decisions; what is truly urgent | the head |
+| Telegram group with one bot for each department ("Momentum Team", "Masters Team", "Crypto Team", "Events Team", "Cross-Asset Team", "Models Team") | progress and results of the rounds: question, answer in money and largest loss, how sure, what follows; three to eight lines, German, plain words | the head, in the name of the department, from what its lead handed in |
+| Claude app | everything in full; **only here** are the start, stop or change of a depot, money and deletions confirmed | the head |
+
+- **Program:** `tg.py` in `~/Library/Application Support/quantdesk/telegram/` on the owner's laptop, never in this repository: `send` (private chat), `team <momentum, masters, crypto, events_flow, cross_asset, models>`, `group` (the head in the group), `teams` (who exists), `listen <minutes>` (ends when he writes, also when he answers a team in the group). Text comes from standard input.
+- **A question in the group is always answered in the group:** by the department he names or whose message he answers, else by the head. `listen` shows the number of his message and whom he means; `team <department> <number>` and `group <number>` answer it.
+- **Agents do not write there themselves.** They hand in to the head; he sends. So nothing leaves that he has not read.
+- **Keys** lie in two files beside the program (mode 600). They are never printed, copied or committed, and neither are the names of the bots, since this repository is public.
+- **Only the owner counts.** Messages of others are dropped, and the program sends nothing into the group while somebody unknown is in it. New bots and the group itself can be made by him alone (Telegram's rule).
+- No names of securities from bought data, no prices, nothing invented, there as anywhere.
+

@@ -1,0 +1,37 @@
+id: ml_staking_rates
+department: models
+source: >
+  The networks' own public data: Koios (Cardano), TzKT (Tezos), CryptoCrew's public Cosmos Hub archive
+  node (ccvalidators.com), Kava's public archive node, FastNear's archival node (NEAR), a Polkadot and a
+  Kusama archive node still to be chosen; ETH and AVAX from cr_coinmetrics in the store.
+url: >
+  https://api.koios.rest/api/v1/epoch_info ; https://api.tzkt.io/v1/statistics/daily ;
+  https://rest.cosmoshub-main.ccvalidators.com ; https://api.data.kava.io ;
+  https://archival-rpc.mainnet.fastnear.com
+terms: >
+  Read 1 January 2027. Koios (terms of 1 December 2026, section 18): API use expressly allowed for scripts,
+  bots and AI agents, redistribution too. TzKT: free without key, commercial and not; attribution
+  "Powered by TzKT API" with a link wherever it is used on a site or application. Kava documentation:
+  "free, public archive nodes", no further terms. ccvalidators and FastNear: no terms found, no account
+  or key; robots.txt missing. No source for DOT and KSM yet (the node tried, OnFinality, answered 429).
+  Nothing is published or committed.
+size_gb: 0.1        # about 1,300 requests, at most 30 MB, measured on sample answers (up to 200 KB each)
+needed_for: [ca_staked_hedge]
+point_in_time: >
+  Each figure is the state of the chain at a block, fixed since that day. ETH and AVAX rest on Coin Metrics
+  supply and issuance, written afterwards in part before late 2022. Rates are gross: before validator
+  commission, without tips and MEV (ETH), without airdrops.
+dead_names: >
+  No. Only nine living networks (ETH, ADA, XTZ, ATOM, NEAR, KAVA, AVAX, DOT, KSM); LUNA, WAVES, TOMO, NU
+  and most of the about 76 paying coins are missing. SOL only rough and not part of this request.
+second_source: >
+  Coin Metrics supply and issuance in the store (ADA, XTZ, ATOM, DOT, ETH, AVAX); validators' published
+  reports for single dates (Everstake ATOM Q1 2023: 1.0 point apart). NEAR and KAVA have none yet.
+status: approved
+decision: >
+  Head, 1 January 2027: approved, at most 30 MB and 1,500 requests in all. Koios, TzKT and Kava as written. The archive nodes of ATOM and NEAR as well: public read interfaces meant for
+  programs, no account, no key, no terms that bar it, and the figures are public state of a chain. Manners there: the operator's own site is looked at once for terms before the first request;
+  one connection, at least 2 seconds between requests, generic client name, no personal data; the first refusal (4xx, 429, captcha, empty answer) ends that source for good. A Polkadot or
+  Kusama node only if one is found that states no bar; OnFinality has answered 429 and is not asked again. TzKT is named as source wherever a figure of it is shown.
+date: 2027-01-01
+notes: docs/research/center/departments/models/notes/models-r12_rates.md

@@ -2,8 +2,9 @@
 
 ## Resume here
 
-Round `masters-r12`, opened 1 January 2027, evening: **foundation, ground and halves are done; waits for the head's commit of the halves, then the workshop begins. No return computed yet.** Page `rounds/masters-r12.md` (sections 1 to 5); sources `notes/masters-r12_sources.md` (16, five in full); counts `notes/masters-r12_ground.txt`; goods and codes `config/research/ma_positions_ground.yaml`, halves `ma_positions_halves.yaml` (seed f365e34c, drawn once); code `scripts/research/center/masters/r12_ground.py`, `r12_halves.py`, `r12_door.py` (the only door to prices); tests `tests/test_ma_positions_ground.py`. Papers in the scratch folder `ma12/papers`.
-Next, after the commit: `r12_lab.py` (weekly table: position change, past price, later price from the first close after the print), then link 1: position change against last week's price turned round. Every look a row in `trials.csv`.
+Round `masters-r12`, 1 January 2027, night: **handed in for `result_review`, nothing runs.** Long round on weekly positions in goods futures. The first check was run once (commit f312b007) and missed its lines: 2.3% a year after cost, ratio 0.23, 83 of 100 draws by lot; recounted blind, three of four lines missed in both programs, the fourth is zero. Outside reader: fair chance for the rule, not for the source's own claim; closing is right. Page `rounds/masters-r12.md` (result section 8, **what the next idea about positions can build on: section 11**); notes `masters-r12_sources.md`, `_plan.md`, `_build.md`, `_skeptic_plan.md`, `_first_check.txt`, `_recheck.md`, `_outside_reader.md`, `_links_again.txt`, `_ground.txt`; draft entry `entries/ca_position_changes.yaml`; card `tested`; code `scripts/research/center/masters/r12_*.py`, `recheck_r12_first_check.py`.
+Next: the head's review and entry. No further look at this rule in any form; 2015 to 2021 stays unread for the next idea about positions.
+**Lessons:** let a second person build the rule from the words: the order of ties alone was worth 0.27 of ratio, and mine was the lucky one. Ask in which goods an effect sits and what those cost, before building on it. Count contracts for a real account before the curve. Know since when a report was printed, not only since when it exists. A line at 90 of 100 needs more than 200 draws.
 
 *Before that:* Round `masters-r11`, 1 January 2027: **handed in for `result_review`, nothing runs.** The one run is made: none of 29 kinds of funds led its plain mix (best 0.3 errors, 2.5 needed; on average -1.2 and -1.6 points a year). Three kinds recomputed blind, they agree once the rule for a returning fund is fixed. Page `rounds/masters-r11.md` (result at the end); notes `masters-r11_result.txt`, `_counts.txt`, `_skeptic_plan.md`, `_recheck.md`; draft entry `entries/ma_fund_kinds.yaml`; card `tested`; code `r11_kinds.py`, `r11_leads.py`, `r11_luck.py`, `recheck_r11_kinds.py`. In the store only: `nl_results/center/ma_fund_kinds/`.
 Next: the head's review and entry. No further cut of these funds; 2022 on stays closed.
@@ -37,6 +38,8 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: first check run once, lines missed; recount and outside reader in; page, entry, card, lessons written; report to the head.
+- 1 Jan 2027, lead: workshop, nine programs, some 310 forms; rule written; skeptic and a second build found two faults (ties by the alphabet, reports before 2000 only every two weeks), plan repaired.
 - 1 Jan 2027, lead: `masters-r12` opened; 16 sources in, ground counted, halves drawn by lot and locked; to the head for commit.
 - 1 Jan 2027, lead: part A loaded, exact bill 6.3, recounted by the skeptic, plan attacked and repaired; report to the head.
 - 1 Jan 2027, lead: `masters-r10` step one: memory searched, scout in, bill added, attacked twice by the skeptic; page, card, request and draft entry written; report to the head.

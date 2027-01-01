@@ -1,0 +1,64 @@
+events_flow-r12, workshop, link 7: books. Programs r12_book.py, r12_w3.py to r12_w5.py. Learning quarters only.
+Per cent of the account a year, half long, half short, no leverage, fixed stake; cost = 5 bp fee and the coin's half-spread for every dollar traded, funding as paid; filled one hour after the ranking.
+
+r12_w3
+                     book  before cost  cost  funding  after  ratio   t  loss  at twice  long  short  traded a day  2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+owners' ties, held 1 days         42.7  38.8     -0.2    3.8   0.20 0.3  34.8     -35.0  22.1   20.7          1.56     9.7     7.0    -5.8    -4.4     2.9   -13.4    15.3    -4.1
+owners' ties, held 2 days         37.0  19.5     -0.1   17.4   1.10 1.4  14.2      -2.1  26.1   10.9          0.78    10.7    14.6    -1.3    -1.0     2.8    -5.6    11.8     0.9
+owners' ties, held 3 days         23.8  13.0     -0.2   10.6   0.88 1.2   9.6      -2.4  17.5    6.4          0.53     3.2     9.0    -0.1     2.5     1.9    -4.2     8.1    -0.3
+owners' ties, held 5 days         13.3   7.7     -0.3    5.2   0.64 1.0   5.3      -2.5   8.4    4.9          0.31     2.6     3.4     0.4     0.6     2.7    -1.6     1.5     0.3
+owners' ties, held 7 days         14.3   5.5     -0.5    8.3   1.26 1.9   3.4       2.8   6.9    7.5          0.22     6.4     4.9     0.2     0.9     2.3    -0.1     1.5    -0.4
+
+            book  before cost  cost  funding  after  ratio    t  loss  at twice  long  short  traded a day  2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+   theme, 3 days          9.5  12.8      0.1   -3.3  -0.22 -0.4  17.4     -16.1   1.9    7.5          0.52    -0.8     7.4    -5.0    -3.3    -4.6     2.4     2.7    -5.0
+   price, 3 days          5.8  13.0      0.1   -7.1  -0.50 -1.0  33.1     -20.2   3.1    2.7          0.53     2.6    11.4    -5.9    -1.9    -6.2    -6.1    -1.0    -6.3
+own move, 3 days        -22.0  13.0      0.7  -34.3  -2.28 -3.8  70.6     -47.3 -11.4  -10.6          0.52    -8.5    -3.9   -12.6   -10.4    -2.9    -3.4    -6.0   -17.3
+  twin 1, 3 days         -4.2  13.0     -0.1  -17.4  -2.19 -3.4  37.5     -30.4  -5.1    0.9          0.53    -0.7    -8.6    -4.5    -4.4    -2.3    -4.5    -2.5    -5.5
+  twin 2, 3 days          0.3  13.1     -0.4  -13.1  -1.55 -2.2  30.2     -26.2   4.3   -3.9          0.53    -2.8     1.2    -4.6    -5.8    -3.4    -1.4    -4.1    -3.8
+  twin 3, 3 days          0.2  13.1      0.0  -12.9  -1.50 -2.2  30.9     -26.0  -2.9    3.1          0.53     0.3    -4.1    -5.5    -6.6    -5.7    -0.6    -4.9     2.7
+  twin 4, 3 days         -3.8  13.1     -0.1  -17.0  -1.89 -2.6  33.4     -30.0  -4.2    0.3          0.53    -8.7    -7.3    -0.5    -0.6    -2.2    -7.3    -4.8    -0.9
+  twin 5, 3 days          5.4  13.1      0.4   -7.3  -0.82 -1.3  30.2     -20.4   1.3    4.1          0.53     3.6     4.6    -1.1    -5.5    -2.2    -2.9    -6.6    -3.8
+
+r12_w4
+                                  book  before cost  cost  funding  after  ratio   t  loss  at twice  long  short  traded a day  2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+        circle less own, 1 day, held 3         30.3  13.2     -0.8   16.3   1.69 2.6  10.4       3.2  17.7   12.7          0.53     7.4     3.9     6.4     5.0    -0.9    -4.5     5.7     8.0
+        circle less own, 1 day, held 7         14.1   5.6     -0.8    7.7   1.24 2.1   5.1       2.1   4.4    9.7          0.23     5.7     1.2     2.3     0.5     2.3    -1.3     0.3     3.7
+       own turned round, 1 day, held 3         22.0  13.0     -0.7    8.4   0.56 0.9  18.1      -4.6  10.6   11.4          0.52     3.9    -2.4     6.2     3.8    -3.2    -3.0    -0.1    10.6
+       own turned round, 1 day, held 7          8.6   5.6     -0.5    2.6   0.30 0.5   9.5      -3.0   1.1    7.6          0.22     0.9    -3.5     2.6    -1.4     1.3    -2.0     0.3     6.8
+circle's rises less own, 1 day, held 3         34.4  12.9     -0.6   20.9   2.00 3.1   5.6       8.0  17.6   16.9          0.52     9.9     7.0     5.3     7.2    -2.5     0.9     6.3     5.5
+circle's rises less own, 1 day, held 7         19.3   5.6     -0.6   13.1   1.75 2.7   7.0       7.6   8.3   11.0          0.22    10.1     2.3     2.8     1.8     2.0     2.6     1.1     2.3
+       circle less own, 3 days, held 3         34.0  13.3     -0.8   19.9   1.37 2.6  11.5       6.6   7.9   26.1          0.53    -4.7     9.6     7.8     6.3     1.6    -0.6     7.7    10.0
+       circle less own, 3 days, held 7         18.0   5.7     -1.3   11.1   1.12 2.4   7.9       5.4   1.3   16.8          0.23     2.8     1.7     3.7    -1.0     3.3     3.0     0.8     6.8
+
+                   book  before cost  cost  funding  after  ratio    t  loss  at twice  long  short  traded a day  2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+twin 1 less own, held 3          6.8  13.1     -0.7   -7.0  -0.57 -0.9  23.1     -20.1   3.9    2.8          0.52    -1.6   -10.6    -0.4     3.6    -3.9    -3.4    -1.9     4.7
+twin 1 less own, held 7          0.0   5.6     -0.4   -6.0  -0.78 -1.2  16.2     -11.7  -2.0    2.0          0.23    -2.9    -9.7     1.6     0.6    -0.0    -2.2    -0.9     2.1
+twin 2 less own, held 3         11.5  13.2     -0.7   -2.4  -0.20 -0.3  15.1     -15.6   8.4    3.1          0.53     0.3    -3.7     2.7    -0.5    -5.1    -0.9    -2.7     5.3
+twin 2 less own, held 7          3.6   5.6     -0.4   -2.4  -0.33 -0.5  10.7      -8.1  -1.1    4.7          0.23    -1.1    -3.8     0.3    -2.9     0.5    -1.4    -1.1     4.9
+twin 3 less own, held 3          9.9  13.1     -0.6   -3.8  -0.28 -0.4  19.2     -16.9   5.1    4.9          0.53    -3.4    -1.9     0.3     1.1    -5.8    -3.3    -3.6     9.4
+twin 3 less own, held 7          4.1   5.6     -0.4   -1.8  -0.23 -0.4  12.5      -7.5  -0.6    4.8          0.23    -2.0    -5.2    -0.9     0.4     0.2    -0.6    -2.0     6.6
+twin 4 less own, held 3          9.1  13.1     -0.6   -4.6  -0.34 -0.5  18.9     -17.7  10.7   -1.6          0.53    -1.2   -10.1     2.3     2.4    -3.8    -4.5    -2.6     8.8
+twin 4 less own, held 7          4.1   5.6     -0.5   -2.1  -0.27 -0.4   9.8      -7.7   0.7    3.4          0.23    -0.2    -4.2    -0.6     0.3     1.0    -2.0    -2.8     4.5
+twin 5 less own, held 3         17.1  13.2     -0.5    3.5   0.30  0.5  13.7      -9.7   4.9   12.3          0.53     6.6    -0.6     3.5    -0.2    -3.0    -1.5    -3.8     5.6
+twin 5 less own, held 7          6.7   5.6     -0.4    0.7   0.09  0.2   8.3      -4.9   1.5    5.3          0.22     2.3    -1.6     0.3    -3.4     0.4    -0.2    -1.5     5.1
+twin 6 less own, held 3          8.6  13.1     -0.4   -5.0  -0.37 -0.7  18.3     -18.1   6.1    2.5          0.53    -3.7    -4.5     2.9    -1.8    -4.1    -3.1    -2.3     7.1
+twin 6 less own, held 7          7.0   5.6     -0.2    1.2   0.17  0.3   6.8      -4.4   0.4    6.6          0.23    -0.0    -2.8     1.1    -1.9     1.7    -1.7    -1.1     7.0
+twin 7 less own, held 3          1.3  13.1     -0.5  -12.4  -0.90 -1.2  34.4     -25.5   4.0   -2.7          0.53   -10.7   -15.0    -0.7     2.0    -4.7    -2.3    -1.1     8.9
+twin 7 less own, held 7         -0.5   5.6     -0.3   -6.4  -0.79 -1.1  20.1     -12.0  -1.0    0.5          0.23    -7.0    -9.9     0.4    -0.9     0.3    -1.4     1.5     4.8
+twin 8 less own, held 3         11.3  13.1     -0.9   -2.7  -0.21 -0.4  21.2     -15.8   9.5    1.9          0.53     4.8   -14.1    -0.5     2.5    -2.7     1.0    -3.3     7.2
+twin 8 less own, held 7          5.5   5.6     -0.5   -0.7  -0.09 -0.2  13.7      -6.3   0.7    4.8          0.23     4.1    -8.7     0.3    -2.9     0.6     0.8    -1.0     5.6
+
+r12_w5
+                                                    book  before cost  cost  funding  after  ratio   t  loss  at twice  long  short  traded a day  2021Q1  2021Q4  2022Q1  2022Q3  2023Q2  2023Q3  2024Q2  2024Q3
+                       rises of owners, less own, held 3         34.4  12.9     -0.6   20.9   2.00 3.1   5.6       8.0  17.6   16.9          0.52     9.9     7.0     5.3     7.2    -2.5     0.9     6.3     5.5
+rises of owners, map half a year older, less own, held 3         29.0  12.9      0.0   16.2   1.58 2.5   6.3       3.3   7.7   21.3          0.52     NaN     8.5    -0.6     8.0    -0.7    -1.0     2.1    12.0
+                        rises of theme, less own, held 3         23.3  12.9     -0.4    9.9   0.85 1.0  11.3      -3.0  12.3   10.9          0.52     8.5     4.2     1.5     3.6    -4.2    -0.5     0.0     5.7
+                rises of like movement, less own, held 3         20.8  12.9     -0.4    7.5   0.77 1.0  13.1      -5.4   9.9   10.9          0.52    12.0     5.2    -1.2     4.6    -4.1    -0.1    -4.6     2.5
+     rises of like movement, all coins, less own, held 3         16.0  12.9     -0.8    2.2   0.29 0.4  18.1     -10.7  11.2    4.8          0.51     6.1     5.8     1.4     1.2    -7.9     0.2    -0.3    -2.2
+             rises of theme, all coins, less own, held 3         23.3  12.9     -1.0    9.4   1.16 1.3   8.2      -3.6  17.6    5.7          0.51    16.5     2.8    -0.5     1.2    -2.5    -1.4     0.7     0.9
+
+by coin, before cost, sum 65.3% over the learning quarters; coins 136, above zero 67%
+best: {'FTMUSDT': 7.0, 'GRTUSDT': 6.2, 'BANDUSDT': 6.1, 'LPTUSDT': 3.7, 'UNIUSDT': 3.4, 'STORJUSDT': 3.4, 'ZRXUSDT': 3.3, 'COMPUSDT': 3.0} 
+worst: {'GALAUSDT': -2.1, 'LRCUSDT': -2.7, 'MATICUSDT': -3.8, 'GTCUSDT': -3.9, 'RSRUSDT': -4.6, '1000SHIBUSDT': -5.5} 
+without the best three 45.9, the best ten 23.4
+by theme (a coin may stand in several): {'lending and yield': 39.9, 'exchange on chain': 8.6, 'staked ether': 2.6, 'games': 7.0, 'virtual worlds': 2.7, 'pictures': 14.3, 'machines': 10.3, 'computing': 27.7, 'storage and data': 22.3, 'jokes': -0.1, 'base chain': 25.0, 'second layer': -3.4, 'bridges': 4.3, 'privacy': 10.5, 'payments': -4.0, 'exchange house': 8.2, 'people and media': 5.0, 'real goods': -3.1, 'old coins': 3.4}

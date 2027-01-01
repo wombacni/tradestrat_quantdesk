@@ -86,6 +86,16 @@ Positions are as of Tuesday and published Friday 15:30 New York; since 2026-12-1
   business days (CFTC "About the COT Reports" page); from 2000 the Friday, moved for US federal
   holidays. Rule dates were not verified one by one, and exceptions not listed above are missed.
 - The files hold today's figures including later corrections and reclassifications.
+- **Fault, found on 1 January 2027 (`masters-r12`): the day of printing is wrong for reports before 2000.** From 1992 the
+  report was printed only every two weeks, weekly from some day in 2000 on (Federal Register of 21 June 2006, by search
+  summary; not read on the regulator's page, which is closed to us). `cot_available` gives every weekly count of October 1992
+  to 1999 a print three business days later. About every second of them was not public then; which ones is not known.
+  In 2000 the day of the change is not known either. **Use reports from 1 January 2001 on, or leave such weeks out.** Before
+  October 1992 (two a month) the rule dates were never checked. The store itself is unchanged.
+  Touched: `x_futures_eight_signals` (hedging pressure, a mean of 52 weeks, one of eight signals, 1980 to 1999: small, a
+  slow mean moves little in a week; its years 2000 on and its verdict are not affected); the workshop of `masters-r12`
+  (learning years 1993, 1996, 1998, 1999).
+  Not touched: `P12` of the strategy search (`search/pressure`), which begins after 2005.
 
 ## Time zone
 Dates are exchange trading dates. The time zone of the pysystemtrade intraday stamps is not stated

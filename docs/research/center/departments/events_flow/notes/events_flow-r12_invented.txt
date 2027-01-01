@@ -1,0 +1,73 @@
+nothing | days | alone | owners | first step after the first hour: size -0.6 bp, error said 1.9, scatter 1.8, t mean -0.3, width of t 0.96
+nothing | days | alone | owners | all from hour 1 on: size -2.2 bp, error said 5.9, scatter 7.3, t mean -0.4, width of t 1.16
+nothing | days | alone | theme | first step after the first hour: size -0.7 bp, error said 1.8, scatter 2.0, t mean -0.4, width of t 1.17
+nothing | days | alone | theme | all from hour 1 on: size -3.8 bp, error said 5.7, scatter 5.4, t mean -0.7, width of t 1.07
+nothing | days | alone | price | first step after the first hour: size -0.1 bp, error said 1.8, scatter 1.7, t mean 0.0, width of t 1.01
+nothing | days | alone | price | all from hour 1 on: size -0.3 bp, error said 5.8, scatter 5.4, t mean -0.0, width of t 0.92
+nothing | days | at once | owners | first step after the first hour: size -0.5 bp, error said 2.0, scatter 1.9, t mean -0.3, width of t 0.91
+nothing | days | at once | owners | all from hour 1 on: size -1.7 bp, error said 6.3, scatter 7.9, t mean -0.3, width of t 1.20
+nothing | days | at once | theme | first step after the first hour: size -0.7 bp, error said 1.8, scatter 2.1, t mean -0.4, width of t 1.14
+nothing | days | at once | theme | all from hour 1 on: size -3.5 bp, error said 5.8, scatter 6.1, t mean -0.7, width of t 1.19
+nothing | days | at once | price | first step after the first hour: size 0.2 bp, error said 1.9, scatter 1.9, t mean 0.2, width of t 1.02
+nothing | days | at once | price | all from hour 1 on: size 0.8 bp, error said 6.2, scatter 6.3, t mean 0.1, width of t 0.99
+nothing | weeks | alone | owners | first step after the first hour: size -0.9 bp, error said 2.4, scatter 2.5, t mean -0.3, width of t 1.06
+nothing | weeks | alone | owners | all from hour 1 on: size 5.2 bp, error said 30.7, scatter 27.8, t mean 0.1, width of t 0.87
+nothing | weeks | alone | theme | first step after the first hour: size -1.0 bp, error said 2.4, scatter 2.6, t mean -0.4, width of t 1.16
+nothing | weeks | alone | theme | all from hour 1 on: size 6.8 bp, error said 28.3, scatter 32.4, t mean 0.2, width of t 1.19
+nothing | weeks | alone | price | first step after the first hour: size -0.3 bp, error said 2.2, scatter 2.1, t mean -0.1, width of t 1.06
+nothing | weeks | alone | price | all from hour 1 on: size -0.8 bp, error said 28.4, scatter 27.6, t mean -0.1, width of t 1.00
+nothing | weeks | at once | owners | first step after the first hour: size -0.9 bp, error said 2.6, scatter 2.7, t mean -0.3, width of t 1.01
+nothing | weeks | at once | owners | all from hour 1 on: size 5.4 bp, error said 32.5, scatter 29.7, t mean 0.1, width of t 0.87
+nothing | weeks | at once | theme | first step after the first hour: size -0.7 bp, error said 2.5, scatter 2.8, t mean -0.3, width of t 1.16
+nothing | weeks | at once | theme | all from hour 1 on: size 8.6 bp, error said 30.5, scatter 35.7, t mean 0.3, width of t 1.22
+nothing | weeks | at once | price | first step after the first hour: size 0.1 bp, error said 2.5, scatter 2.5, t mean 0.1, width of t 1.14
+nothing | weeks | at once | price | all from hour 1 on: size -5.4 bp, error said 31.0, scatter 23.8, t mean -0.2, width of t 0.81
+owners' ties followed, half of their move in the next day | days | alone | owners | first step after the first hour: size 20.6 bp, error said 2.2, scatter 2.3, t mean 9.6, width of t 1.46
+owners' ties followed, half of their move in the next day | days | alone | owners | all from hour 1 on: size 17.6 bp, error said 6.8, scatter 4.8, t mean 2.7, width of t 0.94
+owners' ties followed, half of their move in the next day | days | alone | theme | first step after the first hour: size 4.2 bp, error said 1.8, scatter 0.6, t mean 2.4, width of t 0.56
+owners' ties followed, half of their move in the next day | days | alone | theme | all from hour 1 on: size 3.3 bp, error said 6.1, scatter 4.6, t mean 0.6, width of t 0.72
+owners' ties followed, half of their move in the next day | days | alone | price | first step after the first hour: size 5.0 bp, error said 1.9, scatter 3.0, t mean 2.8, width of t 1.82
+owners' ties followed, half of their move in the next day | days | alone | price | all from hour 1 on: size -0.7 bp, error said 5.6, scatter 7.6, t mean 0.0, width of t 1.36
+owners' ties followed, half of their move in the next day | days | at once | owners | first step after the first hour: size 20.4 bp, error said 2.3, scatter 2.7, t mean 9.1, width of t 1.48
+owners' ties followed, half of their move in the next day | days | at once | owners | all from hour 1 on: size 18.2 bp, error said 7.5, scatter 5.0, t mean 2.5, width of t 0.99
+owners' ties followed, half of their move in the next day | days | at once | theme | first step after the first hour: size 0.5 bp, error said 1.8, scatter 0.8, t mean 0.3, width of t 0.48
+owners' ties followed, half of their move in the next day | days | at once | theme | all from hour 1 on: size 1.0 bp, error said 6.3, scatter 3.1, t mean 0.2, width of t 0.44
+owners' ties followed, half of their move in the next day | days | at once | price | first step after the first hour: size -0.5 bp, error said 2.0, scatter 3.2, t mean -0.1, width of t 1.54
+owners' ties followed, half of their move in the next day | days | at once | price | all from hour 1 on: size -5.5 bp, error said 6.3, scatter 8.5, t mean -0.7, width of t 1.29
+owners' ties followed, half of their move in the next day | weeks | alone | owners | first step after the first hour: size 6.8 bp, error said 2.7, scatter 3.2, t mean 2.6, width of t 1.55
+owners' ties followed, half of their move in the next day | weeks | alone | owners | all from hour 1 on: size 9.5 bp, error said 32.4, scatter 45.8, t mean 0.2, width of t 1.28
+owners' ties followed, half of their move in the next day | weeks | alone | theme | first step after the first hour: size 1.7 bp, error said 2.4, scatter 2.0, t mean 0.7, width of t 0.85
+owners' ties followed, half of their move in the next day | weeks | alone | theme | all from hour 1 on: size 12.3 bp, error said 28.4, scatter 41.8, t mean 0.2, width of t 1.55
+owners' ties followed, half of their move in the next day | weeks | alone | price | first step after the first hour: size -0.7 bp, error said 2.1, scatter 1.7, t mean -0.3, width of t 0.81
+owners' ties followed, half of their move in the next day | weeks | alone | price | all from hour 1 on: size -22.6 bp, error said 25.5, scatter 40.4, t mean -0.9, width of t 1.67
+owners' ties followed, half of their move in the next day | weeks | at once | owners | first step after the first hour: size 6.7 bp, error said 3.1, scatter 3.5, t mean 2.2, width of t 1.22
+owners' ties followed, half of their move in the next day | weeks | at once | owners | all from hour 1 on: size 7.9 bp, error said 36.5, scatter 35.6, t mean 0.1, width of t 0.86
+owners' ties followed, half of their move in the next day | weeks | at once | theme | first step after the first hour: size 1.6 bp, error said 2.6, scatter 1.2, t mean 0.6, width of t 0.46
+owners' ties followed, half of their move in the next day | weeks | at once | theme | all from hour 1 on: size 18.1 bp, error said 30.7, scatter 41.1, t mean 0.5, width of t 1.33
+owners' ties followed, half of their move in the next day | weeks | at once | price | first step after the first hour: size -2.8 bp, error said 2.4, scatter 2.1, t mean -1.1, width of t 0.86
+owners' ties followed, half of their move in the next day | weeks | at once | price | all from hour 1 on: size -29.9 bp, error said 28.9, scatter 29.7, t mean -1.1, width of t 1.07
+own move turns back by a tenth | days | alone | owners | first step after the first hour: size 0.4 bp, error said 1.8, scatter 1.4, t mean 0.1, width of t 0.83
+own move turns back by a tenth | days | alone | owners | all from hour 1 on: size -2.4 bp, error said 4.9, scatter 3.8, t mean -0.5, width of t 0.82
+own move turns back by a tenth | days | alone | theme | first step after the first hour: size -0.1 bp, error said 1.5, scatter 0.7, t mean 0.0, width of t 0.40
+own move turns back by a tenth | days | alone | theme | all from hour 1 on: size -0.3 bp, error said 5.3, scatter 3.4, t mean -0.1, width of t 0.59
+own move turns back by a tenth | days | alone | price | first step after the first hour: size -0.6 bp, error said 1.7, scatter 2.8, t mean -0.2, width of t 1.66
+own move turns back by a tenth | days | alone | price | all from hour 1 on: size -5.6 bp, error said 4.6, scatter 6.5, t mean -1.1, width of t 1.27
+own move turns back by a tenth | days | at once | owners | first step after the first hour: size 0.2 bp, error said 2.0, scatter 1.8, t mean 0.0, width of t 0.98
+own move turns back by a tenth | days | at once | owners | all from hour 1 on: size -2.0 bp, error said 5.6, scatter 4.4, t mean -0.3, width of t 0.81
+own move turns back by a tenth | days | at once | theme | first step after the first hour: size -0.0 bp, error said 1.6, scatter 0.5, t mean 0.0, width of t 0.36
+own move turns back by a tenth | days | at once | theme | all from hour 1 on: size 1.2 bp, error said 5.5, scatter 2.3, t mean 0.2, width of t 0.38
+own move turns back by a tenth | days | at once | price | first step after the first hour: size -0.5 bp, error said 1.8, scatter 2.9, t mean -0.1, width of t 1.56
+own move turns back by a tenth | days | at once | price | all from hour 1 on: size -4.9 bp, error said 5.3, scatter 7.4, t mean -0.8, width of t 1.33
+own move turns back by a tenth | weeks | alone | owners | first step after the first hour: size -1.1 bp, error said 2.3, scatter 2.7, t mean -0.3, width of t 1.26
+own move turns back by a tenth | weeks | alone | owners | all from hour 1 on: size 1.0 bp, error said 24.2, scatter 32.9, t mean 0.0, width of t 1.35
+own move turns back by a tenth | weeks | alone | theme | first step after the first hour: size 0.6 bp, error said 2.3, scatter 2.4, t mean 0.3, width of t 1.14
+own move turns back by a tenth | weeks | alone | theme | all from hour 1 on: size 11.8 bp, error said 24.7, scatter 39.0, t mean 0.3, width of t 1.52
+own move turns back by a tenth | weeks | alone | price | first step after the first hour: size -3.1 bp, error said 2.0, scatter 1.4, t mean -1.6, width of t 0.57
+own move turns back by a tenth | weeks | alone | price | all from hour 1 on: size -16.6 bp, error said 22.2, scatter 28.4, t mean -0.8, width of t 1.33
+own move turns back by a tenth | weeks | at once | owners | first step after the first hour: size -0.9 bp, error said 2.7, scatter 3.2, t mean -0.2, width of t 1.28
+own move turns back by a tenth | weeks | at once | owners | all from hour 1 on: size -2.1 bp, error said 27.3, scatter 26.5, t mean -0.1, width of t 0.95
+own move turns back by a tenth | weeks | at once | theme | first step after the first hour: size 1.6 bp, error said 2.5, scatter 1.4, t mean 0.7, width of t 0.65
+own move turns back by a tenth | weeks | at once | theme | all from hour 1 on: size 15.6 bp, error said 26.5, scatter 39.1, t mean 0.5, width of t 1.38
+own move turns back by a tenth | weeks | at once | price | first step after the first hour: size -3.0 bp, error said 2.2, scatter 1.7, t mean -1.3, width of t 0.72
+own move turns back by a tenth | weeks | at once | price | all from hour 1 on: size -20.6 bp, error said 25.8, scatter 20.2, t mean -0.8, width of t 0.84
+$PY scripts/research_center.py run -- $PY  $S/map days,weeks  350.92s user 1.42s system 198% cpu 2:57.18 total

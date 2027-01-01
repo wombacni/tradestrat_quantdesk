@@ -42,6 +42,18 @@ v1.1 of 21 Dec 2026 and the [FAQ](https://data.binance.vision/faq.html) of the s
 Found on 28 December 2026 by the research center (`models-r02`, `crypto-r01`): **48 perpetuals have no bars for 72 hours from 26 February 2022, 01:00 UTC, and 49 none for 48 hours from 1 April 2022, 01:00 UTC**, while the same coins traded on spot in every hour. A rule that takes a missing bar for a standing price sees a jump at the end.
 Tables built before that day hold them (`crypto_base/dev`, the panels of `coin_neutral` and `coin_premia`). New tests fill them from spot or shut them out and say which. What they do to the older records is not measured yet.
 
+## Missing funding reads as zero (1 January 2027)
+
+Found by the skeptic of `models-r12`, counted by [`r12_missing_funding.py`](../../../../scripts/research/center/models/r12_missing_funding.py). The archive has **no file of funding** for three perpetuals over months in which they traded. `build_funding` in `scripts/nl/crypto_base/tables.py` starts from zeros, so `nl_results/crypto_base/dev/um_60/funding.npy` says 0 there, not "unknown".
+
+| Perpetual (its first life) | Months without a file | Quarters with 45 days or more above 5 million dollars a day | Usual trade a day |
+|---|---|---|---|
+| ICPUSDT | May 2021 to June 2022 | 2021 Q3, 2021 Q4, 2022 Q1, 2022 Q2 | 179 million dollars |
+| TLMUSDT | July 2021 to June 2022 | 2021 Q3, 2021 Q4, 2022 Q1, 2022 Q2 | 85 million |
+| BNXUSDT | April 2022 to January 2023 | 2022 Q2, 2022 Q3, 2022 Q4 | 31 million |
+
+**How large it can be:** 11 of 2,652 coin-quarters, never more than three of 115 to 140 coins at a time. If a book had held all three through all these quarters, each with a twentieth of the account, and the unknown funding had been 30% a year, always on the wrong side, it would be 1.0 point a year over 2021 to 2024; a ranking that changes its coins holds them for a small part of that. Rules that use funding as a signal saw a quiet coin where nothing was known. The table is unchanged. 2025 and 2026 are not counted: files of ended contracts run on without trades, and their trade was not read.
+
 ## What exists
 
 Read on the bucket listing and on

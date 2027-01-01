@@ -2,16 +2,26 @@
 
 ## Resume here
 
-Round `events_flow-r11` (1 Jan 2027), stage `testing`: payment days of Japanese importers and the Tokyo fixing of 9:55. Look on 2000 to 2014: all lines held. Frozen read of 2015 to 2021: **held**. First attempt at 2022 to October 2026 (`ef_gotobi_fix_now`): stopped by its file check before any return, whole hours missing in the source's file of 2023. **The second and last plan, `next-level/prereg/ef_gotobi_fix_now2.md`, waits for the head's commit, freeze, row in `locked_reads.csv` and approval of `data_requests/ef_fx_ticks_2023.yaml`.** No return of 2022 or later has been seen by anybody. Nothing runs, no member is active.
-- Program `scripts/research/center/events_flow/r11_now2.py` (trial, chances, proof; `load` and `read` refuse before the freeze), settings `config/research/ef_gotobi_fix_now2.yaml`, tests `r11_now2_test.py`, outputs `notes/events_flow-r11_now2_*.txt`, cause `notes/events_flow-r11_cover.txt`, skeptic `notes/events_flow-r11_skeptic_now2.md`. Order of the read: section 8 of the plan.
-- **Order of the head, 1 January 2027, after the cause of the holes was known and before any price of these years was seen:** the branch of section 7 (1 March to 31 July 2023 left out whole if only counts of days are missed after filling; then all checks again; a second miss ends it). Skeptic on it: `notes/events_flow-r11_skeptic_branch.md`.
-- **Do not open the price columns of `ext/ef_fx_minutes_now`**; only `r11_cover.py` (times) has looked into it.
-- Forbidden: other hours of purchase, pairs, calendars or splits on any year; a third attempt.
+Round `events_flow-r12` (opened 1 Jan 2027, evening), a LONG round until 3 Jan: coins tied by owners, theme, like movement. Page `rounds/events_flow-r12.md` (sections 1 to 8 are written), card `ef_linked_coins`.
+- **Done:** sources (`notes/events_flow-r12_sources.md`), map mended and drawn anew (`r12_ground.py`), theme list (`r12_theme.py`, sheet `ef_coin_themes.md`), three maps (`r12_maps.py`, `notes/events_flow-r12_maps.txt`), halves (`r12_halves.py`, `config/research/ef_linked_coins_halves.yaml`), door with tests (`r12_door.py`, `tests/test_ef_linked_coins_ground.py`).
+- **Workshop closed at 90 of 100 looks.** Sections 10 to 12 of the page; notes `_books.txt`, `_second.md`, `_skeptic.md`, `_last_looks.md/.txt`, `_questions.txt`, `_trial.txt`.
+- **The rule:** circle's rises less own move, mean of 1, 2 and 3 days, owners' map WITHOUT wallet lists, parts of 72 hours. Programs `r12_rule.py` (score), `r12_second.py` (book), `r12_check.py` (trial, chances, run), settings `config/research/ef_linked_coins.yaml`, tests `tests/test_ef_linked_coins_check.py`.
+- **First check run once** (0c82d46d): CIRCLE HINTED, MONEY MISSED, 3.0% a year after cost, `notes/events_flow-r12_check.txt`. Blind recount: same word (`_recheck.md`). Sections 13 and 14 of the page.
+- **Outside reader back** (`_outside_reader.md`): closing is right; 13 sentences mended; form E named (section 11).
+- **Handed in, stage `result_review`:** page whole, draft entry `entries/ef_linked_coins.yaml`, card `ef_linked_coins`. Nothing runs, no member is active. The head closes: entry, card (`status: tested`, `kb`), feedback, closed sites.
+- Nothing more on any quarter of 2021 to 2024 in any form, nothing of 2025 and 2026.
+- Scratch of the map (people as numbers): `/private/tmp/claude-501/s/873273256953/scratchpad/ef12/map`; made again in two minutes by `r12_ground.py people <folder>`.
+- Forbidden: prices of the eight quarters left alone, 2025 and 2026; any further request to coinpaprika.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, 21:55 UTC, lead: outside reader back, page mended, entry and card written; handed in.
+- 1 Jan 2027, 21:40 UTC, lead: first check run on the head's word, missed; recount back with the same word; outside reader called.
+- 1 Jan 2027, night, lead: second builder and skeptic back, six last looks, the head's five questions answered, rule chosen, check program, tests, chances and plan written; skeptic on the plan.
+- 1 Jan 2027, night, lead: workshop links 2 to 7, 66 looks; owners' ties go on, rises only; books written; second builder and skeptic called.
+- 1 Jan 2027, evening, lead: round 12 opened, scout back (25 sources, 5 in full), map mended, three maps compared, halves drawn and locked, bills and page written; handed to the head for the commit.
 - 1 Jan 2027, lead: branch built into the second plan on the head's order, tested on invented files, chances reckoned, skeptic's four musts taken over; handed in for the freeze.
 - 1 Jan 2027, lead: cause of the stop found by times alone, second plan with filling from ticks, program and tests written, skeptic's three musts taken over; handed in for the freeze.
 - 1 Jan 2027, lead: tick sample loaded and cost measured, result page, draft entry and record drafts written, plan for 2022 to October 2026 with program and tests, skeptic's seven musts taken over; handed in.

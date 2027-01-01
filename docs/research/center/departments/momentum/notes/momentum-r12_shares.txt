@@ -1,0 +1,12 @@
+  1 three together, sold by day                   3.53 (t 2.5, 1544 days), after 2013 3.71 (t 2.4), swing 56
+  2 three together, bought for the night          3.64 (t 2.1, 1527 days), after 2013 3.89 (t 2.0), swing 69
+  3 sold by day, best and worst hundredth out     3.08 (t 2.5, 1512 days), after 2013 2.94 (t 2.0), swing 48
+  4 average of 25 neighbouring windows            3.27 (t 2.7, 1544 days), after 2013 3.86 (t 2.9), swing 47
+  5 first half of the day                         2.03 (t 2.0, 1546 days), after 2013 2.53 (t 2.1), swing 40
+  6 second half of the day                        1.41 (t 1.5, 1546 days), after 2013 1.26 (t 1.3), swing 36
+  7 their currencies sold in the same hours       0.36 (t 0.7, 1555 days), after 2013 0.42 (t 0.8), swing 20
+  8 without the turn of the month                 3.78 (t 2.3, 1195 days), after 2013 2.88 (t 1.6), swing 56
+    Brent with the day, half hour from 14:00: known, 3.95
+  9 Brent with the day, half hour from 13:00      -0.46 (t -0.6, 1498 days), after 2013 -0.23 (t -0.2), swing 29
+ 10 Brent with the day, half hour from 13:30      1.70 (t 2.3, 1475 days), after 2013 2.39 (t 2.5), swing 29
+ 11 Brent with the day, half hour from 14:30      -1.82 (t -2.4, 1462 days), after 2013 -1.99 (t -2.0), swing 30

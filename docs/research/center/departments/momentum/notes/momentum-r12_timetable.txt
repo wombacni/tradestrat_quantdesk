@@ -1,0 +1,31 @@
+Brent after the larger half, all: 6.60 (t 3.8, 735 days), sum a year after cost 4.02%
+Brent after the larger half, after 2013: 6.16 (t 3.0, 547 days), sum a year after cost 3.91%
+Brent after the smaller half, all: 1.31 (t 0.9, 735 days), sum a year after cost -2.23%
+Brent after the smaller half, after 2013: 0.78 (t 0.4, 433 days), sum a year after cost -2.53%
+
+legs, after cost, after 2013, % of the account a year
+JPXJPY    3.77
+AUXAUD    1.71
+ETXEUR    1.31
+EURUSD    0.67
+USDCHF    0.29
+BCOUSD    0.69
+how the legs move together: {('JPXJPY', 'JPXJPY'): nan, ('JPXJPY', 'AUXAUD'): 0.42, ('JPXJPY', 'ETXEUR'): -0.11, ('JPXJPY', 'EURUSD'): -0.0, ('JPXJPY', 'USDCHF'): -0.01, ('JPXJPY', 'BCOUSD'): 0.0, ('AUXAUD', 'JPXJPY'): nan, ('AUXAUD', 'AUXAUD'): nan, ('AUXAUD', 'ETXEUR'): -0.12, ('AUXAUD', 'EURUSD'): -0.04, ('AUXAUD', 'USDCHF'): -0.05, ('AUXAUD', 'BCOUSD'): 0.05, ('ETXEUR', 'JPXJPY'): nan, ('ETXEUR', 'AUXAUD'): nan, ('ETXEUR', 'ETXEUR'): nan, ('ETXEUR', 'EURUSD'): -0.12, ('ETXEUR', 'USDCHF'): -0.14, ('ETXEUR', 'BCOUSD'): 0.02, ('EURUSD', 'JPXJPY'): nan, ('EURUSD', 'AUXAUD'): nan, ('EURUSD', 'ETXEUR'): nan, ('EURUSD', 'EURUSD'): nan, ('EURUSD', 'USDCHF'): 0.78, ('EURUSD', 'BCOUSD'): 0.02, ('USDCHF', 'JPXJPY'): nan, ('USDCHF', 'AUXAUD'): nan, ('USDCHF', 'ETXEUR'): nan, ('USDCHF', 'EURUSD'): nan, ('USDCHF', 'USDCHF'): nan, ('USDCHF', 'BCOUSD'): 0.03, ('BCOUSD', 'JPXJPY'): nan, ('BCOUSD', 'AUXAUD'): nan, ('BCOUSD', 'ETXEUR'): nan, ('BCOUSD', 'EURUSD'): nan, ('BCOUSD', 'USDCHF'): nan, ('BCOUSD', 'BCOUSD'): nan}
+
+timetable, middle cost
+   all: a year 8.19, swing 12.88, ratio 0.64, largest loss -15.35, t 1.58; after 2013: a year 8.52, swing 11.36, ratio 0.75, largest loss -15.35, t 1.52
+    2011 +18.9 2013 -3.4 2014 +8.5 2016 +20.3 2018 +0.1 2021 +6.1
+
+timetable, dearer cost
+   all: a year 6.77, swing 12.88, ratio 0.53, largest loss -17.38, t 1.31; after 2013: a year 7.11, swing 11.36, ratio 0.63, largest loss -17.38, t 1.27
+    2011 +17.4 2013 -4.9 2014 +7.0 2016 +18.8 2018 -1.4 2021 +4.9
+
+without one year: {2011: np.float64(6.16), 2013: np.float64(10.49), 2014: np.float64(8.17), 2016: np.float64(5.88), 2018: np.float64(9.82), 2021: np.float64(8.64)}
+
+timetable, averaged hours
+   all: a year 6.60, swing 11.09, ratio 0.59, largest loss -11.92, t 1.48; after 2013: a year 8.26, swing 9.72, ratio 0.85, largest loss -11.92, t 1.72
+    2011 +11.0 2013 -4.3 2014 +6.9 2016 +22.5 2018 +0.3 2021 +4.3
+
+beside it: the three indices held, no cost
+   all: a year 1.07, swing 14.68, ratio 0.07, largest loss -30.43, t 0.18; after 2013: a year 1.08, swing 13.74, ratio 0.08, largest loss -17.86, t 0.16
+    2011 -17.6 2013 +19.7 2014 +0.8 2016 +4.7 2018 -10.7 2021 +9.5

@@ -1,0 +1,52 @@
+{
+ "id": "mo_day_timetable",
+ "name": "Share indices, euro and oil at fixed hours of the day",
+ "verdict": "loses",
+ "verdict_text": "Trading share indices, euro, franc and oil at fixed hours lost 4.2% a year after costs on the years kept apart, with a largest loss of 39%. On the years it was built on it had gained 9.6%. It earned less than T-bills after costs.",
+ "metric": "sharpe",
+ "point": -0.38005996706919576,
+ "lo": -1.3356464448026,
+ "hi": 0.5194546699545572,
+ "double_cost": -1.0444328315820826,
+ "deflated_sharpe": 0.0003683670257047604,
+ "n_trials": 97,
+ "period": [
+  "2012-01-02",
+  "2020-12-31"
+ ],
+ "source": "ext/mo_minutes_ground and ext/ef_fx_minutes, one-minute bid bars of HistData.com, origin of the quotes unknown",
+ "run_date": "2027-01-01",
+ "universe": "currencies, share index contracts abroad, oil",
+ "benchmark": null,
+ "stage": "retired",
+ "lag": 1,
+ "caveats": [
+  "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+  "These are the five years closed by lot, read once. The rule was built on 2011, 2013, 2014, 2016, 2018 and 2021, where it made 9.6% a year; those years are not in the curve, which jumps over them.",
+  "Costs are today's averages without slippage; they take about 9% of the account a year.",
+  "The Euro Stoxx leg has no prices after 2017.",
+  "Idle money is credited no interest, as the frozen plan asked."
+ ],
+ "sharpe_basis": "excess",
+ "excess_sharpe": -0.38005996706919576,
+ "total_sharpe": -0.32588387433974536,
+ "alpha_ann": null,
+ "alpha_t": null,
+ "beta": null,
+ "in_sample": false,
+ "tradable": true,
+ "not_tradable_reason": null,
+ "selection": "fixed_rule",
+ "out_of_sample": "A rule fixed in the development period: these days were known when the idea was developed. The later years were opened once, after it was fixed.",
+ "execution": "Signal on finished prices, filled later: the plan of the test says when.",
+ "cash_convention": "The Sharpe ratio is measured above the T-bill rate.",
+ "daily_file": false,
+ "family": "sessions",
+ "result_doc": "docs/research/next-level/results/mo_day_timetable/RESULT.md",
+ "audit": {
+  "date": "2027-01-01",
+  "verdict": "retire",
+  "by": "lead",
+  "reason": "Lead's advice after the test, not the audit's: it lost 4.2% a year on the years kept apart, and the part that had earned most was not there at all."
+ }
+}

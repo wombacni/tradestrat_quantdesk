@@ -1,0 +1,48 @@
+id: ca_position_changes
+title: 'Goods futures whose price rose although funds sold, against those that fell although funds bought'
+family: long_short_premia
+group: followups
+status: exploratory
+asset_class: goods futures (20 of 26 with a weekly positions report)
+horizon: three weeks, in three weekly parts
+period: learned on 2002 to 2014 (seven years by lot, some 1993 to 1999), checked on 2001, 2003, 2005, 2008, 2010, 2011 and 2013
+tested_on: '2027-01-01'
+idea: >-
+  Each week, after the positions report, rank goods by last week's price move and by the hedgers' change of position; buy the quarter with the highest sum, sell the quarter with the lowest. It came out of a workshop on the claim that hedgers are paid for taking the
+  other side of hurried funds.
+idea_source: Kang, Rouwenhorst, Tang, A Tale of Two Premiums, draft of 2016 (Journal of Finance 2020); the sum of both ranks is the desk's own, formed in the workshop
+reason: Funds follow prices and are in a hurry; hedgers take the other side unplanned and want to be paid. The part of a move that funds made should come back, the part that came without them should go on.
+data: ext/futures_proxies (prices by contract, last sample of the day; weekly positions report)
+data_read:
+- ext/futures_proxies, 16 goods | 1993, 1996, 1998, 1999, 2002, 2004, 2006, 2007, 2009, 2012, 2014 | workshop, some 390 forms with the attacks on it
+- ext/futures_proxies, 20 goods (26 beside it) | 2001, 2003, 2005, 2008, 2010, 2011, 2013 | one check behind a plan
+- ext/futures_proxies, 9 withheld goods | 2001 to 2014 | the same run, without a say
+locked_read: none; 2015 to 2021 unread for weekly position changes, 2022 on closed
+benchmark: last week's price move alone; positions dealt out by lot; the same goods simply held
+headline:
+  value: 0.23
+  metric: ratio after all cost on the seven years of the check (error 0.38; 0.4 was asked); recounted blind 0.25
+plain: Buying raw materials whose price rose although funds were selling looked good on the years that taught it. On seven other years it earned 1% a year above cash, less than simply owning them.
+result: >-
+  Check, one unit long and one short: 4.8% a year before cost, 2.3% after, ratio 0.23, largest loss 19%; fully paid 1.2%. Better than 83 of 100 draws by lot where 90 were asked; left over beside last week's price, trend, curve and the goods held 2.5 points (error 3.2).
+  Lead over last week's price alone 3.3 points (error 4.4). Goods held 2.5%, largest loss 63%. Nine withheld goods -0.6%. Workshop: 9.7% after cost, ratio 0.81.
+verdict: >-
+  First check missed, closed. It is not shown that positions hold anything beyond last week's price; whether the rule beats that price alone cannot be told on seven years. The source's own claim was not put to the check; in the workshop it shows among goods with much
+  hedging, which are the thin and dear ones, and not without them. Exploratory, no tier.
+failure_class: no_gross_edge
+trials: 386
+reopen_if: >-
+  Not by other settings, goods or holding times. As a new idea only: weekly position changes in currencies, bonds and share indices, with a count of separate bets first. 2015 to 2021 is unread for that.
+notes: >-
+  Three of four lines are missed in both programs; the fourth (above zero at twice the cost) is zero, -0.15 and +0.08. A small fault in the ranking of unchanged prices costs 0.045 points a year. An account of 100,000 dollars would keep 43 to 47% of the gain in whole
+  contracts, 25,000 dollars 14 to 19%. The positions report was printed only every two weeks before 2000; the store assumed weekly.
+sources:
+- docs/research/center/departments/masters/rounds/masters-r12.md
+- docs/research/center/departments/masters/notes/masters-r12_plan.md
+- docs/research/center/departments/masters/notes/masters-r12_first_check.txt
+- docs/research/center/departments/masters/notes/masters-r12_recheck.md
+- docs/research/center/departments/masters/notes/masters-r12_outside_reader.md
+- docs/research/center/departments/masters/notes/masters-r12_sources.md
+links:
+  code: scripts/research/center/masters/r12_rule.py
+  result: docs/research/center/departments/masters/rounds/masters-r12.md

@@ -1,0 +1,25 @@
+# masters-r12: the rule "price rose although funds sold". Written before any price outside the workshop was read.
+# Meaning of each line: docs/research/center/departments/masters/notes/masters-r12_plan.md, section 2.
+rule:
+  report_gap_days: [5, 9]
+  usual_size_least: 20
+  scale_days: 250
+  scale_least: 60
+  least_goods: 8
+  share: 0.25
+  parts: 3
+  lag_days_after_print: 1
+  ties: shared
+  first_report: "2001-01-01"   # before, the print came every two weeks and its days are not known
+  upper_cost: 2
+  cost_guard: [0.1, 15]
+  draws: 200
+  seed: 12
+first_check:
+  run: ["2000-01-01", "2014-12-31"]
+  counted_years: [2001, 2003, 2005, 2008, 2010, 2011, 2013]
+  lines: {ratio_net: 0.4, better_than_lot: 0.90, left_over_errors: 1.0, upper_cost_gain: 0.0}
+test:
+  run: ["2015-01-01", "2021-12-31"]
+  lines: {paid_gain_net: 0.04, ratio_net: 0.7, upper_cost_gain: 0.0, lead_errors: 1.0}
+opened: [first_check]          # the head adds first_check, later test; the program refuses to read a price before
