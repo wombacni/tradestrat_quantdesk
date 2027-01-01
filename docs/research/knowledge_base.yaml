@@ -14098,3 +14098,51 @@ entries:
     prereg: docs/research/next-level/prereg/mo_day_timetable.md
     result: docs/research/next-level/results/mo_day_timetable/RESULT.md
     config: config/research/mo_day_timetable.yaml
+- id: ef_linked_coins
+  title: 'A coin that rose alone falls back, a coin that rose with the coins of the same owners does not'
+  family: long_short_premia
+  group: followups
+  status: exploratory
+  asset_class: crypto perpetuals (37 to 111 coins with an Ethereum contract)
+  horizon: three days, in twelve parts
+  period: learned on eight quarters of 2021 to 2024 drawn by lot, checked once on the other eight
+  tested_on: '2027-01-01'
+  idea: >-
+    Coins are tied by the people who hold both. Four times a day rank coins by how much their circle (coins of the same owners) rose over one to three days, less how much they moved themselves; buy the highest fifth, sell the lowest, hold three days.
+  idea_source: cross_asset-r10 (map of shared owners); Shams 2019 on coins with the same crowd of buyers; the form is the desk's own, learned in the workshop
+  reason: A rise with company has a reason and stays, a rise without company is one coin's crowd and is given back. Who chases a single coin pays. No wall was found that keeps others away.
+  data: nl_results/crypto_base/dev (hourly bars, half-spreads and funding of Binance perpetuals), ext/ef_eth_flows_weeks (transfers on Ethereum, 162 weeks of two days), ext/ef_coin_themes (beside it)
+  data_read:
+  - crypto_base/dev perpetuals | 2021Q1, 2021Q4, 2022Q1, 2022Q3, 2023Q2, 2023Q3, 2024Q2, 2024Q3 | workshop, 90 looks
+  - crypto_base/dev perpetuals | 2021Q2, 2021Q3, 2022Q2, 2022Q4, 2023Q1, 2023Q4, 2024Q1, 2024Q4 | one check behind a plan, recounted blind
+  locked_read: none; 2025 and 2026 not opened
+  benchmark: the coin's own move turned round alone; 200 maps with the coins' names exchanged by lot; no interest on the account counted
+  headline:
+    value: 0.19
+    metric: yearly ratio after all cost on the eight quarters left alone (0.7 was asked); recounted blind 0.46
+  plain: Selling coins that had jumped alone and buying those whose related coins had risen looked good on the quarters that taught it. On eight others it earned 3% a year after costs, about nothing.
+  result: >-
+    Check, fully paid, half long and half short: 17.4% a year before cost, 3.0% after (error 12), -10.4% at twice the cost, largest loss 15%; 2024 alone -15%. Workshop: 24.3% after cost, ratio 1.68. Own move alone -8.4%.
+    Better than 97 of 100 shuffled maps; lead over the own move 11 points (error 10), most of it from the first quarter of 2024. Five of eight quarters above zero. Blind recount with its own readings 7.5%, same word.
+  verdict: >-
+    Word of the plan: CIRCLE HINTED, MONEY MISSED. Two of five lines missed, both on money, in two programs. Whether a coin's circle tells anything about its next days stays a hint, as likely under half of the effect as open to luck. Exploratory, no tier.
+  failure_class: costs
+  trials: 91
+  reopen_if: >-
+    Not on any quarter of 2021 to 2024, in no other form, span, tie, side or cost. Months to come could judge it, if the forms are written down first; new transfers would be needed for the map.
+  notes: >-
+    Measured on the way: shared owners hold from month to month at 0.59 (0.55 on the map without wallet lists that the check used), and theme with like price movement explains 7% of them, so the map is no map of themes. In the workshop a coin went on the way its circle rose for about two days (t 3.6), falls told nothing.
+    One form that met the lead's own rule of choice (sell only the lone risers, hold all others against them) was not named before the check; it is spent with these quarters. Cost was taken at 7 bp a dollar traded; at 4.5 bp the program still misses the first line.
+    The map has a fault mended that lay in events_flow-r05, ef_deposit_rank and cross_asset-r10 (shared contracts); no verdict there is known to hang on it.
+  sources:
+  - docs/research/center/departments/events_flow/rounds/events_flow-r12.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_plan.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_check.txt
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_recheck.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_outside_reader.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_skeptic.md
+  - docs/research/center/departments/events_flow/notes/events_flow-r12_sources.md
+  links:
+    code: scripts/research/center/events_flow/r12_check.py
+    config: config/research/ef_linked_coins.yaml
+    result: docs/research/center/departments/events_flow/rounds/events_flow-r12.md

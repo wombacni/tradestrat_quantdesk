@@ -580,8 +580,13 @@ rounds:
   closed: '2027-01-01T18:52:38+00:00'
 - id: events_flow-r12
   department: events_flow
-  stage: scouting
+  stage: closed
   started: '2027-01-01T18:53:24+00:00'
+  outcome: useful_negative
+  feedback: 'A coin that rose alone falls back, one that rose with the coins of its owners does not: 24% a year
+    in the workshop, 3% with a largest loss of 15% on eight quarters left alone; the circle beat 97 of 100 shuffled
+    maps, cost takes 13 points; circle hinted, money missed.'
+  closed: '2027-01-01T21:47:07+00:00'
 - id: models-r12
   department: models
   stage: scouting

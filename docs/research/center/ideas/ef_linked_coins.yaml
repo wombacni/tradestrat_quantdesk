@@ -13,9 +13,10 @@ new: Three kinds of tie on the same coins, never used for a forecast here; the m
 data: >-
   Binance perpetuals, hourly and five-minute bars, funding, 2021 to 2024 (about 105 to 194 liquid coins a day, 21 to 118 of them on the owners' map); ext/ef_eth_flows and ef_eth_flows_weeks (40 windows); ext/ef_coin_themes (tags, 1 January 2027).
   Left alone - eight quarters of 2021 to 2024; 2025 and 2026 closed. Smallest effect the workshop can show: about 10 bp for a spread held a day, 70 bp for one held a week; a full change of both sides costs 27 bp.
-status: proposed
-decision:
-kb:
+status: tested
+decision: >-
+  Head, 1 January 2027: opened once on the eight quarters left alone; two of five lines missed, both on money, in two programs. Closed in every form on 2021 to 2024; 2025 and 2026 stay unread for it.
+kb: ef_linked_coins
 notes_before_first_figure:
   first_odds: 1 in 12 (head), 1 in 15 (lead) for something that earns after cost on the quarters left alone; 1 in 4 that a tie foretells anything there before cost
   sources_read_in_full: 5 of 25
@@ -23,4 +24,6 @@ notes_before_first_figure:
 after_the_workshop: >-
   89 of 100 looks on eight learning quarters. After a day on which the coins with the same owners rose, a coin goes on the same way for two days (t 3.6), falls do not carry it; theme and like movement do it less. Coin that rose alone falls back 53 bp in three days.
   Book, fully paid, after all cost 24% a year, ratio 1.68, largest loss 10%; own move alone 10%; 200 shuffled maps 0%. Lead over the own move 26 points early, 3 late. Plan notes/events_flow-r12_plan.md; odds of the lead that all lines hold 1 in 9.
+after_the_check: >-
+  Missed on money at hurried cost - 3.0% a year on the eight quarters left alone (ratio 0.19, 0.7 asked). Whether the circle tells anything stays a hint (1.1 errors, most of it from one quarter). Blind recount 7.5%, same word.
 date: 2027-01-01

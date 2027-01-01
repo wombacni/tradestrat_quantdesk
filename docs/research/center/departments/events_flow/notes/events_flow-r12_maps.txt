@@ -179,3 +179,22 @@ o-p                   0.25    0.23    0.26    0.24
 t-p                   0.23    0.19    0.16    0.18
 by lot, of 5          0.12    0.10    0.09    0.07
 price, next window    0.82    0.81    0.81    0.82
+
+3. THE SAME LINES ON THE MAP WITHOUT ANY LIST OF EXCHANGE WALLETS (month to month; the form used in the first check)
+  windows: 40
+  pairs: 39
+  enough coins: 0.975
+  steady: 0.549
+  steady error: 0.012
+  shuffled, highest 5 in 100: 0.006
+  2021-22: 0.58
+  2023-24: 0.517
+  use: 0.675
+  use error: 0.011
+  same half: 0.489
+  other half: 0.481
+  size of the tilt: 0.133
+  people again: 0.13
+  before size and age: 0.626
+  deposit addresses: nan
+  lines: [True, True, True, True]

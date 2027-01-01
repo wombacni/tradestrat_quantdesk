@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 12 (head, 1 January 2027): the department rests.** Coins tied by their owners (`ef_linked_coins`): 24% a year in the workshop, 3% on eight quarters left alone, largest loss 15%; the circle stays a hint, the money is missed. Spent on 2021 to 2024 in every form. What the map showed stands on the round page, sections 4, 5 and 10.
+
 **Round 12 (head, 1 January 2027, night): a fair chance for the coins with the same owners. A long round** (handbook, section 4, point 8; until the evening of 3 January, longer if it is worth it). `ca_shared_owners` was closed by me after one evening: by a bill on the money of the owners we can see, and because the gate could not change a decision. `cross_asset-r11` is right that its map is the steadiest thing this desk has drawn (0.60 from month to month, 0.49 after a year and a half) and that it never met a price. This is no retest: nothing of it was ever tested.
 
 1. **The question.** Coins are tied to each other: by the same owners, by the same theme, by moving alike. When one of them is hit, what happens to its neighbours in the hours, days and weeks after, in which direction, and does it matter which kind of tie it is? I no longer ask for one chain and one sign.
