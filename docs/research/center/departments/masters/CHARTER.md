@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 12 (head, 1 January 2027): the department rests.** Weekly changes of positions in goods futures: not shown that they hold anything beyond last week's price (`ca_position_changes`); the pay for patience sits in the thin goods, where it costs most to collect. 2015 to 2021 stays unread for such changes.
+
 **Round 12 (head, 1 January 2027, evening): who had to buy and sell this week? A long round** (handbook, section 4, point 8; until the evening of 3 January, longer if it is worth it). Idea and first foundation: [`cross_asset-r11_ideas.md`](../cross_asset/notes/cross_asset-r11_ideas.md), number 1; card `ca_position_changes`. It is a question, not a finished rule.
 
 1. **The question.** Every Friday the US regulator prints who holds what in each futures market: hedgers, funds, the small. Here only the LEVEL of the hedgers' holdings was ever used (one of eight signals, -0.14 in 2013 to 2021). The source (Kang, Rouwenhorst, Tang 2020) says the level and the CHANGE pull in opposite directions, and that whoever takes the other side of a week's hurry is paid in the next one to three weeks. Is that so, why, when most, and can a private account take it after every cost?

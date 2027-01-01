@@ -14,12 +14,12 @@ nearest:
 new: The weekly CHANGE of positions, which the source finds to work against the level; the desk used only the level. Years 2015 to 2021 unread for it.
 data: ext/futures_proxies - positions with release day, prices of 22 goods by contract to March 2024. Learn October 1992 to 2014, left alone 2015 to 2021, 2022 on
   closed. By arithmetic from the source a ratio of 0.8 before and about 0.5 after cost, seen on seven years in 40 of 100 cases. First odds 1 in 5.
-status: approved
+status: tested
 decision: >-
   Head, 1 January 2027: approved for a long round (handbook, section 4, point 8). First link to be tried: is there more in the change of positions than last week's return turned round? 2015 to 2021 stays alone until the rule stands.
-kb:
+kb: ca_position_changes
 notes_before_first_figure:
   first_odds: 1 in 5 for beating bills after cost on 2015 to 2021 (cross_asset-r11); 1 in 12 for all lines of the test (head); 1 in 15 (lead of masters-r12, after reading, before any return)
   sources_read_in_full: 5 of 16
-  links_looked_at_one_by_one: 6 planned
+  links_looked_at_one_by_one: 6
 date: 2027-01-01

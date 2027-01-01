@@ -566,5 +566,10 @@ rounds:
   started: '2027-01-01T15:35:25+00:00'
 - id: masters-r12
   department: masters
-  stage: scouting
+  stage: closed
   started: '2027-01-01T16:33:25+00:00'
+  outcome: useful_negative
+  feedback: 'Goods whose price rose although funds sold: 9.7% a year in the workshop, 2.3% at a ratio of 0.23 on
+    seven closed years where 0.4 was asked; not shown that weekly positions hold anything beyond last week''s price;
+    closed, 2015 to 2021 kept unread.'
+  closed: '2027-01-01T18:52:38+00:00'
