@@ -16,7 +16,7 @@ data_read:
 - USDJPY, one-minute bars | 2000-06-01 to 2014-12-31 | the look of ef_gotobi_fix, proof of the program
 - USDJPY, one-minute bars | 2015-01-01 to 2021-12-31 | the one frozen read, 1 January 2027
 - 'USDJPY bid and ask, twelve months by lot | 2010 to 2021 | spread only, after the read'
-- 'not loaded: 2022 to 2026 | - | closed'
+- '2022 to October 2026: loaded for ef_gotobi_fix_now, stopped by its file check before any return | - | unread'
 locked_read: 2015-01-01 to 2021-12-31, once, 1 January 2027 (locked_reads.csv)
 benchmark: other Japanese working days of the same weekday and year; buying every Tuesday to Friday; three-month bills
 headline:
@@ -35,7 +35,7 @@ verdict: >-
 failure_class: none
 trials: 4
 reopen_if: >-
-  The plan ef_gotobi_fix_now is frozen and read (2022 to October 2026). No other hour, pair, calendar or filter on 2000 to 2021.
+  2022 to October 2026 are read behind a frozen plan (ef_gotobi_fix_now ended without a word, 44 days of 2023 had no price). No other hour, pair, calendar or filter on 2000 to 2021.
 notes: >-
   Interest over New York's close, 0.2% a year in these years by official rates, is in no figure. Until 2013 the spread alone was 2.0 to 3.6 bp, so the money shown for 2000 to 2014 was not to be had. The plan feared 250 bp on the morning of the British vote, from memory; it was 22.
   The files keep New York's clock with daylight saving, from 2019 on changed on Europe's dates, not the clock the site names.

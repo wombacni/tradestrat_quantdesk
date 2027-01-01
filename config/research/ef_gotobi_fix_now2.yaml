@@ -1,0 +1,40 @@
+# ef_gotobi_fix_now2: second attempt at the read of 2022 to October 2026; the first was stopped by its file check before
+# any return. Plan: docs/research/next-level/prereg/ef_gotobi_fix_now2.md. Changed against ef_gotobi_fix_now.yaml: checks, fill, load, pins.
+# The rule is that of events_flow-r11 (r11_look.py, commit 3a2fc2ec), unchanged. Sizes in hundredths of a per cent.
+period: ["2022-01-01", "2026-10-31"]
+pair: USDJPY
+costs: [1.3, 2.6]                          # 0.58 spread at 3:00 (90 of 100 payment days, 2014 to 2021) + 0.70 fee, rounded up; twice
+lines: {errors: 1.65, payment_mean: 3.0}   # a and b
+since_publication: "2023-02-01"            # c: from here on extra above zero and payment days above the cost
+# Official days on which the Japanese state sold dollars (Ministry of Finance, foreign_exchange_intervention_operations.csv, read 1 January 2027)
+interventions: ["2022-09-22", "2022-10-21", "2022-10-24", "2024-04-29", "2024-05-01", "2024-07-11", "2024-07-12",
+                "2026-04-30", "2026-05-04", "2026-05-06", "2026-07-30", "2026-07-31", "2026-08-03"]
+checks:                                    # one missed stops the read, and the stop names it
+  noon_gap: 2.0                            # middle gap to the Federal Reserve's noon rate, each year, season and month, at most
+  clocks: [london, new_york, est]          # one clock a year, the first with the smallest sum of its gaps
+  without_reading: 0.05                    # share of the asked days of a year without a price AFTER filling, at most (as before)
+  apart_in_a_year: 0.05                    # share of payment days without a price less that of other days, either way, at most
+  apart_in_all: 0.02                       # the same over the whole period
+  spike: 40                                # a jump of this size that turns back within a minute, none at 2:59 or 9:54
+  tick_gap: 0.1                            # a minute built from ticks against the minute bar of the same minute
+  tick_share: 0.99                         # share of the common minutes of a month that must agree so
+fill: ["202303", "202304", "202305", "202306", "202307"]   # months with more than one asked day without a price (times only)
+load: {pause: 10, most_bytes: 1000000000}
+passed: {sharpe: 0.75, sharpe_twice: 0.5, share_of_earlier: 0.5}
+chances: {draws: 10000, seed: 20270102, hit: -250, hit_days: ["2024-05-02", "2026-05-01"]}
+without_price_expected: 7                  # asked days that stay without a price if the ticks hold the missing hours
+minute_files:                              # SHA-256 of the files the reader of the first attempt loaded (provenance.jsonl)
+  USDJPY_M1_2022.zip: d290231856453b961d110430a98e2dd6074efea881ed6ebcf3211647d50e70c7
+  USDJPY_M1_2023.zip: f6b03b2b9e3f7a64d64db68d73b97902e2fb6748bfcf52dfdff9730a09173cfa
+  USDJPY_M1_2024.zip: dc99fe4b3e0ae1b457f6bfccc5d36cf6f628812f704f5556aa0a74ff3e7e8c81
+  USDJPY_M1_2025.zip: 7e4911e0971bf99e41327f37256154d351af5c8d883c4c5708a46d899b55cbaf
+  USDJPY_M1_202601.zip: 6d990f8df658fb9c16238bedce3ab07956603b3bc8fa01130e2c4a3f95127917
+  USDJPY_M1_202602.zip: e10301240946bee28629f230aea998ea28810e0f80cf59941708dc7f7adeb8ed
+  USDJPY_M1_202603.zip: 1bbea2d7877f9004554f6208243a181106a0678a5fc9b28dfc6e2db5c26c29a5
+  USDJPY_M1_202604.zip: 4077adff4ffd476bafcc2a392481d88074ae11564e5930518212afa458ddf6b9
+  USDJPY_M1_202605.zip: 4a594f2146222f939411f2cf767d5f9ee33e9b9958222c47a21d7f95e829d1e9
+  USDJPY_M1_202606.zip: a168aa072c616b6755cb592ce6ebe18e7fa91735c8e60b1703046cfd6a917c82
+  USDJPY_M1_202607.zip: 5c8e3d8f539b071e2e47bd84da2b6c9bd2e20df8144a6491094019973a9dc583
+  USDJPY_M1_202608.zip: bb7e86f8c9744b9f39c4d962920e7d056b7593296b6256fd96bebda5253db36e
+  USDJPY_M1_202609.zip: 0599df250fdf2955deddb42b3b341f70416527969cd0721534972dad8a04bfdf
+  USDJPY_M1_202610.zip: 567d5e2f74b5fa2c838f299da24f081bc68701b13680794624ec111599e84c63

@@ -193,6 +193,18 @@ export const NOTES = {
     why: "In a crash, holders with borrowed money are sold out at any price while the usual buyers step back, so the price might fall too far and come back within hours.",
     risks: "It worked from 2021 to 2024 and lost money in 2025 and 2026. In a crash all 25 orders fill at once: for some hours half of the starting money was gone. A coin that dies is bought again and again.",
   },
+  ef_gotobi_fix_later: {
+    summary: "Buys dollars for yen in the early morning, Tokyo time, of the days on which Japanese firms pay their bills, and sells them when the banks set the day's price.",
+    steps: [
+      "Payment days are the 5th, 10th, 15th, 20th, 25th and 30th; if that is no working day in Japan, the working day before.",
+      "From Tuesday to Friday, dollars are bought at 3:00 Tokyo time with one fixed stake, fully paid.",
+      "They are sold at 9:55, when Japanese banks set the dollar's price for the day.",
+      "On all other days nothing happens.",
+      "Full result: docs/research/next-level/results/ef_gotobi_fix_later/RESULT.md.",
+    ],
+    why: "Importers have to buy dollars on fixed days at whatever price the bank sets, and everybody knows the days beforehand.",
+    risks: "The gain is small, about 2 to 3% a year. It was published in January 2023 and may have been traded away since. When the Japanese state sells dollars, a single morning can cost a year's gain.",
+  },
   ef_gap_auction: {
     summary: "Buys stocks that open far lower than they closed and sells short those that open far higher, inside the opening auction, and is out again the same evening.",
     steps: [

@@ -45,6 +45,7 @@ select = ["E", "F", "I", "B", "UP"]
 "scripts/research_vix.py" = ["E501"]   # long report strings
 "scripts/vix_report.py" = ["E501"]
 "tests/test_feeds_*.py" = ["E501"]
+"scripts/research/center/events_flow/recheck_ef_gotobi_fix_now.py" = ["E501", "B023"]   # kept as its SHA-256 was noted before the load
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
