@@ -11,6 +11,20 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** None of 29 kinds of strategy run as a US fund beat its plain substitute reliably from 2004 to 2021; on average they trailed by one to two points a year (`ma_fund_kinds`). Look this table up before a card names a famous family of strategies as its reason.
+
+**Round 11 (head, 1 January 2027, noon): who has really beaten the market, with real money, and how?** Never asked here: `live record`, `active etf`, `fund alpha`, `market neutral fund` bring no entry that asks it. `models-r08` traded funds by price signals, `cross_asset-r09` ranked rules on paper.
+
+1. **The standpoint.** Every strategy in our books is a calculation. Exchange-traded funds are strategies somebody has run with money, after every cost, with a launch date that parts invention from proof. Those that were closed are in the store too (`ext/sharadar`, funds). So let the funds say which kinds of strategy work outside of paper.
+2. **The cheapest question first, it can end the round:** take all US-listed funds that are more than a plain index of a whole market, from launch to closing or to the end of 2021. Lead over the best plain mix for each (market, size, sector, country, bonds: a mix known beforehand, no fitting on the lead). Is the spread of these leads wider than luck alone makes it? If the best are no better than the best of as many coin tossers, say so and stop.
+3. **Then by kind, not by name.** Sort the funds into some 20 to 30 kinds of strategy by their name and description BEFORE any lead is seen (trend filter, momentum, quality, dividends, equal weight, low swing, buyback, spin-offs, insiders, new listings, merger, long and short, covered calls, rotation, equal risk, futures trend, volatility, borrowed money, single themes and so on). Which kinds lead as a group, closed funds counted to their last day? A kind counts once, however many funds it has.
+4. **Does it last?** First half of each kind's life against the second; kinds ahead in both. That is the claim; the best single fund is none.
+5. **The traps:** funds are launched after a good run of their idea (the first year or two after launch is the honest part, the years before do not exist here); fashion (themes of 2020); a fund that changed its index or name; technology in disguise; dividends and distributions must be inside the return; closed funds without a last price.
+6. **What follows:** for at most two kinds that lead in both halves: how do they do it, can we do it better or cheaper at home, or can one just hold the fund? Holding a fund is allowed as an answer. Then a frozen plan, judged on 2022 to 2026.
+7. **Years:** to the end of 2021. 2022 to 2026 stays closed and is the judge.
+8. **Words:** statistics by kind only. No list of funds with figures, no picks by name from the bought data.
+9. **First odds: 1 in 10** that a kind is left that leads by 2 points a year or more in both halves beyond luck. Known from the literature (to be read first): new special funds lose about 5% a year after launch, adjusted for risk, in their first years.
+
 **After round 10 (head, 1 January 2027): the department rests.** The pool of GMX paid well in 2024, half of it from a pay-out that has ended (`ma_pool_house`).
 
 **Round 10 (head, 1 January 2027): sit where the house sits.** Never asked here: `vault`, `pool`, `the house`, `counterparty`, `liquidity provider` give no entry that asks it. We followed the best traders of GMX (`ma_gmx_follow`, lost 13% a year before costs) and left the losers alone because what they lose goes to the pool (`ma_gmx_against`). So ask about the pool.

@@ -1,0 +1,20 @@
+cross_asset-r10, the gate: trials on INVENTED prices and deposits, 1 January 2027. No real price. Program r10_gate.py, 40 worlds a row.
+
+AFTER THE SKEPTIC (levels and swings shared by theme, control for earlier owners' readings, lines as on the page)
+coins in the nine themes: [74, 16, 16, 14, 8, 7, 6, 4, 3] | days: 192 | days with a map: 188
+none 0%, themes like circles 80% | t middle -0.0, t line in 2% | above the lot line (first 20) 10% | size found: 10th, middle, 90th -4% -0% 5% | size line 0%, lines 1 and 3 0% | days 179, rows 9515, months 44, that count 30 | own share of the owners 96% | error of t 1.22
+none 0%, themes like circles 100% | t middle -0.1, t line in 2% | above the lot line (first 20) 5% | size found: 10th, middle, 90th -4% -0% 5% | size line 0%, lines 1 and 3 0% | days 179, rows 9515, months 44, that count 30 | own share of the owners 92% | error of t 1.30
+owners 80%, themes like circles 80% | t middle 17.0, t line in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 65% 73% 80% | size line 48%, lines 1 and 3 48% | days 179, rows 9515, months 44, that count 30 | own share of the owners 96% | error of t 2.39
+owners 100%, themes like circles 80% | t middle 20.0, t line in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 82% 90% 99% | size line 100%, lines 1 and 3 100% | days 179, rows 9515, months 44, that count 30 | own share of the owners 96% | error of t 2.78
+themes 80%, themes like circles 100% | t middle 3.7, t line in 88% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 9% 15% 23% | size line 0%, lines 1 and 3 0% | days 179, rows 9515, months 44, that count 30 | own share of the owners 92% | error of t 1.52
+themes 300%, themes like circles 100% | t middle 8.2, t line in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 28% 40% 52% | size line 2%, lines 1 and 3 2% | days 179, rows 9515, months 44, that count 30 | own share of the owners 92% | error of t 2.17
+
+FIRST VERSION, before the skeptic (levels by lot; t line 2, size line 80% as measured)
+coins in the nine themes: [74, 16, 16, 14, 8, 7, 6, 4, 3] | days: 186 | days with a map: 182
+none 0%, themes like circles 80% | t middle 0.2, t>=2 in 2% | above the lot line (first 20) 5% | size found: 10th, middle, 90th -4% 1% 4% | size line 0%, t and size 0% | days 173, rows 9142, months 44, that count 31 | own share of the owners 96% | error of t 1.16
+owners 80%, themes like circles 80% | t middle 15.4, t>=2 in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 62% 73% 78% | size line 5%, t and size 5% | days 173, rows 9142, months 44, that count 31 | own share of the owners 96% | error of t 2.52
+owners 100%, themes like circles 80% | t middle 18.0, t>=2 in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 77% 90% 96% | size line 88%, t and size 88% | days 173, rows 9142, months 44, that count 31 | own share of the owners 96% | error of t 2.94
+owners 40%, themes like circles 80% | t middle 8.9, t>=2 in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 29% 37% 42% | size line 0%, t and size 0% | days 173, rows 9142, months 44, that count 31 | own share of the owners 96% | error of t 1.65
+themes 80%, themes like circles 80% | t middle 1.7, t>=2 in 32% | above the lot line (first 20) 60% | size found: 10th, middle, 90th -0% 6% 11% | size line 0%, t and size 0% | days 173, rows 9142, months 44, that count 31 | own share of the owners 96% | error of t 1.23
+themes 80%, themes like circles 100% | t middle 3.2, t>=2 in 90% | above the lot line (first 20) 95% | size found: 10th, middle, 90th 7% 13% 18% | size line 0%, t and size 0% | days 173, rows 9142, months 44, that count 32 | own share of the owners 91% | error of t 1.00
+themes 300%, themes like circles 100% | t middle 7.1, t>=2 in 100% | above the lot line (first 20) 100% | size found: 10th, middle, 90th 26% 33% 40% | size line 0%, t and size 0% | days 173, rows 9142, months 44, that count 32 | own share of the owners 91% | error of t 1.27

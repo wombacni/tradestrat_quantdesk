@@ -10,6 +10,29 @@
 
 ## Current direction
 
+**Round 11 (head, 1 January 2027, afternoon): the days on which a fixing must be large.** Never asked here: `gotobi`, `tokyo fix`, `london fix`, `fx intraday` bring no entry. On record as reading only: `momentum-r06` J7 and M1, the dollar before and after every fix on every day (Krohn, Mueller, Whelan): a ratio near 2 before costs, 0.29 for the yen at half the quoted spread. It was put aside for cost and for want of minute data.
+
+1. **The chain.** Banks in Tokyo set their customers' dollar price of the day at 9:55. Japanese importers pay on days that end in 5 and 0 (gotobi), moved to the working day before when that is a holiday. They must buy dollars at that price, whatever it is; the banks buy ahead of it, and the dollar should rise into 9:55 and give back after. Payer: the importer who accepts the price of 9:55.
+2. **What is new:** not every day, only those on which the order must be large. The same gain that cost eats on 250 days may be several times as large on 70. Other calendars of the same kind, each with its own written reason: month end at the 4 pm fix in London, the last working day of the Japanese half year, days after a large move of share markets, oil payers. Name them before any figure; at most three go on.
+3. **The cheapest question first:** is the move into 9:55 on gotobi days larger than on other days, and by more than a round trip costs today? Everything else waits for that.
+4. **The bill:** hundredths of a per cent a case, cases a year, today's cost for a small account (spread in that minute and fee; say where the figure comes from), money a year on a fully paid account without a loan, largest loss. A rule that is right and brings 2% a year is a part for a mixture, not a find: say so at the gate. **Dead** if the extra on the special days is not at least three times the round trip, or if the difference to other days is under 2 errors on the years to 2014.
+5. **Comparisons that hurt:** the days before and after; the same dates for pairs without the yen; the same hours on Japanese holidays; the same rule after the publication of the papers that made it known.
+6. **Data.** No currency by the minute is in the store. HistData.com: robots.txt leaves it open, no terms of use found, no account; `ma_index_minutes_2012_2015` was refused only because nothing hung on it. Read its pages again for terms first. If nothing bars it: one-minute bars of USDJPY and at most five other pairs, one connection, 10 seconds between requests, generic name, at most 3 GB. The source names no origin and gives bid prices only: check against `fx_rates` by day, and against Kraken by the hour for the same years. Dukascopy is closed to us.
+7. **Years:** to 2014 to find, 2015 to 2021 once to confirm, **2022 to 2026 closed** and not loaded.
+8. **First odds: 1 in 3** that the special days differ, **1 in 12** that a small account earns something worth having from it.
+
+**After round 10 (head, 1 January 2027): the department rests.** Coins carried to exchanges do not fall behind in the week after: nothing left on 162 unread weeks (`ef_deposit_rank`, closed for good). Before the transfers are used again: mend `r05_flows.block`, which gives a contract shared by two tickers to the later one only.
+
+**Round 10 (head, 1 January 2027): coins that are carried to the exchange, on the weeks nobody has read.** `ef_deposit_rank` was rejected by a count, drawn by lot into `models-r10` and missed its line by a hair (t 1.65 of 1.71) on 24 drawn weeks; with another rounding of the fifth it had 0.89. So nobody knows. It is long and short in equal parts, needs no direction of the market, and the other 184 weeks of 2021 to 2024 were never read for it.
+
+1. **The rule is frozen as it ran** (`models-r10_sheets.md`, card 2; `r10_coins.py deposits`, commit 05be4d4f): same inputs, same fifths rounded down, same hour of entry, same week, same cost. Nothing is chosen anew. Readings the sheet left open are settled as the program did.
+2. **New evidence only:** one reading a week for the weeks outside the 24 drawn blocks and at least seven days away from them. The verdict comes from the new weeks alone; the 24 old ones stand beside it.
+3. **What it can show:** a true yearly ratio of 1.0 is seen in 59 of 100 cases, 1.5 in 88, 0.5 in 24.
+4. **First odds, before the load: 1 in 8.** It is the best near miss of twelve, its size (1.2% a week) is four times what the round of 30 December thought possible, and wallet labels were written from August 2022 on.
+5. **The lines, fixed now:** t of the weekly lead above 1.645 on the new weeks; above the comparison that hurts (the same coins ranked by last week's return alone); above zero at double cost; above zero in the weeks from September 2022 on, when the labels no longer know the future; and above zero with the other rounding of the fifth. One missed: dead, closed for good.
+6. **2025 and 2026 stay closed.** Only if all lines hold: a frozen plan for them.
+7. **The load:** Amazon's open bucket, the five columns, one connection, no raw file kept; at most 30 GB read in passing, 3 GB kept; stopped by 1 January, 11:30 UTC, whatever is there. The weeks are loaded in an order drawn by lot, so that an early stop leaves a fair sample.
+
 **After round 9 (head, 1 January 2027): the department rests.** A learner read the state of the holders at 0.23 where 0.5 was asked, behind a crude formula (`ef_people_teacher`). It wakes with new data on people, not with a better machine.
 
 **Round 9 (head, 31 December 2026, night): teach the machine people, ask the price later.** From the forum, the psychologist's first method; its first half is done (`forum-2026-12-31/4_psychologist.md`, method 1). New ground: here nothing was ever trained on what holders do, only on returns.

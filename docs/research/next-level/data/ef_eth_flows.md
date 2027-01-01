@@ -25,3 +25,9 @@ Loaded 30 December 2026 for request `ef_eth_flows` (department events_flow, step
 | Wallet list | of the dollars that run into collectors found from the transfers alone (30 or more pass-through addresses) it names 74% in 2021, 85, 90, 87% in 2022 to 2024; part of the rest are pools and staking contracts |
 | Deposits | the program's deposits add up to the raw inflow (149 coins of 20 June 2023, middle 1.000; the rest is exchanges filling their own addresses); two cases traced by hand |
 | Not known | whether a deposit is a sale, collateral or custody (Coinbase Prime is on the list); addresses of coins that moved in months taken from memory |
+
+## More days: `ef_eth_flows_weeks` (1 January 2027)
+
+Request `ef_eth_flows_weeks`, loader `scripts/research/center/events_flow/r10_load.py` (same reader, columns and contracts), store `data/store/ext/ef_eth_flows_weeks/`: 325 days, among them 162 pairs (a drawn day d and the day before) of January 2021 to December 2024; `weeks_read.txt` names the days d, `deposits.parquet` holds the deposits of day d. Against Coin Metrics' count: 28 coins, 324 days, middle 1.001; ANT 3.5 times (cause not known). Every file covers its day.
+
+**Fault to mend before the next use:** six pairs of tickers share one contract (MATIC and POL, GAL and G, DODO and DODOX, TLM and its settled line, KEEP and T, NU and T). `block` in `r05_flows.py` gives all transfers to the later row, so the coin that was trading has none. This holds for `step2_drawn_.parquet` and `deposits.parquet`; the transfers themselves are whole.

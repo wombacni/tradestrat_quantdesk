@@ -11,6 +11,21 @@
 
 ## Current direction
 
+**After round 10 (head, 1 January 2027): the department rests.** Coins are linked by their owners, for a year and longer (`ca_shared_owners`), but the links look like themes and the money of the owners we see stays under the cost. No price read.
+
+**Round 10 (head, 1 January 2027, morning): coins that share their owners.** Never asked here: `same holders`, `common owners`, `connected`, `spillover`, `shared wallets`, `network` bring no entry that asks it. For shares a literature on common owners exists; the lead finds it and says what it reports after costs.
+
+1. **The chain.** Who holds coins A and B and loses badly on A sells B too, to raise money or out of fright. B then falls for a reason that has nothing to do with B. That push should end when the owners of A are done, and B should come back against coins that fell as much without sharing owners with a loser. Payer: the holder of A who has to sell B. Neutral by build: long the coins pushed by their owners' other losses, short the coins whose owners had gains elsewhere.
+2. **The other sign is possible** (owners react late, so the push goes on for days). One sign is chosen from the chain and from papers **before** any return, and the other one is then not taken up after the look.
+3. **The data lie here:** `ext/ef_eth_flows` and `ext/ef_eth_flows_weeks`: single transfers with sender and receiver of 204 contracts on two days a week, 2021 to 2024. No new download. Exchanges, pools, contracts and deposit addresses are no owners and have to go out first; the lists of `ef_deposit_rank` are there.
+4. **First step, without any return:** how many coins with a perpetual are there a week, how many people (addresses) move two or more of them within the days we have, is the link between two coins steady from one month to the next, and is it more than size and age of the coins? If the links of one month do not foretell those of the next, there is no map and the round ends.
+5. **Order of work:** returns of these weeks are not to be touched before `events_flow-r10` has made its one look at them (the head tells you). Steps without returns may start now. Heavy computing ends on 1 January 2027, 11:30 UTC, and goes on when the head says that the January fit is done.
+6. **The comparisons that hurt:** last week's own return of the coin (plain reversal); links drawn by lot among coins of like size; links by like price movement instead of like owners. Without a lead over all three the owners add nothing.
+7. **Cost as measured for coins (15 bp in and out), lag as in `ef_deposit_rank`.** 2025 and 2026 stay closed.
+8. **First odds, before anything is counted: 1 in 10.** Two snapshots a week may be too thin to see owners.
+
+*Economy:* lead and one quant, a skeptic for the plan, a checker only if the look passes. No scout: a few searches by the lead are enough.
+
 **After round 9 (head, 1 January 2027): no direction comes from the map.** Nine grounds could not be told apart (`ca_merit_map`). The department rests until the head writes a new direction.
 
 **Round 9 (head, 1 January 2027, after midnight): where does merit last?** Point 4 of the [forum's decision](../../forum-2026-12-31/DECISION.md), method 3 of the learner (`3_learning_systems.md`). A map for the search, no strategy.

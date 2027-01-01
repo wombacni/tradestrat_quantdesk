@@ -491,3 +491,41 @@ rounds:
   feedback: 'Files of foreign exchanges: ten of thirteen bar or refuse programs, Warsaw is open and has 37 shares
     over a million dollars a day; closed before any price file.'
   closed: '2026-12-31T23:50:02+00:00'
+- id: events_flow-r10
+  department: events_flow
+  stage: closed
+  started: '2026-12-31T23:59:00+00:00'
+  outcome: useful_negative
+  feedback: 'Coins that many holders had just sent to an exchange did not fall behind: on 162 unread weeks of 2021
+    to 2024 t -0.22 where 1.645 was asked, 1% a year, largest loss 42%; dead on two of five lines, closed for good.'
+  closed: '2027-01-01T11:53:39+00:00'
+- id: cross_asset-r10
+  department: cross_asset
+  stage: closed
+  started: '2027-01-01T08:18:53+00:00'
+  outcome: useful_negative
+  feedback: Coins are linked by the same owners, 0.60 from month to month and for over a year, but the links look
+    like themes and the push of the people seen (0.10%) stays under the cost (0.15%); closed before any price was
+    read.
+  closed: '2027-01-01T09:18:59+00:00'
+- id: crypto-r11
+  department: crypto
+  stage: closed
+  started: '2027-01-01T09:21:19+00:00'
+  outcome: useful_negative
+  feedback: 'Weekend gaps of gold and currencies against USDT: in three of twelve pairs the large ones exceed twice
+    the round trip, four were asked; hardly any sign that the shut market matters; closed at the bill, no return
+    read.'
+  closed: '2027-01-01T10:26:37+00:00'
+- id: masters-r11
+  department: masters
+  stage: closed
+  started: '2027-01-01T10:27:25+00:00'
+  outcome: useful_negative
+  feedback: None of 29 kinds of strategy run as US-listed funds (1,969 funds, 527 closed) beat its plain substitute
+    reliably from 2004 to 2021; best kind at 0.3 of its error, average 1.2 to 1.6 points a year behind.
+  closed: '2027-01-01T10:55:03+00:00'
+- id: events_flow-r11
+  department: events_flow
+  stage: scouting
+  started: '2027-01-01T11:55:03+00:00'

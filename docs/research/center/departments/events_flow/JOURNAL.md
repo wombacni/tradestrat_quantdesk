@@ -2,15 +2,18 @@
 
 ## Resume here
 
-Round `events_flow-r09` (31 Dec 2026) is finished and handed in: **DEAD** (0.228 and 0.293; 0.5 and 0.4 asked). No price was asked, no variant is tried. Nothing runs, no member is active.
-- Page `rounds/events_flow-r09.md`, draft entry `entries/ef_people_teacher.yaml`, card `ideas/ef_people_teacher.yaml` (tested), notes `notes/events_flow-r09_*`, programs `scripts/research/center/events_flow/r09_*.py` and `check_r09.py`, tables in the store `nl_results/center/ef_r09/`.
-- The skeptic saw returns one to three days after the midnight by mistake (October 2023 to December 2024); logged in `trials.csv`, figures not passed on. His output lies in the scratch folder `ef9/skeptic`: do not read it.
-- Next: the head's verdict, the entry into the knowledge base.
+Round `events_flow-r10` (1 Jan 2027) is finished and handed in, stage `result_review`: **DEAD** (t -0.22 on 162 new weeks, 1.645 asked; double cost below zero too). Closed for good by the charter. Nothing runs, no member is active.
+- Page `rounds/events_flow-r10.md`, draft entry `entries/ef_deposit_rank.yaml`, card `ideas/ef_deposit_rank.yaml` (tested), request `data_requests/ef_eth_flows_weeks.yaml` (loaded), notes `notes/events_flow-r10_*`, programs `scripts/research/center/events_flow/r10_*.py`, `check_r10.py`, data in the store `ext/ef_eth_flows_weeks/`.
+- Known fault, not mended on purpose: `r05_flows.block` gives a contract shared by two tickers to the later one (MATIC and five others were never ranked). Mend it before any new use of the transfers (data sheet `ef_eth_flows.md`).
+- Next: the head's verdict and the entry into the knowledge base.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, lead: checker back (same verdict, one fault in the contract join, confirmed), results, entry, card, data sheet written; handed in.
+- 1 Jan 2027, 11:39 UTC, lead: load stopped by the clock at 162 weeks, counts and new chances written, the one look taken: DEAD; checker called.
+- 1 Jan 2027, 00:06 UTC, lead: round 10 opened, memory searched, 172 weeks drawn, request written, load started, wrapper, tests, chances and page written; waits for the commit.
 - 31 Dec 2026, 23:10 UTC, lead: checker and skeptic back, results, corrections, entry, card and log written; handed in.
 - 31 Dec 2026, 22:50 UTC, lead: committed by the head (`6e8f240e`), one fit made: DEAD; checker and skeptic called.
 - 31 Dec 2026, 22:35 UTC, lead: round 9 opened, memory searched, target rebuilt (0.87, 0.79), ceiling, page, program and tests written; waits for the commit before the fit.

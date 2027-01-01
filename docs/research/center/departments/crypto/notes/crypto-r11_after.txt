@@ -1,0 +1,35 @@
+1. Pairs over twice the round trip by year, whole gap / part one may act on (spread of all years)
+  fee 0.20%  all           3 TRY MXN COP                        | 1 COP
+  fee 0.20%  2020          2 BRL ZAR                            | 2 BRL ZAR
+  fee 0.20%  2021          3 TRY BRL ZAR                        | 3 TRY BRL ZAR
+  fee 0.20%  2022          0 -                                  | 0 -
+  fee 0.20%  2023          1 RON                                | 0 -
+  fee 0.20%  2024          2 MXN COP                            | 1 COP
+  fee 0.20%  without 2021  2 MXN COP                            | 1 COP
+  fee 0.15%  all           6 TRY BRL ZAR RON MXN COP            | 4 TRY BRL MXN COP
+  fee 0.15%  2020          3 TRY BRL ZAR                        | 3 TRY BRL ZAR
+  fee 0.15%  2021          7 EUR GBP AUD PAXG TRY BRL ZAR       | 4 PAXG TRY BRL ZAR
+  fee 0.15%  2022          1 TRY                                | 1 TRY
+  fee 0.15%  2023          5 GBP AUD PAXG ZAR RON               | 3 GBP AUD RON
+  fee 0.15%  2024          4 PAXG BRL MXN COP                   | 3 PAXG MXN COP
+  fee 0.15%  without 2021  5 TRY BRL RON MXN COP                | 2 MXN COP
+2. Separate weekends with an hour over twice the round trip at 0.15% (part one may act on): four pairs that pass there; lira and real alone
+   4 pairs 221 {2020: 40, 2021: 53, 2022: 42, 2023: 38, 2024: 48}
+   2 pairs 216 {2020: 40, 2021: 53, 2022: 42, 2023: 38, 2024: 43}
+3. The widest fifth of the hours: mean size (part one may act on), and the share that must come back to pay one round trip at 0.20% and 0.15%
+  EURUSDT   mean   46.1  share  45%  34%
+  GBPUSDT   mean   83.3  share  33%  27%
+  AUDUSDT   mean   75.6  share  28%  22%
+  PAXGUSDT  mean   80.6  share  31%  25%
+  USDTTRY   mean   93.0  share  25%  19%
+  USDTBRL   mean   60.2  share  36%  28%
+  USDTZAR   mean   75.9  share  34%  27%
+  USDTPLN   mean   32.7  share  69%  54%
+  USDTRON   mean   63.4  share  38%  30%
+  USDTMXN   mean  113.9  share  24%  20%
+  USDTCZK   mean   77.5  share  37%  30%
+  USDTCOP   mean  115.3  share  24%  19%
+4. The gap again from closing prices alone (middle of 30 and 60 minutes), fifth against the bill
+  EURUSDT   23.7 against 22.9
+  USDTTRY   48.7 against 49.4
+  USDTBRL   40.1 against 40.0

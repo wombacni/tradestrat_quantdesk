@@ -1,0 +1,50 @@
+id: ef_deposit_rank
+title: 'Do coins fall behind in the week after many holders have sent them to an exchange?'
+family: long_short_premia
+group: followups
+status: exploratory
+asset_class: crypto perpetuals of coins on Ethereum (29 to 124 ranked a day)
+horizon: one week
+period: 2021-01-04 to 2024-12-31
+tested_on: '2027-01-01'
+idea: >-
+  For each coin on Ethereum with a liquid perpetual: dollars sent to exchanges in a day by outside holders over its usual trade, freed of the day's return and trade, the past week and the swing. Sell the fifth with the most, buy the fifth with the least, half the money each, one week.
+idea_source: card of events_flow-r05, rejected by a count, drawn by lot into models-r10, where it missed its line by a hair on 24 weeks
+reason: Holders who bring coins to an exchange want to sell them and have not sold yet.
+data: ext/ef_eth_flows_weeks (transfers of 204 contracts on 324 drawn days), ext/ef_eth_flows (wallet list, 24 old blocks), Binance hourly perpetuals and funding (nl_results/crypto_base/dev)
+data_read:
+- 24 drawn blocks of two days | 2021-02 to 2024-11 | the first look, models-r10
+- 162 other weeks drawn by lot, none sharing an hour with the old ones | 2021-01-04 to 2024-12-31 | one look with five lines fixed before
+- 'left unread for this rule: 10 drawn weeks the load did not reach; 2025 and 2026 | - | not opened'
+locked_read: none
+benchmark: T-bills; beside it the same coins ranked by last week's return alone
+headline:
+  metric: mean week after cost on the 162 new weeks, % of the account (range 95%)
+  value: -0.05
+  lo: -0.52
+  hi: 0.42
+plain: >-
+  Betting against coins that many holders had just sent to an exchange did not pay: about 1% a year from 2021 to 2024, less than T-bills, with a largest loss of 42%. An earlier good result on 24 weeks did not come back.
+result: >-
+  New weeks: t -0.22 (1.645 asked), mean week -0.05% after cost and -0.18% at double cost; both lines missed. Three lines held at almost nothing: 0.82% a week above the comparison, which itself lost; +0.15% from September 2022 on; +0.05% with the fifth rounded the other way.
+  On a fully paid account +1.0% a year with the T-bill, 2.2 points less than T-bills, largest loss 42%; by year against T-bills -8.9, -0.9, +19.5, -18.3 points. The 24 old blocks had shown +1.21% a week (t 1.65). A second person with own code gets t -0.23 and the same verdict on every line.
+verdict: >-
+  Dead by lines fixed before the load, closed for good. An effect of the size seen on the old weeks is excluded; a true yearly ratio of 0.5 is not.
+failure_class: no_gross_edge
+trials: 3
+reopen_if: >-
+  Never in this form (head, charter of round 10). Other holding times, fifths or filters on these weeks are no reason.
+notes: >-
+  The program gave contracts shared by two tickers to the later one, so MATIC, GAL, DODO, TLM, KEEP and NU were not ranked (321 coin-weeks, 3%). Found after the look, part of the rule as it ran, not rerun. Wallet labels were written from August 2022 on; the weeks before that were the worse ones, so later knowledge
+  did not make a result. Trials: the look on the old blocks, the look on the new weeks, and the other rounding. Chance to pass all five lines, written before the run: 53 in 100 at a true ratio of 1.0.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r10.md
+- docs/research/center/departments/events_flow/notes/events_flow-r10_look.json
+- docs/research/center/departments/events_flow/notes/events_flow-r10_checker.md
+- docs/research/center/departments/events_flow/notes/events_flow-r10_chances162.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r10_counts.txt
+- docs/research/center/departments/models/notes/models-r10_sheets.md
+- docs/research/center/departments/models/notes/models-r10_check_events.md
+links:
+  code: scripts/research/center/events_flow/r10_look.py
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r10.md

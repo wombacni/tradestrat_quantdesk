@@ -1,0 +1,25 @@
+id: ca_shared_owners
+department: cross_asset
+title: Buy the coins whose owners just lost on their other coins, short those whose owners just gained
+thesis: >-
+  Who holds A and B and loses badly on A sells B too. B then falls for a reason that is not its own, the push ends when these owners are done, and B comes back. Once a week: for each coin on Ethereum with a liquid perpetual the past week's return of the OTHER coins its owners hold,
+  weighted by the owners shared in the weeks before, freed of the coin's own past week. Long the fifth whose owners lost most elsewhere, short the fifth whose owners gained most, half the money each, in the day after, a week held.
+  ONE SIGN, chosen on 1 January 2027 before any return: the push comes back (buy the losers' sisters). The other sign is not taken up after the look.
+who_pays: The holder of A who has to, or in fright does, sell B, and those who sell with him.
+source: >-
+  Anton and Polk 2014, Connected Stocks, Journal of Finance (read in part: strategy and tables): US shares linked by common funds, bought when the linked ones fell, 0.36% a month from the linked return alone, 0.76% together with the share's own fall, before costs, held months 2 to 6, t 4.1 and 5.0.
+  Bian, Da, Lou and Zhou 2018, slides (read in full): Chinese margin accounts 2015, the sister falls on for about two days, only in falling markets, price back within two weeks.
+  AGAINST THE SIGN: Shams 2019, preliminary paper (read in part): coins that trade on the same exchanges, 2017 to June 2018: coins linked to winners go on winning, 0.71% the next day, 2.14% in a week by the abstract, before fees. In his table a past week held a week is 0.25% a day, t 1.2. Guo and others 2024 (abstract): lagged returns of other coins foretell a coin.
+  A working paper on "cryptopeers" finds a wrong price between peers that vanishes after weeks (search summary only, site not reached).
+nearest: [ef_deposit_rank, coin_neutral, ml_coin_week_rank, resid_reversal_sp500, idea_w4_12]
+new: Links between coins by the same people on the chain. The desk never used who owns two coins; searches for holders, owners, connected, spillover, network, contagion, co-movement, lead-lag found no such entry. No paper found that uses shared addresses for coins.
+data: >-
+  ext/ef_eth_flows (24 blocks of four days) and ext/ef_eth_flows_weeks (172 weeks of two days, 2021 to 2024), coins with a liquid perpetual (crypto_base). Nobody has read them for this.
+  Map, 1 January 2027: steady from month to month at 0.60 (size and age taken out), at 0.52 with other people, 21 to 112 coins, middle 55. But the links look like themes, and the many-coin owners seen bring 0.04% of a coin's daily trade to exchanges (ceiling of their push 0.10%, cost 0.15%).
+  Chance in 100 after cost over about 200 weeks: 23 at the size of Anton and Polk (12% a year), 7 at half of it (2%). 50 in 100 needs 0.42% a week after cost.
+  To be beaten: the coin's own past week turned round; links by lot among coins of like size; links by like price movement. 15 bp in and out.
+status: tested
+decision: >-
+  Head, 1 January 2027: first approved for a gate without later returns, then closed before it ran. The map is real (0.60 from month to month), the push it could carry is smaller than the cost, and every likely answer of the gate would have ended the round.
+kb: ca_shared_owners
+date: 2027-01-01
