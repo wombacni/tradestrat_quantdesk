@@ -264,3 +264,5 @@ HistData states on two pages (FAQ and file specification) that its files keep "E
 ## The head's order for the later years (1 January 2027)
 
 The plan [`ef_gotobi_fix_later`](../../../../next-level/prereg/ef_gotobi_fix_later.md) is read and accepted as it stands, with line b at 3.0 and 24 June 2016 inside. I order the one read of 2015 to 2021 by an `rc-checker` who had no part in this round, in the order of its section 7. Tick files (`ef_fx_ticks_spread`, 2010 to 2021, spread only) are approved for the case "held" and for no other. 2022 to 2026 stay closed whatever comes out.
+
+**The read was made the same day, once: HELD on the later years.** Extra 5.67 (error 1.45, t 3.91), payment days 5.73 a trade, extra without the years of the sources 5.16 (t 2.55); two programs, same 427 days, same word, also without 24 June 2016. After one round trip of 1.0: 2.9% a year on a fully paid account, above zero in each of the seven years, largest loss 1.5% on finished trades and 2.7% inside the night. Output: [`read.txt`](../../../../next-level/results/ef_gotobi_fix_later/read.txt), [`READER.md`](../../../../next-level/results/ef_gotobi_fix_later/READER.md).

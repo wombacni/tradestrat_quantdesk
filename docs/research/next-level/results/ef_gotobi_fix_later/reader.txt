@@ -1,0 +1,39 @@
+file 2014: sha256 09e1e49f4f00b4fc bars 366741 first 2014-01-01 17:00:00 last 2014-12-31 16:59:00 absurd bars 0
+file 2015: sha256 3c108f737d2a1c22 bars 371891 first 2015-01-01 13:01:00 last 2015-12-31 16:57:00 absurd bars 0
+file 2016: sha256 11706684d9f7ffdf bars 372417 first 2016-01-03 17:00:00 last 2016-12-30 16:57:00 absurd bars 0
+file 2017: sha256 477a1f515586f06d bars 371298 first 2017-01-02 02:00:00 last 2017-12-29 16:58:00 absurd bars 0
+file 2018: sha256 db2bb2cbfe030c8a bars 371800 first 2018-01-01 17:00:00 last 2018-12-31 16:58:00 absurd bars 0
+file 2019: sha256 c1e4fed59edb1a31 bars 372585 first 2019-01-01 17:00:00 last 2019-12-31 16:58:00 absurd bars 0
+file 2020: sha256 2ce7a9dc44ae0abb bars 372200 first 2020-01-01 17:00:00 last 2020-12-31 16:58:00 absurd bars 0
+file 2021: sha256 604d3eab8975be93 bars 369393 first 2021-01-03 17:00:00 last 2021-12-31 16:58:00 absurd bars 0
+duplicate bar times: 180
+
+period 2015-01-01 to 2021-12-31
+payment days asked 428, without a reading 1; other days asked 964, without 6
+all: extra 5.6673 error 1.4478 t 3.9145 payment mean 5.7254 payment n 427 other n 958 dropped 0 smallest group (8, 18)
+without 2018-2020: extra 5.1611 error 2.0251 t 2.5486 payment mean 6.5240 payment n 244 other n 546 dropped 0 smallest group (9, 18)
+line a True (extra - 1.65 errors = 3.2785); line b True; line c True
+WORD: held on the later years
+
+24 June 2016: payment day True, move -21.9352, lowest against entry -267.8108
+without 24 June 2016: extra 5.7410 error 1.4451 t 3.9728 payment mean 5.7903 payment n 426 other n 958 dropped 0 smallest group (8, 18)
+without 24 June 2016 and 2018-2020: extra 5.2883 error 2.0200 t 2.6179 payment mean 6.6411 payment n 243 other n 546 dropped 0 smallest group (9, 18)
+lines without it: a True b True c True; WORD without it: held on the later years
+
+bills by year (DTB3, per cent): 2015 0.052, 2016 0.316, 2017 0.934, 2018 1.936, 2019 2.062, 2020 0.355, 2021 0.045
+
+payment days, cost 1.0: trades 427 a year 2.8825% (years 2015-2021), sum of all trades 20.1775%, largest loss finished 1.4963% inside the night 2.6881%
+  ratio above bills: idle earns nothing 1.1160, idle earns bills 1.5785
+  by year: 2015 2.2943, 2016 5.4135, 2017 3.3451, 2018 2.9932, 2019 1.5856, 2020 2.1203, 2021 2.4256
+
+payment days, cost 2.0: trades 427 a year 2.2725% (years 2015-2021), sum of all trades 15.9075%, largest loss finished 1.6463% inside the night 2.6981%
+  ratio above bills: idle earns nothing 0.7870, idle earns bills 1.2522
+  by year: 2015 1.6743, 2016 4.8035, 2017 2.7351, 2018 2.3832, 2019 0.9756, 2020 1.5103, 2021 1.8256
+
+every working Tue-Fri, cost 1.0: trades 1385 a year 0.9445% (years 2015-2021), sum of all trades 6.6118%, largest loss finished 6.1174% inside the night 6.2587%
+  ratio above bills: idle earns nothing 0.0317, idle earns bills 0.2956
+  by year: 2015 1.3572, 2016 -1.5118, 2017 4.1610, 2018 -0.9493, 2019 -0.1574, 2020 -1.7715, 2021 5.4836
+
+every working Tue-Fri, cost 2.0: trades 1385 a year -1.0340% (years 2015-2021), sum of all trades -7.2382%, largest loss finished 12.2104% inside the night 12.3345%
+  ratio above bills: idle earns nothing -0.5872, idle earns bills -0.3236
+  by year: 2015 -0.6128, 2016 -3.4818, 2017 2.1610, 2018 -2.9593, 2019 -2.1374, 2020 -3.7315, 2021 3.5236
