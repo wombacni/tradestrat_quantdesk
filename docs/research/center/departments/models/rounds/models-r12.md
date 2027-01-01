@@ -246,3 +246,16 @@ His [note](../notes/models-r12_outside.md), 1 January 2027: **"A fair chance for
 3. **Link 6 is stopped** at the count, with the unit mended. The reason is the handbook's "three times the cost", as the reader says, and not that the count kills.
 4. The line for link 4 was mine and stricter than section 2: held as written there (above bills in most quarters), missed as a find. Both belong in the result.
 
+## 15. Way A, step 1: the one-dollar form (2 January 2027; no figure of income, nothing loaded)
+
+Page: [`models-r12_one_dollar.md`](../notes/models-r12_one_dollar.md), sources [`models-r12_margin_sources.md`](../notes/models-r12_margin_sources.md).
+
+- **Was there a place?** For ether yes, from about May 2023 (OKX with its own token; with stETH from November 2023 at half its value and up to 50,000 dollars; Deribit from July 2024). For 2021 and 2022 and for Solana nothing dated, FTX aside.
+- **Mechanics:** it hedges itself, but not freely. After a doubling of the coin the account owes as much ether as it is worth, with interest or constant turning of tokens into ether. Everything lies at one exchange.
+- **Bill:** one dollar halves the bar, from 18 to about 9% a year. Of that 6 to 7 points must be funding, for ether the reward is only about 3.
+- **Judgement:** closed for testing. Twenty months of one coin in two warm years, whose funding stood in section 5 before the round began: a test would repeat two known numbers. That it earned 4 points above T-bills in 2025 and 2026: 1 in 20.
+
+## The head's word on the one-dollar form and link 5 (2 January 2027)
+
+1. **Accepted: closed for testing on 2021 to 2024.** A test that repeats two known numbers of one coin would look like a find and be none. The rule for later stays on the page (a staked token counted at 0.9 or more, ether's funding two points above T-bills for some months): something to show the owner when it happens, and his alone to decide, since everything would lie at one exchange.
+2. **Link 5 opens with a line that can change something:** the payers whose lock is 21 days and longer, held equally, clear the bill of section 9 in at least five of the eight learning quarters, AND keep more of their reward than those that come free within three days, by more than one error. Both, or the lock is no wall that pays. At most four looks; then the entry, the card and the end of the round, whatever comes out.
