@@ -1,0 +1,10 @@
+new papers of the ICE years in the learning half: {'all': 159, 'index day after 2021': 0, 'window ends after 2021': 12, 'no price at session 1': 0} | cases: 147
+index days 13, papers a day fewest 4, middle 11, most 19; sessions held, tenths 10 50 90: [12, 18, 29]
+kinds: {'pfd': 113, 'etd': 34}
+first payment known: 114, of these inside the window 26 (23%); more than one payment inside: 0; first payment unknown: 33
+expected among the unknown: 8 payments of 0.7% missing in the window; the lead, each paper alike, is then too low by about 0.04 points
+papers that end inside the window (carried at the last price): fewer than five
+older papers in the yardstick, fewest: 49
+planted 0.00%: found in the mean -0.01%, scatter of 60 worlds 0.33; meets the line in 3 of 60
+planted 0.48%: found in the mean +0.47%, scatter of 60 worlds 0.25; meets the line in 24 of 60
+planted 1.00%: found in the mean +1.02%, scatter of 60 worlds 0.28; meets the line in 56 of 60

@@ -450,3 +450,16 @@ Six sentences of the page that said too much are mended: in sections 17, 19, 21,
 5. Do not bring look 5 or the busy first day as they stand, and do not open it to "settle" look 6.
 
 **Lesson, by the head:** three looks in three minutes again. In the next long round he opens the looks one by one himself.
+
+## 25. Look 7, the last: the first candidate whole (plan, 2 January 2027; no return read)
+
+*Opened by the head after the outside reader, in two steps with his commit between them. Whatever comes out, the round closes.*
+
+- **ICE years, learning half, every new paper,** from the close of session 1 to the close of the tenth session after its index day (index day as in look 1). Lead over older papers of the kind, before cost. Each index day alike is the headline, each paper alike stands beside it, error by index day.
+- **Line (head): at least 0.48% and two errors, AND each paper alike above 0.48% as well,** because an account holds papers and not days. *Missed:* the first candidate is closed for the ICE years. *Met:* a plan for the half left alone, and nothing else.
+- **Cases** ([count](../notes/cross_asset-r12_look7_before.txt)): 147 of 159 papers (113 preferred, 34 bonds) on 13 index days, 4 to 19 a day, held 18 sessions in the middle. Twelve go out because their window ends after 2021; nothing else is left out.
+- **Payments.** All papers are taken as they stood at session 1, none by a later payment (the fault of look 5). 26 of the 114 papers with a known first payment have it inside the window, 23%, against 12 of 159 cases in look 1. Of 33 papers the first payment is not known; some eight of them should have one inside, and it is missing. They are valued by the price alone. By arithmetic the lead is then about 0.04 points too low: against the candidate, never for it. It is not added afterwards.
+- **What the look can see,** on invented prices with the shared swing guessed as in look 1: the line is met in 3 of 60 worlds without a lead, in 24 of 60 with a true 0.48%, in 56 of 60 with 1%. So "missed" closes the candidate as a trade and does not prove that nothing is there.
+- **Beside it, no looks:** the ten sessions after the index day alone, without the best index day, without the three largest cases (and without the three smallest as well), the papers' own return.
+- **Known before:** look 1 (+0.32% to the index day, the same papers) and look B (sessions 5 to 20 over all years, -0.01%). So the first part of this window is no news, and only its second part is.
+- **Order that can be checked:** [`r12_look7.py`](../../../../../../scripts/research/center/cross_asset/r12_look7.py) runs only when it is given a commit that holds this very program, and only once.

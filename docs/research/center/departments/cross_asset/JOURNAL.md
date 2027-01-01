@@ -2,6 +2,9 @@
 
 ## Resume here
 
+**Look 7, step 1 done (2 January 2027): plan on the page, section 25; program `r12_look7.py`; count and trial in `notes/cross_asset-r12_look7_before.txt`. No return read. Waits for the head's commit and his word.**
+Step 2 after his word: `r12_look7.py run <scratch ca12> <his commit>`, once; figures to `notes/cross_asset-r12_look7.txt`; result on the page, row in `trials.csv` (28 of 30), entry, card. Then the round closes whatever comes out.
+
 **`cross_asset-r12`, closed by the head on 2 January 2027, handed in for his feedback. Nothing runs.**
 Result: the index funds buy a new 25-dollar paper on a day known beforehand; the lead up to it is +0.32% a case before cost, about the cost. No account, no read of the half left alone. Page `rounds/cross_asset-r12.md` (section 24: outside reader, and the lines for a stranger who wants the unread half); draft entry `entries/ca_paper_life.yaml`; card at `tested`; code `r12_*.py`, `check_r12.py`, `skeptic_r12.py`; 27 of 30 looks.
 **For the head:** entry into the knowledge base; feedback; his word on one omission of the lead: the first candidate to ten sessions AFTER the index day, years since November 2019, learning half, was never looked at (section 24). One look would settle it; not taken, since the round was closed.
