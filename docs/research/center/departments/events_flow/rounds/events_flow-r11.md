@@ -1,6 +1,6 @@
 # events_flow-r11: the days on which a fixing must be large
 
-Stage: `scouting`, opened 1 January 2027. Lead: `rc-lead`. **The sections down to "What the sources already say about the size" were written before any price was opened.** 2022 to 2026 are closed and not loaded.
+Stage: `result_review`, all six lines of the one look hold; the next read is the head's decision. Opened 1 January 2027. Lead: `rc-lead`. **Sources, calendar and the first form of the plan were written before any price was opened, the plan as it now stands before any return of a payment day.** 2022 to 2026 are closed and not loaded.
 
 ## What I change after the last feedback
 
@@ -175,3 +175,79 @@ So the 62 in the table above is too kind: **half the published size would pass i
 2. What stands beside it (B, C, parts, years) decides nothing and is no second chance. If A misses and C shines, the words are "C was not asked".
 3. Tick files with bid and ask: not now. Only if all six lines hold do I approve a small sample, and then on years to 2014.
 4. Even if all hold: 1 to 2% a year on a fully paid account is a part for a mixture. Nobody calls it a strategy that beats the market.
+
+## Results: the one look (1 January 2027, 12:30 UTC, plan `3a2fc2ec`)
+
+**All six lines hold.** Full output: [look](../notes/events_flow-r11_look.txt). Sizes in hundredths of a per cent.
+
+| | Line, window A, June 2000 to 2014 | Asked | Found | |
+|---|---|---|---|---|
+| 1 | extra of payment days over other days, in errors | 2.0 | 4.14 | holds |
+| 2 | the extra itself | 3.0 | 5.50 (error 1.33) | holds |
+| 3 | payment days themselves, before cost | 2.0 | 7.05 (error 0.95) | holds |
+| 4 | extra in 2000 to 2007 and in 2008 to 2014 | above 0 | 3.2 and 7.7 | holds |
+| 5 | lines 1 to 4 without 18 March 2011 | the same | extra 5.17, 4.02 errors, payment days 6.72 | holds |
+| 6 | extra against the yen over that against euro and pound | larger | 5.50 against 1.39 and 1.56 | holds |
+
+**Money on a fully paid account, one round trip at 1.0: 3.6% a year (2001 to 2014), largest loss 3.3%** (running sum of finished trades; the loss inside a night was not measured). By year 2000 on: 1.5, 0.7, 0.4, 3.2, 4.2, 4.8, 3.6, -0.9, 4.0, -0.8, 5.5, 8.9, 3.8, 9.3, 3.2.
+
+**Two sentences belong to this money.** It charges today's cost to old years; with the higher costs of those years (the skeptic's assumption) it is 2.9%. And the sources' figures for 2018 to 2020 come to about 1% a year: **that is the size to expect, not 3.6%.**
+
+**The cleanest part:** June 2000 to July 2010, which no source had read for this window: extra 4.55, error 1.67, payment days 5.0.
+
+**Beside it, without a say:**
+
+| | Extra | Error | |
+|---|---|---|---|
+| B, 7:30 to 9:55 | 2.1 | 0.8 | smaller than A |
+| C, 9:55 to 12:00, dollar's move | -1.9 | 0.8 | it gives back more on payment days |
+| A, neighbour days only | 5.3 | 1.4 | |
+| A, Fridays / Tuesday to Thursday | 6.1 / 5.0 | 2.3 / 1.4 | not a pattern of Fridays |
+| A, without moved dates | 4.9 | 1.2 | |
+| A, without 2008 / without the five largest moves of either sign | 4.7 / 4.6 | 1.2 / 1.2 | |
+| A, month ends that are no payment days (61) | -2.0 | 5.1 | says nothing |
+| A, payment dates on a Japanese holiday (13) | mean -0.6 | 6.7 | says nothing; promised in the plan, forgotten in my program, taken by the skeptic |
+
+**The yardstick that hurts:** buying on *every* Tuesday to Friday would have made about the same money at a cost of 1.0 (3.5% a year), because other days rise by 0.8 and there are three times as many. At a cost of 2.0 it is 1.6 against 3.0. The payment days matter because they save three quarters of the trades.
+
+## The skeptic on the result
+
+[Report](../notes/events_flow-r11_skeptic_result.md), 52 figures, all entered as checks. **Stands with these limits; no error found.** Calendars shifted by one to four days show nothing at two errors; of 5,000 calendars drawn by lot none reaches 5.5; buying at 3:05 or 3:30 still gives 5.2 and 4.5, so a single bad quote did not make it; without the ten best days 4.0.
+
+**What he took away is the reason.** The extra arises from 3:00 to 9:00 (6.1, error 1.2). In the last 55 minutes, when banks should be buying, it is -0.6 (0.7). In the four hours before we buy it is already 5.7 (2.1). Only the larger give-back just after 9:55 fits the story. So "importers' orders push the dollar into the fixing" is **not shown**. Others who buy ahead of a known date would leave the same trace, and that ends sooner once everybody knows. **No earlier hour of purchase may be tried on these years:** it was seen here.
+
+## The recomputation
+
+[Report](../notes/events_flow-r11_checker.md): own code from the raw files, own clock, calendar from the ministry's days. Extra 5.496, error 1.327, payment days 7.049, every line and every year of money the same. One payment day by hand (2 May 2012): -2.12 on paper, -2.12 in the program. Both use the same files, so a fault of the source would show in neither.
+
+## Corrections to the sections above (they are left as written)
+
+- "Wider quotes at 9:55 make A look worse and C better": **wrong for C.** C sells at the bid of 9:55, so a wider quote makes it look worse too. For A the measured move is bid less bid; what comes off is the whole spread at 3:00, and wider quotes at 9:55 work against the gain.
+- In the sources, "the daily pattern shrank to a third after 2013": the average of all currencies fell to a fifth before the fixing and to a third after it.
+- The blog's count runs from 8:00 to 10:00, hours in which our years show little extra either. It is weaker evidence against window A than the first part of the page makes it.
+
+## A lesson for the desk: a source's word about its own clock is a claim
+
+HistData states on two pages (FAQ and file specification) that its files keep "Eastern Standard Time without daylight saving". They do not: New York time with daylight saving to 2018, changed on Europe's dates from 2019 on. An official rate taken at a known minute (the Federal Reserve's noon rate) proved it in a minute of computing: gap 0.5 to 2.8 against 4.0 to 9.7. With the site's word we would have sold at 8:55 all summer and read a different question. **Before any minute data are used: compare them with an official price of a known minute, for summer, winter and the weeks between the two clock changes, year by year.**
+
+## What the next step should be (the head decides)
+
+**May be said:** from June 2000 to 2014 the dollar rose more against the yen between 3:00 and 9:55 on payment days than on other days; no error was found; worth one check on 2015 to 2021. **May not be said:** confirmed, tradable today, beats the market, 3.6% a year to expect, caused by importers.
+
+**The read of 2015 to 2021, mended before anybody has seen a figure of it.** Same rule A, same estimator, once:
+
+| | Line | Changed |
+|---|---|---|
+| a | extra at least 1.65 errors above zero | |
+| b | payment days at least **3.0** a trade before cost (about 1.2% a year after it) | was "above zero after one round trip": a worthless rule meets that in 43 of 100 |
+| c | extra above zero also without 2018 to 2020 | |
+
+- **24 June 2016, the morning of the British vote, is a payment day.** It stays in the deciding figures, whatever it did; the result without it stands beside them.
+- **Files first, without any split by kind of day:** the clock of the three pairs is checked for 2015 to 2021 (middle gap to the noon rate 1.3 or less in every year and season, with the mended clock). The five-minute sum at 9:55 is shown and stops nothing, since the sources say it shrank.
+- **What a miss means:** a or c missed: the pattern did not last, closed. Only b missed: perhaps still there, too small to earn, closed as a strategy.
+- It is a check and not a proof: the sources read 2015 to 2020. Only 2023 and later can show whether it outlived its publication, and those years are closed.
+- Chance to pass a, c and the old, softer b (the skeptic's made-up worlds): at the size found here 94 to 100 in 100, at half 48 to 75, at a third 29 to 43, without any effect 4 to 5. With the new b all of these are lower; not computed.
+
+**The tick sample, if the head allows it:** USDJPY, one month a year from 2003 to 2014 drawn by lot, 12 files, only the spread at 3:00 and 9:55, payment days and other days apart. It decides the cost, not the effect.
+
+**Lead's odds now:** 1 in 2 that the read of 2015 to 2021 passes, 1 in 6 that a small account has something left from it today.

@@ -1,0 +1,19 @@
+events_flow-r11, the one look: r11_look.py --approved, plan 3a2fc2ec, 2027-01-01T12:30:50Z. Sizes in hundredths of a per cent unless said.
+A: {'payment days': 849, 'left out': 0, 'extra': 5.5, 'error': 1.33, 't': 4.14, 'payment mean': 7.05, 'payment error': 0.95}
+A without 18 March 2011: {'payment days': 848, 'left out': 0, 'extra': 5.17, 'error': 1.29, 't': 4.02, 'payment mean': 6.72, 'payment error': 0.89}
+yen, euro, pound on common days: [5.497637385456006, 1.391199055801872, 1.5573229317581943]
+lines: {'1': True, '2': True, '3': True, '4': True, '5': True, '6': True}
+holds: True
+A: {'payment days': 849, 'left out': 0, 'extra': 5.5, 'error': 1.33, 't': 4.14, 'payment mean': 7.05, 'payment error': 0.95}
+B: {'payment days': 954, 'left out': 0, 'extra': 2.07, 'error': 0.84, 't': 2.46, 'payment mean': 3.8, 'payment error': 0.63}
+C: {'payment days': 988, 'left out': 0, 'extra': -1.87, 'error': 0.78, 't': -2.39, 'payment mean': -3.58, 'payment error': 0.59}
+C without 15 September 2010: {'payment days': 987, 'left out': 0, 'extra': -2.05, 'error': 0.77, 't': -2.68, 'payment mean': -3.76, 'payment error': 0.56}
+A, neighbour days only: {'payment days': 849, 'left out': 0, 'extra': 5.25, 'error': 1.39, 't': 3.77, 'payment mean': 7.05, 'payment error': 0.95}
+A, month ends (not payment days) against other days: {'payment days': 61, 'left out': 1562, 'extra': -2.01, 'error': 5.14, 't': -0.39, 'payment mean': 1.17, 'payment error': 3.6}
+A, Fridays: {'payment days': 410, 'left out': 0, 'extra': 6.06, 'error': 2.32, 't': 2.61, 'payment mean': 8.6, 'payment error': 1.46}
+A, Tuesday to Thursday: {'payment days': 439, 'left out': 0, 'extra': 4.97, 'error': 1.37, 't': 3.63, 'payment mean': 5.6, 'payment error': 1.21}
+A, without moved dates: {'payment days': 548, 'left out': 0, 'extra': 4.89, 'error': 1.23, 't': 3.97, 'payment mean': 5.98, 'payment error': 1.07}
+A, June 2000 to July 2010: {'payment days': 580, 'left out': 0, 'extra': 4.55, 'error': 1.67, 't': 2.72, 'payment mean': 5.0, 'payment error': 1.15}
+A, without 2008: {'payment days': 786, 'left out': 0, 'extra': 4.66, 'error': 1.19, 't': 3.9, 'payment mean': 7.03, 'payment error': 0.87}
+A, without the five largest of either sign: {'payment days': 843, 'left out': 0, 'extra': 4.6, 'error': 1.15, 't': 4.01, 'payment mean': 6.57, 'payment error': 0.78}
+money, one round trip at 1.0: {'per cent a year': 3.56, 'largest loss per cent': 3.29, 'by year': {2000: 1.51, 2001: 0.65, 2002: 0.39, 2003: 3.23, 2004: 4.22, 2005: 4.8, 2006: 3.55, 2007: -0.88, 2008: 3.98, 2009: -0.75, 2010: 5.5, 2011: 8.92, 2012: 3.8, 2013: 9.26, 2014: 3.18}}
