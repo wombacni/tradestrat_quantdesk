@@ -29,7 +29,7 @@ result: >-
   Fully paid, 1.0 bp a round trip: 3.6% a year, largest loss 3.3% on finished trades, two losing years of fifteen; 2.9% with the higher costs of the time (assumed). Buying every Tuesday to Friday made 3.5% at the same cost and 1.6% against 3.0% at double cost. A second person with own code finds the same figures.
 verdict: >-
   Worth one check on 2015 to 2021, no more. A part for a mixture, not a strategy that beats the market: the sources' figures for 2018 to 2020 come to about 1% a year. The reason is not shown: the extra arises before 9:00, and already before the purchase, not in the last hour before the fixing.
-failure_class: none
+failure_class: decay
 trials: 4
 reopen_if: >-
   Read on 2015 to 2021 (ef_gotobi_fix_later, held) and on 2022 to October 2026 (ef_gotobi_fix_now2, weaker). No other hour of purchase, no other calendar and no split on these years.

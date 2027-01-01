@@ -32,7 +32,7 @@ result: >-
   Spread at 3:00 on payment days of 2014 to 2021: 0.28 bp in the middle, 0.58 on nine of ten days; 2.5 until 2013.
 verdict: >-
   HELD ON THE LATER YEARS by the frozen plan; the sources had read 2015 to 2020, so not proven. It did not last: on 2022 to October 2026 the word is WEAKER (ef_gotobi_fix_now2), 0.25% a year.
-failure_class: none
+failure_class: decay
 trials: 4
 reopen_if: >-
   Only days from November 2026 on. No other hour, pair, calendar or filter on 2000 to 2021.
