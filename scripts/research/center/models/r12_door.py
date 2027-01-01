@@ -14,6 +14,7 @@ coins (1000SHIB); ``units`` brings both to the same coin.
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import sys
 from functools import cache
@@ -34,15 +35,21 @@ class Closed(Exception):
     """Something the workshop must not see."""
 
 
+def _own_draw():
+    """``draw`` of this folder: other departments have a program of the same name."""
+    here = Path(__file__).with_name("r12_halves.py")
+    spec = importlib.util.spec_from_file_location("ml_r12_halves_for_door", here)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.draw
+
+
 @cache
 def learning() -> tuple[pd.Period, ...]:
     if not HALVES.exists():
         raise Closed("the lot has not been drawn")
-    sys.path[:0] = [str(Path(__file__).parent)]
-    import r12_halves
-
     lot = yaml.safe_load(HALVES.read_text())
-    if lot != r12_halves.draw(lot["seed"]):
+    if lot != _own_draw()(lot["seed"]):
         raise Closed("the file is not the draw of its seed")
     return tuple(pd.Period(q, "Q") for q in lot["quarters_learning"])
 
