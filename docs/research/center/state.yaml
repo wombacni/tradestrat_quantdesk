@@ -551,3 +551,11 @@ rounds:
     in 2021 and 2022, and since 2023 the split of one week says nothing about the next; closed before any return
     was read.'
   closed: '2027-01-01T14:54:42+00:00'
+- id: cross_asset-r11
+  department: cross_asset
+  stage: scouting
+  started: '2027-01-01T15:35:25+00:00'
+- id: momentum-r12
+  department: momentum
+  stage: scouting
+  started: '2027-01-01T15:35:25+00:00'

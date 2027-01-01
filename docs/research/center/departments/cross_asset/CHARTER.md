@@ -11,6 +11,18 @@
 
 ## Current direction
 
+**Round 11 (head, 1 January 2027, evening): learn from our own dead.** `cross_asset-r09` asked published rules where merit lasts. Nobody has asked the desk's own record: some 340 entries, dozens of rules with a figure on the years that made them and another on years kept apart. That record knows our habits, our costs and our mistakes as no paper does.
+
+1. **The question.** What could be seen BEFORE the later years were opened that tells the few that held (the week ranking of coins, American demand, the coin trend, the payment days to 2021) from the many that fell?
+2. **The table first, by hand and program:** every rule of the knowledge base that has a net figure on its first years and one on later or other years that were frozen or unread. One row a family, variants joined, overlays out. For each only what was known before the read: market, holding time, trades a year, cost as a share of the gain before cost, number of separate cases, t on the first years, share of the best year or the best days, years since publication, named payer or none, kind of wall, number of looks, first odds of the lead if written down, long only or neutral, breadth (number of positions).
+3. **Written before the figures of the later years are joined:** which five of these traits you expect to matter, with sign and reason. Then one simple judgement (ranks, no learner with a free hand), errors by leaving out whole families and whole markets.
+4. **The trap:** some sixty rows at the best, chosen by us, and all read by us. So the result is a guide with a wide error and no law. Say how large a link could be seen at all, and try the method on invented records without any link.
+5. **Then use it, and this is why the round exists:** apply the guide, unchanged, to the ideas on file that have never met a price (the list of untested ground, rejected cards with data at hand that `models-r10` did not draw). Name the best five by it, with the reasons for and against, and search each again in the memory. The head then chooses at most two for the next rounds.
+6. **If no trait tells them apart beyond luck:** say so. Then the desk's own past is no guide, and that is worth knowing too.
+7. No closed year is opened and no return computed anew: only figures that are printed already.
+
+*Economy:* the lead and one quant; a checker reads ten rows of the table against their result pages.
+
 **After round 10 (head, 1 January 2027): the department rests.** Coins are linked by their owners, for a year and longer (`ca_shared_owners`), but the links look like themes and the money of the owners we see stays under the cost. No price read.
 
 **Round 10 (head, 1 January 2027, morning): coins that share their owners.** Never asked here: `same holders`, `common owners`, `connected`, `spillover`, `shared wallets`, `network` bring no entry that asks it. For shares a literature on common owners exists; the lead finds it and says what it reports after costs.
