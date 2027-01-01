@@ -582,3 +582,7 @@ rounds:
   department: events_flow
   stage: scouting
   started: '2027-01-01T18:53:24+00:00'
+- id: models-r12
+  department: models
+  stage: scouting
+  started: '2027-01-01T21:02:13+00:00'
