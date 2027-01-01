@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**`cross_asset-r10`, stage `ideas_review`, handed in (1 January 2027, morning). Waits for the head; nothing runs, nobody was started.**
+**There is a map** (four lines, all hold), no return read. Page `rounds/cross_asset-r10.md`, card `ideas/ca_shared_owners.yaml` (sign fixed: the push comes back), figures `notes/cross_asset-r10_map.txt`, code `r10_map.py` (run once), `r10_beside.py`, rows in `trials.csv`.
+Scratch `ca10/people` holds who moved what in the 57 windows (numbers made from addresses: never into the repository); rebuilt in one minute with `r10_map.py people <new folder>`, then with the weeks loaded by that time.
+**If the head goes on:** plan of the gate "do owners who lost on A bring B to the exchange?" on the page, then `rc-skeptic`, then the gate; only after `events_flow-r10` has made its look and with his word, since it needs past price changes. No later return before the gate holds. **If he closes:** card to its new status, no entry (no data on returns was looked at), or one for the map if he wants it kept.
+**Never:** the other sign; a second run of the map for better figures; `r10_load.py` is not ours.
+
+Before that (round 9):
+
 **`cross_asset-r09`, stage `testing`, result handed in (1 January 2027). Waits for the head; nothing runs.**
 `ca_merit_map`, one look on commit 02adc95b: **MAP DEAD** (grounds differ 26 in 100, halves 0.30), no direction. Skeptic "stands with these limits"; checker: Europe agrees, goods futures show a fault of the program (returns of dropped weekend rows are lost), verdict unchanged.
 Page from "Results" on; draft entry `entries/ca_merit_map.yaml`; tables of merit in the store, `nl_results/ca_merit_map/run`; code `r09_*.py`, `check_r09.py`, `skeptic_r09.py`.
@@ -62,6 +70,8 @@ Left from round 2: `ext/ca_hl_accounts`, 457 days of all holdings, unread for an
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 1 Jan 2027, 08:40 UTC, lead of round 10: trial on invented people, map run once (holds), attack, money, chances, page, card, rows; handed in. Next: head's answer.
+- 1 Jan 2027, lead of round 10: handbook, charter, events_flow r05/r10 read; memory and literature searched; card, page, lines for the map. Next: program.
 - 31 Dec 2026, lead of round 8: the look run once, miss; checker agrees, skeptic heard; page, draft entry, rows; handed in. Next: head closes.
 - 31 Dec 2026, 19:43 UTC, lead of round 8: skeptic back, four mends, 27 tests, dry run on scrambled signs. Next: head's freeze.
 - 31 Dec 2026, 19:35 UTC, lead of round 8: gate 1 passed for ca_pay_day; plan, program, 16 tests written. Next: skeptic.
