@@ -13488,3 +13488,48 @@ entries:
   links:
     code: scripts/research/center/cross_asset/r10_map.py
     result: docs/research/center/departments/cross_asset/rounds/cross_asset-r10.md
+- id: cr_weekend_twins
+  title: 'Measurement: are the weekend gaps of currencies and gold traded against a dollar coin larger than the cost of trading them?'
+  family: method
+  group: followups
+  status: exploratory
+  asset_class: currencies and gold against USDT on Binance spot
+  horizon: a weekend
+  period: 2020-01-03 to 2024-12-29
+  tested_on: '2027-01-01'
+  idea: >-
+    The currency and gold markets shut from Friday to Sunday evening while their twins trade on against USDT. A hurried buyer or seller of coins may push one twin away from its Friday price, and the gap should close when the real market opens.
+  idea_source: head of research, 1 January 2027; BIS Working Paper 1340 (abstract)
+  reason: At the weekend a maker cannot get rid of his risk in the real market, so a trader in a hurry pays what is asked.
+  data: ext/cr_weekend_twins (minute bars, Binance spot), ext/crypto (Kraken by the hour), ext/fx_rates
+  data_read:
+  - ext/cr_weekend_twins, prices from Friday evening to Sunday 20:00 UTC | 2020-01-03 to 2024-12-29 | size of gaps, spread, dollars; no return
+  - ext/cr_weekend_twins, the same hours from Tuesday to Thursday | 2020-01-07 to 2024-12-26 | size only
+  - 'left unread for this question: whether gaps close, in any year; 2025 and 2026 | - | not loaded'
+  locked_read: none
+  benchmark: twice the cost of a round trip (0.1% fee a side and the measured spread), in at least four pairs
+  headline:
+    value: 3
+    lo: null
+    hi: null
+    metric: pairs of twelve whose upper fifth of weekend gaps exceeds twice the round trip (needed 4)
+  plain: >-
+    Currencies and gold trade on at a crypto exchange while the real market rests at the weekend. The price gaps that open there are mostly too small to pay for the trading, so we stopped before testing a rule.
+  result: >-
+    Upper fifth of the gaps 0.22 to 0.66%, round trip 0.21 to 0.29%. Lira, Mexican and Colombian peso pass, four were needed; after taking away USDT's own move and news for the group one passes. With a fee of 0.075% a side six and four pass and both lines would be met,
+    carried by 2021 and by two pairs of 2024 with under 300 dollars a minute. Binance and Kraken differ hardly more at weekends than in the week (euro 12.4 against 10.8 hundredths of a per cent).
+  verdict: Dead at the bill, narrowly and only at the ordinary fee. Stopped before any look at returns; whether the gaps close is unread.
+  failure_class: costs
+  trials: 3
+  reopen_if: A measured fee of 0.05% a side or less for lira or real, or a second place for these two that is open at the weekend. Not for another anchor hour or the pairs that passed.
+  notes: >-
+    The spread is taken from minutes in which both sides traded; in thin pairs the true one is wider. The rand's twin stands 2.3% from the bank rate in the week, a street rate. Gaps checked with closing prices alone; not recomputed by a second agent.
+  sources:
+  - docs/research/center/departments/crypto/rounds/crypto-r11.md
+  - docs/research/center/departments/crypto/notes/crypto-r11_bill.txt
+  - docs/research/center/departments/crypto/notes/crypto-r11_beside.txt
+  - docs/research/center/departments/crypto/notes/crypto-r11_after.txt
+  - docs/research/center/departments/crypto/notes/crypto-r11_quality.txt
+  links:
+    code: scripts/research/center/crypto/r11_bill.py
+    result: docs/research/center/departments/crypto/rounds/crypto-r11.md

@@ -506,5 +506,10 @@ rounds:
   closed: '2027-01-01T09:18:59+00:00'
 - id: crypto-r11
   department: crypto
-  stage: scouting
+  stage: closed
   started: '2027-01-01T09:21:19+00:00'
+  outcome: useful_negative
+  feedback: 'Weekend gaps of gold and currencies against USDT: in three of twelve pairs the large ones exceed twice
+    the round trip, four were asked; hardly any sign that the shut market matters; closed at the bill, no return
+    read.'
+  closed: '2027-01-01T10:26:37+00:00'

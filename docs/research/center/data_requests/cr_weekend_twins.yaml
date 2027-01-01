@@ -1,0 +1,22 @@
+id: cr_weekend_twins
+department: crypto
+source: Binance public archive, spot, monthly files of one-minute bars (klines) of pairs of a state's money, gold or another dollar coin against USDT or BUSD
+url: https://data.binance.vision/?prefix=data/spot/monthly/klines/
+terms: >-
+  Already a source of the desk (docs/research/next-level/data/crypto_archive.md, terms v1.1 of 21 December 2026 and FAQ as read there): CC BY-NC-SA 4.0 with permission for trading one's own funds,
+  automated download allowed, no key, no account, no passing on. Stop on 403, 418, 429 or 451.
+size_gb: 0.65
+needed_for: [cr_weekend_twins]
+steps: >-
+  Only the pairs and months named in scripts/research/center/crypto/r11_load.py, January 2020 to December 2024. Free money: PAXG, EUR, GBP, AUD, TRY, BRL, ZAR, PLN, RON, MXN, CZK, COP against USDT, and where there was one against BUSD
+  (not counted as a pair of its own, used for the split). Under capital controls, named apart: ARS, UAH, RUB, NGN, IDRT, BIDR, BKRW, BVND. Dollar coins for the part that is USDT itself: USDC, BUSD, DAI.
+  Left out: AEUR and EURI (euro coins of a few months), TUSD, USDP, PAX, FDUSD, SUSD, GYEN (one month). Sizes from the public listing of 1 January 2027, no file opened. Into the new folder ext/cr_weekend_twins, one connection, 4 requests
+  a second, checksum for every file, zips kept as published. No file of 2025 or later, not even to scratch. Over by 1 January 2027, 11:30 UTC, or paused until the head's word.
+  As it went, 1 January 2027: 593 files, 0.65 GB; the twelve free pairs, the dollar coins and ARS complete, UAH to August 2021. 30 months are not in the archive (ZAR May 2021 to May 2023, USDC October 2022 to February 2023). Stopped by the lead after the bill failed; the rest could not change the decision.
+point_in_time: bars carry the exchange's time and are known when they end; files are sometimes replaced later, the checksum of the day is kept
+dead_names: yes, pairs that ended are in (GBP 2023, AUD 2023, RUB 2024, NGN 2024, BIDR 2024, all BUSD pairs 2023); holes of ZAR stay holes
+second_source: hourly bars of Kraken in the store (ext/crypto/clean/kraken_hourly, EURUSD, GBPUSD, AUDUSD, USDTUSD, PAXGUSD), another exchange that is open at the weekend too; daily rates of the central banks (ext/fx_rates)
+could_change: whether the gap at the weekend is larger than what it costs to take it; without the files no bill
+status: loaded
+decision: "Head, 1 Jan 2027, in the order of round 11: approved in advance on these terms and no others: one-minute spot bars of such pairs, months up to 2024-12 only, at most 2 GB, one connection, checksum kept, new folder ext/cr_weekend_twins, stop at the first 403, 418, 429 or 451, over by 11:30 UTC or paused."
+date: 2027-01-01

@@ -11,6 +11,8 @@
 
 ## Current direction
 
+**After round 11 (head, 1 January 2027): the department rests.** Weekend gaps of gold and currencies against USDT are mostly smaller than twice the cost (`cr_weekend_twins`, three pairs of four needed); two open exchanges differ hardly more at weekends than in the week.
+
 **Round 11 (head, 1 January 2027, late morning): twins that go on trading while the real market is shut.** Never asked here: `paxg`, `tokenised gold`, `fiat`, `lira`, `tether`, `closed market` bring no entry (`co21` is a mix of Bitcoin and gold, `co36` and `co03` are weekends of coins themselves, `cross_asset-r03` weekends of share contracts, resting until July 2027).
 
 1. **The chain.** On Binance money of states and gold trade against the dollar coin USDT round the clock: gold (PAXG), euro, pound, Australian dollar, lira, real, rand, hryvnia, zloty, peso and others. From Friday evening to Sunday evening the banks and the currency market are shut: nobody can carry money across and close a gap. Whoever wants in or out of coins pays what is asked. When the real market opens the two prices must meet again. Payer: the coin trader in a hurry at the weekend.

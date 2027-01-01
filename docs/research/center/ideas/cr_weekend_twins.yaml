@@ -1,0 +1,22 @@
+id: cr_weekend_twins
+department: crypto
+title: Trade against a weekend gap between a currency's or gold's twin on Binance and its Friday price, until the real market opens
+thesis: >-
+  From Friday 17:00 to Sunday 17:00 New York the currency and gold markets are shut, while their twins trade on against USDT. Whoever wants in or out of coins then pays what is asked. What is left of a weekend move after the
+  part that is USDT itself and the part that is news for the whole group is pressure in this one pair and should go away when the real market opens. Fully paid: the account holds dollar coins or the other money, never a loan or a short.
+who_pays: Coin traders in a hurry at the weekend, and makers who cannot get rid of their risk until Sunday evening and ask for it.
+source: >-
+  Head's direction of 1 January 2027. For: BIS Working Paper 1340 (2026, abstract page only), gaps between dollar coins and the currency market large and persistent, widest in emerging currencies. Against: CoinGecko 2026 (excerpt, 16 weekends),
+  gold opens in the direction the token had gone; cross_asset-r03 notes, euro and gold weekend moves mostly have the sign of Monday's opening. No source with a rule after costs found.
+nearest: [search_crypto_other, ca_weekend_giveback]
+new: Twins of money and gold were never asked here; on record are weekends of coins themselves and of share contracts of 2026.
+data: >-
+  ext/cr_weekend_twins, minute bars of Binance spot 2020 to 2024, twelve pairs of free money or gold, 259 weekends; 2025 and 2026 not loaded; no return read in any year.
+  THE BILL IS DEAD at 0.1% a side: the upper fifth of the weekend gaps exceeds twice the round trip in three pairs (lira, Mexican and Colombian peso), four were needed; of the part to act on in one. At 0.075% a side both lines would be met,
+  carried by 2021 and by two pairs of 2024 with under 300 dollars a minute. To pay one round trip a quarter to a third of a wide gap must come back; the only outside figure (gold, 2026) is about 23%.
+  Lead's odds after the bill 1 in 25. The chance to see an effect was not computed, because the bill came first and failed.
+status: tested
+decision: >-
+  Head, 1 January 2027: closed at the bill by the line set before it (three pairs of four). The cheaper fee that would pass it is carried by 2021 and two tiny pairs, and two open exchanges differ hardly more at weekends than in the week. Whether the gaps close was not read.
+kb: cr_weekend_twins
+date: 2027-01-01
