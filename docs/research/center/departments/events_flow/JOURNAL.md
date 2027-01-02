@@ -2,21 +2,20 @@
 
 ## Resume here
 
-Round `events_flow-r12` (opened 1 Jan 2027, evening), a LONG round until 3 Jan: coins tied by owners, theme, like movement. Page `rounds/events_flow-r12.md` (sections 1 to 8 are written), card `ef_linked_coins`.
-- **Done:** sources (`notes/events_flow-r12_sources.md`), map mended and drawn anew (`r12_ground.py`), theme list (`r12_theme.py`, sheet `ef_coin_themes.md`), three maps (`r12_maps.py`, `notes/events_flow-r12_maps.txt`), halves (`r12_halves.py`, `config/research/ef_linked_coins_halves.yaml`), door with tests (`r12_door.py`, `tests/test_ef_linked_coins_ground.py`).
-- **Workshop closed at 90 of 100 looks.** Sections 10 to 12 of the page; notes `_books.txt`, `_second.md`, `_skeptic.md`, `_last_looks.md/.txt`, `_questions.txt`, `_trial.txt`.
-- **The rule:** circle's rises less own move, mean of 1, 2 and 3 days, owners' map WITHOUT wallet lists, parts of 72 hours. Programs `r12_rule.py` (score), `r12_second.py` (book), `r12_check.py` (trial, chances, run), settings `config/research/ef_linked_coins.yaml`, tests `tests/test_ef_linked_coins_check.py`.
-- **First check run once** (0c82d46d): CIRCLE HINTED, MONEY MISSED, 3.0% a year after cost, `notes/events_flow-r12_check.txt`. Blind recount: same word (`_recheck.md`). Sections 13 and 14 of the page.
-- **Outside reader back** (`_outside_reader.md`): closing is right; 13 sentences mended; form E named (section 11).
-- **Handed in, stage `result_review`:** page whole, draft entry `entries/ef_linked_coins.yaml`, card `ef_linked_coins`. Nothing runs, no member is active. The head closes: entry, card (`status: tested`, `kb`), feedback, closed sites.
-- Nothing more on any quarter of 2021 to 2024 in any form, nothing of 2025 and 2026.
-- Scratch of the map (people as numbers): `/private/tmp/claude-501/s/873273256953/scratchpad/ef12/map`; made again in two minutes by `r12_ground.py people <folder>`.
-- Forbidden: prices of the eight quarters left alone, 2025 and 2026; any further request to coinpaprika.
+Round `events_flow-r13` (opened 2 Jan 2027), a LONG round until the evening of 4 Jan: what kind of large day was it? Stage `scouting`: foundation, unread table, traces, counts, sums, plan, card, skeptic; **no return after a large day in any year before the head's word.**
+- **Done, handed in at the ideas gate:** page sections 1 to 10, notes `events_flow-r13_{sources,scout_a,scout_b,skeptic_design}.md` and `_{counts,spread,sums,unread}.txt`, programs `r13_{days,counts,spread,sums,unread,looks}.py`, test `tests/test_ef_large_day_kind.py`, settings `config/research/ef_large_day_kind.yaml`, card `ef_large_day_kind`, `CLOSED_SITES.md`. The skeptic's twelve points are mended.
+- **Next:** the head checks and commits all of it, then look 1 alone: `$PY scripts/research/center/events_flow/r13_looks.py 1 <full commit>`; its result, mark and row in `trials.csv` are a commit of their own; two or three sentences on the page before look 2.
+- From look 1 on no program of `FILES` in `r13_looks.py` may change, only the page. Looks 5 to 7 are not written.
+- Nothing runs. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/ef13`.
+- Forbidden: returns after a large day, any price of the closed part (`r12_bars` refuses), 2022 and later, downloads.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027, lead: skeptic back (stands with limits), twelve points mended, lock tried again, sums and counts anew, handed in before look 1.
+- 2 Jan 2027, lead: unread table, six traces, counts, spread, sums, locked looks, page and card written; skeptic called.
+- 2 Jan 2027, morning, lead: round 13 opened, memory searched (18 wordings), two scouts called and back, four papers read by the lead.
 - 1 Jan 2027, 21:55 UTC, lead: outside reader back, page mended, entry and card written; handed in.
 - 1 Jan 2027, 21:40 UTC, lead: first check run on the head's word, missed; recount back with the same word; outside reader called.
 - 1 Jan 2027, night, lead: second builder and skeptic back, six last looks, the head's five questions answered, rule chosen, check program, tests, chances and plan written; skeptic on the plan.

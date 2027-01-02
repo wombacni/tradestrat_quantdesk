@@ -1,0 +1,29 @@
+CLOSED YEARS from 2004 on: evenings with a price at 15:40 and 40 days behind them, by name and year (from the times of the bars)
+
+                                   2005  2006  2008  2010  2012  2015  2017  2019  2020
+currencies, same names     EURUSD   170   215   219   217   219   213   218   218   259
+                           USDCHF   171   215   218   217   219   213   218   218   259
+                           AUDUSD   170   217   218   217     0   213   218   218   259
+                           USDCAD     0     0   218   217   219   213   218   218   259
+currencies, names withheld GBPUSD   171   217   219   217   219   213   218   218   259
+                           NZDUSD    51   209   214   217   219   213   218   218   259
+                           USDNOK     0     0    23   217   218   213   218   218   259
+indices, same names        JPXJPY     0     0     0     0   174   145   101   141   208
+                           AUXAUD     0     0     0     0   163   132   168    98    83
+                           ETXEUR     0     0     0     0   167   167    75     0     0
+oil, same name             BCOUSD     0     0     0     0   187   189   186   179   206
+gold, withheld             XAUGBP     0     0     0   216   210   188   152     0     0
+small, withheld            USDCZK     0     0     0     0   219   213   178   218   259
+                           USDZAR     0     0     0     0   218   212   178   218   254
+
+large days among days that can be judged, learning half: {'currencies': 0.123, 'indices': 0.122, 'oil': 0.124}
+
+EXPECTED in the closed years at the same rate:
+  currencies, same names       7188 days, about 882 cases
+  currencies, names withheld   5135 days, about 630 cases
+  indices, same names          1822 days, about 223 cases
+  oil, same name               947 days, about 118 cases
+  gold, withheld               766 days, about 94 cases
+  small, withheld              2167 days, about 266 cases
+  separate dates, the same eight names: about 749; the learning half has 807
+  months of the learning cases: {1: 20, 2: 16, 3: 152, 4: 95, 5: 110, 6: 172, 7: 124, 8: 159, 9: 154, 10: 176, 11: 142, 12: 109}

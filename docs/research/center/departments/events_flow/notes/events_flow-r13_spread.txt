@@ -1,0 +1,21 @@
+USDJPY, ask less bid in bp, mean of the five minutes before the clock time (New York); days counted in brackets
+
+2011, 2013
+  15:50           after other days 2.81 (37), after large days 2.80 (6), ratio 1.00
+  16:40           after other days 2.81 (37), after large days 2.80 (6), ratio 1.00
+  19:00           after other days 2.83 (28), after large days 2.64 (5), ratio 0.93
+  20:00           after other days 2.83 (28), after large days 2.65 (5), ratio 0.93
+  03:00 next day  after other days 2.83 (28), after large days 2.64 (5), ratio 0.93
+  08:30 next day  after other days 2.83 (28), after large days 2.64 (5), ratio 0.93
+  15:50 next day  after other days 2.84 (28), after large days 2.64 (5), ratio 0.93
+2014 to 2021
+  15:50           after other days 0.37 (74), after large days 0.43 (12), ratio 1.17
+  16:40           after other days 0.54 (74), after large days 0.61 (12), ratio 1.13
+  19:00           after other days 0.52 (61), after large days 0.50 (8), ratio 0.97
+  20:00           after other days 0.42 (61), after large days 0.44 (8), ratio 1.07
+  03:00 next day  after other days 0.34 (59), after large days 0.37 (8), ratio 1.08
+  08:30 next day  after other days 0.38 (59), after large days 0.41 (8), ratio 1.08
+  15:50 next day  after other days 0.38 (59), after large days 0.42 (8), ratio 1.11
+
+ratio of the means over all clock times but 19:00, by month: {'2011-04': np.float64(0.98), '2013-08': np.float64(0.99), '2014-11': np.float64(0.76), '2016-04': np.float64(1.26), '2018-10': np.float64(1.0), '2021-08': np.float64(1.2)}
+five-minute stretches: usual spread, spread in the wildest hundredth of them: [('2011-04', np.float64(3.6), np.float64(3.57)), ('2013-08', np.float64(2.04), np.float64(2.04)), ('2014-11', np.float64(0.27), np.float64(0.32)), ('2016-04', np.float64(0.47), np.float64(0.58)), ('2018-10', np.float64(0.62), np.float64(0.65)), ('2021-08', np.float64(0.44), np.float64(0.94))]

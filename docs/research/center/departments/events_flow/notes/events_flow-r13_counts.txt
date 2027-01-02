@@ -1,0 +1,53 @@
+LEARNING HALF. Large = more than twice the market's own usual day of the last 60; evening 15:40 New York
+
+days that can be judged, large days, share: {'EURUSD': (2021, 249, np.float64(0.12)), 'USDCHF': (1968, 229, np.float64(0.12)), 'AUDUSD': (1970, 244, np.float64(0.12)), 'USDCAD': (1724, 221, np.float64(0.13)), 'JPXJPY': (1086, 116, np.float64(0.11)), 'AUXAUD': (895, 120, np.float64(0.13)), 'ETXEUR': (826, 107, np.float64(0.13)), 'BCOUSD': (1151, 143, np.float64(0.12))}
+
+      currencies, cases  indices, cases  oil, cases  currencies, dates  indices, dates  oil, dates  dates in all
+year                                                                                                            
+2002                  1               0           0                  1               0           0             1
+2004                 72               0           0                 49               0           0            49
+2007                127               0           0                 74               0           0            74
+2009                 79               0           0                 51               0           0            51
+2011                112              67          22                 74              40          22            92
+2013                114              49          26                 73              42          26           107
+2014                142              72          30                 91              57          30           131
+2016                 94              46          14                 61              36          14            90
+2018                116              76          25                 78              52          25           118
+2021                 86              33          26                 58              29          26            95
+
+markets that are large on the same date (share of dates): {1: 0.54, 2: 0.27, 3: 0.11, 4: 0.08}
+size of a large day in bp, 25, 50, 75, 95 of 100: {'currencies': [78, 99, 135, 202], 'indices': [152, 200, 287, 514], 'oil': [220, 305, 393, 569]}
+rises among them: {'currencies': 0.45, 'indices': 0.45, 'oil': 0.44}
+large days with another of the same market in the three days before: 0.25
+
+HOW OFTEN each trace says COMES BACK, nothing, GOES ON (in 100)
+  all         burst 41, 0, 59; news 0, 84, 16; late 38, 0, 62; alone 36, 15, 49; with 10, 78, 12; fear 45, 0, 55
+  currencies  burst 46, 0, 54; news 0, 80, 20; late 36, 0, 64; alone 43, 2, 55; with 10, 79, 11; fear 42, 0, 58
+  indices     burst 31, 0, 69; news 0, 96, 4; late 34, 0, 66; alone 29, 17, 54; with 10, 75, 15; fear 55, 0, 45
+  oil         burst 37, 0, 63; news 0, 87, 13; late 62, 0, 38; alone 0, 100, 0; with 12, 78, 10; fear 35, 0, 65
+dates on which a trace says comes back / goes on: {'burst': (405, 541), 'news': (0, 140), 'late': (360, 582), 'alone': (421, 373), 'with': (111, 138), 'fear': (333, 475)}
+raw values, 10, 50, 90 of 100: {'best': [0.24, 0.37, 0.67], 'told': [0.0, 0.0, 0.45], 'late_share': [-0.11, 0.09, 0.42], 'near': [0.06, 0.56, 1.04], 'past': [-1.55, 0.01, 1.42]}
+release days among large days: 0.41
+
+HOW THEY HANG TOGETHER (link of the two words, cases)
+         burst  news  late  alone  with  fear  extreme
+burst     1.00 -0.30 -0.02   0.03 -0.01  0.00    -0.04
+news     -0.30  1.00 -0.08   0.11 -0.05  0.04    -0.03
+late     -0.02 -0.08  1.00  -0.13  0.01  0.08     0.01
+alone     0.03  0.11 -0.13   1.00  0.02 -0.02     0.02
+with     -0.01 -0.05  0.01   0.02  1.00 -0.00     0.45
+fear      0.00  0.04  0.08  -0.02 -0.00  1.00     0.02
+extreme  -0.04 -0.03  0.01   0.02  0.45  0.02     1.00
+with size, rise, usual day: {'burst': -0.04, 'news': -0.02, 'late': 0.05, 'alone': 0.07, 'with': 0.05, 'fear': 0.05} {'burst': 0.02, 'news': -0.01, 'late': -0.05, 'alone': -0.0, 'with': -0.18, 'fear': 0.08}
+link between two markets on the same date: {'burst': np.float64(0.4), 'news': np.float64(0.63), 'late': np.float64(0.4), 'alone': np.float64(0.34), 'with': np.float64(0.28), 'fear': np.float64(1.0)}
+share of a trace's swing that lies between years: {'burst': np.float64(0.11), 'news': np.float64(0.05), 'late': np.float64(0.07), 'alone': np.float64(0.22), 'with': np.float64(0.01), 'fear': np.float64(0.49)}
+
+SUM of the six, cases in 100: {-5: 1, -4: 9, -3: 9, -2: 21, -1: 15, 0: 21, 1: 11, 2: 8, 3: 3, 4: 1, 5: 0}
+  +1 and more: 337 cases on 252 dates; -1 and less: 788 on 490
+  +2 and more: 185 cases on 152 dates; -2 and less: 570 on 371
+  +3 and more: 67 cases on 63 dates; -3 and less: 276 on 201
+  by group, mean sum: {'currencies': -0.85, 'indices': -0.97, 'oil': -0.43}
+
+FAULTS
+  oil, half or more of the day made over a hole in trading: 0.01 ; indices: 0.04 ; currencies: 0.01
+  days longer than three calendar days: 0
