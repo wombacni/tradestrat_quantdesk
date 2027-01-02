@@ -476,3 +476,31 @@ A fresh `rc-skeptic` without any part in the round read it ([note](../notes/mast
 - Let the second person build from a page of words. He found the fault that my own invented persons could not see.
 
 **First odds against the outcome:** the signs together beat the best alone, 1 in 8: not answered (not opened). Point 9, 1 in 45: not met in the learning half.
+
+## 25. Three last looks: the question, not the account (plan, 2 January 2027; no return read)
+
+*Ordered by the head after the hand-in. Whatever comes out, the word of section 21 and the closed half stand.* [`r13_last.py`](../../../../../../scripts/research/center/masters/r13_last.py), one run behind one commit, learning half, before cost, raw figures against raw figures. The two small faults of section 22 stay in, so that all figures compare.
+
+**A. Is it old factors in another coat?** The monthly leads already taken, set against six published US factors of Kenneth French over the same windows, fourth session to fourth session (sum of the days, learning months only): market, size, value, profit, investment, past year's strength. *Headline:* what is left of both sides. *Beside it, as description, each counted as a look:* bought, sold, `quiet` alone, with their shares in profit and value.
+**Line: 2 points a year and two errors left = not explained by the old factors. Less = mostly old factors, or not to be told.**
+
+- **The error becomes about 1.05** (now 0.9): six fitted shares widen it 1.23 times, what they explain makes it smaller again.
+- **What chance gives** (2,000 invented leads each on the true factor months, [trial](../notes/masters-r13_last_before.txt)): a lead that is all profit factor meets the line in 2 of 100, one that is half of it in 37, one wholly of its own in 90; 2 points of its own in 46.
+- **Said beforehand:** in these months the factors themselves made little but for the market (21 points a year): size 4.4, profit 2.9, value 1.5, investment -0.5, past year -0.4 (public figures, seen in the rehearsal). To take 2 points away by profit alone the book would need a share of 0.7 in it. So A can hardly come out as "mostly old factors", and a yes is worth less than it sounds. Its shares in profit and value tell more than what is left.
+- *What it cannot do:* the factors are built from companies weighted by size; ours count alike and are smaller. A factor can share the name and miss the thing. So "not explained" is not yet "new", and matching would be the harder test.
+
+**B. Without the best single sign.** Best = most lead for each point of swing in looks 1 to 10: **`free_sale`, 0.96** (`quiet` 0.88, `short_plan` 0.71). The sign leaves the score, and companies that showed it in the three months leave everything, like shares too: otherwise they would stand among the companies with a score of zero and help from the other side. Bought 495, sold 573 in the middle month.
+**C. Without `buy`,** the same way: bought 237, sold 814.
+
+**Line for "more together than the best alone":** B stands two errors above zero, both sides together, **and** the full book has more lead for each point of swing than `free_sale`. *The second half is known already* (1.58 against 0.96), so B decides.
+
+| Two errors above zero, in 100 invented worlds | true 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| B (error 0.8) | 1 | 20 | 61 | 94 |
+| C (error 1.0) | 0 | 14 | 45 | 82 |
+
+*Foretold from the single figures:* B 2.5 to 3, C 2.5 to 3. These are the months and signs already seen, so a yes says how the lead is made up and is no second proof.
+
+**What matching on profit and book value would take (not built).** `sec_fundamentals` has equity, operating income, net income and shares outstanding with the minute of filing. All three are on file for 83 to 85% of the companies above the line from 2013 on, 76% in 2012, 43% in 2011, 14% in 2010 and none in 2009, when small companies did not yet have to file in this form. So it would mean learning months from 2012 on, 59 of 77, an error about a seventh wider, splits between the day of the share count and t to be mended, and about an evening with a second pair of eyes.
+
+Looks after this run: 32 of 40 (A four, B and C one each).
