@@ -374,3 +374,105 @@ Both sides together, freed of swing. Not the bought side, because most of what w
 ## 19. What of the bad side can be had? (counts and arithmetic, no return)
 
 Sold short only among companies above 10 million dollars a day: **455 of 803 companies a month, 58% of the money of the sold side** (above 50 million 193, 25%). `quiet`, which carries most of the count, keeps 44%, `free_sale` 71%. Trading costs 0.4 points a year there, 0.5 on the hard line. If the sold fell behind by 1.9 points a year there as everywhere, which nobody has looked at and the sources doubt, then 1.9 less 0.4 for trading and 0.5 to 1.5 for the loan leaves **1.0 down to nothing**; the lost interest takes another 0.5 at the T-bills of 2009 to 2021 and 4 at today's. **So no private account earns this side by selling short; it can only avoid it.**
+
+## 20. Looks 15 to 18: one person or the board? (taken once, 2 January 2027, 02:20 UTC, programs of commit 65ef89db)
+
+[Figures](../notes/masters-r13_looks15to18.txt), points a year before cost, in the direction of the chain. *Written down before the joint book was started; both fall in the same minute, and no commit lies between them.*
+
+| Look | First less second | Error | The two groups | Word |
+|---|---|---|---|---|
+| 15 person, good signs | +0.9 | 1.2 | +1.2 and +0.3 | not shown |
+| 16 person, bad signs | **-0.9** | 1.0 | +1.6 and +2.5 | not shown |
+| 17 several persons alike | +1.6 | 0.9 | good +2.0 and +0.5; bad +3.7 and +2.1 | **hint** |
+| 18 for and against at once | -0.9 | 1.1 | | adding up not contradicted |
+
+**Understood.**
+- **The picture of one person is not there.** Who did the same good thing twice in a year says perhaps a little more, who did the same bad thing twice says less than who did it once. The two looks point against each other, and together they are zero. So the first half of the round's question, several signs of one person, has no answer of any size: a true 2 points would have been called in about half of the worlds.
+- **The board is the better place to look.** Where several persons chose alike, both sides lean the right way by the same 1.5 points. But 1.8 errors are a hint by the line, and three worthless links give a hint in 47 of 100 worlds. By the rule it is not followed.
+- **For and against at once** gives about nothing, as adding up supposes.
+- By section 17: neither link stands, so the narrow form (look 22) would stay as written. The joint book is touched by none of this.
+
+Looks used: 16 of 40.
+
+## 21. The joint book (opened once, 2 January 2027, 02:20 to 02:32 UTC, programs of commit 65ef89db)
+
+[Figures](../notes/masters-r13_joint.txt). Learning half, 77 months, all nine signs, equal weight, points a year **before cost**:
+
+| Look | | Lead | Error |
+|---|---|---|---|
+| 19 | bought over like shares | +1.4 | 0.8 |
+| 20 | sold behind like shares | +2.3 | 0.9 |
+| 21 | both sides | +3.6 | 0.9 |
+| **37** | **headline: both, freed of market and swing** | **+4.4** | **1.1** |
+| 29 | the same scores dealt by lot, 200 times | +0.5, highest +3.2 | scatter 1.0 |
+| 26 | price alone, its own yardstick | **+5.6** | 2.3 |
+| 38 | joint book, the same yardstick | +3.2 | 1.0 |
+
+Headline above zero in 11 of 13 half years, +4.0 without the best, -0.5 and -2.3 in two of the last five. Swing 2.3% a year.
+
+**Settled word: ENDS THE ROUND.** No account: 4.4 is under 6.4, the bought side, freed, +1.5 (error 0.9) under 4.7. No "real block" either: of its three conditions two are met (four errors above zero; above all 200 deals) and the third is not. **Price alone earned more than the joint book on the same yardstick,** nearly all of it, as the recount shows, by leaning on a rising market.
+
+**The third condition compared badly, and the fault is mine.** The headline was freed of market and swing because the gap was known; the two books of this condition were set raw against raw. The price book leans 0.20 on all companies, which made 24.6 points a year: 5.0 of its 5.3 in the recount. Freed like the headline it has 1.4 (error 2.3) and the joint book 3.8 (1.0). **Cleaned alike the word would have been "real block", and the gate of three errors for the unread half would have been passed.** The pair was seen only after the word (section 22), so the word stands; no account hangs on it, 4.4 is under 6.4 either way. Nor did I say beforehand what chance does with this condition: at an error of 2.6 it was close to a coin toss.
+
+**Understood.**
+- **Read together, the nine signs hold something in these months,** and it adds up over the two sides: 3.6 points raw, where the single figures let me foretell 2 to 3. It is the same months and the same signs, so this is no second proof. Deals by lot earn +0.5 and not zero; why is open (some companies are dealt their own scores, some of it may be the kind of company).
+- **Freeing it of swing did not shrink it, as feared, but raised it by 0.8.** The book leans a little against the market (share -0.03), and the market rose by 25 points a year in these months. A careful reader takes the raw 3.6. And the book has hardly met a falling market (section 23).
+- **Money, from the raw 3.6:** less trading 2.2 on the usual line, 1.2 on the hard one; less a loan of 0.5 to 1.5 and the lost interest of 0.5 it is **0.2 to 1.2, and -0.8 to 0.2.** At T-bills of 4% it loses. **For a private account nothing is left.** *(First written from the freed 4.4, one point higher; mended after the outside reader.)*
+- Two thirds sit on the sold side, which a private account can avoid and not earn (section 19).
+
+Looks used: 23 of 40. By the head's order and section 18 the rest is not taken: the narrow form (22), **chosen and learned weights and the mean of both (23 to 25), the joint book without the best sign and without `buy` (27, 28)**, size (30), one and six months (31, 32), accounts (33 to 36). Those in bold were ordered in the direction and are left out. **The half left alone stays unread, and the third condition alone shut it.**
+
+## 22. The recount
+
+A fresh `rc-checker` built everything from the raw files with own code ([`recheck_r13.py`](../../../../../../scripts/research/center/masters/recheck_r13.py)), from a page of words without figures ([words](../notes/masters-r13_words.md)), and wrote his figures down before he opened ours ([note](../notes/masters-r13_recheck.md)).
+
+| Points a year before cost (error) | Recount, blind | Round |
+|---|---|---|
+| bought; sold; both sides | 1.7 (0.7); 2.0 (0.8); **3.7 (0.8)** | 1.4; 2.3; **3.6 (0.9)** |
+| both, freed | 4.5 (0.8; 1.0 widened as ours) | 4.4 (1.1) |
+| price alone; joint, same yardstick | 5.3 (2.3); 3.3 (1.0) | 5.6 (2.3); 3.2 (1.0) |
+| `free_sale`; `quiet`; `short_plan` | 2.6 (0.9); 2.4 (1.0); 3.2 (1.7) | 2.3; 2.4; 3.0 |
+| `buy`; `silent`; `silent_buyer`; `kept`; `gift`; `sold_early` | 1.0; 0.4; 0.9; 1.1; 0.6; -0.5 | 1.2; 0.4; 1.3; 0.8; 0.7; -1.0 |
+
+**No figure differs by more than half its error, and every word stands.** Joint series move together 0.96 blind, 0.99 with our readings.
+- **A fault of mine, confirmed as a count:** the table of daily prices kept empty cells, so 246 of 23,208 purchases (1%) were lost at companies with two symbols. Mended, `buy` is 1.0 (error 1.0) and not 1.2: still a block, by a hair. The joint book loses 0.1.
+- **A second one without weight:** `free_sale` looked at exercises filed after t, some 30 company-months of 18,000.
+- **Left open by my words:** habits also count trades filed late; the shortest option of a day decides; `sold_early` asks no 10,000 dollars; how the pots of shares are added up. His plain reading of these gives the same picture, which is the better news.
+- **A slip of his, counted as three looks:** unasked he printed the price book over the full like shares (4.4, error 2.2) and both loose-yardstick books freed of market and swing (price 1.4, error 2.3; joint 3.8, error 1.0). So price alone earned mostly by leaning on the market. That was seen after the word and changes nothing.
+
+The programs are left as they ran; `r13_signs.py` names both faults at its head. Whoever opens the unread half one day mends them first and builds the tables anew. Looks used: 26 of 40.
+
+## 23. The outside reader
+
+A fresh `rc-skeptic` without any part in the round read it ([note](../notes/masters-r13_outside_reader.md); no return opened).
+
+**His verdict, literally: "The account had a fair chance and is rightly closed; the question had half of one, because the condition that ended the round compared two uncleaned books although the headline was cleaned, and the ordered comparison without the best single sign was never run. The word stands, the unread half stays shut, and what remains is a lead of some 3.6 points before cost in the learning months, not luck of the months but unexplained, and too small for a private account: stands with these limits."**
+
+- **"Do they say more together than the best of them alone?"** was the question, and the page had no answer. Half of one can be read from saved figures: the joint book brings 1.6 points of lead for each point of swing, `free_sale` and `quiet` about 1.0 each. Whether the other eight hold anything *without* the best one was not looked at. So: **steadier together, not shown to be more.**
+- **His best attack: profit and book value are not matched.** The source of `quiet` finds its silent companies smaller, cheaper by book value and less profitable, and `quiet` is 420 of 803 sold companies. A good part of the sold side could be that. Dealing by lot does not test it. I have no answer to this.
+- **The lot was kind.** Early 2009, summer 2011, August 2015, late 2018 and March 2020 all fell to the half left alone. "Every weather is in both parts", as the program of the lot says, is wrong; that file stays as it is because the seed hangs on it.
+- **Fading likely, not shown:** first eight half years 5.2, last five 2.7, error of the gap 1.9.
+- **Pace:** first look to last took 37 minutes of a round given three days. Most plans were older than that, so no figure is bent by it, but the faulty third condition was written in this stretch and read by no skeptic.
+
+*Mended after him:* six places in sections 20 and 21, and the list of what was not taken.
+
+**What a believer would still try** (his odds): like shares matched on profit and book value too, one look in the learning half (1 in 2 that 2 points or more stay); the sold as a list of companies not to buy, above 10 million dollars a day, in a book that trades anyway (1 in 5 for a point a year); the score as one voice in a ranking learned anew each year (1 in 8 after cost); the headline once more on the unread half (2 in 3 for two errors, 1 in 60 for an account).
+
+**On the unread half** he advises: keep it shut until a frozen rule exists that somebody would use, since no answer there leads to a trade. For opening speaks that it holds the falling markets. **I agree.** My own forecast for it would be 2 to 2.5 points before cost.
+
+## 24. What the next round should do, and what a stranger must know
+
+1. **Nothing more on this as a book of its own.** 2 to 3 of 3.6 points sit on a side that must be borrowed.
+2. **If a long book of US shares stands one day:** ask the sold side as a list to avoid. First one look in the learning half with profit and book value matched (`sec_fundamentals` has both by filing day). If less than 2 points stay, the nine signs are mostly weak companies, and the idea is closed.
+3. **Before anything is opened again:** mend the two faults at the head of `r13_signs.py`, build anew, recount; compare raw with raw and freed with freed.
+4. **The unread half** (78 holding months, `r13_halves.csv`): not fresh for purchases nor for a joint score in print. It can confirm one frozen rule, once, and holds the falls of the market.
+5. **From 2023 the law changed the signs:** 90 days' wait under a new plan, gifts told within two days. `short_plan` and `gift` as written end there.
+
+**Lessons.**
+- A condition needs the same cleaning as the headline, and its chance written beside it. A skeptic should read the *last* plan, not only the first.
+- Look for the paper that already asked the question before writing the signs.
+- Equal weight beat any choice here by being tried first: the nine differed no more than luck.
+- Try every path of a program on invented returns: three faults of the joint program came out that way, none by reading.
+- Let the second person build from a page of words. He found the fault that my own invented persons could not see.
+
+**First odds against the outcome:** the signs together beat the best alone, 1 in 8: not answered (not opened). Point 9, 1 in 45: not met in the learning half.

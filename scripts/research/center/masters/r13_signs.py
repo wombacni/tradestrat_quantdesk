@@ -28,6 +28,10 @@ other_buy and sells_here fell at the counts and are kept only for them; buy_fall
 quiet           -1   nobody of the company has bought or sold for six months though somebody filed in the last twelve (company, not person)
 habit_sale       0   the two years of silent, and he sells again. No direction: if this one "works", the machine is wrong
 
+TWO FAULTS FOUND BY THE RECOUNT, left as they ran (looks 1 to 38): `prices` keeps empty cells when stacking, so 1% of purchases are lost
+at companies with two symbols (add .dropna()); the exercises that excuse a free sale are not asked whether they were on file by t.
+Mend both, build the tables anew and change the stamp before anything else is opened.
+
     python r13_signs.py check                       invented persons, one for each sign, and the traps
     python r13_signs.py build <scratch>/build       writes signs.parquet (person, company, month) there
 """

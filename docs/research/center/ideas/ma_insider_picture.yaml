@@ -19,7 +19,11 @@ data: >-
   Sums - 4 points after cost need a lead before cost of 4.7 to 5.2 long, 6.4 to 8.4 neutral at T-bills of 0.5%, 10 to 12 at 4%. The best source for the neutral form (silent sellers less silent buyers, to 2013) has 7.7 with every company alike, 3.5 by size. Forty names swing 6.0% a year against like shares, four hundred 2.1%.
   One half of the time sees a true 3 points at two errors in 80 of 100 with 400 held, 2 points in 46, and with 100 held 4 points in about half. The joint book sees 3 points in 73, its narrow form 4 points in 19. For the joint question no half is unseen, the printed US years are 2003 to 2021.
   Three notes before the first figure - odds of the lead 1 in 8 that the signs together beat the best alone, 1 in 45 for four points after cost (first 1 in 6, 1 in 35; skeptic 1 in 12, 1 in 60; head 1 in 5, 1 in 15); sources read from first to last page 9, two of them by the lead, and the main text of the joint paper; links looked at 0 of 7 with a return, one (not only price) by counts.
-status: approved
+status: tested
 decision: "Head, 2 January 2027: approved for the workshop after foundation, counts and the skeptic were checked. Look 1 alone first, by the line written before it. The half left alone and 2022 on stay closed."
-kb:
+kb: ma_insider_picture
+notes_before_first_figure:
+  first_odds: 1 in 5 and 1 in 15 (head); 1 in 8 and 1 in 45 (lead, after the skeptic; first 1 in 6 and 1 in 35); 1 in 12 and 1 in 60 (skeptic)
+  sources_read_in_full: 9 of 45
+  links_looked_at_one_by_one: 4
 date: 2027-01-02
