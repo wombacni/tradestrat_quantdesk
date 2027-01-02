@@ -140,8 +140,7 @@ $PY scripts/research/center/masters/r13_halves.py draw        then commit r13_ha
 | Looks | What | Number |
 |---|---|---|
 | 1 to 10 | each sign alone: `silent` with its control, `buy`, `kept`, `free_sale`, `sold_early`, `gift`, `silent_buyer`, `short_plan`, `quiet` | 10 |
-| 11, 12 | `kept` and `sold_early` against all who exercised | 2 |
-| 13, 14 | inside two signs: bought after a fall or not; silent with and without a named plan last year | 2 |
+| ~~11 to 14~~ | ~~`kept` and `sold_early` against all who exercised; inside `buy` and `silent`~~ left out (section 17) | 0 |
 | 15, 16 | the person: his signs of twelve months, one against two or more | 2 |
 | 17, 18 | the board: one person against several who chose alike; for and against at once | 2 |
 | 19 to 21 | **joint, all nine with equal weight, no choice by results:** bought, sold, both | 3 |
@@ -151,7 +150,8 @@ $PY scripts/research/center/masters/r13_halves.py draw        then commit r13_ha
 | 30 | joint in the less and the more traded half | 1 |
 | 31, 32 | one and six months held | 2 |
 | 33 to 36 | as an account on both cost lines: 40 and 100 names long, future sold, neutral | 4 |
-| | kept back (two of the four went into the description after look 1) | 2 |
+| 37, 38 | joint freed of swing; joint over the yardstick of the price book (section 18) | 2 |
+| | kept back (four freed by 11 to 14) | 4 |
 | | description after look 1, section 14 | 2 |
 
 **One line for all nine signs, in the sign's direction, before cost:** *pillar* 2 points a year and two errors, above zero without its best half year (`silent` also a point above its control); *block* its own cost and one error; else *not carrying*. No sign is ever turned round.
@@ -286,43 +286,36 @@ Learning half, 77 months, before cost, in the sign's direction ([figures](../not
 - **Nothing says that the two pillars are better signs than the rest.** The nine differ among themselves just as much as nine equal signs would by chance (1.02 against 1.01). To pick `free_sale` and `quiet` now would be to pick luck. This speaks for equal weights and against a choice, as the plan has it.
 - **It sits with the bad signs,** against most sources: they call sales empty and found no lag of sold shares in the US. Ours are narrower (a fifth of his holding, out of plan, habit and tax). And it is the side that costs a loan.
 - **The money is not there.** Mean good side 0.8 and mean bad side 1.5 make 2.3 points before cost; the neutral form needs 6.4 to 7.4, the long one 4.7. Adding up would have to treble it.
-- *What could still pose as the effect:* like shares swing a little less than the cases of nearly every sign (`quiet` 0.56 against 0.51 of a place) and are a little larger (0.42 against 0.39). By arithmetic the gap in swing would need a slope of some 48 points a year from the calmest to the wildest share to make 2.4; a slope of 10 makes half a point. So it can colour the figure and not make it. It should be taken off once, on the joint book (one of the two looks kept back; my proposal, not in the plan below).
+- *What could still pose as the effect:* like shares swing a little less than the cases of nearly every sign (`quiet` 0.56 against 0.51 of a place) and are a little larger (0.42 against 0.39). By arithmetic the gap in swing would need a slope of some 48 points a year from the calmest to the wildest share to make 2.4; a slope of 10 makes half a point. So it can colour the figure and not make it. It is taken off on the joint book (section 18).
 - `quiet` and `free_sale` hardly ever stand at the same company at once (a third as often as chance), and their monthly leads are linked by less than 0.25. So they are not one thing seen twice.
 
 Looks used: 12 of 40. By section 15: a pillar, so looks 11 to 18 come next.
 
-## 17. Plan for looks 11 to 18: what makes a sign say more? (no return read)
+## 17. Plan for looks 15 to 18: one person or the board? (no return read)
 
-[`r13_looks11to18.py`](../../../../../../scripts/research/center/masters/r13_looks11to18.py), one run behind one commit. Signs, directions, fill, book, learning half and error as before; each look is **one** number, plus meaning "as the chain says". Like shares as before, in 11 and 12 taken among other exercisers only.
+**Looks 11 to 14 are left out (head).** They set a part of a sign against another part (`kept` and `sold_early` against other exercisers, `buy` after a fall, `silent` without a plan) and would have seen a true 2 points in only 9 to 28 of 100 worlds; hints are not followed, so they could have decided nothing. They were never run, and their program is deleted.
 
-| Look | Link | First group less second | Positions |
+[`r13_looks15to18.py`](../../../../../../scripts/research/center/masters/r13_looks15to18.py), one run behind one commit. Signs, directions, like shares, fill, three months in thirds, learning half and error as before; each look is **one** number, plus meaning "as the chain says". Before cost.
+
+| Look | First group less second | Positions |
+|---|---|---|
+| 15 | a new good sign of somebody whose twelve months add up to two or more, less exactly one | 415, 488 |
+| 16 | the same for the bad signs | 258, 447 |
+| 17 | two or more persons the same way in three months and nobody the other, less one alone; mean of good and bad side | 333, 358; 222, 280 |
+| 18 | companies with one person for and another against, over like shares without any sign; **no direction** | 420 |
+
+`quiet` belongs to no person and is in none of them. Invented persons check the sums.
+
+**Line for 15 to 17:** a link *stands* at 1 point a year and two errors; *hint* at one error; else *not shown*. **18:** the rule of adding up is *in doubt* if the figure lies two errors from zero.
+
+| [150 invented worlds](../notes/masters-r13_looks15to18_before.txt), "stands" in 100 | 15 | 16 | 17 |
 |---|---|---|---|
-| 11 | c | `kept` over other exercisers | 104 |
-| 12 | c | `sold_early` behind other exercisers | 120 |
-| 13 | c | `buy` after a fall of 20% in half a year, less bought otherwise | 60, 335 |
-| 14 | b | `silent` with no plan named in the two sales of the habit, less with one | 224, 265 |
-| 15 | person | a new good sign of somebody whose twelve months add up to two or more, less exactly one | 415, 488 |
-| 16 | person | the same for the bad signs | 258, 447 |
-| 17 | d | two or more persons the same way in three months and nobody the other, less one alone; mean of good and bad side | 333, 358; 222, 280 |
-| 18 | sum | companies with one person for and another against, over like shares without any sign; **no direction** | 420 |
+| error, points | 1.0 | 1.1 | 0.9 |
+| no difference | 3 | 3 | 1 |
+| true 2 points | 54 | 43 | 67 |
+| true 4 points | 96 | 91 | 99 |
 
-`quiet` belongs to no person and is in none of 15 to 18. Invented persons check the sums.
-
-**Line for 11 to 17:** a link *stands* at 1 point a year and two errors; *hint* at one error; else *not shown*. **18:** the rule of adding up is *in doubt* if the figure lies two errors from zero.
-
-**What these looks can see** ([trial](../notes/masters-r13_looks11to18_before.txt), 150 invented worlds; "stands" in 100):
-
-| Look | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
-|---|---|---|---|---|---|---|---|
-| error, points | 1.5 | 1.7 | 2.6 | 1.5 | 1.0 | 1.1 | 0.9 |
-| no difference | 1 | 2 | 2 | 0 | 3 | 3 | 1 |
-| true 2 points | 21 | 18 | 9 | 28 | 54 | 43 | 67 |
-| true 4 points | 65 | 63 | 29 | 73 | 96 | 91 | 99 |
-
-- **Seven worthless links: one "stands" in 10 of 100 worlds, one hint or better in 71.** Hints are not followed.
-- **Said openly: 11 to 14 are weak looks.** If a whole sign is worth one point, a difference inside it will hardly be four. They can find a large error of thought, not a fine one. 15 to 17 are the question of the round, and 17 is the best look of all. If the head wants to save four looks, 11 to 14 are the ones to leave out.
-
-**What follows, settled now:**
+Three worthless links: one "stands" in 7 of 100 worlds, a hint or better in 47.
 
 | Result | Then |
 |---|---|
@@ -330,4 +323,54 @@ Looks used: 12 of 40. By section 15: a pillar, so looks 11 to 18 come next.
 | 17 does not stand, 15 and 16 both do | look 22 asks for a person whose twelve months add up to two |
 | neither | look 22 stays as written |
 | 18 in doubt | written beside the joint book; its rule is not changed |
-| anything | looks 19 to 21 come next, all nine signs, equal weight, unchanged, with the two hard comparisons (past year and last month alone; the same scores dealt by lot) in the same run. No sign is dropped, turned round or weighted by these figures |
+
+**Nothing here can change the joint book of section 18.**
+
+## 18. Plan for the joint book: looks 19 to 21, 26, 29, 37, 38 (no return read)
+
+[`r13_joint.py`](../../../../../../scripts/research/center/masters/r13_joint.py), one run behind one commit, seven looks. All nine signs, equal weight, score and sides as written before the lot (section 10); learning half, lag 1, **every line before cost**.
+
+| Look | What |
+|---|---|
+| 19, 20, 21 | lead of the bought; how far the sold fall behind; both together |
+| **37** | **both together, freed of swing: the headline** |
+| 26 | the same machine on **price alone**: as many companies with the same weights, bought the winners of the past year that fell last month, sold the other way round |
+| 38 | the joint book over the yardstick of look 26 |
+| 29 | the same scores **dealt by lot** among like companies, 200 deals |
+
+*Beside it, no looks:* headline by half year, turnover, trading cost of both lines taken off.
+
+**How the swing is taken off, and why so.** The monthly lead is freed of its own share in two moves: the mean of all companies above the line, and the wildest fifth less the calmest fifth of them. Not by closer matching, because what is feared is that the cases *move* more, and matching only evens out their *place*; and because book and like shares stay the same, so raw and freed stand side by side. The price is an error a little wider, and that is reckoned in. [Tried](../notes/masters-r13_joint_before.txt) on 150 invented worlds in which wild shares trail calm ones by 20 points a year and no sign is worth anything: the bought side shows -0.4 raw, -0.1 freed; both sides 0.0 and -0.1, because the gap is nearly the same on both.
+
+**Why looks 26 and 38 need another yardstick.** Like shares are matched on past year and last month, so a book chosen by these shows nothing over them by construction. Both stand here over like shares of the same industry, dollars traded and swing only.
+
+**Dealing by lot.** Each year one company's twelve months of scores go to another of the same industry, size half and swing half that was above the line as long. The dealt book is as large as the true one (20 and 31% of companies bought and sold against 21 and 33) and changes as often. *My first way, whole lives of scores, gave books of little more than half the size and was thrown out after a trial on invented returns.*
+
+**The book as it comes out:** 498 companies bought, 826 sold in the middle month (fewest 284, 635); a third of the bought and 27% of the sold side traded a month; cost of both sides **1.4 points a year usual, 2.4 hard**.
+
+### (a) The headline
+Both sides together, freed of swing. Not the bought side, because most of what we saw sits with the bad signs; and not the raw figure, because the gap in swing is known.
+
+### (b) What ends the round
+
+| Settled word | When |
+|---|---|
+| **ACCOUNT POSSIBLE** | headline at 6.4 points a year or the bought side, freed, at 4.7 |
+| **REAL BLOCK** | no account, but the headline stands two errors above zero, above 95 of 100 deals by lot, and the joint book leads price alone on the same yardstick |
+| **ENDS THE ROUND** | everything else. The half left alone stays unread |
+
+*Foretold from the single figures:* bought about 0.8, sold about 1.9, together 2 to 3 points, error about 1. So an account is not expected (a true 3 never showed 6.4 in 150 worlds), and "real block" is about an even chance. **Since these are the same months and the same signs, a headline of two and a half errors is no second proof:** it only says that adding up keeps what the nine had.
+
+### Is a real block worth the half left alone? My advice
+| Chance in 100 on the 78 unread months, error 0.9 to 1.1 | true 1 | 1.5 | 2 | 2.5 | 3 |
+|---|---|---|---|---|---|
+| two errors above zero | 14 to 19 | 26 to 37 | 43 to 59 | 61 to 78 | 77 to 91 |
+| *and* more for each point of swing than the best single sign | 9 to 13 | 20 to 31 | 37 to 55 | 57 to 76 | 74 to 90 |
+
+- What the learning half shows is as a rule too high, by a third at a fair guess. **So open the unread half only if the headline stands at least three errors above zero:** then two thirds of it still has an even chance to be seen. At two to three errors the chance is 20 to 45 in 100, a miss would prove nothing, and the half would be spent.
+- What a real block is good for: not for a book of its own (section 19). Good for a list of companies *not* to buy, or a tilt, in a book that trades anyway and pays the cost for other reasons. 2 points on the sold side are worth something there only as far as such a book would have held these companies.
+- If it is opened: one look, the headline, line two errors, with the second question ("more than the best single sign") beside it, and a word written for the miss. 2022 and later stay closed in any case.
+
+## 19. What of the bad side can be had? (counts and arithmetic, no return)
+
+Sold short only among companies above 10 million dollars a day: **455 of 803 companies a month, 58% of the money of the sold side** (above 50 million 193, 25%). `quiet`, which carries most of the count, keeps 44%, `free_sale` 71%. Trading costs 0.4 points a year there, 0.5 on the hard line. If the sold fell behind by 1.9 points a year there as everywhere, which nobody has looked at and the sources doubt, then 1.9 less 0.4 for trading and 0.5 to 1.5 for the loan leaves **1.0 down to nothing**; the lost interest takes another 0.5 at the T-bills of 2009 to 2021 and 4 at today's. **So no private account earns this side by selling short; it can only avoid it.**

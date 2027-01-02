@@ -1,13 +1,9 @@
 # ruff: noqa: E501
-"""Round masters-r13, looks 11 to 18: what makes a sign say more? Learning half, three months held in thirds, before cost, lag 1.
+"""Round masters-r13, looks 15 to 18: what makes a sign say more, one person or the board? Learning half, three months held in thirds, before cost, lag 1.
 
 Signs, directions, fill and book are those fixed before the lot. Each look is ONE number: the lead of a first group less the lead of a
 second, each over its own like shares, counted so that plus means "as the chain says".
 
-11 kept        the companies of `kept` against twenty of the same industry where an officer exercised too, but did not keep all
-12 sold_early  the same for `sold_early` (how far it falls behind other exercisers)
-13 buy         bought after a fall of 20% in half a year, less bought otherwise: a choice against one's comfort says more
-14 silent      no plan named in the two sales that made the habit, less a plan named: an ended plan is no choice
 15 person, +   a new good sign of somebody whose twelve months add up to two or more, less exactly one (good less bad sign-months)
 16 person, -   the same for bad signs
 17 board       a new sign where two or more persons chose the same way in three months and nobody the other, less one person alone;
@@ -15,19 +11,18 @@ second, each over its own like shares, counted so that plus means "as the chain 
 18 for and     companies where in three months one person shows a good sign and another a bad one, over like shares without any
    against     sign. Adding up signs is right if this is near zero. It has no direction
 
-`quiet` belongs to no person and is in none of 15 to 18.
+`quiet` belongs to no person and is in none of them. Looks 11 to 14 were planned and are left out: they could not see a true 2 points.
 
-LINE for 11 to 17: a link STANDS at 1 point a year and two errors, is a HINT at one error, else NOT SHOWN. 18: the sum rule is IN DOUBT
+LINE for 15 to 17: a link STANDS at 1 point a year and two errors, is a HINT at one error, else NOT SHOWN. 18: the sum rule is IN DOUBT
 if it lies two errors from zero.
 
-    python r13_looks11to18.py check                          invented persons for the sums of 15 to 18
-    python r13_looks11to18.py count <scratch>/build          cases; no return
-    python r13_looks11to18.py trial <scratch>/build          invented returns: what difference can be seen
-    python r13_looks11to18.py run <scratch>/build <commit>   once, all eight
+    python r13_looks15to18.py check                          invented persons for the sums of 15 to 18
+    python r13_looks15to18.py count <scratch>/build          cases; no return
+    python r13_looks15to18.py trial <scratch>/build          invented returns: what difference can be seen
+    python r13_looks15to18.py run <scratch>/build <commit>   once, all four
 """
 from __future__ import annotations
 
-import hashlib
 import sys
 from pathlib import Path
 
@@ -42,15 +37,8 @@ import r13_looks3to10 as E  # noqa: E402
 import r13_signs as S  # noqa: E402
 
 BAD = [k for k in S.BAD if k != "quiet"]
-FORMS = "4dd4afab"                      # stamp of the table of forms at the commit
-FILES = [*E.FILES, "r13_looks11to18.py"]
-NAME = {11: "kept, over other exercisers", 12: "sold_early, over other exercisers", 13: "buy: after a fall less otherwise", 14: "silent: no plan less a plan",
-        15: "person, good: two and more less one", 16: "person, bad: two and more less one", 17: "board: several less one", 18: "for and against at once"}
-
-
-def stamp(out: Path) -> str:
-    x = pd.read_parquet(out / "forms.parquet")
-    return hashlib.sha256(pd.util.hash_pandas_object(x, index=False).to_numpy().tobytes()).hexdigest()[:8]
+FILES = [*E.FILES, "r13_looks15to18.py"]
+NAME = {15: "person, good: two and more less one", 16: "person, bad: two and more less one", 17: "board: several less one", 18: "for and against at once"}
 
 
 def key(x: pd.DataFrame) -> pd.MultiIndex:
@@ -82,30 +70,12 @@ def board(signs: pd.DataFrame, side: int) -> tuple[pd.MultiIndex, pd.MultiIndex,
     return n.index[(this >= 2) & (other == 0)], n.index[(this == 1) & (other == 0)], n.index[(this > 0) & (other > 0)]
 
 
-def groups(out: Path, g: pd.DataFrame, s: pd.DataFrame) -> dict[int, list[tuple[int, dict, dict | None]]]:
+def groups(g: pd.DataFrame, s: pd.DataFrame) -> dict[int, list[tuple[int, dict, dict | None]]]:
     """Per look: parts of (sign of the lead, pairs of the first group, pairs of the second)."""
-    f, c = pd.read_parquet(out / "forms.parquet"), pd.read_parquet(out / "days.parquet")
-    b = pd.bdate_range("2006-01-03", "2008-12-31")
-    old = pd.DataFrame({"t": pd.Series(b, index=b).groupby(b.year * 12 + b.month - 1).nth(2).to_numpy()})
-    c = pd.concat([old.assign(m=S.month(old.t)), c[["m", "t"]]], ignore_index=True)
-    i = pd.MultiIndex.from_frame(g[g.full][["cik", "m"]])
-    e = S.exercises(f, c)
-    did = key(spread(e[(e.left > 365) & e.m.isin(g.m)], L.HOLD))
-
     def over(cases: pd.MultiIndex, carry: pd.MultiIndex) -> dict:
         return L.like(g, cases, carry)
 
     res = {}
-    for n, k, way in ((11, "kept", 1), (12, "sold_early", -1)):
-        res[n] = [(way, over(L.state(s, k, 1), i.difference(did).union(L.state(s, k))), None)]
-    fall, buy = L.state(s, "buy_fall", 1), L.state(s, "buy", 1)
-    res[13] = [(1, over(fall, L.state(s, "buy")), over(buy.difference(fall), L.state(s, "buy")))]
-    t = f[~f.is_derivative & (f.transaction_code == "S")].assign(k=S.month(f.when))
-    plan = t.groupby(["person", "cik", "k"]).plan.max()
-    x = s[s.sign == "silent"]
-    named = np.any([plan.reindex(pd.MultiIndex.from_arrays([x.person, x.cik, x.m - 1 - back])).eq(True).to_numpy() for back in (12, 24)], axis=0)
-    with_, without = key(x[named]), key(x[~named])
-    res[14] = [(1, over(without.difference(with_), L.state(s, "silent")), over(with_.difference(without), L.state(s, "silent")))]
     both = []
     for n, side, kinds in ((15, 1, S.GOOD), (16, -1, BAD)):
         two, one = person(s, side)
@@ -155,19 +125,19 @@ def main() -> None:
         return check()
     out = Path(sys.argv[2])
     g, s = pd.read_parquet(out / "ground.parquet"), pd.read_parquet(out / "signs.parquet")
-    if K.stamp(out) != K.TABLES or stamp(out) != FORMS:
-        raise SystemExit(f"the tables are not those of the plan: forms {stamp(out)}")
+    if K.stamp(out) != K.TABLES:
+        raise SystemExit("the tables are not those of the plan")
     months = H.months("learning")
     here = Path(__file__).resolve().parent
-    done = out / "looks11to18.parquet"
+    done = out / "looks15to18.parquet"
     if what == "run":
         if len(sys.argv) < 4 or not all(H.committed(sys.argv[3], here / f) for f in FILES):
             raise SystemExit("run <build> <commit that holds all programs and the lot>")
         if done.exists():
-            raise SystemExit("looks 11 to 18 have been taken")
+            raise SystemExit("looks 15 to 18 have been taken")
     elif what not in ("count", "trial"):
         raise SystemExit("check, count, trial or run")
-    w = groups(out, g, s)
+    w = groups(g, s)
     if what == "count":
         for n, parts in w.items():
             for way, a, b in parts:
@@ -197,12 +167,12 @@ def main() -> None:
         t["true 0: hint"] = (100 * (d[d.true == 0].word == "HINT").groupby(d.look).mean()).round(0).astype(int)
         print("150 invented worlds, in 100 (18: how often the sum rule would be doubted)\n" + t.to_string())
         o = d[(d.true == 0) & (d.look < 18)].groupby("world").word.agg(list)
-        print("looks 11 to 17 all worthless: at least one link 'stands' in", round(100 * o.map(lambda x: "STANDS" in x).mean()), "of 100 worlds, at least one hint or better in", round(100 * o.map(lambda x: any(i != "NOT SHOWN" for i in x)).mean()))
+        print("looks 15 to 17 all worthless: at least one link 'stands' in", round(100 * o.map(lambda x: "STANDS" in x).mean()), "of 100 worlds, at least one hint or better in", round(100 * o.map(lambda x: any(i != "NOT SHOWN" for i in x)).mean()))
         return
     ret = H.returns(out, "learning")
     res = {n: number(parts, ret) for n, parts in w.items()}
     pd.concat(res).to_frame("lead").to_parquet(done)
-    print("LOOKS 11 TO 18. Learning half, three months held, before cost; programs of commit", sys.argv[3])
+    print("LOOKS 15 TO 18. Learning half, three months held, before cost; programs of commit", sys.argv[3])
     for n, x in res.items():
         side = ", ".join(f"{1200 * way * L.book(a, ret).lead.mean():+.1f}" + ("" if b is None else f" and {1200 * way * L.book(b, ret).lead.mean():+.1f}") for way, a, b in w[n])
         half = x.groupby(x.index // 6).mean()

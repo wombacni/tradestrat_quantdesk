@@ -1,0 +1,43 @@
+bought: companies in the middle month 498, fewest 284; traded a month 33% of the side; cost a year 0.76 usual, 1.30 hard
+sold: companies in the middle month 826, fewest 635; traded a month 27% of the side; cost a year 0.63 usual, 1.08 hard
+both sides: cost a year 1.39 usual, 2.38 hard
+how the price book cuts across the joint book (rows: joint sold, zero, bought; columns: price sold, zero, bought)
+col_0    -1     0     1
+row_0                  
+-1     0.31  0.46  0.23
+ 0     0.32  0.46  0.21
+ 1     0.37  0.44  0.19
+
+THE SOLD SIDE, who can be sold short
+   above 1m dollars a day: 803 companies a month, 100% of the money of the sold side
+   above 10m dollars a day: 455 companies a month, 58% of the money of the sold side
+   above 50m dollars a day: 193 companies a month, 25% of the money of the sold side
+   free_sale      232 sold companies a month, above 10m dollars a day 71%
+   sold_early      90 sold companies a month, above 10m dollars a day 74%
+   silent_buyer    41 sold companies a month, above 10m dollars a day 46%
+   gift            76 sold companies a month, above 10m dollars a day 80%
+   short_plan      86 sold companies a month, above 10m dollars a day 68%
+   quiet          420 sold companies a month, above 10m dollars a day 44%
+   only those above 10m: cost a year 0.44 usual, 0.53 hard
+
+150 invented worlds without any lead, wild shares 20 points a year behind calm ones
+mean   {'bought': -0.36, 'sold': 0.33, 'both': -0.03, 'error both': 0.79, 'freed': -0.09, 'error freed': 0.83, 'bought freed': -0.13, 'error bought freed': 0.79} 
+scatter {'bought': 0.92, 'sold': 0.85, 'both': 0.75, 'error both': 0.09, 'freed': 0.79, 'error freed': 0.1, 'bought freed': 0.77, 'error bought freed': 0.1}
+   true 0: two errors above zero in 1 of 100, headline at 6.4 or more in 0
+   true 1: two errors above zero in 15 of 100, headline at 6.4 or more in 0
+   true 2: two errors above zero in 67 of 100, headline at 6.4 or more in 0
+   true 3: two errors above zero in 91 of 100, headline at 6.4 or more in 0
+   true 4: two errors above zero in 99 of 100, headline at 6.4 or more in 0
+   true 6.4: two errors above zero in 100 of 100, headline at 6.4 or more in 49
+
+THE DEALING BY LOT, 40 deals in one invented world; then the chance of the unread half by true lead and error (200,000 draws, link 0.6 between joint book and best single sign)
+seconds a deal 3.264666050672531
+true shares bought, sold 0.214 0.33 dealt [0.202 0.306 0.364]
+score changes a month: true 0.286 dealt 0.307
+lots mean 0.1973040822680585 scatter 0.7725662175396449 the true scores in this invented world 1.1095590189669093 error 0.8005484112551997
+1 0.9 two errors 19 and above the best single (true 1.2, error 0.95) 13 | 1 1.1 two errors 14 and above the best single (true 1.2, error 0.95) 9 | 
+1.5 0.9 two errors 37 and above the best single (true 1.2, error 0.95) 31 | 1.5 1.1 two errors 26 and above the best single (true 1.2, error 0.95) 20 | 
+2 0.9 two errors 59 and above the best single (true 1.2, error 0.95) 55 | 2 1.1 two errors 43 and above the best single (true 1.2, error 0.95) 37 | 
+2.5 0.9 two errors 78 and above the best single (true 1.2, error 0.95) 76 | 2.5 1.1 two errors 61 and above the best single (true 1.2, error 0.95) 57 | 
+3 0.9 two errors 91 and above the best single (true 1.2, error 0.95) 90 | 3 1.1 two errors 77 and above the best single (true 1.2, error 0.95) 74 | 
+4 0.9 two errors 99 and above the best single (true 1.2, error 0.95) 99 | 4 1.1 two errors 95 and above the best single (true 1.2, error 0.95) 95 | 
