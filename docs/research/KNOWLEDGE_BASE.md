@@ -26,11 +26,11 @@ Where two files give different figures, the corrected record of 22 Dec 2026 is u
 | VIX overlay tests on existing strategies | 18 | 0 |
 | Pre-registered ideas, December programme | 13 | 1 |
 | Pre-registered follow-up tests | 106 | 4 |
-| Exploratory checks of the audit and the review (hypotheses, not findings) | 79 | n/a |
+| Exploratory checks of the audit and the review (hypotheses, not findings) | 80 | n/a |
 | Research lines at the evidence stage (no backtest) | 7 | n/a |
 | Early strategies removed without a record | 4 | n/a |
 | Ideas from the literature, never tested | 92 | n/a |
-| **All entries** | **350** | **5** |
+| **All entries** | **351** | **5** |
 <!-- /KB -->
 
 **Passed** means worth a live paper trade (owner's decision of 29 December 2026, `next-level/PROTOCOL.md`, amendment
@@ -426,7 +426,7 @@ Counts:
 | Swing, breakout and pullback setups | 6 | 3 | 2 |  |  | 1 | 12 |
 | Sector-relative stock rules | 5 | 4 |  |  |  |  | 9 |
 | Opening range breakout (intraday) | 3 | 1 | 1 |  |  |  | 5 |
-| Sessions: overnight, last half hour, intraday momentum |  | 6 | 9 |  | 5 |  | 20 |
+| Sessions: overnight, last half hour, intraday momentum |  | 6 | 10 |  | 5 |  | 21 |
 | Calendar and flow effects |  | 8 | 13 |  | 13 |  | 34 |
 | VIX timing rules and overlays | 21 |  |  |  |  |  | 21 |
 | Volatility premium (option selling, VIX roll) |  | 1 | 7 |  | 8 |  | 16 |
@@ -617,6 +617,7 @@ Considered and never tested: Short-term composite, factor momentum, industry-rel
 | `ef_halt_reopen` | Count: how often does the exchange pause a falling share for five minutes, and could a ru… | exploratory | 49.00 days with a pause after a fall, 2016 to 2021 without February to April 2020 (101 pauses; 300 on 100 days were asked for) | Not decidable in large and middle-sized shares, now or with the later years. Closed before any return. | the sample cannot decide |
 | `mo_minutes_ground` | The dollar's day by the minute: do the hours around reference rates and interest booking… | exploratory | 1.40 [0.20, 2.60] best of six legs, basket of four in 2014, 2016, 2018, 2021, bp a day before cost (range 95%); cost 1.0 | Dropped as a strategy of its own: the one leg left brings about 2% a year. It went into mo_day_timetable, hel… | costs take it |
 | `mo_day_timetable` | A timetable of fixed hours: share indices abroad sold by day, euro and franc sold before… | pre-registered test | -4.90 [-16.00, 6.20] return above three-month bills after cost in the read, % a year (range 95%, from the swing of 12.7% over five years) | AGAINST by the frozen plan; Tier C. The timetable is closed on 2001 to 2021, also in smaller bundles. Of its… | no edge before costs |
+| `ef_large_day_kind` | After a large day in a currency, an index abroad or oil: does the way the day was made te… | exploratory | 0.06 [-0.03, 0.15] move turned round by the next evening, all large days, in usual days of the market (range 95%); a large day is 2.7 of them; before cost | Ended by its own line at the third look. The joint guess of six borrowed directions is closed. Whether the ma… | no edge before costs |
 
 Considered and never tested: Overnight versus intraday part of the reversal (overnight drift) (`idea_a2`: reject); Trade the last 30 minutes in the direction of the day (`idea_t15`: reject); End-of-day momentum from hedging and leveraged-ETF rebalancing flows (`idea_w2_11`: reject); Buy at the close, sell at the open (index ETFs, or a stock long-short) (`idea_t16`: reject); Day-end reversal, closing-order imbalance, last half hour (`idea_a6`: reject).
 

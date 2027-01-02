@@ -1,0 +1,52 @@
+id: ef_large_day_kind
+title: 'After a large day in a currency, an index abroad or oil: does the way the day was made tell whether it comes back or goes on?'
+family: sessions
+group: exploratory
+status: exploratory
+asset_class: currencies (euro, franc, Australian and Canadian dollar against the US dollar), share index contracts of Japan, Australia and the euro area, Brent oil
+horizon: one night to three days
+period: learning years drawn by lot, 2004, 07, 09, 11, 13, 14, 16, 18, 21 (indices and oil from 2011)
+tested_on: '2027-01-02'
+idea: >-
+  After a day more than twice as large as usual, stand against it if its minutes speak of hurried trades (one burst, a late move, apart from its group, along a strong trend, times of fear), go with it if they speak of news (a scheduled release). In at 15:50 New York, out the next evening. Six traces, equal weight, judged as a set.
+idea_source: Head's direction; Caporale and Plastun 2021 (two papers), Osler 2002, and 37 further sources. No source measures one of the traces at this horizon in these markets
+reason: Forced trades push further than the news and come back, news stays. Who has to get out that day pays. The wall is weak, others only dislike holding a falling market over night.
+data: ext/mo_minutes_ground and ext/ef_fx_minutes (one-minute bid bars of HistData.com, origin of the quotes unknown), ext/calendars (release hours), ext/cboe_indices (fear index)
+data_read:
+- eight markets, learning years 2004 to 2021 | 1,429 large days on 808 dates | four counted figures in three looks
+- bar times of the closed years | 2005 to 2020 | counts only, no price
+locked_read: none; the closed years 2005 to 2020 and 2022 on were not opened for this question
+benchmark: zero; 1,000 worthless sets of traces on the same days
+headline:
+  metric: move turned round by the next evening, all large days, in usual days of the market (range 95%); a large day is 2.7 of them; before cost
+  value: 0.058
+  lo: -0.034
+  hi: 0.150
+plain: >-
+  After unusually large days in currencies, foreign share indices and oil, prices taken together neither clearly came back nor went on. Six signs of how the day was made did not visibly help to tell which.
+result: >-
+  Next evening +0.058 usual days back (error 0.047, 798 dates), next morning +0.009 (0.028), third evening -0.007 (0.073): nothing shown. In per cent of the large move by the next evening from 1.3 on to 5.7 back.
+  The six traces as a set above 86.9 of 100 worthless sets (84.1 in the blind recount, another lot); 90 was the least asked for. Going with every large day is ruled out at any size that pays; a come-back of 4.6%, needed for 4 points a year, is unlikely and not excluded. Money was not computed, the joint rule not run.
+verdict: >-
+  Ended by its own line at the third look. The joint guess of six borrowed directions is closed. Whether the making of a day matters at all is not settled: wrong directions would cancel in the sum, and two true traces of six are not excluded. Exploratory, no tier.
+failure_class: no_gross_edge
+trials: 4
+reopen_if: >-
+  Not with these traces on these years. The closed years open once, for one frozen rule with signs fixed elsewhere that sees half its size in 80 of 100 worlds and pays after cost at that size. Nearest honest question: the currency paper as printed on years after its sample, the spread at 17:00 New York counted first.
+notes: >-
+  Results by market group and by single trace were worked out in memory by the program, written nowhere and seen by nobody; they are kept unread on purpose. The sizes of Caporale and Plastun fit these days badly in the mixture of markets; that is no replication, since the days are milder, the hour of entry differs and groups are mixed.
+  Cost after a wild day could be measured in the yen only, on 18 days, about a tenth above usual, not shown. A case costs 1.5 bp in currencies, 5.0 in oil, 6.8 in indices at night, 1.6 to 3.4% of the large move.
+sources:
+- docs/research/center/departments/events_flow/rounds/events_flow-r13.md
+- docs/research/center/departments/events_flow/notes/events_flow-r13_look1.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r13_look2.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r13_look3.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r13_sums.txt
+- docs/research/center/departments/events_flow/notes/events_flow-r13_sources.md
+- docs/research/center/departments/events_flow/notes/events_flow-r13_skeptic_design.md
+- docs/research/center/departments/events_flow/notes/events_flow-r13_recheck.md
+- docs/research/center/departments/events_flow/notes/events_flow-r13_outside_reader.md
+links:
+  code: scripts/research/center/events_flow/r13_looks.py
+  config: config/research/ef_large_day_kind.yaml
+  result: docs/research/center/departments/events_flow/rounds/events_flow-r13.md

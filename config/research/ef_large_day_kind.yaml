@@ -1,0 +1,38 @@
+# events_flow-r13: what kind of large day was it? Settings of the traces, the looks and the lines.
+# Written before any return after a large day was read. Bounds were set on counts only (notes/events_flow-r13_counts.txt).
+day:
+  evening: "15:40"     # New York; decision
+  fill: "15:50"        # New York; ten minutes later
+  large: 2.0           # times the market's own mean move of a day
+  usual_days: 60
+  usual_least: 40
+traces:
+  burst: 0.4           # share of the day's move in its best half hour
+  news: 0.25           # share of the move in the hour after a scheduled release
+  late: 0.15           # share of the move after 12:30 New York (share of the clock 0.13)
+  alone: 0.5           # relatives' move as a share of the own one, in usual days; two relatives at least
+  with: 1.4            # strength of the last 20 days in spreads of a random walk, above which trends turned in the source
+exits:                 # New York, business days later
+  morning: ["03:00", 1]
+  evening: ["15:50", 1]   # the headline
+  third: ["15:50", 3]
+headline: evening
+joint:                 # sum of the six words
+  against: 1           # at this and above: stand against the day
+  along: -3            # at this and below: go with it; between: no trade (balanced on counts after the skeptic)
+cost:                  # bp of the traded sum, a round trip and one night
+  after_wild_day: 1.25 # times the usual round trip; measured about 1.1 in USDJPY
+  hard: 2.0            # the hard line
+  evening_factor: [indices]   # times thin_hours_factor as well: 15:50 New York is night in Tokyo, Sydney and Frankfurt
+  nights_a_trade: 1.45 # calendar days for each trading day
+lines:                 # looks 3 and 4, then the check
+  set: 0.95
+  hint: 0.90
+  a_year: 4.0
+  ratio: 0.7
+  groups: 2
+worlds: 1000
+names:
+  currencies: [EURUSD, USDCHF, AUDUSD, USDCAD]
+  indices: [JPXJPY, AUXAUD, ETXEUR]
+  oil: [BCOUSD]

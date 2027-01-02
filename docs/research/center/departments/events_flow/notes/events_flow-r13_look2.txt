@@ -1,0 +1,4 @@
+events_flow-r13, look 2, learning half, programs of commit 05d4b5b20b3265c9ed556ea3bd2663e3ca0ae782
+1429 large days on 808 dates
+ALL LARGE DAYS, fill to morning: +0.009 usual days (error 0.028, +0.3 errors, 782 dates): NOTHING SHOWN
+ALL LARGE DAYS, fill to third: -0.007 usual days (error 0.073, -0.1 errors, 789 dates): NOTHING SHOWN
