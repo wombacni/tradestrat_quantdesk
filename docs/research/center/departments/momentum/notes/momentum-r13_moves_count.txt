@@ -1,0 +1,22 @@
+
+== weekend gap, learning years; 'usual' = mean move of a day in the 60 days before
+large currencies  4 names, 11 years, usual day 44 bp, middle move 7.1 bp; over 0.5: 19 a year on 11 dates, middle size 35 bp; over 1: 4 a year on 3 dates, middle size 52 bp; over 2: 1 a year on 1 dates, middle size 98 bp; over 3: 0 a year on 0 dates, middle size 114 bp; over 4: none
+  left out: USDMXN ValueError
+  left out: USDSEK ValueError
+  left out: USDPLN ValueError
+  left out: USDHUF ValueError
+  left out: USDSGD ValueError
+small currencies  1 names, 6 years, usual day 57 bp, middle move 10.1 bp; over 0.5: 6 a year on 6 dates, middle size 48 bp; over 1: 2 a year on 2 dates, middle size 109 bp; over 2: 1 a year on 1 dates, middle size 197 bp; over 3: 1 a year on 1 dates, middle size 210 bp; over 4: 0 a year on 0 dates, middle size 979 bp
+indices abroad    2 names, 6 years, usual day 101 bp, middle move 22.1 bp; over 0.5: 15 a year on 13 dates, middle size 73 bp; over 1: 4 a year on 3 dates, middle size 126 bp; over 2: 0 a year on 0 dates, middle size 172 bp; over 3: 0 a year on 0 dates, middle size 172 bp; over 4: none
+oil               1 names, 2 years, usual day 165 bp, middle move 30.5 bp; over 0.5: 6 a year on 6 dates, middle size 196 bp; over 1: 4 a year on 4 dates, middle size 226 bp; over 2: 1 a year on 1 dates, middle size 533 bp; over 3: none; over 4: none
+
+== day's move, learning years; 'usual' = mean move of a day in the 60 days before
+large currencies  4 names, 11 years, usual day 44 bp, middle move 34.4 bp; over 0.5: 570 a year on 218 dates, middle size 53 bp; over 1: 344 a year on 164 dates, middle size 72 bp; over 2: 100 a year on 64 dates, middle size 107 bp; over 3: 24 a year on 18 dates, middle size 145 bp; over 4: 7 a year on 5 dates, middle size 229 bp
+  left out: USDMXN ValueError
+  left out: USDSEK ValueError
+  left out: USDPLN ValueError
+  left out: USDHUF ValueError
+  left out: USDSGD ValueError
+small currencies  1 names, 6 years, usual day 58 bp, middle move 46.6 bp; over 0.5: 154 a year on 154 dates, middle size 71 bp; over 1: 90 a year on 90 dates, middle size 97 bp; over 2: 29 a year on 29 dates, middle size 152 bp; over 3: 12 a year on 12 dates, middle size 247 bp; over 4: 6 a year on 6 dates, middle size 471 bp
+indices abroad    3 names, 6 years, usual day 85 bp, middle move 66.1 bp; over 0.5: 445 a year on 220 dates, middle size 99 bp; over 1: 263 a year on 156 dates, middle size 138 bp; over 2: 76 a year on 52 dates, middle size 209 bp; over 3: 22 a year on 16 dates, middle size 306 bp; over 4: 9 a year on 6 dates, middle size 459 bp
+oil               1 names, 6 years, usual day 131 bp, middle move 95.9 bp; over 0.5: 161 a year on 161 dates, middle size 145 bp; over 1: 96 a year on 96 dates, middle size 204 bp; over 2: 29 a year on 29 dates, middle size 326 bp; over 3: 10 a year on 10 dates, middle size 426 bp; over 4: 3 a year on 3 dates, middle size 629 bp

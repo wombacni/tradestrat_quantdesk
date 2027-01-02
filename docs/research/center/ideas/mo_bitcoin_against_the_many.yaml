@@ -1,0 +1,19 @@
+id: mo_bitcoin_against_the_many
+department: momentum
+title: Own Bitcoin and sell a wide basket of the other coins short
+thesis: >-
+  The supply of most coins grows by a tenth a year and more, somebody has to buy it, and most coins fall behind Bitcoin. Hold Bitcoin for one half, sell a hundred coins short in small equal stakes for the other, renew once a month.
+who_pays: Holders of coins whose supply grows, and late buyers of new coins.
+source: >-
+  Foundry Labs, Crypto Is Not One Bet (page read) - 50 largest coins by volume, dead ones in, monthly, 2018 to September 2026 -9.4% a year, ratio 0.28; Bitcoin 23.5%, ratio 0.71. Own record, crypto_other.md - 20 largest coins 13 bp a day behind Bitcoin in 2022 to 2024 (26 to 1).
+  A paper on the size of coins, arXiv 2610.23283 (read in parts) - among coins one can trade there is no difference by size in the last years. Jump Crypto 2022 (search summary) - four in five new coins fall behind Bitcoin in a year, but their MEAN gap is about zero.
+nearest: [cr_dilution, ca_float_growth, cr_new_perp_short, coin_neutral]
+new: Never a card, though the figure stood on our own page. Searched - altcoin basket, bitcoin dominance, dilution, supply growth, short altcoins. co38 held the many or Bitcoin by strength, long only.
+data: >-
+  Here, 2018 to 2024. Supply of the middle coin grew by 15, 11, 8 and 7% in 2021 to 2024 (Bitcoin 1 to 2%): the payer exists.
+  It breaks on two sums. (1) Most coins fall through swing; a short with equal stakes earns the mean, not the middle - 33 points a year apart when compounded, some 14 to 27 in the mean (Bitcoin's swing and the link are assumed). (2) 272 coins are worth 2.4 separate ones; the basket swings 35 to 74% a year against Bitcoin. Ratio 0.2 to 0.6, some decades to see it. Our own page points higher - 13 bp a day in 2022 to 2024 (t 2.0) is 24% a year on two dollars, ratio 1.17 - but these are three years picked afterwards, and 2021 is not among them.
+  Nothing unread is left to judge it: 2022 to 2024 and the fall of the average coin in 2025 and 2026 are printed here. Odds of the lead 1 in 8 for a ratio of 0.75 in days to come (outside reader 1 in 15). Funding was not read; it may pay or cost the short several points a year.
+status: rejected
+decision: "Head, 2 January 2027: one bet on two dollars bound, a short earns the mean and not the middle, and no unread year is left to judge it."
+kb:
+date: 2027-01-02

@@ -13,6 +13,8 @@
 
 ## Current direction
 
+**After round 13 (head, 2 January 2027): the department rests.** Twenty candidates from reading, none worth a long round alone; look up [`momentum-r13_table.md`](notes/momentum-r13_table.md) before one of them is proposed again.
+
 **Round 13 (head, night to 2 January 2027): find the next ground by reading, not by a flash of the head.** Of 92 rejected ideas most came within minutes, from the head or from a list. This round takes its time for the choice itself and ends with cards; no return is read in it.
 
 1. **What is sought:** one strategy the owner would want: a high return that beats the market (a large loss up to 50% is accepted if it is named), or a neutral one that hedges itself, from several links that belong together and not from one plain rule. Stocks, funds, coins, currencies, futures, bonds: any ground, whatever the department's name.

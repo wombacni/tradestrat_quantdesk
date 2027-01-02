@@ -1,0 +1,24 @@
+id: mo_rights_for_sale
+department: momentum
+title: Buy the subscription rights that holders must sell within two weeks, sell the share short, pay in and deliver
+thesis: >-
+  When a company offers new shares to its own holders at a low price, each holder gets a right that is traded for about two weeks. Who cannot or may not pay in has to sell it. Buy rights only where right plus payment cost less than the share fetches at the same moment, sell the share short or a contract on it, pay in, deliver. What is left is known on the day of entry.
+  Chain - (1) many holders do not take part; (2) they sell late and at any price; (3) right plus payment stand under the share by more than spread, fees and loan, at quotes one can hit; (4) the share can be sold short, or a contract on it is offered, for a company in need; (5) the new shares come in time.
+who_pays: >-
+  Small holders who do not act or lack the money, and holders abroad who are barred by law from paying in. Each issue is small and has its own paper work. The wall counts tedium and money, not heads.
+source: >-
+  Verdu, Study of Market Anomalies in Equity Offerings, dissertation Valencia 2023 (read - chapters 1 and 2 with their tables) - 3,629 issues in 27 countries 2000 to 2020, right bought, share sold by contract, closing prices, fees of 2%, no spread: 40% above zero, middle -2.8%, mean 51% (prices nobody traded at), 713 more cases above 1,000% thrown out; weaker in index members. Spain alone: all middles below zero. A handful of real trades, all with a gain, the one printed 7.5% on 2,796 euros.
+  Massa, Vermaelen, Xu, FMG discussion paper 727 (read - market for rights, returns after the issue) - 8,238 issues in 69 countries 1995 to 2008; rights do not trade on 55% of days, mean spread 28%; under the lower bound of the share on 17% of days; buying and paying in without a short sale gained on 12% of days, after costs on 5%; companies with such rights did badly afterwards, so the share may have been too dear rather than the right too cheap.
+  Poitras 2002, Singapore (read) - 360 of 413 prices under the bound, where short sales are forbidden. Knuepfer and Rantapuska 2008, Finland (search summary) - 15% too cheap in the mean.
+nearest: [mo_foreign_exchange, ml_wall_list, ml_hk_one_lot]
+new: >-
+  Never asked. One line in a list (cross_asset-r08, row 39) said "size unknown, no prices of rights". Searched - nil-paid rights, capital increase, subscription, rights issue, rights offering, Bezugsrecht.
+data: >-
+  Not in the store. The file behind the first source is open (Zenodo 18054892, CC BY 4.0, 0.4 MB) but holds one mean figure an issue from closing prices, no quotes; its tables are printed in the dissertation, so loading it settles nothing. Exchanges with many issues bar programs or were never cleared.
+  Strongest argument against - the gap is largest where the right hardly trades and the share cannot be sold short. A gain at closing prices of two thin papers is no gain at quotes.
+  Cheapest question that breaks it - of the next 20 issues in Germany, Scandinavia and Britain, in how many can one buy 1,000 euros of rights at the offer and sell the share short at the bid with 2% left? Fewer than 4 and it is dead. Only days to come can answer, by hand, with a broker's quotes, or a source such as Bloomberg with bid and offer. Money bound three weeks a case, some thousand euros a case at most.
+  Three notes before the first figure - odds of the lead 1 in 15 that it earns 4 points a year above bills on 25,000 dollars, 1 in 20 after the dissertation (outside reader 1 in 20); sources read in full 0, in their main parts 3; links looked at one by one 0 of 5.
+status: needs_data
+decision: "Head, 2 January 2027: no round. The gain exists at closing prices, nobody has shown it at prices one can hit, and no file open to us holds bid and offer of rights. Reopen with such a source, or if the owner wants to note the next twenty issues by hand."
+kb:
+date: 2027-01-02

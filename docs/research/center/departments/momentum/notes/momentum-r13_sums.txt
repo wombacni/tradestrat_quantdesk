@@ -1,0 +1,44 @@
+A. Insiders who stop selling. Lead over like shares (source: 0.263% a month, equal stakes, 1988 to 2013), cost 0.6
+  source, strict silence, 79 held, swing by lot times 1.0: 2.6% a year, swing 4%, ratio 0.61, 13 years: seen at two errors in 58 of 100; years for 80 of 100: 22
+  source, strict silence, 79 held, swing by lot times 1.5: 2.6% a year, swing 6%, ratio 0.41, 13 years: seen at two errors in 30 of 100; years for 80 of 100: 49
+  source, the source's silence, 438 held, swing by lot times 1.0: 2.6% a year, swing 2%, ratio 1.51, 13 years: seen at two errors in 100 of 100; years for 80 of 100: 4
+  source, the source's silence, 438 held, swing by lot times 1.5: 2.6% a year, swing 3%, ratio 1.00, 13 years: seen at two errors in 95 of 100; years for 80 of 100: 8
+  company-level regression, 0.585% in 3 months, strict silence, 79 held, swing by lot times 1.0: 1.7% a year, swing 4%, ratio 0.41, 13 years: seen at two errors in 31 of 100; years for 80 of 100: 47
+  company-level regression, 0.585% in 3 months, strict silence, 79 held, swing by lot times 1.5: 1.7% a year, swing 6%, ratio 0.28, 13 years: seen at two errors in 16 of 100; years for 80 of 100: 106
+  company-level regression, 0.585% in 3 months, the source's silence, 438 held, swing by lot times 1.0: 1.7% a year, swing 2%, ratio 1.02, 13 years: seen at two errors in 95 of 100; years for 80 of 100: 8
+  company-level regression, 0.585% in 3 months, the source's silence, 438 held, swing by lot times 1.5: 1.7% a year, swing 3%, ratio 0.68, 13 years: seen at two errors in 68 of 100; years for 80 of 100: 17
+  half of the source, strict silence, 79 held, swing by lot times 1.0: 1.0% a year, swing 4%, ratio 0.23, 13 years: seen at two errors in 12 of 100; years for 80 of 100: 148
+  half of the source, strict silence, 79 held, swing by lot times 1.5: 1.0% a year, swing 6%, ratio 0.16, 13 years: seen at two errors in 8 of 100; years for 80 of 100: 333
+  half of the source, the source's silence, 438 held, swing by lot times 1.0: 1.0% a year, swing 2%, ratio 0.58, 13 years: seen at two errors in 53 of 100; years for 80 of 100: 24
+  half of the source, the source's silence, 438 held, swing by lot times 1.5: 1.0% a year, swing 3%, ratio 0.38, 13 years: seen at two errors in 27 of 100; years for 80 of 100: 55
+
+B. Own Bitcoin, short the many. Foundry Labs, 2018 to September 2026, dead coins in, monthly equal parts
+  50 coins: compounded -9.4% a year, but mean 23% at a swing of 81%; Bitcoin compounded 23.5%, mean about 42%
+  gap compounded 33 points, gap of the means 20: the rest is swing, which a short with equal stakes does not earn
+  one dollar each side, two dollars bound, before funding: 9.8% a year, swing 27%, ratio 0.37, 9 years: seen at two errors in 18 of 100; years for 80 of 100: 59
+  with Bitcoin's swing 55 to 75% and a link of 0.65 to 0.85: gap 14 to 27 points, ratio 0.22 to 0.62, years 21 to 162
+  own record 2022 to 2024: 13 bp a day (error 6.4), two dollars bound: 23.7% a year, swing 20%, ratio 1.17, 3 years: seen at two errors in 51 of 100; years for 80 of 100: 6
+
+C. Subscription rights bought from holders who must sell, exercised, share sold on delivery
+  right worth 30% of the share, 15.0% too cheap, spread 28%: before cost 4.7%, after -0.7% a case
+  right worth 30% of the share, 15.0% too cheap, spread 10%: before cost 4.7%, after +2.1% a case
+  right worth 30% of the share, 15.0% too cheap, spread 5%: before cost 4.7%, after +2.9% a case
+  right worth 30% of the share, 7.5% too cheap, spread 5%: before cost 2.3%, after +0.5% a case
+  a case swings about 14% in three weeks (assumed): error of the mean on 300 cases 0.8%
+
+D. After large moves of a day (over twice the usual), counts of r13_moves_count.py, quarter stakes, one day held
+  large currencies: 10% of 107 bp less 1.0 = 9.7 bp a case, 2.4% a year; error over 11 years about 1.6 bp
+  large currencies: 5% of 107 bp less 1.0 = 4.4 bp a case, 1.1% a year; error over 11 years about 1.6 bp
+  indices abroad: 10% of 209 bp less 1.8 = 19.1 bp a case, 3.6% a year; error over 11 years about 3.5 bp
+  indices abroad: 5% of 209 bp less 1.8 = 8.7 bp a case, 1.6% a year; error over 11 years about 3.5 bp
+  oil: 10% of 326 bp less 3.2 = 29.4 bp a case, 2.1% a year; error over 11 years about 7.3 bp
+  oil: 5% of 326 bp less 3.2 = 13.1 bp a case, 0.9% a year; error over 11 years about 7.3 bp
+
+E. Weekend gaps in large currencies: 19 cases a year of 35 bp (over half a usual day). All of the gap back, quarter stakes, no cost: 1.7% a year
+
+F. German property funds. Discount d, redemption in 2 to 3 years, appraised value falls by f in that time, 2% a year paid out
+  discount 13%, value down 5%, paid after 2 years: +6.2% a year
+  discount 25%, value down 10%, paid after 3 years: +8.5% a year
+  discount 25%, value down 25%, paid after 4 years: +2.3% a year
+  discount 52%, value down 40%, paid after 5 years: +8.3% a year
+  discount 31%, value down 31%, paid after 4 years: +2.5% a year

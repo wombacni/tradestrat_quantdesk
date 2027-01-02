@@ -607,5 +607,10 @@ rounds:
   closed: '2027-01-01T23:52:01+00:00'
 - id: momentum-r13
   department: momentum
-  stage: scouting
+  stage: closed
   started: '2027-01-02T00:02:35+00:00'
+  outcome: useful_negative
+  feedback: 'Twenty candidates from reading and counting, each against its strongest opponent: none is worth a long
+    round alone; single effects that survive bring 1 to 3 points a year, so the next round joins several weak signals
+    of one origin (what insiders do).'
+  closed: '2027-01-02T00:41:49+00:00'

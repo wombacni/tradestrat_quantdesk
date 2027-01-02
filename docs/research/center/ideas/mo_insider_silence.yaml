@@ -1,0 +1,24 @@
+id: mo_insider_silence
+department: momentum
+title: Own the companies whose insiders sold in this month every year and this year did not
+thesis: >-
+  An officer or director who sold on the open market in the same calendar month of the two years before and does not sell this year knows of good news and waits. Buy on the third business day after that month, hold three months, equal stakes, against like shares (size, past year).
+  Chain - (1) the habit is real; (2) silence is a choice (still there, shares left, price not fallen); (3) good news follows, best seen on the next day of results; (4) the price follows over months after the silence can be seen; (5) more than last year's loser coming back; (6) left after cost.
+who_pays: Who sells these shares without noticing a form that was not filed. Weak wall - nobody is kept out, the work is only dull (histories by person).
+source: >-
+  Hong and Li, The Information Content of Sudden Insider Silence, draft of November 2016 (read - portfolios, tables 4, 5, 12, A1) - 1988 to 2013, equal stakes, three months: 0.26% a month over shares of like size, value and past year (t 1.7), four-factor alpha 0.44% (t 2.7). Weighted by size, silent sellers against silent buyers: 0.56% a month at three months (t 2.1), 0.12% at six. No costs counted.
+  Voelcker on Form 144, 2008 to 2019 (blog of the author) - shares announced for sale and kept are 0.33% ahead in the next month, 0.50% when a habit was broken. Kim, Kim, Rajgopal, October 2025 (read - section 5.1, table 9 on page 58) - after 311 ended selling plans of 2023 to 2025 +4.5% in 60 days (t 2.8), but the price had risen before, and the end was made public 82 days later.
+  Against - Gao, Ma, Ng, Wu, Management Science 2022 (abstract, outside reader) - companies whose insiders keep still do worse than those whose insiders sell. Chen and Welch, July 2026 (read by the scout) - after 2005 the long side of published share rankings looks like luck.
+nearest: [ma_insider_small, ca_tax_sales, ef_big_holder_sale]
+new: >-
+  Silence was never asked. Purchases were (ev02, ev56, US08, US18, LT33), and discovery D1 ranked shares by insiders' sales of 90 days (t 1.0). Searched - insider sales stop, routine seller, insider habit, silence - no hit.
+data: >-
+  sec_insider_trading and sharadar, here; 2009 to 2021 open, 2022 to 2026 unread for this signal.
+  Strongest argument against - it cannot reach the bar. 3.2% a year less 0.6 of cost is 2.6 points over like shares if nothing has faded since 2013.
+  Counts - by the source's rule (no sale in the month, nothing else asked) 29,914 company-months over a million dollars a day, 438 companies held at once, swing of a book by lot 1.7% a year - full size seen in 95 to 100 of 100, half in 27 to 53. By a strict rule (still filing, no sale earlier that year, nobody else with the habit sold) 79 companies, 4.2%, 30 to 58 and 8 to 12. An account holds some 80, so its lead swings like the strict form.
+  The breaking question, half answered by a count - is silence only a fallen price? In the strict form the silent stand at 0.40 of the ranking of the past year, those who sold again at 0.54; the source compares with shares of like past year, so this alone does not explain it. Silence after a rise leaves some 15 companies.
+  Three notes before the first figure - odds of the lead 1 in 20 for 4 points a year, 1 in 40 after the outside reader, 1 in 6 for a lead over like shares two errors wide; sources read in full 0, in their tables 2; links looked at 1 of 6.
+status: rejected
+decision: "Head, 2 January 2027: not as a rule of its own, 2.6 points a year at most even if the source still holds in full. It goes as one of several weak signals into the round on everything insiders do together."
+kb:
+date: 2027-01-02

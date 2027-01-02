@@ -1,0 +1,11 @@
+supply growth over the year, coins with a perpetual and a value at both ends
+2021: 154 coins; quarter 1.5%, middle 14.7%, three quarters 88.6%; over 10%: 58%, over 25%: 44%, no change: 18%; Bitcoin 1.8%
+2022: 208 coins; quarter 0.0%, middle 11.1%, three quarters 51.4%; over 10%: 51%, over 25%: 40%, no change: 19%; Bitcoin 1.8%
+2023: 236 coins; quarter 0.0%, middle 8.1%, three quarters 28.9%; over 10%: 44%, over 25%: 27%, no change: 24%; Bitcoin 1.8%
+2024: 262 coins; quarter 0.0%, middle 7.4%, three quarters 23.2%; over 10%: 47%, over 25%: 23%, no change: 23%; Bitcoin 1.1%
+
+weekly moves against Bitcoin, mean of each coin and year taken out
+2021: 159 coins, mean link 0.30, worth 3.3 separate coins; swing of the equal basket against Bitcoin 74% a year
+2022: 211 coins, mean link 0.37, worth 2.6 separate coins; swing of the equal basket against Bitcoin 51% a year
+2023: 241 coins, mean link 0.26, worth 3.8 separate coins; swing of the equal basket against Bitcoin 35% a year
+2024: 272 coins, mean link 0.41, worth 2.4 separate coins; swing of the equal basket against Bitcoin 58% a year
