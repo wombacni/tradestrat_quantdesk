@@ -151,7 +151,8 @@ $PY scripts/research/center/masters/r13_halves.py draw        then commit r13_ha
 | 30 | joint in the less and the more traded half | 1 |
 | 31, 32 | one and six months held | 2 |
 | 33 to 36 | as an account on both cost lines: 40 and 100 names long, future sold, neutral | 4 |
-| | kept back | 4 |
+| | kept back (two of the four went into the description after look 1) | 2 |
+| | description after look 1, section 14 | 2 |
 
 **One line for all nine signs, in the sign's direction, before cost:** *pillar* 2 points a year and two errors, above zero without its best half year (`silent` also a point above its control); *block* its own cost and one error; else *not carrying*. No sign is ever turned round.
 **What chance does with this line:** a worthless sign is called block or better in 13 of 100 worlds (16 without a control), a pillar in 2 or fewer. Of nine worthless signs at least one is called block in about 8 rounds of 10, and one a pillar in up to 2 of 10. So a block alone means nothing, and the joint book of looks 19 to 21 uses no word of this line.
@@ -195,3 +196,60 @@ A fresh `rc-skeptic` ([note](../notes/masters-r13_skeptic_design.md), own code `
 | 11, 12 | silence is no proof of a choice against the control; the coin left the season open | words; six or seven halves from January |
 
 *Attacked in vain:* the arithmetic of silence, when "kept" is known, joint filings, today's company numbers, leaks through the month of the return, like shares, companies under an agreed deal, the error of the trial, the figures of section 3. His own rebuild agreed in 99 to 100% of cases, but for the fault under 7. The mended programs were checked by me and by the invented persons, not by him again.
+
+## 14. Look 1: the seller who did not sell (taken once, 2 January 2027, 01:55 UTC, programs of commit ec99c39b)
+
+Learning half by the lot: 77 months, seven half years from January and six from July. [Figures](../notes/masters-r13_look1.txt), before cost:
+
+| Three months held, points a year | Lead over like shares | Error | Months above zero |
+|---|---|---|---|
+| **silent** | **+0.4** | 0.8 | 56% |
+| control, sold again | 0.0 | 1.2 | 49% |
+| first less second | +0.4 | 1.1 | 49% |
+
+**By the line: NOT CARRYING.** It wanted 0.6 points and one error for a block, 2 points and two errors for a pillar. The source's 3.2 points are 3.5 errors away: for companies of this size, in these months, that figure is ruled out. Two points are just at the edge; half a point stays possible and would not pay its own cost.
+
+**Is it the machine? No.** Without any sign, all companies above the line made 24.6% a year in the learning months, two broad funds of smaller companies 24.1 and 25.4, and they move together 0.99. Prices that more than double in a month add 0.2 points to the average of all companies. One like share dealt by lot in place of each case gives +0.1, scatter 0.7. Nothing is mended.
+
+**What makes the figure: nothing one could point at** ([description](../notes/masters-r13_look1_apart.txt), ordered after the look; two new comparisons, counted).
+- *Half years:* 5 of 13 above zero, scatter 2.8 where the months alone let expect 3.3. Without the best, 0.0.
+- *Industry groups:* nine with enough companies, none beyond two errors.
+- *Traded less or more:* -0.3 (error 1.5) and +0.7 (1.0). The source has it in companies few watch.
+- *Month of the holding:* +0.1, +2.4, -1.1 (errors 1.0 to 1.2). The second stands 2.2 errors above zero, the third one below: with some 25 numbers on the table that is what chance gives, and no source names the second month.
+
+**Understood.** If the skipped sale were a choice out of knowledge, the silent would lead both their like shares and the sellers who went on, most in the less traded half, in most half years and from the first month on. If it were the kind of company (large, heavily traded, much paid in shares), silent and control would lead alike. Neither is there: both stand at zero, so the kind of company is matched away and the choice leaves no trace. Two readings remain, and this look cannot part them: the effect was one of 1997 to 2008 and went when filings became easy to read by machine, or it always sat in companies below our line. For the chain this means that link (b), "what breaks a habit is a choice", finds no support where a private account can trade; the links about deeds (bought, kept, sold freely) are untouched by it. `silent` stays in the joint book of all nine, as written, and out of any chosen one.
+
+## 15. Plan for looks 3 to 10: the other eight signs in one run (no return read)
+
+[`r13_looks3to10.py`](../../../../../../scripts/research/center/masters/r13_looks3to10.py); it runs once, behind a commit that holds it and all programs of look 1 unchanged.
+
+- **What was fixed before the lot and stays:** signs, directions, like shares, fill, three months in thirds, learning half, error, and the line of section 10. **Look 1 changes nothing.** The lead is counted in the sign's direction: for a bad sign, how far its companies fall behind.
+- **Order:** `buy`, `kept`, `free_sale`, `sold_early`, `gift`, `silent_buyer`, `short_plan`, `quiet`. One look each. Printed: lead, error, half years above zero, without the best half year, the returns of both sides, positions, the word. No other cut.
+- **The line:** *pillar* 2 points a year and two errors, above zero without its best half year. *Block* its own cost (0.5 to 0.9 by sign) and one error. Else *not carrying*, also when it points the other way.
+- **Cases** ([count](../notes/masters-r13_looks3to10_before.txt)): every sign has all three tranches in all 77 months. Positions in the middle month: `quiet` 1,129, `buy` 407, `free_sale` 362, `short_plan` 151, `sold_early` 130, `kept` 110, `gift` 98, `silent_buyer` 69.
+
+**What the line can tell,** 150 invented worlds (the error the program named in look 1, 0.8, was that of these worlds):
+
+| Called pillar, block, in 100 | error | worthless | true 2 points | true 4 points |
+|---|---|---|---|---|
+| `quiet` | 0.7 | 0, 3 | 46, 51 | 99, 1 |
+| `buy` | 0.8 | 1, 15 | 52, 43 | 99, 1 |
+| `free_sale` | 0.9 | 1, 19 | 54, 42 | 99, 1 |
+| `kept` | 1.4 | 1, 15 | 30, 37 | 80, 15 |
+| `short_plan` | 1.4 | 3, 21 | 38, 33 | 83, 15 |
+| `gift` | 1.5 | 3, 15 | 25, 38 | 76, 21 |
+| `sold_early` | 1.6 | 3, 17 | 29, 27 | 66, 23 |
+| `silent_buyer` | 1.9 | 5, 18 | 25, 29 | 55, 29 |
+
+**Eight worthless signs give at least one pillar in 16 of 100 worlds and at least one block in 73.** So one pillar alone is weak news, most of all for the thin signs, and blocks are none. A true 2 points is missed as a pillar in half of the worlds or more: "no pillar" closes an account, not the question.
+
+**What follows, settled now:**
+
+| After the run | Then |
+|---|---|
+| no pillar among the nine | looks 19 to 21 (joint, all nine, equal weight) once, and the round ends |
+| one pillar or more | the order of section 10 goes on with looks 11 to 18, then 19 to 21 |
+| in both cases | no sign is turned round, redefined or dropped from the joint book of nine |
+
+`buy` is no fresh look: five screens have read purchases in these years.
+Looks used: 4 of 40. After this run 12.
