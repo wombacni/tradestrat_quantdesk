@@ -1,0 +1,25 @@
+id: ma_insider_picture
+department: masters
+title: Read everything a company's officers and directors do with their shares as one picture, own the best pictures and avoid or sell the worst
+thesis: >-
+  Nine signs from Form 4: bought out of habit, skipped the sale he makes every year, exercised options and kept every share (good); sold a large part freely, exercised years early and sold all, skipped his yearly purchase, gave shares away and told it late, sold under a plan only weeks old, a company where nobody trades (bad).
+  Added up over the persons and months, three months held, a third of the money each month, against twenty like shares (industry, size, past year, half year, last month, swing). Chain - habits are known from his own past; what breaks them is a choice; a choice against his purse says more; several alike say more; nobody files a form on what was not done; it is not only last year's price; something is left after cost.
+who_pays: >-
+  Who reads every form alike, or sees no form and thinks nothing happened. He goes on because the work is dull and the gain small. Weak wall - data sellers have offered the split by habit for years (from memory).
+source: >-
+  Joint - Heckmann, Jacobs, Schwarz, accepted by the JFQA 2026 (main text and tables read): 33 signs counted, US 2003 to 2021, one month, 1.18% a month with every company alike and 0.11% by size; 0.27 and 0.14 over following every trade; the sold did not fall behind; learning machines no better; no costs.
+  Silence - Hong and Li, draft 2016 (read in full): +0.26% a month over like shares. Exercises - Aboody and others 2008 (read in full): kept +4.1% in months 2 to 13 over size.
+  Against - Gao and Ma, draft 2013; Carpenter and Remmers 2001; Jeng, Metrick, Zeckhauser 1999 (sales say nothing); Biggerstaff and others 2020, whose 2.4% a month needs the two months to come (all read in full by the scouts). Full list with what was read - rounds/masters-r13.md, section 3.
+nearest: [mo_insider_silence, ma_insider_small, search_events, search_us_stocks, ml_signal_crowd]
+new: >-
+  Only purchases were asked here (ev02, ev56, US08, US18, D1). Never asked anywhere that we found - the joint score above a line of liquidity, by filing time, after cost, against like shares and against the past year's price, with exercises, gifts and plans in it. Searched - insider, routine, silence, exercise, gift, 10b5-1, interlock, cluster.
+data: >-
+  sec_insider_trading and sharadar, both here; 2009 to 2021, 2022 on closed. 2,430 companies a month above 1m dollars a day and 5 dollars; held at once silent 402, buy 356, free sale 324, short plan 116, sold early 109, kept 98, gift 87, silent buyer 56, quiet 488.
+  Three signs fell at the counts - buying after a fall (price, size and industry name it in 0.88), sells here and buys at his other company (21 a year), buying at his other company (no source gives a direction).
+  Sums - 4 points after cost need a lead before cost of 4.7 to 5.2 long, 6.4 to 8.4 neutral at T-bills of 0.5%, 10 to 12 at 4%. The best source for the neutral form (silent sellers less silent buyers, to 2013) has 7.7 with every company alike, 3.5 by size. Forty names swing 6.0% a year against like shares, four hundred 2.1%.
+  One half of the time sees a true 3 points at two errors in 80 of 100 with 400 held, 2 points in 46, and with 100 held 4 points in about half. The joint book sees 3 points in 73, its narrow form 4 points in 19. For the joint question no half is unseen, the printed US years are 2003 to 2021.
+  Three notes before the first figure - odds of the lead 1 in 8 that the signs together beat the best alone, 1 in 45 for four points after cost (first 1 in 6, 1 in 35; skeptic 1 in 12, 1 in 60; head 1 in 5, 1 in 15); sources read from first to last page 9, two of them by the lead, and the main text of the joint paper; links looked at 0 of 7 with a return, one (not only price) by counts.
+status: approved
+decision: "Head, 2 January 2027: approved for the workshop after foundation, counts and the skeptic were checked. Look 1 alone first, by the line written before it. The half left alone and 2022 on stay closed."
+kb:
+date: 2027-01-02

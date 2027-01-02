@@ -1,0 +1,87 @@
+2006 lines 772447 by officers or directors 713155
+2007 lines 896374 by officers or directors 823359
+2008 lines 675478 by officers or directors 594879
+2009 lines 420253 by officers or directors 378846
+2010 lines 457751 by officers or directors 426678
+2011 lines 444900 by officers or directors 414610
+2012 lines 458767 by officers or directors 420729
+2013 lines 458900 by officers or directors 432979
+2014 lines 448199 by officers or directors 420095
+2015 lines 436078 by officers or directors 409102
+2016 lines 401359 by officers or directors 374433
+2017 lines 406835 by officers or directors 380469
+2018 lines 419050 by officers or directors 379569
+2019 lines 405196 by officers or directors 372193
+2020 lines 424810 by officers or directors 398030
+2021 lines 503107 by officers or directors 465459
+
+later versions of a line dropped 0.014; joint filings 0.017 of lines, no officer or director found in 0.0000; day of trade missing, after the filing or before 1995: 0.0003 (dropped)
+       lines  persons  companies  late >2 days  late >10  P,S no price  no holding left  S plan named  S tax named
+y                                                                                                                 
+2006  701364    61993       7313         0.127     0.051         0.004            0.001         0.355        0.003
+2007  812487    62439       7387         0.120     0.044         0.003            0.000         0.395        0.005
+2008  585539    58952       6973         0.110     0.044         0.004            0.000         0.408        0.009
+2009  372069    53383       6303         0.144     0.061         0.009            0.000         0.301        0.020
+2010  419755    52628       6150         0.124     0.050         0.007            0.000         0.321        0.021
+2011  407931    51911       5906         0.119     0.047         0.007            0.000         0.378        0.020
+2012  414366    50854       5642         0.111     0.041         0.006            0.000         0.322        0.032
+2013  426768    50456       5550         0.110     0.041         0.007            0.000         0.369        0.031
+2014  414735    51316       5625         0.107     0.043         0.006            0.000         0.414        0.036
+2015  403395    51338       5625         0.112     0.041         0.010            0.000         0.439        0.049
+2016  369159    50060       5332         0.116     0.038         0.008            0.000         0.379        0.060
+2017  375726    49258       5205         0.110     0.036         0.008            0.000         0.429        0.057
+2018  374992    48888       5169         0.108     0.036         0.008            0.000         0.526        0.054
+2019  367648    48299       5072         0.103     0.038         0.008            0.000         0.546        0.061
+2020  393268    48584       5103         0.101     0.032         0.005            0.000         0.608        0.067
+2021  460657    52379       5610         0.102     0.034         0.004            0.000         0.604        0.077
+
+lines by month of filing, lowest month of a year over its middle month: {2006: 0.65, 2007: 0.79, 2008: 0.54, 2009: 0.75, 2010: 0.72, 2011: 0.71, 2012: 0.65, 2013: 0.73, 2014: 0.68, 2015: 0.67, 2016: 0.63, 2017: 0.71, 2018: 0.72, 2019: 0.72, 2020: 0.69, 2021: 0.68}
+weekdays without any line: 169 of 4174 ; US exchange holidays explain about 144
+
+filing after the trade, business days, quantiles 50 75 90 99 by code
+                  0.50  0.75  0.90    0.99
+transaction_code                          
+F                  2.0   2.0   2.0   57.00
+G                  3.0  18.0  71.0  479.86
+M                  2.0   2.0   2.0   32.00
+P                  1.0   2.0   5.0  314.00
+S                  2.0   2.0   2.0   37.00
+
+lines by code
+transaction_code      P       S       M     X      F      G       A      D
+y                                                                         
+2006              36426  312229  129733  5698  16908  10506  138459  21232
+2007              55952  402320  123823  5128  21021   9718  137413  26893
+2008              75686  222410   79232  2898  22624   7284  132563  19292
+2009              39346   86035   57838  1972  25628   6600  119458  14813
+2010              29377  106590   87044  2513  31931   7308  117232  15220
+2011              33938   87797   89140  2002  33624   7117  116987  16720
+2012              28691   86218  100821  2107  35956   8420  115320  15301
+2013              24125   93436  110686  2273  38349   8056  112989  15252
+2014              26497   85347  103621  1877  39848   7345  116465  12507
+2015              32985   72354   93738  1518  41409   6893  117734  16566
+2016              26600   61851   86049  1342  42401   6902  111994  14919
+2017              22711   67634   93615  1576  43570   6443  109624  14267
+2018              24388   67959   90968  1118  43943   6236  110028  13271
+2019              23962   66350   87438   899  44698   5654  110015  12182
+2020              26351   83640   92935   896  44519   6463  109800  10226
+2021              21377  120209  106221   809  47020   7070  118684  11902
+decisions from 2009-01-06 to 2021-12-03, 156 months; last price read 2021-12-31
+companies above 1m dollars a day (median of 63 sessions), 5 dollars and a year of prices
+       rows  companies  a month
+m                              
+2009  25094       2496     2091
+2010  27076       2610     2256
+2011  27482       2627     2290
+2012  26569       2535     2214
+2013  27877       2675     2323
+2014  30080       2854     2507
+2015  30867       2931     2572
+2016  30035       2867     2503
+2017  30565       2903     2547
+2018  30819       2893     2568
+2019  29703       2812     2475
+2020  29767       2921     2481
+2021  33578       3307     2798
+liquid, but less than a year of prices (new listings): share 0.042
+industry groups, share of rows: {'Money': 0.21, 'Industry': 0.161, 'Software and services': 0.118, 'Shops': 0.11, 'Hardware': 0.089, 'Drugs': 0.069, 'Energy': 0.045, 'Health': 0.043, 'Utilities': 0.042, 'Consumer': 0.039, 'Property': 0.037, 'Telecom and media': 0.037}

@@ -1,0 +1,197 @@
+# masters-r13: everything insiders do, read together
+
+2 January 2027. A long round. Stage: scouting, foundation and design, mended after the skeptic (section 13). **No return after a sign or a rule was computed in any year; nothing of 2022 or later was opened.** Lead: `rc-lead`; two scouts.
+
+## 1. What I change after the last feedback
+
+- **The budget of looks stands before the first look:** 40 (last time 386 forms on seven years).
+- **Every line says whether it is before or after cost,** and a second person builds the rule from the words before the check, because the order of ties was worth a quarter of the ratio last time.
+- **The bill for a real account comes before the curve** (section 7), and so does the question where cost sits: last time the gain lay in the thin goods.
+- **Plan and result of a look are two commits;** the program refuses without the first.
+
+## 2. The question, and what the desk knows
+
+An officer buys, sells by habit, sells out of habit, skips his sale, exercises and keeps, gives away, sells by plan. Do these together say more about the next three months than the best of them alone, and more than last year's price?
+
+Memory searched with eight wordings. Purchases were asked five times and gave nothing that lasts (`ev02` -0.5 points a year against its group, `ev56` +0.7, `US08` -0.1 and -1.8, `US18` +1.3 and +0.4, `discovery` D1 no lead of 10 bp in five days). Silence, kept exercises, gifts, free sales, plans: never. `ml_signal_crowd`: 175 published signs joined became four times calmer and brought nothing after cost.
+
+## 3. Foundation
+
+45 sources ([scout A](../notes/masters-r13_scout_a.md), [scout B](../notes/masters-r13_scout_b.md); none of the papers counts cost).
+
+**Read by me.** *From first to last page:* Hong and Li, silence, draft 2016 (63 pages); Aboody, Hughes, Liu and Su, exercises kept (32). *In part:* Heckmann, Jacobs and Schwarz, the joint score, accepted by the JFQA, 2026 (main text and all its tables, pages 1 to 64; of the appendix the definitions of most signs and the US rows).
+**Read by a scout from first to last page:** Biggerstaff, Cicero and Wintoki 2020; Gao and Ma, draft 2013; Larcker and others 2021; Carpenter and Remmers 2001; Avci and others 2021; Jeng, Metrick and Zeckhauser 1999; Marin and Olivier 2006. All others in part, as abstract or as a search summary, marked line by line. **Not opened: Cohen, Malloy and Pomorski 2012** (only the authors' own summary), Cicero 2009, Yermack 2009 (summaries).
+
+**The paper that asks our question already gives most of the answer.** Heckmann and others count 16 signs for and 17 against a company, buy at +2, sell at -2, hold one month; US 2003 to 2021, after six factors:
+
+| US, points a month, before cost | each company alike | by company size |
+|---|---|---|
+| follow every insider trade | 0.91 | -0.03 |
+| the joint score | 1.18 (bought 1.27, sold +0.08: **the sold do not fall behind**) | **0.11** (t 0.5) |
+| joint less every trade | +0.27 (t 4.9) | +0.14 (t 0.9) |
+| all rich countries, held three months: joint; joint less every trade | 0.66; 0.17 | 0.02; 0.13 |
+
+- Joining helps, by some two points a year at three months, and it lives in small companies. Against the **best** single sign: not reported. Six learning machines were no better than the plain count.
+- Cases are timed by the day of trade; by the day of filing the mean of all regions is 0.06 a month lower.
+- **What is new here is narrower than the order hoped:** exercises, gifts and plans are not in their score; above a line of liquidity, by filing time, after cost, against like shares and against the past year's price nobody has asked.
+
+**Silence is two things.** One habitual seller skips his month: good (Hong and Li, +0.26% a month over like shares, t 1.7, three months, 1988 to 2013; less where lawsuits are unlikely: nothing). A whole company where nobody trades for half a year: bad (Gao and Ma, -2.5% a year against companies with sellers, but -1.4 in 2003 to 2007 and weak by size). Both can be true, and both are signs here.
+
+## 4. The chain, and what each source says of its links
+
+(a) habits are real: yes, two thirds of them break in the third year, so a break is the usual case and no rare event. (b) What breaks a habit is a choice: in part; who left or sold in another month looks the same. (c) A choice against his own purse says more: for purchases yes, for kept exercises disputed (+4.1% in months 2 to 13 over size, but all who exercised and even those who did not beat that yardstick). (d) Several alike say more: a little (more silent persons: no error-proof gain). (e) Slow price: for silence yes, for the joint score half is gone after six months. (f) Not only price: **counted here, section 6.** (g) After cost: nobody has shown it.
+On the other side: who reads every form alike, or sees no form and thinks nothing happened. He goes on because the work is dull and the gain small. **That is a weak wall:** data sellers have offered the habit split for years (from memory).
+
+## 5. The signs
+
+Formulas in [`r13_signs.py`](../../../../../../scripts/research/center/masters/r13_signs.py), each with an invented person who must get it and one who must not (`check`); cutting later forms away changes no earlier month. Officers and directors; the minute of acceptance decides; a line counts if filed within ten business days (gifts three to sixty). Decision day t is the third session of a month, when the last sale of the month before is on file; fill at the close of t+1.
+
+| Sign | Way | In words | What speaks against it |
+|---|---|---|---|
+| `buy` | + | bought for 10,000 dollars or more, no plan, no habit of three years that is known | large companies since 2003: nothing; five screens here. Only 12% of these buyers have traded long enough to have a habit at all, so Cohen and others lend it no size |
+| `silent` | + | sold in this calendar month two years running, not this year, still files and holds shares | t 1.7; nothing known after 2013. 23% of them sold in one of the two months before, 48% sold last year by a named plan: "skipped this month", not "sells no more" |
+| `kept` | + | paid 10,000 dollars or more for options with over a year to run and let go of nothing for ten days | the past year's price explains exercises (Carpenter and Remmers); the source waits 30 days (five gave it the same), 14% of ours sell after day ten |
+| `free_sale` | - | sold a fifth or more of all he holds, 100,000 dollars or more, outside plan, habit, tax and exercise | sales as a whole foretell nothing |
+| `sold_early` | - | exercised options with over **six** years to run and sold 90% at once, no plan | the source's "early" group, about -5% in its year by my mean of its five rows; all sellers together zero |
+| `silent_buyer` | - | bought in this month two years running, not this year | t -1.9 |
+| `gift` | - | gave away 100,000 dollars or more, not inside the family, **and told it later than two business days after** | no fall after gifts told at once; the figure after the form is for holders of over 10%, not for officers |
+| `short_plan` | - | sold under a plan less than 60 days old by the footnote | no error given in the source |
+| `quiet` | - | nobody in the company bought or sold for half a year | fades after 2002 |
+| `habit_sale` | 0 | the seller of `silent` who sells again | **the control:** it must show nothing |
+
+*Example, silence:* an officer sold in March 2013 and March 2014, got a grant in November 2014, sold nothing in March 2015. On 3 April 2015 the sign is there; the order goes in on 6 April. A colleague who sold on 30 March 2015, on file on 1 April, is the control.
+
+## 6. The breaking questions
+
+[File](../notes/masters-r13_file.txt), [counts](../notes/masters-r13_counts.txt). 7.3 million lines of officers and directors, 2006 to 2021; on average 2,430 companies a month above the line (1m dollars a day, 5 dollars, a year of prices), ended ones included.
+
+**Is the file whole? Yes, with three holes.** 96 to 98% of the liquid companies have a form every year; no month is thin; one person under two numbers in 0.2% of pairs; 99% of sales are filed within ten business days. *Holes:* (1) no Form 5 at all, so the gifts reported latest, whose givers did best, are missing; (2) no box for plans before 2023: a plan is known only if the footnote says so (30 to 60% of sales), and its day only in half of these; (3) a third of all "exercises" are vesting shares without a strike: no choice, out. Taken for kept options they would have filled the sign with pay days.
+
+| Above the line | Cases a year | Held at once (middle, lowest month) | Past year's place | Named by price, size and industry alone |
+|---|---|---|---|---|
+| `buy` | 1,640 | 356, 170 | 0.43 | 0.65 |
+| `silent` | 2,140 | 402, 158 | 0.47 | 0.69 |
+| `kept` | 494 | 98, 51 | 0.57 | 0.66 |
+| `free_sale` | 1,359 | 324, 72 | 0.59 | 0.66 |
+| `sold_early` | 490 | 109, 15 | 0.66 | 0.73 |
+| `silent_buyer` | 277 | 56, 22 | 0.53 | 0.69 |
+| `gift` | 509 | 87, 37 | 0.58 | 0.72 |
+| `short_plan` | 596 | 116, 26 | 0.60 | 0.68 |
+| `quiet` | 4,270 | 488, 300 | 0.45 | 0.68 |
+| *buys after a fall of 20%* | 416 | 60, under 5 | 0.25 | **0.88** |
+| *buys at his other company* | 1,214 | 264, 142 | 0.50 | 0.61 |
+| *sells here, buys there* | **21** | 5, under 5 | 0.64 | 0.59 |
+
+Last column: a machine that knows only size, past year, half year, last month, swing and industry tries to pick the companies with the sign, learned on other years; 0.50 is a coin, 1.00 would mean the sign holds nothing of its own. Past year: 0 worst, 1 best, middle 0.50.
+
+**Out here, with the reason** (the bounds, 30 companies held and 0.80 in the last column, were written down after the table was seen; no sign lies near them):
+- *Buying after a fall* is the fall in another coat (0.88). It is looked at only inside `buy`.
+- *Sells here and buys there:* 21 cases a year.
+- *Buying at his other company:* cases enough, but no source gives it a direction or size in the US. Signs come from sources, so it stays out.
+
+**How the nine signs go together.** Mostly apart: no link above 0.16, except silence and its control (0.33, the same companies). What takes money off the table goes together (`sold_early` with `kept`, `free_sale`, `gift`, twice as often as chance). 64% of company-months carry a sign, 18% two or more: **a sign is the rule and not the exception.** In the middle month 51 companies stand at +2 and more (lowest month 19), 458 at +1, 710 at -1, 93 at -2 and less. One person shows two signs in the same month in 0.8% of cases, so "the picture of one person" must be drawn over a year, not a month.
+
+## 7. The sums
+
+[Output](../notes/masters-r13_sums.txt). Three months held, monthly thirds: four round trips a year. Two cost lines for one side: **0.7 points a year** by rank (models-r05), **1.2 on the hard line** with 0.40% for half a spread under 5 million dollars a day, where 27% of the company-months lie (`silent` 0.9, `buy` 1.4, `quiet` 1.7).
+
+| For 4 points a year after cost | Lead needed before cost: usual, hard |
+|---|---|
+| long only, over like shares; over the index too, if like shares keep up with it | **4.7, 5.2** |
+| long, an index future sold | 5.2, 5.7 |
+| neutral, ordinary account, T-bills 0.5%, fee 0.5 to 1.5%, both sides together | **6.4 to 7.4,** 7.4 to 8.4 |
+| neutral, ordinary account, T-bills 4% | 9.9 to 10.9, 10.9 to 11.9 |
+| neutral, each short with its own dollar | 10.4 to 15.9 |
+
+**What the sources measured for these forms, before cost:**
+- Silent sellers less silent buyers, three months, 1988 to 2013: 7.7 points a year over like shares (t 2.6), **3.5 by company size** (t 1.1); by four factors 6.1 and 6.8. The silent sellers lead by 3.2, the silent buyers fall behind by 4.5.
+- The joint score less every trade, rich countries, three months: 2.0 alike, 1.6 by size; US, sold shares: no lag.
+- **So the neutral form needs at yesterday's T-bills about what the best source measured with every company alike, twice its figure by size, and at 4% more than any.**
+
+**How wild:** at 4 points a ratio of 0.7 allows a swing of 5.7% a year. Books by lot against like shares: 40 companies 6.0%, 80 4.2%, 200 2.9%, 400 2.1%. **Forty names swing nearly three times as much as four hundred.**
+**Accounts:** 25,000 dollars make 40 places of 625, and 320 orders a year, at a dollar each 1.3% of the money; 100,000 make 100 of 1,000. As many short and fully paid: half of that a place.
+
+**What one half can show** (6.5 years, swing 1.3 times that of lots). With 400 held a true lead of 3 points stands two errors above zero in 80 of 100, 2 points in 46; with 100 held 4 points in about half. The joint book of section 10 (both sides): true 3 points 73, 4 points 93; its narrow form from two signs on: 4 points 19. **So only the wide joint book can be judged, not the narrow one an account would like.**
+
+## 8. The lot: written, not drawn
+
+[`r13_halves.py`](../../../../../../scripts/research/center/masters/r13_halves.py). Of each year 2009 to 2021 one half year is for learning, one is left alone; six or seven of the learning halves begin in January, which ones says the lot. **What belongs to a half is the month of the return, not the case:** a company chosen in May earns May and June in one half and July in the other. So nothing held for three months leaks a return. What leaks is likeness of neighbouring months; the check shows the first two months of each block apart.
+
+**The seed is the commit that brought the program, found by the program itself.** Tried in a throwaway repository, refused: a draw before the commit, a second draw, a list written by hand or changed, a new list after an old one was committed, returns before the list is committed, months of the closed half, the closed half without a committed plan, and a second opening even with its mark deleted. Throwing the list away and making an empty commit gives the same lot again.
+
+```
+git commit ... (all r13 files)            then
+$PY scripts/research/center/masters/r13_halves.py draw        then commit r13_halves.csv; never touch r13_halves.py again
+```
+
+**The half left alone is not unseen for everything:** five screens here read purchases in both halves, and Heckmann's US years 2003 to 2021 hold both. A yes there would confirm a printed result on other shares, by filing time and after cost. It says nothing about later years; those would need 2022 on.
+*What prices were used for before the lot:* traits on the evening of t, and the swing of books dealt by lot among all companies, over all months of 2009 to 2021 (section 7, B and F). Only swings were printed, no mean, nothing after a sign. `r13_sums.py` refuses to run once the lot is on file.
+
+## 9. Like shares, fill and cost
+
+**Like shares:** the twenty nearest companies of the same of twelve industry groups, above the line, without this sign for three months; near by place in dollars traded (counts double), past year without the last month, half year, last month, daily swing. Chosen at t, kept to the end. They fit: case and like shares differ by 0.02 of a place in size and in the past year, 0.04 at most for any sign ([all signs](../notes/masters-r13_look1_before.txt)).
+**Fill:** filing known by the evening of t, order for the close of t+1. **Cost:** half a spread of 0.03, 0.05, 0.11 or 0.20% by rank in dollars traded, each way; the hard line of section 7 beside it. Endings by the desk's table (bankrupt -100%, thrown out -55%, a deal the last price).
+**Lead** = mean of the cases less like shares in each holding month, mean of the three tranches. **Error** over months, with two neighbouring months.
+
+## 10. The joint book, the budget, and one line for all signs
+
+**The joint book** ([`r13_like.py`](../../../../../../scripts/research/center/masters/r13_like.py)). Score of a company = good signs less bad signs, each of the nine counted once if anybody showed it now or in the two months before. **Every company above zero is bought, every one below zero sold, money in proportion to the score,** renewed each month. Like shares are companies with a score of zero. A narrow form takes scores of two and more. Among equal scores an account takes the one with more persons, then a lot with a fixed seed.
+
+| Looks | What | Number |
+|---|---|---|
+| 1 to 10 | each sign alone: `silent` with its control, `buy`, `kept`, `free_sale`, `sold_early`, `gift`, `silent_buyer`, `short_plan`, `quiet` | 10 |
+| 11, 12 | `kept` and `sold_early` against all who exercised | 2 |
+| 13, 14 | inside two signs: bought after a fall or not; silent with and without a named plan last year | 2 |
+| 15, 16 | the person: his signs of twelve months, one against two or more | 2 |
+| 17, 18 | the board: one person against several who chose alike; for and against at once | 2 |
+| 19 to 21 | **joint, all nine with equal weight, no choice by results:** bought, sold, both | 3 |
+| 22 | its narrow form | 1 |
+| 23 to 25 | weights by each sign's own lead, shrunk by its error; weights learned each year from past learning months; the mean of equal and learned | 3 |
+| 26 to 29 | what hurts: the same machine on past year and last month alone; joint without the best sign; joint without `buy`; the same scores dealt by lot among like companies | 4 |
+| 30 | joint in the less and the more traded half | 1 |
+| 31, 32 | one and six months held | 2 |
+| 33 to 36 | as an account on both cost lines: 40 and 100 names long, future sold, neutral | 4 |
+| | kept back | 4 |
+
+**One line for all nine signs, in the sign's direction, before cost:** *pillar* 2 points a year and two errors, above zero without its best half year (`silent` also a point above its control); *block* its own cost and one error; else *not carrying*. No sign is ever turned round.
+**What chance does with this line:** a worthless sign is called block or better in 13 of 100 worlds (16 without a control), a pillar in 2 or fewer. Of nine worthless signs at least one is called block in about 8 rounds of 10, and one a pillar in up to 2 of 10. So a block alone means nothing, and the joint book of looks 19 to 21 uses no word of this line.
+**Stops.** No pillar after look 10: looks 19 to 21 are taken once, and the round ends. After look 21 the bought side under 4.7 and both sides under 6.4: no account, looks 33 to 36 stay closed.
+**"More together than the best alone"** in the check: both sides of the joint book together two errors above zero, **and** their lead for each point of swing above that of the best single sign, chosen in the learning half. Beside it: what the joint book keeps without that sign.
+
+## 11. Look 1, settled before it is taken
+
+**The seller who did not sell, and his control who did,** learning half, three months, before cost. First, because it carries the new part of the chain, has the most cases of a choice and the only source that measured against like shares.
+Cases: 27,682 and 20,235 on 156 decision months, both halves. [Trial](../notes/masters-r13_look1_before.txt) on 200 invented worlds: nothing planted, 0.0 points found; 3.2 planted, 3.1 found; error 0.8 in a tame world, about 1.1 expected in the real one. The control is another kind of seller (54% sold in the two months before, against 23%), so the difference of the two is a hint at the choice, no proof.
+
+| The line (before cost, points a year) | Word | Of 200 invented worlds: nothing, 2, 3.2 planted |
+|---|---|---|
+| lead 2.0 or more, two errors, 1 point or more above the control, above zero without its best half year | **pillar** | 1, 55, 151 |
+| lead 0.6 or more (its own cost), one error, above the control | **block** | 24, 104, 42 |
+| else | **not carrying** | 175, 41, 7 |
+
+## 12. First odds, before any figure
+
+| | Head | Lead, first | Skeptic | Lead, after him |
+|---|---|---|---|---|
+| The signs together say more than the best alone, on the half left alone | 1 in 5 | 1 in 6 | 1 in 12 (1 in 20 in the narrow form) | **1 in 8** |
+| Point 9 (neutral 4 points and 0.7, or long 4 above index and like shares) | 1 in 15 | 1 in 35 | 1 in 60 | **1 in 45** |
+
+## 13. The skeptic on the design, and what was mended
+
+A fresh `rc-skeptic` ([note](../notes/masters-r13_skeptic_design.md), own code `skeptic_r13.py`; no return, nothing of 2022). **Verdict, literally: "Open the workshop after these changes: before the lot points 1, 2, 3, 7 and 12; before look 1 also 8; points 4, 5, 6, 9, 10 and 11 are words, cost lines and three looks, due before look 2. The design stands with these limits."** All twelve are made:
+
+| | Found | Mended |
+|---|---|---|
+| 1 | the joint book had no cut and no like shares; its count on the page was of another book (79 and 176 instead of 38 and 189) | section 10; counted anew with its power |
+| 2 | the lot could be redrawn after an empty commit, a list written by hand passed, the closed half opened as often as asked | section 8; tried again, all refused |
+| 3 | only look 1 had a line; of nine worthless signs one leads by 2 points in 56 of 100 rounds | one line for all, chances in words, the stop asks for a pillar |
+| 4 | "two to three times what any source measured" was wrong: the silence paper has 7.7 points for the neutral form | section 7. **My mistake,** on a page I had read |
+| 5 | the half left alone is not unseen for the joint question | section 8 |
+| 6 | `gift`, `buy`, `kept`, `sold_early` were not what the sources measured; 61% of the gifts stood where the source finds no fall | gifts told late only; over six years to run; words for the other two |
+| 7 | **look-ahead:** 4% of `silent_buyer` rested on purchases filed after t; an unstable sort moved 1% of `silent` | habits count once on file; two more invented persons; tables built anew |
+| 8 | size halves and half years printed beside look 1 without being counted | taken out; size is look 30 |
+| 9 | cost too low for thin companies | the hard line |
+| 10 | signs dealt by lot and exercisers as a yardstick were missing | looks 11, 12, 29 |
+| 11, 12 | silence is no proof of a choice against the control; the coin left the season open | words; six or seven halves from January |
+
+*Attacked in vain:* the arithmetic of silence, when "kept" is known, joint filings, today's company numbers, leaks through the month of the return, like shares, companies under an agreed deal, the error of the trial, the figures of section 3. His own rebuild agreed in 99 to 100% of cases, but for the fault under 7. The mended programs were checked by me and by the invented persons, not by him again.

@@ -1,0 +1,41 @@
+A. COST. Half a spread by rank in dollars traded: 0.03, 0.05, 0.11, 0.20% (models-r05; the last step is mine). Each place is bought and sold four times a year
+   a year, one side, by sign: {'buy': 0.83, 'silent': 0.6, 'kept': 0.77, 'free_sale': 0.62, 'sold_early': 0.6, 'silent_buyer': 0.92, 'gift': 0.51, 'short_plan': 0.66, 'quiet': 0.94}
+   hard line (0.40 under 5m dollars a day, 0.09 to 100m, 0.03 above): {'buy': 1.44, 'silent': 0.94, 'kept': 1.31, 'free_sale': 0.98, 'sold_early': 0.93, 'silent_buyer': 1.67, 'gift': 0.78, 'short_plan': 1.09, 'quiet': 1.68}
+   used below: 0.72 and 1.20 a year for one side
+   orders: 40 places in thirds are 320 a year, at one dollar each 1.3% of 25,000 dollars and 0.3% of 100,000
+
+B. HOW WILD. Books dealt by lot among the companies above the line, chosen anew each month, held three months, lead over like shares; swing a year (middle of 12 books)
+     40 companies held: one side 6.0%, as many long as short 8.6%
+     80 companies held: one side 4.2%, as many long as short 5.8%
+    200 companies held: one side 2.9%, as many long as short 3.7%
+    400 companies held: one side 2.1%, as many long as short 2.7%
+   so forty names swing 2.9 times as much as four hundred; a sign's own companies share more than lots do: take 1.3 times these
+
+C. THE LEAD NEEDED BEFORE COST, points a year, for 4 points after it. b = T-bills (0.5 in 2009 to 2021, about 4 in 2022 to 2026), fee = borrowing
+   L = lead of the bought over like shares; LS = lead of the bought plus how far the sold fall behind theirs
+   usual cost (0.72 a side): long only, over like shares and the index L = 4.7; long and an index future sold (10% margin, 0.1 a year for the roll) L = 5.2
+      neutral, b = 0.5: fee 0.5: ordinary account LS = 6.4, each place fully paid LS = 10.4; fee 1.5: ordinary account LS = 7.4, each place fully paid LS = 11.4
+      neutral, b = 4.0: fee 0.5: ordinary account LS = 9.9, each place fully paid LS = 13.9; fee 1.5: ordinary account LS = 10.9, each place fully paid LS = 14.9
+   hard cost (1.20 a side): long only, over like shares and the index L = 5.2; long and an index future sold (10% margin, 0.1 a year for the roll) L = 5.7
+      neutral, b = 0.5: fee 0.5: ordinary account LS = 7.4, each place fully paid LS = 11.4; fee 1.5: ordinary account LS = 8.4, each place fully paid LS = 12.4
+      neutral, b = 4.0: fee 0.5: ordinary account LS = 10.9, each place fully paid LS = 14.9; fee 1.5: ordinary account LS = 11.9, each place fully paid LS = 15.9
+   ordinary account: one dollar carries one long and one short. Fully paid: the short has its own dollar, so the gain is spread over two
+   a ratio of 0.7 at 4 points allows a swing of 5.7% a year
+
+D. NAMES FOR A PRIVATE ACCOUNT
+   25,000 dollars in 40 places long only: 625 each; whole shares of a middle price of 37 leave at most 3% of a place unused; neutral and fully paid: 312 a place, 40 long and 40 short
+   25,000 dollars in 100 places long only: 250 each; whole shares of a middle price of 37 leave at most 7% of a place unused; neutral and fully paid: 125 a place, 100 long and 100 short
+   100,000 dollars in 40 places long only: 2,500 each; whole shares of a middle price of 37 leave at most 1% of a place unused; neutral and fully paid: 1,250 a place, 40 long and 40 short
+   100,000 dollars in 100 places long only: 1,000 each; whole shares of a middle price of 37 leave at most 2% of a place unused; neutral and fully paid: 500 a place, 100 long and 100 short
+
+E. WHAT THE SAMPLE CAN SHOW. One half: 6.5 years. Chance in 100 that the lead stands two errors above zero, swing 1.3 times that of lots
+   80 held, long against like: error 2.2 points; true 1: 6, true 2: 14, true 3: 27, true 4: 44, true 6: 78
+   200 held, long against like: error 1.5 points; true 1: 9, true 2: 26, true 3: 51, true 4: 76, true 6: 98
+   400 held, long against like: error 1.1 points; true 1: 15, true 2: 46, true 3: 80, true 4: 96, true 6: 100
+   200 held, as many short: error 1.9 points; true 1: 7, true 2: 17, true 3: 34, true 4: 54, true 6: 88
+   400 held, as many short: error 1.4 points; true 1: 10, true 2: 29, true 3: 57, true 4: 81, true 6: 99
+
+F. THE JOINT BOOK BEFORE IT IS OPENED. Scores of the nine signs dealt by lot among companies of the same month and industry group; money by the size of the score
+   companies a month, middle: {2: 51, 1: 458, 0: 1124, -1: 710, -2: 93} (2 and -2: and beyond)
+   scores of 1 and more: without enough like shares 0.0% and 0.0%; swing bought 2.3%, sold 2.0%, both 2.3%; error over one half 1.2, 1.0, 1.2 points; both sides, two errors: true 2: 39 in 100, true 3: 73 in 100, true 4: 93 in 100, true 6: 100 in 100
+   scores of 2 and more: without enough like shares 0.0% and 0.0%; swing bought 5.8%, sold 4.5%, both 7.0%; error over one half 2.9, 2.3, 3.6 points; both sides, two errors: true 2: 7 in 100, true 3: 12 in 100, true 4: 19 in 100, true 6: 37 in 100
