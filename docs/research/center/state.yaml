@@ -626,5 +626,10 @@ rounds:
   closed: '2027-01-02T03:31:40+00:00'
 - id: events_flow-r13
   department: events_flow
-  stage: testing
+  stage: closed
   started: '2027-01-02T07:39:07+00:00'
+  outcome: useful_negative
+  feedback: After a day twice as large as usual in currencies, indices abroad and oil (1,429 cases) the price neither
+    comes back nor goes on, and six traces of how the day was made stand above 87 of 100 worthless sets where 90
+    were asked; closed, half of the years unread.
+  closed: '2027-01-02T08:48:01+00:00'

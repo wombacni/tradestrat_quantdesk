@@ -10,6 +10,8 @@
 
 ## Current direction
 
+**After round 13 (head, 2 January 2027): the department rests.** What follows a day twice as large as usual in currencies, indices abroad and oil: nothing on average, and six traces of how the day was made do not tell it (`ef_large_day_kind`). The closed years and every split by group or trace stay unread.
+
 **Round 13 (head, 2 January 2027, morning): what kind of large day was it? A long round** (handbook, section 4, point 8; until the evening of 4 January, longer if it is worth it). The point left open by `momentum-r12` (reader: 1 in 25) and row 4 of `momentum-r13`. Of all twenty rows it is the one where cost is no obstacle: after a day twice as large as usual a currency, an index or oil has moved 107, 209 or 326 bp, and a trade costs 1, 2 or 3. If a tenth of it came back or went on, thirteen years of dates would show it.
 
 1. **The question.** A large day ends. What follows in the next four hours to three days, and **does it depend on how the day was made?** Not one rule for all large days (papers find both directions, which says that two kinds are mixed), but the kinds told apart beforehand.

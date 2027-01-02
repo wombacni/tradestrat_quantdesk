@@ -13,11 +13,14 @@ new: What follows a large day was never computed here in these markets; the kind
 data: >-
   ext/mo_minutes_ground and ext/ef_fx_minutes, one-minute bid bars, halves as drawn in momentum-r12. Learning half 1,429 large days on 808 dates; closed years 2005 to 2020 about 880 cases in currencies, 220 in indices, 120 in oil on some 750 dates, and 630 in withheld currencies. 2022 on not touched.
   Smallest effect the set can show - a case one spread higher in the sum gives back 2.5% more of its move (seen in 36 to 52 of 100 worlds), 5% (84 to 95). Needed for 4 points a year after cost - 6.5% of the move of a traded day.
-status: approved
+status: tested
 decision: "Head, 2 January 2027: approved for ten looks after foundation, counts and the skeptic were checked; each look behind a commit of its own. Under 90 of 100 worthless sets at look 3 the round ends. Closed years and 2022 on stay closed."
-kb:
+kb: ef_large_day_kind
 notes_before_first_figure:
   first_odds: 1 in 6 (head), 1 in 14 (lead), 1 in 15 (skeptic) that the traces as a set say something on the part left alone; 1 in 15 (head), 1 in 60 (lead, skeptic) for 4 points a year after cost there
   sources_read_in_full: 11 of 40
-  links_looked_at_one_by_one: 4 planned (all days, exits, the set of traces, the joint rule), none taken
+  links_looked_at_one_by_one: 3 of 4 planned (all days, exits, the set of traces; not the joint rule)
+after_the_looks: >-
+  Learning half, three looks, four figures. All large days together +0.058 usual days back by the next evening (error 0.047), +0.009 by the next morning, -0.007 by the third evening. The six traces as a set above 86.9 of 100 worthless ones, 90 was the least asked for: ended by its own line. Blind recount the same, place 84.1 by another lot.
+  Closed: the joint guess of six borrowed directions. Open: whether the making of a day matters at all, since wrong directions cancel. Results by market and by single trace are kept unread; the closed years were not opened.
 date: 2027-01-02

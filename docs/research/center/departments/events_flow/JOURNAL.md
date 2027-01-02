@@ -2,17 +2,20 @@
 
 ## Resume here
 
-Round `events_flow-r13` (opened 2 Jan 2027), a LONG round until the evening of 4 Jan: what kind of large day was it? Stage `scouting`: foundation, unread table, traces, counts, sums, plan, card, skeptic; **no return after a large day in any year before the head's word.**
-- **Done, handed in at the ideas gate:** page sections 1 to 10, notes `events_flow-r13_{sources,scout_a,scout_b,skeptic_design}.md` and `_{counts,spread,sums,unread}.txt`, programs `r13_{days,counts,spread,sums,unread,looks}.py`, test `tests/test_ef_large_day_kind.py`, settings `config/research/ef_large_day_kind.yaml`, card `ef_large_day_kind`, `CLOSED_SITES.md`. The skeptic's twelve points are mended.
-- **Next:** the head checks and commits all of it, then look 1 alone: `$PY scripts/research/center/events_flow/r13_looks.py 1 <full commit>`; its result, mark and row in `trials.csv` are a commit of their own; two or three sentences on the page before look 2.
-- From look 1 on no program of `FILES` in `r13_looks.py` may change, only the page. Looks 5 to 7 are not written.
-- Nothing runs. Scratch: `/private/tmp/claude-501/s/873273256953/scratchpad/ef13`.
-- Forbidden: returns after a large day, any price of the closed part (`r12_bars` refuses), 2022 and later, downloads.
+Round `events_flow-r13` (2 Jan 2027): what kind of large day was it? **Ended by its own line at look 3; handed in for the result review.** Nothing runs, no member is active.
+- Page `rounds/events_flow-r13.md` sections 1 to 14; draft entry `entries/ef_large_day_kind.yaml`; card `ef_large_day_kind` (figures in, status left to the head: `tested`, `kb: ef_large_day_kind`).
+- Recount `notes/events_flow-r13_recheck.md` with `recheck_r13.py` (same five figures, place 84.1 for 86.9), reader `notes/events_flow-r13_outside_reader.md`, page of words `notes/events_flow-r13_words.md`.
+- **The head closes:** entry, card, feedback.
+- **Kept unread on purpose:** figures by market group and single trace in the learning half, all closed years. Do not compute or print them, also not for description.
+- Before `r13_days.py` is used again: drop cancelled releases, read the fear index with a filter to 2021.
+- If currencies are taken up again: page, section 14.
 
 ## Log
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027, lead: recount (agrees) and outside reader back, ten sentences mended, entry, card and journal written; handed in for the result review.
+- 2 Jan 2027, 08:38 UTC, head: looks 1 to 3 taken, each behind its commit; look 3 under its line, the round ends.
 - 2 Jan 2027, lead: skeptic back (stands with limits), twelve points mended, lock tried again, sums and counts anew, handed in before look 1.
 - 2 Jan 2027, lead: unread table, six traces, counts, spread, sums, locked looks, page and card written; skeptic called.
 - 2 Jan 2027, morning, lead: round 13 opened, memory searched (18 wordings), two scouts called and back, four papers read by the lead.

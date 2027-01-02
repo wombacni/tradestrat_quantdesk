@@ -1,6 +1,6 @@
 # events_flow-r13: what kind of large day was it?
 
-2 January 2027. A long round, until the evening of 4 January. Stage `scouting`: foundation and design, mended after the skeptic (section 10). **No return after a large day was computed in any year; nothing of 2022 or later was opened.** Lead: `rc-lead`; two scouts. bp = a hundredth of a per cent.
+2 January 2027. A long round, until the evening of 4 January. **Ended by its own line at look 3:** nothing shown (section 11). Sections 1 to 10 are the design as it stood before the first look. The closed years stay unread; nothing of 2022 or later was opened. Lead: `rc-lead`; two scouts. bp = a hundredth of a per cent.
 
 ## 1. What I change after the last feedback
 
@@ -160,3 +160,98 @@ A fresh `rc-skeptic` (Opus; [note](../notes/events_flow-r13_skeptic_design.md), 
 
 *After his points the sum had to be balanced again:* the rule goes with the day from -3 down instead of -2, chosen on counts and invented returns.
 *Attacked in vain:* look-ahead and clock, a rebuild of all 1,429 cases and words (he had read the program first), the worthless sets of look 3 (4 to 5 of 100 pass 95, also with fat tails and clustered swings), the year-bound `fear`, the cut at five, luck through the gates (0.3 to 1.7 of 100), closed prices. He read the design before the mending; **the mended programs were checked by me and by the invented days, not by him again.**
+
+## 11. Looks 1 to 3, and the end (2 January 2027, opened by the head, each behind its own commit)
+
+Learning half, 1,429 large days on 808 dates, before cost, in usual days of the market (a large day is 2.7 of them in the mean). Above zero = came back.
+
+| Look | | Figure | Error | In per cent of the large move, two errors either way | Word by the line |
+|---|---|---|---|---|---|
+| [1](../notes/events_flow-r13_look1.txt) | all large days, to the next evening | +0.058 | 0.047 | 2.2 back, from 1.3 on to 5.7 back | nothing shown |
+| [2](../notes/events_flow-r13_look2.txt) | to the next morning 3:00 | +0.009 | 0.028 | 0.3 back, from 1.8 on to 2.4 back | nothing shown |
+| | to the third evening | -0.007 | 0.073 | 0.3 on, from 5.7 on to 5.2 back | nothing shown |
+| [3](../notes/events_flow-r13_look3.txt) | the six traces as a set: mean of their ratios | +0.40 | | above **86.9 of 100** worthless sets; 95 begin at +0.59, 90 were the least | **ENDS THE ROUND** |
+
+Looks 4 to 7 are not taken. **Seen by nobody:** figures by market group and by single trace. The program works them out in memory, writes them nowhere and drops them, because look 4 was not taken; by side and year they were not computed. Whoever takes up this half finds them unread.
+
+**What is ruled out**
+- **Going with every large day,** at any size that would pay: 4.6% of the move are needed, the figure lies 3.9 errors away from that.
+- **For all large days as one:** a come-back of 6% or more by the next evening, of 2.5% or more by the next morning. Fading every large day needs 4.6%; that is 1.4 errors above the figure, so unlikely and not excluded.
+- **For the six traces, if all carry alike:** the size a find would need. 5% more for a case one spread higher in the sum would have passed 95 in 84 to 95 of 100 worlds.
+
+**What is not ruled out**
+- Half of that: 2.5% would have passed in only 36 to 52 of 100 worlds. 86.9 is what such a small truth looks like, and also what nothing at all gives in 13 of 100 worlds. It would leave 1.3% a year after cost.
+- **Two true traces among four empty ones,** say `burst` and `late`: they would pay 3.9% a year, and the figure is about as likely under them as under nothing (reader). One alone would pay 1.1%.
+- Any single market, any single trace, and traces whose borrowed direction is wrong: they cancel the others in this sum.
+
+**Against Caporale and Plastun.** They find currencies back (by pair 5 to 33 bp in the three that are ours too, mean of rises and falls) by the time Europe opens, oil on by some 65. Put on our days (franc taken as the euro, indices as zero) this would make +0.15 usual days in the mixture of look 2, of which +0.23 from currencies and -0.07 from oil. Found at 3:00: +0.01, error 0.03.
+- *What follows:* their sizes, together and with nothing in indices, **fit our days badly:** five errors off by our error alone, 1.6 to 2.3 if the uncertainty of their own figures is counted (reader); half their size 2.4, and 1.3 to 1.7. By the next evening half the size fits.
+- *What does not follow:* that currencies do not come back or that oil does not go on. The figure mixes three groups: indices that went on by nearly twice as much as currencies came back would hide the full size. And the days differ: theirs lie beyond two standard deviations, some 13 a year and pair, ours are twice as many and milder; they begin at 17:00, where the bid falls alone, we at 15:50. It is no replication.
+
+**Understood.** Taken together, these eight markets come back by less than 6% and go on by less than 1.5% of a large move by the next evening. The question of the round was whether two kinds lie hidden under that near zero, as the disagreement of the papers suggests. Six signs of haste or news, each borrowed from elsewhere and added with equal weight, do not part them visibly. Four readings remain, and these looks cannot tell them apart: there are no kinds; the price of the day alone does not show them (Evans and Lyons read them from who bought); some of the borrowed directions are wrong and cancel; or the difference is over before the evening.
+
+**First odds against the outcome:** both were meant for the part left alone, which is not opened. The learning half makes the money unlikely (look 4 was not taken) and says nothing certain of the traces.
+
+*Looks used: 4 figures of 10* (looks 1, 2 twice, 3).
+
+**Slips.** *Head's own:* he named CESifo as open although it stood on the closed list; it was not asked. *Ours:* no search for terms pages on most university hosts (section 3, sources); each look had its own commit, but the three runs fell within nineteen seconds, and no sentence of understanding was written between them, as the handbook asks. No figure is bent: the plan was whole before. What was lost is the thought itself. `r13_days.fear()` read the whole column of the fear index from disk and cut 2022 on away afterwards; none of it was used or shown, but the rule says not to read it.
+
+## 12. The recount
+
+A fresh `rc-checker` built looks 1 to 3 with own code ([`recheck_r13.py`](../../../../../../scripts/research/center/events_flow/recheck_r13.py)) from a [page of words](../notes/events_flow-r13_words.md) and wrote his figures down before he opened ours ([note](../notes/events_flow-r13_recheck.md)). He printed the five figures and counts, nothing else.
+
+| | Blind | Round |
+|---|---|---|
+| next evening; next morning; third evening | +0.058; +0.009; -0.007 | the same |
+| the set | +0.40 | the same |
+| its place among worthless sets | **84.1 of 100** | 86.9 of 100 |
+| large days, dates, every word | 1,429, 808 | the same |
+
+**Every word stands.** The place differs only by the lot: with the weeks in the round's order his program gives 86.9 too. One draw of 1,000 worlds is good to about one point. Both sides use the same door to the prices.
+*Faults he found, none changing a figure:* the one cancelled meeting of the Fed (March 2020, a closed year) is not dropped from the releases; the fear index as said under slips; a link in a docstring is out of date. The programs stay as they ran; whoever uses them again mends these first.
+
+## 13. The outside reader
+
+A fresh `rc-skeptic` without any part in the round ([note](../notes/events_flow-r13_outside_reader.md); no return opened).
+
+**His verdict, literally: "The joint guess of six borrowed directions was given a fair chance and is rightly closed at 86.9, the question whether a large day's making matters was given half of one, because the set was shown only by its mean and only at the evening, and what a believer could still honestly try is the currency paper as printed on the years after its sample, at about 1 in 40."**
+
+- **His best point, and it is right:** look 3 asks whether our six guesses are right *together*. It cannot hear a trace whose direction was borrowed wrongly, and no source gave a direction at this horizon. The handbook asks for mean, spread and hits of a set; the plan showed the mean alone, because I had counted the others as looks. A spread that names no trace should have been in the plan.
+- **The morning:** our sight is best at 3:00 (error 0.028 against 0.047), and that is where the paper puts the effect. The plan tried the traces on the evening only.
+- **Mended programs:** he read them and ran both trials, no fault. That closes the gap left open in section 10.
+- *Mended after him:* ten sentences of section 11. Two of mine were plainly wrong: that indices going on by half as much would hide the paper's figure (it takes nearly twice as much), and that the unread figures had not been computed.
+
+**What a believer would still try** (his odds for 4% a year after cost):
+
+| | Odds | Honest? |
+|---|---|---|
+| **the currency paper as printed,** its five pairs, 17:00 to Europe's open, on 2022 to October 2026; the spread at 17:00 first, as a count | 1 in 40; 1 in 6 for something before cost | yes, a replication |
+| do kinds exist at all, whatever their sign: the sum of the six squared ratios, one figure | 1 in 80 | yes, if it is written first what each answer leads to |
+| the set to the next morning | 1 in 60 | half: after a near miss |
+| who had to trade, seen and not guessed (volume, open interest) | 1 in 50 | yes, another round |
+| a sign for each market here; single traces; weeks; withheld currencies; the traces on 2022 on | 1 in 60 to 1 in 150 | no, or no witness |
+
+**The half left alone** is worth something as a judge only. He would open it once, for one frozen rule with signs fixed elsewhere, that sees half its expected size in 80 of 100 worlds, pays at that size after cost, and would be used. Nothing meets this today. **I agree,** and so for the figures kept back: by market and by trace they would only tell the next person what to ask.
+
+## 14. What the next round should do
+
+1. **Nothing more on these six traces,** on this half or the other.
+2. **If currencies are taken up again:** the paper as printed on years after its sample, and the bill first. What does a trade cost at 17:00 New York, and is anything left if it starts at 19:00 instead? That is a count. The years from 2022 on need the head's word; the yen's were read by `ef_gotobi_fix_now2`.
+3. **A question about forced trades needs the trades,** not their shadow in the price.
+
+**Lessons.**
+- A set of guesses can be wrong together or cancel. Show beside its mean one figure that does not care for signs, and count it.
+- Try the signs where the error is smallest, if the source puts the effect there.
+- Translate a source into the own figure *before* the look: then a mixture that hides what it should show is seen in time.
+- "Not computed" and "not seen" are two things. Write which.
+
+## Feedback of the head
+
+**Closed on 2 January 2027: how a large day was made does not tell us, in six borrowed ways, what comes after it.**
+
+- **Very good:** the power was written down before the first figure, so the "no" has a size: 6% of the move or more back by the next evening is ruled out, half that size is not and would hardly pay. What the program could have shown and did not was held back and stays unread. A skeptic's twelve points were mended before look 1. Ten sentences that said too much were taken back after the reader.
+- **The line held by three places in a hundred** (86.9, 90 asked; 84.1 in the blind recount with another lot). Nothing was bent.
+- **Weak, mine:** I took the three looks within seconds of each other, against my own rule of the night before. They were fixed in advance, so nothing is bent, but the pause is there to think and I left it out. And I named a closed site as a source.
+- **Weak, the plan's:** the set was shown by its mean alone; the handbook asks for spread and number of hits as well. Next time all three are fixed before.
+- **Lesson:** six directions borrowed from other markets and horizons are a guess and not a foundation. Where no source has measured a sign on this ground, a round begins with fewer signs or not at all.
+- **Left:** groups, sides and single traces of the learning half, and the closed years (some 750 dates). The printed currency rule on 2022 to 2026, spread at 17:00 New York counted first, is the one honest thing left here: 1 in 40, not now.
