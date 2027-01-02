@@ -84,6 +84,8 @@ Closed, do not walk again: few names picked by past strength alone, calendar rul
 
 ### The training of 1 January 2027
 
+**First day with the new models, seen on 2 January 2027, 15:42 UTC:** `book.json` of the ranking shows `through: 2027-01-01`, `models: 2026-12-31`, `awaits_models: false`; 32 positions, no stake lost. Started by hand at 15:37 UTC; "Coin demand" had come by itself at 15:29. What is left is the daily look.
+
 **Done on 1 January 2027, 11:29 UTC** (loaded from 9:20 UTC on, fitted from 10:51): models of 2027 handed over, checksum equal, no cell differs from the tables of the read, no series without its last day, no stop. Row entered in `models/trials.csv`. "Coin ranking" started by hand at 11:31 UTC and went through 31 December without waiting for models. **Still to see on 2 January:** the first day of 2027 in `book.json`, with `models` no longer 2025-12-31. What follows below is the order as it stood.
 
 The coin ranking gets new models once a year. **It runs by itself on the laptop; the head watches it and frees the way.** Details: [`HOSTING.md`](HOSTING.md), "What starts it".
