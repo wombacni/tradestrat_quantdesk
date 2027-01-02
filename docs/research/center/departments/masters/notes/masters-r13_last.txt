@@ -1,0 +1,11 @@
+THE LAST LOOKS. Learning half, before cost; programs of commit 03357b0049f24b561da2527b54b7a75d31acadff
+A. Against six published factors over the same windows, points a year
+   both sides raw +3.6 (error 0.9); left +4.5 (error 1.0); explained of the swing 13%; shares (error): market -0.031 (0.026), size -0.049 (0.038), value +0.005 (0.039), profit -0.021 (0.040), investment -0.117 (0.066), past year -0.019 (0.020)
+              LINE: NOT EXPLAINED BY OLD FACTORS
+   bought     raw +1.4 (error 0.8); left +1.2 (error 0.8); explained of the swing 19%; shares (error): market +0.008 (0.022), size +0.038 (0.033), value -0.043 (0.034), profit -0.053 (0.035), investment -0.024 (0.058), past year -0.043 (0.018)
+   sold       raw +2.3 (error 0.9); left +3.3 (error 0.9); explained of the swing 26%; shares (error): market -0.039 (0.024), size -0.087 (0.035), value +0.048 (0.037), profit +0.032 (0.037), investment -0.094 (0.062), past year +0.024 (0.019)
+   quiet      raw +2.4 (error 1.0); left +3.2 (error 0.9); explained of the swing 43%; shares (error): market -0.053 (0.025), size -0.002 (0.037), value +0.005 (0.038), profit +0.110 (0.039), investment -0.120 (0.064), past year +0.070 (0.020)
+   what the factors themselves made in these months, points a year: {'market': 21.3, 'size': 4.4, 'value': 1.5, 'profit': 2.9, 'investment': -0.5, 'past year': -0.4}
+B. Without free_sale: both sides +3.8 (error 0.9), bought +1.4 (0.7), sold +2.4 (1.0); lead for each point of swing 1.54
+C. Without buy: both sides +3.2 (error 1.2), bought +0.9 (1.1), sold +2.3 (0.9); lead for each point of swing 1.07
+LINE, more together than the best alone: YES (full book 1.58, free_sale 0.96)

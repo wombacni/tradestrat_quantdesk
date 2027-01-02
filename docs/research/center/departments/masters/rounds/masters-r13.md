@@ -420,7 +420,7 @@ Headline above zero in 11 of 13 half years, +4.0 without the best, -0.5 and -2.3
 - **Money, from the raw 3.6:** less trading 2.2 on the usual line, 1.2 on the hard one; less a loan of 0.5 to 1.5 and the lost interest of 0.5 it is **0.2 to 1.2, and -0.8 to 0.2.** At T-bills of 4% it loses. **For a private account nothing is left.** *(First written from the freed 4.4, one point higher; mended after the outside reader.)*
 - Two thirds sit on the sold side, which a private account can avoid and not earn (section 19).
 
-Looks used: 23 of 40. By the head's order and section 18 the rest is not taken: the narrow form (22), **chosen and learned weights and the mean of both (23 to 25), the joint book without the best sign and without `buy` (27, 28)**, size (30), one and six months (31, 32), accounts (33 to 36). Those in bold were ordered in the direction and are left out. **The half left alone stays unread, and the third condition alone shut it.**
+Looks used: 23 of 40. By the head's order and section 18 the rest is not taken: the narrow form (22), **chosen and learned weights and the mean of both (23 to 25), the joint book without the best sign and without `buy` (27, 28)**, size (30), one and six months (31, 32), accounts (33 to 36). Those in bold were ordered in the direction and are left out (27 and 28 were made good afterwards, section 26). **The half left alone stays unread, and the third condition alone shut it.**
 
 ## 22. The recount
 
@@ -448,7 +448,7 @@ A fresh `rc-skeptic` without any part in the round read it ([note](../notes/mast
 
 **His verdict, literally: "The account had a fair chance and is rightly closed; the question had half of one, because the condition that ended the round compared two uncleaned books although the headline was cleaned, and the ordered comparison without the best single sign was never run. The word stands, the unread half stays shut, and what remains is a lead of some 3.6 points before cost in the learning months, not luck of the months but unexplained, and too small for a private account: stands with these limits."**
 
-- **"Do they say more together than the best of them alone?"** was the question, and the page had no answer. Half of one can be read from saved figures: the joint book brings 1.6 points of lead for each point of swing, `free_sale` and `quiet` about 1.0 each. Whether the other eight hold anything *without* the best one was not looked at. So: **steadier together, not shown to be more.**
+- **"Do they say more together than the best of them alone?"** was the question, and the page had no answer. Half of one can be read from saved figures: the joint book brings 1.6 points of lead for each point of swing, `free_sale` and `quiet` about 1.0 each. Whether the other eight hold anything *without* the best one was not looked at. So: **steadier together, not shown to be more.** *(Looked at afterwards: section 26.)*
 - **His best attack: profit and book value are not matched.** The source of `quiet` finds its silent companies smaller, cheaper by book value and less profitable, and `quiet` is 420 of 803 sold companies. A good part of the sold side could be that. Dealing by lot does not test it. I have no answer to this.
 - **The lot was kind.** Early 2009, summer 2011, August 2015, late 2018 and March 2020 all fell to the half left alone. "Every weather is in both parts", as the program of the lot says, is wrong; that file stays as it is because the seed hangs on it.
 - **Fading likely, not shown:** first eight half years 5.2, last five 2.7, error of the gap 1.9.
@@ -475,7 +475,7 @@ A fresh `rc-skeptic` without any part in the round read it ([note](../notes/mast
 - Try every path of a program on invented returns: three faults of the joint program came out that way, none by reading.
 - Let the second person build from a page of words. He found the fault that my own invented persons could not see.
 
-**First odds against the outcome:** the signs together beat the best alone, 1 in 8: not answered (not opened). Point 9, 1 in 45: not met in the learning half.
+**First odds against the outcome:** the signs together beat the best alone, 1 in 8, meant for the half left alone: not opened. In the learning half it came out yes (section 26). Point 9, 1 in 45: not met in the learning half.
 
 ## 25. Three last looks: the question, not the account (plan, 2 January 2027; no return read)
 
@@ -504,3 +504,42 @@ A fresh `rc-skeptic` without any part in the round read it ([note](../notes/mast
 **What matching on profit and book value would take (not built).** `sec_fundamentals` has equity, operating income, net income and shares outstanding with the minute of filing. All three are on file for 83 to 85% of the companies above the line from 2013 on, 76% in 2012, 43% in 2011, 14% in 2010 and none in 2009, when small companies did not yet have to file in this form. So it would mean learning months from 2012 on, 59 of 77, an error about a seventh wider, splits between the day of the share count and t to be mended, and about an evening with a second pair of eyes.
 
 Looks after this run: 32 of 40 (A four, B and C one each).
+
+## 26. The three last looks (taken once, 2 January 2027, 03:30 UTC, programs of commit 03357b00)
+
+[Figures](../notes/masters-r13_last.txt). Learning half, points a year before cost (error):
+
+| | Raw | Left beside six old factors | Share in profit; in value |
+|---|---|---|---|
+| **both sides** | +3.6 (0.9) | **+4.5 (1.0)** | -0.02 (0.04); 0.00 (0.04) |
+| bought | +1.4 (0.8) | +1.2 (0.8) | -0.05 (0.04); -0.04 (0.03) |
+| sold | +2.3 (0.9) | +3.3 (0.9) | +0.03 (0.04); +0.05 (0.04) |
+| `quiet` alone | +2.4 (1.0) | +3.2 (0.9) | **+0.11 (0.04)**; 0.00 (0.04) |
+
+| | Both sides | Bought; sold | Lead for each point of swing |
+|---|---|---|---|
+| full book | +3.6 (0.9) | +1.4; +2.3 | 1.58 |
+| **B without `free_sale`** | **+3.8 (0.9)** | +1.4; +2.4 | 1.54 |
+| C without `buy` | +3.2 (1.2) | +0.9; +2.3 | 1.07 |
+| *`free_sale` alone* | | *+2.3* | *0.96* |
+
+**Words by the lines. A: NOT EXPLAINED BY OLD FACTORS. "More together than the best alone": YES.**
+
+**Understood.**
+- **The book is no old factor by name.** It hardly leans on any of the six; they explain 13% of its swing. But this was said before the look: in these months they earned so little that the line could hardly be missed. The yes is worth less than it sounds.
+- **What the shares say about the reader's suspicion:** he saw rightly where to look. Companies where nobody trades do move like weakly profitable ones (share 0.11, 2.8 errors) and like last year's losers (0.07). But that is worth 0.3 points of their 2.4, and in the sold side as a whole nothing of it is left to see (0.03). Nothing points to value. A factor of large companies can miss what is small and weak in ours, so matching would still be the harder test.
+- **The best sign can go and nothing is missed:** 3.8 without `free_sale`, 3.6 with it. So the lead does not hang on one sign, and the other eight hold something by themselves. Without `buy` it is 3.2, less steady.
+- **Where "more" comes from:** the sold side alone has 0.97 for each point of swing, no more than `free_sale`. What the book adds is the other side, and with it steadiness: two weak leads that hardly move together. It does not make the lead for a dollar larger in kind.
+- It is the same half and the same nine signs as before, so nothing here is a second proof, and the money of section 21 is unchanged: **-0.8 to 1.2 points a year for a private account at T-bills of 0.5%.** The word stands, the half left alone stays unread.
+
+Looks used in the end: 32 of 40.
+
+## Feedback of the head
+
+**Closed on 2 January 2027: insiders, read together, do say something; it is too little to be sold to a private account.**
+
+- **Very good:** the paper that had asked the same question was found first and named against ourselves. Signs, like shares, book and line stood before the lot; the lot cannot be turned. The nine were judged against nine worthless ones and not by the best of them, and so nobody fell in love with the two that led. A blind recount from a page of words gave 3.7 where we had 3.6.
+- **What we know now:** in the learning half the companies with good signs less those with bad ones lead like shares by 3.6 points a year before cost (error 0.9), above all 200 deals by lot; six old factors do not take it away, nor does leaving out the best sign. Two thirds sit on the side one must borrow. After trading, loan and lost interest -0.8 to 1.2 points are left.
+- **Weak:** the last condition of the word compared two uncleaned books and had no skeptic; it alone shut the other half. The word was left as it was, which is right. From now on a skeptic reads every plan that decides, not only the first.
+- **And mine:** nine looks in one run and two programs in one minute were my order. The plans stood before, so no figure is bent, but the thought between them was short.
+- **Kept as a building block,** the first of this cycle: nine signs for companies *not* to hold, in a long book that trades anyway. First step then: profit and book value of the companies themselves matched, learning half, 2 points must stay. The other half opens once, for a frozen rule that somebody would use.

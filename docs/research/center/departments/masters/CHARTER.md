@@ -11,6 +11,8 @@ idea that belongs to another department gets a card with that department's name.
 
 ## Current direction
 
+**After round 13 (head, 2 January 2027): the department rests.** What officers and directors do with their own shares, read together, leads like shares by 3.6 points a year before cost in the learning half (`ma_insider_picture`): real-looking, too small for a book of its own, kept as a building block for a list of companies not to hold. 78 months stay unread.
+
 **Round 13 (head, night to 2 January 2027): everything insiders do, read together. A long round** (handbook, section 4, point 8; until the evening of 4 January, longer if it is worth it). It comes out of the reading round `momentum-r13` ([table](../momentum/notes/momentum-r13_table.md), rows 2, 7, 8, 13) and of the one rule of ours that was confirmed: many small stakes, several weak signals joined, learned anew each year (`ml_coin_week_rank_v2`).
 
 1. **The question.** An officer does many things with his shares: buys, sells by habit, sells out of habit, stops selling, exercises options and keeps or sells all, gives away, lets a plan sell for him, sits on two boards. Each sign alone is worth one to three points a year and was looked at here only for purchases (`ev02`, `ev56`, `US08`, `US18`, `LT33`; `discovery` D1 for the sum of sales). **Do they say more together, as the picture of one person and of one board, than the best of them alone, and more than last year's price?**

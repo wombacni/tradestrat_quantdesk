@@ -26,7 +26,7 @@ change and why, what the owner has to decide.
 7. **Terms before the charter.** Brazil was called a likely yes on the word of a search summary; its own page forbids programs.
 8. **Traders on GMX lost costs, not bets:** 17 million on 75 billion dollars, what they overpaid in price. So neither following nor opposing them can pay.
 
-**Closed after this look was written, 1 January 2027, day (fifty-three rounds):** no new strategy.
+**Closed after this look was written, 1 January 2027, day (fifty-four rounds):** no new strategy.
 
 | Round | Question | Answer |
 |---|---|---|
@@ -44,6 +44,7 @@ change and why, what the owner has to decide.
 | `models-r12` | What is left of the interest for locking a coin, if its perpetual is sold against it? (long round) | A part is missing in funding; 1.4 points a year above T-bills outside 2021 on money bound twice, 4 asked. Closed, eight quarters unread |
 | `cross_asset-r12` | Who earns when index funds must buy a new 25-dollar paper on a known day? (long round) | The day is real (six times the usual volume), the price hardly moves: +0.3% a paper before 0.27% of cost. Closed, half of the papers unread |
 | `momentum-r13` | Which ground is worth the next long round? (reading and counting only) | Twenty candidates in a table, none by itself; what insiders do, taken together, is the next ground |
+| `masters-r13` | Do nine signs from insiders' own shares say more together than the best alone? (long round) | Yes in the learning half, 3.6 points a year before cost and steadier than the best; after cost and loan nothing for a private account. Kept as a list to avoid, half unread |
 
 *What they add:* (1) Unread weeks of open years are the cheapest judge of a near miss: one night, no closed year. (2) Ask first the cheapest question that can break the chain: two of these rounds did their whole bill before a figure that lay in the store. (3) That a strategy is sold as a fund is no argument for it. (4) Three of the four ended before a rule's return was read, so they cost no evidence. (5) The payment days were the first rule here to hold on years kept apart, and they died on the next ones, around their publication. A pattern with a known date and nothing that keeps others out does not wait: every new card names the wall.
 
