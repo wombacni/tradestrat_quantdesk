@@ -624,3 +624,7 @@ rounds:
     old factors; after trading, loan and lost interest -0.8 to 1.2; kept as a list of companies to avoid, 78 months
     unread.'
   closed: '2027-01-02T03:31:40+00:00'
+- id: events_flow-r13
+  department: events_flow
+  stage: scouting
+  started: '2027-01-02T07:39:07+00:00'
