@@ -2,7 +2,12 @@
 
 ## Resume here
 
-Round `masters-r12`, 1 January 2027, night: **handed in for `result_review`, nothing runs.** Long round on weekly positions in goods futures. The first check was run once (commit f312b007) and missed its lines: 2.3% a year after cost, ratio 0.23, 83 of 100 draws by lot; recounted blind, three of four lines missed in both programs, the fourth is zero. Outside reader: fair chance for the rule, not for the source's own claim; closing is right. Page `rounds/masters-r12.md` (result section 8, **what the next idea about positions can build on: section 11**); notes `masters-r12_sources.md`, `_plan.md`, `_build.md`, `_skeptic_plan.md`, `_first_check.txt`, `_recheck.md`, `_outside_reader.md`, `_links_again.txt`, `_ground.txt`; draft entry `entries/ca_position_changes.yaml`; card `tested`; code `scripts/research/center/masters/r12_*.py`, `recheck_r12_first_check.py`.
+Round `masters-r13`, 2 January 2027: **finally handed in, nothing runs, nothing is open.** Nine signs of insiders read together. Joint book in the learning half: both sides +3.6 points a year before cost (error 0.9), above 200 deals by lot; **settled word ENDS THE ROUND** (no account; price alone earned more on the same yardstick, a comparison I built badly). Recounted blind, agrees. Outside reader: fair chance for the account, half of one for the question. Three last looks by the head's order: without the best sign still +3.8 (0.9), so **more together than the best alone: yes, in the learning half;** six old factors leave 4.5 (1.0), which could hardly come out otherwise. 32 of 40 looks.
+Page `rounds/masters-r13.md` (result 21, recount 22, reader 23, **what a stranger must know: 24**, last looks 26); notes `masters-r13_*`; draft entry `entries/ma_insider_picture.yaml`; card `tested`; code `r13_*.py`, `recheck_r13.py`, `skeptic_r13.py`; saved series only in scratch `ma13/build`, rebuilt in minutes.
+Next: the head's entry and the close. The half left alone (78 months) stays unread; before anything is opened again mend the two faults named at the head of `r13_signs.py`. `r13_halves.py` must not change by a letter.
+**Lessons:** a condition needs the same cleaning as the headline and its chance beside it. Let a skeptic read the last plan too, not only the first. Look first for the paper that already asked the question. Try every path of a program on invented returns. A page of words without figures is the best brief for a recount.
+
+*Before that:* Round `masters-r12`, 1 January 2027, night: **handed in for `result_review`, nothing runs.** Long round on weekly positions in goods futures. The first check was run once (commit f312b007) and missed its lines: 2.3% a year after cost, ratio 0.23, 83 of 100 draws by lot; recounted blind, three of four lines missed in both programs, the fourth is zero. Outside reader: fair chance for the rule, not for the source's own claim; closing is right. Page `rounds/masters-r12.md` (result section 8, **what the next idea about positions can build on: section 11**); notes `masters-r12_sources.md`, `_plan.md`, `_build.md`, `_skeptic_plan.md`, `_first_check.txt`, `_recheck.md`, `_outside_reader.md`, `_links_again.txt`, `_ground.txt`; draft entry `entries/ca_position_changes.yaml`; card `tested`; code `scripts/research/center/masters/r12_*.py`, `recheck_r12_first_check.py`.
 Next: the head's review and entry. No further look at this rule in any form; 2015 to 2021 stays unread for the next idea about positions.
 **Lessons:** let a second person build the rule from the words: the order of ties alone was worth 0.27 of ratio, and mine was the lucky one. Ask in which goods an effect sits and what those cost, before building on it. Count contracts for a real account before the curve. Know since when a report was printed, not only since when it exists. A line at 90 of 100 needs more than 200 draws.
 
@@ -38,6 +43,13 @@ Closed sites: `docs/research/center/CLOSED_SITES.md`. Rounds 1 to 5 are closed.
 
 Newest first: date and time, who, what was done, where the files are, what comes next.
 
+- 2 Jan 2027, lead: three last looks taken once, page, entry, card brought into line; final hand-in.
+- 2 Jan 2027, lead: looks 15 to 18 and the joint book opened once; the round ends by its words; recount and outside reader in, page mended, entry and card written; report to the head.
+- 2 Jan 2027, lead: looks 11 to 14 dropped on the head's word; programs and plans for 15 to 18 and for the joint book written; report to the head.
+- 2 Jan 2027, lead: looks 3 to 10 taken once, two pillars, the nine together small and real-looking; plan and program for looks 11 to 18 written; report to the head.
+- 2 Jan 2027, lead: look 1 taken once, not carrying; described; plan and program for looks 3 to 10 written; report to the head.
+- 2 Jan 2027, lead: foundation, nine signs, counts, sums, lot program, look 1 and card done; skeptic in, twelve points mended; report to the head.
+- 2 Jan 2027, lead: `masters-r13` opened, memory searched, two scouts in, three carrying papers read.
 - 1 Jan 2027, lead: first check run once, lines missed; recount and outside reader in; page, entry, card, lessons written; report to the head.
 - 1 Jan 2027, lead: workshop, nine programs, some 310 forms; rule written; skeptic and a second build found two faults (ties by the alphabet, reports before 2000 only every two weeks), plan repaired.
 - 1 Jan 2027, lead: `masters-r12` opened; 16 sources in, ground counted, halves drawn by lot and locked; to the head for commit.

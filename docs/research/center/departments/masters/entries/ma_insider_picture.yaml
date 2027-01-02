@@ -1,0 +1,52 @@
+id: ma_insider_picture
+title: Everything officers and directors do with their own shares, read together as one score
+family: factor_themes
+group: followups
+status: exploratory
+asset_class: US stocks above 1 million dollars a day and 5 dollars, dead companies in
+horizon: three months
+period: learned on 77 holding months of 2009 to 2021, half of each year by lot; the other 78 unread
+tested_on: '2027-01-02'
+idea: >-
+  Nine signs from Form 4, fixed from literature and reason before any return: bought out of habit, skipped a yearly sale, exercised options and kept every share (good); sold a fifth or more freely, exercised years early and sold all, skipped a yearly purchase, gave shares away
+  and told it late, sold under a plan only weeks old, nobody trades for half a year (bad). Added up with equal weight; companies above zero bought, below zero sold, against twenty like shares.
+idea_source: Head of research, 2 January 2027; Heckmann, Jacobs, Schwarz (JFQA 2026) count 33 such signs; Hong and Li 2016 for the skipped sale; Aboody and others 2008 for exercises kept
+reason: What breaks a person's habit or costs him money is a choice, and nobody files a form on what was not done. The work is dull, so the price may be slow.
+data: ext/sec_insider_trading (by the minute of acceptance) and ext/sharadar
+data_read:
+- ext/sec_insider_trading, ext/sharadar, US shares above 1 million dollars a day | half of 2009 to 2021 by lot, 77 holding months | workshop, 32 counted looks
+- ext/french, six US factors by day | days of the learning months | the joint book set against old factors
+- the same, without a return after a sign | 2009 to 2021 | counts, traits, swings of books dealt by lot
+locked_read: none; 78 holding months of 2009 to 2021 unread for these signs, 2022 on closed
+benchmark: twenty like shares of the same industry (dollars traded, past year, half year, last month, daily swing); the same scores dealt by lot; past price alone
+headline:
+  value: 3.6
+  metric: points a year before cost, bought less sold over like shares, learning half (error 0.9); recounted blind 3.7; freed of market and swing 4.4 (error 1.1)
+plain: Nine things officers and directors do with their own shares told a little about the next three months when read together. After trading, borrowing and lost interest nothing is left for a private account.
+result: >-
+  Before cost, three months held, learning half. Joint book: bought +1.4, sold 2.3 behind, both 3.6 points a year (error 0.9), above all 200 deals of the same scores by lot; swing 2.3% a year. From 3.6, trading takes 1.4 to 2.4, a loan 0.5 to 1.5, lost interest 0.5 (4 at today's rates): -0.8 to 1.2 left.
+  Single signs: large free sales 2.3 (0.9) and companies where nobody trades 2.4 (1.0) fall behind; fresh plans 3.0 (1.6), purchases +1.0 (1.0), skipped sale +0.4 (0.8), the others within an error. The nine differ among themselves no more than luck. Two signs of one person say no more than one; several persons alike a hint (1.6, error 0.9).
+  Without the best sign (free sales) both sides still bring 3.8 (0.9), without purchases 3.2 (1.2); lead for each point of swing 1.58 for the full book, 0.96 for the best sign. Beside six published factors 4.5 (1.0) are left; they earned so little in these months that this could hardly come out otherwise, as was said before the look.
+verdict: >-
+  Ends by the words written beforehand: no account (4.4 of 6.4 points needed; bought side 1.5 of 4.7), and price alone earned more on the same yardstick (5.6, error 2.3, against 3.2). That last comparison was badly built: the price book lived on the rising market. In the learning half the
+  signs say more together than the best of them alone, by the line written for it: the two sides steady each other, the lead for a dollar hardly grows. Old factors do not explain it, which is weak news; profit and book value of the companies themselves are not matched. Same months and signs throughout, so no second proof. Exploratory, no tier.
+failure_class: costs
+trials: 32
+reopen_if: >-
+  Only as a list of companies not to buy, for a long book that trades anyway: first one look in the learning half with profit and book value matched, and 2 points must stay. The unread half opens once, for a frozen rule somebody would use.
+notes: >-
+  Matching on profit and book value by filing day would be possible for 83 to 85% of the companies from 2013 on and hardly before 2011. Companies where nobody trades move a little like weakly profitable ones, worth 0.3 of their 2.4 points.
+  Recounted blind from a page of words, every figure within half an error. Two small faults found and named in the program (1% of purchases lost; exercises filed late excuse a free sale). The falls of 2009, 2011, 2015, 2018 and 2020 all lie in the unread half. Form 5 is missing in the file; from 2023 the law
+  changed plans and gifts, so two of the signs end there. Purchases of these years were read by five earlier screens.
+sources:
+- docs/research/center/departments/masters/rounds/masters-r13.md
+- docs/research/center/departments/masters/notes/masters-r13_joint.txt
+- docs/research/center/departments/masters/notes/masters-r13_last.txt
+- docs/research/center/departments/masters/notes/masters-r13_looks3to10.txt
+- docs/research/center/departments/masters/notes/masters-r13_recheck.md
+- docs/research/center/departments/masters/notes/masters-r13_outside_reader.md
+- docs/research/center/departments/masters/notes/masters-r13_scout_a.md
+- docs/research/center/departments/masters/notes/masters-r13_scout_b.md
+links:
+  code: scripts/research/center/masters/r13_joint.py
+  result: docs/research/center/departments/masters/rounds/masters-r13.md

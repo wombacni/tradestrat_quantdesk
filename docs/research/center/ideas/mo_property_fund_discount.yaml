@@ -1,0 +1,18 @@
+id: mo_property_fund_discount
+department: momentum
+title: Shares of German open property funds bought on the exchange far under their redemption price
+thesis: >-
+  Who wants out of an open property fund has to give twelve months' notice; who will not wait sells on the exchange, on 17 December 2026 at 12 to 56% under the redemption price. Buy there, hold 24 months, give notice, get the redemption price.
+who_pays: Holders who will not or cannot wait. The wait is set by law (KAGB, section 255), so the wall is patience and counts neither heads nor money.
+source: >-
+  Finanztip, 17 December 2026 (page read) - discounts of 14 funds. Schnejdar, dissertation Regensburg 2018 (chapter 3 with its figures read) - nine funds closed after October 2008: who bought on the exchange from 2008 to the middle of 2010 and held to March 2017 lost 10 to 70%, who bought in 2012 to 2014 won up to 28% in all, fees and payouts counted (read off small charts, in per cent of the appraised value; the printed formula has a sign turned round; an entry fee of 5% that a buyer on the exchange does not pay is taken off, so the buyers look some 10 points too poor; the 28% assume no further fall in value). KAGB sections 255 and 346 (scout).
+nearest: [ml_wall_list, ef_lockup_short]
+new: Nothing on open property funds here. Searched - property fund, notice period, redemption discount, Immobilien.
+data: >-
+  No file of old exchange prices that programs may read. Fourteen funds, one shared wave, one earlier wave - nothing to test. Trading is thin, 0.02 to 0.2% of a fund a month.
+  The breaking question, answered by the source - did early buyers of the last wave win? No. The redemption price is an appraisal and falls later, by 4.5% a year in the mean for funds in trouble (chapter 4, outside reader). Whether today is early or late is a guess - withdrawals since 2023 and closures in 2026 speak for early, discounts as large as in 2012 to 2014 for late.
+  Arithmetic - a quarter under the price, value down a tenth, paid after three years: 8.5% a year; value down a quarter, four years: 2.3%. Odds of the lead 1 in 6 for 4 points a year above bills.
+status: rejected
+decision: "Head, 2 January 2027: one wave, no price file, and early buyers of the last wave lost 10 to 70%."
+kb:
+date: 2027-01-02

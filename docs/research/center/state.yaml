@@ -605,3 +605,22 @@ rounds:
     the price hardly shows it: +0.32% a paper to that day, +0.19% to ten sessions after, one purchase and sale 0.27%;
     closed as a trade, 371 papers kept unread.'
   closed: '2027-01-01T23:52:01+00:00'
+- id: momentum-r13
+  department: momentum
+  stage: closed
+  started: '2027-01-02T00:02:35+00:00'
+  outcome: useful_negative
+  feedback: 'Twenty candidates from reading and counting, each against its strongest opponent: none is worth a long
+    round alone; single effects that survive bring 1 to 3 points a year, so the next round joins several weak signals
+    of one origin (what insiders do).'
+  closed: '2027-01-02T00:41:49+00:00'
+- id: masters-r13
+  department: masters
+  stage: closed
+  started: '2027-01-02T00:42:17+00:00'
+  outcome: useful_negative
+  feedback: 'Nine signs from what officers and directors do with their own shares, added with equal weight: 3.6
+    points a year over like shares before cost (error 0.9), above all 200 deals by lot and not explained by six
+    old factors; after trading, loan and lost interest -0.8 to 1.2; kept as a list of companies to avoid, 78 months
+    unread.'
+  closed: '2027-01-02T03:31:40+00:00'

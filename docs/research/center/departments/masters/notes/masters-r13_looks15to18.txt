@@ -1,0 +1,5 @@
+LOOKS 15 TO 18. Learning half, three months held, before cost; programs of commit 65ef89db3f3bd2fc1617ecd1179a49d5a841a431
+15 person, good: two and more less one     +0.9 points a year, error 1.2; half years above zero 7 of 13; the groups +1.2 and +0.3; months 77   NOT SHOWN
+16 person, bad: two and more less one      -0.9 points a year, error 1.0; half years above zero 5 of 13; the groups +1.6 and +2.5; months 77   NOT SHOWN
+17 board: several less one                 +1.6 points a year, error 0.9; half years above zero 9 of 13; the groups +2.0 and +0.5, +3.7 and +2.1; months 77   HINT
+18 for and against at once                 -0.9 points a year, error 1.1; half years above zero 6 of 13; the groups -0.9; months 77   SUM RULE NOT CONTRADICTED

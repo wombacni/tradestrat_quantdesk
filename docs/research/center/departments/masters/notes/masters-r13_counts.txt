@@ -1,0 +1,98 @@
+              person_months  company_months  companies
+sign                                                  
+buy                   74136           46743       6204
+buy_fall              22466           12517       4258
+free_sale             28034           22132       4565
+gift                   7258            6493       1836
+habit_sale            36724           22296       2381
+kept                  12033            9410       2920
+other_buy             29476           27232       5363
+quiet                302236          302236      12457
+sells_here              395             386        312
+short_plan            12391            9036       1760
+silent                45587           33111       3790
+silent_buyer          17144           11547       3117
+sold_early            11018            8320       1946
+1. IS THE FILE WHOLE
+   liquid companies with at least one form of an officer or director in the year: {2009: 0.96, 2010: 0.961, 2011: 0.966, 2012: 0.966, 2013: 0.968, 2014: 0.966, 2015: 0.967, 2016: 0.97, 2017: 0.971, 2018: 0.973, 2019: 0.973, 2020: 0.975, 2021: 0.969}
+   companies with forms that find no share in the price file at all: 0.445
+   one name, two person numbers at the same company: 0.0019 of 139875 pairs
+   code P: lines filed too late to count (10 business days): 0.048
+   code S: lines filed too late to count (10 business days): 0.011
+   code G: lines filed too late to count (60 business days): 0.116
+   exercises: 0.33 of the lines have no strike (vesting shares, out); of the rest 0.024 without an end date, 0.72 with more than a year to run
+   sales under a named plan: the footnote gives the day of adoption in 0.50; of these 0.19 within 60 days
+
+2. COMPANIES WITH THE SIGN, above the line (1m dollars a day, 5 dollars, a year of prices)
+             share of all its company-months above the line a year, middle fewest 2009-12 2018-21 held at once (3 months), middle lowest month companies
+buy                                                    0.49           1640   1383    1654    1939                             356          170      3721
+silent                                                 0.84           2140   1121    1564    2289                             402          158      2827
+kept                                                   0.62            494    339     465     414                              98           51      1842
+free_sale                                              0.82           1359   1013    1199    1446                             324           72      3167
+sold_early                                             0.86            490    267     652     414                             109           15      1576
+silent_buyer                                           0.32            277    234     288     286                              56           22      1261
+gift                                                   0.91            509    246     348     481                              87           37      1586
+short_plan                                             0.85            596    341     523     667                             116           26      1402
+quiet                                                  0.19           4270   3183    3999    5094                             488          300      4039
+buy_fall                                               0.45            416    101     404     576                              60      under 5      2380
+other_buy                                               0.6           1214   1032    1179    1318                             264          142      3107
+sells_here                                             0.72             21     16      20      22                               5      under 5       230
+habit_sale                                             0.91           1701    782    1047    1798                             277           44      2021
+
+   company-months by year
+       buy silent kept free_sale sold_early silent_buyer gift short_plan quiet buy_fall other_buy sells_here habit_sale
+y                                                                                                                      
+2009  1640   1697  347      1013        267          327  246        341  4270      708      1174         18        782
+2010  1551   1121  509      1231        668          312  307        555  4111      167      1032         19        924
+2011  1967   1468  507      1195        816          234  418        601  3762      550      1385         22       1028
+2012  1458   1970  498      1356        859          277  421        596  3854      192      1124         19       1453
+2013  1383   2037  521      1782        819          292  537        682  3183      101      1084         22       1650
+2014  1613   2520  510      1471        669          242  534        645  4037      236      1214         23       1834
+2015  2102   2847  494      1397        589          261  521        508  4269      551      1587         21       1944
+2016  1876   2731  449      1323        359          277  509        480  4836      503      1365         28       1686
+2017  1617   2136  345      1622        486          318  509        574  4840      265      1120         18       1741
+2018  1926   2368  397      1424        451          238  516        611  4995      416      1299         27       1701
+2019  1898   2417  339      1359        358          259  397        582  4877      564      1392         16       1791
+2020  2334   2230  414      1251        355          303  436        610  4727     1053      1475         21       1723
+2021  1597   2140  508      1751        490          343  574        865  5777      269      1104         24       1978
+
+3. HOW THE SIGNS GO TOGETHER (state of three months; how many times more often than chance)
+              buy  silent  kept  free_sale  sold_early  silent_buyer  gift  short_plan  quiet  buy_fall  other_buy  sells_here  habit_sale
+buy           NaN     0.8   1.2        0.7         0.7           1.9   0.9         0.7    0.5       6.4        1.2         1.3         0.6
+silent        0.8     NaN   1.3        1.3         1.4           0.6   1.7         1.5    0.4       0.9        1.1         1.3         3.2
+kept          1.2     1.3   NaN        1.3         2.3           1.0   1.5         1.6    0.5       1.2        1.1         1.7         1.6
+free_sale     0.7     1.3   1.3        NaN         2.0           0.8   1.6         1.5    0.3       0.4        1.0         4.0         1.8
+sold_early    0.7     1.4   2.3        2.0         NaN           0.6   1.9         1.9    0.2       0.2        1.2         2.2         2.0
+silent_buyer  1.9     0.6   1.0        0.8         0.6           NaN   0.8         0.7    0.8       1.3        1.1         1.7         0.5
+gift          0.9     1.7   1.5        1.6         1.9           0.8   NaN         1.7    0.4       0.5        1.2         2.1         2.1
+short_plan    0.7     1.5   1.6        1.5         1.9           0.7   1.7         NaN    0.2       0.4        1.0         1.7         2.1
+quiet         0.5     0.4   0.5        0.3         0.2           0.8   0.4         0.2    NaN       0.5        0.9         0.3         0.1
+buy_fall      6.4     0.9   1.2        0.4         0.2           1.3   0.5         0.4    0.5       NaN        1.3         0.8         0.4
+other_buy     1.2     1.1   1.1        1.0         1.2           1.1   1.2         1.0    0.9       1.3        NaN         2.6         1.0
+sells_here    1.3     1.3   1.7        4.0         2.2           1.7   2.1         1.7    0.3       0.8        2.6         NaN         1.8
+habit_sale    0.6     3.2   1.6        1.8         2.0           0.5   2.1         2.1    0.1       0.4        1.0         1.8         NaN
+   links (correlation) above 0.10 in size: {'buy~quiet': -0.11, 'buy~buy_fall': 0.46, 'free_sale~quiet': -0.14, 'free_sale~habit_sale': 0.1, 'quiet~silent': -0.13, 'habit_sale~silent': 0.33, 'habit_sale~quiet': -0.16}
+   share of company-months with 0, 1, 2, 3 or more signs at once: [np.float64(0.363), np.float64(0.46), np.float64(0.145), np.float64(0.032)]
+   the nine signs of the page; companies a month by good less bad signs, middle month: {'2+': 51, '1': 458, '-1': 710, '-2-': 93} lowest: {'2+': 19, '1': 258, '-1': 404, '-2-': 14}
+   persons with a sign in the same company and month: 1, 2, 3 or more: [np.float64(0.67), np.float64(0.204), np.float64(0.126)]
+   persons with two or more signs in one month: 0.008
+
+4. ONLY THE PRICE IN ANOTHER COAT? (place among the liquid: 0 lowest, 1 highest; middle company 0.50)
+             size past year last month swing weakest third strongest third named by price, size, industry         most over its share
+buy          0.46      0.43       0.47  0.51          0.43            0.25                           0.65                  Money x1.5
+silent       0.62      0.47       0.50  0.47          0.37            0.29                           0.69  Software and services x1.8
+kept         0.50      0.57       0.50  0.56          0.26            0.44                           0.66                  Drugs x2.8
+free_sale    0.59      0.59       0.55  0.46          0.20            0.44                           0.66  Software and services x1.3
+sold_early   0.62      0.66       0.52  0.49          0.13            0.55                           0.73               Consumer x1.5
+silent_buyer 0.41      0.53       0.50  0.47          0.29            0.35                           0.69              Utilities x2.1
+gift         0.69      0.58       0.53  0.40          0.21            0.42                           0.72               Consumer x1.5
+short_plan   0.57      0.60       0.54  0.51          0.21            0.47                           0.68                 Health x1.9
+quiet        0.39      0.45       0.50  0.56          0.42            0.27                           0.68              Utilities x1.6
+buy_fall     0.45      0.25       0.36  0.68          0.72            0.09                           0.88                 Energy x1.8
+other_buy    0.58      0.50       0.50  0.48          0.33            0.34                           0.61                  Drugs x1.6
+sells_here   0.57      0.64       0.52  0.50          0.16            0.51                           0.59                 Health x1.6
+habit_sale   0.64      0.54       0.51  0.47          0.27            0.39                           0.75  Software and services x2.2
+
+5. WHO STANDS BEHIND SOME SIGNS
+   other_buy: persons 5259 ; share of person-months by the ten busiest persons: 0.04 ; seats of a middle person: 4
+   quiet: companies 4039 ; share of months quiet for a company that is ever quiet: 0.18

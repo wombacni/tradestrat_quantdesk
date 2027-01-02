@@ -1,0 +1,21 @@
+tables 5b055294
+silent: 27682 cases with like shares of 27682; a decision month fewest 46, middle 161, most 377
+   place of the case, of its like shares, mean distance: {'dollars': (0.623, 0.6, 0.044), 'year': (0.467, 0.489, 0.099), 'half': (0.477, 0.488, 0.095), 'month': (0.496, 0.499, 0.102), 'swing': (0.47, 0.452, 0.1)}
+   like shares used: 5099 companies; the busiest tenth stands in 39% of the places
+habit_sale: 20235 cases with like shares of 20235; a decision month fewest 41, middle 116, most 253
+   place of the case, of its like shares, mean distance: {'dollars': (0.645, 0.62, 0.044), 'year': (0.545, 0.54, 0.095), 'half': (0.536, 0.531, 0.092), 'month': (0.515, 0.515, 0.101), 'swing': (0.472, 0.447, 0.097)}
+   like shares used: 4961 companies; the busiest tenth stands in 45% of the places
+place of the case / of its like shares
+              cases    dollars       year       half      month      swing
+buy           22962  0.46/0.47  0.43/0.45  0.41/0.44  0.47/0.47  0.51/0.47
+kept           5838  0.50/0.50  0.57/0.55  0.54/0.53  0.50/0.50  0.56/0.52
+free_sale     18175  0.59/0.58  0.59/0.57  0.60/0.57  0.55/0.54  0.46/0.44
+sold_early     7186  0.62/0.61  0.66/0.62  0.63/0.60  0.52/0.52  0.49/0.46
+silent_buyer   3683  0.41/0.42  0.53/0.52  0.52/0.51  0.50/0.50  0.47/0.44
+gift           5925  0.69/0.67  0.58/0.56  0.57/0.56  0.53/0.52  0.40/0.40
+short_plan     7650  0.57/0.57  0.60/0.58  0.60/0.58  0.54/0.53  0.51/0.48
+quiet         57538  0.39/0.42  0.45/0.47  0.48/0.48  0.50/0.50  0.56/0.51
+tables 5b055294
+planted 0.0 points a year: found -0.02, scatter of 200 worlds 0.79, error named by the program 0.80; {'NOT CARRYING': 175, 'BLOCK': 24, 'PILLAR': 1}
+planted 2.0 points a year: found +1.83, scatter of 200 worlds 0.87, error named by the program 0.80; {'BLOCK': 104, 'PILLAR': 55, 'NOT CARRYING': 41}
+planted 3.2 points a year: found +3.06, scatter of 200 worlds 0.83, error named by the program 0.81; {'PILLAR': 151, 'BLOCK': 42, 'NOT CARRYING': 7}

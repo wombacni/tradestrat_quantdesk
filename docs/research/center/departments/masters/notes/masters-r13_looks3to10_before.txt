@@ -1,0 +1,20 @@
+buy           cases that earn in the learning half  13788; positions a month, middle 407, fewest 269; months with all three tranches 77 of 77, with none 0
+kept          cases that earn in the learning half   3578; positions a month, middle 110, fewest 64; months with all three tranches 77 of 77, with none 0
+free_sale     cases that earn in the learning half  11694; positions a month, middle 362, fewest 213; months with all three tranches 77 of 77, with none 0
+sold_early    cases that earn in the learning half   4580; positions a month, middle 130, fewest 55; months with all three tranches 77 of 77, with none 0
+gift          cases that earn in the learning half   3536; positions a month, middle 98, fewest 41; months with all three tranches 77 of 77, with none 0
+silent_buyer  cases that earn in the learning half   2353; positions a month, middle 69, fewest 46; months with all three tranches 77 of 77, with none 0
+short_plan    cases that earn in the learning half   4817; positions a month, middle 151, fewest 86; months with all three tranches 77 of 77, with none 0
+quiet         cases that earn in the learning half  35924; positions a month, middle 1129, fewest 730; months with all three tranches 77 of 77, with none 0
+150 invented worlds
+              scatter  error named  true 0: pillar in 100  true 0: block in 100  true 2: pillar in 100  true 2: block in 100  true 4: pillar in 100  true 4: block in 100
+sign                                                                                                                                                                     
+buy               0.8          0.8                      1                    15                     52                    43                     99                     1
+kept              1.4          1.4                      1                    15                     30                    37                     80                    15
+free_sale         0.9          0.9                      1                    19                     54                    42                     99                     1
+sold_early        1.8          1.6                      3                    17                     29                    27                     66                    23
+gift              1.4          1.5                      3                    15                     25                    38                     76                    21
+silent_buyer      2.0          1.9                      5                    18                     25                    29                     55                    29
+short_plan        1.4          1.4                      3                    21                     38                    33                     83                    15
+quiet             0.6          0.7                      0                     3                     46                    51                     99                     1
+eight worthless signs: at least one pillar in 16 of 100 worlds, at least one block or better in 73 ; blocks or better on average 1.4

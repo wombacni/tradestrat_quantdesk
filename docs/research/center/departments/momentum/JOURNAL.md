@@ -2,6 +2,12 @@
 
 ## Resume here
 
+**2 January 2027: round `momentum-r13` (reading and choosing) finished and handed in. No return of a rule was read, nothing runs, nothing committed by the department.**
+- Result: no card deserves a long round. Page `rounds/momentum-r13.md`; table of 20 `notes/momentum-r13_table.md`; scouts `notes/momentum-r13_scout_a.md`, `_b.md`, `_c.md`; outside reader `notes/momentum-r13_outside_reader.md`, his points are worked in.
+- Cards: `mo_rights_for_sale`, `mo_insider_silence` (proposed); `mo_bitcoin_against_the_many`, `mo_property_fund_discount` (rejection proposed by the lead, head to confirm).
+- Counts: `scripts/research/center/momentum/r13_silence_count.py`, `r13_moves_count.py`, `r13_supply_count.py`, `r13_sums.py`; outputs `notes/momentum-r13_*.txt`. New refusals in `CLOSED_SITES.md`.
+- **Next step (head):** decide on the four cards, feedback, close.
+
 **1 January 2027, night: round `momentum-r12` finished and handed in for `result_review`. AGAINST. Nothing runs, nothing committed by the department.**
 - Read once by a checker: -4.2% a year, largest loss 39%. Result `next-level/results/mo_day_timetable/` (`RESULT.md`, `result.json`, `read.txt`, `reader.txt`, `READER.md`). Page `rounds/momentum-r12.md`, sections 6 to 9 (read, outside reader, lessons, what next).
 - Drafts: `entries/mo_day_timetable.yaml`, `entries/mo_minutes_ground.yaml` (workshop), `entries/mo_day_timetable_record.yaml.txt` (record, verdict, notes, card). Series for the record only in the store, `nl_results/center/momentum/r12_timetable/record.parquet`, made by `r12_record.py`.

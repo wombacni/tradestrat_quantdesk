@@ -1,0 +1,75 @@
+forms opened up to 2021-12-31
+
+== habit of 2 years
+       due  sold again  silent  gone or unseen  sold early  silent company-months  silent companies
+year                                                                                               
+2009  5080        1523     898             953        2044                    700               520
+2010  3938        1670     333             571        1584                    286               255
+2011  5098        1905     437             890        2275                    371               306
+2012  6552        2653     656            1069        2624                    527               445
+2013  6774        2996     578             933        2661                    486               389
+2014  8143        3383     676            1148        3412                    570               469
+2015  8776        3468     771            1424        3717                    661               532
+2016  8189        3017    1013            1349        3378                    839               641
+2017  6943        3069     537            1084        2711                    476               390
+2018  7209        3031     618            1166        2893                    536               443
+2019  7466        3150     730            1185        2913                    604               489
+2020  6994        3212     613            1031        2565                    523               433
+2021  7515        3707     472            1107        2734                    420               360
+plan named in an older sale: silent 0.31, sold again 0.60
+nothing left by the last form: silent 0.051
+silent by calendar month {1: 410, 2: 1291, 3: 1136, 4: 463, 5: 1252, 6: 635, 7: 401, 8: 878, 9: 400, 10: 280, 11: 715, 12: 471}
+company-months with a price 0.92; over 1m dollars a day and 5 dollars 0.81; over 10m 0.61; over 50m 0.33
+silent, and nobody else with the habit sold that month: 0.82
+silent        place among liquid shares BEFORE the signal: 12 months 0.40, last month 0.50; in the weakest third of 12 months 0.38, strongest 0.16
+silent alone  place among liquid shares BEFORE the signal: 12 months 0.39, last month 0.49; in the weakest third of 12 months 0.38, strongest 0.15
+sold again    place among liquid shares BEFORE the signal: 12 months 0.54, last month 0.51; in the weakest third of 12 months 0.24, strongest 0.35
+companies held at once (three months each): low 24, middle 79, high 184
+largest share of one industry in all cases 0.12
+
+== habit of 3 years
+       due  sold again  silent  gone or unseen  sold early  silent company-months  silent companies
+year                                                                                               
+2009  1657         604     234             262         663                    200               168
+2010  1531         810      79             156         556                     71                68
+2011  1685         799     108             244         646                     95                82
+2012  1922        1013     109             250         660                     89                82
+2013  2667        1405     160             317         932                    138               117
+2014  3010        1563     185             378        1034                    154               136
+2015  3397        1625     217             498        1307                    189               162
+2016  3481        1547     332             529        1304                    280               231
+2017  3027        1540     170             432        1100                    153               138
+2018  3081        1650     179             402        1023                    152               136
+2019  3042        1582     183             411        1042                    161               135
+2020  3174        1695     223             460        1009                    178               157
+2021  3226        1912     142             387         950                    131               120
+plan named in an older sale: silent 0.40, sold again 0.63
+nothing left by the last form: silent 0.050
+silent by calendar month {1: 128, 2: 449, 3: 326, 4: 115, 5: 310, 6: 192, 7: 110, 8: 225, 9: 93, 10: 74, 11: 171, 12: 128}
+company-months with a price 0.92; over 1m dollars a day and 5 dollars 0.82; over 10m 0.64; over 50m 0.37
+silent, and nobody else with the habit sold that month: 0.81
+silent        place among liquid shares BEFORE the signal: 12 months 0.40, last month 0.50; in the weakest third of 12 months 0.38, strongest 0.17
+silent alone  place among liquid shares BEFORE the signal: 12 months 0.39, last month 0.50; in the weakest third of 12 months 0.38, strongest 0.16
+sold again    place among liquid shares BEFORE the signal: 12 months 0.54, last month 0.51; in the weakest third of 12 months 0.25, strongest 0.36
+companies held at once (three months each): low 4, middle 20, high 59
+largest share of one industry in all cases 0.12
+
+== swing of a book dealt by lot against like shares: 4.2% a year (middle of 40 books)
+swing times 1.0: error 1.2 points; before cost 5.2, after 0.6 cost 4.6: seen at two errors in 98 of 100; ratio of the lead 1.10
+swing times 1.0: error 1.2 points; before cost 2.6, after 0.6 cost 2.0: seen at two errors in 40 of 100; ratio of the lead 0.48
+swing times 1.0: error 1.2 points; before cost 1.3, after 0.6 cost 0.7: seen at two errors in 9 of 100; ratio of the lead 0.17
+swing times 1.5: error 1.7 points; before cost 5.2, after 0.6 cost 4.6: seen at two errors in 75 of 100; ratio of the lead 0.73
+swing times 1.5: error 1.7 points; before cost 2.6, after 0.6 cost 2.0: seen at two errors in 21 of 100; ratio of the lead 0.32
+swing times 1.5: error 1.7 points; before cost 1.3, after 0.6 cost 0.7: seen at two errors in 6 of 100; ratio of the lead 0.11
+
+== the source's own rule (habit of two years, no sale in the month, nothing else asked)
+person-months 51893, company-months 36696, liquid 29914
+companies held at once: low 176, middle 438, high 685
+
+== swing of a book dealt by lot against like shares: 1.7% a year (middle of 8 books)
+swing times 1.0: error 0.5 points; before cost 5.2, after 0.6 cost 4.6: seen at two errors in 100 of 100; ratio of the lead 2.75
+swing times 1.0: error 0.5 points; before cost 2.6, after 0.6 cost 2.0: seen at two errors in 99 of 100; ratio of the lead 1.20
+swing times 1.0: error 0.5 points; before cost 1.3, after 0.6 cost 0.7: seen at two errors in 33 of 100; ratio of the lead 0.42
+swing times 1.5: error 0.7 points; before cost 5.2, after 0.6 cost 4.6: seen at two errors in 100 of 100; ratio of the lead 1.83
+swing times 1.5: error 0.7 points; before cost 2.6, after 0.6 cost 2.0: seen at two errors in 82 of 100; ratio of the lead 0.80
+swing times 1.5: error 0.7 points; before cost 1.3, after 0.6 cost 0.7: seen at two errors in 17 of 100; ratio of the lead 0.28

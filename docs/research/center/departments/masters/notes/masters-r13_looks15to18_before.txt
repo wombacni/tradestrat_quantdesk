@@ -1,0 +1,13 @@
+15 person, good: two and more less one: positions, middle month (fewest): 415 (226) against 488 (320)
+16 person, bad: two and more less one: positions, middle month (fewest): 258 (100) against 447 (311)
+17 board: several less one, good side: positions, middle month (fewest): 333 (140) against 358 (244)
+17 board: several less one, bad side: positions, middle month (fewest): 222 (98) against 280 (174)
+18 for and against at once: positions, middle month (fewest): 420 (278)
+150 invented worlds, in 100 (18: how often the sum rule would be doubted)
+      scatter  error named  true 0: stands  true 2: stands  true 4: stands  true 6: stands  true 0: hint
+look                                                                                                    
+15        1.0          1.0               3              54              96             100            13
+16        1.2          1.1               3              43              91             100            17
+17        0.9          0.9               1              67              99             100            20
+18        0.9          0.9               4              53             100             100             0
+looks 15 to 17 all worthless: at least one link 'stands' in 7 of 100 worlds, at least one hint or better in 47
