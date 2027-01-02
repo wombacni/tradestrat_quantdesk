@@ -605,3 +605,7 @@ rounds:
     the price hardly shows it: +0.32% a paper to that day, +0.19% to ten sessions after, one purchase and sale 0.27%;
     closed as a trade, 371 papers kept unread.'
   closed: '2027-01-01T23:52:01+00:00'
+- id: momentum-r13
+  department: momentum
+  stage: scouting
+  started: '2027-01-02T00:02:35+00:00'
