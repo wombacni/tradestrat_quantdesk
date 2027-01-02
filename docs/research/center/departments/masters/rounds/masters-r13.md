@@ -253,3 +253,81 @@ Learning half by the lot: 77 months, seven half years from January and six from 
 
 `buy` is no fresh look: five screens have read purchases in these years.
 Looks used: 4 of 40. After this run 12.
+
+## 16. Looks 3 to 10: the other eight signs (taken once, 2 January 2027, 02:00 UTC, programs of commit 8129371c)
+
+Learning half, 77 months, before cost, in the sign's direction ([figures](../notes/masters-r13_looks3to10.txt)):
+
+| Sign | Points a year | Error | Half years above zero | Without the best | Word |
+|---|---|---|---|---|---|
+| `buy` + | +1.2 | 1.0 | 10 of 13 | +0.8 | block |
+| `kept` + | +0.8 | 2.0 | 6 | -0.5 | not carrying |
+| **`free_sale` -** | **+2.3** | 0.9 | 9 | +1.9 | **pillar** |
+| `sold_early` - | -1.0 | 2.1 | 6 | -1.9 | not carrying |
+| `gift` - | +0.7 | 1.1 | 7 | -0.1 | not carrying |
+| `silent_buyer` - | +1.3 | 1.9 | 6 | +0.1 | not carrying |
+| `short_plan` - | +3.0 | 1.6 | 7 | +2.3 | block |
+| **`quiet` -** | **+2.4** | 1.0 | 9 | +1.7 | **pillar** |
+| *`silent` + (look 1)* | *+0.4* | *0.8* | *5* | *0.0* | *not carrying* |
+
+**The nine against nine worthless signs** with the same books, 200 invented worlds ([output](../notes/masters-r13_nine.txt); only series already taken were read):
+
+| | The nine | Worthless, mean | Worlds as high or higher |
+|---|---|---|---|
+| mean of the nine leads | +1.2 points | 0.0 | 0 in 100 |
+| **the same in errors, with what the signs share in truth** | **2.4** | -0.1 | **2 in 100** |
+| in the right direction | 8 of 9 | 4.5 | 2 in 100 |
+| pillars; blocks or better | 2; 4 | 0.2; 1.4 | 1; 5 in 100 |
+| **spread of the nine ratios** | **1.02** | 1.01 | 46 in 100 |
+| mean of the three good; of the six bad | +0.8; +1.5 | 0.0 | 14; 0 in 100 |
+
+**Understood.**
+- **Together there is something, and it is small:** about one point a year a sign. That is a result of the nine, not of two. Two errors in invented worlds are easier than in truth, because real signs move together (up to 0.40, where shared companies alone give 0.02), so the 2.4 errors are the honest figure and the "0 in 100" is not.
+- **Nothing says that the two pillars are better signs than the rest.** The nine differ among themselves just as much as nine equal signs would by chance (1.02 against 1.01). To pick `free_sale` and `quiet` now would be to pick luck. This speaks for equal weights and against a choice, as the plan has it.
+- **It sits with the bad signs,** against most sources: they call sales empty and found no lag of sold shares in the US. Ours are narrower (a fifth of his holding, out of plan, habit and tax). And it is the side that costs a loan.
+- **The money is not there.** Mean good side 0.8 and mean bad side 1.5 make 2.3 points before cost; the neutral form needs 6.4 to 7.4, the long one 4.7. Adding up would have to treble it.
+- *What could still pose as the effect:* like shares swing a little less than the cases of nearly every sign (`quiet` 0.56 against 0.51 of a place) and are a little larger (0.42 against 0.39). By arithmetic the gap in swing would need a slope of some 48 points a year from the calmest to the wildest share to make 2.4; a slope of 10 makes half a point. So it can colour the figure and not make it. It should be taken off once, on the joint book (one of the two looks kept back; my proposal, not in the plan below).
+- `quiet` and `free_sale` hardly ever stand at the same company at once (a third as often as chance), and their monthly leads are linked by less than 0.25. So they are not one thing seen twice.
+
+Looks used: 12 of 40. By section 15: a pillar, so looks 11 to 18 come next.
+
+## 17. Plan for looks 11 to 18: what makes a sign say more? (no return read)
+
+[`r13_looks11to18.py`](../../../../../../scripts/research/center/masters/r13_looks11to18.py), one run behind one commit. Signs, directions, fill, book, learning half and error as before; each look is **one** number, plus meaning "as the chain says". Like shares as before, in 11 and 12 taken among other exercisers only.
+
+| Look | Link | First group less second | Positions |
+|---|---|---|---|
+| 11 | c | `kept` over other exercisers | 104 |
+| 12 | c | `sold_early` behind other exercisers | 120 |
+| 13 | c | `buy` after a fall of 20% in half a year, less bought otherwise | 60, 335 |
+| 14 | b | `silent` with no plan named in the two sales of the habit, less with one | 224, 265 |
+| 15 | person | a new good sign of somebody whose twelve months add up to two or more, less exactly one | 415, 488 |
+| 16 | person | the same for the bad signs | 258, 447 |
+| 17 | d | two or more persons the same way in three months and nobody the other, less one alone; mean of good and bad side | 333, 358; 222, 280 |
+| 18 | sum | companies with one person for and another against, over like shares without any sign; **no direction** | 420 |
+
+`quiet` belongs to no person and is in none of 15 to 18. Invented persons check the sums.
+
+**Line for 11 to 17:** a link *stands* at 1 point a year and two errors; *hint* at one error; else *not shown*. **18:** the rule of adding up is *in doubt* if the figure lies two errors from zero.
+
+**What these looks can see** ([trial](../notes/masters-r13_looks11to18_before.txt), 150 invented worlds; "stands" in 100):
+
+| Look | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|
+| error, points | 1.5 | 1.7 | 2.6 | 1.5 | 1.0 | 1.1 | 0.9 |
+| no difference | 1 | 2 | 2 | 0 | 3 | 3 | 1 |
+| true 2 points | 21 | 18 | 9 | 28 | 54 | 43 | 67 |
+| true 4 points | 65 | 63 | 29 | 73 | 96 | 91 | 99 |
+
+- **Seven worthless links: one "stands" in 10 of 100 worlds, one hint or better in 71.** Hints are not followed.
+- **Said openly: 11 to 14 are weak looks.** If a whole sign is worth one point, a difference inside it will hardly be four. They can find a large error of thought, not a fine one. 15 to 17 are the question of the round, and 17 is the best look of all. If the head wants to save four looks, 11 to 14 are the ones to leave out.
+
+**What follows, settled now:**
+
+| Result | Then |
+|---|---|
+| look 17 stands | the narrow joint form (look 22) asks for two persons the same way instead of a score of two |
+| 17 does not stand, 15 and 16 both do | look 22 asks for a person whose twelve months add up to two |
+| neither | look 22 stays as written |
+| 18 in doubt | written beside the joint book; its rule is not changed |
+| anything | looks 19 to 21 come next, all nine signs, equal weight, unchanged, with the two hard comparisons (past year and last month alone; the same scores dealt by lot) in the same run. No sign is dropped, turned round or weighted by these figures |
